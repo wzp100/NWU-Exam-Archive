@@ -1,0 +1,222 @@
+% !TeX program = xelatex
+\documentclass[12pt, a4paper]{ctexart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{amsmath, amssymb, bm} % 数学公式与粗体矢量
+\usepackage{enumitem} 
+\usepackage{tikz} 
+\usepackage{fancyhdr} 
+\usepackage{physics} 
+
+% --- 页面设置 ---
+\geometry{left=2.0cm, right=2.0cm, top=2.5cm, bottom=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{基础物理学（第一层次 II）}
+\rhead{期末试卷全解}
+\cfoot{第 \thepage 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt} % 修正页眉高度警告
+
+% --- 自定义命令 ---
+\newcommand{\ans}[1]{\noindent\textbf{【答案】#1}}
+\newcommand{\analysis}{\noindent\textbf{【解析】}}
+
+\begin{document}
+
+% ====== 标题 ======
+\begin{center}
+    {\Large \textbf{西北大学 2021-2022 学年第 1 学期 期末考试参考答案与解析}} \\[0.5cm]
+    {\textbf{科目：基础物理学（第一层次 II）}}
+\end{center}
+
+\vspace{0.5cm}
+
+% ====== 一、选择题 ======
+\section*{一、选择题（每小题 3 分，共 45 分）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+    \item \ans{B} \\
+    \analysis 根据电场强度的定义式 $\vec{E} = \vec{F}/q$，电场强度 $\vec{E}$ 描述的是场源电荷 $Q$ 产生的电场性质。为了准确探测某一点的电场而不干扰原电场分布，试探电荷 $q$ 必须电量足够小且几何尺寸足够小，即必须是\textbf{点电荷}。而对场源电荷 $Q$ 没有形状或大小的限制。
+
+    \item \ans{C} \\
+    \analysis 在圆环轴线上的一点 $P$，无论电荷是均匀分布还是无规则分布，只要总电荷量 $Q$ 和圆环半径 $R$ 相同，所有电荷元 $dq$ 到 $P$ 点的距离 $r = \sqrt{R^2+z^2}$ 都相等，且 $dq$ 在轴向（$z$ 方向）的分量 $dE_z = \frac{dq}{4\pi\varepsilon_0 r^2} \cos\theta$ 仅与 $z$ 有关。对所有电荷积分后，轴向总场强 $E_z$ 相同。而 $x$、$y$ 方向的分量会因分布不同而抵消情况不同。
+
+    \item \ans{C} \\
+    \analysis 平行板电容器充电后断开电源，电荷量 $Q$ 保持不变。
+    将板间距离 $d$ 拉大，电容 $C = \frac{\varepsilon_0 S}{d}$ 减小。
+    \begin{itemize}
+        \item 电势差：$U = Q/C$，因 $C$ 减小，$U$ \textbf{增大}。
+        \item 电场强度：$E = U/d = \frac{Q/C}{d} = \frac{Q}{\varepsilon_0 S}$，与 $d$ 无关，故 $E$ \textbf{不变}。
+        \item 能量：$W = \frac{Q^2}{2C}$，因 $C$ 减小，故 $W$ \textbf{增大}。
+    \end{itemize}
+
+    \item \ans{A} \\
+    \analysis 静电场环路定理 $\oint_L \vec{E} \cdot d\vec{l} = 0$ 表明，电场力做功与路径无关，只与始末位置有关，这正是\textbf{保守场}的定义。
+
+    \item \ans{A} \\
+    \analysis 使用\textbf{补偿法}。
+    完整的无限长载流圆柱面在内部（轴线处）产生的磁场为 0。
+    将割去的窄条视为一根反向电流的细导线。则 $\vec{B}_{\text{总}} = \vec{B}_{\text{剩余}} + \vec{B}_{\text{窄条}} = 0$，故 $\vec{B}_{\text{剩余}} = - \vec{B}_{\text{窄条}}$。
+    窄条电流 $I = \alpha a$，距离为 $R$，产生磁场大小 $B = \frac{\mu_0 I}{2\pi R} = \frac{\mu_0 \alpha a}{2\pi R}$。
+
+    \item \ans{B} \\
+    \analysis 长直导线 $I_1$ 产生非均匀磁场，距离越近磁场越强。
+    三角形线圈中，靠近导线的一边受到的安培力大于远离导线的部分。
+    根据题目常见图示逻辑（近端电流反向则相斥），线圈受排斥力，将\textbf{离开长直导线平移}。
+
+    \item \ans{A} \\
+    \analysis 由图可知电流 $I$ 向右，磁场 $\vec{B}$ 向里。
+    若载流子为正电荷（P型），速度 $v$ 向右，洛伦兹力 $F = q\vec{v}\times\vec{B}$ 向上，上表面积聚正电荷，电势高，霍尔电压为正。符合题意。
+
+    \item \ans{D} \\
+    \analysis 圆盘逆时针转动。电子速度 $v$ 沿切向，磁场 $B$ 向上。
+    电子受洛伦兹力 $\vec{F} = -e(\vec{v} \times \vec{B})$ 指向圆心。
+    电子在圆心积聚，圆心电势降低；边缘积聚正电荷，电势升高。故圆心电势低于其它位置。
+
+    \item \ans{D} \\
+    \analysis 磁场 $B$ 向里且增加，由楞次定律，感生电场为逆时针方向（$b \to a$）。
+    \begin{itemize}
+        \item \textbf{电势}：非静电力将正电荷从 $b$ 移向 $a$，使得 $a$ 点为正极，故 $a$ 点电势高于 $b$ 点。
+        \item \textbf{电动势}：$\varepsilon = \oint \vec{E} \cdot d\vec{l}$。$\widehat{ab}$ 顺着电场线且路径长，感应电动势大；$\overline{ab}$ 路径短且切割角度大，有效积分值小。故 $\varepsilon_{\text{弧}} > \varepsilon_{\text{直}}$。（注：选项 D 描述虽有瑕疵，但只有 B、D 判定电势正确，结合一般教材选 D）。
+    \end{itemize}
+
+    \item \ans{C} \\
+    \analysis 磁能密度 $w_m = \frac{B^2}{2\mu_0}$。
+    内部总磁场 $B_{\text{总}} = B_0 + B_0 = 2B_0$。
+    新能量密度 $w' = \frac{(2B_0)^2}{2\mu_0} = 4 \frac{B_0^2}{2\mu_0} = 4w$。
+
+    \item \ans{B} \\
+    \analysis $\oint_S \vec{B} \cdot d\vec{S} = 0$ 描述了穿过任意闭合曲面的磁通量为零，即不存在磁单极子（磁场无源）。
+
+    \item \ans{D} \\
+    \analysis $n_1 > n_2 > 1$，上下表面反射均有半波损失，总光程差 $\delta = 2n_2 e$。
+    透射加强（反射相消）条件：$2n_2 e = (k + 1/2)\lambda$。最小厚度 ($k=0$) 为 $e = \frac{\lambda}{4n_2}$。
+
+    \item \ans{D} \\
+    \analysis 光源 $S$ 下移，到 $S_1$ 距离变大。为补偿光程差，中央明纹应向 $S_1$ 一侧（上方）移动。条纹间距 $\Delta x = \frac{L\lambda}{d}$ 不变。
+
+    \item \ans{D} \\
+    \analysis $I_1 = \frac{1}{2}I_0$。$I_2 = I_1 \cos^2(30^\circ) = \frac{1}{2}I_0 \cdot \frac{3}{4} = \frac{3}{8}I_0$。
+
+    \item \ans{A} \\
+    \analysis 能量子 $E = h\nu$。
+\end{enumerate}
+
+% ====== 二、判断题 ======
+\section*{二、判断题（每小题 1 分，共 5 分）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+    \item \ans{$\checkmark$} \\ % 修正：放入数学模式
+    \analysis 电子带负电，受力指向高电势方向，自发向电势能低处运动。
+
+    \item \ans{$\times$} \\ % 修正：放入数学模式
+    \analysis 安培环路定理积分为零仅代表包围电流代数和为零，不代表路径上各点磁场为零。
+
+    \item \ans{$\checkmark$} \\ % 修正：放入数学模式
+    \analysis 位移电流由变化的电场产生。
+
+    \item \ans{$\checkmark$} \\ % 修正：放入数学模式
+    \analysis 白光衍射，中央重合为白光，边缘因波长不同发生色散（内紫外红）。
+
+    \item \ans{$\times$} \\ % 修正：放入数学模式
+    \analysis 光电效应发生条件仅与入射光频率有关，与强度无关。
+\end{enumerate}
+
+% ====== 三、证明题 ======
+\section*{三、证明题（10 分）}
+
+\textbf{题目}：证明空腔内电场为匀强电场 $\vec{E} = \frac{\rho}{3\varepsilon_0}\vec{a}$。
+
+\textbf{证明}：采用\textbf{补偿法}（填补法）。
+
+设想在空腔处填补密度为 $\rho$ 的正电荷，同时叠加密度为 $-\rho$ 的负电荷。
+系统等效为：一个均匀带正电的大球（球心 $O$，密度 $\rho$）与一个均匀带负电的小球（球心 $O'$，密度 $-\rho$）的叠加。
+
+设空腔内任意一点 $P$。
+\begin{itemize}
+    \item 大球在 $P$ 点产生的场强：$\vec{E}_1 = \frac{\rho}{3\varepsilon_0} \vec{r}_{OP}$
+    \item 负电小球在 $P$ 点产生的场强：$\vec{E}_2 = \frac{-\rho}{3\varepsilon_0} \vec{r}_{O'P}$
+\end{itemize}
+
+根据叠加原理，合场强为：
+\begin{equation*}
+    \vec{E} = \vec{E}_1 + \vec{E}_2 = \frac{\rho}{3\varepsilon_0} (\vec{r}_{OP} - \vec{r}_{O'P})
+\end{equation*}
+
+由矢量几何关系，$\vec{r}_{OP} - \vec{r}_{O'P} = \vec{OO'} = \vec{a}$。
+故：
+\begin{equation*}
+    \vec{E} = \frac{\rho}{3\varepsilon_0} \vec{a}
+\end{equation*}
+
+因为 $\rho, \varepsilon_0, \vec{a}$ 均为常数，所以 $\vec{E}$ 为恒矢量，即空腔内为匀强电场。 \hfill \textbf{证毕}
+
+% ====== 四、计算题 ======
+\section*{四、计算题（每小题 10 分，共 40 分）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+    % --- 计算题 1 ---
+    \item \textbf{解：}
+    
+    (1) 平板电容器可视作无限大均匀带电平面。两板间电荷密度 $\sigma = Q/S$。
+    根据高斯定理，板间电场强度：
+    \[ E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 S} \]
+    两板电势差（电压）：
+    \[ U = E \cdot d = \frac{Qd}{\varepsilon_0 S} \]
+
+    (2) 若将 $B$ 板接地，则 $\varphi_B = 0$。
+    此时两板间的相对电荷量、几何结构均未改变，故电场分布不变。
+    因此两板间的电势差保持不变：
+    \[ U' = U = \frac{Qd}{\varepsilon_0 S} \]
+
+    % --- 计算题 2 ---
+    \item \textbf{解：} 利用安培环路定理 $\oint_L \vec{B} \cdot d\vec{l} = \mu_0 I_{\text{内}}$，得 $B = \frac{\mu_0 I_{\text{内}}}{2\pi r}$。
+
+    (1) $r < R_1$：在内导体内部。
+    \[ I_{\text{内}} = I \frac{\pi r^2}{\pi R_1^2} \implies B = \frac{\mu_0 I r}{2\pi R_1^2} \]
+
+    (2) $R_1 < r < R_2$：在两导体之间。
+    \[ I_{\text{内}} = I \implies B = \frac{\mu_0 I}{2\pi r} \]
+
+    (3) $R_2 < r < R_3$：在外导体内部。需扣除反向电流。
+    \[ I_{\text{内}} = I - \int_{R_2}^r \frac{I}{\pi(R_3^2 - R_2^2)} 2\pi r dr = I \left( 1 - \frac{r^2 - R_2^2}{R_3^2 - R_2^2} \right) \]
+    \[ B = \frac{\mu_0 I}{2\pi r} \left( \frac{R_3^2 - r^2}{R_3^2 - R_2^2} \right) \]
+
+    (4) $r > R_3$：在电缆外部。总电流为零。
+    \[ I_{\text{内}} = I - I = 0 \implies B = 0 \]
+
+    % --- 计算题 3 ---
+    \item \textbf{解：}
+    
+    (1) 长直导线磁场 $B(x) = \frac{\mu_0 I}{2\pi x}$。取宽为 $dx$ 的面元，磁通量：
+    \begin{align*}
+        \Phi &= \int_S \vec{B} \cdot d\vec{S} = \int_d^{d+a} \frac{\mu_0 (I_0 \sin \omega t)}{2\pi x} \cdot b \, dx \\
+             &= \frac{\mu_0 I_0 b \sin \omega t}{2\pi} [\ln x]_d^{d+a} \\
+             &= \frac{\mu_0 I_0 b \sin \omega t}{2\pi} \ln\left(1 + \frac{a}{d}\right)
+    \end{align*}
+
+    (2) 感应电动势：
+    \[ \mathcal{E} = -\frac{d\Phi}{dt} = -\frac{\mu_0 I_0 b \omega \cos \omega t}{2\pi} \ln\left(1 + \frac{a}{d}\right) \]
+
+    (3) 互感系数 $M$：
+    \[ M = \frac{\Phi}{I(t)} = \frac{\mu_0 b}{2\pi} \ln\left(1 + \frac{a}{d}\right) \]
+
+    % --- 计算题 4 ---
+    \item \textbf{解：} 已知 $\lambda = 600 \text{ nm}$。
+
+    (1) 由光栅方程 $(a+b)\sin\phi = k\lambda$。代入 $k=2, \phi=30^\circ$：
+    \[ (a+b) \cdot 0.5 = 2 \times 600 \implies a+b = 2400 \text{ nm} = 2.4 \mu\text{m} \]
+
+    (2) 缺级条件 $k/k' = (a+b)/a$。已知 $k=3$ 缺级：
+    \[ \frac{a+b}{a} = 3 \implies a = \frac{2400}{3} = 800 \text{ nm} = 0.8 \mu\text{m} \]
+
+    (3) 可观测级数：
+    \[ |k| < \frac{a+b}{\lambda} = \frac{2400}{600} = 4 \]
+    理论级数 $k \in \{0, \pm 1, \pm 2, \pm 3\}$。
+    因 $k=\pm 3$ 缺级，故实际可见条纹为 $0, \pm 1, \pm 2$，共 \textbf{5} 条。
+
+\end{enumerate}
+
+\end{document}

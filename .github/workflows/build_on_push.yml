@@ -1,0 +1,42 @@
+name: build-changed-exams
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed exam roots
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          bash scripts/ci/detect_exam_roots.sh "$BASE_SHA" "$HEAD_SHA"
+
+      - name: Build changed exams
+        if: env.ROOT_FILES != ''
+        uses: xu-cheng/latex-action@v3
+        env:
+          TEXINPUTS: ${{ github.workspace }}/common//:${{ github.workspace }}/common/logos//:
+        with:
+          root_file: ${{ env.ROOT_FILES }}
+          latexmk_use_xelatex: true
+          args: -interaction=nonstopmode -file-line-error -halt-on-error
+
+      - name: Upload PDFs
+        if: env.PDF_FILES != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-exams
+          path: ${{ env.PDF_FILES }}
+          if-no-files-found: error
