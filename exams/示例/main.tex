@@ -1,6 +1,76 @@
 % !TeX program = xelatex
-\documentclass{nwu_exam} % 必须直接写文件名，不要加路径
+\documentclass[12pt, a4paper]{ctexart} % 使用 ctexart 支持中文
+
+% === 宏包引入区 ===
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry} % 页边距
+\usepackage{amsmath, amssymb, bm} % 数学公式
+\usepackage{enumitem}             % 列表定制
+\usepackage{tikz}                 % 绘图神器
+\usetikzlibrary{patterns, arrows.meta, calc}
+\usepackage{fancyhdr}             % 页眉页脚
+\usepackage{tabularx}             % 表格
+\usepackage{lastpage}             % 计算总页数
+
+% === 试卷样式设置 ===
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{第 \thepage 页 / 共 \pageref{LastPage} 页} % 页脚
+\renewcommand{\headrulewidth}{0pt}
+
+% === 自定义命令 ===
+% 选择题选项格式化 (自动对齐)
+\newcommand{\fourchoices}[4]{
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l l l}
+        A. #1 & B. #2 & C. #3 & D. #4
+    \end{tabular*}
+}
+\newcommand{\twochoices}[4]{
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l}
+        A. #1 & B. #2
+    \end{tabular*}
+    \vspace{0.1cm}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l}
+        C. #3 & D. #4
+    \end{tabular*}
+}
+
 \begin{document}
-测试一下
+
+% ==========================================
+%            在此处修改试卷信息
+% ==========================================
+\begin{center}
+    {\Large \textbf{西北大学 202X --- 202X 学年第 X 学期本科期末考试}} \\[0.8cm]
+    \textbf{考试科目： \underline{在此处填写科目名称}}
+\end{center}
+\vspace{0.5cm}
+
+% ==========================================
+%              在此处开始答题
+% ==========================================
+
+\section*{一、选择题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+    \item 这是一个选择题的示例。（ \hspace{1cm} ）
+    \\[0.2cm]
+    \fourchoices{选项A}{选项B}{选项C}{选项D}
+    
+    \item 这是一个带图的题目示例。
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[thick] (0,0) circle (1cm);
+            \node at (0,0) {TikZ};
+        \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+\section*{二、计算题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+    \item 请证明 $E=mc^2$。
+\end{enumerate}
 
 \end{document}
