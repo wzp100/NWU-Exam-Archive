@@ -21,6 +21,7 @@
 exams/**/main.pdf
 __pycache__/
 /tmp/pdfs/catalog/
+/tmp/pages/
 
 # OS / editor
 .DS_Store

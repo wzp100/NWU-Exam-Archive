@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>西北大学试卷库 · NWU Exam Archive</title>
+  <meta name="description" content="检索西北大学往年试卷与非官方参考答案，在线阅读 PDF 或对照学习。">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="library">
+  <header><div class="wrap top">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="37" height="37">西北大学试卷库</a>
+    <nav aria-label="试卷分类">
+      <a href="#" id="all" aria-current="page">试卷库</a>
+      <a href="#saved" id="saved">我的收藏</a>
+    </nav>
+    <div class="links">
+      <a href="https://github.com/wzp100/NWU-Exam-Archive/wiki" class="about">项目介绍 <i data-icon="up"></i></a>
+      <a href="https://github.com/wzp100/NWU-Exam-Archive" aria-label="GitHub 仓库" title="GitHub 仓库"><i data-icon="github"></i></a>
+      <a class="primary" href="https://github.com/wzp100/NWU-Exam-Archive/issues/new/choose"><i data-icon="plus"></i>投稿</a>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">NWU EXAM ARCHIVE</div>
+      <h1>历年试卷<span class="seal" aria-hidden="true">西大</span></h1>
+      <div id="stats"></div>
+    </section>
+    <div class="filters">
+      <label class="search"><i data-icon="search"></i>
+        <input type="search" id="search" placeholder="搜索课程、考点、出题人…" aria-label="搜索试卷" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div id="selects"></div>
+      <button id="reset" title="重置筛选" aria-label="重置筛选"><i data-icon="reset"></i></button>
+    </div>
+    <div class="toolbar">
+      <h2 id="heading">全部试卷</h2><span id="count" aria-live="polite"></span>
+      <div class="options">
+        <label class="sort"><i data-icon="sort"></i>
+          <select id="sort" aria-label="排序"><option value="new">学年从新到旧</option><option value="old">学年从旧到新</option><option value="subject">按课程名称</option></select>
+        </label>
+        <div class="views">
+          <button title="卡片视图" aria-label="卡片视图" id="grid"><i data-icon="grid"></i></button>
+          <button title="列表视图" aria-label="列表视图" id="list"><i data-icon="list"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="results" aria-label="试卷列表">正在加载目录…</div>
+    <noscript>在线阅读需要启用 JavaScript，也可通过下方仓库链接查看 PDF。</noscript>
+  </main>
+  <footer class="wrap"><span>西北大学试卷存档计划 · 非官方学习资料</span>
+    <a href="https://github.com/wzp100/NWU-Exam-Archive/wiki">项目介绍</a>
+    <a href="https://github.com/wzp100/NWU-Exam-Archive/wiki/Contributing">贡献指南</a>
+    <a href="https://gitee.com/tiantian999/nwu-exam-archive">Gitee</a>
+    <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>
+  </footer>
+</div>
+<section id="reader" hidden>
+  <div class="bar">
+    <button id="back" aria-label="返回试卷库" title="返回试卷库"><i data-icon="back"></i></button>
+    <div class="reader-title"><strong></strong><small></small></div>
+    <nav id="modes" aria-label="阅读模式"></nav>
+    <div class="tools">
+      <button id="info" title="试卷信息与备用下载" aria-label="试卷信息与备用下载"><i data-icon="info"></i></button>
+      <button id="fullscreen" title="切换全屏" aria-label="切换全屏"><i data-icon="expand"></i></button>
+      <button id="download" class="primary"><i data-icon="download"></i>下载</button>
+    </div>
+  </div>
+  <div id="panes"></div>
+</section>
+<dialog id="details" aria-labelledby="dialogTitle">
+  <form method="dialog"><button aria-label="关闭"><i data-icon="close"></i></button></form>
+  <h2 id="dialogTitle"></h2><div id="description"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

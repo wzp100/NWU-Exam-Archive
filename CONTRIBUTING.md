@@ -33,7 +33,7 @@ python scripts/archive.py --check --verify
 git diff --check
 ```
 
-5. 打开生成的 PDF，逐页与原件对照。提交源码、必要图件、生成的抬头与二维码、中文命名 PDF、目录及 README。不要提交本机的 `main.pdf`、日志或缓存。PR 中附核对记录与仍有疑问的题号。普通贡献者无需修改 Wiki，也无需任何发布密钥。
+5. 打开生成的 PDF，逐页与原件对照。提交源码、必要图件、生成的抬头与 PDF 专属二维码（公共项目码位于 `common/gitee-project.png`）、中文命名 PDF、目录及 README。不要提交本机的 `main.pdf`、日志或缓存。PR 中附核对记录与仍有疑问的题号。普通贡献者无需修改 Wiki，也无需任何发布密钥。
 
 ## 标签和归档进度
 
@@ -50,4 +50,25 @@ GitHub 表单会附上类型和 `needs-review`。PR 标题以 `[投稿]`、`[答
 
 ## 发布与同步
 
-GitHub 主分支自动校验目录和二维码，编译受影响的卷，成功后发布 GitHub Wiki。新页面和预览从已提交的 PDF 生成。Gitee 主仓库和 Wiki 使用维护者本地已有的 Git 登录状态，通过 `python scripts/publish.py` 同步。Gitee Wiki 同样可以分页浏览，预览图由 GitHub Wiki 托管。无法访问预览时可直接下载 Gitee PDF。
+GitHub 主分支会检查目录、两种二维码、变更涉及的卷和网站阅读功能。通过后自动部署 [GitHub Pages](https://wzp100.github.io/NWU-Exam-Archive/)，再更新 GitHub Wiki 的项目介绍与投稿说明。维护者使用 `python scripts/publish.py` 同步两站主仓库和 Gitee Wiki，不向 GitHub 传递 Gitee 凭据。
+
+## 本地预览网站
+
+在仓库根目录安装前述 Python 依赖，准备 curl，再运行以下命令。首次构建会下载并校验固定版本的 PDF.js。
+
+```sh
+python scripts/pages.py
+python -m http.server 8000 --bind 127.0.0.1 --directory tmp/pages/site
+```
+
+打开 http://127.0.0.1:8000/ 。网站直接使用已提交的命名 PDF，无需再次生成图片。修改 `web/` 或目录后重新运行构建。完整的阅读链接以 `#试卷ID/paper`、`#试卷ID/answer` 或 `#试卷ID/both` 结尾。
+
+改动网站或发布脚本时可在另一个终端运行以下检查。已有 Chrome 也可通过环境变量 `BROWSER_CHANNEL=chrome` 指定，无需另装 Chromium。
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/test_pages.py
+```
+
+构建目录 `tmp/pages/` 仅供本地和 CI 使用。禁止提交下载包、站点副本和测试截图。

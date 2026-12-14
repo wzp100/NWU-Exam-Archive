@@ -12,6 +12,7 @@ import segno
 
 ROOT = Path(__file__).resolve().parents[1]
 GH = 'https://github.com/wzp100/NWU-Exam-Archive'
+SITE = 'https://wzp100.github.io/NWU-Exam-Archive/'
 GE = 'https://gitee.com/tiantian999/nwu-exam-archive'
 START, END = '<!-- catalog:start -->', '<!-- catalog:end -->'
 
@@ -63,6 +64,7 @@ def heading(row):
 
 
 def title(row, kind, folder):
+    project = '../' * len(folder.parts) + 'common/gitee-project.png'
     label = '试卷' if kind == 'paper' else '参考答案'
     url = quote(direct(folder), safe=':/').replace('%', r'\%').replace('_', r'\_')
     line = f"{row['dept']}　出题人：{row['author']}　出题日期：{row['date']}"
@@ -80,26 +82,30 @@ def title(row, kind, folder):
     return rf"""% 由 scripts/archive.py 生成。编辑 catalog.json 后重新生成。
 \definecolor{{archiveink}}{{HTML}}{{183951}}
 \definecolor{{archivegreen}}{{HTML}}{{006459}}
-\noindent\begin{{minipage}}[c]{{\dimexpr\linewidth-33mm\relax}}
+\noindent\begin{{minipage}}[c]{{\dimexpr\linewidth-59mm\relax}}
 {{\small\color{{archivegreen}}西北大学\quad {heading(row)}}}\\[4pt]
 {{\Large\heiti\color{{archiveink}}{row['course']}\quad {label}}}\\[4pt]
 {{\footnotesize {line}}}{credit}
 \end{{minipage}}\hfill
-\begin{{minipage}}[c]{{30mm}}\centering
+\begin{{minipage}}[c]{{28mm}}\centering
 \href{{{url}}}{{\includegraphics[width=27mm]{{gitee-qr.png}}}}\\[-2pt]
-{{\scriptsize\color{{archiveink}}Gitee · 本份 PDF}}
+{{\scriptsize\color{{archiveink}}{label} PDF}}
+\end{{minipage}}\hspace{{1mm}}%
+\begin{{minipage}}[c]{{28mm}}\centering
+\href{{{GE}}}{{\includegraphics[width=27mm]{{{project}}}}}\\[-2pt]
+{{\scriptsize\color{{archiveink}}Gitee 项目}}
 \end{{minipage}}\par\smallskip
 """
 
 
-def qr(folder):
+def qr(url):
     buf = io.BytesIO()
-    segno.make_qr(direct(folder), encoding='utf-8', eci=True, error='m').save(
+    segno.make_qr(url, encoding='utf-8', eci=True, error='m').save(
         buf, kind='png', scale=8, border=4)
     return buf.getvalue()
 
 
-def table(rows, wiki=False):
+def table(rows):
     count = sum(bool(r.get('answer')) for r in rows)
     lines = [f"共 **{len(set(r['course'] for r in rows))} 门课程**，**{len(rows)} 套试卷**，**{count} 份参考答案**。",
              '', '| 课程 | 学年 · 学期 | 考试 | 出题院系 | 出题人 | 出题日期 | 试卷 | 参考答案 |',
@@ -111,10 +117,7 @@ def table(rows, wiki=False):
                 links.append('待补充')
                 continue
             d = Path(r[k])
-            if wiki:
-                links.append(f"[在线阅读]({wiki}/{r['id']}-{k})")
-            else:
-                links.append(f"[PDF]({pdf(d).as_posix()}) · [源文件]({r[k]}/main.tex)")
+            links.append(f"[阅读]({SITE}#{r['id']}/{k}) · [PDF]({pdf(d).as_posix()}) · [源码]({r[k]}/main.tex)")
         lines.append(f"| {r['course']} | {r['year']} · 第{r['term']}学期 | {r['exam']} {r['variant']} 卷 | "
                      f"{r['dept']} | {r['author']} | {r['date']} | {' | '.join(links)} |")
     lines += ['', '### 各卷考点与原件说明', '']
@@ -144,12 +147,13 @@ def render(rows, check=False):
             if not check:
                 path.write_bytes(data)
 
+    sync(ROOT / 'common/gitee-project.png', qr(GE))
     for row, kind, folder in docs(rows):
         base = ROOT / folder
         if r'\input{archive.tex}' not in (base / 'main.tex').read_text(encoding='utf-8'):
             raise ValueError(f'{folder} 缺少 archive.tex 引用')
         sync(base / 'archive.tex', title(row, kind, folder))
-        sync(base / 'gitee-qr.png', qr(folder))
+        sync(base / 'gitee-qr.png', qr(direct(folder)))
         if check and not (ROOT / pdf(folder)).is_file():
             pending.append(pdf(folder))
     readme = ROOT / 'README.md'
@@ -166,14 +170,16 @@ def verify(folder, file):
     from PIL import Image
     import zxingcpp
     data = subprocess.check_output(['pdftoppm', '-png', '-singlefile', '-f', '1',
-                                    '-r', '300', '-x', '1750', '-y', '0',
-                                    '-W', '730', '-H', '850', str(file)])
-    found = zxingcpp.read_barcode(Image.open(io.BytesIO(data)))
-    if not found or found.bytes.decode('utf-8') != direct(folder):
+                                    '-r', '300', '-x', '1400', '-y', '0',
+                                    '-W', '1080', '-H', '850', str(file)])
+    found = zxingcpp.read_barcodes(Image.open(io.BytesIO(data)), formats=zxingcpp.BarcodeFormat.QRCode)
+    ordered = sorted(found, key=lambda item: item.position.top_left.x)
+    if [item.bytes.decode('utf-8') for item in ordered] != [direct(folder), GE]:
         raise ValueError(f'{file} 二维码与 Gitee 地址不符')
     urls = subprocess.check_output(['pdfinfo', '-url', str(file)]).decode('utf-8', 'replace')
-    if direct(folder) not in [unquote(line.split()[-1]) for line in urls.splitlines() if line.strip()]:
-        raise ValueError(f'{file} 缺少对应的可点击 PDF 链接')
+    links = [unquote(line.split()[-1]) for line in urls.splitlines() if line.split()[:1] == ['1']]
+    if direct(folder) not in links or GE not in links:
+        raise ValueError(f'{file} 缺少可点击的 PDF 或 Gitee 项目链接')
 
 
 if __name__ == '__main__':

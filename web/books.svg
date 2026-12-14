@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 245" fill="none">
+<defs>
+  <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M0 19V0H19" stroke="#5e9684" opacity=".32" stroke-width=".7"/></pattern>
+  <pattern id="paper" width="10" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)"><rect width="10" height="4" fill="#fff8dd"/><path d="M0 1H10" stroke="#bd9e66" opacity=".58" stroke-width=".65"/></pattern>
+  <linearGradient id="spine" x2="0" y2="1"><stop stop-color="#538776"/><stop offset=".2" stop-color="#296756"/><stop offset=".68" stop-color="#184e43"/><stop offset="1" stop-color="#113a35"/></linearGradient>
+  <linearGradient id="leaf"><stop stop-color="#2c6b52"/><stop offset="1" stop-color="#9cad76"/></linearGradient>
+  <linearGradient id="page" x2=".65" y2="1"><stop stop-color="#fffef4"/><stop offset=".68" stop-color="#fffae8"/><stop offset="1" stop-color="#e6d8b6"/></linearGradient>
+  <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#d49256"/><stop offset="1" stop-color="#9c5034"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#18382b" stop-opacity=".32"/><stop offset="1" stop-color="#18382b" stop-opacity="0"/></radialGradient>
+  <path id="l" d="M0 0Q7-29 48-29Q36-2 0 0Z" fill="url(#leaf)"/>
+  <g id="sprig">
+    <path d="M0 0Q50-45 78-108" stroke="#476f54" stroke-width="2"/>
+    <use xlink:href="#l" transform="translate(18 -18) rotate(-60)"/>
+    <use xlink:href="#l" transform="translate(23 -24) rotate(31) scale(1.15)"/>
+    <use xlink:href="#l" transform="translate(43 -50) rotate(-63) scale(.88)"/>
+    <use xlink:href="#l" transform="translate(48 -57) rotate(19)"/>
+    <use xlink:href="#l" transform="translate(64 -84) rotate(-55) scale(.78)"/>
+    <use xlink:href="#l" transform="translate(65 -84) rotate(8) scale(.86)"/>
+    <use xlink:href="#l" transform="translate(76 -102) rotate(-23) scale(.88)"/>
+  </g>
+  <g id="volume" stroke-linejoin="round" stroke-width="1.2">
+    <path d="M210 108 337 72 500 95 379 130Z" fill="#528876" stroke="#27574a"/>
+    <path d="M214 141 340 103 500 126 379 165Z" fill="#194f44" stroke="#194f44"/>
+    <path d="M378 132 497 96Q492 112 497 125L378 161Z" fill="url(#paper)" stroke="#9c8055"/>
+    <path d="M381 135 494 100M381 156 494 121" stroke="#bb9862"/>
+    <path d="M379 130 211 108C197 106 197 139 211 142L379 165Q372 147 379 130Z" fill="url(#spine)" stroke="#1e5345"/>
+    <path d="M216 112 371 133M216 138 370 159" stroke="#90b296" stroke-width=".7"/>
+    <path d="M225 110q-8 17 0 34m6-33q-8 17 0 34m126-17q-7 17 0 33m6-33q-7 17 0 34" stroke="#e2ba78" stroke-width="2"/>
+    <path d="m249 131 34 4 10-4 11 7 33 5-33-2-11 4-10-7Z" stroke="#dbbc82"/>
+    <circle cx="293" cy="138" r="2" fill="#e4c083"/>
+  </g>
+</defs>
+<ellipse cx="351" cy="119" rx="261" ry="106" fill="url(#grid)" opacity=".75"/>
+<circle cx="413" cy="112" r="86" fill="#e8b96f" opacity=".32"/>
+<g stroke="#759e89" opacity=".65" stroke-width=".85">
+  <circle cx="413" cy="112" r="98" stroke-dasharray="3 5"/>
+  <path d="M35 127H607M592 123l8 4-8 4M144 45V201M140 53l4-8 4 8"/>
+  <path d="M20 153C83 152 98 68 144 127S215 166 241 127 308 68 338 127 406 187 444 127 510 68 555 127Q576 157 625 155" stroke-width="1.6"/>
+  <path d="M101 100v27m91 0v44m48-80v36M510 99v30" stroke-dasharray="3 3"/>
+</g>
+<g fill="#749983" font-family="Georgia,serif" font-style="italic"><text x="65" y="79" font-size="17">f (x)</text><text x="159" y="211" font-size="19">π</text><text x="512" y="60" font-size="22">∑</text></g>
+<g fill="#c17e3e"><circle cx="144" cy="127" r="3.2"/><circle cx="555" cy="127" r="3.2"/><path d="m200 43 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM564 174l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+<ellipse fill="url(#shadow)" cx="343" cy="204" rx="208" ry="26"/>
+<use xlink:href="#sprig" transform="translate(429 187) rotate(11)"/>
+<use xlink:href="#sprig" transform="translate(453 196) rotate(49) scale(.8)"/>
+<use xlink:href="#sprig" transform="translate(246 186) scale(-.8 .8) rotate(-19)"/>
+<use xlink:href="#volume" transform="translate(4 51)"/>
+<path d="M447 163 463 158l2 29-9-4-9 9z" fill="#b65236"/>
+<g stroke-linejoin="round" stroke="#9b5636" stroke-width="1.2">
+  <path d="m229 154 119-39 138 14-128 54z" fill="#ad5834"/>
+  <path d="m354 162 129-51q-4 8 0 17l-129 52" fill="url(#paper)"/>
+  <path d="M354 160 226 140l116-46 144 17z" fill="#ca8246"/>
+  <path d="M227 140q-10 10 0 22l129 21q-7-12 0-23z" fill="url(#orange)"/>
+  <path d="m236 149 108 17m-108-13 108 17" stroke="#efc78b"/>
+</g>
+<use xlink:href="#volume" transform="translate(-12 -2)"/>
+<g stroke-linejoin="round">
+  <path d="m203 106 135-42 138 22-123 42Z" fill="#1b4d41" opacity=".6"/>
+  <path d="M211 103 304 37l157 29 12 20-119 38Z" fill="#edd8a6" stroke="#ad996a"/>
+  <path d="M219 101 310 38l159 26 2 19-118 39Z" fill="#fff8df" stroke="#b6aa88"/>
+  <path d="M224 97Q259 64 277 28Q359 51 464 56Q426 86 351 119Z" fill="url(#page)" stroke="#b2a47e"/>
+  <path d="M346 119Q403 94 462 57L308 39Q300 92 346 119Z" fill="#bfaf84" opacity=".24"/>
+  <path d="M224 97Q261 52 269 20L445 49Q422 91 347 116Q243 88 224 97Z" fill="url(#page)" stroke="#b1a27f"/>
+  <path d="M274 32 419 56M272 37l118 20M270 42l103 18M255 68l92 16M252 72l88 17M249 77l62 12" stroke="#98a79b" stroke-width="1.3"/>
+  <path d="m367 64-19 22 40 7m-33-11q10 1 22-10t32-6" stroke="#518671" stroke-width="1.4"/>
+  <path d="M284 52 329 60M281 57l24 4" stroke="#b07546" stroke-width="2.5"/>
+  <path d="m271 74-24 39-5 41 13-7 10 10 3-41 23-40Z" fill="#bf5534" stroke="#903d29"/>
+  <path d="m275 76-24 38-4 32M285 79l-22 36-3 33" stroke="#edb471"/>
+  <g transform="rotate(-27 400 80)">
+    <path d="m318 80 21-6h105v12H339Z" fill="#d7bc8e" stroke="#765939"/>
+    <path d="m317 80 9-3v6z" fill="#263c35"/>
+    <path d="M338 74h106v12H338l4-3-4-3 4-3z" fill="#bd8434"/>
+    <path d="M338 74h106v4H342z" fill="#f3cb72"/>
+    <path d="M338 80h106v3H342z" fill="#e6a640"/>
+    <path d="M444 74h10q5 6 0 12h-10z" fill="#1a5145"/>
+    <path d="M440 74v12m-4-12v12" stroke="#f4dda6" stroke-width="2"/>
+  </g>
+</g>
+</svg>

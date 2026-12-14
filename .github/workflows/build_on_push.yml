@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -48,14 +48,58 @@ jobs:
 
       - name: Upload PDFs
         if: env.PDF_FILES != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: built-exams
           path: ${{ env.PDF_FILES }}
           if-no-files-found: error
 
-  wiki:
+      - name: Assemble reader with verified PDFs
+        run: |
+          node --check web/app.js
+          python scripts/pages.py
+      - name: Test catalog, bookmarks, deep links and split reading
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          python -m pip install playwright
+          python scripts/test_pages.py
+      - name: Package GitHub Pages
+        if: github.repository == 'wzp100/NWU-Exam-Archive' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: tmp/pages/site
+
+  deploy:
     needs: build
+    if: github.repository == 'wzp100/NWU-Exam-Archive' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: publish-exam-pages
+      cancel-in-progress: false
+    steps:
+      - name: Check main revision
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish reader
+        id: deployment
+        if: steps.revision.outputs.current == 'true'
+        uses: actions/deploy-pages@v5
+
+  wiki:
+    needs: deploy
     if: github.repository == 'wzp100/NWU-Exam-Archive' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -64,7 +108,7 @@ jobs:
       group: publish-exam-wiki
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
@@ -76,15 +120,12 @@ jobs:
           if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]; then
             echo 'current=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Publish catalog, guide and page previews
+      - name: Publish project overview and contribution guide
         if: steps.revision.outputs.current == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y poppler-utils
           python -m pip install -r requirements.txt
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python scripts/archive.py --check --verify
           python scripts/publish.py --wiki github

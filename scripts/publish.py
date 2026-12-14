@@ -26,7 +26,7 @@ def publish_wiki(platform):
         if not git('diff', '--cached', '--name-only', cwd=path):
             print(platform, 'Wiki 已同步。')
             return
-        git('commit', '-m', '同步试卷目录、在线预览和投稿指南', cwd=path)
+        git('commit', '-m', '同步项目介绍、阅读入口和投稿指南', cwd=path)
         git('push', 'origin', 'HEAD:master', cwd=path, github=github)
 
 
@@ -42,7 +42,7 @@ def release():
     git('push', 'NWU-Exam-Archive', 'main')
     git('push', 'github', 'main', github=True)
     publish_wiki('gitee')
-    print('两站主分支已推送，GitHub Wiki 由 Actions 构建成功后更新。')
+    print('两站主分支已推送，GitHub Pages 和 GitHub Wiki 由 Actions 构建成功后更新。')
 
 
 if __name__ == '__main__':

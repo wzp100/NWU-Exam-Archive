@@ -17,7 +17,7 @@
 
 | 字段 | 填写方式 |
 | --- | --- |
-| id | 稳定且唯一的小写英文、数字、短横线组合，首字符为字母，供构建及 Wiki 链接使用 |
+| id | 稳定且唯一的小写英文、数字、短横线组合，首字符为字母，供构建、Pages 深链与历史书签使用 |
 | course / year / term | 课程含层次，学年如 2025–2026，学期用数字 1 或 2 |
 | exam / variant | 期中、期末等，卷别只写 A 或 B 等原有标记，未显示时明确标注 |
 | dept / author / date | 出题院系、所有可辨认的印刷出题人、出题日期 YYYY-MM-DD 或缺失原因 |
@@ -46,8 +46,8 @@ python scripts/archive.py --check --verify
 git diff --check
 ```
 
-- 构建程序同步 README 标记区、每卷 archive.tex 与 gitee-qr.png，两次运行 XeLaTeX。未指定 ID 时编译所有正式卷。命名 PDF 依次拼接 exams 以下各级目录，用短横线分隔。只同步目录和抬头可运行 `python scripts/archive.py`，随后必须重编受影响的 PDF。
-- PDF 首面的二维码使用对应 Gitee main 分支 PDF 直链，试卷和答案各自独立。必须从成品反读核对，确认点击目标一致。路径变更时检查旧链接影响。发布后核对远端 PDF 可用。
+- 构建程序同步 README 标记区、每卷 archive.tex、gitee-qr.png 与共用的 common/gitee-project.png，两次运行 XeLaTeX。未指定 ID 时编译所有正式卷。命名 PDF 依次拼接 exams 以下各级目录，用短横线分隔。只同步目录和抬头可运行 `python scripts/archive.py`，随后必须重编受影响的 PDF。
+- PDF 卷首左码为对应 Gitee main 分支 PDF 直链，试卷和答案各自独立。右码为 Gitee 仓库首页，仅在 common 下保存一份共用 PNG。必须从成品按左右顺序反读，确认两处点击目标。路径变更时检查旧链接影响。发布后核对远端 PDF 可用。
 - 编译成功后仍需逐页渲染并目检，例如 `pdftoppm -png -scale-to 1400 输入.pdf 临时目录/page`。检查缺字、公式、图例、重叠、截断、异常空白、页眉、题图同页及最终页数。发现错误先修源码再生成，禁止只改 PDF。
 - 每道计算或关键结论至少做一次独立校验，例如直接代入、边界检查、数值求和或枚举。记录未能确认的材料。旧卷仅改版式时不擅自改变原意。
 - 只暂存本次指定文件。提交命名 PDF、源码、必要图件、生成抬头和二维码、元数据及 README。禁止提交 main.pdf、编译缓存或未审查的导入目录。再运行 `git diff --cached --check` 和 `git diff --cached --stat`。
@@ -56,5 +56,12 @@ git diff --check
 
 - 有照片的走 Issue，有排版成果的走 PR。按 [投稿指南](CONTRIBUTING.md) 的固定前缀和表单填写，关联原始 Issue，列明改动、检查结果和疑点。普通贡献不直接推主分支。未获用户授权不对外提交、发消息或更改权限。
 - 分类流程只读事件元数据，不检出或执行投稿代码。PR 构建使用只读权限。禁止在不受信任的 PR 中使用发布凭据。提交前检查 LaTeX、脚本、工作流和附件的实际内容。
-- README 目录只由脚本生成，Wiki 页面从已提交 PDF 和贡献指南生成。不要直接编辑生成页。GitHub 主分支检查通过后自动发布 Wiki，失败时查看对应 run 日志并修复。站点间无需共享用户凭据。
-- 仅在获准双站发布时，维护者在干净且已同步的 main 执行 `python scripts/publish.py`。该命令推送 Gitee 与 GitHub 主分支并同步 Gitee Wiki。只重发 Wiki 用 `python scripts/publish.py --wiki gitee` 或 `--wiki github`。禁止强推。发布后核对两个 main 的 SHA、构建结果、两站 Wiki 首页和至少一个分页预览，确认后再将投稿归档。
+- README 目录只由脚本生成。GitHub Pages 负责在线阅读，两站 Wiki 只介绍项目、贡献流程并保留旧链接入口，禁止向 Wiki 上传逐页预览。不要直接编辑生成页。GitHub 主分支检查通过后自动发布 Pages 和 Wiki，失败时查看对应 run 日志并修复。站点间无需共享用户凭据。
+- 仅在获准双站发布时，维护者在干净且已同步的 main 执行 `python scripts/publish.py`。该命令推送 Gitee 与 GitHub 主分支并同步 Gitee Wiki。只重发 Wiki 用 `python scripts/publish.py --wiki gitee` 或 `--wiki github`。禁止强推。发布后核对两个 main 的 SHA、构建结果、两站 Wiki 首页、Pages 的试卷、答案、对照深链与下载，确认后再将投稿归档。
+
+## 6. 网站与阅读器
+
+- 目录来源仅为 `catalog.json`。可用 `#ID/paper`、`#ID/answer`、`#ID/both` 直接定位，原有 ID 保持不变。答案缺失则隐藏答案及对照入口。来源信息须如实展示，禁止把审批人写成出题人。
+- 站点源码在 `web/`，使用浅色纸张背景、深绿主色、课程图标和简体中文界面。保持窄屏可用、键盘焦点清晰、文本可选，桌面对照左右排列，手机竖屏上下排列。收藏只存当前浏览器。
+- `python scripts/pages.py` 仅打包明确列出的静态资源、经散列校验的 PDF.js 及正式命名 PDF。保留上游许可证。不得发布导入目录、临时文件、凭据或原始投稿附件。不要在网页中拼接未转义的投稿内容。
+- 修改网站后按 CONTRIBUTING.md 运行 `python scripts/test_pages.py` 并查看桌面和手机截图。验证搜索、筛选、收藏、深链、下载、切换答案和对照翻页。PR 绝不部署。部署与 Wiki 仅允许在受信任的主分支执行。
