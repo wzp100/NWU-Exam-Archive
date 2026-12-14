@@ -1,0 +1,124 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183951}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 西北大学\quad 2023--2024 学年第一学期期末考试}
+\fancyhead[R]{\small\heiti 数字信号处理\quad A 卷}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
+\newcommand{\parttitle}[2]{\par\medskip
+  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+\newcommand{\titleline}[1]{\begin{center}
+  {\LARGE\heiti 数字信号处理\enspace #1}
+\end{center}}
+\newcommand{\pick}{（\hspace{1.4em}）}
+\newcommand{\four}[4]{\par\nobreak
+  \begin{tabularx}{\linewidth}{@{}XXXX@{}}
+    A.\ #1 & B.\ #2 & C.\ #3 & D.\ #4
+  \end{tabularx}}
+\newcommand{\two}[4]{\par\nobreak
+  \begin{tabularx}{\linewidth}{@{}XX@{}}
+    A.\ #1 & B.\ #2 \\ C.\ #3 & D.\ #4
+  \end{tabularx}}
+\begin{document}
+\titleline{期末试卷（A 卷）}
+\parttitle{一、单选题}{10 题，每题 2 分，共 20 分}
+\begin{enumerate}[itemsep=10pt]
+  \item 已知序列 $x(n)=\cos(0.4\pi n+0.2\pi)$，则其数字频率和周期分别为\pick。
+    \four{$0.2\pi$，$5$}{$0.2\pi$，$10$}{$0.4\pi$，$5$}{$0.4\pi$，$10$}
+
+  \item $\displaystyle\sum_{m=-\infty}^{\infty} x(m)\delta(n-m+2)=$\pick
+    \four{$x(n-2)$}{$x(n)$}{$x(n+2)$}{$x(2n)$}
+
+  \item 已知某系统的单位抽样响应 $h(n)=0.3^n u(n)$，则该系统是\pick。
+    \four{因果稳定系统}{因果非稳定系统}{非因果稳定系统}{非因果非稳定系统}
+
+  \item 已知某序列 $Z$ 变换的收敛域 $3<|z|<5$，则该序列为\pick。
+    \four{有限长序列}{右边序列}{左边序列}{双边序列}
+
+  \item 系统输入序列 $x(n)$ 和输出序列 $y(n)$ 满足差分方程 $y(n)=x(n)+5$，则该系统\pick，\pick。
+    \two{线性系统，时不变系统}{线性系统，时变系统}
+        {非线性系统，时不变系统}{非线性系统，时变系统}
+
+  \item 下列说法正确的是\pick。
+    \begin{enumerate}[label=\Alph*.,leftmargin=1.6em,nosep]
+      \item 连续非周期信号的频谱为周期连续函数；
+      \item 连续周期信号的频谱为周期连续函数；
+      \item 离散非周期信号的频谱为周期连续函数；
+      \item 离散周期信号的频谱为周期连续函数。
+    \end{enumerate}
+
+  \item 对 5 点有限长序列 $[1\ 3\ 0\ 5\ 2]$ 向右进行 2 点圆周移位后得到的序列为\pick。
+    \four{$[1\ 3\ 0\ 5\ 2]$}{$[5\ 2\ 1\ 3\ 0]$}{$[0\ 5\ 2\ 1\ 3]$}{$[2\ 1\ 3\ 0\ 5]$}
+
+  \item DFT 是\underline{\hspace{3em}}的傅立叶变换。
+    \two{时域和频域均是连续的}{时域是连续的，频域是离散的}
+        {时域是离散的，频域是连续的}{时域频域均是离散的}
+
+  \item 在双线性变换法中，模拟角频率 $\Omega$ 和数字角频率 $\omega$ 的关系是\pick，假设 $T$ 为采样周期。
+    \four{$\Omega=\omega T$}{$\omega=\Omega T$}
+         {$\Omega=\dfrac{2}{T}\tan\!\left(\dfrac{\omega}{2}\right)$}
+         {$\omega=\dfrac{2}{T}\tan\!\left(\dfrac{\Omega}{2}\right)$}
+
+  \item 线性相位 FIR 滤波器主要有以下四类\par
+    \begin{tabularx}{\linewidth}{@{}XX@{}}
+      （I）$h(n)$ 偶对称，长度 $N$ 为奇数 & （II）$h(n)$ 偶对称，长度 $N$ 为偶数 \\
+      （III）$h(n)$ 奇对称，长度 $N$ 为奇数 & （IV）$h(n)$ 奇对称，长度 $N$ 为偶数
+    \end{tabularx}\par
+    则其中不能用于设计高通滤波器的是\pick。
+    \four{I、II}{II、III}{III、IV}{IV、I}
+\end{enumerate}
+
+\newpage
+\parttitle{二、简答题}{5 题，每题 5 分，共 25 分}
+\begin{enumerate}[itemsep=6pt]
+  \item 简述模拟信号、时域离散信号、数字信号的概念。
+  \item 简述序列的离散时间傅里叶变换（DTFT）、离散傅里叶变换（DFT）和 $Z$ 变换（ZT）的关系。
+  \item 简述基 2-FFT 的时间抽取算法与频率抽取算法的异同。
+  \item 简述双线性变换法的主要原理及其优缺点。
+  \item 简述 IIR 数字系统和 FIR 数字系统的主要区别。
+\end{enumerate}
+\vfill
+\parttitle{三、计算题}{2 题，每题 10 分，共 20 分}
+\begin{enumerate}[itemsep=7pt]
+  \item 已知序列 $x(n)=\delta(n)+3\delta(n-1)+5\delta(n-2)+7\delta(n-3)$，求该序列的 4 点 DFT 和 8 点 DFT。
+  \item 已知 $x(n)=n+1$（$0\le n\le 3$），$h(n)=(-1)^n$（$0\le n\le 3$），试用循环卷积法求 $x(n)$ 和 $y(n)$ 的线性卷积。
+\end{enumerate}
+\vfill
+\parttitle{四、综合题}{3 题，共 35 分}
+\begin{enumerate}[itemsep=13pt]
+  \item （15 分）对一个连续时间信号 $x(t)$ 采样 $1\,\mathrm{s}$ 得到一个 2048 个采样点的序列，即采样频率为 $2048\,\mathrm{Hz}$。试问：
+    \begin{enumerate}
+      \item 若采样后没有发生频谱混叠，则 $x(t)$ 的最高频率是多少？
+      \item 若直接计算 2048 点 DFT，需要多少次复数乘法和多少次复数加法？
+      \item 若用基 2 时域抽取法 FFT 计算 2048 点 DFT，需要多少次复数乘法和多少次复数加法？
+    \end{enumerate}
+
+  \item （12 分）设线性时不变系统的系统函数为
+    \[
+      H(z)=\frac{1+z^{-1}}{1-3z^{-1}+2z^{-2}}.
+    \]
+    \begin{enumerate}
+      \item 求系统差分方程；
+      \item 在收敛域为 $1<|z|<2$ 下，求系统的单位脉冲响应 $h(n)$。
+    \end{enumerate}
+
+  \item （13 分）已知某系统的传输函数为 $\displaystyle H_a(s)=\frac{1}{6s^2+5s+1}$，设 $T=1\,\mathrm{s}$。
+    \begin{enumerate}
+      \item 用脉冲响应不变法将 $H_a(s)$ 转换为数字滤波器系统函数 $H(z)$；
+      \item 用直接 II 型画出该数字滤波器的网络结构图。
+    \end{enumerate}
+    {\small 参考数值：$e^{1/2}\approx1.649$，$e^{1/3}\approx1.396$，$e^{-1/2}\approx0.607$，
+    $e^{-1/3}\approx0.717$，$e^{-1}\approx0.368$，$e^1\approx2.718$。}
+\end{enumerate}
+\vfill
+{\footnotesize\color{ink}\hrule\smallskip
+  转录注：第三部分第 2 题已给 $h(n)$，提问处原文作 $y(n)$。第四部分原标 35 分，三题分值合计 40 分。两处均保留原文。}
+\end{document}

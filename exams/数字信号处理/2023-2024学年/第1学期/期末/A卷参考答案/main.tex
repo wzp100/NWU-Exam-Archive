@@ -1,0 +1,540 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183951}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 西北大学\quad 2023--2024 学年第一学期期末考试}
+\fancyhead[R]{\small\heiti 数字信号处理\quad A 卷参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
+\newcommand{\parttitle}[2]{\par\medskip
+  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+\newcommand{\titleline}[1]{\begin{center}
+  {\LARGE\heiti 数字信号处理\enspace #1}
+\end{center}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{key}{HTML}{86511C}
+\newcommand{\q}[2]{\par\medskip
+  {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
+\newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
+\newcommand{\tip}[2]{\par\smallskip
+  \begingroup\small\color{tealnote}\setlength{\fboxsep}{6pt}%
+  \colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\heiti #1\enspace\songti #2}}\par\endgroup}
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
+\setlength{\parskip}{2pt}
+\begin{document}
+\titleline{A 卷参考答案}
+\begin{center}
+  \small 编写：OpenAI Codex（GPT-6）\quad 本文为非官方解答，题号与转录试卷一致。
+\end{center}
+\parttitle{一、单选题}{第 1--5 题解析}
+\begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
+    \toprule
+    题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+    \midrule
+    答案 & C & C & A & D & C & C & B & D & C & B \\
+    \bottomrule
+  \end{tabular*}
+\end{center}
+\q{1．C\quad 数字角频率与基波周期}{相位增量、最小正周期}
+把 $x(n)=\cos(0.4\pi n+0.2\pi)$ 与 $\cos(\omega_0 n+\varphi)$ 对照。每增加一个样点，相位增加
+$0.4\pi$，故 $\omega_0=0.4\pi$ 弧度/样点，常数 $0.2\pi$ 是初相位。
+
+经过 $N$ 个样点后，相位须增加整圈，即 $0.4\pi N=2\pi m$。约去 $0.4\pi$ 得 $N=5m$。
+取最小正整数 $m=1$，得基本周期 $\boxed{N_0=5}$。
+\tip{周期判据}{若 $\omega_0/(2\pi)=p/q$ 是最简分数，则复指数序列每过 $q$ 个样点转过 $p$ 圈。}
+
+\vfill
+\q{2．C\quad 单位抽样的筛选作用}{求和变量、冲激位置}
+将 $n$ 固定，让 $m$ 遍历所有整数。只有 $n-m+2=0$ 时 $\delta(n-m+2)=1$，
+解得 $m=n+2$。其余项全为零，因此
+$\sum_{m=-\infty}^{\infty}x(m)\delta(n-m+2)=\boxed{x(n+2)}$。
+\tip{符号检查}{令 $n=0$，$\delta(2-m)$ 只留下 $x(2)$，由此可排除 $x(n-2)$。}
+
+\vfill
+\q{3．A\quad 因果且稳定}{单位抽样响应、绝对可和}
+按线性时不变系统判断。对 $n<0$，$u(n)=0$，所以 $h(n)=0$，系统因果。
+再对响应的绝对值求和，公比 $0.3<1$，故
+\[
+  \sum_{n=-\infty}^{\infty}|h(n)|=\sum_{n=0}^{\infty}0.3^n
+    =\frac{1}{1-0.3}=\frac{10}{7}<\infty .
+\]
+对任意满足 $|x(n)|\le M$ 的输入，$|y(n)|\le 10M/7$，因此系统满足有界输入有界输出稳定性。
+
+\vfill
+\q{4．D\quad 双边序列}{收敛域、环形区域}
+右边无限长序列要求 $|z|$ 足够大，左边无限长序列要求 $|z|$ 足够小。这里同时要求
+$|z|>3$ 和 $|z|<5$，即两侧都有限制，故序列为双边序列。有限长序列在所有 $0<|z|<\infty$ 处均收敛，也可排除。
+
+\vfill
+\q{5．C\quad 非线性、时不变}{零输入、移位检验}
+记 $\mathcal T\{x\}(n)=x(n)+5$。零输入得到 $5\ne0$，不满足线性系统的齐次性。
+再把输入延迟 $n_0$ 个样点，得到 $x(n-n_0)+5$。原输出延迟后也为
+$y(n-n_0)=x(n-n_0)+5$。两者对任意 $n_0$ 相等，故系统时不变。
+
+\nextpart{一、单选题\quad 第 6--10 题解析}
+\q{6．C\quad 离散非周期信号的频谱}{时域采样、频谱周期性}
+对通常讨论的绝对可和序列，DTFT 是连续函数。将频率增加 $2\pi$，
+由于 $n$ 为整数，$\ee^{-\jj 2\pi n}=1$，于是
+\[
+ X(\ee^{\jj(\omega+2\pi)})=\sum_n x(n)\ee^{-\jj\omega n}\ee^{-\jj 2\pi n}
+ = X(\ee^{\jj\omega}).
+\]
+因此 C 符合题意。按常见信号分类，A 的频谱通常非周期，B 和 D 的频谱均为离散谱线。
+\tip{判断顺序}{时域离散意味着频谱周期延拓，时域周期意味着频域出现离散谱线。两个条件可同时成立。}
+
+\vfill
+\q{7．B\quad 向右圆周移位两点}{模 5 运算、首尾相接}
+右移两点后，新位置 $n$ 取原位置 $(n-2)\bmod 5$ 的值。逐个求余得到
+\[
+\begin{array}{c|ccccc}
+ n&0&1&2&3&4\\ \hline
+ (n-2)\bmod5 & 3&4&0&1&2\\
+ x((n-2)\bmod 5) &5&2&1&3&0
+\end{array}
+\]
+所以尾部的 $[5\ 2]$ 整体移到开头，其余元素顺序不变，结果为 $\boxed{[5\ 2\ 1\ 3\ 0]}$。
+
+\vfill
+\q{8．D\quad DFT 的两个离散自变量}{时间索引、频率索引}
+由 $X(k)=\sum_{n=0}^{N-1}x(n)\ee^{-\jj 2\pi kn/N}$ 可见，$n$ 与 $k$ 都只取整数
+$0,1,\ldots,N-1$。前者是时间样点，后者对应 $\omega_k=2\pi k/N$，故时域、频域均离散。
+\tip{易混概念}{DTFT 中 $\omega$ 可连续变化。DFT 在一个周期内只取 $N$ 个等间隔频点。}
+
+\vfill
+\q{9．C\quad 双线性变换的频率关系}{单位圆、半角公式}
+在 $s=\dfrac{2}{T}\dfrac{1-z^{-1}}{1+z^{-1}}$ 中取 $z=\ee^{\jj\omega}$，$s=\jj\Omega$。
+分子、分母同乘 $\ee^{\jj\omega/2}$，得到
+\[
+ \jj\Omega=\frac{2}{T}\frac{\ee^{\jj\omega/2}-\ee^{-\jj\omega/2}}
+                               {\ee^{\jj\omega/2}+\ee^{-\jj\omega/2}}
+ =\frac{2}{T}\frac{2\jj\sin(\omega/2)}{2\cos(\omega/2)}
+ \quad\Longrightarrow\quad \boxed{\Omega=\frac{2}{T}\tan\frac{\omega}{2}}.
+\]
+\tip{近似范围}{只有当 $|\omega|$ 很小时，$\tan(\omega/2)\approx\omega/2$，此时才有 $\omega\approx\Omega T$。}
+
+\vfill
+\q{10．B\quad 不能设计高通的类型}{线性相位 FIR、奈奎斯特频率}
+高通滤波器应允许 $\omega=\pi$ 处的信号通过。此时 $H(\ee^{\jj\pi})=\sum_n h(n)(-1)^n$。
+把第 $n$ 项与第 $N-1-n$ 项配对，设 $h(N-1-n)=\sigma h(n)$，每对之和为
+\[
+ h(n)(-1)^n\big[1+\sigma(-1)^{N-1}\big].
+\]
+II 型偶对称且 $N$ 偶，括号为 $1-1=0$。III 型奇对称且 $N$ 奇，括号也为零，中间抽头由奇对称性必为零。故 II、III 型在 $\pi$ 处必有零点，均不能设计高通。
+\tip{端点速记}{I 型无强制端点零点。II 型在 $\pi$ 为零。III 型在 $0,\pi$ 都为零。IV 型只在 $0$ 强制为零。}
+
+\nextpart{二、简答题\quad 信号与变换}
+\q{1．三类信号如何区分}{采样、量化、编码}
+先看时间能否连续取值，再看幅度是否只能取有限个量化等级。
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+  \toprule
+  信号 & 时间 & 幅度 & 例子 \\
+  \midrule
+  模拟信号 & 连续 & 连续 & 麦克风输出的电压 $x_a(t)$ \\
+  时域离散信号 & 离散 & 可连续 & 每隔 $T$ 秒读一次电压，得到 $x(n)=x_a(nT)$ \\
+  数字信号 & 离散 & 离散 & 电压样值量化后用二进制码表示 \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+例如，采样得到 $1.237\,\mathrm V$，若量化间隔为 $0.01\,\mathrm V$，按最近等级取值便得到
+$1.24\,\mathrm V$。编码再将这个等级用码字表示。
+\tip{概念关系}{采样限制取值时刻，量化限制幅值等级。数字信号一定是时域离散信号，反之未必成立。}
+
+\vfill
+\q{2．ZT、DTFT 与 DFT 的联系}{单位圆、等间隔采样、补零}
+\step{第一步，写出双边 $Z$ 变换。}
+令 $z=r\ee^{\jj\omega}$，将径向权重与相位分开，
+\[
+ X(z)=\sum_{n=-\infty}^{\infty}x(n)z^{-n}
+     =\sum_{n=-\infty}^{\infty}x(n)r^{-n}\ee^{-\jj\omega n}.
+\]
+\step{第二步，限制在单位圆上。}
+若收敛域含单位圆，令 $r=1$，则 $r^{-n}=1$，得到
+$X(\ee^{\jj\omega})=\sum_n x(n)\ee^{-\jj\omega n}$，这就是 DTFT。
+
+\step{第三步，在一个周期内均匀采样。}
+对于仅在 $0\le n<L$ 上可能非零的序列，取 $N\ge L$，在末尾补零至 $N$ 点。
+令 $\omega_k=2\pi k/N$，就有
+\[
+ X_N(k)=X(\ee^{\jj\omega_k})=\sum_{n=0}^{N-1}x(n)\ee^{-\jj 2\pi kn/N},
+ \qquad k=0,\ldots,N-1 .
+\]
+\tip{适用条件}{对无限长序列截取 $N$ 点做 DFT，得到的是截取后序列的 DTFT 样值。截断通常会改变原序列的频谱。}
+
+\vfill
+\q{3．基 2 时间抽取与频率抽取}{DIT、DIF、蝶形、倒位序}
+设 $N=2^m$，$W_N=\ee^{-\jj 2\pi/N}$。两种算法都把一个 $N$ 点 DFT 递归分成两个
+$N/2$ 点 DFT，共 $m$ 级，每级 $N/2$ 个蝶形，运算量均为 $O(N\log_2N)$。
+
+\step{时间抽取（DIT）。}
+将输入按 $x(2r)$ 和 $x(2r+1)$ 分组，分别求得 $E(k)$ 和 $O(k)$。
+先乘旋转因子再加减，得到 $X(k)=E(k)+W_N^kO(k)$ 和 $X(k+N/2)=E(k)-W_N^kO(k)$。
+
+\step{频率抽取（DIF）。}
+将 $x(r)$ 和 $x(r+N/2)$ 配对。先求和与差，和送入上支路，差乘
+$W_N^r$ 后送入下支路。两支路分别做 $N/2$ 点 DFT，得到 $X(2k)$ 和 $X(2k+1)$。
+\tip{常见原位实现}{DIT 用倒位序输入、自然序输出，DIF 用自然序输入、倒位序输出。例如 $N=8$ 时，索引 $3=(011)_2$ 的倒位序是 $(110)_2=6$。}
+
+\nextpart{二、简答题\quad 数字滤波器}
+\q{4．双线性变换法的原理及优缺点}{稳定性、频率畸变、预畸变}
+\step{原理。}
+先设计模拟滤波器 $H_a(s)$。对采样周期 $T>0$，用下式将模拟传递函数转成数字系统函数：
+\[
+ H(z)=H_a(s)\bigg|_{s=\frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}}.
+\]
+将代换式两边同乘 $T(z+1)$，得 $sT(z+1)=2(z-1)$，把含 $z$ 的项移到一起，有
+$(2-sT)z=2+sT$，即 $z=(2+sT)/(2-sT)$。
+
+\step{优点一，保持稳定性。}
+令 $s=\sigma+\jj\Omega$。模拟稳定系统的极点有 $\sigma<0$，于是
+\[
+ |z|^2=\frac{(2+\sigma T)^2+(\Omega T)^2}{(2-\sigma T)^2+(\Omega T)^2}<1.
+\]
+因为分子减分母为 $8\sigma T<0$，所以左半平面的极点都落在单位圆内。
+
+\step{优点二，避免频谱混叠。}
+令 $\sigma=0$，则 $|z|=1$。由单选第 9 题，
+$\omega=2\arctan(\Omega T/2)$。当 $\Omega$ 从 $-\infty$ 增至 $+\infty$，$\omega$ 从 $-\pi$ 单调增至 $\pi$，不同的有限模拟频率不会映到同一个数字频率。
+
+\step{缺点与补偿。}
+这种对应是非线性的，高频段压缩更强。若要求数字截止频率为 $\omega_c$，
+先计算 $\Omega_c=(2/T)\tan(\omega_c/2)$，再按 $\Omega_c$ 设计模拟原型，最后代入变换式。
+\tip{预畸变示例}{若 $T=1\,\mathrm{s}$、$\omega_c=\pi/2$，应取 $\Omega_c=2\tan(\pi/4)=2\,\mathrm{rad/s}$。代回 $2\arctan(\Omega_c T/2)$ 正好得到 $\pi/2$。}
+
+\vfill
+\q{5．IIR 和 FIR 数字系统的区别}{冲激响应、反馈、相位、稳定性}
+对因果线性时不变系统，施加 $x(n)=\delta(n)$，观察零状态响应 $h(n)$ 是否在有限个样点后恒为零。
+\begin{center}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+  \toprule
+  比较项 & FIR（有限长冲激响应） & IIR（无限长冲激响应）\\
+  \midrule
+  响应 & 有限个非零样点 & 有无限多个非零样点 \\
+  典型结构 & 对当前与过去的输入加权求和 & 还使用过去的输出，含递归反馈 \\
+  稳定性 & 有限系数时绝对可和，必稳定 & 因果有理系统约分后全部极点须在单位圆内才稳定 \\
+  相位 & 实系数对称或反对称可实现严格线性相位 & 因果稳定的非平凡 IIR 通常为非线性相位 \\
+  设计代价 & 相同幅度指标下通常阶数较高 & 通常阶数较低，对系数量化较敏感 \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\step{用两个系统验证。}
+若 $y(n)=x(n)+x(n-1)$，则 $h(n)=\delta(n)+\delta(n-1)$，仅有两点，是 FIR。
+若 $y(n)=x(n)+0.5y(n-1)$，从静止状态输入单位冲激，输出依次为
+$1,0.5,0.25,\ldots$，即 $h(n)=0.5^nu(n)$，是稳定的 IIR。
+\tip{判别依据}{以约分后的系统函数或实际冲激响应为准。某些递归结构会发生极零相消，仍可实现 FIR。}
+
+\nextpart{三、计算题\quad 第 1 题}
+\q{求 4 点与 8 点 DFT}{旋转因子、补零、共轭对称}
+单位抽样 $\delta(n-r)$ 只在 $n=r$ 时取 1，所以从 $n=0$ 起，原序列为 $[1,3,5,7]$。
+记 $\jj^2=-1$、$W_N=\ee^{-\jj 2\pi/N}$。将四个非零样点代入定义，得到
+\[
+ X_N(k)=\sum_{n=0}^{N-1}x(n)W_N^{kn}
+       =1+3W_N^k+5W_N^{2k}+7W_N^{3k}.
+\]
+\step{第一步，计算 4 点 DFT。}
+$W_4=\ee^{-\jj\pi/2}=-\jj$，其 0 至 3 次幂依次是 $1,-\jj,-1,\jj$，以后每 4 次重复。
+把指数对 4 取余后逐项代入，
+\[
+\begin{aligned}
+ X_4(0)&=1+3+5+7=16,\\
+ X_4(1)&=1+3(-\jj)+5(-1)+7\jj=-4+4\jj,\\
+ X_4(2)&=1+3(-1)+5(1)+7(-1)=-4,\\
+ X_4(3)&=1+3\jj+5(-1)+7(-\jj)=-4-4\jj.
+\end{aligned}
+\]
+即 $\boxed{X_4=[16,\ -4+4\jj,\ -4,\ -4-4\jj]}$，下标按 $k=0,1,2,3$ 排列。
+
+\vfill
+\step{第二步，补零并求偶数频点。}
+补零后 $x_8=[1,3,5,7,0,0,0,0]$。由于 $W_8^2=W_4$，
+\[
+ X_8(2r)=\sum_{n=0}^{3}x(n)(W_8^2)^{rn}=X_4(r),\qquad r=0,1,2,3 .
+\]
+因此 $X_8(0),X_8(2),X_8(4),X_8(6)$ 依次就是上面的 4 个结果。
+
+\vfill
+\step{第三步，计算奇数频点。}
+由欧拉公式，$W_8=(1-\jj)/\sqrt2$，$W_8^2=-\jj$，
+$W_8^3=(-1-\jj)/\sqrt2$。当 $k=3$ 时还用到 $W_8^6=\jj$ 和 $W_8^9=W_8$。
+\[
+\begin{aligned}
+ X_8(1)&=1+\frac{3(1-\jj)}{\sqrt2}-5\jj+\frac{7(-1-\jj)}{\sqrt2}\\
+       &=1+\frac{3-7}{\sqrt2}-\jj\left(5+\frac{3+7}{\sqrt2}\right)
+         =1-2\sqrt2-\jj(5+5\sqrt2),\\[3pt]
+ X_8(3)&=1+\frac{3(-1-\jj)}{\sqrt2}+5\jj+\frac{7(1-\jj)}{\sqrt2}\\
+       &=1+\frac{7-3}{\sqrt2}+\jj\left(5-\frac{3+7}{\sqrt2}\right)
+         =1+2\sqrt2+\jj(5-5\sqrt2).
+\end{aligned}
+\]
+\vfill
+\step{第四步，利用实序列的共轭对称性补齐。}
+$X_8(8-k)=\overline{X_8(k)}$，故 $X_8(5)=\overline{X_8(3)}$，
+$X_8(7)=\overline{X_8(1)}$。按频点汇总如下。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}clcl@{}}
+\toprule
+$k$ & $X_8(k)$ & $k$ & $X_8(k)$ \\ \midrule
+0 & $16$ & 4 & $-4$ \\
+1 & $1-2\sqrt2-\jj(5+5\sqrt2)$ & 5 & $1+2\sqrt2-\jj(5-5\sqrt2)$ \\
+2 & $-4+4\jj$ & 6 & $-4-4\jj$ \\
+3 & $1+2\sqrt2+\jj(5-5\sqrt2)$ & 7 & $1-2\sqrt2+\jj(5+5\sqrt2)$ \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\tip{验算}{直流项等于样点之和 $16$，奈奎斯特频点等于交替和 $1-3+5-7=-4$。补零使频率采样更密，原来的频点数值保持不变。}
+
+\nextpart{三、计算题\quad 第 2 题}
+\q{用循环卷积计算线性卷积}{零填充、模运算、时域混叠}
+原题给出 $x(n)$ 和 $h(n)$，提问处写成了 $x(n)$ 和 $y(n)$，且没有另给 $y(n)$ 的定义。
+以下按两个已知序列求解，用 $y(n)$ 表示卷积结果。
+
+\step{第一步，根据定义列出样值。}
+将 $n=0,1,2,3$ 逐个代入 $x(n)=n+1$ 和 $h(n)=(-1)^n$，区间外取零，
+\[
+ x=[1,2,3,4],\qquad h=[1,-1,1,-1].
+\]
+\step{第二步，选取循环卷积的长度。}
+线性卷积中，$x(m)h(n-m)$ 非零要求
+$0\le m\le 3$ 且 $0\le n-m\le 3$。两个不等式相加给出 $0\le n\le6$，
+一共 $4+4-1=7$ 个位置。取 $N=7$，两个序列各补 3 个零：
+\[
+ x_7=[1,2,3,4,0,0,0],\qquad h_7=[1,-1,1,-1,0,0,0].
+\]
+\tip{为什么至少补到 7 点}{循环卷积会把下标相差 $N$ 的线性卷积样值相加。若只做 4 点循环卷积，下标 4 的值会回绕到下标 0，导致首项从 $1$ 变成 $1+(-3)=-2$。}
+\vfill
+
+\step{第三步，按循环卷积的定义构造移位。}
+记 $[r]_7=r\bmod 7$，余数取 $0$ 到 $6$。
+由于 $x_7(4)=x_7(5)=x_7(6)=0$，每次只需计算四项：
+\[
+\begin{aligned}
+ y_7(n)&=\sum_{m=0}^{6}x_7(m)h_7([n-m]_7)\\
+       &=h_7([n]_7)+2h_7([n-1]_7)+3h_7([n-2]_7)+4h_7([n-3]_7).
+\end{aligned}
+\]
+例如 $n=1$ 时，四个下标分别是 $1,0,6,5$。查 $h_7$ 得到 $-1,1,0,0$，
+故 $y_7(1)=-1+2+0+0=1$。
+
+\vfill
+\step{第四步，逐行求和。}
+表中间四列是上述四项各自的贡献，每一列均为 $h_7$ 的循环右移与倍乘。
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}cccccl@{}}
+\toprule
+$n$ & $h_7(n)$ & $2h_7([n-1]_7)$ & $3h_7([n-2]_7)$ & $4h_7([n-3]_7)$ & $y_7(n)$\\
+\midrule
+0& 1& 0& 0& 0&$1$\\
+1&$-1$& 2& 0& 0&$-1+2=1$\\
+2& 1&$-2$& 3& 0&$1-2+3=2$\\
+3&$-1$& 2&$-3$& 4&$-1+2-3+4=2$\\
+4& 0&$-2$& 3&$-4$&$-2+3-4=-3$\\
+5& 0& 0&$-3$& 4&$-3+4=1$\\
+6& 0& 0& 0&$-4$&$-4$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+取 $N=7$ 时没有回绕叠加，故在 $n=0,\ldots,6$ 上，线性卷积为
+\[
+ \boxed{y=x*h=[1,\ 1,\ 2,\ 2,\ -3,\ 1,\ -4]}.
+\]
+其余位置 $y(n)=0$。
+\tip{验算}{首尾两项分别是 $1\times1=1$、$4\times(-1)=-4$。再看总和，$\sum_n y(n)=(\sum_n x(n))(\sum_n h(n))=10\times0=0$，与 $1+1+2+2-3+1-4=0$ 一致。}
+
+\nextpart{四、综合题\quad 第 1 题}
+\q{采样上限与 2048 点频谱分析}{奈奎斯特频率、复乘、复加、蝶形}
+已知观测时间为 $1\,\mathrm{s}$，样点数 $N=2048=2^{11}$，采样频率 $f_s=2048\,\mathrm{Hz}$。
+下文按标准复数运算计数，包括乘以 $1$ 等可简化的乘法，不另计旋转因子的生成开销。
+
+\step{（1）求无混叠时的频率上限。}
+按基带带限信号考虑，设最高频率为 $f_m$。原频谱占据 $[-f_m,f_m]$。
+采样后相邻频谱副本中心相距 $f_s$，右侧第一个副本的左端为 $f_s-f_m$。
+两者内部不重叠，要求
+\[
+ f_m\le f_s-f_m
+ \quad\Longrightarrow\quad 2f_m\le f_s
+ \quad\Longrightarrow\quad f_m\le\frac{2048}{2}=\boxed{1024\,\mathrm{Hz}}.
+\]
+因此 $1024\,\mathrm{Hz}$ 是奈奎斯特上限。题目没有给出频谱，不能确定实际最高频率恰好达到上限。
+\tip{临界情况}{为保证任意初相的正弦分量可恢复，通常要求 $f_m<1024\,\mathrm{Hz}$。例如按 $2048\,\mathrm{Hz}$ 对 $\sin(2\pi\cdot1024t)$ 采样，会得到 $\sin(\pi n)=0$。}
+
+\vfill
+\step{（2）直接计算 DFT。}
+对一个频点 $k$，将定义展开：
+\[
+ X(k)=x(0)W_N^0+x(1)W_N^k+\cdots+x(N-1)W_N^{(N-1)k}.
+\]
+右侧有 $N$ 个乘积，将它们连加需 $N-1$ 次加法。共求 $N$ 个频点，所以
+\[
+\begin{aligned}
+ M_{\rm DFT}&=N\cdot N=2048\times2048=\boxed{4\,194\,304\text{ 次复乘}},\\
+ A_{\rm DFT}&=N(N-1)=2048\times2047=\boxed{4\,192\,256\text{ 次复加}}.
+\end{aligned}
+\]
+
+\vfill
+\step{（3）用基 2 时域抽取 FFT。}
+每次将长度减半，由 $2048=2^{11}$ 知共有 11 级。
+每级把 $2048$ 个数两两组合，所以有 $2048/2=1024$ 个蝶形。
+
+设一对输入为 $a,b$，旋转因子为 $W$。先算 $t=Wb$，再算 $a+t$ 与 $a-t$。
+两个输出共用同一个 $t$，因此每个蝶形只需 1 次复乘、2 次复加（减法计作加法）。
+\[
+\begin{aligned}
+ M_{\rm FFT}&=\frac N2\log_2 N=1024\times11=\boxed{11\,264\text{ 次复乘}},\\
+ A_{\rm FFT}&=N\log_2 N=2048\times11=\boxed{22\,528\text{ 次复加}}.
+\end{aligned}
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+算法 & 复数乘法次数 & 复数加法次数\\
+\midrule
+直接 DFT & $4\,194\,304$ & $4\,192\,256$\\
+基 2 时域抽取 FFT & $11\,264$ & $22\,528$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\tip{三个频率量}{采样频率 $f_s=2048\,\mathrm{Hz}$，奈奎斯特频率 $f_s/2=1024\,\mathrm{Hz}$，DFT 的频点间隔 $\Delta f=f_s/N=1\,\mathrm{Hz}$。三者分别描述采样速率、频带上限和频率网格。}
+
+\nextpart{四、综合题\quad 第 2 题}
+\q{差分方程与双边冲激响应}{移位性质、部分分式、收敛域}
+\step{（1）由系统函数求差分方程。}
+零初始条件下 $H(z)=Y(z)/X(z)$。代入题给的有理式并交叉相乘，
+\[
+ \frac{Y(z)}{X(z)}=\frac{1+z^{-1}}{1-3z^{-1}+2z^{-2}}
+ \quad\Longrightarrow\quad
+ (1-3z^{-1}+2z^{-2})Y(z)=(1+z^{-1})X(z).
+\]
+利用 $z^{-k}Y(z)\longleftrightarrow y(n-k)$，左边三项依次对应
+$y(n)$、$-3y(n-1)$、$2y(n-2)$，右边两项对应 $x(n)$、$x(n-1)$。所以
+\[
+ \boxed{y(n)-3y(n-1)+2y(n-2)=x(n)+x(n-1)}.
+\]
+
+\vfill
+\step{（2）先将系统函数拆成一阶项。}
+分母为 $(1-z^{-1})(1-2z^{-1})$，两个极点为 $1$ 和 $2$。设
+\[
+ H(z)=\frac{A}{1-z^{-1}}+\frac{B}{1-2z^{-1}}.
+\]
+两边同乘分母，得到 $1+z^{-1}=A(1-2z^{-1})+B(1-z^{-1})$。
+比较常数项和 $z^{-1}$ 项，
+\[
+ \begin{cases}A+B=1,\\-2A-B=1.\end{cases}
+ \quad\Longrightarrow\quad -A=2,\quad A=-2,\quad B=1-A=3.
+\]
+故 $H(z)=-2/(1-z^{-1})+3/(1-2z^{-1})$。
+
+\vfill
+\step{再由收敛域决定每项的时域方向。}
+对极点 $1$，题设要求 $|z|>1$，可以按 $z^{-1}$ 展开：
+\[
+ \frac{-2}{1-z^{-1}}=-2\sum_{n=0}^{\infty}z^{-n}
+ \quad\Longrightarrow\quad h_1(n)=-2u(n).
+\]
+对极点 $2$，题设要求 $|z|<2$。此时 $|z/2|<1$，应改用 $z$ 的正幂展开：
+\[
+ \frac{3}{1-2z^{-1}}=\frac{3z}{z-2}
+    =-3\frac{z/2}{1-z/2}=-3\sum_{k=1}^{\infty}\left(\frac z2\right)^k.
+\]
+令 $n=-k$，则 $k\ge1$ 对应 $n\le-1$，且 $(z/2)^k=2^nz^{-n}$，因此
+$h_2(n)=-3\cdot2^n u(-n-1)$。
+
+\vfill
+\step{合并两项。}
+两部分收敛域的交集正是 $1<|z|<2$，所以
+\[
+ \boxed{h(n)=-2u(n)-3\cdot2^n u(-n-1)}
+ \qquad
+ h(n)=\begin{cases}-3\cdot2^n,&n\le-1,\\-2,&n\ge0.\end{cases}
+\]
+\tip{边界验算}{取 $x(n)=\delta(n)$。在 $n=0$，左边为 $-2-3(-3/2)+2(-3/4)=1$。在 $n=1$，左边为 $-2-3(-2)+2(-3/2)=1$。两处恰好对应右边的两个单位抽样。}
+\tip{易错点}{左边序列从 $n=-1$ 向左延伸，因此要用 $u(-n-1)$。若误用 $u(-n)$，会在 $n=0$ 多出一项 $-3$。}
+
+\nextpart{四、综合题\quad 第 3 题}
+\q{脉冲响应不变法与直接 II 型结构}{模拟极点、指数映射、共用延时}
+\step{（1）分解模拟系统函数。}
+将分母因式分解，并将两项通分核对分子：
+\[
+ H_a(s)=\frac{1}{6(s+\tfrac13)(s+\tfrac12)}
+       =\frac{1}{s+\tfrac13}-\frac{1}{s+\tfrac12},
+ \qquad \frac12-\frac13=\frac16.
+\]
+按因果模拟滤波器处理，利用 $\mathcal L^{-1}\{1/(s+c)\}=\ee^{-ct}u(t)$，得到
+\[
+ h_a(t)=(\ee^{-t/3}-\ee^{-t/2})u(t).
+\]
+\step{采样并求 $Z$ 变换。}
+取 $T=1\,\mathrm{s}$，记 $a=\ee^{-1/3}\approx0.716531$，
+$b=\ee^{-1/2}\approx0.606531$。脉冲响应不变法给出
+$h(n)=T h_a(nT)=(a^n-b^n)u(n)$。两项分别求等比级数之和：
+\[
+\begin{aligned}
+ H(z)&=\sum_{n=0}^{\infty}(az^{-1})^n-\sum_{n=0}^{\infty}(bz^{-1})^n\\
+ &=\frac{1}{1-az^{-1}}-\frac{1}{1-bz^{-1}}
+   =\frac{(1-bz^{-1})-(1-az^{-1})}{(1-az^{-1})(1-bz^{-1})}\\
+ &=\frac{(a-b)z^{-1}}{1-(a+b)z^{-1}+abz^{-2}},\qquad |z|>a .
+\end{aligned}
+\]
+代入 $a-b\approx0.110001$、$a+b\approx1.323062$ 和 $ab=\ee^{-5/6}\approx0.434598$，
+\[
+ \boxed{H(z)\approx\frac{0.110001z^{-1}}{1-1.323062z^{-1}+0.434598z^{-2}}}.
+\]
+\tip{系数检查}{因为 $h(0)=1-1=0$，分子没有常数项。两极点均在单位圆内，所得因果滤波器稳定。系数在最后一步统一取近似值。}
+
+\vfill
+\step{（2）写出直接 II 型的内部状态。}
+令 $W(z)=X(z)/[1-(a+b)z^{-1}+abz^{-2}]$。
+将分母乘到等式左边，再把两个延时项移到右边，得到
+\[
+ \begin{aligned}
+ w(n)&=x(n)+(a+b)w(n-1)-ab\,w(n-2),\\
+ y(n)&=(a-b)w(n-1).
+ \end{aligned}
+\]
+两个反馈支路与输出支路共用同一条延时链。以下各乘法块使用上面定义的精确系数。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,thick,
+  gain/.style={draw=ink,fill=ink!5,minimum width=1.65cm,minimum height=7mm},
+  delay/.style={draw=ink,minimum width=1.05cm,minimum height=7mm},
+  dot/.style={circle,fill=black,inner sep=1.6pt}]
+  \node[draw,circle,minimum size=8mm,inner sep=0pt] (sum) at (0,0) {$+$};
+  \draw[->] (0,.92) node[above] {$x(n)$} -- (sum);
+  \node[delay] (d1) at (0,-1.25) {$z^{-1}$};
+  \node[dot] (w1) at (0,-2.05) {};
+  \node[delay] (d2) at (0,-2.9) {$z^{-1}$};
+  \node[dot] (w2) at (0,-3.75) {};
+  \draw[->] (sum) -- node[right] {$w(n)$} (d1);
+  \draw[->] (d1) -- (w1) -- (d2);
+  \draw[->] (d2) -- (w2) node[right] {$w(n-2)$};
+  \node[gain] (f1) at (-2.1,-2.05) {$a+b$};
+  \node[gain] (f2) at (-3.6,-3.75) {$-ab$};
+  \draw[->] (w1) -- (f1);
+  \draw[->] (f1) -- (-3.35,-2.05) -- (-3.35,-.95) -- (-.95,-.95) -- (sum.south west);
+  \draw[->] (w2) -- (f2);
+  \draw[->] (f2) -- (-5.35,-3.75) |- (sum.west);
+  \node[gain] (out) at (3.4,-2.05) {$a-b$};
+  \draw[->] (w1) -- node[above,pos=.63] {$w(n-1)$} (out);
+  \draw[->] (out) -- (5.55,-2.05) node[right] {$y(n)$};
+\end{tikzpicture}
+\end{center}
+\tip{读图方法}{从加法器出来依次延时一次、两次。第一次延时的值乘 $a-b$ 送到输出，同时乘 $a+b$ 反馈。第二次延时的值乘 $-ab$ 反馈。用单位冲激试算，可得 $y(0)=0$、$y(1)=a-b$。}
+\end{document}
