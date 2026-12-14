@@ -20,7 +20,7 @@ if [[ -z "${base_sha}" ]]; then
   exit 0
 fi
 
-changed_files="$(git diff --name-only "${base_sha}" "${head_sha}")"
+changed_files="$(git -c core.quotepath=false diff --name-only "${base_sha}" "${head_sha}")"
 
 build_all="false"
 if printf '%s\n' "${changed_files}" | grep -qE '^(common/)' ; then
