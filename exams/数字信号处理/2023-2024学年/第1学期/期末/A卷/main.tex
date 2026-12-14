@@ -16,9 +16,6 @@
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
 \newcommand{\parttitle}[2]{\par\medskip
   {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
-\newcommand{\titleline}[1]{\begin{center}
-  {\LARGE\heiti 数字信号处理\enspace #1}
-\end{center}}
 \newcommand{\pick}{（\hspace{1.4em}）}
 \newcommand{\four}[4]{\par\nobreak
   \begin{tabularx}{\linewidth}{@{}XXXX@{}}
@@ -28,10 +25,12 @@
   \begin{tabularx}{\linewidth}{@{}XX@{}}
     A.\ #1 & B.\ #2 \\ C.\ #3 & D.\ #4
   \end{tabularx}}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
-\titleline{期末试卷（A 卷）}
+\input{archive.tex}
 \parttitle{一、单选题}{10 题，每题 2 分，共 20 分}
-\begin{enumerate}[itemsep=10pt]
+\begin{enumerate}[itemsep=5pt]
   \item 已知序列 $x(n)=\cos(0.4\pi n+0.2\pi)$，则其数字频率和周期分别为\pick。
     \four{$0.2\pi$，$5$}{$0.2\pi$，$10$}{$0.4\pi$，$5$}{$0.4\pi$，$10$}
 

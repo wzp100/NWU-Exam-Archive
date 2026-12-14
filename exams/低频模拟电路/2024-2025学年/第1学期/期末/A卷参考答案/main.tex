@@ -1,0 +1,345 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183951}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 西北大学\quad 2024--2025 学年第一学期}
+\fancyhead[R]{\small\heiti 低频模拟电路\quad A 卷参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
+\newcommand{\parttitle}[2]{\par\medskip
+  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+
+\usepackage{tikz,amssymb}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{key}{HTML}{86511C}
+\newcommand{\q}[2]{\par\medskip
+  {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
+\newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
+\newcommand{\tip}[2]{\par\smallskip
+  \begingroup\small\color{tealnote}\setlength{\fboxsep}{6pt}%
+  \colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\heiti #1\enspace\songti #2}}\par\endgroup}
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
+\setlength{\parskip}{2pt}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+\q{一、1．二极管的伏安特性}{正向导通、反向截止、击穿}
+设 $u_D$ 为阳极相对阴极的电压，$i_D$ 以阳极流向阴极为正。未击穿时近似满足
+\[
+ i_D=I_S\!\left(\exp\frac{u_D}{nU_T}-1\right).
+\]
+\begin{minipage}{.56\linewidth}
+\textbf{正向偏置。}小电压下电流很小。越过通常所说的开启区后，电流随电压近似指数上升。常温硅管导通时常用 $0.7\,\mathrm V$ 作工程估算。
+
+\textbf{反向偏置。}反向电流很小，约为 $-I_S$。反向电压达到击穿电压后，反向电流的绝对值急增，需外接限流元件。
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+\draw[->] (-3.3,0)--(2.5,0) node[right]{$u_D$};
+\draw[->] (0,-1.35)--(0,2.23) node[left]{$i_D$};
+\draw[very thick,tealnote] (-2.65,-1.4) .. controls (-2.55,-.16) and (-2.42,-.13) .. (-2.1,-.13)--(-.42,-.13) .. controls (.7,-.13) and (1,.07) .. (1.45,2);
+\draw[dashed] (-2.55,-1.22)--(-2.55,0) node[above]{$-U_{\rm BR}$};
+\node at (-1.44,-.7){反向漏电};
+\node[tealnote] at (1.68,.77){正向};
+\end{tikzpicture}\\
+{\small 定性曲线，反向漏电已放大}
+\end{minipage}
+\vfill
+\q{一、2．一阶有源低通}{截止频率、幅频特性、渐近线}
+以通带增益为 $A_0$、时间常数为 $RC$ 的单极点电路为例。令 $f_c=1/(2\pi RC)$，代入 $s=\mathrm j2\pi f$，取复数的模，
+\[
+ A(s)=\frac{A_0}{1+sRC},\qquad
+ |A(\mathrm j2\pi f)|=\frac{|A_0|}{\sqrt{1+(f/f_c)^2}}.
+\]
+当 $f\ll f_c$，增益约为 $|A_0|$。当 $f=f_c$，幅值为通带的 $1/\sqrt2$，下降 $3.01\,\mathrm{dB}$。当 $f\gg f_c$，幅值约为 $|A_0|f_c/f$，频率升高十倍，幅值降至十分之一。
+\begin{center}
+\begin{tikzpicture}[x=2.35cm,y=.122cm,>=Latex,thick,font=\small]
+\draw[->] (-2.12,-24)--(-2.12,5) node[above]{$20\lg |A/A_0|\;(\mathrm{dB})$};
+\draw[->] (-2.12,-24)--(1.55,-24) node[right]{$f/f_c$};
+\foreach \x/\v in {-2/0.01,-1/0.1,0/1,1/10} \draw (\x,-24)--++(0,-.7) node[below]{$\v$};
+\foreach \y in {0,-3,-20} \draw[thin,black!35] (-2.12,\y) node[left,black]{$\y$}--(1.15,\y);
+\draw[key,dashed] (-2,0)--(0,0)--(1.15,-23);
+\draw[very thick,tealnote] plot[domain=-2:1.15,samples=90] (\x,{-10*ln(1+10^(2*\x))/ln(10)});
+\draw[dotted] (0,-24)--(0,-3.01);
+\fill[tealnote] (0,-3.01) circle(2pt);
+\node[key] at (-.98,-13){高频斜率 $-20\,\mathrm{dB/dec}$};
+\end{tikzpicture}
+\end{center}
+\tip{读图}{横轴按频率的对数等距。虚线是两段渐近线，实线在截止频率处平滑过渡。}
+
+\nextpart{一、简答题（续）}
+\q{3．集成运放的组成}{差分输入、高增益、低输出电阻}
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick,font=\small,box/.style={draw=ink,rounded corners,align=center,minimum width=2.7cm,minimum height=1.05cm}]
+\node[box] (a) at (0,0){差分输入级\\抑制共模};
+\node[box] (b) at (4.15,0){中间级\\电压放大};
+\node[box] (c) at (8.3,0){输出级\\驱动负载};
+\draw[->] (-2.3,0) node[left]{$u_+-u_-$}--(a);
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(10.6,0) node[right]{$u_o$};
+\node[box,minimum width=10.95cm,minimum height=.65cm,draw=tealnote] (bias) at (4.15,-1.65){偏置电路提供各级所需的静态电流};
+\foreach \x in {0,4.15,8.3} \draw[->,tealnote] (\x,-1.31)--(\x,-.55);
+\end{tikzpicture}
+\end{center}
+差分输入级放大两端之差，要求输入电阻高、失调小、共模抑制比高。中间级承担主要电压增益，必要时作电平移动。输出级常用互补跟随器，输出电阻低，可提供较大电流。偏置网络用恒流源或电流镜设置工作点，频率补偿则改善闭环稳定性。
+\vfill
+\q{4．乙类互补功率放大}{半周导通、推挽、交越失真}
+静态时两管都近似截止。正半周上管导通，把电流送入负载。负半周下管导通，从负载吸收电流。理想情况下每管导通 $180^\circ$，两半周在同一负载上合成完整波形。
+\begin{center}
+\begin{tikzpicture}[x=.024cm,y=1cm,>=Latex,font=\small]
+\draw[->] (-15,0)--(390,0) node[right]{$\omega t$};
+\draw[->] (0,-1.25)--(0,1.35) node[left]{$u_o$};
+\draw[dashed,gray] plot[domain=0:360,samples=121](\x,{sin(\x)});
+\draw[very thick,tealnote] plot[domain=0:180,samples=80](\x,{max(0,sin(\x)-.23)});
+\draw[very thick,key] plot[domain=180:360,samples=80](\x,{min(0,sin(\x)+.23)});
+\node[tealnote] at (90,1.23){上管};\node[key] at (270,-1.25){下管};
+\draw[->] (229,.85) node[above]{过零死区}--(180,.04);
+\end{tikzpicture}
+\end{center}
+实际硅管有导通压降，零点附近两管都不导通，产生交越失真。给两管加适当静态偏置使之微导通，可转为甲乙类工作。
+\vfill
+\q{5．单相桥式整流波形}{两管串联、全波整流、峰值反压}
+设 $u_i=U_m\sin\omega t$，负载为纯电阻，无滤波电容，二极管理想。选一只正半周导通的管，以阳极对阴极定义 $u_D$。正半周该管导通、压降为零，负半周另一对管导通，该管反偏。
+\[
+ u_o=|u_i|,\qquad u_D=\min(0,u_i).
+\]
+\begin{center}
+\begin{tikzpicture}[x=.014cm,y=.83cm,>=Latex,font=\small]
+\foreach \y/\v in {0/u_i,-2.47/u_o,-4.04/u_D}{
+ \draw[->] (-12,\y) node[left]{$\v$}--(758,\y) node[right]{$\omega t$};
+}
+\foreach \x/\v in {180/\pi,360/2\pi,540/3\pi,720/4\pi}
+ \draw[dotted,gray] (\x,1.1)--(\x,-5.16) node[below,black]{$\v$};
+\draw[ink,thick] plot[domain=0:720,samples=161](\x,{sin(\x)});
+\draw[tealnote,very thick] plot[domain=0:720,samples=161](\x,{-2.47+abs(sin(\x))});
+\draw[key,very thick] plot[domain=0:720,samples=161](\x,{-4.04+min(0,sin(\x))});
+\end{tikzpicture}
+\end{center}
+\tip{验算}{输出每半个输入周期重复一次，峰值反压为 $U_m$。若选负半周导通的管，管压波形平移半个输入周期。}
+
+\nextpart{二、固定偏置共射放大器}
+\q{从直流工作点到削波}{直流通路、微变等效、负载线}
+\step{（1）求静态工作点。}直流下耦合电容开路，发射极接地。由基极回路得 $V_{CC}=I_{BQ}R_b+U_{BE}$。先按放大区计算，再检查假设。
+\[
+\begin{aligned}
+ I_{BQ}&=\frac{12-0.7}{565\,\mathrm{k}\Omega}=20\,\mu\mathrm A,\\
+ I_{CQ}&=\beta I_{BQ}=80\times20\,\mu\mathrm A=1.60\,\mathrm{mA},\\
+ U_{CEQ}&=12-I_{CQ}R_c=12-1.60\times5=\boxed{4.00\,\mathrm V}.
+\end{aligned}
+\]
+此时 $U_C=4\,\mathrm V>U_B=0.7\,\mathrm V$，集电结反偏，放大区假设成立。
+\begin{center}
+\begin{tikzpicture}[x=.69cm,y=1.45cm,>=Latex,font=\small,thick]
+\draw[->] (0,0)--(13.2,0) node[right]{$U_{CE}/\mathrm V$};
+\draw[->] (0,0)--(0,2.98) node[above]{$I_C/\mathrm{mA}$};
+\draw[very thick,tealnote] (0,2.4) node[left]{$2.4$}--(12,0) node[below]{$12$};
+\draw[dashed] (0,1.6) node[left]{$1.6$}--(4,1.6)--(4,0) node[below]{$4$};
+\fill[key] (4,1.6) circle(2.4pt) node[above right]{$Q$};
+\fill[ink] (6,1.2) circle(2pt) node[above right]{近似中点};
+\draw[<->,key] (.2,.43)--(4,.43) node[midway,above]{$3.8$};
+\draw[<->,ink] (4,.43)--(12,.43) node[midway,above]{$8$};
+\end{tikzpicture}
+\end{center}
+\step{（2）求中频参数。}电源端交流接地，耦合电容近似短路。按题给 $r_{be}=1.2\,\mathrm{k}\Omega$，忽略晶体管输出电阻，输出未接外负载。
+\[
+ i_b=u_i/r_{be},\qquad u_o=-\beta i_b R_c,\qquad
+ A_u=-\frac{\beta R_c}{r_{be}}=-\frac{80\times5}{1.2}\approx\boxed{-333.3}.
+\]
+从输入端看，$R_b$ 与 $r_{be}$ 均接交流地。求输出电阻时令 $u_i=0$，受控源电流也为零。
+\[
+ R_i=R_b\parallel r_{be}=\frac{565\times1.2}{565+1.2}\,\mathrm{k}\Omega
+ \approx\boxed{1.197\,\mathrm{k}\Omega},\qquad R_o\simeq\boxed{5\,\mathrm{k}\Omega}.
+\]
+\vfill
+\step{（3）改变 $R_b$ 能否消除失真？}图 1(b) 上下两端都被削平。输出上升受到截止限制，下降受到饱和限制。若取 $U_{CE(\rm sat)}\approx0.2\,\mathrm V$，当前两侧余量分别约为 $12-4=8\,\mathrm V$ 与 $4-0.2=3.8\,\mathrm V$。
+增大 $R_b$ 会减小基流并提高 $U_{CEQ}$，给下侧腾出空间，却减少上侧空间。减小 $R_b$ 作用相反。
+\tip{结论}{按中频增益近似不变的教材模型，单独调整偏置无法同时消除双侧削波。应减小输入幅度或降低增益，并把工作点调到允许摆幅的中间附近。题给 $U_T$ 无需再用于重算已知的 $r_{be}$。}
+
+\nextpart{三、两级放大器的交流负反馈}
+\q{沿信号通路判断组态}{瞬时极性、电压取样、串联比较}
+中频下将 $C_1,C_2,C_3$ 看作短路，将直流电源看作交流地。$C_3$ 旁路第二级的发射极电阻。反馈电阻 $R_f$ 的右端接第二级集电极，左端接第一级发射极。
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+\node[circle,draw] (s) at (0,0) {$\Sigma$};
+\node[draw,minimum width=2.25cm,minimum height=.9cm] (a) at (2.9,0){共射 $T_1$};
+\node[draw,minimum width=2.25cm,minimum height=.9cm] (b) at (6.8,0){共射 $T_2$};
+\draw[->] (-1.75,0) node[left]{$u_i$}--node[above]{$+$}(s);
+\draw[->] (s)--node[above]{$u_{be1}$}(a);
+\draw[->] (a)--node[above]{$\downarrow$}(b);
+\draw[->] (b)--(10.1,0) node[right]{$u_o\uparrow$};
+\fill (8.9,0) circle(1.8pt);
+\node[draw=tealnote,rounded corners,minimum height=.8cm] (f) at (4.45,-1.68){$F_u=R_{e1}/(R_f+R_{e1})$};
+\draw[->,tealnote] (8.9,0)|-(f);
+\draw[->,tealnote] (f)-| (s) node[pos=.2,above]{$u_f\uparrow$} node[pos=.85,left]{$-$};
+\end{tikzpicture}
+\end{center}
+\step{（1）先看正负。}假设输入电压瞬时升高，$T_1$ 的集电极电压下降，$T_2$ 的集电极电压上升。经 $R_f$ 返回的电压使第一级发射极电位上升，抵消了输入引起的 $u_{be1}$ 增量，因此闭环是负反馈。
+
+\step{再看取样与比较。}令输出端交流短路，输出电压为零，由输出送回的反馈分量随之消失，说明取样量是电压。基极加输入、发射极接反馈，控制量是两电压之差 $u_{be1}=u_i-u_f$，属于串联比较。合起来即\textbf{电压串联负反馈}。
+\vfill
+\step{（2）求反馈系数。}求反馈网络本身的电压传输比时，按理想串联比较端开路取样，$R_f,R_{e1}$ 串联跨在输出与交流地之间。
+\begin{center}
+\begin{tikzpicture}[thick,font=\small]
+\draw (0,0) node[left]{$u_o$}--(1,0) (1,-.22) rectangle (3,.22) (3,0)--(6,0) node[right]{$u_f$};
+\node at (2,.55){$R_f$};
+\draw (4,0)--(4,-.52) (3.78,-.52) rectangle (4.22,-1.8) (4,-1.8)--(4,-2.23) (3.64,-2.23)--(4.36,-2.23);
+\fill[tealnote] (4,0) circle(2pt);
+\node[right] at (4.28,-1.16){$R_{e1}$};
+\end{tikzpicture}
+\end{center}
+\[
+ i_f=\frac{u_o}{R_f+R_{e1}},\qquad u_f=i_fR_{e1},\qquad
+ \boxed{F_u=\frac{u_f}{u_o}=\frac{R_{e1}}{R_f+R_{e1}}}.
+\]
+\step{（3）求深度负反馈增益。}记前向增益为 $A$，代入 $u_o=A(u_i-F_u u_o)$ 并移项，
+\[
+ A_{uf}=\frac{u_o}{u_i}=\frac{A}{1+AF_u}
+ \ \xrightarrow{|AF_u|\gg1}\ \frac1{F_u}=\boxed{1+\frac{R_f}{R_{e1}}}.
+\]
+\tip{验算}{两级共射各反相一次，闭环电压增益应取正号。分压电阻是第一级的 $R_{e1}$，第二级的 $R_{e2}$ 已被电容旁路。}
+
+\nextpart{四、两级运算电路}
+\q{先求中间节点，再作加权求和}{虚短、虚断、反相加法}
+\step{（1）分别判断两个运放。}两级均有输出到反相输入端的电阻反馈。假设运放理想、工作在线性区，输入电流为零。同相端经电阻接地，电阻压降为零，故两个同相端均为零电位。虚短给出两个反相端也为零电位。
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+\node[draw=ink,minimum width=2.8cm,minimum height=1cm,align=center] (a) at (0,0){$A_1$ 反相比例\\$-100/10$};
+\node[draw=ink,minimum width=2.9cm,minimum height=1cm,align=center] (b) at (6,0){$A_2$ 反相加法\\两路叠加};
+\draw[->] (-2.85,0) node[left]{$u_{I1}$}--(a);
+\draw[->] (a)--node[above]{$u_{O2}$} node[below,tealnote]{$\times(-1)$}(b);
+\draw[->] (b)--(9,0) node[right]{$u_O$};
+\draw[->,tealnote] (1.4,-1.58) node[left]{$u_{I2}$}--node[above]{$\times(-2)$}(6,-1.58)--(b);
+\end{tikzpicture}
+\end{center}
+上图沿用原卷记号 $u_{O2}$ 表示第一级输出。第二级的两路输入都到反相端，故第二级是反相加法器。
+\vfill
+\step{（2）对第一级反相端列节点电流方程。}流入该节点的两条支路电流代数和为零，
+\[
+ \frac{u_{I1}-0}{10\,\mathrm{k}\Omega}+
+ \frac{u_{O2}-0}{100\,\mathrm{k}\Omega}=0
+ \quad\Longrightarrow\quad \boxed{u_{O2}=-10u_{I1}}.
+\]
+同相端的 $9.1\,\mathrm{k}\Omega$ 约为 $10\,\mathrm{k}\Omega\parallel100\,\mathrm{k}\Omega$，用于平衡两端对地等效电阻。理想模型下它不参与增益计算。
+\vfill
+\step{（3）对第二级反相端列方程。}中间输出经 $10\,\mathrm{k}\Omega$ 输入，$u_{I2}$ 经 $5\,\mathrm{k}\Omega$ 输入，反馈电阻为 $10\,\mathrm{k}\Omega$，故
+\[
+ \frac{u_{O2}}{10\,\mathrm{k}\Omega}+
+ \frac{u_{I2}}{5\,\mathrm{k}\Omega}+
+ \frac{u_O}{10\,\mathrm{k}\Omega}=0 .
+\]
+同乘 $10\,\mathrm{k}\Omega$，移项并代入第一级结果，
+\[
+ u_O=-u_{O2}-2u_{I2}=\boxed{10u_{I1}-2u_{I2}}.
+\]
+\begin{center}
+\begin{tabular}{ccccl}
+\toprule $u_{I1}$/V & $u_{I2}$/V & $u_{O2}$/V & $u_O$/V & 核对的支路\\\midrule
+0.1&0&$-1$&1&两次反相\\
+0&0.1&0&$-0.2$&一次反相\\
+0.1&0.1&$-1$&0.8&两路叠加\\\bottomrule
+\end{tabular}
+\end{center}
+\tip{检查极性}{只让第一路输入时，总增益应为正。只让第二路输入时，总增益应为负。实际运放若已饱和，虚短条件不再适用。}
+
+\nextpart{五、双端输入、双端输出差分放大器}
+\q{差模微变等效与电压增益}{对称性、差模半电路、输出极性}
+\step{（1）分解输入。}按图 4 的正负号取 $u_{id}=u_{I1}-u_{I2}$，$u_o=u_{C1}-u_{C2}$。共模分量为 $u_{ic}=(u_{I1}+u_{I2})/2$。两管匹配，共模引起的集电极电压变化相同，取差后抵消。
+\[
+ u_{I1}=u_{ic}+\tfrac12 u_{id},\qquad
+ u_{I2}=u_{ic}-\tfrac12 u_{id}.
+\]
+只保留差模激励，两支路发射极电流的增量等大反向。尾电阻 $R_e$ 中的交流电流为零，公共发射极为交流虚地。令两电源交流接地、忽略晶体管输出电阻，得下图。
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+\foreach \s/\i/\k/\side in {-1/1/+/west,1/2/-/east}{
+ \draw (\s*4,2.15) node[above]{$\k u_{id}/2$}--(\s*4,1.65)
+    (\s*4-.19,1.65) rectangle (\s*4+.19,.58)
+    (\s*4,.58)--(\s*4,0)--(0,0);
+ \node at (\s*4.79,1.15){$r_{be}$};
+ \draw[->,tealnote] (\s*3.4,1.99)--(\s*3.4,1.32) node[midway,anchor=\side]{$i_{b\i}$};
+ \draw (\s*1.65,0)--(\s*1.65,.68) (\s*1.65,1.1) circle(.42)
+  (\s*1.65,1.52)--(\s*1.65,2.62)--(\s*1.65,2.97)
+  (\s*1.65-.2,2.97) rectangle (\s*1.65+.2,4.05)
+  (\s*1.65,4.05)--(\s*1.65,4.39) (\s*1.65-.35,4.39)--(\s*1.65+.35,4.39);
+ \draw[->] (\s*1.65,1.41)--(\s*1.65,.8);
+ \node at (\s*2.71,1.04){$\beta i_{b\i}$};
+ \node at (\s*2.31,3.5){$R_C$};
+ \fill (\s*1.65,2.35) circle(1.75pt) node[above=1pt,xshift=\s*18pt]{$u_{C\i}$};
+ \draw (\s*1.65,2.35)--(\s*.83,2.35) node[anchor=\side]{$\k$};
+}
+\node at (0,2.35){$u_o$};
+\draw (0,0)--(0,-.27) (-.38,-.27)--(.38,-.27);
+\node[below] at (0,-.3){公共发射极（交流虚地）};
+\end{tikzpicture}
+\end{center}
+\step{（2）求差模增益。}由 $i_b=u_{be}/r_{be}$，有 $i_{b1}=u_{id}/(2r_{be})$，$i_{b2}=-u_{id}/(2r_{be})$。由 $u_C=-\beta i_bR_C$，
+\[
+ u_{C1}=-\frac{\beta R_C}{2r_{be}}u_{id},\qquad
+ u_{C2}=+\frac{\beta R_C}{2r_{be}}u_{id}.
+\]
+双端输出将两个等大反向的量相减，得
+\[
+ A_d=\frac{u_{C1}-u_{C2}}{u_{id}}=-\frac{\beta R_C}{r_{be}}
+ =-\frac{40\times10}{5}=\boxed{-80}.
+\]
+\step{（3）代入直流增量。}$u_{ic}=25\,\mathrm{mV}$ 被抑制，差模量为 $30-20=10\,\mathrm{mV}$。在静态工作点附近作小信号近似，
+\[
+ \Delta u_o\simeq -80\times 10\,\mathrm{mV}=\boxed{-0.80\,\mathrm V}.
+\]
+\tip{验算}{左管基极电压较高，左管集电极电压下降约 $0.40\,\mathrm V$，右侧上升约 $0.40\,\mathrm V$。按左正右负读出，结果为负。}
+
+\nextpart{六、三角波发生器}
+\q{从门限到斜率}{同相滞回比较、反相积分、稳压限幅}
+\step{（1）辨认功能。}$A_1$ 的反相端接地，输出经 $R_4$ 限流后由双向稳压管限幅，$u_{O1}\simeq\pm8\,\mathrm V$。$R_2$ 将限幅电压送回同相端，形成正反馈，故 $A_1$ 构成同相滞回比较器。$A_2$ 的输入元件为 $R_3$，反馈元件为 $C$，构成反相积分器。
+\step{（2）求翻转门限。}比较器的同相输入端不吸收电流，故
+\[
+ \frac{u_O-u_+}{R_1}+\frac{u_{O1}-u_+}{R_2}=0,\qquad
+ u_+=\frac{R_2u_O+R_1u_{O1}}{R_1+R_2}.
+\]
+翻转时 $u_+=u_-=0$，所以 $u_O=-(R_1/R_2)u_{O1}$。因 $R_1=R_2=20\,\mathrm{k}\Omega$，高电平保持到输入降至 $-8\,\mathrm V$，低电平保持到输入升至 $+8\,\mathrm V$。
+\begin{center}
+\begin{tikzpicture}[x=.44cm,y=.19cm,>=Latex,font=\small,thick]
+\draw[->] (-13,0)--(13,0) node[right]{$u_O/\mathrm V$};
+\draw[->] (0,-10)--(0,11) node[above]{$u_{O1}/\mathrm V$};
+\draw[tealnote,very thick] (12,8)--(-8,8)--(-8,-8);
+\draw[key,very thick] (-12,-8)--(8,-8)--(8,8);
+\draw[tealnote,very thick,->] (6,8)--(3,8);
+\draw[tealnote,very thick,->] (-8,6)--(-8,2);
+\draw[key,very thick,->] (-6,-8)--(-3,-8);
+\draw[key,very thick,->] (8,-6)--(8,-2);
+\node[above left] at (0,8){$+8$};\node[below right] at (0,-8){$-8$};
+\node[below left] at (-8,0){$-8$};\node[above right] at (8,0){$+8$};
+\end{tikzpicture}
+\end{center}
+\step{（3）由积分器斜率画波形。}取 $t=0$ 为 $u_O$ 刚到上门限、$u_{O1}$ 翻到正电平的时刻。
+\[
+ R_3C=50\,\mathrm{k}\Omega\times0.01\,\mu\mathrm F=0.50\,\mathrm{ms},\qquad
+ \frac{du_O}{dt}=-\frac{u_{O1}}{R_3C}=\mp16\,\mathrm{V/ms}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.45cm,y=.125cm,font=\small,thick,>=Latex]
+\foreach \y/\v in {0/u_{O1},-24/u_O}{
+ \draw[->] (0,\y) node[left=14pt]{$\v$}--(4.37,\y) node[right]{$t/\mathrm{ms}$};
+ \foreach \a in {-8,8} \node[left] at (0,\y+\a){$\a$};
+}
+\foreach \x in {0,1,2,3,4} \draw[dashed,gray] (\x,10)--(\x,-34) node[below,black]{$\x$};
+\draw[very thick,tealnote] (0,8)-|(1,-8)-|(2,8)-|(3,-8)-|(4,8);
+\draw[very thick,key] (0,-16)--(1,-32)--(2,-16)--(3,-32)--(4,-16);
+\end{tikzpicture}
+\end{center}
+从 $+8$ 到 $-8$ 的变化量为 $16\,\mathrm V$，半周期用时 $16/16=1\,\mathrm{ms}$。故理想振荡周期约为 $2\,\mathrm{ms}$，频率约为 $500\,\mathrm{Hz}$。
+\tip{波形检查}{方波为正时三角波下降，方波为负时三角波上升。三角波电压连续，斜率在方波跳变的时刻改变符号。}
+\end{document}

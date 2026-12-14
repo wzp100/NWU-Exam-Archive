@@ -16,9 +16,6 @@
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
 \newcommand{\parttitle}[2]{\par\medskip
   {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
-\newcommand{\titleline}[1]{\begin{center}
-  {\LARGE\heiti 数字信号处理\enspace #1}
-\end{center}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,decorations.markings}
 \newcommand{\pick}{（\hspace{1.4em}）}
@@ -31,11 +28,14 @@
   \begin{tabularx}{\linewidth}{@{}XX@{}}
     A.\ #1 & B.\ #2 \\ C.\ #3 & D.\ #4
   \end{tabularx}}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
-\titleline{期末试卷（A 卷）}{\small 姓名\blank[2.1cm]\hfill 年级\blank[1.8cm]\hfill 系别\blank[2.1cm]\hfill 专业\blank[2.1cm]\hfill 学号\blank[2.5cm]\par}
+\input{archive.tex}
+{\small 姓名\blank[2.1cm]\hfill 年级\blank[1.8cm]\hfill 系别\blank[2.1cm]\hfill 专业\blank[2.1cm]\hfill 学号\blank[2.5cm]\par}
 \medskip
 \parttitle{一、单选题}{共 8 题，每题 2 分，共 16 分}
-\begin{enumerate}[itemsep=10pt]
+\begin{enumerate}[itemsep=6pt]
  \item 序列 $x(n)=10\cos\left(\dfrac{3\pi}{7}n-\dfrac{\pi}{6}\right)$ 的周期是\pick。
  \four{$6/7$}{$14$}{$6$}{$7$}
  \item 已知信号 $x_a(t)$ 的模拟角频率 $\Omega_0=10\,\mathrm{rad/s}$，对该信号的采样频率 $f_s=1\,\mathrm{kHz}$，则该信号采样后对应的数字角频率为\pick。

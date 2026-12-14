@@ -5,14 +5,11 @@
 % 调整页边距，让书写空间更宽敞
 \geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
 \usepackage{enumitem}
-
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
+\input{archive.tex}
 \begin{center}
-{\Large\bfseries 西北大学 2021—2022 学年第一学期}\\[4pt]
-{\large\bfseries 《微积分》（第一层次）期末考试试卷}\\[6pt]
-{\small 数学学院\quad 闭卷 A 卷\quad 出题日期：2021 年 12 月 15 日\quad 考试日期：2022 年 1 月 6 日}
-
-\smallskip
 \begin{tabular}{|*{6}{c|}}\hline
 题号 & \qquad 一\qquad{} & \qquad 二\qquad{} & \qquad 三\qquad{} & \qquad 四\qquad{} & \quad 总分\quad{} \\ \hline
 分数\rule[-4pt]{0pt}{17pt}&&&&&\\ \hline
@@ -21,10 +18,10 @@
 \noindent 姓名\underline{\hspace{2.6cm}}\quad 专业\underline{\hspace{3cm}}\quad 学号\underline{\hspace{3cm}}\hfill 印数 2430
 \par\smallskip
 \noindent\textbf{答题说明}\quad 请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。
-\setlist[enumerate,2]{nosep}
+\setlist[enumerate,2]{nosep,topsep=1pt}
 
 \section*{一、单项选择题（每题 4 分，共 20 分）}
-\begin{enumerate}[itemsep=1em] % 增加选项之间的间距
+\begin{enumerate}[itemsep=4pt,parsep=0pt] % 增加选项之间的间距
     \item 下列叙述不正确的是 ( \quad ).
     \begin{enumerate}[label=\Alph*.]
         \item 无穷大的倒数是无穷小

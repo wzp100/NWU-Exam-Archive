@@ -1,0 +1,57 @@
+name: 纠错
+description: 报告题干、图形、答案、出题信息或链接问题。
+title: "[纠错] "
+labels: ["correction", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "先查重，附件会公开。只提交可公开材料，请遮盖学生信息和无关签名。"
+  - type: input
+    id: course
+    attributes:
+      label: 课程名称与层次
+      description: 例如 数字信号处理、微积分（第一层次）。
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: 学年和学期
+      description: 例如 2024-2025 第1学期。未知请注明。
+    validations:
+      required: true
+  - type: input
+    id: variant
+    attributes:
+      label: 考试类型与卷别
+      description: 例如 期末 A卷、期中 B卷，未标注时不要推断。
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 位置
+      description: 提供 PDF 链接、页码与题号，注明试卷或答案。
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: 当前内容
+      description: 说明哪一步、哪条边、哪个符号或链接存在问题。
+    validations:
+      required: true
+  - type: textarea
+    id: after
+    attributes:
+      label: 建议修改及依据
+      description: 提供正确结果和推导，或已脱敏的原件局部。
+    validations:
+      required: true
+  - type: checkboxes
+    id: sharing
+    attributes:
+      label: 公开前确认
+      options:
+        - label: 材料可以公开，已去除学生信息及其他不应公开的内容。
+          required: true

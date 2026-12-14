@@ -19,6 +19,8 @@
 
 # Output PDFs from CI/local builds (keep source-controlled PDFs out)
 exams/**/main.pdf
+__pycache__/
+/tmp/pdfs/catalog/
 
 # OS / editor
 .DS_Store

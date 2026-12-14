@@ -1,0 +1,71 @@
+name: 投稿
+description: 提交已结束且可公开的往年试卷、照片或扫描件。
+title: "[投稿] "
+labels: ["submission", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "先查重，附件会公开。只提交可公开材料，请遮盖学生信息和无关签名。"
+  - type: input
+    id: course
+    attributes:
+      label: 课程名称与层次
+      description: 例如 数字信号处理、微积分（第一层次）。
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: 学年和学期
+      description: 例如 2024-2025 第1学期。未知请注明。
+    validations:
+      required: true
+  - type: input
+    id: variant
+    attributes:
+      label: 考试类型与卷别
+      description: 例如 期末 A卷、期中 B卷，未标注时不要推断。
+    validations:
+      required: true
+  - type: input
+    id: department
+    attributes:
+      label: 出题院系
+      description: 按卷面填写，缺失请填“原图未显示”。
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: 出题人
+      description: 只录入可公开的印刷署名，模糊处注明，勿猜测。
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: 出题和考试日期
+      description: 分开标注出题日期和考试日期，缺失请说明。
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: 原件与页序
+      description: 按页上传已脱敏的图片或 PDF，写明总页数和缺页情况。
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 卷面说明
+      description: 可记录开闭卷、印数、分值、模糊内容和批注来源。
+    validations:
+      required: false
+  - type: checkboxes
+    id: sharing
+    attributes:
+      label: 公开前确认
+      options:
+        - label: 材料可以公开，已去除学生信息及其他不应公开的内容。
+          required: true

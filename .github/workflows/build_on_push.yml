@@ -1,10 +1,14 @@
 name: build-changed-exams
 
 on:
+  workflow_dispatch:
   push:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -14,6 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Detect changed exam roots
         shell: bash
@@ -34,6 +39,13 @@ jobs:
           latexmk_use_xelatex: true
           args: -interaction=nonstopmode -file-line-error -halt-on-error
 
+      - name: Verify committed catalog and QR destinations
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install -r requirements.txt
+          python scripts/archive.py --check --verify --ci
+
       - name: Upload PDFs
         if: env.PDF_FILES != ''
         uses: actions/upload-artifact@v4
@@ -41,3 +53,38 @@ jobs:
           name: built-exams
           path: ${{ env.PDF_FILES }}
           if-no-files-found: error
+
+  wiki:
+    needs: build
+    if: github.repository == 'wzp100/NWU-Exam-Archive' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-exam-wiki
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Check whether this revision is still current
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish catalog, guide and page previews
+        if: steps.revision.outputs.current == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install -r requirements.txt
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python scripts/archive.py --check --verify
+          python scripts/publish.py --wiki github

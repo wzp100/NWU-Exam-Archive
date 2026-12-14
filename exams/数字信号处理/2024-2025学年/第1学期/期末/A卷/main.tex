@@ -16,9 +16,6 @@
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
 \newcommand{\parttitle}[2]{\par\medskip
   {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
-\newcommand{\titleline}[1]{\begin{center}
-  {\LARGE\heiti 数字信号处理\enspace #1}
-\end{center}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,decorations.markings}
 \newcommand{\pick}{（\hspace{1.4em}）}
@@ -31,8 +28,11 @@
   \begin{tabularx}{\linewidth}{@{}XX@{}}
     A.\ #1 & B.\ #2 \\ C.\ #3 & D.\ #4
   \end{tabularx}}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
-\titleline{期末试卷（A 卷）}{\small 姓名\blank[2.1cm]\hfill 年级\blank[1.8cm]\hfill 系别\blank[2.1cm]\hfill 专业\blank[2.1cm]\hfill 学号\blank[2.5cm]\par}
+\input{archive.tex}
+{\small 姓名\blank[2.1cm]\hfill 年级\blank[1.8cm]\hfill 系别\blank[2.1cm]\hfill 专业\blank[2.1cm]\hfill 学号\blank[2.5cm]\par}
 \medskip
 {\small\heiti 答题须知\quad 闭卷
 \begin{enumerate}[nosep]
@@ -42,7 +42,7 @@
 \end{enumerate}}
 \bigskip
 \parttitle{一、填空}{共 10 空，每空 2 分，共 20 分}
-\begin{enumerate}[itemsep=13pt]
+\begin{enumerate}[itemsep=8pt]
  \item 已知序列 $x(n)=\cos(0.125\pi n)$，则该序列的周期为\blank。
  \item 已知序列 $x(n)=-2^n u(-n-1)$，则该序列的 $Z$ 变换 $X(z)=$\blank[2.4cm]，收敛域为\blank。
  \item 若某线性时不变系统的输入为 $\delta(n)$ 时，系统零状态响应为 $R_5(n)$，则当输入为

@@ -1,0 +1,57 @@
+name: 答案
+description: 补充参考答案、解题步骤、验算或图解。
+title: "[答案] "
+labels: ["solution", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "先查重，附件会公开。只提交可公开材料，请遮盖学生信息和无关签名。"
+  - type: input
+    id: course
+    attributes:
+      label: 课程名称与层次
+      description: 例如 数字信号处理、微积分（第一层次）。
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: 学年和学期
+      description: 例如 2024-2025 第1学期。未知请注明。
+    validations:
+      required: true
+  - type: input
+    id: variant
+    attributes:
+      label: 考试类型与卷别
+      description: 例如 期末 A卷、期中 B卷，未标注时不要推断。
+    validations:
+      required: true
+  - type: input
+    id: questions
+    attributes:
+      label: 对应题号或试卷链接
+      description: 写明覆盖范围。
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: 推导和图解
+      description: 逐步写明假设、公式、图形及结论，也可上传附件。
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: 验算与来源
+      description: 提供检验过程、作者或模型署名，注明是否有原始答案。
+    validations:
+      required: true
+  - type: checkboxes
+    id: sharing
+    attributes:
+      label: 公开前确认
+      options:
+        - label: 材料可以公开，已去除学生信息及其他不应公开的内容。
+          required: true

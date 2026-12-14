@@ -1,0 +1,26 @@
+name: classify-contribution
+on:
+  pull_request_target:
+    types: [opened, reopened, edited]
+permissions:
+  issues: write
+  pull-requests: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      # 只读事件元数据。此任务禁止检出 PR、运行投稿代码或解析附件。
+      - name: Classify by title
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          case "$TITLE" in
+            '[投稿]'*) kind=submission ;;
+            '[答案]'*) kind=solution ;;
+            '[纠错]'*) kind=correction ;;
+            *) exit 0 ;;
+          esac
+          gh api "repos/$REPO/issues/$NUMBER/labels" -X POST -f "labels[]=$kind" -f "labels[]=needs-review"

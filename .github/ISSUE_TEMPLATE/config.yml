@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 阅读投稿说明
+    url: https://github.com/wzp100/NWU-Exam-Archive/wiki/Contributing
+    about: 查看命名、核对和 PR 要求。

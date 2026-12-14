@@ -16,9 +16,6 @@
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
 \newcommand{\parttitle}[2]{\par\medskip
   {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
-\newcommand{\titleline}[1]{\begin{center}
-  {\LARGE\heiti 数字信号处理\enspace #1}
-\end{center}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{tealnote}{HTML}{006459}
@@ -40,14 +37,14 @@
 \newcommand{\zeroat}[2]{\draw[ink,thick,fill=white] (#1,#2) circle[radius=2.2pt];}
 \newcommand{\figtext}[1]{\par{\small\color{ink}#1}}
 \newenvironment{diagram}{\par\smallskip\begingroup\centering\small}{\par\endgroup\smallskip}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
+\input{archive.tex}
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
-\titleline{A 卷参考答案}
-\begin{center}
-  \small 原卷：信通系\quad 出题人：杨文静\quad 出题日期：2025 年 11 月 20 日\quad 闭卷\\[2pt]
-  参考答案编写：OpenAI Codex（GPT-6）\quad 本文为非官方解答。
-\end{center}
+
+
 \parttitle{一、单选题}{答案速查与第 1--5 题解析}
 \begin{diagram}
 \renewcommand{\arraystretch}{1.15}

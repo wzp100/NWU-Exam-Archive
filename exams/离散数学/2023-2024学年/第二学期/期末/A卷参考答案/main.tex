@@ -1,0 +1,312 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183951}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 西北大学\quad 2023--2024 学年第二学期}
+\fancyhead[R]{\small\heiti 离散数学\quad A 卷参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
+\newcommand{\parttitle}[2]{\par\medskip
+  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+
+\usepackage{tikz,amssymb}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{key}{HTML}{86511C}
+\newcommand{\q}[2]{\par\medskip
+  {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
+\newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
+\newcommand{\tip}[2]{\par\smallskip
+  \begingroup\small\color{tealnote}\setlength{\fboxsep}{6pt}%
+  \colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\heiti #1\enspace\songti #2}}\par\endgroup}
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
+\setlength{\parskip}{2pt}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+\q{一、判断题}{范式、函数、代数结构、图论}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
+\toprule 题号&1&2&3&4&5&6&7&8&9&10\\
+\midrule 判断&错&对&对&对&错&对&错&对&对&对\\\bottomrule
+\end{tabular*}
+\end{center}
+\step{1．范式的命名。}基本积是若干文字的合取，多个基本积用“或”连接得到析取范式。基本和用“与”连接才得到合取范式。原句两个名称互换了。
+
+\step{2．存在量词与析取。}左边为真时，至少一项有见证元 $x_0$，这个元素也满足 $A(x_0)\vee B(x_0)$。反过来，从右边取到的见证元至少满足其中一个谓词，故左边为真。
+
+\step{3．集合的对称差。}按集合代数中 $+$ 表示对称差的约定，若元素属于恰好一个集合，和的指示函数为 $1$。两种括号次序均给出
+\[
+  \mathbf 1_{A+B+C}(x)=(\mathbf 1_A(x)+\mathbf 1_B(x)+\mathbf 1_C(x))\bmod 2.
+\]
+因此均选中恰属一个或三个集合的元素，满足结合律。
+
+\step{4．复合映射的满射性。}设 $f:X\to Y,\ g:Y\to Z$。任取 $z\in Z$，由 $g\circ f$ 满射可取 $x$ 使 $g(f(x))=z$。令 $y=f(x)\in Y$，即得 $g(y)=z$。
+
+\step{5．零元与幺元。}取正整数集上的通常加法。若有吸收元 $z$，则 $z+1=z$，矛盾。这个例子还没有加法幺元，因为 $0$ 不属于正整数集。
+
+\step{6．积代数。}直积上逐分量运算。若两分量运算分别为 $\ast,\circ$，则
+\[
+ ((a,b)(c,d))(e,f)=((a\ast c)\ast e,(b\circ d)\circ f)
+ =(a\ast(c\ast e),b\circ(d\circ f))=(a,b)((c,d)(e,f)).
+\]
+闭合性也逐分量成立，故直积仍为半群。
+
+\step{7．子环的零元。}设子环加法单位元为 $e$，则 $e+e=e$。在母环两边加上 $-e$ 得 $e=0$。这里用的是加法逆元。
+
+\step{8．平凡图。}一个顶点且没有边，恰为平凡图 $K_1$。
+
+\step{9．哈密顿回路。}将 $K_4$ 四点命名为 $a,b,c,d$，完全性保证 $a-b-c-d-a$ 的每条边都存在。它经过每个顶点一次再回到起点。
+
+\step{10．路径术语。}按本卷采用的术语，基本路径没有重复顶点，简单路径没有重复边。前者一定满足后者。例如 $a-b-c-a-d$ 未重复边，却两次经过 $a$。
+\tip{术语约定}{不同教材对“简单路径”的译法有差别。作答时先写明是否允许重复顶点、重复边，避免只用名称判断。}
+
+\nextpart{二、命题逻辑与三、谓词推理}
+\q{二、求两种主范式}{蕴含消去、极小项、极大项}
+\step{先化简。}设原式为 $F$。把 $P\to S$ 改写为 $\neg P\vee S$，得到
+\[
+ F=(\neg P\vee(Q\wedge R))\wedge(P\vee R).
+\]
+当 $P=0$ 时第一项为真，故 $F=R$。当 $P=1$ 时第二项为真，故 $F=Q\wedge R$。按 $P,Q,R$ 从高位到低位编号，逐行列出结果。
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{c ccc cc c}
+\toprule 编号 & $P$ & $Q$ & $R$ & $P\to (Q\wedge R)$ & $\neg P\to R$ & $F$\\\midrule
+0&0&0&0&1&0&0\\
+1&0&0&1&1&1&\textcolor{tealnote}{1}\\
+2&0&1&0&1&0&0\\
+3&0&1&1&1&1&\textcolor{tealnote}{1}\\
+4&1&0&0&0&1&0\\
+5&1&0&1&0&1&0\\
+6&1&1&0&0&1&0\\
+7&1&1&1&1&1&\textcolor{tealnote}{1}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{从真行写主析取范式。}极小项仅在本行取真。行中为 $0$ 的变量写否定，为 $1$ 的写原变量。
+\[
+ F=\bigvee m(1,3,7)=(\neg P\wedge\neg Q\wedge R)\vee
+ (\neg P\wedge Q\wedge R)\vee(P\wedge Q\wedge R).
+\]
+\step{从假行写主合取范式。}极大项仅在本行取假，故正负号规则反过来。
+\[
+\begin{aligned}
+ F=\bigwedge M(0,2,4,5,6)
+ &=(P\vee Q\vee R)\wedge(P\vee\neg Q\vee R)\\
+ &\quad\wedge(\neg P\vee Q\vee R)\wedge(\neg P\vee Q\vee\neg R)\\
+ &\quad\wedge(\neg P\vee\neg Q\vee R).
+\end{aligned}
+\]
+\tip{验算}{两组编号无交集，合起来正好是 $0$ 到 $7$。例如 $101$ 这一行，只有第 5 号极大项 $\neg P\vee Q\vee\neg R$ 取假。}
+\vfill
+\q{三、所有牛都吃草}{全称实例化、存在见证、假言推理}
+取论域为所有个体，$C(x)$ 表示牛，$A(x)$ 表示动物，$G(x)$ 表示吃草。要证明
+\[
+ \forall x(C(x)\to G(x)),\quad \exists x(A(x)\wedge C(x))
+ \ \vdash\ \exists x(A(x)\wedge G(x)).
+\]
+由第二个前提取一个新的见证元 $c$，拆开合取得 $A(c)$ 与 $C(c)$。对第一个前提代入同一个 $c$，得到 $C(c)\to G(c)$。由 $C(c)$ 推出 $G(c)$，再与 $A(c)$ 合并，最后作存在推广，结论成立。
+\tip{量词}{只能对已知的这头牛作推理。前提无法推出所有动物都吃草。}
+
+\nextpart{四、模 4 同余关系}
+\q{按余数分组}{等价关系、关系矩阵、商集}
+定义 $xRy\Longleftrightarrow 4\mid(x-y)$。只要证明以下三条性质，就能把有序对按等价类整块列出。
+\begin{enumerate}
+\item 自反性。对每个 $x$，$x-x=4\cdot0$，故 $xRx$。
+\item 对称性。若 $x-y=4k$，则 $y-x=4(-k)$，所以 $yRx$。
+\item 传递性。若 $x-y=4k$ 且 $y-z=4l$，则 $x-z=4(k+l)$，所以 $xRz$。
+\end{enumerate}
+\step{每个元素的等价类。}在 $X$ 内把除以 4 余数相同的数放在一起。
+\[
+\begin{aligned}
+ [4]&=\{4\}=C_0, & [1]=[5]=[9]&=\{1,5,9\}=C_1,\\
+ [3]=[7]&=\{3,7\}=C_3, & [2]=[6]=[10]=[14]&=\{2,6,10,14\}=C_2 .
+\end{aligned}
+\]
+因此 $X/R=\{C_0,C_1,C_2,C_3\}$，共四类。
+\step{关系矩阵。}行、列均按原卷顺序。同行列对应元素余数相同时填 $1$，其余填 $0$。
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|cccccccccc}
+ &1&2&3&4&5&6&7&9&10&14\\\hline
+1&1&0&0&0&1&0&0&1&0&0\\
+2&0&1&0&0&0&1&0&0&1&1\\
+3&0&0&1&0&0&0&1&0&0&0\\
+4&0&0&0&1&0&0&0&0&0&0\\
+5&1&0&0&0&1&0&0&1&0&0\\
+6&0&1&0&0&0&1&0&0&1&1\\
+7&0&0&1&0&0&0&1&0&0&0\\
+9&1&0&0&0&1&0&0&1&0&0\\
+10&0&1&0&0&0&1&0&0&1&1\\
+14&0&1&0&0&0&1&0&0&1&1
+\end{array}
+\]
+\step{关系图。}每个顶点有自环，同一类中任意两个不同顶点以双向箭头连接，类间没有边。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,v/.style={circle,draw=tealnote,minimum size=7mm,inner sep=0pt},thick]
+\foreach \i/\x/\y/\a in {4/0/0/90,1/3/1/90,5/2/-1/190,9/4/-1/350,2/6/1/135,6/8/1/45,10/8/-1/315,14/6/-1/225,3/10.3/0/90,7/12.5/0/90}{
+ \node[v] (p\i) at (\x,\y) {$\i$};
+ \draw[->,tealnote] (p\i) edge[out=\a+28,in=\a-28,looseness=5] (p\i);
+}
+\foreach \i/\j in {1/5,1/9,5/9,2/6,2/10,2/14,6/10,6/14,10/14,3/7}
+  \draw[<->] (p\i)--(p\j);
+\foreach \i/\x in {0/0,1/3,2/7,3/11.4} \node[ink] at (\x,-1.95){$C_\i$};
+\end{tikzpicture}
+\end{center}
+\tip{三种表示的交叉检查}{一共有 $1^2+3^2+4^2+2^2=30$ 个有序对。图中 10 个自环和 10 条双向连线，正好贡献 $10+2\times10=30$ 个矩阵中的 $1$。}
+
+\nextpart{五、偏序与六、满同态}
+\q{五、从哈斯图恢复关系}{自反、传递、上下界}
+\begin{minipage}{.65\linewidth}
+约定下方元素小于上方元素。沿边向上走一步，得到覆盖关系
+\[
+ D=\{(b,d),(b,e),(c,d),(c,e),(d,f),(e,f),(g,h)\}.
+\]
+再走两步，$b,c$ 都能到达 $f$。两条对角线中间没有顶点，右侧的链也与左侧分开。记 $\Delta_A=\{(x,x):x\in A\}$。
+\end{minipage}\hfill
+\begin{minipage}{.31\linewidth}\centering
+\begin{tikzpicture}[thick]
+\foreach \v/\x/\y/\a in {b/0/0/left,c/2/0/right,d/0/1.25/left,e/2/1.25/right,f/1/2.5/above,g/3.4/0/right,h/3.4/2.5/right}
+  \coordinate[label=\a:$\v$] (\v) at (\x,\y);
+\draw (b)--(d)--(f)--(e)--(b) (c)--(e) (c)--(d) (g)--(h);
+\foreach \v in {b,c,d,e,f,g,h} \fill (\v) circle(2pt);
+\foreach \v in {c,d,e} \draw[very thick,tealnote] (\v) circle(4pt);
+\end{tikzpicture}\\
+{\small\color{tealnote}圈出 $W$ 中的三个元素}
+\end{minipage}
+\[
+\begin{aligned}
+ R&=\Delta_A\cup D\cup\{(b,f),(c,f)\},\\
+ s(R)&=R\cup R^{-1}=R\cup D^{-1}\cup\{(f,b),(f,c)\}.
+\end{aligned}
+\]
+这里 $D^{-1}$ 是将上述七对的前后位置互换。$R$ 有 $7+7+2=16$ 对，闭包只需为九个非自反对补反向，共 $25$ 对。
+
+\step{在 $W=\{c,d,e\}$ 内比较。}有 $c<d,c<e$，但 $d,e$ 不可比。故最小元和唯一极小元都是 $c$，极大元有 $d,e$ 两个，最大元不存在。回到全集，能同时压住 $d,e$ 的只有 $f$，故 $\sup W=f$。
+\tip{极大与最大}{极大元只要求没有更大的集合内元素。最大元还要能与集合里每个元素比较。最小上界可以在子集之外。}
+
+\vfill
+\q{六、自然数加法映到正负一的乘法}{奇偶性、保运算、满射}
+按原卷给定集合 $X=\{1,-1\}$，将乘法理解为通常整数乘法。对任意自然数 $n$，公式 $f(n)=(-1)^n$ 在偶数时为 $1$，奇数时为 $-1$，正好与题设一致。
+\[
+ f(m+n)=(-1)^{m+n}=(-1)^m(-1)^n=f(m)f(n).
+\]
+因此 $f$ 保持运算。又 $f(1)=-1,\ f(2)=1$，值域等于 $X$，所以它是满同态。
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick]
+\foreach \y/\s/\v in {.72/{2,\ 4,\ 6,\ldots}/1,-.72/{1,\ 3,\ 5,\ldots}/-1}{
+ \node[draw=ink,rounded corners,minimum width=4cm] (a) at (0,\y){$\s$};
+ \node[draw=tealnote,circle,minimum size=9mm] (b) at (6,\y){$\v$};
+ \draw[->,tealnote] (a)--node[above]{$f$}(b);
+}
+\end{tikzpicture}
+\end{center}
+\tip{检查}{若自然数包含 $0$，再把 $0$ 放在偶数那一行，证明不变。$1$ 与 $3$ 的像相同，所以映射并非单射。}
+
+\nextpart{七、格不等式与八、完全图的子图}
+\q{七、从下界推出不等式}{交、联、最大下界}
+把 $x\ast y$ 看成两者的最大下界，把 $x\oplus y$ 看成最小上界。令
+\[
+  t=b\ast c,\qquad u=a\oplus t,\qquad p=a\oplus b,\quad q=a\oplus c.
+\]
+因为 $t\le b$ 且 $b\le p$，所以 $t\le p$。同时 $a\le p$，于是 $p$ 是 $a,t$ 的共同上界，最小上界 $u$ 满足 $u\le p$。同理，由 $t\le c\le q$ 和 $a\le q$，得到 $u\le q$。
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+\node[draw=ink,rounded corners] (s) at (0,0){$t=b\ast c$};
+\foreach \v/\w/\y in {b/p/.65,c/q/-.65}{
+ \node (\w) at (4,\y) {$t\le \v,\quad a,\v\le \w$};
+ \node (u\w) at (7,\y){$u\le \w$};
+ \draw[->] (s)--(\w); \draw[->] (\w)--(u\w);
+}
+\node[draw=tealnote,rounded corners] (out) at (10,0){$u\le p\ast q$};
+\draw[->,tealnote] (up)--(out); \draw[->,tealnote] (uq)--(out);
+\end{tikzpicture}
+\end{center}
+$u$ 是 $p,q$ 的一个下界，故不超过最大下界 $p\ast q$。代回即得
+\[
+ \boxed{a\oplus(b\ast c)\le (a\oplus b)\ast(a\oplus c)} .
+\]
+\tip{易错点}{一般格未必满足分配律。这里仅用了交与联的定义，不能直接把不等号写成等号。}
+\vfill
+\q{八、从 $K_5$ 选边}{平面嵌入、二分划分、割点}
+$K_5$ 含任意两点间的边，所以只需给出各子图选用的边，并验证要求。下图从左到右分别对应三问。
+\begin{center}
+\begin{tikzpicture}[thick,v/.style={circle,draw=ink,fill=white,inner sep=1.7pt,minimum size=6mm,font=\small}]
+\foreach \v/\x/\y in {a/0/1.4,b/-1.35/-1,c/1.35/-1,d/0/-.2}
+ \node[v] (\v) at (\x,\y){$\v$};
+\draw (a)--(b)--(c)--(a)--(d)--(b) (d)--(c);
+\node[tealnote] at (0,-1.85){平面画法 $K_4$};
+\begin{scope}[xshift=5.3cm]
+\foreach \v/\x/\y in {a/-1/.9,b/-1/-.9,c/1/1.15,d/1/0,e/1/-1.15}
+ \node[v] (\v) at (\x,\y){$\v$};
+\foreach \i in {a,b} \foreach \j in {c,d,e} \draw[tealnote] (\i)--(\j);
+\node[tealnote] at (0,-1.85){二分图 $K_{2,3}$};
+\end{scope}
+\begin{scope}[xshift=10.65cm]
+\foreach \v/\x/\y in {a/0/0,b/-1.48/1,c/-1.48/-1,d/1.48/1,e/1.48/-1}
+ \node[v] (\v) at (\x,\y){$\v$};
+\draw (a)--(b)--(c)--(a); \draw[tealnote] (a)--(d)--(e)--(a);
+\node[tealnote] at (0,-1.85){共用割点 $a$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\step{（1）可平面图。}选 $a,b,c,d$ 间全部六条边。画三角形 $abc$，把 $d$ 放在内部连向三角形的三个顶点，边没有交叉。
+\step{（2）二分图。}分成 $\{a,b\}$ 与 $\{c,d,e\}$，保留全部六条跨组边，删去同组边。每条边两端分属两组。
+\step{（3）欧拉且非哈密顿。}保留全部五点，只取三角形 $abc$ 与 $ade$ 的边。各点度数为 $4,2,2,2,2$，图连通，欧拉回路可取 $a-b-c-a-d-e-a$。删除 $a$ 后图分成两块。若有哈密顿回路，删去 $a$ 后余下顶点仍由一条路径相连，矛盾。
+
+\nextpart{九、最小与最大生成树}
+\q{按权排序并逐边判环}{Kruskal 算法、连通分量、树的边数}
+给原图上、左、右、中、下方内点、底点分别记作 $T,L,R,M,N,B$。边上的数字表示权值。两个内点 $M,N$ 之间没有直接连线。图有六个顶点，任一生成树都恰有五条边。
+
+\newcommand{\treefig}[2]{%
+\begin{tikzpicture}[x=.94cm,y=.95cm,thick,font=\small]
+\foreach \v/\x/\y in {T/0/2,L/-2.4/0,R/2.4/0,M/0/0,N/0/-1.48,B/0/-3}
+ \coordinate (\v) at (\x,\y);
+\foreach \i/\j/\w in {T/L/1,T/R/2,R/B/3,B/L/4,L/N/5,N/R/6,M/R/7,L/M/8,T/M/9,N/B/10}{
+ \draw[black!35,dashed] (\i)--(\j);
+}
+\foreach \i/\j in {#1} \draw[tealnote,line width=1.65pt] (\i)--(\j);
+\foreach \i/\j/\w in {T/L/1,T/R/2,R/B/3,B/L/4,L/N/5,N/R/6,M/R/7,L/M/8,T/M/9,N/B/10}
+ \path (\i)--node[midway,fill=white,inner sep=1.5pt]{\w}(\j);
+\foreach \v in {T,L,R,M,N,B}
+ \node[circle,fill=white,draw=ink,inner sep=1pt,minimum size=6mm] at (\v){$\v$};
+\node[ink] at (0,-3.88){#2};
+\end{tikzpicture}}
+\begin{center}
+\treefig{T/L,T/R,R/B,L/N,M/R}{最小生成树}\qquad\qquad
+\treefig{N/B,T/M,L/M,M/R,N/R}{最大生成树}\\
+{\small\color{tealnote}实线为选中的边，虚线为未选的边。}
+\end{center}
+\step{（1）最小生成树。}从小到大检查每条边。若两端已在同一连通分量内，加入它就会成环，应跳过。
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{clll}
+\toprule 权值 & 边 & 决策 & 依据\\\midrule
+1,2,3 & $TL,TR,RB$ & 依次选入 & 形成路径 $L-T-R-B$\\
+4 & $BL$ & 跳过 & 已存在 $B-R-T-L$\\
+5 & $LN$ & 选入 & 接入新顶点 $N$\\
+6 & $NR$ & 跳过 & 已存在 $N-L-T-R$\\
+7 & $MR$ & 选入 & 接入最后一个顶点 $M$\\\bottomrule
+\end{tabular}
+\end{center}
+五条边连接全部六点，得到 $W_{\min}=1+2+3+5+7=\boxed{18}$。
+\vfill
+\step{（2）最大生成树。}改为按权值从大到小选，仍然跳过成环边。先选 $NB$，得到分量 $\{N,B\}$。再选 $TM,LM,MR$，组成以 $M$ 为中心的分量 $\{T,M,L,R\}$。权为 6 的 $NR$ 将两个分量合并，恰好五条边。
+\[
+ W_{\max}=10+9+8+7+6=\boxed{40}.
+\]
+\tip{独立验算}{任取五条边，权值和至多是最大的五个权之和 40。右图确实用这五条边构成了树，所以达到上界。最小树则不能只取最小五个数，因为前四条边会闭合成环。}
+\end{document}

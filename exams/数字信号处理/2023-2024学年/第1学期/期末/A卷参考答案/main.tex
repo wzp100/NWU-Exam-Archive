@@ -16,9 +16,6 @@
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
 \newcommand{\parttitle}[2]{\par\medskip
   {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
-\newcommand{\titleline}[1]{\begin{center}
-  {\LARGE\heiti 数字信号处理\enspace #1}
-\end{center}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \definecolor{tealnote}{HTML}{006459}
@@ -33,12 +30,15 @@
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
 \setlength{\parskip}{2pt}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
-\titleline{A 卷参考答案}
-\begin{center}
-  \small 编写：OpenAI Codex（GPT-6）\quad 本文为非官方解答，题号与转录试卷一致。
-\end{center}
-\parttitle{一、单选题}{第 1--5 题解析}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\topsep}{3pt}
+\renewenvironment{center}{\par\smallskip\begingroup\centering}{\par\endgroup\smallskip}
+\parttitle{一、单选题}{第 1--3 题解析}
 \begin{center}
   \renewcommand{\arraystretch}{1.15}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
@@ -55,6 +55,18 @@ $0.4\pi$，故 $\omega_0=0.4\pi$ 弧度/样点，常数 $0.2\pi$ 是初相位。
 
 经过 $N$ 个样点后，相位须增加整圈，即 $0.4\pi N=2\pi m$。约去 $0.4\pi$ 得 $N=5m$。
 取最小正整数 $m=1$，得基本周期 $\boxed{N_0=5}$。
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.94cm,font=\small,>=Latex]
+\draw[->] (-.6,0)--(10.85,0) node[right]{$n$};
+\foreach \n in {0,...,10}{
+ \pgfmathsetmacro{\h}{cos(72*\n+36)}
+ \ifnum\n<5 \def\col{ink}\else\def\col{tealnote}\fi
+ \draw[thick,\col] (\n,0)--(\n,\h) node[fill,circle,inner sep=1.65pt]{};
+ \node at (\n,-1.35){$\n$};
+}
+\foreach \n in {0,5} \draw[<->,key] (\n,1.33)--node[fill=white]{$N=5$}(\n+5,1.33);
+\end{tikzpicture}
+\end{center}
 \tip{周期判据}{若 $\omega_0/(2\pi)=p/q$ 是最简分数，则复指数序列每过 $q$ 个样点转过 $p$ 圈。}
 
 \vfill
@@ -62,10 +74,22 @@ $0.4\pi$，故 $\omega_0=0.4\pi$ 弧度/样点，常数 $0.2\pi$ 是初相位。
 将 $n$ 固定，让 $m$ 遍历所有整数。只有 $n-m+2=0$ 时 $\delta(n-m+2)=1$，
 解得 $m=n+2$。其余项全为零，因此
 $\sum_{m=-\infty}^{\infty}x(m)\delta(n-m+2)=\boxed{x(n+2)}$。
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,font=\small,>=Latex]
+\draw[->] (-2.6,0)--(3.25,0) node[right]{$m$};
+\foreach \m in {-2,-1,0,1,2,3}{
+ \fill (\m,0) circle(1.35pt);
+ \node[below] at (\m,0){$n\ifnum\m>0 +\fi\ifnum\m=0 \else\m\fi$};
+}
+\draw[tealnote,very thick] (2,0)--(2,.83) node[circle,fill,inner sep=2pt]{};
+\node[tealnote,left] at (1.84,.68){只有此处权重为 1};
+\end{tikzpicture}
+\end{center}
 \tip{符号检查}{令 $n=0$，$\delta(2-m)$ 只留下 $x(2)$，由此可排除 $x(n-2)$。}
 
 \vfill
 \q{3．A\quad 因果且稳定}{单位抽样响应、绝对可和}
+\begin{minipage}{.58\linewidth}
 按线性时不变系统判断。对 $n<0$，$u(n)=0$，所以 $h(n)=0$，系统因果。
 再对响应的绝对值求和，公比 $0.3<1$，故
 \[
@@ -73,8 +97,20 @@ $\sum_{m=-\infty}^{\infty}x(m)\delta(n-m+2)=\boxed{x(n+2)}$。
     =\frac{1}{1-0.3}=\frac{10}{7}<\infty .
 \]
 对任意满足 $|x(n)|\le M$ 的输入，$|y(n)|\le 10M/7$，因此系统满足有界输入有界输出稳定性。
-
-\vfill
+\end{minipage}\hfill
+\begin{minipage}{.41\linewidth}\centering
+\begin{tikzpicture}[x=.68cm,y=1.28cm,>=Latex,font=\small]
+\draw[->] (-2.5,0)--(6.3,0) node[right]{$n$};
+\foreach \n/\h in {-2/0,-1/0,0/1,1/.3,2/.09,3/.027,4/.0081,5/.00243}{
+ \draw[tealnote,thick] (\n,0)--(\n,\h) node[fill,circle,inner sep=1.5pt]{};
+ \node[below] at (\n,0){$\n$};
+}
+\node[above] at (0,1){$1$};\node[above] at (1,.3){$0.3$};
+\node[above] at (2,.09){$0.09$};
+\node[ink] at (3.7,1.17){公比 $0.3$};
+\end{tikzpicture}
+\end{minipage}
+\nextpart{一、单选题\quad 第 4--7 题解析}
 \q{4．D\quad 双边序列}{收敛域、环形区域}
 \begin{minipage}[c]{.74\linewidth}
 右边无限长序列要求 $|z|$ 足够大，左边无限长序列要求 $|z|$ 足够小。这里同时要求
@@ -99,7 +135,7 @@ $|z|>3$ 和 $|z|<5$，即两侧都有限制，故序列为双边序列。有限�
 再把输入延迟 $n_0$ 个样点，得到 $x(n-n_0)+5$。原输出延迟后也为
 $y(n-n_0)=x(n-n_0)+5$。两者对任意 $n_0$ 相等，故系统时不变。
 
-\nextpart{一、单选题\quad 第 6--10 题解析}
+\vfill
 \q{6．C\quad 离散非周期信号的频谱}{时域采样、频谱周期性}
 对通常讨论的绝对可和序列，DTFT 是连续函数。将频率增加 $2\pi$，
 由于 $n$ 为整数，$\ee^{-\jj 2\pi n}=1$，于是
@@ -108,6 +144,14 @@ $y(n-n_0)=x(n-n_0)+5$。两者对任意 $n_0$ 相等，故系统时不变。
  = X(\ee^{\jj\omega}).
 \]
 因此 C 符合题意。按常见信号分类，A 的频谱通常非周期，B 和 D 的频谱均为离散谱线。
+\begin{center}
+\small
+\begin{tabular}{lcc}
+\toprule & 时间非周期 & 时间周期\\\midrule
+连续时间 & 非周期连续谱 & 非周期离散谱\\
+离散时间 & \textcolor{tealnote}{周期连续谱（C）} & 周期离散谱\\\bottomrule
+\end{tabular}
+\end{center}
 \tip{判断顺序}{时域离散意味着频谱周期延拓，时域周期意味着频域出现离散谱线。两个条件可同时成立。}
 
 \vfill
@@ -123,9 +167,35 @@ $y(n-n_0)=x(n-n_0)+5$。两者对任意 $n_0$ 相等，故系统时不变。
 所以尾部的 $[5\ 2]$ 整体移到开头，其余元素顺序不变，结果为 $\boxed{[5\ 2\ 1\ 3\ 0]}$。
 
 \vfill
+\begin{center}
+\begin{tikzpicture}[>=Latex,x=1.72cm,font=\small]
+\foreach \n/\a/\b in {0/1/5,1/3/2,2/0/1,3/5/3,4/2/0}{
+ \node[draw=ink,minimum width=1cm] (a\n) at (\n,0){$\a$};
+ \node[draw=tealnote,minimum width=1cm] (b\n) at (\n,-1.78){$\b$};
+}
+\node[left] at (-.5,0){原序列}; \node[left] at (-.5,-1.78){移位后};
+\foreach \i/\j in {0/2,1/3,2/4} \draw[->,tealnote,thick] (a\i.south)--(b\j.north);
+\foreach \i/\j in {3/0,4/1} \draw[->,key,thick,preaction={draw=white,line width=3pt}] (a\i.south)--(b\j.north);
+\node[key] at (5.32,-.95){棕色箭头回绕};
+\end{tikzpicture}
+\end{center}
+\nextpart{一、单选题\quad 第 8--10 题解析}
 \q{8．D\quad DFT 的两个离散自变量}{时间索引、频率索引}
 由 $X(k)=\sum_{n=0}^{N-1}x(n)\ee^{-\jj 2\pi kn/N}$ 可见，$n$ 与 $k$ 都只取整数
 $0,1,\ldots,N-1$。前者是时间样点，后者对应 $\omega_k=2\pi k/N$，故时域、频域均离散。
+\begin{center}
+\begin{tikzpicture}[x=1.24cm,y=1cm,font=\small,>=Latex]
+\draw[->] (-.5,0)--(8.85,0) node[right]{$\omega$};
+\draw[ink,thick] plot[domain=0:8,samples=100](\x,{sqrt(1.25+cos(45*\x))});
+\foreach \k in {0,...,7}{
+ \draw[tealnote,thick] (\k,0)--(\k,{sqrt(1.25+cos(45*\k))}) node[circle,fill,inner sep=1.9pt]{};
+ \node[below] at (\k,0){$\k$};
+}
+\node[below] at (8,0){$2\pi$};
+\node[left] at (-.45,-.25){$k$};
+\end{tikzpicture}\\
+{\small\color{tealnote}例：$x=[1,0.5]$ 补至 8 点。曲线是 $|1+0.5\ee^{-\jj\omega}|$，圆点为 8 个 DFT 幅值。}
+\end{center}
 \tip{易混概念}{DTFT 中 $\omega$ 可连续变化。DFT 在一个周期内只取 $N$ 个等间隔频点。}
 
 \vfill
@@ -138,6 +208,17 @@ $0,1,\ldots,N-1$。前者是时间样点，后者对应 $\omega_k=2\pi k/N$，�
  =\frac{2}{T}\frac{2\jj\sin(\omega/2)}{2\cos(\omega/2)}
  \quad\Longrightarrow\quad \boxed{\Omega=\frac{2}{T}\tan\frac{\omega}{2}}.
 \]
+\begin{center}
+\begin{tikzpicture}[x=2.75cm,y=.36cm,font=\small,>=Latex]
+\draw[->] (0,0)--(3.41,0) node[right]{$\omega$};
+\draw[->] (0,0)--(0,8.35) node[left]{$\Omega T$};
+\draw[key,dashed] (0,0)--(3.14,3.14) node[right]{$\Omega T=\omega$};
+\draw[tealnote,very thick] plot[domain=0:2.65,samples=80] (\x,{2*tan(deg(\x/2))});
+\draw[dotted] (1.5708,0) node[below]{$\pi/2$}--(1.5708,2)--(0,2) node[left]{$2$};
+\draw[dashed] (3.1416,0) node[below]{$\pi$}--(3.1416,8);
+\node[tealnote] at (1.37,6.5){高频偏离直线};
+\end{tikzpicture}
+\end{center}
 \tip{近似范围}{只有当 $|\omega|$ 很小时，$\tan(\omega/2)\approx\omega/2$，此时才有 $\omega\approx\Omega T$。}
 
 \vfill
@@ -148,6 +229,16 @@ $0,1,\ldots,N-1$。前者是时间样点，后者对应 $\omega_k=2\pi k/N$，�
  h(n)(-1)^n\big[1+\sigma(-1)^{N-1}\big].
 \]
 II 型偶对称且 $N$ 偶，括号为 $1-1=0$。III 型奇对称且 $N$ 奇，括号也为零，中间抽头由奇对称性必为零。故 II、III 型在 $\pi$ 处必有零点，均不能设计高通。
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule 类型 & 对称性 & 长度 & 强制零点 & 可否通过 $\pi$\\\midrule
+I & 偶对称 & 奇 & 无 & 可\\
+II & 偶对称 & 偶 & $\pi$ & 不可\\
+III & 奇对称 & 奇 & $0,\pi$ & 不可\\
+IV & 奇对称 & 偶 & $0$ & 可\\\bottomrule
+\end{tabular}
+\end{center}
 \tip{端点速记}{I 型无强制端点零点。II 型在 $\pi$ 为零。III 型在 $0,\pi$ 都为零。IV 型只在 $0$ 强制为零。}
 
 \nextpart{二、简答题\quad 信号与变换}
@@ -167,6 +258,30 @@ II 型偶对称且 $N$ 偶，括号为 $1-1=0$。III 型奇对称且 $N$ 奇，�
 \end{center}
 例如，采样得到 $1.237\,\mathrm V$，若量化间隔为 $0.01\,\mathrm V$，按最近等级取值便得到
 $1.24\,\mathrm V$。编码再将这个等级用码字表示。
+\begin{center}
+\begin{tikzpicture}[x=.54cm,y=1.24cm,font=\small,>=Latex]
+\foreach \o/\name in {0/模拟信号,9/时域离散信号,18/数字信号}{
+ \begin{scope}[shift={(\o,0)}]
+ \draw[->] (-.4,0)--(7.25,0);
+ \draw[->] (0,0)--(0,1.38);
+ \node[ink] at (3.45,-.42){\name};
+ \ifnum\o=0
+   \draw[ink,very thick] plot[domain=0:6.7,samples=90] (\x,{.67+.45*sin(57*\x)});
+ \else
+   \ifnum\o=18
+    \foreach \y in {.25,.5,.75,1,1.25} \draw[gray!55,dotted] (0,\y)--(6.8,\y);
+   \fi
+   \foreach \x in {0,...,6}{
+    \pgfmathsetmacro{\v}{.67+.45*sin(57*\x)}
+    \ifnum\o=18 \pgfmathsetmacro{\v}{round(4*\v)/4}\fi
+    \draw[tealnote,thick] (\x,0)--(\x,\v) node[fill,circle,inner sep=1.7pt]{};
+   }
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}\\
+{\small\color{tealnote}从左到右先每隔 $T$ 取一个样值，再把幅值舍入到间隔为 $0.25$ 的等级。}
+\end{center}
 \tip{概念关系}{采样限制取值时刻，量化限制幅值等级。数字信号一定是时域离散信号，反之未必成立。}
 
 \vfill
@@ -188,9 +303,27 @@ $X(\ee^{\jj\omega})=\sum_n x(n)\ee^{-\jj\omega n}$，这就是 DTFT。
  X_N(k)=X(\ee^{\jj\omega_k})=\sum_{n=0}^{N-1}x(n)\ee^{-\jj 2\pi kn/N},
  \qquad k=0,\ldots,N-1 .
 \]
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,thick,x=1cm,y=.78cm]
+\node[draw=ink,rounded corners,minimum width=2.4cm,minimum height=.88cm] (z) at (0,0){$X(z)$};
+\node[draw=tealnote,rounded corners,minimum width=2.4cm,minimum height=.88cm] (f) at (5.3,0){$X(\ee^{\jj\omega})$};
+\node[draw=ink,rounded corners,minimum width=2.4cm,minimum height=.88cm] (d) at (10.6,0){$X_N(k)$};
+\draw[->] (z)--node[above]{$z=\ee^{\jj\omega}$} node[below]{沿单位圆}(f);
+\draw[->] (f)--node[above]{$\omega_k=2\pi k/N$} node[below]{等距取样}(d);
+\foreach \x in {0,10.6}{
+ \draw[thin,gray] (\x-1.57,-2.54)--(\x+1.57,-2.54) (\x,-4.11)--(\x,-.97);
+ \draw[tealnote] (\x,-2.54) ellipse (1.04 and 1.33);
+}
+\draw[tealnote,->] (1.04,-2.54) arc(0:78:1.04 and 1.33);
+\foreach \k in {0,...,7} \fill[ink] (10.6,-2.54) ++(45*\k:1.04 and 1.33) circle(2.4pt);
+\node at (5.3,-2.23){右图取 $N=8$，相邻两点};
+\node at (5.3,-2.98){相差 $2\pi/8=\pi/4$。};
+\end{tikzpicture}
+\end{center}
 \tip{适用条件}{对无限长序列截取 $N$ 点做 DFT，得到的是截取后序列的 DTFT 样值。截断通常会改变原序列的频谱。}
 
 \vfill
+\nextpart{二、简答题\quad 第 3 题}
 \q{3．基 2 时间抽取与频率抽取}{DIT、DIF、蝶形、倒位序}
 设 $N=2^m$，$W_N=\ee^{-\jj 2\pi/N}$。两种算法都把一个 $N$ 点 DFT 递归分成两个
 $N/2$ 点 DFT，共 $m$ 级，每级 $N/2$ 个蝶形，运算量均为 $O(N\log_2N)$。
@@ -202,6 +335,70 @@ $N/2$ 点 DFT，共 $m$ 级，每级 $N/2$ 个蝶形，运算量均为 $O(N\log_
 \step{频率抽取（DIF）。}
 将 $x(r)$ 和 $x(r+N/2)$ 配对。先求和与差，和送入上支路，差乘
 $W_N^r$ 后送入下支路。两支路分别做 $N/2$ 点 DFT，得到 $X(2k)$ 和 $X(2k+1)$。
+\begin{center}
+\begin{tikzpicture}[>=Latex,thick,font=\small]
+\foreach \o/\mode in {0/DIT,7.8/DIF}{
+\begin{scope}[xshift=\o cm]
+\node[ink] at (2,1.35){\mode};
+\foreach \y/\sign in {.7/+, -.7/-}{
+ \node[circle,draw,minimum size=6mm,inner sep=1pt] (s\sign) at (2.55,\y){$\sign$};
+}
+\draw[->] (-.75,.7) node[left]{$a$}--(s+);
+\draw[->] (1,.7)--(s-.north west);
+\ifdim\o pt=0pt
+ \draw[->,tealnote] (-.75,-.7) node[left]{$b$}--node[draw,fill=white,pos=.23]{$W$}(s-);
+ \draw[->] (s+)--(3.4,.7) node[right]{$a+Wb$};
+ \draw[->] (s-)--(3.4,-.7) node[right]{$a-Wb$};
+\else
+ \draw[->,tealnote] (-.75,-.7) node[left]{$b$}--(s-);
+ \draw[->] (s+)--(3.92,.7) node[right]{$a+b$};
+ \draw[->] (s-)--node[draw,fill=white,inner sep=1pt,pos=.4]{$W$}(4.2,-.7) node[right]{$W(a-b)$};
+\fi
+\draw[->,tealnote,preaction={draw=white,line width=3pt}] (1,-.7)--(s+.south west);
+\fill (1,.7) circle(1.5pt); \fill[tealnote] (1,-.7) circle(1.5pt);
+\end{scope}
+}
+\end{tikzpicture}\\
+{\small\color{tealnote}两图的减法器都用上路减下路。左图先乘再加减，右图先加减再乘。}
+\end{center}
+\vfill
+\step{把两种算法用于同一个例子。}取计算题的 $x=[1,3,5,7]$，$W_4=-\jj$。按时间抽取，先对 $[1,5]$ 和 $[3,7]$ 作两点 DFT，得 $E=[6,-4]$、$O=[10,-4]$。再把 $O(1)$ 乘以 $-\jj$，得到 $4\jj$。
+\begin{center}
+\begin{tikzpicture}[x=1.13cm,y=.98cm,thick,>=Latex,font=\small,pt/.style={circle,fill,inner sep=1.45pt}]
+
+ \foreach \i/\m/\v in {0/0/E(0),1/2/E(1),2/1/O(0),3/3/O(1)}{
+   \node[pt,label=left:{$x(\m)$}] (a\i) at (0,-\i) {};
+   \node[pt] (b\i) at (3.3,-\i) {};
+   \node[pt] (c\i) at (5,-\i) {};
+   \node[pt,label=right:{$X(\i)$}] (d\i) at (9,-\i) {};
+   \draw[->] (a\i)--(b\i);
+   \draw[->] (b\i)--node[fill=white,inner sep=1pt] {$\v$} (c\i);
+ }
+ \foreach \i/\k in {0/1,2/3}{
+   \draw[->,tealnote] (a\k)--(b\i);
+   \draw[->,tealnote] (a\i)--(b\k);
+   \node[below,key] at (.8,-\k) {$-1$};
+ }
+ \foreach \i/\k/\w/\v in {0/2/1/-1,1/3/{-\jj}/{+\jj}}{
+   \draw[->] (c\i)--(d\i);
+   \draw[->] (c\k)--node[pos=.77,below,key] {$\v$} (d\k);
+   \draw[->,tealnote] (c\i)--(d\k);
+   \draw[->,tealnote] (c\k)--(d\i);
+   \ifnum\k=3 \node[tealnote,fill=white,inner sep=1pt] at (5.7,-2.48) {$-\jj$};\fi
+ }
+ \node[ink] at (1.65,.6) {第一级};
+ \node[ink] at (7,.6) {第二级};
+\end{tikzpicture}\\
+{\small\color{tealnote}4 点 DIT。未标的支路系数为 1，在黑点把各路输入相加，交叉处不相连。}
+\end{center}
+将结果按 $k=0,1,2,3$ 排列，得到 $[16,-4+4\jj,-4,-4-4\jj]$。
+
+\step{换用频率抽取验算。}配对 $[1,5]$ 和 $[3,7]$。上路为两组和 $[6,10]$，下路为差乘旋转因子 $[-4,(-4)(-\jj)]=[-4,4\jj]$。分别计算两点 DFT，
+\[
+ [X(0),X(2)]=[16,-4],\qquad [X(1),X(3)]=[-4+4\jj,-4-4\jj].
+\]
+恢复自然顺序后，两种结果完全相同。
+\vfill
 \tip{常见原位实现}{DIT 用倒位序输入、自然序输出，DIF 用自然序输入、倒位序输出。例如 $N=8$ 时，索引 $3=(011)_2$ 的倒位序是 $(110)_2=6$。}
 
 \nextpart{二、简答题\quad 数字滤波器}
@@ -338,6 +535,19 @@ $0\le m\le 3$ 且 $0\le n-m\le 3$。两个不等式相加给出 $0\le n\le6$，
 \[
  x_7=[1,2,3,4,0,0,0],\qquad h_7=[1,-1,1,-1,0,0,0].
 \]
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.85cm,font=\small,>=Latex]
+\foreach \n/\v in {0/1,1/1,2/2,3/2,4/-3,5/1,6/-4}
+ \node[draw=ink,minimum width=9mm] (a\n) at (\n,0){$\v$};
+\foreach \n/\v in {0/-2,1/2,2/-2,3/2}{
+ \node[draw=tealnote,minimum width=9mm] (b\n) at (\n,-1.67){$\v$};
+ \draw[->] (a\n)--(b\n);
+}
+\foreach \n/\m in {4/0,5/1,6/2} \draw[->,thick,key] (a\n.south)--(b\m.north east);
+\node[left] at (-.55,0){线性卷积};
+\node[left] at (-.55,-1.67){折为 4 点};
+\end{tikzpicture}
+\end{center}
 \tip{为什么至少补到 7 点}{循环卷积会把下标相差 $N$ 的线性卷积样值相加。若只做 4 点循环卷积，下标 4 的值会回绕到下标 0，导致首项从 $1$ 变成 $1+(-3)=-2$。}
 \vfill
 
@@ -357,7 +567,7 @@ $0\le m\le 3$ 且 $0\le n-m\le 3$。两个不等式相加给出 $0\le n\le6$，
 \step{第四步，逐行求和。}
 表中间四列是上述四项各自的贡献，每一列均为 $h_7$ 的循环右移与倍乘。
 \begin{center}
-\renewcommand{\arraystretch}{1.45}
+\small\renewcommand{\arraystretch}{1.09}
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}cccccl@{}}
 \toprule
 $n$ & $h_7(n)$ & $2h_7([n-1]_7)$ & $3h_7([n-2]_7)$ & $4h_7([n-3]_7)$ & $y_7(n)$\\
