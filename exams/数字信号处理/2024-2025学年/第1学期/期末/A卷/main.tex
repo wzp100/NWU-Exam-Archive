@@ -1,0 +1,128 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183951}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 西北大学\quad 2024--2025 学年第一学期期末考试}
+\fancyhead[R]{\small\heiti 数字信号处理\quad A 卷}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
+\newcommand{\parttitle}[2]{\par\medskip
+  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+\newcommand{\titleline}[1]{\begin{center}
+  {\LARGE\heiti 数字信号处理\enspace #1}
+\end{center}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\pick}{（\hspace{1.4em}）}
+\newcommand{\blank}[1][2cm]{\underline{\makebox[#1]{}}}
+\newcommand{\four}[4]{\par\nobreak
+  \begin{tabularx}{\linewidth}{@{}XXXX@{}}
+    A.\ #1 & B.\ #2 & C.\ #3 & D.\ #4
+  \end{tabularx}}
+\newcommand{\two}[4]{\par\nobreak
+  \begin{tabularx}{\linewidth}{@{}XX@{}}
+    A.\ #1 & B.\ #2 \\ C.\ #3 & D.\ #4
+  \end{tabularx}}
+\begin{document}
+\titleline{期末试卷（A 卷）}{\small 姓名\blank[2.1cm]\hfill 年级\blank[1.8cm]\hfill 系别\blank[2.1cm]\hfill 专业\blank[2.1cm]\hfill 学号\blank[2.5cm]\par}
+\medskip
+{\small\heiti 答题须知\quad 闭卷
+\begin{enumerate}[nosep]
+ \item 所有试题答案均需在答题纸上作答，否则无效！
+ \item 试卷及答题纸上均需正确填写姓名、学号和班级专业等个人信息。
+ \item 交卷时将试题纸在外，答题纸在内，对折后提交至监考老师处，不得私自留存。
+\end{enumerate}}
+\bigskip
+\parttitle{一、填空}{共 10 空，每空 2 分，共 20 分}
+\begin{enumerate}[itemsep=13pt]
+ \item 已知序列 $x(n)=\cos(0.125\pi n)$，则该序列的周期为\blank。
+ \item 已知序列 $x(n)=-2^n u(-n-1)$，则该序列的 $Z$ 变换 $X(z)=$\blank[2.4cm]，收敛域为\blank。
+ \item 若某线性时不变系统的输入为 $\delta(n)$ 时，系统零状态响应为 $R_5(n)$，则当输入为
+ $u(n)-u(n-1)$ 时，该系统的零状态响应为\blank。
+ \item 已知序列 $x(n)=\{1,4,0,3\}$，$n\in[0,3]$，则进行圆周（循环）左移 1 位后的序列为\blank[3cm]。
+ \item 用基 2 时域抽取 FFT 算法计算 2048 点 DFT，需要\blank 次复数乘法，\blank 次复数加法。
+ \item 在双线性变换法中，模拟角频率 $\Omega$ 和数字角频率 $\omega$ 的关系是\blank[4cm]，假设 $T$ 为采样周期。
+ \item 第二类线性相位 FIR 滤波器，其单位脉冲响应 $h(n)$ 需满足\blank[4cm]条件，当其长度 $N$ 为奇数时，能设计\blank[3cm]经典类型的数字滤波器［选填：低通、高通、带通、带阻］。
+\end{enumerate}
+\vfill
+\parttitle{二、简答题}{共 4 题，每题 6 分，共 24 分}
+\begin{enumerate}[itemsep=14pt]
+ \item 简述时域离散系统因果性与稳定性的定义、时域判定和频域判定方法。
+ \item 简述利用 DFT 计算线性卷积的主要流程，并说明线性卷积与圆周（循环）卷积相等的条件。
+ \item 简要绘制基 2 时域抽取法 FFT 计算 4 点 DFT 的蝶形运算流程图，并简述 FFT 中原位运算的概念。
+ \item 简述窗函数法设计线性相位 FIR 数字滤波器的步骤和关键要点。
+\end{enumerate}
+\vfill
+\newpage
+\parttitle{三、计算题}{共 3 题，每题 8 分，共 24 分}
+\begin{enumerate}[itemsep=8pt]
+ \item 判断下列系统是否为线性时不变系统，并说明理由。（假定 $x(n)$ 为实序列）\par
+ （1）$y(n)=nx(n)$；\qquad （2）$y(n)=2^{x(n)}$。
+ \item 已知 $x(n)$ 为一个 10 点有限长序列，$x(n)=\{2,3,1,4,-3,-1,1,1,0,6\}$，$n\in[0,9]$，其 10 点 DFT 记为 $X(k)$，在不计算 DFT 具体值的情况下确定下列表达式的值。\par
+ （1）$X(0)$；\quad（2）$X(5)$；\quad（3）$\displaystyle\sum_{k=0}^{9}X(k)$；\quad
+ （4）$\displaystyle\sum_{k=0}^{9}\mathrm e^{-j2\pi k/5}X(k)$。
+ \item 设 LTI 系统的单位脉冲响应 $h(n)=\{1,3,3,1\}$，$n\in[0,3]$，若输入序列
+ $h(n)=\{1,1,1,2\}$，$n\in[0,3]$，求 4 点和 8 点圆周（循环）卷积。
+\end{enumerate}
+\vfill
+\parttitle{四、综合题}{共 3 题，每题 10 分，共 30 分}
+\begin{enumerate}[itemsep=9pt]
+ \item 已知序列 $x(n)=\{0,1+j4,-2+j3,4-j2,-5-j6,-j2,3\}$，$n\in[-3,3]$，试求
+ \begin{enumerate}
+   \item 序列 $x(n)$ 的共轭对称部分 $x_e(n)$ 和共轭反对称部分 $x_o(n)$；
+   \item 如果序列 $x(n)$ 的傅里叶变换为 $X(\mathrm e^{j\omega})$，则用 $X(\mathrm e^{j\omega})$ 表示的 $x_e(n)$ 和 $x_o(n)$ 的傅里叶变换分别是什么？
+ \end{enumerate}
+ \item 已知某 FIR 系统的网络结构图如下图所示。
+\begin{center}
+\begin{tikzpicture}[x=1.14cm,y=1cm,thick,>=Latex,
+ mid/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\arrow{Latex}}}}]
+ \fill (-1.65,0) circle(2pt) node[above right] {$x(n)$};
+ \draw[mid] (-1.65,0)--(0,0);
+ \foreach \i in {0,2}{
+  \draw[mid] (\i,0)--node[above] {$z^{-1}$} (\i+2,0);
+  \draw[mid] (\i+2,-1.28)--node[above] {$z^{-1}$} (\i,-1.28);
+ }
+ \draw[mid] (4,0)--node[right] {$z^{-1}$} (4,-1.28);
+ \foreach \i/\c in {0/-1,2/-3,4/-6}{
+  \draw[mid] (\i,0)--(\i-.75,-.64);
+  \draw[mid] (\i,-1.28)--(\i-.75,-.64);
+  \draw[mid] (\i-.75,-.64)--node[pos=.77,right] {$\c$} (\i-.75,-2.26);
+  \draw[mid] (\i-.75,-2.26)--(\i+.65,-2.26);
+ }
+ \draw (.65,-2.26)--(1.25,-2.26) (2.65,-2.26)--(3.25,-2.26);
+ \fill (4.65,-2.26) circle(2pt) node[right] {$y(n)$};
+\end{tikzpicture}
+\end{center}
+ \begin{enumerate}
+  \item 写出该系统的差分方程和系统的单位脉冲响应 $h(n)$；
+  \item 写出该系统的系统函数、相位函数及 $\omega=\pi$ 时的幅度值。
+ \end{enumerate}
+ \item 已知某系统的传输函数为 $\displaystyle H_a(s)=\frac{1}{2s^2+3s+1}$，设 $T=2\,\mathrm{s}$。
+    \begin{enumerate}
+      \item 用脉冲响应不变法将 $H_a(s)$ 转换为数字滤波器系统函数 $H(z)$；
+      \item 用直接 II 型网络结构画出 $H(z)$ 的网络结构图。
+    \end{enumerate}
+\end{enumerate}
+\smallskip
+{\small\heiti 参考数值\quad $\mathrm e^{-1}\approx0.368$，$\mathrm e^{-2}\approx0.135$，$\mathrm e^{-3}\approx0.050$，
+$\mathrm e^{-4}\approx0.018$，$\mathrm e^{-5}\approx0.007$。}
+\vfill
+{\footnotesize\color{ink}\hrule\smallskip 转录注：计算题第 3 题原文将两个序列均记为 $h(n)$，详解将输入记为 $x(n)$。四部分分值按原卷合计为 98 分。}
+\par\medskip
+{\small\centering\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}|c|c|c|c|c|c|c|c|}
+ \hline
+ 出题院系 & 信通系 & 出题人 & 王宾、杨文静 & 出题日期 & 2024 年 11 月 24 日 & 卷别 & A 卷 \\
+ \hline
+ 考试形式 & 闭卷 & 印数 & & 审批人 & & 总分 & \\
+ \hline
+\end{tabular*}\par}
+\end{document}

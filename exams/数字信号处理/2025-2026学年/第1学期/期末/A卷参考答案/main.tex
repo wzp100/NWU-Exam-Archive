@@ -1,0 +1,636 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183951}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 西北大学\quad 2025--2026 学年第一学期期末考试}
+\fancyhead[R]{\small\heiti 数字信号处理\quad A 卷参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\setlength{\parindent}{0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
+\newcommand{\parttitle}[2]{\par\medskip
+  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+\newcommand{\titleline}[1]{\begin{center}
+  {\LARGE\heiti 数字信号处理\enspace #1}
+\end{center}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{key}{HTML}{86511C}
+\newcommand{\q}[2]{\par\medskip
+  {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
+\newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
+\newcommand{\tip}[2]{\par\smallskip
+  \begingroup\small\color{tealnote}\setlength{\fboxsep}{6pt}%
+  \colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\heiti #1\enspace\songti #2}}\par\endgroup}
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
+\setlength{\parskip}{2pt}
+\tikzset{>=Latex,axis/.style={->,thin,ink!80},sig/.style={very thick,tealnote},
+ pt/.style={circle,fill=ink,inner sep=1.5pt},block/.style={draw=ink,fill=ink!5,minimum height=6.5mm,minimum width=1.05cm},
+ add/.style={draw=ink,circle,inner sep=1pt,minimum size=6.5mm}}
+\newcommand{\pole}[2]{\draw[key,very thick] (#1-.065,#2-.065)--(#1+.065,#2+.065) (#1-.065,#2+.065)--(#1+.065,#2-.065);}
+\newcommand{\zeroat}[2]{\draw[ink,thick,fill=white] (#1,#2) circle[radius=2.2pt];}
+\newcommand{\figtext}[1]{\par{\small\color{ink}#1}}
+\newenvironment{diagram}{\par\smallskip\begingroup\centering\small}{\par\endgroup\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\titleline{A 卷参考答案}
+\begin{center}
+  \small 原卷：信通系\quad 出题人：杨文静\quad 出题日期：2025 年 11 月 20 日\quad 闭卷\\[2pt]
+  参考答案编写：OpenAI Codex（GPT-6）\quad 本文为非官方解答。
+\end{center}
+\parttitle{一、单选题}{答案速查与第 1--5 题解析}
+\begin{diagram}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{8}{c}@{}}
+\toprule
+题号 & 1&2&3&4&5&6&7&8\\ \midrule
+答案 & B&A&D&D&B&D&B&D\\ \bottomrule
+\end{tabular*}
+\end{diagram}
+\q{1．B\quad 基本周期为 14}{最简分数、相位增量}
+振幅 10 和初相 $-\pi/6$ 不影响周期。若 $N$ 个样点后相位增加 $2\pi m$，则
+$\tfrac{3\pi}{7}N=2\pi m$，即 $3N=14m$。3 与 14 互素，最小正整数解是 $m=3$、$\boxed{N=14}$。
+\tip{排除 7}{相隔 7 点相位增加 $3\pi$，余弦值变号。再过 7 点才恢复原值。}
+\vfill
+\q{2．A\quad 数字角频率为 0.01}{单位换算、采样周期}
+$f_s=1\,\mathrm{kHz}=1000\,\mathrm{Hz}$，故 $T=1/f_s=0.001\,\mathrm{s}$。
+将 $t=nT$ 代入 $\cos(\Omega_0t)$ 得 $\cos(\Omega_0Tn)$，所以
+$\omega_0=\Omega_0T=10\times0.001=\boxed{0.01\,\mathrm{rad}/\text{样点}}$。
+\tip{检查单位}{题目给出的是弧度每秒。若给的是 $f_0$ 赫兹，才需要先用 $\Omega_0=2\pi f_0$ 转换。}
+\vfill
+\q{3．D\quad 双边序列}{环形收敛域、左右边分量}
+\begin{minipage}{.63\linewidth}
+分母给出两个极点 $0.5$ 和 $-1$，分别位于半径 $0.5$ 和 1 的圆上。
+收敛域 $0.5<|z|<1$ 位于两圆之间。
+
+内极点对应 $|z|>0.5$ 的右边分量，外极点对应 $|z|<1$ 的左边分量。
+两个分量都存在，合起来就是双边序列。
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[scale=1.57]
+ \fill[tealnote!16,even odd rule] (0,0) circle(1) (0,0) circle(.5);
+ \draw[tealnote,dashed] (0,0) circle(1) (0,0) circle(.5);
+ \draw[axis] (-1.32,0)--(1.34,0) node[right] {$\Re z$};
+ \draw[axis] (0,-1.14)--(0,1.24) node[above] {$\Im z$};
+ \pole{-1}{0}\pole{.5}{0}\zeroat{0}{0}
+ \node[below left] at (-1,0) {$-1$}; \node[below right] at (.5,0) {$0.5$};
+\end{tikzpicture}
+\end{minipage}
+\vfill
+\q{4．D\quad 频率采样型}{直接型、级联型、并联型}
+由差分方程直接连接延时、乘法与加法单元，得到直接型。将系统函数分解为低阶因式的乘积，得到级联型。拆成若干分式之和，得到并联型。频率采样型在本题的教材分类中属于 FIR 的典型结构。
+\vfill
+\q{5．B\quad 循环左移两点}{下标加 2、模 4 运算}
+令 $y(n)=x((n+2)\bmod4)$，依次读出下标 $2,3,0,1$，故 $y=\boxed{\{6,2,1,5\}}$。
+\begin{diagram}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+ \foreach \i/\v/\u in {0/1/6,1/5/2,2/6/1,3/2/5}{
+  \node[block] (a\i) at (\i,0) {$\v$};
+  \node[block] (b\i) at (\i,-1.5) {$\u$};
+ }
+ \node[left] at (-.55,0) {原序列};
+ \node[left] at (-.55,-1.5) {移位后};
+ \foreach \i/\k in {2/0,3/1} \draw[->,sig] (a\i.south)--(b\k.north);
+ \draw[->,key,thick] (a0.south) -- (b2.north);
+ \draw[->,key,thick] (a1.south) -- (b3.north);
+ \node[right,key] at (3.5,-.75) {棕色箭头表示回绕};
+\end{tikzpicture}
+\end{diagram}
+\begingroup
+\setlength{\parskip}{0pt}
+\nextpart{一、单选题\quad 第 6--8 题}
+\q{6．D\quad 12 次复数乘法}{基 2 FFT、共享乘积}
+$8=2^3$，共 3 级，每级 $8/2=4$ 个蝶形。每个蝶形先算 $t=Wb$，再算 $a+t$、$a-t$。
+按标准计数，复乘次数为 $4\times3=\boxed{12}$，复加次数为 $2\times12=24$。
+\vfill
+\q{7．B\quad 频率按采样周期缩放}{指数映射、频谱混叠}
+模拟分量 $\ee^{\jj\Omega t}$ 在 $t=nT$ 处的样值为 $\ee^{\jj(\Omega T)n}$，故
+$\boxed{\omega=\Omega T}$（模 $2\pi$）。若 $\Omega$ 增加 $2\pi/T$，数字角频率多出 $2\pi$，
+样值完全相同。这说明脉冲响应不变法可能发生频谱混叠。
+\tip{对照选项 C}{双线性变换的关系才是 $\Omega=(2/T)\tan(\omega/2)$，它将整条模拟频率轴映入一个数字频率周期。}
+\vfill
+\q{8．D\quad 反对称且长度为偶数}{线性相位、高通、端点响应}
+\step{先明确题中的分类。}
+第一类对称，第二类反对称，后者满足
+$\boxed{h(n)=-h(N-1-n)}$。
+\begin{diagram}
+\begin{tikzpicture}[x=.68cm,y=.33cm]
+ \foreach \u/\txt in {0/{奇数长度},7.2/{偶数长度}}{
+  \begin{scope}[xshift=\u cm]
+  \draw[axis] (-.6,0)--(5.9,0) node[right] {$n$};
+  \node at (2.5,3.1) {\txt};
+  \end{scope}
+ }
+ \foreach \n/\v in {0/1,1/2,2/0,3/-2,4/-1} \draw[sig] (\n,0)--(\n,\v) node[pt]{};
+ \draw[dashed,key] (2,-2.5)--(2,2.25);
+ \begin{scope}[xshift=7.2cm]
+ \foreach \n/\v in {0/1,1/2,2/1,3/-1,4/-2,5/-1} \draw[sig] (\n,0)--(\n,\v) node[pt]{};
+ \draw[dashed,key] (2.5,-2.5)--(2.5,2.25);
+ \end{scope}
+\end{tikzpicture}
+\figtext{左图中心抽头为零，右图的对称轴位于两个抽头之间。}
+\end{diagram}
+\step{再看两个端点。}
+在 $\omega=0$ 处，成对系数直接相消，所以 $H(1)=0$。
+在 $\omega=\pi$ 处，$\ee^{-\jj\pi n}=(-1)^n$，每一对的贡献为
+\[
+ h(n)(-1)^n+h(N-1-n)(-1)^{N-1-n}
+ =h(n)(-1)^n[1-(-1)^{N-1}].
+\]
+当 $N$ 为奇数，方括号为零，两端都必须为零。若 $N$ 为偶数，方括号等于 2，$\pi$ 处就可以非零。
+高通要求直流被抑制、$\pi$ 附近通过。故选 D，即常用四型分类中的 IV 型。
+\vfill
+\q{二、简答题 1．用收敛域判定系统性质}{因果、稳定、单位圆}
+\step{因果性。}
+因果系统在时刻 $n$ 的输出只依赖当前和过去的输入。对 LTI 系统，
+$y(n)=\sum_k h(k)x(n-k)$，若 $k<0$ 就会用到未来输入，故因果当且仅当 $h(k)=0$（$k<0$）。
+有理 $H(z)$ 约分后，因果系统的收敛域在最外极点之外且包含无穷远点。
+\step{稳定性。}
+任意有界输入均产生有界输出，称为 BIBO 稳定。对 LTI 系统，其充要条件是
+$\sum_k|h(k)|<\infty$。若 $|x(n)|\le M$，则 $|y(n)|\le M\sum_k|h(k)|$。
+单位圆上 $|z^{-k}|=1$，故稳定等价于收敛域包含单位圆。
+\begin{diagram}
+\begin{tikzpicture}[scale=.92]
+ \foreach \x/\r/\lab in {0/.55/{因果且稳定},5/1.28/{因果但不稳定},10/.55/{双边且稳定}}{
+  \begin{scope}[shift={(\x,0)}]
+   \ifnum\x=10
+    \fill[even odd rule,tealnote!15] (0,0) circle(1.35) (0,0) circle(.55);
+    \draw[tealnote,dashed] (0,0) circle(1.35); \pole{-1.35}{0}
+   \else
+    \fill[even odd rule,tealnote!15] (-1.65,-1.52) rectangle(1.65,1.52) (0,0) circle(\r);
+   \fi
+   \draw[tealnote,dashed] (0,0) circle(\r);
+   \draw[axis] (-1.68,0)--(1.7,0);
+   \draw[axis] (0,-1.52)--(0,1.55);
+   \draw[ink,thick] (0,0) circle(1);
+   \pole{\r}{0}
+   \node at (0,-1.9) {\lab};
+  \end{scope}
+ }
+\end{tikzpicture}
+\figtext{浅绿色为收敛域，虚线为边界，深蓝圆是单位圆，$\times$ 表示极点。}
+\end{diagram}
+\tip{判题顺序}{对因果有理系统，稳定等价于约分后全部极点都在单位圆内。}
+\endgroup
+\nextpart{二、简答题\quad 卷积与 FFT}
+\q{2．线性卷积与循环卷积}{序列长度、补零、回绕}
+\step{从下标看区别。}
+设 $x,h$ 分别从下标 0 开始，有效长度为 $L,M$。线性卷积时，序列在区间外取零。
+做 $N$ 点循环卷积时，把两者补零至 $N$ 点，下标按模 $N$ 回绕。记 $[r]_N=r\bmod N$，则
+\[
+ y(n)=\sum_m x(m)h(n-m),\qquad
+ y_N(n)=\sum_{m=0}^{N-1}x_N(m)h_N([n-m]_N).
+\]
+\step{从长度看条件。}
+线性卷积最后一个可能非零的下标是 $(L-1)+(M-1)$，所以通常取 $N\ge L+M-1$。
+若点数不足，$y_N(n)=\sum_{\ell}y(n+\ell N)$，尾部会折回前面。
+\begin{diagram}
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+ \foreach \n/\v in {0/1,1/3,2/5,3/3}{
+  \node[block] (t\n) at (\n,0) {$\v$};}
+ \foreach \n/\v in {0/4,1/3,2/5}{
+  \node[block] (b\n) at (\n,-1.25) {$\v$};
+  \draw[->,sig] (t\n)--(b\n);
+ }
+ \draw[->,thick,key] (t3.south) -- (3,-2) -| (b0.south);
+ \node[left] at (-.6,0) {线性卷积};
+ \node[left] at (-.6,-1.25) {3 点循环卷积};
+ \node[right,align=left] at (4,-.5) {$[1,2,3]*[1,1]$\\末项 3 加回首项 1};
+\end{tikzpicture}
+\end{diagram}
+\step{用 DFT 实现。}
+选足够长的 $N$，将两序列从末尾补零，分别做 $N$ 点 DFT，逐频点相乘
+$Y(k)=X(k)H(k)$，再做 $N$ 点 IDFT，保留前 $L+M-1$ 个样点。
+\tip{本例}{取 $N=4$ 就能得到 $[1,3,5,3]$。若为方便 FFT 取更大的 $N$，多出的输出样点为零。}
+\vfill
+\q{3．基 2 时域抽取 FFT 的思路}{奇偶分组、递归、蝶形}
+\step{按输入下标的奇偶拆分。}
+记 $W_N=\ee^{-\jj 2\pi/N}$，把 $n=2r$ 与 $n=2r+1$ 分开。因为 $W_N^{2}=W_{N/2}$，
+\[
+ X(k)=\underbrace{\sum_{r=0}^{N/2-1}x(2r)W_{N/2}^{rk}}_{E(k)}
+ +W_N^k\underbrace{\sum_{r=0}^{N/2-1}x(2r+1)W_{N/2}^{rk}}_{O(k)} .
+\]
+又有 $W_N^{k+N/2}=-W_N^k$，故两个输出为 $E(k)\pm W_N^kO(k)$。
+对 $N=4$，第一层分别计算 $x(0)\pm x(2)$ 和 $x(1)\pm x(3)$，第二层用 $W_4^0=1$、$W_4^1=-\jj$ 合并。
+\begin{diagram}
+\begin{tikzpicture}[x=1.13cm,y=.98cm,thick]
+ \foreach \i/\m/\v in {0/0/E(0),1/2/E(1),2/1/O(0),3/3/O(1)}{
+   \node[pt,label=left:{$x(\m)$}] (a\i) at (0,-\i) {};
+   \node[pt] (b\i) at (3.3,-\i) {};
+   \node[pt] (c\i) at (5,-\i) {};
+   \node[pt,label=right:{$X(\i)$}] (d\i) at (9,-\i) {};
+   \draw[->] (a\i)--(b\i);
+   \draw[->] (b\i)--node[fill=white,inner sep=1pt] {$\v$} (c\i);
+ }
+ \foreach \i/\k in {0/1,2/3}{
+   \draw[->,tealnote] (a\k)--(b\i);
+   \draw[->,tealnote] (a\i)--(b\k);
+   \node[below,key] at (.8,-\k) {$-1$};
+ }
+ \foreach \i/\k/\w/\v in {0/2/1/-1,1/3/{-\jj}/{+\jj}}{
+   \draw[->] (c\i)--(d\i);
+   \draw[->] (c\k)--node[pos=.77,below,key] {$\v$} (d\k);
+   \draw[->,tealnote] (c\i)--(d\k);
+   \draw[->,tealnote] (c\k)--(d\i);
+   \ifnum\k=3 \node[tealnote,fill=white,inner sep=1pt] at (5.7,-2.48) {$-\jj$};\fi
+ }
+ \node[ink] at (1.65,.6) {第一级};
+ \node[ink] at (7,.6) {第二级};
+\end{tikzpicture}
+\figtext{读图时沿箭头乘支路系数，到黑点相加。未标的系数为 1，线条相交处不相连。}
+\end{diagram}
+\step{原位运算。}
+对输入 $a,b$，先暂存 $t=Wb$ 和原 $a$，再把 $a+t$、$a-t$ 写回原来的两个地址。
+每级完成后复用同一组 $N$ 个存储位置。常用实现以倒位序 $0,2,1,3$ 输入，自然序输出。
+\tip{复杂度}{递归至 2 点，每级 $N/2$ 个蝶形，共 $\log_2 N$ 级。每个蝶形共享一次复乘，另用两次复加，减法按加法计。}
+\nextpart{二、简答题\quad 数字滤波器}
+\q{4．比较 IIR 与 FIR 系统}{冲激响应、反馈、稳定性、相位}
+判断时在零初始状态输入 $\delta(n)$，看 $h(n)$ 是否在有限个样点之后恒为零。
+\begin{diagram}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+比较项 & IIR & FIR\\ \midrule
+冲激响应 & 无限长 & 有限长\\
+典型实现 & 含过去输出的反馈支路 & 对输入及其延时值加权求和\\
+稳定性 & 因果有理系统约分后全部极点须在单位圆内才稳定 & 有限个有限系数，绝对可和，必然稳定\\
+相位 & 通常为非线性相位 & 实系数对称或反对称时能实现严格线性相位\\
+代价 & 相同幅度指标下通常阶数较低 & 通常需要较多抽头\\
+\bottomrule
+\end{tabularx}
+\end{diagram}
+\begin{diagram}
+\begin{tikzpicture}[x=.59cm,y=1.7cm]
+ \foreach \s/\txt in {0/{IIR：$y(n)=x(n)+0.65y(n-1)$},7.8/{FIR：$y(n)=x(n)+0.65x(n-1)$}}{
+  \begin{scope}[xshift=\s cm]
+   \draw[axis] (-.4,0)--(9.8,0) node[right] {$n$};
+   \node at (4.5,1.33) {\txt};
+   \foreach \i in {0,...,9}{
+    \pgfmathsetmacro{\h}{ifthenelse(\s==0 || \i<2,.65^\i,0)}
+    \draw[sig] (\i,0)--(\i,\h) node[pt]{};
+   }
+  \end{scope}
+ }
+\end{tikzpicture}
+\figtext{同样从 1、0.65 开始，左图每次将上一输出乘 0.65，右图从第 3 个样点起恒为零。}
+\end{diagram}
+\tip{判定依据}{左图的响应虽然越来越小，仍有无限多个非零项。若存在极零相消，应先约分，再看实际冲激响应。}
+\vfill
+\q{5．吉布斯效应及应对策略}{截断、振铃、主瓣与旁瓣}
+\step{原因。}
+理想低通的频响在截止频率跳变，对应无限长的冲激响应。用矩形窗硬截断，相当于在频域与有旁瓣的窗谱做周期卷积。跳变附近会出现过冲、欠冲和波纹。
+\begin{diagram}
+\begin{tikzpicture}[x=10.8cm,y=2.05cm]
+ \draw[axis] (-.01,0)--(1.06,0) node[right] {$\omega$};
+ \draw[axis] (0,-.18)--(0,1.25) node[above] {$A$};
+ \draw[dashed,ink] (0,1)--(.5,1)--(.5,0)--(1,0);
+ \node[below] at (.5,-.1) {$\pi/2$}; \node[below] at (1,-.1) {$\pi$};
+ \node[left] at (0,1) {$1$};
+ \foreach \c/\w in {key/0,tealnote/1}{
+   \draw[\c,thick,domain=0:1,samples=151] plot (\x,{.5+2/pi*(
+    (.54+.46*cos(18))^\w*cos(180*\x)-(.54+.46*cos(54))^\w*cos(540*\x)/3
+    +(.54+.46*cos(90))^\w*cos(900*\x)/5-(.54+.46*cos(126))^\w*cos(1260*\x)/7
+    +(.54+.46*cos(162))^\w*cos(1620*\x)/9)});
+ }
+ \draw[key,thick] (.12,.58)--(.18,.58) node[right] {矩形窗};
+ \draw[tealnote,thick] (.7,.58)--(.76,.58) node[right] {海明窗};
+\end{tikzpicture}
+\figtext{21 点低通，虚线是理想响应。去除线性相位后，矩形窗的振铃更明显，海明窗的过渡带更宽。}
+\end{diagram}
+\step{怎样减弱。}
+增大矩形窗的长度会缩窄振铃区域，但最大过冲相对跳变量不会趋于零。
+换用汉宁窗、海明窗或凯泽窗可压低旁瓣，代价是同长度下过渡带通常变宽。
+\tip{设计顺序}{先按允许波纹选窗，再按过渡带宽调整长度。若换窗后过渡带太宽，可增加抽头数并重新检查频响。}
+
+\nextpart{三、计算题\quad 第 1 题}
+\q{两个系统是否线性时不变}{叠加性、零输入、齐次性、延迟检验}
+判断 LTI 时需要分别检查线性和时不变性。线性要求对任意实数 $c_1,c_2$ 和输入 $x_1,x_2$，
+\[
+ \mathcal T\{c_1x_1+c_2x_2\}=c_1\mathcal T\{x_1\}+c_2\mathcal T\{x_2\}.
+\]
+时不变性要求对任意整数 $m$，先延迟后通过系统与先通过系统后延迟得到相同结果。
+\begin{diagram}
+\begin{tikzpicture}[thick]
+ \node (x) at (0,0) {$x(n)$};
+ \node[block] (a) at (2,1) {延迟 $m$};
+ \node[block] (b) at (5.1,1) {系统 $\mathcal T$};
+ \node[block] (c) at (2,-1) {系统 $\mathcal T$};
+ \node[block] (d) at (5.1,-1) {延迟 $m$};
+ \node[right] (y) at (7.1,1) {$\mathcal T\{x(n-m)\}$};
+ \node[right] (z) at (7.1,-1) {$y(n-m)$};
+ \draw[->] (x.east) |- (a); \draw[->] (a)--(b); \draw[->] (b)--(y);
+ \draw[->] (x.east) |- (c); \draw[->] (c)--(d); \draw[->] (d)--(z);
+ \node[tealnote] at (8.15,0) {比较两路};
+\end{tikzpicture}
+\end{diagram}
+\vfill
+\step{（1）$y(n)=5x(n)+6$。}
+令 $x(n)\equiv0$，得 $y(n)\equiv6$。若系统线性，则 $\mathcal T\{0\}=0$，因此该系统非线性。
+再将两条路径的结果写在一起：
+\[
+ \begin{aligned}
+ \text{先延迟输入：}\ &\mathcal T\{x(n-m)\}=5x(n-m)+6,\\
+ \text{后延迟输出：}\ &y(n-m)=5x(n-m)+6 .
+ \end{aligned}
+\]
+两式对任意 $m$ 相同，故时不变。结论为\textbf{非线性、时不变}。
+\tip{用数字对照}{令 $x(0)=2$，输入延迟 3 个样点。系统在 $n=3$ 时输出 $5x(0)+6=16$，恰好等于原输出 $y(0)$。偏置 6 不依赖于时刻，延迟不会改变它。}
+\vfill
+\step{（2）$y(n)=x^2(n)$。}
+零输入时输出确实为零，还需检验齐次性。取 $c=2$，比较
+\[
+ \mathcal T\{2x\}(n)=[2x(n)]^2=4x^2(n),\qquad 2\mathcal T\{x\}(n)=2x^2(n).
+\]
+例如 $x(n)=1$ 时，一边是 4，另一边是 2，故系统非线性。两种延迟顺序都给出
+$[x(n-m)]^2$，故时不变。结论仍为\textbf{非线性、时不变}。
+\begin{diagram}
+\begin{tikzpicture}[x=1.05cm,y=.33cm]
+ \begin{scope}
+  \draw[axis] (-2,0)--(2,0) node[right] {$x$};
+  \draw[axis] (0,-2)--(0,12) node[above] {$y$};
+  \draw[sig,domain=-1.5:1] plot (\x,{5*\x+6});
+  \fill[key] (0,6) circle(2pt) node[right] {$(0,6)$};
+  \node at (0,-3.5) {常数偏置使直线不经过原点};
+ \end{scope}
+ \begin{scope}[xshift=7cm]
+  \draw[axis] (-3,0)--(3,0) node[right] {$x$};
+  \draw[axis] (0,-1)--(0,10) node[above] {$y$};
+  \draw[sig,domain=-2.9:2.9,samples=51] plot (\x,{\x*\x});
+  \fill[key] (1,1) circle(1.8pt) node[right] {$(1,1)$};
+  \fill[key] (2,4) circle(1.8pt) node[right] {$(2,4)$};
+  \node at (0,-3.5) {输入翻倍，输出变成四倍};
+ \end{scope}
+\end{tikzpicture}
+\end{diagram}
+\tip{判断小结}{零输入有非零输出可以否定线性。零输入输出为零却不能证明线性。两个系统都不满足 LTI 的全部条件。}
+
+\nextpart{三、计算题\quad 第 2 题}
+\q{求 4 点与 8 点 DFT}{旋转因子、补零、实序列共轭对称}
+由冲激的抽样位置直接读出 $x(0)=1,x(1)=2,x(2)=3,x(3)=4$。取 $W_N=\ee^{-\jj2\pi/N}$，
+\[
+ X_N(k)=\sum_{n=0}^{N-1}x(n)W_N^{kn}=1+2W_N^k+3W_N^{2k}+4W_N^{3k}.
+\]
+\step{第一步，计算 4 点 DFT。}
+$W_4=-\jj$，其各次幂以 $1,-\jj,-1,\jj$ 为周期。逐个代入，
+\[
+ \begin{aligned}
+ X_4(0)&=1+2+3+4=10,\\
+ X_4(1)&=1-2\jj-3+4\jj=-2+2\jj,\\
+ X_4(2)&=1-2+3-4=-2,\\
+ X_4(3)&=1+2\jj-3-4\jj=-2-2\jj .
+ \end{aligned}
+\]
+所以 $\boxed{X_4=[10,\ -2+2\jj,\ -2,\ -2-2\jj]}$。
+\vfill
+\step{第二步，补零并复用偶数频点。}
+8 点输入为 $[1,2,3,4,0,0,0,0]$。由 $W_8^2=W_4$ 得
+\[
+ X_8(2r)=\sum_{n=0}^3 x(n)(W_8^2)^{rn}=X_4(r),\qquad r=0,1,2,3.
+\]
+\begin{diagram}
+\begin{tikzpicture}[x=1.26cm,y=1.28cm]
+ \foreach \i in {0,...,7} \node[block] (b\i) at (\i,-1) {$\i$};
+ \foreach \r/\k in {0/0,1/2,2/4,3/6}{
+  \node[block,fill=tealnote!10] (t\r) at (\k,0) {$\r$};
+  \draw[->,sig] (t\r)--(b\k);
+ }
+ \node[left] at (-.58,0) {4 点索引};
+ \node[left] at (-.58,-1) {8 点索引};
+\end{tikzpicture}
+\figtext{原有的四个频点落在偶数下标，只需另算奇数下标。}
+\end{diagram}
+\vfill
+\step{第三步，展开两个奇数频点。}
+$W_8=(1-\jj)/\sqrt2$、$W_8^2=-\jj$、$W_8^3=(-1-\jj)/\sqrt2$。
+当 $k=3$ 时还用到 $W_8^6=\jj$、$W_8^9=W_8$。于是
+\[
+ \begin{aligned}
+ X_8(1)&=1+\frac{2(1-\jj)}{\sqrt2}-3\jj+\frac{4(-1-\jj)}{\sqrt2}
+ =1-\sqrt2-\jj(3+3\sqrt2),\\
+ X_8(3)&=1+\frac{2(-1-\jj)}{\sqrt2}+3\jj+\frac{4(1-\jj)}{\sqrt2}
+ =1+\sqrt2+\jj(3-3\sqrt2).
+ \end{aligned}
+\]
+\step{第四步，补齐共轭频点。}
+实序列满足 $X_8(8-k)=X_8^*(k)$。对 $k=3,1$ 处的值取共轭，得 $k=5,7$ 处的值。
+\begin{diagram}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}clcl@{}}
+\toprule
+$k$ & $X_8(k)$ & $k$ & $X_8(k)$\\\midrule
+0& $10$ &4&$-2$\\
+1& $1-\sqrt2-\jj(3+3\sqrt2)$ &5&$1+\sqrt2-\jj(3-3\sqrt2)$\\
+2& $-2+2\jj$ &6&$-2-2\jj$\\
+3& $1+\sqrt2+\jj(3-3\sqrt2)$ &7&$1-\sqrt2+\jj(3+3\sqrt2)$\\
+\bottomrule
+\end{tabular*}
+\end{diagram}
+\tip{验算}{8 个频点之和应为 $8x(0)=8$。三对共轭项虚部相消，实部共为 $2(1-\sqrt2-2+1+\sqrt2)=0$，再加 $10-2=8$。}
+
+\nextpart{四、综合题\quad 第 1 题}
+\q{双边指数序列 $x(n)=a^{-|n|}$}{分段求和、收敛域交集、零极点}
+已知 $|a|>1$。先分开非负和负下标：当 $n\ge0$ 时，$x(n)=a^{-n}$；
+当 $n<0$ 时，$|n|=-n$，所以 $x(n)=a^n$。将 $n=0$ 只计入第一段。
+\begin{diagram}
+\begin{tikzpicture}[x=.86cm,y=1.8cm]
+ \draw[axis] (-5.6,0)--(5.8,0) node[right] {$n$};
+ \foreach \i in {-5,...,5}{
+  \ifnum\i<0 \draw[thick,key] (\i,0)--(\i,{.5^abs(\i)}) node[pt,fill=key]{};
+  \else \draw[sig] (\i,0)--(\i,{.5^abs(\i)}) node[pt]{};\fi
+  \node[below] at (\i,0) {$\i$};
+ }
+ \node[above] at (0,1) {1};
+ \node[key] at (-3,.8) {$a^n$};
+ \node[tealnote] at (3,.8) {$a^{-n}$};
+\end{tikzpicture}
+\figtext{以 $a=2$ 为例。两边都衰减，原点样值为 1。}
+\end{diagram}
+\step{第一步，求非负下标部分。}
+公比为 $1/(az)$，因此
+\[
+ X_+(z)=\sum_{n=0}^\infty a^{-n}z^{-n}
+ =\frac{1}{1-a^{-1}z^{-1}}=\frac{z}{z-a^{-1}},
+ \qquad |z|>\frac1{|a|}.
+\]
+\step{第二步，求负下标部分。}
+令 $m=-n$，求和从 $m=1$ 开始，公比为 $z/a$，所以
+\[
+ X_-(z)=\sum_{n=-\infty}^{-1}a^nz^{-n}
+ =\sum_{m=1}^\infty (z/a)^m=\frac{z/a}{1-z/a}=-\frac{z}{z-a},
+ \qquad |z|<|a|.
+\]
+\step{第三步，通分并求收敛域交集。}
+要求两段同时收敛。由于 $|a|>1$，两条边界之间存在非空圆环。
+\[
+ \boxed{X(z)=\frac{z}{z-a^{-1}}-\frac{z}{z-a}
+ =\frac{(a^{-1}-a)z}{(z-a^{-1})(z-a)}} ,
+ \qquad \boxed{|a|^{-1}<|z|<|a|}.
+\]
+\vfill
+\step{以 $a=2$ 检查收敛域。}
+若取 $z=1$，两段公比都为 $1/2$，样点总和为 $1+2(1/2+1/4+\cdots)=3$。
+将 $z=1$、$a=2$ 代入分式也得到 $(1/2-2)/[(1-1/2)(1-2)]=3$。若取 $z=2$，负下标部分的公比变成 1，故外边界不能包含在内。
+\vfill
+\begin{minipage}{.55\linewidth}
+\step{第四步，读出有限零极点。}
+$|a|>1$ 保证 $a\ne a^{-1}$。分子为零给出零点 $z=0$，分母为零给出两个一阶极点 $z=a^{-1},a$，没有公因子。
+
+图中取 $a=2$，两极点在 $0.5$ 和 2 处。一般情况下圆环半径由模决定，极点位置应写为 $a^{-1},a$。
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=1.1]
+ \fill[even odd rule,tealnote!15] (0,0) circle(2) (0,0) circle(.5);
+ \draw[tealnote,dashed] (0,0) circle(2) (0,0) circle(.5);
+ \draw[axis] (-2.25,0)--(2.48,0) node[right] {$\Re z$};
+ \draw[axis] (0,-2.18)--(0,2.3) node[above] {$\Im z$};
+ \draw[ink] (0,0) circle(1);
+ \zeroat{0}{0}\pole{.5}{0}\pole{2}{0}
+ \node[below right] at (.47,0) {$.5$}; \node[below right] at (2,0) {$2$};
+ \node[ink,fill=tealnote!15,inner sep=1pt] at (.05,1.42) {收敛域};
+\end{tikzpicture}
+\end{minipage}
+\tip{收敛性检查}{单位圆位于圆环内，与 $\sum_n|x(n)|=1+2\sum_{n=1}^{\infty}|a|^{-n}=1+2/(|a|-1)<\infty$ 相符。零点按有理式的延拓确定，原点不在原级数的收敛域内。}
+
+\nextpart{四、综合题\quad 第 2 题}
+\q{由差分方程分析因果滤波器}{因式分解、稳定性、直接 I 型}
+\step{（1）零初始条件下取 $Z$ 变换。}
+用 $y(n-k)\leftrightarrow z^{-k}Y(z)$，将所有含 $Y$ 的项放在左边：
+\[
+ (1-\tfrac34 z^{-1}+\tfrac18 z^{-2})Y(z)
+ =(1+\tfrac13 z^{-1})X(z).
+\]
+两边相除，再给分子分母同时乘 $z^2$。由 $1/2+1/4=3/4$，$(1/2)(1/4)=1/8$ 得
+\[
+ \boxed{H(z)=\frac{1+\tfrac13z^{-1}}{1-\tfrac34z^{-1}+\tfrac18z^{-2}}
+ =\frac{z(z+\tfrac13)}{(z-\tfrac12)(z-\tfrac14)}} .
+\]
+分子为零给出 $z=0,-1/3$。分母为零给出 $z=1/2,1/4$。
+已知系统因果，故收敛域在最外极点之外，即 $\boxed{|z|>1/2}$。\par\medskip
+\begin{minipage}{.56\linewidth}
+\step{（2）判断类型和稳定性。}
+两个非零极点没有被约掉，因此冲激响应含有无限长指数尾部，是 IIR 滤波器。
+两个极点模均小于 1，收敛域包含单位圆，系统稳定。
+
+也可把式子拆成 $A/(1-\tfrac12 z^{-1})+B/(1-\tfrac14 z^{-1})$。
+比较系数得 $A+B=1$，$-A/4-B/2=1/3$。解得 $A=10/3$、$B=-7/3$。
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=1.82]
+ \fill[even odd rule,tealnote!15] (-1.32,-1.15) rectangle(1.32,1.15) (0,0) circle(.5);
+ \draw[tealnote,dashed] (0,0) circle(.5);
+ \draw[ink] (0,0) circle(1);
+ \draw[axis] (-1.36,0)--(1.43,0) node[right] {$\Re z$};
+ \draw[axis] (0,-1.15)--(0,1.22);
+ \zeroat{0}{0}\zeroat{-.33333}{0}\pole{.25}{0}\pole{.5}{0}
+ \node[below left] at (-.29,0) {$-\tfrac13$};
+ \node[above] at (.25,.04) {$\tfrac14$};
+ \node[below right] at (.5,0) {$\tfrac12$};
+\end{tikzpicture}
+\figtext{$\circ$ 零点，$\times$ 极点，浅绿色为收敛域。}
+\end{minipage}\par\smallskip
+因此 $h(n)=\big[\tfrac{10}3(1/2)^n-\tfrac73(1/4)^n\big]u(n)$，两项均绝对可和，进一步验证了稳定性。
+\vfill
+\step{（3）画直接 I 型结构。}
+保留输入、输出各自的延时链。把左边的两个延时项移到右边，注意反馈符号翻转：
+\[
+ y(n)=x(n)+\tfrac13 x(n-1)+\tfrac34 y(n-1)-\tfrac18 y(n-2).
+\]
+\begin{diagram}
+\begin{tikzpicture}[thick]
+ \node[add] (sum) at (0,0) {$+$};
+ \node[pt] (in) at (-4.6,0) {};
+ \node[pt] (out) at (4.6,0) {};
+ \draw[->] (-6,0) node[left] {$x(n)$} -- (in) -- (sum);
+ \draw[->] (sum) -- (out) -- (6,0) node[right] {$y(n)$};
+ \node[block] (di) at (-4.6,-1) {$z^{-1}$};
+ \node[block] (d1) at (4.6,-1) {$z^{-1}$};
+ \node[block] (d2) at (4.6,-2.9) {$z^{-1}$};
+ \node[pt] (f) at (4.6,-1.95) {};
+ \draw[->] (in)--(di); \draw[->] (out)--(d1);
+ \draw[->] (d1)--(f)--(d2);
+ \node[block] (b1) at (-2.6,-1.95) {$1/3$};
+ \node[block] (a1) at (2.6,-1.95) {$3/4$};
+ \node[block] (a2) at (2.6,-3.8) {$-1/8$};
+ \draw[->] (di) |- (b1); \draw[->] (b1)--(-1.95,-1.95)--(sum.south west);
+ \draw[->] (f)--(a1); \draw[->] (a1)--(1.95,-1.95)--(sum.south east);
+ \draw[->] (d2) |- (a2); \draw[->] (a2)-|(sum.south);
+ \node[left] at (-4.6,-1.95) {$x(n-1)$};
+ \node[right] at (4.6,-1.95) {$y(n-1)$};
+ \node[right] at (4.6,-3.8) {$y(n-2)$};
+\end{tikzpicture}
+\end{diagram}
+\tip{首项验算}{输入单位冲激，静止初态下 $y(0)=1$，$y(1)=1/3+3/4=13/12$。代入上面的 $h(n)$，在 $n=1$ 也得到 $5/3-7/12=13/12$。}
+\nextpart{四、综合题\quad 第 3 题}
+\q{脉冲响应不变法与直接 II 型}{部分分式、极点映射、共用延时}
+\step{（1）分解模拟系统函数。}
+$2s^2+3s+1=2(s+\tfrac12)(s+1)$。设两个分式的分子为 $A,B$，通分后有
+$A(s+1)+B(s+\tfrac12)=\tfrac12$。依次令 $s=-\tfrac12,-1$，得 $A=1,B=-1$。于是
+\[
+ H_a(s)=\frac{1}{s+1/2}-\frac{1}{s+1}
+ \quad\Longrightarrow\quad h_a(t)=(\ee^{-t/2}-\ee^{-t})u(t).
+\]
+\step{按 $T=2\,\mathrm{s}$ 采样。}
+沿用 $h(n)=T h_a(nT)$ 的归一化约定。令 $a=\ee^{-1}$、$b=\ee^{-2}$，则
+\[
+ h(n)=2(\ee^{-n}-\ee^{-2n})u(n)=2(a^n-b^n)u(n).
+\]
+对两项分别求 $Z$ 变换，按等比数列求和并通分：
+\[
+ \begin{aligned}
+ H(z)&=\frac{2}{1-az^{-1}}-\frac{2}{1-bz^{-1}}
+ =\frac{2[(1-bz^{-1})-(1-az^{-1})]}{(1-az^{-1})(1-bz^{-1})}\\
+ &=\frac{2(a-b)z^{-1}}{1-(a+b)z^{-1}+abz^{-2}},\qquad |z|>a.
+ \end{aligned}
+\]
+代入 $a\approx0.367879$、$b\approx0.135335$、$ab=\ee^{-3}$，有
+\[
+ \boxed{H(z)\approx\frac{0.465088\,z^{-1}}{1-0.503215\,z^{-1}+0.049787\,z^{-2}}}.
+\]
+\tip{两种教材约定}{若课程直接定义 $h(n)=h_a(nT)$，去掉前面的 $T$ 即可。此时分子为 $(a-b)z^{-1}\approx0.232544z^{-1}$，图中输出增益改为 $a-b$，两个反馈系数和极点均不变。}
+\vfill
+\step{（2）把分母和分子分开实现。}
+令 $W(z)=X(z)/[1-(a+b)z^{-1}+abz^{-2}]$。交叉相乘并移项，可得
+\[
+ \begin{aligned}
+ w(n)&=x(n)+(a+b)w(n-1)-ab\,w(n-2),\\
+ y(n)&=2(a-b)w(n-1).
+ \end{aligned}
+\]
+用两个串联的单位延时器保存 $w(n-1)$ 和 $w(n-2)$。从第一个延时器取出信号送到输出。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,thick,
+  gain/.style={draw=ink,fill=ink!5,minimum width=1.65cm,minimum height=7mm},
+  delay/.style={draw=ink,minimum width=1.05cm,minimum height=7mm},
+  dot/.style={circle,fill=black,inner sep=1.6pt}]
+  \node[draw,circle,minimum size=8mm,inner sep=0pt] (sum) at (0,0) {$+$};
+  \draw[->] (0,.92) node[above] {$x(n)$} -- (sum);
+  \node[delay] (d1) at (0,-1.25) {$z^{-1}$};
+  \node[dot] (w1) at (0,-2.05) {};
+  \node[delay] (d2) at (0,-2.9) {$z^{-1}$};
+  \node[dot] (w2) at (0,-3.75) {};
+  \draw[->] (sum) -- node[right] {$w(n)$} (d1);
+  \draw[->] (d1) -- (w1) -- (d2);
+  \draw[->] (d2) -- (w2) node[right] {$w(n-2)$};
+  \node[gain] (f1) at (-2.1,-2.05) {$a+b$};
+  \node[gain] (f2) at (-3.6,-3.75) {$-ab$};
+  \draw[->] (w1) -- (f1);
+  \draw[->] (f1) -- (-3.35,-2.05) |- (-3.35,-.95) -- (-.95,-.95) -- (sum.south west);
+  \draw[->] (w2) -- (f2);
+  \draw[->] (f2) -- (-5.35,-3.75) |- (sum.west);
+  \node[gain] (out) at (3.4,-2.05) {$2(a-b)$};
+  \draw[->] (w1) -- node[above,pos=.63] {$w(n-1)$} (out);
+  \draw[->] (out) -- (5.55,-2.05) node[right] {$y(n)$};
+\end{tikzpicture}
+\end{center}
+\tip{沿图验算}{初始状态为零，输入 $\delta(n)$。依次得到 $w(0)=1$、$w(1)=a+b$，所以 $y(0)=0$、$y(1)=2(a-b)$、$y(2)=2(a-b)(a+b)=2(a^2-b^2)$，与直接采样相同。}
+\end{document}
