@@ -82,19 +82,28 @@
  \end{enumerate}
  \item 已知某 FIR 系统的网络结构图如下图所示。
 \begin{center}
-\begin{tikzpicture}[x=1.14cm,y=1cm,thick,>=Latex,
+\begin{tikzpicture}[x=1.33cm,y=1cm,thick,>=Latex,
  mid/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\arrow{Latex}}}}]
  \fill (-1.65,0) circle(2pt) node[above right] {$x(n)$};
  \draw[mid] (-1.65,0)--(0,0);
  \foreach \i in {0,2}{
   \draw[mid] (\i,0)--node[above] {$z^{-1}$} (\i+2,0);
-  \draw[mid] (\i+2,-1.28)--node[above] {$z^{-1}$} (\i,-1.28);
+  \draw[mid] (\i+2,-1.28)--node[pos=.68,below] {$z^{-1}$} (\i,-1.28);
  }
  \draw[mid] (4,0)--node[right] {$z^{-1}$} (4,-1.28);
  \foreach \i/\c in {0/-1,2/-3,4/-6}{
   \draw[mid] (\i,0)--(\i-.75,-.64);
   \draw[mid] (\i,-1.28)--(\i-.75,-.64);
-  \draw[mid] (\i-.75,-.64)--node[pos=.77,right] {$\c$} (\i-.75,-2.26);
+  % 抽头下行线与回折延时线交叉处不相接。
+  \ifnum\i=0
+    \draw (\i-.75,-.64)--(\i-.75,-1.42);
+  \else
+    \draw[preaction={draw=white,line width=3.5pt}]
+        (\i-.75,-.64)--(\i-.75,-1.14) arc(90:-90:.105 and .14);
+  \fi
+  \draw[mid] (\i-.75,-1.42)--node[right] {$\c$} (\i-.75,-2.26);
+  \foreach \y in {0,-1.28} \fill (\i,\y) circle(1.55pt);
+  \foreach \y in {-.64,-2.26} \fill (\i-.75,\y) circle(1.55pt);
   \draw[mid] (\i-.75,-2.26)--(\i+.65,-2.26);
  }
  \draw (.65,-2.26)--(1.25,-2.26) (2.65,-2.26)--(3.25,-2.26);

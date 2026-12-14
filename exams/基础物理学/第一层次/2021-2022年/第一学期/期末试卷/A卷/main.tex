@@ -1,15 +1,12 @@
 % !TeX program = xelatex
-\documentclass[12pt, a4paper]{ctexart}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
 \usepackage{geometry}
-\usepackage{amsmath, amssymb, bm} 
-\usepackage{enumitem} 
-\usepackage{tikz} 
-\usepackage{tikz-3dplot} % 用于3D示意图
-\usetikzlibrary{patterns, arrows.meta, calc, decorations.pathmorphing, decorations.markings} 
-\usepackage{tabularx} 
-\usepackage{fancyhdr} 
+\usepackage{amsmath, amssymb, bm}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{patterns, arrows.meta, calc, decorations.pathmorphing, decorations.markings}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
 \usepackage{lastpage} % 计算总页数
 
 % --- 页面设置 ---
@@ -20,39 +17,35 @@
 \renewcommand{\headrulewidth}{0pt}
 
 % --- 自定义命令 ---
-\newcommand{\fourchoices}[4]{
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l l l}
+\newcommand{\fourchoices}[4]{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l l l@{}}
         A. #1 & B. #2 & C. #3 & D. #4
-    \end{tabular*}
+    \end{tabular*}%
 }
-\newcommand{\twochoices}[4]{  % <--- 注意这里改成了 [4]
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l}
-        A. #1 & B. #2
-    \end{tabular*}
-    \vspace{0.1cm}
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l}
+\newcommand{\twochoices}[4]{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+        A. #1 & B. #2 \\[3pt]
         C. #3 & D. #4
-    \end{tabular*}
-}
-% 定义圆圈数字 (用于积分符号等)
-\newcommand{\oiint}{\bigcirc\!\!\!\!\!\int\!\!\!\!\!\int}
-
+    \end{tabular*}}
+\usepackage{esint}
+\setlist[enumerate,1]{itemsep=8pt,parsep=0pt}
+\setlist[enumerate,2]{nosep}
 \begin{document}
 
 % ====== 试卷抬头 ======
 \begin{center}
-    {\Large \textbf{西北大学 2021 - 2022 学年第 1 学期本科期末考试出题专用纸}} \\[0.8cm]
+    {\Large \textbf{西北大学 2021 - 2022 学年第 1 学期本科期末考试出题专用纸}} \\[0.28cm]
     \begin{tabular}{rl}
         \textbf{考试科目：} & \underline{基础物理学（第一层次 II）} \\
     \end{tabular}
 \end{center}
-\vspace{0.5cm}
+
 
 % ====== 第一部分：选择题 ======
 \section*{一、选择题（45 分）（每小题 3 分，共 15 小题）}
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
-    
+
     % --- Q1 ---
     \item 若静电场由电荷 $Q$ 所产生，试验电荷为 $q$，当用电场强度的定义式 $\vec{E} = \vec{F}/q$ 确定 $\vec{E}$ 时，对电荷 $Q$ 和 $q$ 的要求是（ \hspace{1cm} ）
     \\[0.2cm]
@@ -62,9 +55,9 @@
                {$Q$ 为任意电荷，$q$ 必须是单位正电荷}
 
     % --- Q2 (TikZ图) ---
-    \item 
+    \item
     \begin{minipage}[t]{0.65\linewidth}
-        有 $N$ 个电荷均为 $q$ 的点电荷，以两种方式分布在 $xOy$ 平面上相同半径的圆周上，一种是无规则的分布，一种是均匀分布。比较这两种情况下，在圆周的轴线是一点 $P$ 处产生的电场强度大小（ \hspace{1cm} ）
+        有 $N$ 个电荷均为 $q$ 的点电荷，以两种方式分布在 $xOy$ 平面上相同半径的圆周上，一种是无规则的分布，一种是均匀分布。比较这两种情况下，在圆周的轴线上一点 $P$ 处产生的电场强度大小（ \hspace{1cm} ）
         \begin{enumerate}[label=\Alph*.]
             \item 两者电场强度在 $x$ 方向的分量相同
             \item 两者电场强度在 $y$ 方向的分量相同
@@ -75,19 +68,14 @@
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \vspace{-0.5cm}
-        \begin{tikzpicture}[scale=0.7, x={(0.866cm,-0.5cm)}, y={(0.866cm,0.5cm)}, z={(0cm,1cm)}]
-            % 坐标轴
-            \draw[->] (0,0,0) -- (2.5,0,0) node[right] {$x$};
-            \draw[->] (0,0,0) -- (0,2.5,0) node[right] {$y$};
-            \draw[->] (0,0,0) -- (0,0,2.5) node[above] {$z$};
-            % 圆环
-            \draw[thick] (0,0,0) ellipse (1.5 and 1.5);
-            % P点
-            \fill (0,0,1.8) circle (1.5pt) node[right] {$P$};
-            % 轴线示意
-            \draw[dashed] (0,0,0) -- (0,0,1.8);
-            \node at (0,0,-0.3) {$O$};
+
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw[dashed,thick] (0,0) ellipse (1.2 and .54);
+        \draw[->] (0,0) node[above left]{$O$} -- (-1.35,-1) node[left]{$x$};
+        \draw[->] (0,0)--(1.95,0) node[below]{$y$};
+        \draw[->] (0,0)--(0,2.1) node[left]{$z$};
+        \fill (0,1.4) circle (1.7pt) node[right]{$P$};
         \end{tikzpicture}
     \end{minipage}
 
@@ -105,7 +93,7 @@
     \fourchoices{保守场}{非保守场}{均匀场}{非均匀场}
 
     % --- Q5 (TikZ图) ---
-    \item 
+    \item
     \begin{minipage}[t]{0.65\linewidth}
         将半径为 $R$ 的无限长导体管壁（厚度忽略），沿轴线方向割去一宽度为 $a$ ($a \ll R$)、无限长直窄条后，再沿轴线方向均匀地通以电流，设单位周长电流为 $\alpha$，如图所示。则轴线上任一点磁感应强度大小为（ \hspace{1cm} ）
         \\[0.2cm]
@@ -117,51 +105,43 @@
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \begin{tikzpicture}[scale=0.7]
-            % 圆柱体
-            \draw (0,0) ellipse (1.5 and 0.5); % 上底面
-            \draw (-1.5,0) -- (-1.5,-2.5);
-            \draw (1.5,0) -- (1.5,-2.5);
-            \draw (-1.5,-2.5) arc (180:360:1.5 and 0.5);
-            \draw[dashed] (-1.5,-2.5) arc (180:0:1.5 and 0.5);
-            
-            % 割去的窄条 (示意)
-            \draw[fill=white] (-0.2, -0.5) rectangle (0.2, -2.0);
-            \node at (0.5, -0.3) {$O$};
-            \node at (1.0, -0.1) {$R$};
-            \draw[->] (0,0) -- (1.5,0);
-            
-            % 标注 a
-            \draw[<->] (-0.2, -2.1) -- (0.2, -2.1);
-            \node[below] at (0, -2.1) {$a$};
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw (-1,0) arc(180:-180:1 and .32);
+        \draw (-1,0)--(-1,-2) arc(180:260:1 and .32)--++(0,2)
+              (1,0)--(1,-2) arc(0:-80:1 and .32)--++(0,2);
+        \draw[dashed] (0,.66)--(0,-2.55);
+        \draw[->] (0,0) node[left]{$O$}--(.65,.24) node[above]{$R$};
+        \draw[->] (-.74,-1.74)--(-.74,-.77) node[above]{$\alpha$};
+        \draw[->] (-.65,-1.38)--(-.18,-1.38);
+        \draw[->] (.76,-1.38)--(.18,-1.38);
+        \node at (0,-1.38) {$a$};
         \end{tikzpicture}
     \end{minipage}
 
     % --- Q6 (TikZ图) ---
-    \item 
+    \item
     \begin{minipage}[t]{0.65\linewidth}
         如图所示，无限长直载流导线与正三角形载流线圈在同一平面内，若长直导线固定不动，则载流三角形线圈将（ \hspace{1cm} ）
         \\[0.2cm]
-        \fourchoices{向着长直导线平移}{离开长直导线平移}{转动}{不动}
+        \twochoices{向着长直导线平移}{离开长直导线平移}{转动}{不动}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \begin{tikzpicture}[scale=0.8]
-            % 长直导线
-            \draw[thick] (0, -1) -- (0, 2) node[above] {$I_1$};
-            \draw[->] (0, 0) -- (0, 1);
-            
-            % 三角形线圈
-            \draw[thick] (1, 0.5) -- (2.5, 1.5) -- (2.5, -0.5) -- cycle;
-            % 电流方向 (逆时针/顺时针需根据原图，原图模糊假设顺时针)
-            \draw[->] (2.5, 0.5) -- (2.5, 0.6); 
-            \node at (2, 0.5) {$I_2$};
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw[thick] (0,-1.38)--(0,1.38) (.84,-1)--(.84,1)--(2.572,0)--cycle;
+        \draw[very thick,->] (0,-.45)--(0,.38) node[midway,left]{$I_1$};
+        \draw[very thick,->] (.84,-.45)--(.84,.38) node[midway,right]{$I_2$};
+        \draw[thick,->] (1.1,.85)--(1.95,.36);
+        \draw[thick,->] (2.226,-.2)--(1.36,-.7);
         \end{tikzpicture}
     \end{minipage}
 
+    \newpage
     % --- Q7 (TikZ图) ---
-    \item 
+    \item
     \begin{minipage}[t]{0.6\linewidth}
         将一待测的半导体薄片置于均匀磁场中，$\vec{B}$ 和 $I$ 的方向如图所示，测得霍尔电压为正，则待测样品是（ \hspace{1cm} ）
         \\[0.2cm]
@@ -173,26 +153,20 @@
     \hfill
     \begin{minipage}[t]{0.35\linewidth}
         \centering
-        \begin{tikzpicture}[scale=0.8]
-            % 薄片
-            \draw[thick] (0,0) rectangle (2.5, 1.5);
-            \node at (2.8, 0.75) {$+$};
-            \draw[dashed] (2.5, 0.3) -- (3.0, 0.3) -- (3.0, 1.2) -- (2.5, 1.2);
-            \draw (3.0, 0.75) circle (0.15) node[right] {$V$};
-            
-            % 电流
-            \draw[<-] (0, 0.75) -- (-0.5, 0.75) node[left] {$I$};
-            
-            % 磁场 B (X号)
-            \foreach \x in {0.5, 1.25, 2.0}
-                \foreach \y in {0.4, 1.1}
-                    \node at (\x, \y) {$\times$};
-            \node at (2.2, 0.3) {$\vec{B}$};
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw (0,0) rectangle (1.8,1.6) (0,1.6)--(.21,1.84)--(2.01,1.84)--(1.8,1.6)
+              (2.01,1.84)--(2.01,.24)--(1.8,0);
+        \foreach \x in {.35,.9,1.45} \foreach \y in {.42,1.18} \node at (\x,\y){$\times$};
+        \draw[very thick,->] (0,.8)--(-.83,.8) node[below]{$I$};
+        \draw (.93,1.72) --(.93,2.48) node[midway,left]{$+$} -| (2.86,1.17)
+              (.93,0)--(.93,-.68) node[midway,left]{$-$} -| (2.86,.53);
+        \draw (2.86,.85) circle (.32) node{$V$};
         \end{tikzpicture}
     \end{minipage}
 
     % --- Q8 (TikZ图) ---
-    \item 
+    \item
     \begin{minipage}[t]{0.65\linewidth}
         法拉第圆盘发电机是一个在磁场中转动的导体圆盘。设圆盘的半径为 $R$，其轴线与均匀外磁场 $\vec{B}$ 平行，当圆盘以角速度 $\omega$ 绕轴线逆时针转动时，则（ \hspace{1cm} ）
         \begin{enumerate}[label=\Alph*.]
@@ -205,56 +179,44 @@
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \begin{tikzpicture}[scale=0.7]
-            % 圆盘 (透视)
-            \draw[thick] (0,0) ellipse (1.5 and 0.5);
-            % 轴
-            \draw[dashed] (0, -1) -- (0, 1.5);
-            \draw[->] (0.5, 1.2) arc (0:270:0.2 and 0.1) node[right] {$\omega$};
-            
-            % 磁场线
-            \draw[->] (-1.0, -1) -- (-1.0, -0.2);
-            \draw[->] (1.0, -1) -- (1.0, -0.2);
-            \node at (1.2, -0.8) {$\vec{B}$};
-            
-            % 半径 R
-            \draw[dashed] (0,0) -- (1.5,0);
-            \node at (0.7, 0.2) {$R$};
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw[dashed] (0,-1.85)--(0,1.94);
+        \draw[thick] (0,0) ellipse (1.5 and .72)
+          (-1.5,0)--(-1.5,-.28) arc(180:360:1.5 and .72)--(1.5,0);
+        \fill (0,0) circle(1.2pt) node[left]{$O$};
+        \foreach \x in {-1,-.5,.5,1}{
+          \draw (\x,1.06)--(\x,-.08);
+          \draw[->] (\x,-1.01)--(\x,-1.64);
+        }
+        \draw[->] (0,1.82) ++(145:.5 and .18) arc(145:387:.5 and .18) node[right=4pt]{$\omega$};
+        \node at (-.35,-1.96){$\vec B$};
         \end{tikzpicture}
     \end{minipage}
 
     % --- Q9 (TikZ图) ---
-    \item 
+    \item
     \begin{minipage}[t]{0.65\linewidth}
         如图所示，在圆柱形空间内有一磁感应强度为 $\vec{B}$ 的均匀磁场，其变化率为 $dB/dt > 0$。若在图中 $A$、$B$ 两点间放置一直导线 $ab$ 和弯曲导线 $ab$，下列说法中正确的是（ \hspace{1cm} ）
         \begin{enumerate}[label=\Alph*.]
-            \item $\widehat{ab}$ 中的电动势大于 $\overline{ab}$ 中的电动势，且 $a$ 点电势低于 $b$ 点
+            \item $\overline{ab}$ 中的电动势大于 $\widehat{ab}$ 中的电动势，且 $a$ 点电势低于 $b$ 点
             \item $\overline{ab}$ 中的电动势大于 $\widehat{ab}$ 中的电动势，且 $a$ 点电势高于 $b$ 点
-            \item $\widehat{ab}$ 中的电动势小于 $\overline{ab}$ 中的电动势，且 $a$ 点电势低于 $b$ 点
-            \item $\widehat{ab}$ 中的电动势小于 $\overline{ab}$ 中的电动势，且 $a$ 点电势高于 $b$ 点
+            \item $\overline{ab}$ 中的电动势小于 $\widehat{ab}$ 中的电动势，且 $a$ 点电势低于 $b$ 点
+            \item $\overline{ab}$ 中的电动势小于 $\widehat{ab}$ 中的电动势，且 $a$ 点电势高于 $b$ 点
         \end{enumerate}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \begin{tikzpicture}[scale=0.7]
-            % 磁场区域
-            \draw (0,0) circle (1.5);
-            \foreach \x in {-0.8, 0, 0.8}
-                \foreach \y in {-0.8, 0, 0.8}
-                    \node at (\x,\y) {$\times$};
-            \node at (0.6, 0.6) {$\vec{B}$};
-            
-            % 导线 ab
-            \coordinate (A) at (-1.2, -0.5);
-            \coordinate (B) at (1.2, 0.5);
-            \fill (A) circle (2pt) node[left] {$a$};
-            \fill (B) circle (2pt) node[right] {$b$};
-            
-            % 直线
-            \draw[thick] (A) -- (B);
-            % 曲线
-            \draw[thick] (A) to[bend right=40] (B);
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw (0,0) circle(1.84);
+        \foreach \a in {0,55,125,180,228,312} \node at (\a:1.46){$\times$};
+        \node at (0,1.07){$\vec B$};
+        \fill (0,0) circle(1.55pt) node[above left]{$O$};
+        \draw[thick] (-.69,-.44)--(.69,-.44) arc(0:-180:.69);
+        \fill (-.69,-.44) circle (1.6pt) node[left]{$a$};
+        \fill (.69,-.44) circle (1.6pt) node[right]{$b$};
         \end{tikzpicture}
     \end{minipage}
 
@@ -266,11 +228,12 @@
     % --- Q11 ---
     \item 在积分形式的麦克斯韦方程组中，体现“磁场是无源场”的方程是（ \hspace{1cm} ）
     \\[0.2cm]
-    \twochoices{$\oint_S \vec{D} \cdot d\vec{s} = \int_V \rho dV$}
-               {$\oint_S \vec{B} \cdot d\vec{s} = 0$}
-               {$\oint_L \vec{E} \cdot d\vec{l} = -\int_S \frac{\partial \vec{B}}{\partial t} \cdot d\vec{s}$}
-               {$\oint_L \vec{H} \cdot d\vec{l} = \int_S \vec{J} \cdot d\vec{s} + \int_S \frac{\partial \vec{D}}{\partial t} \cdot d\vec{s}$}
+    \twochoices{$\oiint_S \vec{D} \cdot d\vec{s} = \iiint_V \rho dV$}
+               {$\oiint_S \vec{B} \cdot d\vec{s} = 0$}
+               {$\oint_L \vec{E} \cdot d\vec{l} = -\frac{d\Phi}{dt} = -\iint_S \frac{\partial \vec{B}}{\partial t} \cdot d\vec{s}$}
+               {$\oint_L \vec{H} \cdot d\vec{l} = \iint_S \vec{J} \cdot d\vec{s} + \iint_S \frac{\partial \vec{D}}{\partial t} \cdot d\vec{s}$}
 
+    \newpage
     % --- 接续之前的第二页内容 (Q12-15) ---
     \item 照相机镜头是折射率为 $n_1$ 的玻璃，上面镀有一层折射率为 $n_2$ 的氟化镁透明介质薄膜 ($n_1 > n_2 > 1$)。若要使垂直入射到镜头上的黄绿光（波长 $\lambda$ 约为 550nm）最大限度的进入镜头，即透射得加强（照相机底片对黄绿光最敏感），所镀的薄膜层最小厚度为（ \hspace{1cm} ）
     \\[0.2cm]
@@ -278,7 +241,7 @@
 
     \item 在双缝干涉实验中，若单色光源 $S$ 到两缝 $S_1$、$S_2$ 的距离相等，则观察屏上中央明条纹位于图中所示的 $O$ 处。现将光源 $S$ 纵向向下移动，则（ \hspace{1cm} ）
     \\[0.2cm]
-    \begin{minipage}[t]{0.6\linewidth}
+    \begin{minipage}[c]{0.6\linewidth}
         \begin{enumerate}[label=\Alph*.]
             \item 条纹间距不变，中央明条纹向下移动
             \item 条纹间距减小，中央明条纹向上移动
@@ -287,9 +250,9 @@
         \end{enumerate}
     \end{minipage}
     \hfill
-    \begin{minipage}[t]{0.35\linewidth}
+    \begin{minipage}[c]{0.35\linewidth}
         \centering
-        \vspace{-1cm} 
+
         \begin{tikzpicture}[scale=0.8, >=Stealth]
             \draw[thick] (2, 1.5) -- (2, 0.6);
             \draw[thick] (2, 0.4) -- (2, -0.4);
@@ -301,8 +264,6 @@
             \fill (0,0) circle (1.5pt);
             \draw[dashed, thin] (-0.5, 0) -- (5, 0);
             \node at (4.8, 0.2) {$O$};
-            \draw[thin, gray, ->] (0,0) -- (1.9, 0.5);
-            \draw[thin, gray, ->] (0,0) -- (1.9, -0.5);
         \end{tikzpicture}
     \end{minipage}
 
@@ -312,7 +273,7 @@
 
     \item 物体所发射或吸收的电磁辐射能量是以（ \hspace{1cm} ）为单位进行的，这个最小能量单位称为能量子。
     \\[0.2cm]
-    \fourchoices{$h\nu$}{$\frac{1}{2}mv^2$}{$hc$}{$m\nu$}
+    \fourchoices{$h\nu$}{$\frac{1}{2}mv^2$}{$hc$}{$mv$}
 \end{enumerate}
 
 % ====== 第二部分：判断题 ======
@@ -322,41 +283,31 @@
     \item 若闭合曲线内没有包围传导电流，则曲线上各点的磁场强度必为零。（ \hspace{1cm} ）
     \item 位移电流是由变化电场产生的。（ \hspace{1cm} ）
     \item 在夫琅禾费单缝衍射中，若用白色平行光垂直照射，则衍射图样中央亮纹为白色，两边对称分布着由红到紫的彩色光谱。（ \hspace{1cm} ）
-    \item 在光电效应中，只要入射光的强度足够大，金属中的自由电子就能够吸收光能而逸出金属表面。（ \hspace{1cm} ）
+    \item 在光电效应中，只要入射光的强度足够大，金属中的自由电子就能够吸收光能而逸出金属表面。（\hspace{.55cm}）
 \end{enumerate}
 
+\newpage
 % ====== 第三部分：证明题 ======
 \section*{三、证明题（10 分）}
 \noindent
-\begin{minipage}[t]{0.7\linewidth}
+\begin{minipage}[c]{0.7\linewidth}
     1. 如图所示，在电荷体密度为 $\rho$ 的均匀带电球体中，存在一个球形空腔。如将带电球球心 $O$ 指向球形空腔中心 $O'$ 的矢量用 $\vec{a}$ 表示，试证明球形空腔内任意点的电场强度为 $\vec{E} = \frac{\rho}{3\varepsilon_0}\vec{a}$。
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.28\linewidth}
+\begin{minipage}[c]{0.28\linewidth}
     \centering
-    \begin{tikzpicture}[scale=0.7, >=Stealth]
-        \draw[thick] (0,0) circle (2cm);
-        \node at (-0.2, -0.2) {$O$};
-        \fill (0,0) circle (1.5pt);
-        \draw[thick, fill=white] (1,0) circle (0.8cm);
-        \node at (1, -0.2) {$O'$};
-        \fill (1,0) circle (1.5pt);
-        \draw[->, thick] (0,0) -- (1,0);
-        \node at (0.5, 0.3) {$\vec{a}$};
-        \begin{scope}
-            \clip (0,0) circle (2cm);
-            \fill[pattern=dots, pattern color=gray] (-2,-2) rectangle (2,2);
-            \fill[white] (1,0) circle (0.8cm); 
-        \end{scope}
-        \draw[thick] (0,0) circle (2cm);
-        \draw[thick] (1,0) circle (0.8cm);
-    \end{tikzpicture}
+    \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw[fill=black!12] (0,0) circle(1.52);
+        \draw[fill=white] (.82,.24) circle(.61);
+        \fill (0,0) circle(1.4pt) node[below left]{$O$};
+        \draw[thick,->] (0,0)--(.82,.24) node[midway,above]{$\vec a$} node[below]{$O'$};
+        \end{tikzpicture}
 \end{minipage}
 
 % ====== 第四部分：计算题 ======
 \section*{四、计算题（40 分）（每小题 10 分，共 4 小题）}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
-    \item 
+    \item
     \begin{minipage}[t]{0.65\linewidth}
         将带电荷量为 $Q$ 的导体板 $A$ 从远处移至不带电的导体板 $B$ 附近，$A$、$B$ 板平行放置，如图所示，两导体板几何形状完全相同，面积均为 $S$，移近后两导体板距离为 $d (d \ll \sqrt{S})$。
         (1) 忽略边缘效应，求两导体板间的电势差；
@@ -365,44 +316,44 @@
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \vspace{0.5cm}
-        \begin{tikzpicture}[scale=1, >=Stealth]
-            \draw[thick, fill=gray!20] (0,0) rectangle (0.2, 2.5);
-            \node[above] at (0.1, 2.5) {$A$};
-            \node[below] at (0.1, 0) {$Q$};
-            \draw[thick, fill=gray!20] (1.5,0) rectangle (1.7, 2.5);
-            \node[above] at (1.6, 2.5) {$B$};
-            \draw[<->] (0.2, 1.25) -- (1.5, 1.25);
-            \node[above] at (0.85, 1.25) {$d$};
-             \node at (2.2, 1.25) {$S$};
+
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \foreach \x/\n in {0/A,2/B}{
+         \draw[fill=black!10] (\x,0)--++(.34,.28)--++(0,2.48) node[above]{$\n$}--++(-.34,-.28)--cycle;
+         \draw (\x,0)--++(-.13,0)--++(0,2.48)--++(.13,0) ++(-.13,0)--++(.34,.28)--++(.13,0);
+        }
+        \draw[<->] (.34,1.3)--(1.87,1.3) node[below,midway]{$d$};
+        \node at (2.7,1.32){$S$};
         \end{tikzpicture}
     \end{minipage}
-    \vspace{0.5cm}
 
-    \item 
+
+    \item
     \begin{minipage}[t]{0.65\linewidth}
-        有一同轴电缆，其尺寸如图所示，内芯导体圆柱的半径为 $R_1$，导体圆筒的内外半径分别为 $R_2$、$R_3$，两导体中的电流均为 $I$，但电流的流向相反，试计算以下各处的磁感应强度 
+        有一同轴电缆，其尺寸如图所示，内芯导体圆柱的半径为 $R_1$，导体圆筒的内外半径分别为 $R_2$、$R_3$，两导体中的电流均为 $I$，但电流的流向相反，试计算以下各处的磁感应强度
         (1) $r < R_1$; (2) $R_1 < r < R_2$; (3) $R_2 < r < R_3$; (4) $r > R_3$。
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \vspace{-1cm}
-        \begin{tikzpicture}[scale=0.6, >=Stealth]
-            \coordinate (O) at (0,0);
-            \draw[thick, fill=gray!50] (O) circle (1cm);
-            \draw[thick, fill=gray!30, even odd rule] (O) circle (2cm) (O) circle (2.5cm);
-            \draw[->] (O) -- (45:1cm) node[midway, below right, scale=0.8] {$R_1$};
-            \draw[->] (O) -- (135:2cm) node[midway, above left, scale=0.8] {$R_2$};
-            \draw[->] (O) -- (225:2.5cm) node[midway, below left, scale=0.8] {$R_3$};
-            \node at (0,0) {$\odot$};
-            \node at (0,2.25) {$\otimes$};
-            \draw[dashed] (-3,0) -- (3,0);
+
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw (0,1.45)--(2.4,1.45) arc(90:-90:.71 and 1.45)--(0,-1.45);
+        \draw[fill=black!16] (0,0) ellipse (1.21 and 1.45);
+        \draw[fill=white] (0,0) ellipse (.97 and 1.16);
+        \draw (.1,.53)--(1.03,.53) (.1,-.53)--(1.03,-.53);
+        \draw[fill=black!16] (0,0) ellipse (.44 and .53);
+        \fill (0,0) circle(1.2pt);
+        \draw[->] (0,0)--(-.31,.375) node[above,inner sep=1pt]{$R_1$};
+        \draw[->] (0,0)--(0,-1.16) node[pos=.74,right,inner sep=1pt]{$R_2$};
+        \draw[->] (0,0)--(-.93,-.93) node[left]{$R_3$};
         \end{tikzpicture}
     \end{minipage}
-     \vspace{0.5cm}
 
-    \item 
+
+    \item
     \begin{minipage}[t]{0.65\linewidth}
         如图所示，无限长直导线中载有交变电流 $I = I_0 \sin(\omega t)$，在导线旁有一长为 $a$、宽为 $b$ 的 $N$ 匝矩形线圈，线圈与导线共面，相距为 $d$。求：\\
         (1) 通过 $N$ 匝矩形线圈的磁通量；\\
@@ -412,24 +363,18 @@
     \hfill
     \begin{minipage}[t]{0.3\linewidth}
         \centering
-        \vspace{-0.5cm}
-        \begin{tikzpicture}[scale=0.9, >=Stealth]
-            \draw[thick] (0, -2) -- (0, 3);
-            \draw[->, thick] (0, 0.5) -- (0, 1.5) node[left] {$I$};
-            \coordinate (A) at (1.5, 0);
-            \coordinate (B) at (3.5, 0);
-            \coordinate (C) at (3.5, 2.5);
-            \coordinate (D) at (1.5, 2.5);
-            \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
-            \draw[<->] (0, 0) -- (1.5, 0);
-            \node[below] at (0.75, 0) {$d$};
-            \draw[<->] (1.5, -0.3) -- (3.5, -0.3);
-            \node[below] at (2.5, -0.3) {$a$};
-            \draw[<->] (3.8, 0) -- (3.8, 2.5);
-            \node[right] at (3.8, 1.25) {$b$};
+
+        \vspace{-0.78\baselineskip}
+        \begin{tikzpicture}[scale=.86,>=Stealth,font=\small]
+        \draw[thick] (0,-.6)--(0,2.65) (.94,0) rectangle (2.42,2.08);
+        \draw[very thick,->] (0,.68)--(0,1.8) node[left,midway]{$I$};
+        \draw[<->] (0,1.04)--(.94,1.04) node[below,midway]{$d$};
+        \draw[thin] (.94,0)--(.94,-.5) (2.42,0)--(2.42,-.5) (2.42,0)--(2.93,0) (2.42,2.08)--(2.93,2.08);
+        \draw[<->] (.94,-.32)--(2.42,-.32) node[below,midway]{$a$};
+        \draw[<->] (2.76,0)--(2.76,2.08) node[right,midway]{$b$};
         \end{tikzpicture}
     \end{minipage}
-     \vspace{0.5cm}
+
 
     \item 波长为 $\lambda = 600\text{nm}$ 的单色光垂直入射在一平面透射光栅上，测得第二级主极大的衍射角为 $30^\circ$，且第三级缺级。求：\\
     (1) 光栅常数 $(a+b)$；\\
@@ -437,4 +382,10 @@
     (3) 选定上述的 $(a+b)$ 和 $a$ 后，在衍射角 $-\pi/2 < \phi < \pi/2$ 范围内，理论上可观测到多少条纹？
 \end{enumerate}
 
+\vfill
+\noindent\hrulefill\par
+{\small 校注：原卷计算第 2 题末段印为 $r>R_4$，依图改为 $r>R_3$。第 4 题后两问原均标作 (3)，已依次编号。}
+\begin{center}\footnotesize
+闭卷 A 卷\quad 印数 710\quad 出题院系：物理学院\quad 出题人：韩璐\quad 出题日期：2021 年 12 月 20 日
+\end{center}
 \end{document}

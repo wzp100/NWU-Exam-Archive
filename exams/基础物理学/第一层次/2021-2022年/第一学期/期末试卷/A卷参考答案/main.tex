@@ -1,13 +1,14 @@
 % !TeX program = xelatex
-\documentclass[12pt, a4paper]{ctexart}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
 \usepackage{geometry}
 \usepackage{amsmath, amssymb, bm} % 数学公式与粗体矢量
-\usepackage{enumitem} 
-\usepackage{tikz} 
-\usepackage{fancyhdr} 
-\usepackage{physics} 
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{esint}
+\usetikzlibrary{arrows.meta}
+\definecolor{guide}{HTML}{006960}
+\setlist{itemsep=5pt,topsep=4pt,parsep=0pt}
 
 % --- 页面设置 ---
 \geometry{left=2.0cm, right=2.0cm, top=2.5cm, bottom=2.5cm}
@@ -17,7 +18,7 @@
 \rhead{期末试卷全解}
 \cfoot{第 \thepage 页}
 \renewcommand{\headrulewidth}{0.4pt}
-\setlength{\headheight}{15pt} % 修正页眉高度警告
+\setlength{\headheight}{17pt} % 修正页眉高度警告
 
 % --- 自定义命令 ---
 \newcommand{\ans}[1]{\noindent\textbf{【答案】#1}}
@@ -29,9 +30,10 @@
 \begin{center}
     {\Large \textbf{西北大学 2021-2022 学年第 1 学期 期末考试参考答案与解析}} \\[0.5cm]
     {\textbf{科目：基础物理学（第一层次 II）}}
+\\[5pt]
+{\small 原卷：物理学院\quad 出题人：韩璐\quad 2021 年 12 月 20 日\quad 闭卷 A 卷}\\
+{\small\color{guide}非官方参考答案，图解与校订：OpenAI Codex（GPT-6）}
 \end{center}
-
-\vspace{0.5cm}
 
 % ====== 一、选择题 ======
 \section*{一、选择题（每小题 3 分，共 45 分）}
@@ -53,34 +55,54 @@
     \end{itemize}
 
     \item \ans{A} \\
-    \analysis 静电场环路定理 $\oint_L \vec{E} \cdot d\vec{l} = 0$ 表明，电场力做功与路径无关，只与始末位置有关，这正是\textbf{保守场}的定义。
+    \analysis 静电场环路定理 $\oint_L \vec{E} \cdot d\vec{l} = 0$ 表明，电场力做功与路径无关，只与始末位置有关，这正是\textbf{保守场}的定义。原卷这里写的“安培环路定理”应为“静电场环路定理”。
 
     \item \ans{A} \\
     \analysis 使用\textbf{补偿法}。
     完整的无限长载流圆柱面在内部（轴线处）产生的磁场为 0。
-    将割去的窄条视为一根反向电流的细导线。则 $\vec{B}_{\text{总}} = \vec{B}_{\text{剩余}} + \vec{B}_{\text{窄条}} = 0$，故 $\vec{B}_{\text{剩余}} = - \vec{B}_{\text{窄条}}$。
-    窄条电流 $I = \alpha a$，距离为 $R$，产生磁场大小 $B = \frac{\mu_0 I}{2\pi R} = \frac{\mu_0 \alpha a}{2\pi R}$。
+    因 $a\ll R$，可把被割去的窄条近似看作一根细导线。则 $\vec{B}_{\text{总}} = \vec{B}_{\text{剩余}} + \vec{B}_{\text{窄条}} = 0$，故 $\vec{B}_{\text{剩余}} = - \vec{B}_{\text{窄条}}$。
+    窄条电流 $I = \alpha a$，距离为 $R$，产生磁场大小 $B \simeq \frac{\mu_0 I}{2\pi R} = \frac{\mu_0 \alpha a}{2\pi R}$。
 
-    \item \ans{B} \\
-    \analysis 长直导线 $I_1$ 产生非均匀磁场，距离越近磁场越强。
-    三角形线圈中，靠近导线的一边受到的安培力大于远离导线的部分。
-    根据题目常见图示逻辑（近端电流反向则相斥），线圈受排斥力，将\textbf{离开长直导线平移}。
+    \item \ans{A}\quad\textbf{安培力与距离}\\
+    \analysis 近边和长直导线电流均向上，同向相吸。两斜边的竖直受力分量相互抵消，水平分量向右。把两斜边投影到竖直方向，总投影长度恰等于近边长。每一小段投影处的磁场都比近边弱，因为 $B=\mu_0 I_1/(2\pi r)$ 随距离递减。向左的力占优，且上下对称使合力矩为零，故线圈向导线平移。
 
-    \item \ans{A} \\
-    \analysis 由图可知电流 $I$ 向右，磁场 $\vec{B}$ 向里。
-    若载流子为正电荷（P型），速度 $v$ 向右，洛伦兹力 $F = q\vec{v}\times\vec{B}$ 向上，上表面积聚正电荷，电势高，霍尔电压为正。符合题意。
+    \newpage
+    \item \ans{B}\quad\textbf{霍尔效应}\\
+    \analysis 电流向左，磁场垂直纸面向里。若为电子导电，电子向右漂移，$\vec v\times\vec B$ 向上，乘负电荷后磁力向下。下侧积累电子，上侧电势高，符合电压表上正下负的接法。若为空穴导电，空穴也偏向下侧，但会使下侧带正电，极性相反。
 
-    \item \ans{D} \\
-    \analysis 圆盘逆时针转动。电子速度 $v$ 沿切向，磁场 $B$ 向上。
-    电子受洛伦兹力 $\vec{F} = -e(\vec{v} \times \vec{B})$ 指向圆心。
-    电子在圆心积聚，圆心电势降低；边缘积聚正电荷，电势升高。故圆心电势低于其它位置。
+    \item \ans{C}\quad\textbf{动生电动势}\\
+    \analysis 从上方看圆盘逆时针转动，$\vec\omega$ 向上，磁场向下。右端点速度朝图中上方（俯视），故 $\vec v\times\vec B$ 向左，即指向圆心。正电荷趋向中心，电子趋向边缘。平衡时静电场沿径向向外，大小 $E=\omega r B$，所以
+    \[
+        V(0)-V(r)=\int_0^r\omega r' B\,dr'=\tfrac12 B\omega r^2>0\qquad(r>0).
+    \]
 
-    \item \ans{D} \\
-    \analysis 磁场 $B$ 向里且增加，由楞次定律，感生电场为逆时针方向（$b \to a$）。
-    \begin{itemize}
-        \item \textbf{电势}：非静电力将正电荷从 $b$ 移向 $a$，使得 $a$ 点为正极，故 $a$ 点电势高于 $b$ 点。
-        \item \textbf{电动势}：$\varepsilon = \oint \vec{E} \cdot d\vec{l}$。$\widehat{ab}$ 顺着电场线且路径长，感应电动势大；$\overline{ab}$ 路径短且切割角度大，有效积分值小。故 $\varepsilon_{\text{弧}} > \varepsilon_{\text{直}}$。（注：选项 D 描述虽有瑕疵，但只有 B、D 判定电势正确，结合一般教材选 D）。
-    \end{itemize}
+    \item \ans{C}\quad\textbf{感生电场与路径积分}\\
+    \analysis 取两条路径均从 $a$ 指向 $b$。磁场向里且增强，感生电场逆时针，圆心下方沿直线的分量向右。若直线到圆心的距离为 $h$、弦长为 $\ell$，由 $2\pi rE_{\rm ind}=\pi r^2\,dB/dt$ 得水平分量 $E_x=(h/2)\,dB/dt$，故 $\mathcal E_{\text{直}}>0$。
+    沿弧从 $a$ 到 $b$ 再沿直线返回，恰为逆时针闭合回路。设所围面积为 $S$，则
+    \[
+       \mathcal E_{\text{直}}=\frac{h\ell}{2}\frac{dB}{dt},\qquad
+       \mathcal E_{\text{弧}}-\mathcal E_{\text{直}}=S\frac{dB}{dt}>0.
+    \]
+    两种放置方式下，感生电场均把正电荷推向 $b$，开路时 $V_a<V_b$。
+    \begin{center}
+    \begin{tikzpicture}[>=Stealth,font=\small,scale=.85]
+    \draw (0,0) circle(1.28);
+    \node at (0,.8){$\otimes\, B$};
+    \fill (0,0) circle(1.5pt) node[left]{$O$};
+    \draw[->,very thick,guide] (1.28,0)--(1.28,1.03) node[above]{$\vec v$};
+    \draw[->,very thick] (1.28,0)--(.19,0) node[midway,below]{$\vec F_+$};
+    \node[guide] at (0,-1.72){第 8 题\quad 从上方看圆盘};
+    \begin{scope}[xshift=7cm]
+    \fill[guide!12] (-.88,-.32) arc(180:360:.88)--cycle;
+    \draw[dashed] (0,.75) node[above]{$O$}--(0,-.32) node[midway,right]{$h$};
+    \draw[thick,->] (-.88,-.32) node[left]{$a$}--(.88,-.32) node[right]{$b$};
+    \draw[guide,very thick,->] (-.88,-.32) arc(180:360:.88);
+    \node at (0,-.74){$S$};
+    \node at (-1,.59){$\otimes\, B$};
+    \node[guide] at (0,-1.72){第 9 题\quad 统一积分方向};
+    \end{scope}
+    \end{tikzpicture}
+    \end{center}
 
     \item \ans{C} \\
     \analysis 磁能密度 $w_m = \frac{B^2}{2\mu_0}$。
@@ -88,8 +110,9 @@
     新能量密度 $w' = \frac{(2B_0)^2}{2\mu_0} = 4 \frac{B_0^2}{2\mu_0} = 4w$。
 
     \item \ans{B} \\
-    \analysis $\oint_S \vec{B} \cdot d\vec{S} = 0$ 描述了穿过任意闭合曲面的磁通量为零，即不存在磁单极子（磁场无源）。
+    \analysis $\oiint_S \vec{B} \cdot d\vec{S} = 0$ 描述了穿过任意闭合曲面的磁通量为零，即不存在磁单极子（磁场无源）。
 
+    \newpage
     \item \ans{D} \\
     \analysis $n_1 > n_2 > 1$，上下表面反射均有半波损失，总光程差 $\delta = 2n_2 e$。
     透射加强（反射相消）条件：$2n_2 e = (k + 1/2)\lambda$。最小厚度 ($k=0$) 为 $e = \frac{\lambda}{4n_2}$。
@@ -108,22 +131,23 @@
 \section*{二、判断题（每小题 1 分，共 5 分）}
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
-    \item \ans{$\checkmark$} \\ % 修正：放入数学模式
-    \analysis 电子带负电，受力指向高电势方向，自发向电势能低处运动。
+    \item \ans{$\checkmark$} \\
+    \analysis 由静止释放，动能增量为 $K-0=-\Delta U$。电子开始运动后 $K>0$，故电势能低于初值。
 
-    \item \ans{$\times$} \\ % 修正：放入数学模式
-    \analysis 安培环路定理积分为零仅代表包围电流代数和为零，不代表路径上各点磁场为零。
+    \item \ans{$\times$} \\
+    \analysis 即使在稳恒情形，环量为零也不能推出各点的场为零。例如在匀强磁场中取一个不包围电流的小圆，圆上各点的磁场仍非零。
 
-    \item \ans{$\checkmark$} \\ % 修正：放入数学模式
-    \analysis 位移电流由变化的电场产生。
+    \item \ans{$\checkmark$} \\
+    \analysis 在真空中位移电流密度为 $\vec J_{\rm d}=\varepsilon_0\,\partial\vec E/\partial t$。
 
-    \item \ans{$\checkmark$} \\ % 修正：放入数学模式
-    \analysis 白光衍射，中央重合为白光，边缘因波长不同发生色散（内紫外红）。
+    \item \ans{$\times$（按从中央向外的顺序）}\\
+    \analysis 单缝暗纹满足 $a\sin\theta=k\lambda$，同级红光的衍射角比紫光大。从白色中央亮纹向外看是内紫外红。原句未明说观察方向，若从外往内读，颜色顺序相反。
 
-    \item \ans{$\times$} \\ % 修正：放入数学模式
-    \analysis 光电效应发生条件仅与入射光频率有关，与强度无关。
+    \item \ans{$\times$} \\
+    \analysis 在单光子模型中，须有 $h\nu\ge W_0$。低于截止频率时，增大光强仍不能使电子逸出。
 \end{enumerate}
 
+\newpage
 % ====== 三、证明题 ======
 \section*{三、证明题（10 分）}
 
@@ -134,7 +158,7 @@
 设想在空腔处填补密度为 $\rho$ 的正电荷，同时叠加密度为 $-\rho$ 的负电荷。
 系统等效为：一个均匀带正电的大球（球心 $O$，密度 $\rho$）与一个均匀带负电的小球（球心 $O'$，密度 $-\rho$）的叠加。
 
-设空腔内任意一点 $P$。
+对球内半径 $r$ 的高斯面，$4\pi r^2 E=\rho(4\pi r^3/3)/\varepsilon_0$，故 $\vec E=\rho\vec r/(3\varepsilon_0)$。对空腔内任意一点 $P$ 分别应用此式。
 \begin{itemize}
     \item 大球在 $P$ 点产生的场强：$\vec{E}_1 = \frac{\rho}{3\varepsilon_0} \vec{r}_{OP}$
     \item 负电小球在 $P$ 点产生的场强：$\vec{E}_2 = \frac{-\rho}{3\varepsilon_0} \vec{r}_{O'P}$
@@ -159,20 +183,20 @@
 \begin{enumerate}[label=\arabic*., leftmargin=*]
     % --- 计算题 1 ---
     \item \textbf{解：}
-    
-    (1) 平板电容器可视作无限大均匀带电平面。两板间电荷密度 $\sigma = Q/S$。
-    根据高斯定理，板间电场强度：
-    \[ E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 S} \]
-    两板电势差（电压）：
-    \[ U = E \cdot d = \frac{Qd}{\varepsilon_0 S} \]
 
-    (2) 若将 $B$ 板接地，则 $\varphi_B = 0$。
-    此时两板间的相对电荷量、几何结构均未改变，故电场分布不变。
-    因此两板间的电势差保持不变：
-    \[ U' = U = \frac{Qd}{\varepsilon_0 S} \]
+    (1) 两板尚未接地。由左至右依次记四个表面的电荷为 $q_1,q_2,q_3,q_4$。由电荷守恒，
+    \[q_1+q_2=Q,\qquad q_3+q_4=0.\]
+    忽略边缘效应，每个面在两侧产生大小为 $|q_i|/(2\varepsilon_0 S)$ 的电场。在两块金属内部，合场分别为零，故
+    \[q_1-q_2-q_3-q_4=0,\qquad q_1+q_2+q_3-q_4=0.\]
+    联立得 $(q_1,q_2,q_3,q_4)=(Q/2,Q/2,-Q/2,Q/2)$。间隙场由两内表面叠加，故
+    \[E=\frac{Q}{2\varepsilon_0S},\qquad U_{AB}=V_A-V_B=Ed=\boxed{\frac{Qd}{2\varepsilon_0 S}}.\]
 
+    (2) $B$ 板接地后可与大地交换电荷。因 $d\ll\sqrt S$，忽略外部漏场，$A$ 板电荷几乎全部分布在内表面，$B$ 板内表面感应出 $-Q$。此时
+    \[ U'_{AB}\simeq\frac{Q}{C}=\boxed{\frac{Qd}{\varepsilon_0 S}}=2U_{AB}.\]
+
+    \newpage
     % --- 计算题 2 ---
-    \item \textbf{解：} 利用安培环路定理 $\oint_L \vec{B} \cdot d\vec{l} = \mu_0 I_{\text{内}}$，得 $B = \frac{\mu_0 I_{\text{内}}}{2\pi r}$。
+    \item \textbf{解：} 假定电流在各导体截面内均匀分布，磁场沿周向，正向由内芯电流按右手定则确定。利用安培环路定理 $\oint_L \vec{B} \cdot d\vec{l} = \mu_0 I_{\text{内}}$，得 $B = \frac{\mu_0 I_{\text{内}}}{2\pi r}$。
 
     (1) $r < R_1$：在内导体内部。
     \[ I_{\text{内}} = I \frac{\pi r^2}{\pi R_1^2} \implies B = \frac{\mu_0 I r}{2\pi R_1^2} \]
@@ -181,7 +205,7 @@
     \[ I_{\text{内}} = I \implies B = \frac{\mu_0 I}{2\pi r} \]
 
     (3) $R_2 < r < R_3$：在外导体内部。需扣除反向电流。
-    \[ I_{\text{内}} = I - \int_{R_2}^r \frac{I}{\pi(R_3^2 - R_2^2)} 2\pi r dr = I \left( 1 - \frac{r^2 - R_2^2}{R_3^2 - R_2^2} \right) \]
+    \[ I_{\text{内}} = I - \int_{R_2}^r \frac{I}{\pi(R_3^2 - R_2^2)} 2\pi r' dr' = I \left( 1 - \frac{r^2 - R_2^2}{R_3^2 - R_2^2} \right) \]
     \[ B = \frac{\mu_0 I}{2\pi r} \left( \frac{R_3^2 - r^2}{R_3^2 - R_2^2} \right) \]
 
     (4) $r > R_3$：在电缆外部。总电流为零。
@@ -189,19 +213,20 @@
 
     % --- 计算题 3 ---
     \item \textbf{解：}
-    
-    (1) 长直导线磁场 $B(x) = \frac{\mu_0 I}{2\pi x}$。取宽为 $dx$ 的面元，磁通量：
+
+    (1) 取导线中电流向上为正，线圈法向朝纸内，绕行正向为顺时针。长直导线磁场 $B(x) = \frac{\mu_0 I}{2\pi x}$。取宽为 $dx$ 的面元，单匝磁通量：
     \begin{align*}
-        \Phi &= \int_S \vec{B} \cdot d\vec{S} = \int_d^{d+a} \frac{\mu_0 (I_0 \sin \omega t)}{2\pi x} \cdot b \, dx \\
+        \Phi &= \iint_S \vec{B} \cdot d\vec{S} = \int_d^{d+a} \frac{\mu_0 (I_0 \sin \omega t)}{2\pi x} \cdot b \, dx \\
              &= \frac{\mu_0 I_0 b \sin \omega t}{2\pi} [\ln x]_d^{d+a} \\
              &= \frac{\mu_0 I_0 b \sin \omega t}{2\pi} \ln\left(1 + \frac{a}{d}\right)
     \end{align*}
 
-    (2) 感应电动势：
-    \[ \mathcal{E} = -\frac{d\Phi}{dt} = -\frac{\mu_0 I_0 b \omega \cos \omega t}{2\pi} \ln\left(1 + \frac{a}{d}\right) \]
+    各匝所交链的磁通相同，总磁链为 $\Psi=N\Phi$。\par
+    (2) 对总磁链求时间导数，得到感应电动势
+    \[ \mathcal{E} = -\frac{d\Psi}{dt} = -\frac{N\mu_0 I_0 b \omega \cos \omega t}{2\pi} \ln\left(1 + \frac{a}{d}\right) \]
 
     (3) 互感系数 $M$：
-    \[ M = \frac{\Phi}{I(t)} = \frac{\mu_0 b}{2\pi} \ln\left(1 + \frac{a}{d}\right) \]
+    \[ M = \frac{\Psi}{I(t)} = \frac{N\mu_0 b}{2\pi} \ln\left(1 + \frac{a}{d}\right) \]
 
     % --- 计算题 4 ---
     \item \textbf{解：} 已知 $\lambda = 600 \text{ nm}$。
@@ -209,8 +234,8 @@
     (1) 由光栅方程 $(a+b)\sin\phi = k\lambda$。代入 $k=2, \phi=30^\circ$：
     \[ (a+b) \cdot 0.5 = 2 \times 600 \implies a+b = 2400 \text{ nm} = 2.4 \mu\text{m} \]
 
-    (2) 缺级条件 $k/k' = (a+b)/a$。已知 $k=3$ 缺级：
-    \[ \frac{a+b}{a} = 3 \implies a = \frac{2400}{3} = 800 \text{ nm} = 0.8 \mu\text{m} \]
+    (2) 记 $d=a+b$。第三级主极大与单缝第 $m$ 级暗纹重合，即 $d\sin\phi_3=3\lambda$ 且 $a\sin\phi_3=m\lambda$。两式相除得 $a/d=m/3$。因 $0<a<d$，故 $m=1,2$，最小值对应 $m=1$。
+    \[ a_{\min}=\frac{d}{3}=800\,\mathrm{nm}=0.8\,\mu\mathrm{m}.\]
 
     (3) 可观测级数：
     \[ |k| < \frac{a+b}{\lambda} = \frac{2400}{600} = 4 \]

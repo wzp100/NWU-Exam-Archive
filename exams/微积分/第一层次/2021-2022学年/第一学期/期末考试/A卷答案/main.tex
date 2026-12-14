@@ -1,50 +1,57 @@
-\documentclass[11pt, a4paper]{ctexart}
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage{tikz}
+\definecolor{guide}{HTML}{006960}
+
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{geometry}
 \usepackage{enumitem}
-\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
-
-\title{西北大学 2021—2022 学年第一学期\\《微积分》第一层次期末考试参考答案与解析}
-\date{}
-\author{}
+\geometry{left=2.15cm, right=2.15cm, top=2.15cm, bottom=2.15cm}
 
 \begin{document}
-\maketitle
+\begin{center}
+{\Large\bfseries 西北大学 2021—2022 学年第一学期}\\[4pt]
+{\large\bfseries 《微积分》（第一层次）期末考试参考答案与解析}\\[6pt]
+{\small 数学学院\quad 闭卷 A 卷\quad 出题日期：2021 年 12 月 15 日\quad 考试日期：2022 年 1 月 6 日}
+\\[4pt]
+{\small\color{guide}据原卷及所附答案校订\quad 补充解析与制图：OpenAI Codex（GPT-6）}
+\end{center}
+\setlist{itemsep=3pt,topsep=3pt,parsep=0pt}
+
+
+
+
+
 
 \section*{一、单项选择题（每题 4 分，共 20 分）}
 
 \begin{enumerate}
     \item \textbf{答案：B}
-    
-    \textbf{解析：} 
-    \begin{itemize}
-        \item 选项 A：无穷大（趋于 $\infty$）的倒数极限为 0，即无穷小，正确。
-        \item 选项 B：无穷小的倒数不一定是无穷大。例如，常数 $0$ 是无穷小，但 $1/0$ 无意义；又如 $\alpha(x)$ 震荡趋于 0 时，倒数极限不存在。通常在极限语境下，若分母趋于 0 且不等于 0，倒数才趋于无穷大。作为严格命题，B 是不正确的。
-        \item 选项 C：这是无穷小的基本性质，正确。
-        \item 选项 D：无穷大的乘积仍为无穷大，正确。
-    \end{itemize}
+
+    \textbf{解析：} B 漏了非零条件。取 $\alpha(x)\equiv0$，它是无穷小，倒数却没有定义。若在去心邻域内 $\alpha(x)\ne0$，则 $|1/\alpha(x)|\to+\infty$，即使符号变化也成立。A、D 由取绝对值后的极限法则可得，C 由夹逼定理可得。
 
     \item \textbf{答案：D}
-    
-    \textbf{解析：} 
-    函数 $f(x) = \frac{x^2}{\tan \frac{\pi x}{2}}$。
+
+    \textbf{解析：}
+    对非整数 $x$，将原式写成 $f(x)=x^2\cot(\pi x/2)$，再分别考察整数点。
     \begin{itemize}
-        \item 当 $x \to 0$ 时，$\lim_{x\to 0} \frac{x^2}{\tan \frac{\pi x}{2}} \sim \lim_{x\to 0} \frac{x^2}{\frac{\pi x}{2}} = 0 = f(0)$，所以在 $x=0$ 处连续。
-        \item 当 $\tan \frac{\pi x}{2} = 0$ 时，即 $\frac{\pi x}{2} = k\pi \Rightarrow x = 2k$ ($k$ 为整数)。
-        \item 若 $x = 2k$ 且 $x \neq 0$（即 $x = \pm 2, \pm 4, \dots$），分子 $x^2 \neq 0$，分母为 0，极限为 $\infty$，属于第二类间断点（无穷间断点）。
+        \item 在零点附近，$\tan(\pi x/2)\sim\pi x/2$，故 $f(x)\sim 2x/\pi\to0=f(0)$。
+        \item 若 $m$ 为奇数，$\cos(\pi m/2)=0$ 且 $\sin(\pi m/2)=\pm1$，故 $\lim_{x\to m} f(x)=0=f(m)$。
+        \item 若 $m=2k\ne 0$，令 $x=m+h$，则 $\tan(\pi x/2)=\tan(\pi h/2)\sim\pi h/2$。于是 $f(m+h)\sim 2m^2/(\pi h)$，左极限为 $-\infty$，右极限为 $+\infty$。
     \end{itemize}
 
     \item \textbf{答案：C}
-    
-    \textbf{解析：} 
-    求导 $F'(x) = \frac{d}{dx}\left( x^2 \int_0^x f(t)dt - \int_0^x t^2 f(t)dt \right) = 2x \int_0^x f(t)dt + x^2 f(x) - x^2 f(x) = 2x \int_0^x f(t)dt$。
+
+    \textbf{解析：}
+    变上限项在 $t=x$ 时含有因子 $x^2-x^2=0$，所以
+    \[ F'(x)=2x\int_0^x f(t)\,dt+x^2 f(x)-x^2 f(x)=2x\int_0^x f(t)\,dt. \]
     由已知 $f(0)=0, f'(0)=a \neq 0$，由泰勒公式 $f(t) \sim at$ ($t \to 0$)。
     则 $\int_0^x f(t)dt \sim \int_0^x at dt = \frac{1}{2}ax^2$。
-    所以 $F'(x) \approx 2x \cdot \frac{1}{2}ax^2 = ax^3$。即 $F'(x)$ 与 $x^3$ 同阶，故 $k=3$。
+    所以 $F'(x)/x^3\to a\ne 0$，即 $k=3$。
 
     \item \textbf{答案：C}
-    
-    \textbf{解析：} 
+
+    \textbf{解析：}
     $f(x)$ 是偶函数 $\implies f'(x)$ 是奇函数， $f''(x)$ 是偶函数。
     \begin{itemize}
         \item 已知在 $(-\infty, 0)$ 内 $f'(x) > 0$，则在 $(0, +\infty)$ 内 $f'(x) = -f'(-x) < 0$。
@@ -52,8 +59,8 @@
     \end{itemize}
 
     \item \textbf{答案：D}
-    
-    \textbf{解析：} 
+
+    \textbf{解析：}
     极坐标面积公式 $S = \frac{1}{2} \int_\alpha^\beta r^2(\theta) d\theta$。
     \[
     \begin{aligned}
@@ -65,28 +72,45 @@
     \]
 \end{enumerate}
 
+\newpage
 \section*{二、填空题（每空 4 分，共 20 分）}
 
 6. \textbf{答案：} $\frac{1}{2}$
-   
+
    \textbf{解析：} 令 $t = x^2, dt = 2xdx$。原式 $= \frac{1}{2} \int_0^{+\infty} e^{-t} dt = \frac{1}{2}[-e^{-t}]_0^{+\infty} = \frac{1}{2}$。
 
 7. \textbf{答案：} 0
-   
+
    \textbf{解析：} 该函数为奇函数，图像关于原点对称。二阶导数 $y''(x) = -x(x^2+1)^{-3/2}$，在 $x=0$ 处 $y''(0)=0$，故曲率 $K = \frac{|y''|}{(1+y'^2)^{3/2}} = 0$。
 
 8. \textbf{答案：} $x + y - \pi = 0$
-   
+
    \textbf{解析：} 当 $t = \frac{\pi}{2}$ 时，$x = \pi - 2, y = 2$。切线斜率 $k_t = \frac{y'_t}{x'_t} = \frac{2\sin t}{2(1-\cos t)} \Big|_{t=\pi/2} = 1$。
    法线斜率 $k_n = -1$。方程：$y - 2 = -1(x - (\pi - 2)) \Rightarrow x + y - \pi = 0$。
 
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=stealth, font=\small]
+\draw[->] (-.35,0)--(5.2,0) node[right]{$x$};
+\draw[->] (0,-.22)--(0,3.6) node[above]{$y$};
+\draw[thick] plot[domain=0:134,samples=100] ({2*(\x*pi/180-sin(\x))},{2*(1-cos(\x))});
+\draw[guide,thick] (-.12,3.26159)--(3.14159,0) node[below]{$\pi$};
+\draw[dashed] (.12,.9784)--(2.35,3.2084) node[above right]{切线};
+\fill (1.14159,2) circle(1.6pt) node[right=10pt]{$(\pi-2,2)$};
+\node[guide] at (2.96,.73){法线};
+\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{center}
 9. \textbf{答案：} $\left(\frac{3}{2}\right)^5$ （或 $\frac{243}{32}$）
-   
+
    \textbf{解析：} $\lim_{n \to \infty} \frac{(2n)^{10}(3n)^{20}}{(6n^2)^{15}} = \frac{2^{10} \cdot 3^{20}}{6^{15}} = \frac{2^{10} \cdot 3^{20}}{2^{15} \cdot 3^{15}} = \frac{3^5}{2^5}$。
 
-10. \textbf{答案：} $\frac{3\cos 3x + 2x \cdot 3^{x^2} \ln 3}{2(\sin 3x + 3^{x^2}) \ln 2}$
-    
-    \textbf{解析：} $y = \frac{1}{2} \log_2 (\sin 3x + 3^{x^2})$。利用链式法则求导即可。
+10. \textbf{答案：} $\displaystyle\frac{3\cos 3x}{2\sin 3x\ln 2}+2x\,3^{x^2}\ln 3$，其中 $\sin 3x>0$。
+
+    \textbf{解析：} 原题中根号只覆盖 $\sin 3x$。先换底，再分别对两项使用链式法则。
+    \[
+    y=\frac{\ln(\sin 3x)}{2\ln 2}+e^{x^2\ln3},\qquad
+    y'=\frac{1}{2\ln 2}\cdot\frac{3\cos 3x}{\sin 3x}+e^{x^2\ln 3}\cdot 2x\ln 3.
+    \]
 
 \section*{三、计算题（每题 10 分，共 30 分）}
 
@@ -105,22 +129,38 @@
     \]
 \end{enumerate}
 
+\newpage
 12. \textbf{解：}
 方程两边对 $x$ 求导（注意 $y$ 是 $x$ 的函数）：
 \[ y' f(x) + y f'(x) + 2x f(y) + x^2 f'(y) y' = 2x \]
 将含有 $y'$ 的项移到左边，其余移到右边：
 \[ y' [f(x) + x^2 f'(y)] = 2x - y f'(x) - 2x f(y) \]
-解得：
+在 $f(x)+x^2 f'(y)\ne 0$ 时，两边同除以该系数，得到
 \[ \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{2x - y f'(x) - 2x f(y)}{f(x) + x^2 f'(y)} \]
 
 13. \textbf{解：}
 曲线 $y=\sin x$ 与 $y=\cos x$ 在 $[0, \frac{\pi}{2}]$ 上的交点为 $x = \frac{\pi}{4}$。
 旋转体体积由两部分组成：
 \begin{itemize}
-    \item 在 $[0, \frac{\pi}{4}]$ 上，$\cos x \ge \sin x$，外径为 $\cos x$，内径为 $\sin x$；
-    \item 在 $[\frac{\pi}{4}, \frac{\pi}{2}]$ 上，$\sin x \ge \cos x$，外径为 $\sin x$，内径为 $\cos x$。
+    \item 在 $[0, \frac{\pi}{4}]$ 上，$\cos x \ge \sin x$，外半径为 $\cos x$，内半径为 $\sin x$；
+    \item 在 $[\frac{\pi}{4}, \frac{\pi}{2}]$ 上，$\sin x \ge \cos x$，外半径为 $\sin x$，内半径为 $\cos x$。
 \end{itemize}
-利用对称性，这两部分绕 $x$ 轴旋转的体积相等，或者直接分段计算：
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=2.25cm,>=stealth,font=\small]
+\fill[guide!10] (0,0) -- plot[domain=0:1.570796,samples=80] (\x,{sin(\x r)}) -- plot[domain=1.570796:0,samples=80] (\x,{cos(\x r)})--cycle;
+\draw[->] (-.12,0)--(1.86,0) node[right]{$x$};
+\draw[->] (0,-.1)--(0,1.26) node[left]{$y$};
+\draw[guide,thick] plot[domain=0:1.570796,samples=60] (\x,{sin(\x r)}) node[right]{$\sin x$};
+\draw[thick] plot[domain=0:1.570796,samples=60] (\x,{cos(\x r)});
+\node[above] at (.2,.99){$\cos x$};
+\draw[dashed] (.785398,.707107)--(.785398,0) node[below]{$\pi/4$};
+\draw (1.570796,1)--(1.570796,0) node[below]{$\pi/2$};
+\node[below left] at (0,0){$O$};
+\foreach \x in {.31,1.260796} \draw[guide,very thick] (\x,.305)--(\x,.952);
+\end{tikzpicture}\\
+{\small\color{guide}竖线段绕 $x$ 轴转出圆环，过交点后内外半径互换。}
+\end{center}
+圆环的截面积是 $\pi(R^2-r^2)$。在交点处分段，得到
 \[
 \begin{aligned}
 V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} (\sin^2 x - \cos^2 x) dx \\
@@ -131,6 +171,7 @@ V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{
 \end{aligned}
 \]
 
+\newpage
 \section*{四、证明题（每题 10 分，共 30 分）}
 
 14. \textbf{证明：}
@@ -149,7 +190,7 @@ V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{
     \[ F(0) = f(0) - 0 > 0 \quad (\text{已知 } 0 < f(x)) \]
     \[ F(\frac{\pi}{4}) = f(\frac{\pi}{4}) - 1 < 0 \quad (\text{已知 } f(x) < 1) \]
     由零点定理，至少存在一点 $\xi \in (0, \frac{\pi}{4})$ 使得 $F(\xi) = 0$，即 $f(\xi) = \tan \xi$。
-    
+
     \item \textbf{唯一性：}
     求导 $F'(x) = f'(x) - \sec^2 x$。
     在 $(0, \frac{\pi}{4})$ 内，已知 $f'(x) < 1$。
@@ -159,36 +200,19 @@ V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{
 \end{enumerate}
 
 16. \textbf{证明：}
-令 $F(x) = \int_0^x f(t) dt$。则待证不等式转化为：
-\[ b F'(b) - F(b) - [a F'(a) - F(a)] \le 2 \int_a^b x f(x) dx \]
-令 $G(u) = u \int_0^u f(t)dt = u F(u)$。不完全匹配，尝试另一构造。
-直接考察左式：
-\[ 
-\begin{aligned}
-LHS &= b \int_0^b f(x)dx - a \int_0^a f(x)dx \\
-    &= b \left( \int_0^a f(x)dx + \int_a^b f(x)dx \right) - a \int_0^a f(x)dx \\
-    &= (b-a) \int_0^a f(x)dx + b \int_a^b f(x)dx 
-\end{aligned}
+先假设题中以 $0$ 为下限的积分收敛。左边是同一个函数在 $b$ 和 $a$ 处的差，令
+\[
+  g(u)=u\int_0^u f(t)\,dt,\qquad
+  g'(u)=\int_0^u f(t)\,dt+u f(u).
 \]
-这个路径较为复杂。采用更巧妙的放缩法。
-待证式变形为：
-\[ \int_0^b b f(x) dx - \int_0^a a f(x) dx \le \int_a^b 2x f(x) dx \]
-这依然不直观。最好的方法是利用变上限积分函数求导比较。
-设 $H(t) = 2\int_0^t x f(x) dx - t \int_0^t f(x) dx$。
-求导 $H'(t) = 2t f(t) - [ \int_0^t f(x) dx + t f(t) ] = t f(t) - \int_0^t f(x) dx = \int_0^t (f(t) - f(x)) dx$。
-因为 $f(x)$ 单调增加，当 $x \in (0, t)$ 时，$f(t) > f(x)$，故 $H'(t) > 0$。
-这证明了 $H(t)$ 单调递增。但这并不是题目要求的不等式。
-
-\textbf{正确证法：}
-记 $LHS = b \int_0^b f(x)dx - a \int_0^a f(x)dx$。
-利用分部积分公式 $\int x f(x) dx$ 似乎不可行（因为 $f$ 未必可导）。
-我们令 $g(u) = u \int_0^u f(t) dt$。则 $LHS = g(b) - g(a) = \int_a^b g'(u) du$。
-\[ g'(u) = \int_0^u f(t) dt + u f(u) \]
-因为 $f(x)$ 单调增加，所以 $\int_0^u f(t) dt \le \int_0^u f(u) dt = u f(u)$。
-所以 $g'(u) \le u f(u) + u f(u) = 2 u f(u)$。
-对两边在 $[a, b]$ 上积分：
-\[ \int_a^b g'(u) du \le \int_a^b 2 u f(u) du \]
-\[ g(b) - g(a) \le 2 \int_a^b x f(x) dx \]
-即得证。
-
+对 $0<t\le u$，单调性给出 $f(t)\le f(u)$。将两边从 $\varepsilon$ 积到 $u$，再令 $\varepsilon\downarrow0$，得
+\[
+  \int_0^u f(t)\,dt\le u f(u),\qquad g'(u)\le 2u f(u).
+\]
+最后在 $[a,b]$ 上积分，
+\[
+  b\int_0^b f(t)\,dt-a\int_0^a f(t)\,dt
+  =g(b)-g(a)=\int_a^b g'(u)\,du\le 2\int_a^b u f(u)\,du.
+\]
+{\small\color{guide}\textbf{条件说明}\quad 原题只给出 $(0,+\infty)$ 上连续且单调增加，无法保证下端收敛。例如 $f(x)=-1/x$ 满足这两项条件，但 $\int_0^u f(t)\,dt$ 发散，原式左边没有定义。}
 \end{document}

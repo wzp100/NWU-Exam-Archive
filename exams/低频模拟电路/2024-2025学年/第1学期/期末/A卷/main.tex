@@ -1,63 +1,40 @@
-\documentclass[12pt, a4paper]{ctexart}
-\usepackage[left=2.0cm, right=2.0cm, top=2.5cm, bottom=2.5cm]{geometry}
-\usepackage{amsmath, amssymb}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage{tabularx}
-\usepackage{calc}
-% 核心绘图包
-\usepackage[siunitx]{circuitikz} 
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, calc}
-
-% 电路图样式设置
-\ctikzset{
-    logic ports=ieee,
-    bipoles/length=1.2cm,
-    resistors/scale=0.8,
-    capacitors/scale=0.7,
-    diodes/scale=0.7,
-    transistors/scale=1.0
-}
-
-% 页眉页脚
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-
-% 底部表格定义 (修复版：不使用 float，防止报错)
-\newcommand{\makebottomtable}{
-    \par\vfill
-    \noindent
-    \begin{center}
-        \small
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
-            \hline
-            本卷为 & A 卷 & 印数 & 187 & 出题院系 & 信息学院 & 出题人 & \begin{tabular}{@{}c@{}}陈晓璇 孟娜 \\ 姜博 周延\end{tabular} & 出题日期 & 2024年11月18日 & 审批人 \hspace{1cm} \\ \hline
-        \end{tabular}
-    \end{center}
-}
-
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,UTF8,fontset=fandol]{ctexart}
+\usepackage[margin=19mm,top=22mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{amsmath,enumitem,tabularx,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{西北大学\quad 2024--2025 学年第一学期期末本科考试}
+\fancyhead[R]{低频模拟电路\quad A 卷}
+\cfoot{第 \thepage{} 页}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2em,itemsep=2pt,parsep=0pt,topsep=4pt}
+\newcommand{\question}[2]{\par\medskip{\heiti\large #1}\quad #2\par}
+\tikzset{every picture/.style={line width=.65pt,>=Stealth,font=\small},
+ dot/.style={circle,fill=black,inner sep=1.55pt},port/.style={circle,draw,fill=white,inner sep=1.8pt}}
+\newcommand{\gnd}[2]{\draw (#1,#2)--++(0,-.2) ++(-.27,0)--++(.54,0);}
+% 电阻符号的参数是中心坐标，端点离中心各 0.5 个单位。
+\newcommand{\rh}[3]{\draw (#1-.5,#2-.13) rectangle (#1+.5,#2+.13);
+ \node[above] at (#1,#2+.14) {$#3$};}
+\newcommand{\rv}[3]{\draw (#1-.13,#2-.5) rectangle (#1+.13,#2+.5);
+ \node[right,align=left] at (#1+.15,#2) {#3};}
+\newcommand{\capH}[3]{\draw (#1-.09,#2-.34)--++(0,.68) (#1+.09,#2-.34)--++(0,.68);
+ \node[above] at (#1,#2+.32) {$#3$};}
+% 局部坐标以基极水平线与集电极竖线的交点为原点。
+\newcommand{\npn}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick] (-.58,-.34)--(-.58,.34);
+ \draw (-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.8);
+ \draw[-{Stealth[length=2.1mm]}] (-.58,-.16)--(0,-.55);
+ \draw (0,-.55)--(0,-.8);
+\end{scope}}
+\newcommand{\amp}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw (0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at (.24,.35) {$-$}; \node at (.24,-.35) {$+$};
+ \node at (.77,0) {$A_{#3}$};
+\end{scope}}
 \begin{document}
-
-% --- 抬头 ---
-\begin{center}
-    {\Large \textbf{西北大学 2024-{}-{}2025 学年第 1 学期期末本科考试出题专用纸}}
-\end{center}
-
-\vspace{0.3cm}
-
-\begin{table}[h]
-    \centering
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabular}{|p{2cm}|p{6cm}|p{1.5cm}|p{6cm}|}
-        \hline
-        考试科目 & \textbf{模拟电路} & 总分 & \\ \hline
-    \end{tabular}
-\end{table}
-
-% --- 第一题 ---
-\section*{一、（25 分）简答题（每小题 5 分，共 5 小题）}
+\begin{center}{\Large\heiti 低频模拟电路\quad 期末试卷（A 卷）}\end{center}
+\question{一、（25 分）简答题}{每小题 5 分，共 5 小题。}
 \begin{enumerate}[label=(\arabic*)]
     \item 简述二极管的伏安特性。
     \item 分析一阶有源低通滤波电路的幅频特性。
@@ -66,242 +43,172 @@
     \item 输入电压为单一频率正弦波时，画出单相桥式整流电路输出电压 $u_O$ 和二极管管电压 $u_D$ 的波形。
 \end{enumerate}
 
-\vspace{0.5cm}
 
-% --- 第二题 ---
-\section*{二、（15 分）放大电路如图 1(a) 所示，晶体管 $r_{bb'} = 200\Omega$，$\beta=80$，$U_{BE}=0.7\text{V}$，$U_T=26\text{mV}$。}
-\begin{enumerate}[label=(\arabic*)]
-    \item 求静态工作点；
-    \item 求电压放大倍数、输入电阻、输出电阻；
-    \item 若输出电压 $u_o$ 的波形如图 1(b) 所示的失真情况，则改变电阻 $R_b$ 的大小能否消除失真？为什么？
+\vfill
+\question{二、（15 分）}{放大电路如图 1(a) 所示，晶体管 $r_{be}=1.2\,\mathrm{k}\Omega$，$\beta=80$，$U_{BE}=0.7\,\mathrm V$，$U_T=26\,\mathrm{mV}$。}
+\begin{enumerate}
+ \item 求静态工作点；
+ \item 求电压放大倍数、输入电阻、输出电阻；
+ \item 若输出电压 $u_o$ 的波形如图 1(b) 所示的失真情况，则改变电阻 $R_b$ 的大小能否消除失真？为什么？
 \end{enumerate}
-
-\vspace{0.2cm}
-\begin{figure}[h]
-    \centering
-    \begin{minipage}[b]{0.45\textwidth}
-        \centering
-        % === 图 1(a) 电路图绘制 ===
-        \begin{circuitikz}[scale=0.9]
-            % VCC
-            \draw (0,4) node[above]{$+12\text{V}$} to[short, o-] (0,3.5);
-            \draw (0,3.5) -- (-1.5,3.5) to[R, l_=$R_b$, a^=$565\text{k}\Omega$] (-1.5,1.5) -- (-1.5,1);
-            \draw (0,3.5) -- (1.5,3.5) to[R, l=$R_c$, a=$5\text{k}\Omega$] (1.5,1.5) -- (1.5,1.2);
-            
-            % BJT
-            \draw (0,0.5) node[npn](Q1){T};
-            \draw (Q1.B) -- (-1.5, 0.5) node[circle,fill,inner sep=1pt]{}; % Connect Base to Rb line
-            \draw (Q1.C) -- (1.5, 1.2) node[circle,fill,inner sep=1pt]{};  % Connect Collector to Rc line
-            \draw (Q1.E) to[short] (0,-0.5) node[ground]{};
-            \draw (-1.5,1) -- (-1.5,0.5); % Finish Rb connection
-            
-            % Input
-            \draw (-1.5,0.5) to[C, l_=$C$, -o] (-3,0.5) node[left]{$+$} node[below left]{$u_i$};
-            \draw (-3, -0.5) node[left]{$-$} to[short, o-] (-1.5,-0.5) node[ground]{};
-            
-            % Output
-            \draw (Q1.C) to[short, -o] (3,1.2) node[above]{$+$} node[right]{$u_o$};
-            \draw (3, -0.5) node[below]{$-$} to[short, o-] (1.5,-0.5) node[ground]{};
-            
-        \end{circuitikz}
-        \caption*{(a)}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[b]{0.45\textwidth}
-        \centering
-        % === 图 1(b) 波形图绘制 ===
-        \begin{tikzpicture}[scale=0.8]
-            \draw[->] (-0.5,0) -- (5,0) node[right] {$t$};
-            \draw[->] (0,-2) -- (0,2) node[above] {$u_o$};
-            \draw (0,0) node[below left] {$O$};
-            % 绘制底部失真的正弦波
-            \draw[thick] plot[domain=0:4*pi, samples=100] (\x*0.35, {max(-1.0, 1.5*sin(\x r))});
-            % 标注截止失真
-            \draw[dashed] (0,-1.0) -- (4.5,-1.0);
-        \end{tikzpicture}
-        \vspace{1cm}
-        \caption*{(b)}
-    \end{minipage}
-    \caption*{图 1}
-\end{figure}
-
-\vspace{0.5cm}
-
-% --- 第三题 ---
-\noindent
-\begin{minipage}[t]{0.5\textwidth}
-    \section*{三、（15 分）电路如图 2 所示，}
-    \begin{enumerate}[label=(\arabic*)]
-        \item 判断电路引入的是哪种组态的交流负反馈？
-        \item 求反馈系数；
-        \item 求深度负反馈条件下的电压放大倍数。
-    \end{enumerate}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.45\textwidth}
-    \centering
-    % === 图 2 电路图绘制 ===
-    \begin{circuitikz}[scale=0.8]
-        % T1 (NPN)
-        \draw (0,0) node[npn](Q1){$T_1$};
-        \draw (Q1.E) to[R, l=$R_{e1}$] (0,-2) node[ground]{};
-        \draw (Q1.C) to[R, l=$R_{c1}$] (0,2);
-        
-        % T2 (PNP)
-        \draw (2.5,0.5) node[pnp](Q2){$T_2$};
-        \draw (Q1.C) -- (Q2.B);
-        \draw (Q2.E) to[R, l=$R_{e2}$] (2.5,2.5) -- (2.5,3) node[above]{$+V_{CC}$};
-        \draw (0,2) -- (0,3) -- (2.5,3); % Connect VCC
-        \draw (Q2.C) to[R, l=$R_{c2}$] (2.5,-2) node[ground]{};
-        
-        % Rb1
-        \draw (Q1.B) -- (-1,0) to[R, l=$R_{b1}$] (-1,3) -- (0,3);
-        
-        % Input
-        \draw (-1,0) to[C, l=$C_1$, -o] (-2.5,0) node[left]{$u_i$};
-        
-        % Feedback Rf and C2
-        \draw (Q2.C) to[short] (2.5,-0.5) node[circle,fill,inner sep=1pt]{};
-        \draw (2.5,-0.5) -- (1.5,-0.5) to[R, l_=$R_f$] (0,-0.5) node[circle,fill,inner sep=1pt]{} -- (Q1.E);
-        
-        % Output
-        \draw (Q2.C) to[C, l=$C_2$, *-o] (4, -1.27) node[right]{$u_o$};
-        
-        \node at (2,-3) {图 2};
-    \end{circuitikz}
-\end{minipage}
-
-\vspace{0.5cm}
-
-% --- 第四题 ---
-\noindent
-\begin{minipage}[t]{0.5\textwidth}
-    \section*{四、（15 分）运算电路如图 3 所示，}
-    \begin{enumerate}[label=(\arabic*)]
-        \item $A_1$、$A_2$ 分别构成哪种运算电路？
-        \item 求 $u_{O2}$ 的表达式；
-        \item 求 $u_O$ 的表达式。
-    \end{enumerate}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.45\textwidth}
-    \centering
-    % === 图 3 电路图绘制 ===
-    \begin{circuitikz}[scale=0.7]
-        % A1
-        \draw (0,0) node[op amp] (A1) {$A_1$};
-        \draw (A1.-) -- (-1, 0.5) to[R, l_=$10\text{k}\Omega$, -o] (-2.5, 0.5) node[left] {$u_{I1}$};
-        \draw (A1.-) -- (-1, 0.5) -- (-1, 1.5) to[R, l=$100\text{k}\Omega$] (1, 1.5) -- (1, 0) -- (A1.out);
-        \draw (A1.+) to[R, l=$9.1\text{k}\Omega$] (0, -1.5) node[ground]{};
-        \draw (A1.out) to[short] (1.5, 0) node[above]{$u_{O1}$};
-        
-        % A2
-        \draw (4,0) node[op amp] (A2) {$A_2$};
-        \draw (A2.-) to[R, l_=$10\text{k}\Omega$] (1.5, 0.5) -- (A1.out);
-        \draw (A2.-) -- (2.8, 0.5) -- (2.8, 1.5) to[R, l=$10\text{k}\Omega$] (5, 1.5) -- (5, 0) -- (A2.out);
-        \draw (A2.out) to[short, -o] (5.5, 0) node[right]{$u_O$};
-        
-        % A2 Input 2
-        \draw (A2.+) -- (2.8, -0.5) to[R, l=$5\text{k}\Omega$, -o] (1.5, -0.5) node[left]{$u_{I2}$};
-        \draw (2.8, -0.5) to[R, l=$2.7\text{k}\Omega$] (2.8, -2) node[ground]{};
-        
-        \node at (2.5,-3) {图 3};
-    \end{circuitikz}
-\end{minipage}
-
-\clearpage % 换页
-
-% --- 抬头第二页 ---
 \begin{center}
-    {\Large \textbf{西北大学 2024-{}-{}2025 学年第 1 学期期末本科考试出题专用纸}}
+\begin{tikzpicture}[scale=.94]
+ \npn{0}{0}{1}\node[right] at (0,0) {$T$};
+ \draw (-2.3,0) node[dot]{} --(-1,0) (-2.3,0)--(-2.3,1.05)
+  (-2.3,2.05)--(-2.3,3)--(0,3) node[dot]{} --(1.53,3) node[port]{} node[right=3pt] {$+12\,\mathrm V$};
+ \draw (-2.43,1.05) rectangle (-2.17,2.05);
+ \node[left,align=right] at (-2.45,1.55) {$R_b$\\$565\,\mathrm{k}\Omega$};
+ \rv{0}{1.9}{$R_c$\\$5\,\mathrm{k}\Omega$}
+ \draw (0,3)--(0,2.4) (0,1.4)--(0,.8) node[dot]{} --(2,.8) node[port]{};
+ \capH{-3.55}{0}{C}
+ \draw (-4.55,0) node[port]{} --(-3.64,0) (-3.46,0)--(-2.3,0)
+ (0,-.8)--(0,-1.65) node[dot]{} (-4.55,-1.65) node[port]{} --(2,-1.65) node[port]{};
+ \gnd{0}{-1.65}
+ \foreach \x/\y/\l in {-4.55/0/i,2/.8/o}{
+   \node at (\x,\y-.31) {$+$}; \node at (\x,-1.33) {$-$};
+   \node at (\x,{(\y-1.65)/2}) {$u_{\l}$};}
+ \node at (-1.25,-2.22) {(a)};
+ \begin{scope}[shift={(4.25,.6)}]
+  \draw[->] (-.55,0)--(4.8,0) node[right] {$t$};
+  \draw[->] (0,-1.72)--(0,1.9) node[above] {$u_o$};
+  \node[below left] at (0,0) {$O$};
+  \draw[thick,domain=0:4,samples=201] plot (\x,{min(.9,max(-.9,1.38*sin(90*\x)))});
+  \node at (2,-2.82) {(b)};
+ \end{scope}
+\end{tikzpicture}\par 图 1
 \end{center}
-
-\vspace{0.5cm}
-
-% --- 第五题 ---
-\noindent
-\begin{minipage}[t]{0.55\textwidth}
-\section*{五、（15 分）双端输入-双端输出差分放大电路如图 4 所示，$T_1$ 管和 $T_2$ 管的 $\beta$ 均为 40，$r_{be}$ 均为 $5\text{k}\Omega$。}
-    \begin{enumerate}[label=(\arabic*)]
-        \item 画出差模微变等效电路；
-        \item 求差模放大倍数 $A_d$；
-        \item 若输入直流信号 $u_{I1}=30\text{mV}$，$u_{I2}=20\text{mV}$，则输出动态电压 $\Delta u_O =$？
-    \end{enumerate}
+\vfill
+\begin{minipage}{.39\linewidth}
+\question{三、（15 分）}{电路如图 2 所示。}
+\begin{enumerate}
+ \item 判断电路引入的是哪种组态的交流负反馈？
+ \item 求反馈系数；
+ \item 求深度负反馈条件下的电压放大倍数。
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.60\linewidth}\centering
+\begin{tikzpicture}[scale=.82]
+ \npn{0}{0}{1}\npn{3.05}{1.35}{1}
+ \draw (-2.05,0) node[dot]{}--(-1,0) (-2.05,0)--(-2.05,1.65)
+ (-2.05,2.65)--(-2.05,4)--(0,4) node[dot]{}--(3.05,4) node[dot]{}--(4.45,4) node[port]{} node[right=2pt] {$+V_{CC}$};
+ \rv{-2.05}{2.15}{$R_{b1}$}
+ \rv{0}{2.65}{$R_{c1}$}
+ \draw (0,4)--(0,3.15) (0,2.15)--(0,.8) (0,1.35) node[dot]{}--(2.05,1.35);
+ \rv{3.05}{3.23}{$R_{c2}$}
+ \draw (3.05,4)--(3.05,3.73) (3.05,2.73)--(3.05,2.15)
+ (3.05,2.35) node[dot]{}--(4.15,2.35) node[dot]{}--(5.11,2.35);
+ \capH{5.2}{2.35}{C_2}
+ \draw (5.29,2.35)--(6.5,2.35) node[port]{}--(6.5,.23);
+ \draw (6.37,-.77) rectangle (6.63,.23);
+ \node[left] at (6.32,-.27) {$R_L$};
+ \draw (6.5,-.77)--(6.5,-3.25) node[port]{}--(-4.3,-3.25) node[port]{};
+ \draw (0,-.8)--(0,-1.13) node[dot]{}--(0,-1.72) (0,-2.72)--(0,-3.25) node[dot]{};
+ \rv{0}{-2.22}{$R_{e1}$}
+ % 反馈线跨过第二级发射极引线，交叉处无连接。
+ \draw (3.05,.55)--(3.05,-1.52) node[dot]{}--(3.05,-1.93)
+ (3.05,-2.93)--(3.05,-3.25) node[dot]{};
+ \rv{3.05}{-2.43}{$R_{e2}$}\gnd{3.05}{-3.25}
+ \draw (0,-1.13)--(1,-1.13) (2,-1.13)--(2.92,-1.13) arc (180:0:.13)--(4.15,-1.13)--(4.15,2.35);
+ \rh{1.5}{-1.13}{R_f}
+ \draw (3.05,-1.52)--(4.96,-1.52)--(4.96,-2.36) (4.96,-2.54)--(4.96,-3.25) node[dot]{}
+ (4.61,-2.36)--(5.31,-2.36) (4.61,-2.54)--(5.31,-2.54);
+ \node[right] at (5.31,-2.45) {$C_3$};
+ \capH{-3.24}{0}{C_1}
+ \draw (-4.3,0) node[port]{}--(-3.33,0) (-3.15,0)--(-2.05,0);
+ \node[below] at (-4.3,-.07) {$+$};\node[above] at (-4.3,-3.15) {$-$};\node at (-4.3,-1.6) {$u_i$};
+ \node[right] at (6.8,2.35) {$+$};\node[right] at (6.8,-3.25) {$-$};\node at (7.5,-.25) {$u_o$};
+\end{tikzpicture}\par 图 2
 \end{minipage}
-\hfill
-\begin{minipage}[t]{0.4\textwidth}
-    \centering
-    % === 图 4 电路图绘制 ===
-    \begin{circuitikz}[scale=0.8]
-        \draw (0,3) node[above]{$+V_{CC}$} -- (0,2.5) -- (-1.5,2.5) to[R, l_=$R_c$, a^=$10\text{k}\Omega$] (-1.5,1.5) -- (-1.5,1);
-        \draw (0,2.5) -- (1.5,2.5) to[R, l=$R_c$, a=$10\text{k}\Omega$] (1.5,1.5) -- (1.5,1);
-        
-        % T1 & T2
-        \draw (-1.5,0.5) node[npn](Q1){$T_1$};
-        \draw (1.5,0.5) node[npn, xscale=-1](Q2){\ctikzflipx{$T_2$}}; % Flip T2
-        
-        % Emitters
-        \draw (Q1.E) -- (0, -0.27) -- (Q2.E);
-        \draw (0,-0.27) to[R, l=$R_e$] (0,-2) -- (0,-2.5) node[below]{$-V_{EE}$};
-        
-        % Inputs
-        \draw (Q1.B) to[short, -o] (-3, 0.5) node[left]{$u_{I1}$};
-        \draw (Q2.B) to[short, -o] (3, 0.5) node[right]{$u_{I2}$};
-        
-        % Outputs (Differential)
-        \draw (Q1.C) to[short, -o] (-1.5, 1.5) node[left]{$+$};
-        \draw (Q2.C) to[short, -o] (1.5, 1.5) node[right]{$-$};
-        \draw (0, 1.5) node {$u_o$};
-        
-        \node at (0,-3.5) {图 4};
-    \end{circuitikz}
+\newpage
+\question{四、（15 分）}{运算电路如图 3 所示。}
+\begin{enumerate}
+ \item $A_1$、$A_2$ 分别构成哪种运算电路？
+ \item 求 $u_{O2}$ 的表达式；
+ \item 求 $u_O$ 的表达式。
+\end{enumerate}
+\par\smallskip{\centering
+\begin{tikzpicture}[x=1.05cm,y=.83cm]
+ \amp{0}{0}{1}\amp{5.8}{-.35}{2}
+ \draw (-3,.35) node[port]{} node[left=2pt] {$u_{I1}$}--(-2.25,.35)
+ (-1.25,.35)--(-.5,.35) node[dot]{}--(0,.35);
+ \rh{-1.75}{.35}{10\,\mathrm{k}\Omega}
+ \draw (-.5,.35)--(-.5,1.65)--(.4,1.65) (1.4,1.65)--(2.4,1.65)--(2.4,0) node[dot]{} node[below=2pt] {$u_{O2}$};
+ \rh{.9}{1.65}{100\,\mathrm{k}\Omega}
+ \draw (0,-.35)--(-1.25,-.35) (-2.25,-.35)--(-2.8,-.35);
+ \rh{-1.75}{-.35}{}\node[below] at (-1.75,-.5) {$9.1\,\mathrm{k}\Omega$};\gnd{-2.8}{-.35}
+ \draw (1.65,0)--(3.25,0) (4.25,0)--(5.05,0) node[dot]{}--(5.8,0);
+ \rh{3.75}{0}{10\,\mathrm{k}\Omega}
+ \draw (2.85,-1.28) node[port]{} node[left=2pt] {$u_{I2}$}--(3.25,-1.28)
+ (4.25,-1.28)--(5.05,-1.28)--(5.05,1.28)--(6,1.28) (7,1.28)--(8,1.28)--(8,-.35) node[dot]{};
+ \rh{3.75}{-1.28}{}\node[below] at (3.75,-1.44) {$5\,\mathrm{k}\Omega$};
+ \rh{6.5}{1.28}{10\,\mathrm{k}\Omega}
+ \draw (5.8,-.7)--(5.53,-.7)--(5.53,-1.1) (5.53,-2.1)--(5.53,-2.42);
+ \rv{5.53}{-1.6}{$2.7\,\mathrm{k}\Omega$}\gnd{5.53}{-2.42}
+ \draw (7.45,-.35)--(8.95,-.35) node[port]{} node[right=2pt] {$u_O$};
+\end{tikzpicture}\par 图 3\par}
+\vfill
+\begin{minipage}{.47\linewidth}
+\question{五、（15 分）}{双端输入、双端输出差分放大电路如图 4 所示，$T_1$ 管和 $T_2$ 管的 $\beta$ 均为 40，$r_{be}$ 均为 $5\,\mathrm{k}\Omega$。}
+\begin{enumerate}
+ \item 画出差模微变等效电路；
+ \item 求差模放大倍数 $A_d$；
+ \item 若输入直流信号 $u_{I1}=30\,\mathrm{mV}$，$u_{I2}=20\,\mathrm{mV}$，则输出动态电压 $\Delta u_O=$？
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.51\linewidth}\centering
+\begin{tikzpicture}[scale=.84]
+ \npn{-1.8}{0}{1}\npn{1.8}{0}{-1}
+ \node at (-1.34,0) {$T_1$};\node at (1.34,0) {$T_2$};
+ \draw (-2.8,0)--(-3.52,0) node[port]{} node[left=2pt] {$u_{I1}$}
+ (2.8,0)--(3.52,0) node[port]{} node[right=2pt] {$u_{I2}$};
+ \draw (-1.8,3.16)--(1.8,3.16) node[dot]{}--(3.1,3.16) node[port]{} node[right=2pt] {$+V_{CC}$};
+ \foreach \s in {-1,1}{
+  \draw (\s*1.8,3.16)--(\s*1.8,2.72) (\s*1.8,1.72)--(\s*1.8,.8)
+  (\s*1.8,1.23) node[dot]{}--(\s*.96,1.23) node[port]{};
+  \draw (\s*1.8-.13,1.72) rectangle (\s*1.8+.13,2.72);
+  \node[align=center] at (\s*2.73,2.22) {$R_c$\\$10\,\mathrm{k}\Omega$};
+ }
+ \node at (0,1.23) {$+\;u_o\;-$};
+ \draw (-1.8,-.8)--(0,-.8) node[dot]{}--(1.8,-.8) (0,-.8)--(0,-1.16)
+ (0,-2.16)--(0,-2.52) node[port]{} node[right=2pt] {$-V_{EE}$};
+ \rv{0}{-1.66}{$R_e$}
+\end{tikzpicture}\par 图 4
 \end{minipage}
-
-\vspace{1cm}
-
-% --- 第六题 ---
-\noindent
-\begin{minipage}[t]{0.5\textwidth}
-\section*{六、（15 分）三角波发生电路如图 5 所示，}
-    \begin{enumerate}[label=(\arabic*)]
-        \item $A_1$、$A_2$ 分别构成哪种电路？
-        \item 画出 $A_1$ 构成电路的电压传输特性曲线；
-        \item 定性画出 $u_{O1}$ 与 $u_O$ 的波形。
-    \end{enumerate}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.45\textwidth}
-    \centering
-    % === 图 5 电路图绘制 ===
-    \begin{circuitikz}[scale=0.75]
-        % A1 (Comparator)
-        \draw (0,2) node[op amp] (A1) {$A_1$};
-        % 修正之前的错误：使用 l 和 a，不使用 l2
-        \draw (A1.+) -- (-1, 1.5) to[R, l=$R_2$, a=$20\text{k}\Omega$] (-1, 0) node[ground]{};
-        \draw (A1.-) -- (-0.5, 2.5) node[ground]{}; 
-        
-        % Zener limiting
-        \draw (A1.out) -- (1.5, 2) node[above]{$u_{O1}$};
-        \draw (1.5, 2) -- (1.5, 1.5) to[zD*] (1.5, 0.5) to[zD*] (1.5, -0.5) node[ground]{}; 
-        
-        % A2 (Integrator)
-        \draw (4.5, 2) node[op amp] (A2) {$A_2$};
-        \draw (A2.+) -- (4.5, 1) to[R, l=$R_5$] (4.5, 0) node[ground]{};
-        \draw (1.5, 2) to[R, l=$R_3$, a=$50\text{k}\Omega$] (A2.-);
-        
-        % Capacitor feedback A2
-        \draw (A2.-) -- (3.3, 3.5) to[C, l=$0.01\mu\text{F}$, a=$C$] (5.7, 3.5) -- (A2.out);
-        
-        % A2 Output
-        \draw (A2.out) to[short, -o] (6.5, 2) node[right]{$u_O$};
-        
-        % Feedback loop A2out -> A1+
-        \draw (A2.out) -- (6, 2) -- (6, 4.5) -- (-1, 4.5) to[R, l=$R_4$] (-1, 1.5) -- (A1.+);
-        
-        \node at (2.5,-1) {图 5};
-    \end{circuitikz}
-\end{minipage}
-
-\makebottomtable
-
+\vfill
+\question{六、（15 分）}{三角波发生电路如图 5 所示。}
+\begin{enumerate}
+ \item $A_1$、$A_2$ 分别构成哪种电路？
+ \item 画出 $A_1$ 构成电路的电压传输特性曲线；
+ \item 定性画出 $u_{O1}$ 与 $u_O$ 的波形。
+\end{enumerate}
+\par\smallskip{\centering
+\begin{tikzpicture}[x=1.05cm,y=.83cm]
+ \amp{0}{0}{1}\amp{7}{-.35}{2}
+ \draw (0,.35)--(-1.5,.35);\gnd{-1.5}{.35}
+ \draw (0,-.35)--(-.85,-.35)--(-.85,-1.45) node[dot]{}--(-.85,-3.48)--(.8,-3.48)
+ (1.8,-3.48)--(9.35,-3.48)--(9.35,-.35) node[dot]{};
+ \rh{1.3}{-3.48}{}\node[below] at (1.3,-3.62) {$R_1\quad20\,\mathrm{k}\Omega$};
+ \draw (1.65,0)--(2.15,0) (3.15,0)--(4.12,0) node[dot]{} node[above] {$u_{O1}$}--(4.95,0)
+ (5.95,0)--(6.45,0) node[dot]{}--(7,0);
+ \rh{2.65}{0}{R_4}\rh{5.45}{0}{R_3}\node[below] at (5.45,-.16) {$50\,\mathrm{k}\Omega$};
+ \draw (-.85,-1.45)--(.8,-1.45) (1.8,-1.45)--(4.12,-1.45) node[dot]{}--(4.12,0);
+ \rh{1.3}{-1.45}{}\node[below] at (1.3,-1.59) {$R_2\quad20\,\mathrm{k}\Omega$};
+ % 双向稳压管接在限流电阻之后。
+ \begin{scope}[shift={(4.12,-2.32)}]
+  \draw (0,.87)--(0,-.56) (-.22,.35)--(.22,.35)--(0,0)--cycle
+  (-.22,-.35)--(.22,-.35)--(0,0)--cycle
+  (-.26,.13)--(-.26,0)--(.26,0)--(.26,-.13);
+  \node[right] at (.31,0) {$\pm8\,\mathrm V$};
+  \gnd{0}{-.56}
+ \end{scope}
+ \draw (6.45,0)--(6.45,1.35)--(7.81,1.35) (7.99,1.35)--(9.35,1.35)--(9.35,-.35);
+ \capH{7.9}{1.35}{C\quad 0.01\,\mu\mathrm F}
+ \draw (7,-.7)--(6.65,-.7)--(6.65,-1.22) (6.65,-2.22)--(6.65,-2.56);
+ \rv{6.65}{-1.72}{$R_5$}\gnd{6.65}{-2.56}
+ \draw (8.65,-.35)--(10.45,-.35) node[port]{} node[right=2pt] {$u_O$};
+\end{tikzpicture}\par 图 5\par}
+\vfill
+{\small\centering
+闭卷\quad A 卷\quad 印数 187\quad 出题院系：信息学院\quad 出题日期：2024 年 11 月 18 日\\
+出题人：陈晓璇、孟娜、姜博、周延\par}
 \end{document}

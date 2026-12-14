@@ -1,17 +1,27 @@
 % !TeX program = xelatex
-\documentclass[11pt, a4paper]{ctexart}
+\documentclass[11pt, a4paper,fontset=fandol]{ctexart}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{geometry}
 % 调整页边距，让书写空间更宽敞
 \geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
 \usepackage{enumitem}
 
-\title{西北大学 2021—2022 学年第一学期\\《微积分》第一层次期末考试试卷}
-\date{}
-\author{（作答留白版）}
-
 \begin{document}
-\maketitle
+\begin{center}
+{\Large\bfseries 西北大学 2021—2022 学年第一学期}\\[4pt]
+{\large\bfseries 《微积分》（第一层次）期末考试试卷}\\[6pt]
+{\small 数学学院\quad 闭卷 A 卷\quad 出题日期：2021 年 12 月 15 日\quad 考试日期：2022 年 1 月 6 日}
+
+\smallskip
+\begin{tabular}{|*{6}{c|}}\hline
+题号 & \qquad 一\qquad{} & \qquad 二\qquad{} & \qquad 三\qquad{} & \qquad 四\qquad{} & \quad 总分\quad{} \\ \hline
+分数\rule[-4pt]{0pt}{17pt}&&&&&\\ \hline
+\end{tabular}
+\end{center}
+\noindent 姓名\underline{\hspace{2.6cm}}\quad 专业\underline{\hspace{3cm}}\quad 学号\underline{\hspace{3cm}}\hfill 印数 2430
+\par\smallskip
+\noindent\textbf{答题说明}\quad 请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。
+\setlist[enumerate,2]{nosep}
 
 \section*{一、单项选择题（每题 4 分，共 20 分）}
 \begin{enumerate}[itemsep=1em] % 增加选项之间的间距
@@ -50,20 +60,21 @@
     \end{enumerate}
 \end{enumerate}
 
+\newpage
 \section*{二、填空题（每空 4 分，共 20 分）}
-\begin{enumerate}[resume, itemsep=1.5em] % 增加填空题行间距
+\begin{enumerate}[resume, itemsep=1em] % 增加填空题行间距
     \item 广义积分 $\displaystyle \int_{0}^{+\infty} x e^{-x^2} \mathrm{d}x =$ \underline{\hspace{4cm}}.
 
     \item 曲线 $y = \ln(x + \sqrt{x^2 + 1})$ 在点 $(0, 0)$ 处的曲率 $K$ 为 \underline{\hspace{4cm}}.
 
-    \item 已知曲线的参数方程 $\begin{cases} x = 2(t - \sin t) \\ y = 2(1 - \cos t) \end{cases}$, 则其在 $t = \frac{\pi}{2}$ 处的法线方程为 \underline{\hspace{4cm}}.
+    \item 已知曲线的参数方程 $\begin{cases} x = 2(t - \sin t) \\ y = 2(1 - \cos t) \end{cases}$, 则其在 $t = \frac{\pi}{2}$ 处的法线方程为 \underline{\hspace{2.7cm}}.
 
     \item $\displaystyle \lim_{n \to \infty} \frac{(1+2n)^{10}(1+3n)^{20}}{(1+6n^2)^{15}} =$ \underline{\hspace{4cm}}.
 
-    \item 设 $y = \log_2 \sqrt{\sin 3x + 3^{x^2}}$, 则 $y' =$ \underline{\hspace{4cm}}.
+    \item 设 $y = \log_2 \sqrt{\sin 3x} + 3^{x^2}$, 则 $y' =$ \underline{\hspace{4cm}}.
 \end{enumerate}
 
-\clearpage % 强制分页，开始计算题
+
 
 \section*{三、计算题（每题 10 分，共 30 分）}
 % 设置题目编号接续上一节
@@ -71,18 +82,18 @@
     \item 求极限
     \begin{enumerate}
         \item[(1)] $\displaystyle \lim_{x \to 0} \frac{\sin x - \arctan x}{x^2 \ln(1+x)}$
-        \vspace{7cm} % 留出 7cm 空白
-        
+        \vspace{5cm} % 留出 5cm 空白
+
         \item[(2)] $\displaystyle \lim_{n \to \infty} \frac{1^p + 2^p + 3^p + \cdots + n^p}{n^{p+1}} \quad (p > 0)$
-        \vspace{7cm} % 留出 7cm 空白
+        \vspace{5cm} % 留出 5cm 空白
     \end{enumerate}
     \clearpage % 分页，避免空间不足
 
     \item 设 $y=y(x)$ 由方程 $y f(x) + x^2 f(y) = x^2$ 确定, 其中 $f(x)$ 可微, 试求 $\frac{\mathrm{d}y}{\mathrm{d}x}$.
-    \vspace{10cm} % 留出 10cm 空白
+    \vspace{9cm} % 留出 9cm 空白
 
     \item 求由曲线 $y = \sin x, y = \cos x \; (0 \le x \le \frac{\pi}{2})$ 及直线 $x=0, x=\frac{\pi}{2}$ 所围成的平面图形绕 $x$ 轴旋转而成的立体的体积。
-    \vspace{10cm} % 留出 10cm 空白
+    \vspace{9cm} % 留出 9cm 空白
 \end{enumerate}
 
 \clearpage % 强制分页，开始证明题
@@ -91,14 +102,14 @@
 
 \begin{enumerate}[resume]
     \item 证明：当 $0 < y < x$ 时，$\displaystyle \frac{x-y}{x} < \ln \frac{x}{y} < \frac{x-y}{y}$ 成立。
-    \vspace{10cm} % 留出 10cm 空白
+    \vspace{9cm} % 留出 9cm 空白
 
     \item 设函数 $f(x)$ 在 $[0, \frac{\pi}{4}]$ 上可导且 $0 < f(x) < 1$，在 $(0, \frac{\pi}{4})$ 内 $f'(x) < 1$。证明：在 $(0, \frac{\pi}{4})$ 内有且仅有一个 $x$，使 $f(x) = \tan x$。
-    \vspace{10cm} % 留出 10cm 空白
+    \vspace{9cm} % 留出 9cm 空白
     \clearpage
 
     \item 设 $f(x)$ 是定义在 $(0, +\infty)$ 上的单调增加连续函数。证明：对任何 $0 < a < b$ 成立不等式
-    $$ b \int_{0}^{b} f(x) \mathrm{d}x - a \int_{0}^{a} f(x) \mathrm{d}x \le 2 \int_{a}^{b} x f(x) \mathrm{d}x $$
+    \[ b \int_{0}^{b} f(x) \mathrm{d}x - a \int_{0}^{a} f(x) \mathrm{d}x \le 2 \int_{a}^{b} x f(x) \mathrm{d}x \]
     \vspace{12cm} % 最后一题留更多空白
 \end{enumerate}
 
