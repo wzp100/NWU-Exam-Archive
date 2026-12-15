@@ -17,7 +17,8 @@ MAX_BYTES = 25 * 1024 * 1024
 MAX_PIXELS = 40_000_000
 FORMATS = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp", "GIF": "gif", "BMP": "bmp"}
 HOSTS = {"gchat.qpic.cn", "multimedia.nt.qq.com.cn", "multimedia.nt.qq.com"}
-ACTIONS = {"get_essence_msg_list", "get_msg", "get_forward_msg"}
+FILE_HOSTS = {"cqc-download.ftn.qq.com", "grouptalk.c2c.qq.com"}
+ACTIONS = {"get_essence_msg_list", "get_msg", "get_forward_msg", "get_group_file_url"}
 
 
 class Problem(Exception):
@@ -60,10 +61,16 @@ def image_url(url: str) -> str:
         parts = urlsplit(url)
     except ValueError:
         raise Problem("图片地址格式无效") from None
-    if (parts.scheme not in ("http", "https") or parts.netloc.lower() not in HOSTS
+    host = parts.netloc.lower()
+    if host in FILE_HOSTS:
+        if parts.scheme != "https" or not re.fullmatch(r"/ftn_handler/[0-9a-fA-F]+/?", parts.path):
+            raise Problem("群文件下载地址格式无效")
+    elif host not in HOSTS:
+        raise Problem("非允许的 QQ 图片地址")
+    if (parts.scheme not in ("http", "https")
             or not parts.path.startswith("/") or parts.path.startswith("//") or len(url) > 8192):
         raise Problem("非允许的 QQ 图片地址")
-    return parts._replace(scheme="https", netloc=parts.netloc.lower()).geturl()
+    return parts._replace(scheme="https", netloc=host).geturl()
 
 
 def likely_thumbnail(url):
@@ -75,15 +82,27 @@ def likely_thumbnail(url):
 
 
 def local_server(path: Path) -> tuple[int, str]:
-    """只读取用户指定的独立 OneBot 配置，不读取 QQ 登录信息。"""
+    """只读取用户指定的 NapCat 或 NeroNet 服务配置，不读取 QQ 登录信息。"""
     conf = read_json(path)
+    if not isinstance(conf, dict) or ("network" in conf) == ("networks" in conf):
+        raise Problem("请选择一份 NapCat 或 NeroNet 的 OneBot 服务配置")
     try:
-        server, = [s for s in conf["network"]["httpServers"] if s["enable"] is True]
-        port, token = server["port"], server["token"]
-        if (server["host"] == "127.0.0.1" and type(port) is int and 1 <= port <= 65535
-                and isinstance(token, str) and token):
+        if "networks" in conf:
+            # NeroNet 2.3 省略 enabled 表示启用，默认监听回环地址。
+            server, = [s for s in conf["networks"]["httpServers"] if s.get("enabled", True) is not False]
+            if server.get("enabled", True) is not True or server.get("path", "/") != "/":
+                raise Problem("NeroNet 需要启用根路径 / 的 HTTP 服务")
+            if server.get("messageFormat", "array") != "array":
+                raise Problem("请使用 NeroNet 的 array 消息格式")
+            host, token = server.get("host", "127.0.0.1"), server["accessToken"]
+        else:
+            server, = [s for s in conf["network"]["httpServers"] if s["enable"] is True]
+            host, token = server["host"], server["token"]
+        port = server["port"]
+        if (host == "127.0.0.1" and type(port) is int and 1 <= port <= 65535
+                and isinstance(token, str) and re.fullmatch(r"[!-~]{1,1024}", token)):
             return port, token
-    except (KeyError, TypeError, ValueError):
+    except (AttributeError, KeyError, TypeError, ValueError):
         pass
     raise Problem("配置须仅启用一个带令牌的 127.0.0.1 HTTP 服务")
 
@@ -154,6 +173,10 @@ class Network:
                 or result.get("retcode") != 0 or "data" not in result):
             if action != "get_essence_msg_list" and isinstance(result, dict):
                 reason = result.get("wording") or result.get("message")
+                # NeroNet 为旧精华建立占位 ID，get_msg 可能查不到对应的完整消息。
+                if (action == "get_msg" and result.get("status") == "failed"
+                        and result.get("retcode") == 100 and reason == "NERONET_MESSAGE_NOT_FOUND"):
+                    raise Problem("NeroNet 未保存完整消息，无法补查")
                 if reason in ("消息不存在", "消息不存在或已过期", "消息已过期或者为内层消息，无法获取转发消息"):
                     raise Problem("原消息不存在或已过期")
             self.stop(f"{action} 失败，已停止联网")

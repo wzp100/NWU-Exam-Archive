@@ -244,6 +244,105 @@ class BackupTest(unittest.TestCase):
         self.check_private("test-secret", "not-a-real-token")
         self.https.assert_not_called()
 
+    def test_neronet_local_settings(self):
+        path = self.root / "onebot_test.json"
+        node = {"name": "http-default", "host": "127.0.0.1", "port": self.port,
+                "path": "/", "accessToken": "test-secret", "messageFormat": "array"}
+
+        def config(*nodes):
+            return {"mode": "snapshot", "networks": {"httpServers": list(nodes)}}
+
+        media.write_json(path, config(node, {**node, "enabled": False}))
+        self.assertEqual(media.local_server(path), (self.port, "test-secret"))
+        for extra in ({"host": "0.0.0.0"}, {"enabled": False}, {"accessToken": ""},
+                      {"path": "/custom"}, {"messageFormat": "string"}, {"port": False}):
+            media.write_json(path, config({**node, **extra}))
+            with self.assertRaises(media.Problem):
+                media.local_server(path)
+        for invalid in (config(node, node), config(None), {**config(node), "network": {}}):
+            media.write_json(path, invalid)
+            with self.assertRaises(media.Problem):
+                media.local_server(path)
+
+    def test_neronet_inventory_does_not_download_or_persist_links(self):
+        path = self.root / "onebot_test.json"
+        media.write_json(path, {"networks": {"httpServers": [
+            {"host": "127.0.0.1", "port": self.port, "accessToken": "test-secret"}]}})
+        records = [
+            {"message_id": 1, "content": [PIC, PIC, {"type": "image", "data": {"url": ""}}]},
+            {"message_id": 2, "content": [{"type": "file", "data": {
+                "name": "样图.jpg", "file_id": "/id-secret", "file_size": 100, "busid": 102}}]},
+            {"message_id": 3, "content": [{"type": "text", "data": {"text": "[精华消息内容类型 5]"}}]},
+            {"message_id": 4, "group_id": 999, "content": [PIC]},
+        ]
+        with patch.object(http.client, "HTTPConnection") as api:
+            payload = {"status": "ok", "retcode": 0, "data": records}
+            api.return_value.getresponse.return_value = response(
+                json.dumps(payload).encode(), content_type="application/json")
+            rc, index, issues = self.run_cli("--onebot-config", path, "--budget", 1)
+            api.return_value.request.assert_called_once()
+            _, endpoint, args, headers = api.return_value.request.call_args.args
+            self.assertEqual((endpoint, json.loads(args)), ("/get_essence_msg_list", {"group_id": GROUP}))
+            self.assertEqual(headers["Authorization"], "Bearer test-secret")
+        self.assertEqual(rc, 1)
+        info = index["summary"]
+        self.assertEqual((info["linked_pictures"], info["image_attachments"], info["images"]), (2, 1, 0))
+        self.assertIn("占位符", issues[-2]["reason"])
+        self.assertEqual(info["requests"], 1)
+        self.https.assert_not_called()
+        self.check_private("test-secret", "id-secret", "样图.jpg", "not-a-real-token")
+
+    def test_neronet_stub_does_not_prevent_later_images(self):
+        stub = {"status": "failed", "retcode": 100, "data": None, "wording": "NERONET_MESSAGE_NOT_FOUND"}
+        records = [{"message_id": 11, "content": []}, {"message_id": 12, "content": [PIC]},
+                   {"message_id": 13, "content": [{"type": "image", "data": {"file": "", "url": ""}}]}]
+        replies = [{"status": "ok", "retcode": 0, "data": records}, stub]
+        self.cdn.getresponse.return_value = response(png())
+        with patch.object(http.client, "HTTPConnection") as api:
+            api.return_value.getresponse.side_effect = [
+                response(json.dumps(item).encode(), content_type="application/json") for item in replies]
+            rc, index, issues = self.run_cli("--onebot-port", self.port, "--download")
+            self.assertEqual(api.return_value.request.call_count, 2)
+        self.assertEqual((rc, index["summary"]["unique"], index["summary"]["stop"]), (1, 1, ""))
+        self.assertEqual([i["record"] for i in issues], [1, 3])
+        self.assertIn("NeroNet", issues[0]["reason"])
+        for action, code in [("get_msg", 1400), ("get_essence_msg_list", 100)]:
+            net = media.Network(5, self.port)
+            with patch.object(http.client, "HTTPConnection") as api:
+                api.return_value.getresponse.return_value = response(
+                    json.dumps({**stub, "retcode": code}).encode(), content_type="application/json")
+                with self.assertRaises(media.Problem):
+                    net.onebot(action)
+                self.assertTrue(net.stopped)
+
+    def test_neronet_file_lookup_is_optional_and_scoped(self):
+        url = "https://cqc-download.ftn.qq.com/ftn_handler/AB12CD34/?fname=photo-id"
+        info = {"file_id": "/photo-id", "name": "题目.jpg", "busid": 102, "file_size": 123}
+        file = {"type": "file", "data": info}
+        self.net.onebot = Mock(return_value={"url": url})
+        self.archive.process(1, {"content": [file]})
+        self.assertIn("--image-files", self.archive.failures[0]["reason"])
+        archive = backup.Archive(GROUP, self.images, image_files=True)
+        archive.process(2, {"group_id": 999, "content": [file]})
+        archive.process(3, {"content": [{"type": "node", "data": {"content": [file]}}]})
+        for n, fields in enumerate([{"name": "其他.pdf"}, {"file_size": media.MAX_BYTES + 1},
+                                    {"file_id": "x?token=anything"}], 4):
+            archive.process(n, {"content": [{"type": "file", "data": {**info, **fields}}]})
+        self.net.onebot.assert_not_called()
+        self.https.assert_not_called()
+        self.cdn.getresponse.return_value = response(png())
+        archive.process(7, {"content": [file, file]})
+        self.net.onebot.assert_called_once_with(
+            "get_group_file_url", group_id=GROUP, file_id="/photo-id", busid=102)
+        self.cdn.request.assert_called_once_with("GET", "/ftn_handler/AB12CD34/?fname=photo-id", None, {})
+        _, summary = archive.report()
+        self.assertEqual((summary["images"], summary["unique"], summary["issues"]), (2, 1, 5))
+        self.check_private("photo-id", "题目.jpg")
+        for unsafe in [url.replace("https:", "http:"), url.replace("/ftn_handler/", "/other/"),
+                       url.replace("AB12CD34", "unsafe"), url.replace("qq.com", "qq.com.example")]:
+            with self.assertRaises(media.Problem):
+                media.image_url(unsafe)
+
     def test_budget_resume_uses_validated_local_files(self):
         path = self.root / "list.txt"
         path.write_text(URL + "\n" + URL.replace("/name/", "/other/"), encoding="utf-8")

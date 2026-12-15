@@ -14,7 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from qq_essence_media import (
-    FORMATS, MAX_BYTES, Images, Network, Problem, likely_thumbnail, local_server, read_json, write_json,
+    FORMATS, MAX_BYTES, Images, Network, Problem, image_url, likely_thumbnail, local_server,
+    read_json, write_json,
 )
 
 ROOT = Path(__file__).resolve().parents[1] / "incoming" / "qq-essence" / "backup"
@@ -117,12 +118,15 @@ def redact(text, token=""):
 
 
 class Archive:
-    def __init__(self, group, images, include_text=False):
+    def __init__(self, group, images, include_text=False, image_files=False):
         self.group = group
         self.images = images
         self.net = images.network
         self.include_text = include_text
         self.expand = self.net.port is not None and images.download
+        self.image_files = self.expand and image_files
+        self.linked_pictures = 0
+        self.attachments = 0
         self.lookups = {}
         self.rows = []
         self.failures = []
@@ -143,13 +147,24 @@ class Archive:
             raise Problem(error)
         return result
 
-    def save_picture(self, row, where, data):
+    def save_picture(self, row, where, data, *, attachment=False):
         link = data.get("original_url") or data.get("image_url") or data.get("url")
         file = data.get("file")
         inline = isinstance(file, str) and file.startswith("base64://")
         if not link and isinstance(file, str) and file.startswith(("http://", "https://")):
             link = file
         thumb = data.get("image_thumbnail_url") or data.get("thumbnail_url") or data.get("thumb_url")
+        if not attachment:
+            # 统计有可识别地址的图片位置，不在索引里保留带签名的地址。
+            for candidate in (link, thumb):
+                if not candidate:
+                    continue
+                try:
+                    image_url(candidate)
+                except Problem:
+                    continue
+                self.linked_pictures += 1
+                break
         if not (inline or link or thumb):
             raise Problem("图片缺少可下载地址")
         preview = bool(data.get("is_thumbnail") is True or data.get("is_preview") is True
@@ -183,6 +198,33 @@ class Archive:
                 raise Problem(f"{reason or '缺少大图地址'}，预览图{exc}") from None
             self.fail(row, where, (reason + "，" if reason else "") + "仅取得预览图")
         row["images"].append({"position": where, "preview": preview, **info})
+
+    def attachment(self, row, where, data, *, top_level):
+        # NeroNet 的 file 段使用 name。原始精华导出使用 file_name。
+        name = data.get("file_name") or data.get("name")
+        if not isinstance(name, str) or not IMAGE_NAME.fullmatch(name):
+            raise Problem("已跳过非图片附件或文件名缺失的附件")
+        self.attachments += 1
+        link = data.get("file_url") or data.get("url")
+        thumb = data.get("file_thumbnail_url")
+        if not link and self.image_files and top_level:
+            file_id = data.get("file_id")
+            size = data.get("file_size")
+            if positive_id(size) and int(size) > MAX_BYTES:
+                raise Problem("图片附件超过 25 MiB")
+            if isinstance(file_id, str) and re.fullmatch(r"/?[a-zA-Z0-9_-]{1,512}", file_id):
+                params = {"group_id": self.group, "file_id": file_id}
+                bus = data.get("busid", data.get("file_bus_id"))
+                if positive_id(bus):
+                    params["busid"] = int(bus)
+                result = self.lookup("get_group_file_url", **params)
+                check_group(result, self.group)
+                link = result.get("url")
+        if not link and not thumb:
+            if top_level and data.get("file_id") and not self.image_files:
+                raise Problem("图片附件只有文件 ID，未启用 --image-files")
+            raise Problem("图片附件缺少可用的下载地址")
+        self.save_picture(row, where, {"url": link, "thumbnail_url": thumb}, attachment=True)
 
     def forward(self, data, seen):
         embedded = content(data)
@@ -226,18 +268,15 @@ class Archive:
                 check_group(data, self.group)
                 if kind in ("image", "3"):
                     self.save_picture(row, where, data)
-                elif (isinstance(data.get("file_name"), str) and IMAGE_NAME.fullmatch(data["file_name"])
-                      and (kind == "file" or "file_thumbnail_url" in data)):
-                    # 文件消息只认明确的图片附件，不能把文件图标或分享封面当成考题原图。
-                    self.save_picture(row, where, {
-                        "url": data.get("file_url") or data.get("url"),
-                        "thumbnail_url": data.get("file_thumbnail_url"),
-                    })
+                elif kind in ("file", "4") or ("file_name" in data and "file_thumbnail_url" in data):
+                    self.attachment(row, where, data, top_level=depth == 0)
                 elif kind in ("text", "1"):
                     text = data.get("text")
                     if isinstance(text, str) and text.strip():
                         if "[CQ:image," in text or "[CQ:forward," in text:
                             self.fail(row, where, "字符串消息含 CQ 码，请改用数组格式")
+                        elif re.fullmatch(r"\[精华消息内容类型 -?\d+\]", text):
+                            self.fail(row, where, "接口只返回内容类型占位符")
                         elif self.include_text:
                             row.setdefault("text", []).append(redact(text, self.net.token))
                 elif kind == "forward":
@@ -302,6 +341,7 @@ class Archive:
         files = [pic for row in self.rows for pic in row["images"]]
         summary = {
             "records": len(self.rows), "images": len(files),
+            "linked_pictures": self.linked_pictures, "image_attachments": self.attachments,
             "unique": len({pic["sha256"] for pic in files}), "new": self.images.new,
             "previews": sum(pic["preview"] for pic in files), "issues": len(self.failures),
             "requests": self.net.count, "stop": self.net.stopped,
@@ -344,8 +384,10 @@ def write_gallery(run, rows, failures, summary):
         'grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:1rem}article{padding:1rem;'
         'background:white;overflow-wrap:anywhere}img{width:100%;height:15rem;object-fit:contain}'
         'a{color:#006459}li,b{color:#86511c}</style><h1>群精华图片核对</h1>',
-        f'<p>共 {summary["records"]} 条记录，{summary["unique"]} 张不同图片，'
+        f'<p>共 {summary["records"]} 条记录，已保存 {summary["unique"]} 张不同图片，'
         f'{summary["previews"]} 处仅有预览图，{summary["issues"]} 项待核对。</p>',
+        f'<p>普通图片中有 {summary["linked_pictures"]} 处带可识别的链接，'
+        f'另有 {summary["image_attachments"]} 个图片附件。链接可能已失效或只提供预览。</p>',
         '<p>按文件内容去重。点图查看保存的版本，清晰度和公开权限还需人工核对。</p>',
         '<p><a href="index.json">图片索引</a>　<a href="failures.json">待核对清单</a></p>',
     ]
@@ -377,8 +419,9 @@ def parse_args(argv):
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--input", type=Path, nargs="+", help="精华 JSON、逐行图片链接 TXT 或单群图片目录")
     source.add_argument("--onebot-port", "--napcat-port", type=int, help="显式读取本机 OneBot 精华列表")
-    source.add_argument("--onebot-config", type=Path, help="显式指定本机 NapCat 的 onebot11.json")
+    source.add_argument("--onebot-config", type=Path, help="指定本机 NapCat 或 NeroNet 的 OneBot 配置")
     p.add_argument("--download", action="store_true", help="下载图片，接口模式下允许补查和展开转发")
+    p.add_argument("--image-files", action="store_true", help="额外查询精华中图片附件的群文件地址")
     p.add_argument("--budget", type=int, default=5, help="本轮接口和图片请求总数，默认 5，最多 20")
     p.add_argument("--start", type=int, default=1, help="从第几条开始处理，默认 1")
     p.add_argument("--include-text", action="store_true", help="在本地索引中保留图文的文字部分")
@@ -388,6 +431,8 @@ def parse_args(argv):
         p.error("请检查群号、请求上限（1 至 20）和起始序号（从 1 开始）")
     if args.onebot_port is not None and not 1 <= args.onebot_port <= 65535:
         p.error("本机端口超出范围")
+    if args.image_files and (args.input or not args.download):
+        p.error("--image-files 需要本机 OneBot 接口及 --download")
     return args
 
 
@@ -401,7 +446,7 @@ def main(argv=None):
             token = os.environ.get("ONEBOT_TOKEN", "")
         net = Network(args.budget, port, token)
         images = Images(ROOT / args.group, net, args.download)
-        archive = Archive(args.group, images, args.include_text)
+        archive = Archive(args.group, images, args.include_text, args.image_files)
         try:
             if port:
                 records = unpack(net.onebot("get_essence_msg_list", group_id=args.group), args.group)

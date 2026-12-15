@@ -25,16 +25,17 @@ python scripts/backup_qq_essence.py --group $group --input incoming/photos --pac
 python scripts/backup_qq_essence.py --group $group --input incoming/essence.json --download --budget 5 --pack
 ```
 
-只接受 `gchat.qpic.cn`、`multimedia.nt.qq.com.cn` 和 `multimedia.nt.qq.com` 的 HTTPS 图片请求。旧 HTTP 地址会升级到 HTTPS。不跟随重定向，不打开消息里出现的本地文件路径。正文中的普通链接不会触发下载。
+普通图片只接受 `gchat.qpic.cn`、`multimedia.nt.qq.com.cn` 和 `multimedia.nt.qq.com` 的 HTTPS 请求，旧图床的 HTTP 地址会升级到 HTTPS。群文件地址只接受 `cqc-download.ftn.qq.com` 和 `grouptalk.c2c.qq.com` 的 HTTPS `/ftn_handler/` 文件路径。脚本不跟随重定向，不打开消息里的本地文件路径。正文中的普通链接不会触发下载。
 
 ## 从已登录的本机 OneBot 读取
 
 [腾讯 QQ 软件许可及服务协议](https://ti.qq.com/agreement/index.html) 第 8.2.5 和 8.3 条涉及未经授权的第三方取数和账号限制。小号和低频访问仍有风险。[NapCat 原仓库](https://github.com/NapNeko/NapCatQQ) 已宣布结束。优先使用已有的授权导出文件。
 
-确认本机服务已经登录且只监听回环地址。以下示例直接读取用户指定的 NapCat 配置，要求恰好一个启用的 HTTP 服务，地址为 `127.0.0.1` 且已设置令牌。保持消息格式为 `array`。
+确认本机服务已经登录且只监听回环地址。可选择 NapCat 的 `onebot11.json`，或 NeroNet 的 `config/onebot_<账号>.json`。应恰好启用一个带令牌的 `127.0.0.1` HTTP 服务，使用根路径 `/` 和 `array` 消息格式。脚本不会搜索配置或启动 QQ。
 
 ```powershell
-$conf = Read-Host '请输入本机 onebot11.json 完整路径'
+$group = Read-Host '请输入获准备份的群号'
+$conf = Read-Host '请输入本机 OneBot 服务配置文件的完整路径'
 python scripts/backup_qq_essence.py --group $group --onebot-config $conf --download --budget 5 --pack
 ```
 
@@ -44,8 +45,21 @@ python scripts/backup_qq_essence.py --group $group --onebot-config $conf --downl
 2. 优先读取列表的 `content`。只在缺少内容、有有效 `message_id` 且启用下载时调用 `get_msg`，再核对群号和消息 ID。不会用 `msg_seq` 代替 ID。
 3. 先读合并转发内嵌内容。需要远端展开时仅在 OneBot 下载模式调用 `get_forward_msg`。相同转发 ID 在一次运行中只成功读取一次，遇到循环或过深嵌套就记录问题。
 4. 图片优先使用响应里提供的大图链接。仅有明确的缩略图时仍保存预览并记录缺图。无法仅凭地址或分辨率保证返回的是原图。
+5. 如需下载以文件形式发送的照片，在上面的下载命令末尾加 `--image-files`。脚本只会为该群精华直接附带的图片文件调用 `get_group_file_url`，不枚举群文件或查询转发中的文件 ID。取地址和取图片分别计入预算。只返回 IP、其他域名或缺少地址时记入待核对清单。
 
 [历史精华接口源码](https://github.com/Creep-debug/NapCatQQ/blob/72912f293924f43463b5976b01fc094a8ae11481/packages/napcat-onebot/action/group/GetGroupEssence.ts) 显示，服务端可能自行翻页并并行查询消息，部分消息 ID 由接口生成，未必能补查。脚本的请求计数不包含服务端自行发出的请求。不要循环请求全量列表。
+
+### NeroNet 2.3.1 的只读检查
+
+如只想确认精华列表里有多少图片，可以用下面的命令代替下载命令。它只向本机发一次列表请求。NeroNet 会自行分页，每页请求 50 条，20 页后仍未结束会报错。输出中 `records` 是处理的记录数，`linked_pictures` 是带可识别地址的普通图片位置数，`image_attachments` 是图片附件数。重复位置分别计数，地址是否有效要在实际下载时才能确认。未下载的图片会标记待处理。
+
+```powershell
+python scripts/backup_qq_essence.py --group $group --onebot-config $conf --budget 1
+```
+
+[NeroNet 的解析实现](https://github.com/RinkaSK/NeroNet/blob/v2.3.1/app/index.mjs#L29786-L29833)只保留普通图片的 `image_url`。上游只有缩略图时，接口可能返回空地址。部分分享或合并转发只返回文字摘要，无法据此还原转发 ID。新建的[占位消息](https://github.com/RinkaSK/NeroNet/blob/v2.3.1/app/index.mjs#L34345-L34361)在补查时可能返回 `NERONET_MESSAGE_NOT_FOUND`，脚本会记录后继续处理。
+
+脚本的单群限制仅适用于本次备份。[NeroNet 的隐私说明](https://github.com/RinkaSK/NeroNet/blob/v2.3.1/PRIVACY.md)指出它会保存所接账号收发的消息。根据[部署说明](https://github.com/RinkaSK/NeroNet/blob/v2.3.1/docs/DEPLOY.md#L175-L231)，默认还会响应 `#状态`。建议使用获准的独立账号，关闭状态回复和无关服务。仅检查列表时可用节点的 `actionPolicy` 只允许 `get_essence_msg_list`，并用 `groupIds` 指定一个群。无需开放网页凭据接口。
 
 ## 看结果和补图
 
