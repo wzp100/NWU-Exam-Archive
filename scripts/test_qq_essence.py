@@ -210,6 +210,12 @@ class BackupTest(unittest.TestCase):
         self.assertEqual(index["summary"]["requests"], 0)
         self.https.assert_not_called()
         bundle, = (self.folder / "runs").glob("*/images.zip")
+        gallery = (bundle.parent / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="duplicates"', gallery)
+        self.assertIn('id="previews"', gallery)
+        self.assertIn('href="#record-2"', gallery)
+        self.assertIn('href="#record-1"', gallery)
+        self.assertIn('href="images.zip"', gallery)
         with zipfile.ZipFile(bundle) as z:
             self.assertEqual(z.namelist(), ["0001-01.png", "previews/0001-02.png"])
             self.assertEqual(z.read("0001-01.png"), png())
@@ -335,13 +341,33 @@ class BackupTest(unittest.TestCase):
         self.net.onebot.assert_called_once_with(
             "get_group_file_url", group_id=GROUP, file_id="/photo-id", busid=102)
         self.cdn.request.assert_called_once_with("GET", "/ftn_handler/AB12CD34/?fname=photo-id", None, {})
-        _, summary = archive.report()
+        run, summary = archive.report()
         self.assertEqual((summary["images"], summary["unique"], summary["issues"]), (2, 1, 5))
+        self.assertEqual(archive.rows[-1]["images"][0]["source_type"], "attachment")
+        self.assertIn('id="attachments"', (run / "index.html").read_text(encoding="utf-8"))
         self.check_private("photo-id", "题目.jpg")
         for unsafe in [url.replace("https:", "http:"), url.replace("/ftn_handler/", "/other/"),
                        url.replace("AB12CD34", "unsafe"), url.replace("qq.com", "qq.com.example")]:
             with self.assertRaises(media.Problem):
                 media.image_url(unsafe)
+
+    def test_deleted_file_is_local_failure_but_denial_stops(self):
+        def refused(reason, code=100):
+            result = {"status": "failed", "retcode": code, "data": None,
+                      "wording": f"NERONET_MEDIA_URL_FAILED: server refused (98765 {reason})"}
+            return response(json.dumps(result).encode(), content_type="application/json")
+
+        with patch.object(http.client, "HTTPConnection") as api:
+            api.return_value.getresponse.side_effect = [
+                refused("文件不存在"), refused("文件不存在", 1400), refused("权限不足")]
+            with self.assertRaisesRegex(media.Problem, "群文件不存在"):
+                self.net.onebot("get_group_file_url", group_id=GROUP, file_id="test")
+            self.assertFalse(self.net.stopped)
+            for _ in range(2):
+                net = media.Network(2, self.port)
+                with self.assertRaisesRegex(media.Problem, "停止联网"):
+                    net.onebot("get_group_file_url", group_id=GROUP, file_id="test")
+                self.assertTrue(net.stopped)
 
     def test_budget_resume_uses_validated_local_files(self):
         path = self.root / "list.txt"
@@ -356,6 +382,35 @@ class BackupTest(unittest.TestCase):
         self.assertEqual((rc, index["records"][0]["record"], index["summary"]["requests"]), (0, 2, 0))
         self.assertEqual(self.cdn.request.call_count, 2)
         self.check_private("not-a-real-token", "qpic.cn")
+
+    def test_confirmed_batches_keep_one_snapshot_and_stop_on_enter(self):
+        data = [{"message_id": n, "content": [{"type": "image", "data": {
+            "url": URL.replace("/name/", f"/photo-{n}/")}}]} for n in range(4)]
+        payload = json.dumps({"status": "ok", "retcode": 0, "data": data}).encode()
+        with patch.object(http.client, "HTTPConnection") as api, \
+                patch("sys.stdin.isatty", return_value=True), patch("builtins.input", side_effect=["y", ""]) as ask:
+            api.return_value.getresponse.return_value = response(payload, content_type="application/json")
+            self.cdn.getresponse.side_effect = [response(png()), response(png("red")), response(png("blue"))]
+            rc, result, issues = self.run_cli("--onebot-port", self.port, "--download", "--budget", 2,
+                                               "--confirm-batches")
+            api.return_value.request.assert_called_once()
+            self.assertEqual(ask.call_count, 2)
+        self.assertEqual((rc, result["summary"]["requests"], result["summary"]["images"]), (1, 4, 3))
+        self.assertEqual([item["record"] for item in issues], [4])
+        self.assertIn("上限", issues[0]["reason"])
+        self.check_private("not-a-real-token")
+
+    def test_confirmation_cannot_restart_after_denial(self):
+        confirm = Mock(return_value=True)
+        network = media.Network(1, confirm_batch=confirm)
+        self.cdn.getresponse.return_value = response(status=429)
+        for link in (URL, THUMB):
+            with self.assertRaises(media.Problem):
+                network.download(link)
+        self.assertEqual(network.count, 1)
+        confirm.assert_not_called()
+        with patch("builtins.input", side_effect=EOFError):
+            self.assertFalse(backup.confirm_batch(5, 5))
 
     def test_forward_expansion_bounded(self):
         with patch.object(backup, "MAX_PARTS", 5):
@@ -484,6 +539,31 @@ class BackupTest(unittest.TestCase):
         with self.assertRaises(media.Problem):
             self.images.save(png())
         self.assertEqual(path.read_bytes(), b"keep")
+
+    def test_digest_bucket_and_group_file_hosts_are_narrow(self):
+        bucket = "group-digest-pi-1251316161.file.myqcloud.com"
+        direct = f"https://{bucket}/example_1-name.jpg"
+        download = "https://tjc-download.ftn.qq.com/ftn_handler/0123ABCD/?fname=demo"
+        for url in (direct, download):
+            self.assertEqual(media.image_url(url), url)
+        for unsafe in (direct.replace(bucket, "untrusted-001.file.myqcloud.com"),
+                       direct.replace(bucket, bucket + ".example.org"),
+                       direct.replace("https:", "http:"), direct + "/other",
+                       f"https://{bucket}/..", f"https://{bucket}/%2f", f"https://{bucket}/",
+                       download.replace("https:", "http:"), download.replace("ftn_handler", "other"),
+                       download.replace("tjc-download", "other")):
+            with self.assertRaises(media.Problem):
+                self.images.fetch(unsafe)
+        self.https.assert_not_called()
+        self.cdn.getresponse.side_effect = [response(png()), response(png("red"))]
+        self.archive.process(1, {"content": [{"type": "image", "data": {"url": direct}}]})
+        self.net.onebot = Mock(return_value={"url": download})
+        with_files = backup.Archive(GROUP, self.images, image_files=True)
+        with_files.process(2, {"content": [{"type": "file", "data": {
+            "file_id": "/demo", "name": "例子.png", "busid": 102}}]})
+        self.assertEqual(self.net.count, 2)
+        self.assertFalse(self.archive.failures or with_files.failures)
+        self.check_private(bucket, "ftn_handler", "example_1-name")
 
 
 if __name__ == "__main__":

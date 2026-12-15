@@ -25,7 +25,7 @@ python scripts/backup_qq_essence.py --group $group --input incoming/photos --pac
 python scripts/backup_qq_essence.py --group $group --input incoming/essence.json --download --budget 5 --pack
 ```
 
-普通图片只接受 `gchat.qpic.cn`、`multimedia.nt.qq.com.cn` 和 `multimedia.nt.qq.com` 的 HTTPS 请求，旧图床的 HTTP 地址会升级到 HTTPS。群文件地址只接受 `cqc-download.ftn.qq.com` 和 `grouptalk.c2c.qq.com` 的 HTTPS `/ftn_handler/` 文件路径。脚本不跟随重定向，不打开消息里的本地文件路径。正文中的普通链接不会触发下载。
+普通图片接受 `gchat.qpic.cn`、`multimedia.nt.qq.com.cn` 和 `multimedia.nt.qq.com` 的 HTTPS 请求，旧图床的 HTTP 地址会升级到 HTTPS。群精华存储桶仅接受 `group-digest-pi-1251316161.file.myqcloud.com` 的单层 HTTPS 对象路径。群文件仅接受 `cqc-download.ftn.qq.com`、`tjc-download.ftn.qq.com` 和 `grouptalk.c2c.qq.com` 的 HTTPS `/ftn_handler/` 文件路径。脚本不跟随重定向，不打开消息里的本地文件路径。正文中的普通链接不会触发下载。
 
 ## 从已登录的本机 OneBot 读取
 
@@ -45,7 +45,7 @@ python scripts/backup_qq_essence.py --group $group --onebot-config $conf --downl
 2. 优先读取列表的 `content`。只在缺少内容、有有效 `message_id` 且启用下载时调用 `get_msg`，再核对群号和消息 ID。不会用 `msg_seq` 代替 ID。
 3. 先读合并转发内嵌内容。需要远端展开时仅在 OneBot 下载模式调用 `get_forward_msg`。相同转发 ID 在一次运行中只成功读取一次，遇到循环或过深嵌套就记录问题。
 4. 图片优先使用响应里提供的大图链接。仅有明确的缩略图时仍保存预览并记录缺图。无法仅凭地址或分辨率保证返回的是原图。
-5. 如需下载以文件形式发送的照片，在上面的下载命令末尾加 `--image-files`。脚本只会为该群精华直接附带的图片文件调用 `get_group_file_url`，不枚举群文件或查询转发中的文件 ID。取地址和取图片分别计入预算。只返回 IP、其他域名或缺少地址时记入待核对清单。
+5. 如需下载以文件形式发送的照片，在上面的下载命令末尾加 `--image-files`。脚本只会为该群精华直接附带的图片文件调用 `get_group_file_url`，不枚举群文件或查询转发中的文件 ID。取地址和取图片分别计入预算。只返回 IP、其他域名或缺少地址时记入待核对清单。NeroNet 明确返回文件不存在时，仅记录该附件失败。权限或网络异常仍会停止整轮联网。
 
 [历史精华接口源码](https://github.com/Creep-debug/NapCatQQ/blob/72912f293924f43463b5976b01fc094a8ae11481/packages/napcat-onebot/action/group/GetGroupEssence.ts) 显示，服务端可能自行翻页并并行查询消息，部分消息 ID 由接口生成，未必能补查。脚本的请求计数不包含服务端自行发出的请求。不要循环请求全量列表。
 
@@ -66,10 +66,11 @@ python scripts/backup_qq_essence.py --group $group --onebot-config $conf --budge
 每个群的输出在 `incoming/qq-essence/backup/<群号>/`，整个 `incoming/` 已由 Git 忽略。保留目录结构，直接打开运行结束时显示的 `index.html`。
 
 - `images/` 存放通过校验的原始文件字节，用 SHA-256 去重，内容相似的照片分别保留。
-- `runs/<时间>/` 下有本次核对页、`index.json` 和 `failures.json`。每个图片位置都会保留。加 `--pack` 可按消息序号生成去重的 `images.zip`，仅有预览的图片放进 `previews/`。没有图片时跳过打包。
+- `runs/<时间>/` 下有本次核对页、`index.json` 和 `failures.json`。每个图片位置都会保留。核对页可筛选含图片附件、重复图片或预览图的记录。内容完全相同的图片会标注其他出现位置。加 `--pack` 可按消息序号和图号生成去重的 `images.zip`，仅有预览的图片放进 `previews/`。没有图片时跳过打包。
 - `cache.json` 只保存地址摘要与本地文件名或 404、410 状态。相同链接可以跳过已校验的文件和已知失效的请求。新地址可重新尝试。消息中的下载地址、接口令牌不写入索引。
 - 默认不保存正文。需要文字时加 `--include-text`，会省略常见链接和部分敏感字段。仍需人工核对个人信息、图片元数据和公开权限，切勿直接把备份作为投稿材料。
 - `--budget` 是本次脚本发出的接口与图片请求总数，默认 5，范围为 1 至 20。请求串行执行，间隔至少 5 秒。遇到拒绝访问、限流、异常网页或网络故障时停止联网。没有自动重试。
+- 精华较多时，下载命令可加 `--confirm-batches`，让 `--budget` 限制每一批。达到上限后在终端输入 `y` 才会继续下一批，直接回车停止联网并写出报告。整个过程只读取一次列表，临时链接只保留在内存中。遇到权限或限流错误依然立即停止。
 - 对顺序稳定的本地清单，可以使用 `--start N` 从第 N 条继续，或按原命令重跑利用缓存。实时列表可能重排，不能把序号当成稳定的消息 ID。保留旧索引核对差异。
 
 退出码 0 表示本轮没有已知问题，1 表示索引中有待处理项，2 表示参数、配置或文件读写异常。测试命令只使用合成资料和本机模拟服务。

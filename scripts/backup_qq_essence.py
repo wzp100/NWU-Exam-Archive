@@ -148,6 +148,7 @@ class Archive:
         return result
 
     def save_picture(self, row, where, data, *, attachment=False):
+        origin = "attachment" if attachment else "image"
         link = data.get("original_url") or data.get("image_url") or data.get("url")
         file = data.get("file")
         inline = isinstance(file, str) and file.startswith("base64://")
@@ -175,7 +176,7 @@ class Archive:
             except (ValueError, binascii.Error):
                 raise Problem("内嵌图片编码无效") from None
             info = self.images.save(decoded)
-            row["images"].append({"position": where, "preview": preview, **info})
+            row["images"].append({"position": where, "source_type": origin, "preview": preview, **info})
             if preview:
                 self.fail(row, where, "仅取得预览图")
             return
@@ -197,7 +198,7 @@ class Archive:
             except Problem as exc:
                 raise Problem(f"{reason or '缺少大图地址'}，预览图{exc}") from None
             self.fail(row, where, (reason + "，" if reason else "") + "仅取得预览图")
-        row["images"].append({"position": where, "preview": preview, **info})
+        row["images"].append({"position": where, "source_type": origin, "preview": preview, **info})
 
     def attachment(self, row, where, data, *, top_level):
         # NeroNet 的 file 段使用 name。原始精华导出使用 file_name。
@@ -373,43 +374,106 @@ def pack_images(run, folder, rows):
 
 
 def write_gallery(run, rows, failures, summary):
-    """静态本地预览只引用哈希命名的图片，不加载远端内容。"""
-    lines = [
-        '<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
-        'img-src \'self\' file:; style-src \'unsafe-inline\'">',
-        '<title>群精华图片核对</title><style>body{max-width:68rem;margin:auto;padding:2rem;'
-        'font:16px/1.65 system-ui;color:#183951;background:#f8f7f2}main{display:grid;'
-        'grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:1rem}article{padding:1rem;'
-        'background:white;overflow-wrap:anywhere}img{width:100%;height:15rem;object-fit:contain}'
-        'a{color:#006459}li,b{color:#86511c}</style><h1>群精华图片核对</h1>',
-        f'<p>共 {summary["records"]} 条记录，已保存 {summary["unique"]} 张不同图片，'
-        f'{summary["previews"]} 处仅有预览图，{summary["issues"]} 项待核对。</p>',
-        f'<p>普通图片中有 {summary["linked_pictures"]} 处带可识别的链接，'
-        f'另有 {summary["image_attachments"]} 个图片附件。链接可能已失效或只提供预览。</p>',
-        '<p>按文件内容去重。点图查看保存的版本，清晰度和公开权限还需人工核对。</p>',
-        '<p><a href="index.json">图片索引</a>　<a href="failures.json">待核对清单</a></p>',
-    ]
-    if summary.get("packed"):
-        lines.append('<p><a href="images.zip" download>下载本次图片包</a>，预览图在 previews 子目录。</p>')
-    lines.append("<main>")
+    """本地核对页只引用按内容命名的图片，保留重复文件对应的所有消息位置。"""
+    occurrences = {}
     for row in rows:
-        if not row["images"] and not row.get("text"):
+        for n, pic in enumerate(row["images"], 1):
+            occurrences.setdefault(pic["sha256"], []).append((row["record"], n))
+
+    lines = ["""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>群精华图片核对</title><style>
+*{box-sizing:border-box}
+body{max-width:90rem;margin:auto;padding:clamp(14px,4vw,52px);color:#17372f;background:#f5f6f1;
+font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+h1{font:700 clamp(28px,5vw,44px)/1.4 SimSun,serif;letter-spacing:.04em;margin:.25em 0}
+p{margin:.5rem 0}a{color:#006459;text-underline-offset:.2rem}a:focus-visible,input:focus-visible+label{outline:3px solid #86511c}
+nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.2rem 0}
+nav a:first-child{background:#006459;color:white;border-radius:.5rem;padding:.46rem .9rem;text-decoration:none}
+small{color:#006459;font-weight:600}b,#issues{color:#86511c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.7rem;margin:1rem 0}
+.stats p{margin:0;background:#e2eee7;padding:.6rem 1rem;border-left:3px solid #006459}
+.stats strong{display:block;font-size:1.7rem;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(18rem,100%),1fr));gap:1rem;margin:1rem 0}
+article{background:white;overflow-wrap:anywhere;min-width:0;padding:1rem;border-radius:.75rem;border:1px solid #d9e2dc}
+article:target,#issues:target{outline:3px solid #006459}
+article h2{font-size:1rem;margin:0 0 .5rem}
+figure{margin:0 0 .3rem}figure+figure{border-top:1px solid #d9e2dc;padding-top:1rem}
+img{display:block;width:100%;height:18rem;object-fit:contain;background:#f6f6f1;border-radius:6px;margin:.5rem 0}
+figcaption{font-size:.9rem;color:#49665a}figcaption b{display:block}
+input{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+label{display:inline-block;margin:4px 6px 4px 0;padding:4px 15px;border:1px solid #becfc6;border-radius:2rem;cursor:pointer;background:white}
+input:checked+label{color:white;background:#006459;border-color:#006459}
+#attachments:checked~.grid article:not(.attachments),#duplicates:checked~.grid article:not(.duplicates),
+#previews:checked~.grid article:not(.previews){display:none}
+#issues{padding:1rem;border-radius:.75rem;background:#f6ecdd}#issues h2{margin:0;font-size:1.15rem}
+footer{margin-top:2rem;border-top:1px solid #d5dfd8;padding-top:1rem;font-size:.9rem}
+</style></head><body><header id="top"><small>本地归档　/　未公开</small><h1>群精华图片核对</h1>"""]
+    lines.append('<div class="stats">')
+    for key, label in [("records", "精华记录"), ("images", "已保存位置"), ("unique", "不同图片"),
+                       ("previews", "仅有预览"), ("issues", "待核对项")]:
+        lines.append(f'<p><strong>{summary[key]}</strong>{label}</p>')
+    lines.append('</div>')
+    lines.append(f'<p>普通图片中有 {summary["linked_pictures"]} 处带可识别的链接，'
+                 f'另有 {summary["image_attachments"]} 个图片附件。点图可查看保存的版本。</p>')
+    lines.append('<nav>')
+    if summary.get("packed"):
+        lines.append(f'<a href="images.zip" download>下载 {summary["packed"]} 张图片</a>')
+    lines.append('<a href="index.json">图片索引</a><a href="failures.json">待核对清单</a>')
+    if failures:
+        lines.append('<a href="#issues">查看原因 ↓</a>')
+    lines.append('</nav></header><main>')
+    for key, label, show in [
+        ("all", "全部记录", True),
+        ("attachments", "图片附件", any(p.get("source_type") == "attachment" for r in rows for p in r["images"])),
+        ("duplicates", "重复图片", summary["images"] > summary["unique"]),
+        ("previews", "仅有预览", summary["previews"]),
+    ]:
+        if show:
+            checked = " checked" if key == "all" else ""
+            lines.append(f'<input type="radio" name="filter" id="{key}"{checked}><label for="{key}">{label}</label>')
+    lines.append('<section class="grid">')
+    for row in rows:
+        number, photos = row["record"], row["images"]
+        if not photos and not row.get("text"):
             continue
-        lines.append(f'<article>第 {row["record"]} 条')
+        classes = []
+        if any(p.get("source_type") == "attachment" for p in photos):
+            classes.append("attachments")
+        if any(len(occurrences[p["sha256"]]) > 1 for p in photos):
+            classes.append("duplicates")
+        if any(p["preview"] for p in photos):
+            classes.append("previews")
+        lines.append(f'<article id="record-{number}" class="{" ".join(classes)}"><h2>第 {number:03d} 条</h2>')
         for text in row.get("text", []):
             lines.append(f"<p>{html.escape(text)}</p>")
-        for pic in row["images"]:
+        for n, pic in enumerate(photos, 1):
             url = "../../" + pic["file"]
-            lines.append(f'<p><a href="{url}"><img loading="lazy" src="{url}" alt="精华图片">'
-                         f'{pic["position"]} · {pic["width"]} × {pic["height"]}</a>'
-                         + (" <b>仅预览</b>" if pic["preview"] else "") + "</p>")
+            kind = "图片附件" if pic.get("source_type") == "attachment" else "图片"
+            lines.append(f'<figure><a href="{url}"><img loading="lazy" src="{url}" '
+                         f'alt="第 {number} 条{kind} {n}"></a><figcaption>{kind} {n}　'
+                         f'{pic["width"]} × {pic["height"]}　{pic["bytes"] / 1024:.0f} KiB')
+            if pic["preview"]:
+                lines.append("<b>仅取得预览图</b>")
+            duplicates = occurrences[pic["sha256"]]
+            if len(duplicates) > 1:
+                other = [f'<a href="#record-{r}">第 {r:03d} 条图 {i}</a>'
+                         for r, i in duplicates if (r, i) != (number, n)]
+                lines.append('<b>相同图片也见于' + "、".join(other) + '</b>')
+            lines.append('</figcaption></figure>')
         lines.append("</article>")
-    lines.append('</main><h2>待核对</h2><ul>')
-    for item in failures:
-        lines.append(f'<li>第 {item["record"]} 条 · {item["position"]}　{html.escape(item["reason"])}</li>')
-    lines.append("</ul></html>")
+    lines.append('</section></main>')
+    if failures:
+        lines.append('<section id="issues"><h2>待核对</h2><ul>')
+        for issue in failures:
+            label = f'第 {issue["record"]} 条 · {issue["position"]}' if issue["record"] else "本轮"
+            lines.append(f'<li>{label}　{html.escape(issue["reason"])}</li>')
+        lines.append('</ul></section>')
+    lines.append('<footer>以消息序号和图号标记位置，按文件内容去重。'
+                 '照片可能含有个人信息，清晰度和公开权限需人工核对。　'
+                 '<a href="#top">回到顶部 ↑</a></footer></body></html>')
     (run / "index.html").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -423,6 +487,7 @@ def parse_args(argv):
     p.add_argument("--download", action="store_true", help="下载图片，接口模式下允许补查和展开转发")
     p.add_argument("--image-files", action="store_true", help="额外查询精华中图片附件的群文件地址")
     p.add_argument("--budget", type=int, default=5, help="本轮接口和图片请求总数，默认 5，最多 20")
+    p.add_argument("--confirm-batches", action="store_true", help="每批达到预算后在终端确认是否继续，复用同一份列表")
     p.add_argument("--start", type=int, default=1, help="从第几条开始处理，默认 1")
     p.add_argument("--include-text", action="store_true", help="在本地索引中保留图文的文字部分")
     p.add_argument("--pack", action="store_true", help="将本轮不同图片按消息序号打成 ZIP")
@@ -433,7 +498,17 @@ def parse_args(argv):
         p.error("本机端口超出范围")
     if args.image_files and (args.input or not args.download):
         p.error("--image-files 需要本机 OneBot 接口及 --download")
+    if args.confirm_batches and (not args.download or not sys.stdin or not sys.stdin.isatty()):
+        p.error("--confirm-batches 需要交互终端及 --download")
     return args
+
+
+def confirm_batch(count, size):
+    try:
+        answer = input(f"已请求 {count} 次。是否继续下一批最多 {size} 次请求？输入 y 继续，回车停止联网。")
+    except EOFError:
+        return False
+    return answer.strip().lower() == "y"
 
 
 def main(argv=None):
@@ -444,7 +519,7 @@ def main(argv=None):
             port, token = local_server(args.onebot_config)
         elif port:
             token = os.environ.get("ONEBOT_TOKEN", "")
-        net = Network(args.budget, port, token)
+        net = Network(args.budget, port, token, confirm_batch=confirm_batch if args.confirm_batches else None)
         images = Images(ROOT / args.group, net, args.download)
         archive = Archive(args.group, images, args.include_text, args.image_files)
         try:

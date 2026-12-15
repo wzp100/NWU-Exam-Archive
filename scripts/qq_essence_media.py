@@ -17,7 +17,8 @@ MAX_BYTES = 25 * 1024 * 1024
 MAX_PIXELS = 40_000_000
 FORMATS = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp", "GIF": "gif", "BMP": "bmp"}
 HOSTS = {"gchat.qpic.cn", "multimedia.nt.qq.com.cn", "multimedia.nt.qq.com"}
-FILE_HOSTS = {"cqc-download.ftn.qq.com", "grouptalk.c2c.qq.com"}
+DIGEST_HOST = "group-digest-pi-1251316161.file.myqcloud.com"
+FILE_HOSTS = {"cqc-download.ftn.qq.com", "tjc-download.ftn.qq.com", "grouptalk.c2c.qq.com"}
 ACTIONS = {"get_essence_msg_list", "get_msg", "get_forward_msg", "get_group_file_url"}
 
 
@@ -62,7 +63,12 @@ def image_url(url: str) -> str:
     except ValueError:
         raise Problem("图片地址格式无效") from None
     host = parts.netloc.lower()
-    if host in FILE_HOSTS:
+    if host == DIGEST_HOST:
+        # 精华页使用专用的腾讯云存储桶，不能信任所有用户可创建的云存储域名。
+        if (parts.scheme != "https" or not re.fullmatch(r"/[A-Za-z0-9_.-]+", parts.path)
+                or parts.path in ("/.", "/..")):
+            raise Problem("群精华图片地址格式无效")
+    elif host in FILE_HOSTS:
         if parts.scheme != "https" or not re.fullmatch(r"/ftn_handler/[0-9a-fA-F]+/?", parts.path):
             raise Problem("群文件下载地址格式无效")
     elif host not in HOSTS:
@@ -110,8 +116,10 @@ def local_server(path: Path) -> tuple[int, str]:
 class Network:
     """所有接口及图片共用一次运行的预算。无自动重试、重定向或系统代理。"""
 
-    def __init__(self, budget: int, port: int | None = None, token: str = ""):
+    def __init__(self, budget: int, port: int | None = None, token: str = "", *, confirm_batch=None):
         self.budget = budget
+        self.batch_size = budget
+        self.confirm_batch = confirm_batch
         self.port = port
         self.token = token
         self.count = 0
@@ -125,7 +133,11 @@ class Network:
         if self.stopped:
             raise Problem("本轮联网已停止")
         if self.count >= self.budget:
-            raise Problem("已达本轮请求上限")
+            # 仅在显式开启分批确认时复用内存里的列表。拒绝后不再询问或发请求。
+            if self.confirm_batch is None or not self.confirm_batch(self.count, self.batch_size):
+                self.confirm_batch = None
+                raise Problem("已达本轮请求上限")
+            self.budget += self.batch_size
         if self.count:
             time.sleep(5)
         self.count += 1
@@ -177,6 +189,10 @@ class Network:
                 if (action == "get_msg" and result.get("status") == "failed"
                         and result.get("retcode") == 100 and reason == "NERONET_MESSAGE_NOT_FOUND"):
                     raise Problem("NeroNet 未保存完整消息，无法补查")
+                if (action == "get_group_file_url" and result.get("status") == "failed"
+                        and result.get("retcode") == 100 and isinstance(reason, str)
+                        and re.fullmatch(r"NERONET_MEDIA_URL_FAILED: server refused \(-?\d+ 文件不存在\)", reason)):
+                    raise Problem("群文件不存在")
                 if reason in ("消息不存在", "消息不存在或已过期", "消息已过期或者为内层消息，无法获取转发消息"):
                     raise Problem("原消息不存在或已过期")
             self.stop(f"{action} 失败，已停止联网")
