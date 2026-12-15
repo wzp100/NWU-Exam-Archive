@@ -1,0 +1,144 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2017--2018 学年第 2 学期本科考试}{基础物理学（上）\quad A 卷}
+\newcommand{\wavedraw}[1]{%
+ \begin{tikzpicture}[x=.75cm,y=.93cm,>=Stealth,font=\small]
+ \draw[->](-.15,0)--(8.4,0)node[right]{$x$};
+ \draw[->](0,-1.3)--(0,1.37)node[above]{$y$};
+ \node[below left] at (0,0){$O$};
+ \draw[dashed](0,1)node[left]{$A$}--(1.35,1);
+ \draw[dashed](0,-1)node[left]{$-A$}--(4.05,-1);
+ \ifnum#1=0
+  \draw[thick,ink] plot[samples=120,domain=0:8.1](\x,{sin(\x*360/5.4)});
+  \node at(4,-1.63){（A）};
+ \else
+  \draw[thick,ink] plot[samples=120,domain=0:6.75](\x,{sin(\x*360/5.4)});
+  \draw[thick,->] (3.35,1.03)--(5.2,1.03) node[midway,above]{$u$};
+  \node at(4,-1.63){（B）};
+ \fi
+ \foreach \s/\p/\where in {a/.52/above left,b/2.18/above right,c/3.22/below left,d/4.88/below right}{
+   \fill (\p,{sin(\p*360/5.4)})circle(1.25pt)node[\where,inner sep=2pt]{$\s$};}
+ \end{tikzpicture}}
+\begin{document}
+\input{archive.tex}
+\brief{原卷抬头“本科考试出题专用纸”\quad 闭卷\quad 页脚手注 1230 份\quad 考试日期未显示}
+\brief{姓名\blank[1.5cm]\quad 年级\blank[1.1cm]\quad 院系\blank[1.5cm]\quad 专业\blank[1.6cm]\quad 学号\blank[2cm]\quad 总分\blank[1.5cm]}
+\textbf{注意}\quad 所有答案写在答题纸上，并标明题号。
+\parttitle{一、选择题}{每小题 3 分，共 30 分}
+\qt{1} 质点作曲线运动，$\vec r\,(x,y)$ 表示位置矢量，$S$ 表示路程，$a_\tau$ 表示切向加速度，下列表达式中正确的是\pick。
+\four{$\dfrac{\dd v}{\dd t}=a$}{$\dfrac{\dd r}{\dd t}=v$}{$\dfrac{\dd s}{\dd t}=v$}{$\left|\dfrac{\dd^2\vec r}{\dd t^2}\right|=\vec a$}
+\qt{2} 关于质点系内质点间内力作功的问题，下列说法中正确的是\pick。
+\begin{enumerate}[label=\Alph*、,itemsep=0pt,leftmargin=2.5em]
+ \item 一对内力所作的功之和一定为零；
+ \item 一对内力所作的功之和一定不为零；
+ \item 一对内力所作的功之和一般不为零，但不排斥为零的情况；
+ \item 一对内力所作的功之和是否为零，取决于参考系的选择。
+\end{enumerate}
+\qt{3} 一个质点同时在几个力作用下的位移为 $\Delta\vec r=4\vec i-2\vec j+3\vec k$（SI），其中一个恒力为 $\vec F=-3\vec i-3\vec j+2\vec k$（SI），则此力在该位移过程中所作的功为\pick。
+\four{$24\,\mathrm J$}{$0\,\mathrm J$}{$17\,\mathrm J$}{$-24\,\mathrm J$}
+\qt{4} 如图所示，圆锥摆的摆球质量为 $m$，速率为 $v$，圆半径为 $R$，当摆在轨道上运动半周时，摆球所受张力冲量的大小为\pick。
+\begin{figcenter}
+ \begin{minipage}{.66\linewidth}
+ \two{$2mv$}{$\sqrt{(2mv)^2+(mg\pi R/v)^2}$}{$\dfrac{\pi Rmg}v$}{$0$}
+ \end{minipage}\hfill
+ \begin{minipage}{.30\linewidth}\centering
+ \begin{tikzpicture}[x=1.03cm,y=.96cm,>=Stealth,font=\small]
+  \fill[pattern=north east lines](-1.06,2.04)rectangle(1.06,2.19);
+  \draw[thick](-1.06,2.04)--(1.06,2.04);
+  \draw[ink,thick](-.79,0)--(0,2.04)--(.79,0);
+  \draw[dashed](0,2.04)--(0,0)--(.79,0)node[above right]{$R$};
+  \draw (0,0)ellipse(.79 and .29);
+  \draw[->,thick](-.79,0)--(-.79,-.65)node[right]{$v$};
+  \draw[fill=ink!10](-.79,0)ellipse(.10 and .16)node[left=3pt]{$m$};
+ \end{tikzpicture}
+ \end{minipage}
+\end{figcenter}
+\qt{5} 质点系的内力可以改变系统的\pick。
+\four{总动能}{质心位置}{总动量}{总质量}
+\qt{6} 对一个系统来说，下列各种说法正确的是\pick。
+\two{动量守恒，角动量必守恒}{角动量守恒，动量必守恒}{角动量守恒，机械能必守恒}{前三种说法都不正确}
+\newpage
+\parttitle{一、选择题（续）}{每小题 3 分}
+\qt{7} 花样滑冰运动员绕过自身的竖直轴转动，开始时两臂伸开，转动惯量为 $J_0$，角速度为 $\omega_0$，然后她将两臂收回，使转动惯量减少为 $\dfrac13J_0$，这时她转动的角速度变为\pick。
+\four{$\dfrac13\omega_0$}{$\dfrac1{\sqrt3}\omega_0$}{$3\omega_0$}{$\sqrt3\omega_0$}
+\qt{8} 一平面简谐波表达式为 $y=-0.05\sin\pi(t-2x)$（SI），则该波的频率 $\nu\ (\mathrm{Hz})$、波速 $u\ (\mathrm{m/s})$ 及波线上各点振动的振幅 $A\ (\mathrm m)$ 依次为\pick。
+\two{$\dfrac12,\quad\dfrac12,\quad -0.05$}{$\dfrac12,\quad 1,\quad -0.05$}
+{$\dfrac12,\quad\dfrac12,\quad 0.05$}{$2,\quad 2,\quad 0.05$}
+\qt{9} 关于同时性，有人作出以下一些结论，其中哪个是正确的？\pick
+\begin{enumerate}[label=\Alph*、,leftmargin=2.5em]
+ \item 在一惯性系同时发生的两个事件，在另一惯性系一定不同时发生
+ \item 在一惯性系不同地点同时发生的两个事件，在另一惯性系一定同时发生
+ \item 在一惯性系同一地点同时发生的两个事件，在另一惯性系一定同时发生
+ \item 在一惯性系不同地点不同时发生的两个事件，在另一惯性系一定不同时发生
+\end{enumerate}
+\qt{10} 理想气体处于温度为 $T$ 的平衡态时，若分子自由度为 $i$，则每个分子具有\pick。
+\two{具有平均动能 $\dfrac i2RT$}{具有平均平动动能 $\dfrac i2kT$}
+{具有平均动能 $\dfrac i2kT$}{具有平均平动动能 $\dfrac i2RT$}
+\parttitle{二、填空题}{每小题 3 分，共 21 分}
+\qt{1} 一个质量为 $m$ 的质点，作半径为 $R$ 的圆周运动，如果其速率 $V$ 与路程 $S$ 在数值上的关系为 $V=1+2S$（SI）。则质点所受的作用力的大小以路程 $S$ 来表示的表达式为\\[3pt] $F=$\blank[7cm]。
+\qt{2} 质量为 $m=1\,\mathrm{kg}$ 的质点，在 $XOY$ 平面内运动，其运动方程为 $x=5t,\ y=0.5t^2$（SI），在 $t=3\,\mathrm s$ 到 $t=4\,\mathrm s$ 这段时间内外力对质点所作的功为\blank[4cm]。
+\qt{3} 质量为 $M$ 的木块静止在光滑的水平面上，一质量为 $m$ 的子弹以速度 $v_0$ 水平射入木块内，并与木块一起运动，在这一过程中，木块对子弹所作的功为\blank[4.5cm]，子弹对木块所作的功为\blank[4.5cm]。
+\qt{4} 质量为 $m$ 的均质杆，长为 $l$，以角速度 $\omega$ 绕过杆的中心且垂直于杆的固定轴转动，此时杆的总动量为\blank[2cm]，动能为\blank[3cm]，角动量为\blank[3cm]。
+
+\newpage
+\parttitle{二、填空题（续）}{每小题 3 分}
+\qt{5} 已知一质点的质量 $m=1\,\mathrm{kg}$，其速度为 $\vec v=(-2\cos\omega t\,\vec i+2\sin\omega t\,\vec j)\,\mathrm{m/s}$，其中 $\omega=\dfrac{\pi}{2}\,\mathrm{rad/s}$，则
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 在时刻 $t_0=0$ 到时刻 $t_1=4\,\mathrm s$ 的过程中，质点的动量增量为 $\Delta(mv)=$\blank[3cm]；
+ \item 在（1）中所指的过程中，质点的动量\blank[1.8cm]守恒（是或否）；
+ \item 从时刻 $t_1=1\,\mathrm s$ 到时刻 $t_2=2\,\mathrm s$ 的过程中，质点受到合力的冲量为\blank[3.5cm]。
+\end{enumerate}
+\qt{6} 压强和分子数密度以及分子平均平动能动能的关系为\blank[5cm]，\\[3pt]
+平均平动动能和温度的关系为\blank[4cm]，在这两个式子中，宏观量是\blank[2cm]，\\[3pt]
+微观量是\blank[3cm]，宏观量与微观量之间关系通过\blank[3cm] 来联系的。
+\qt{7} $f(v)=\dfrac{\dd N}{N\dd v}$ 表示\blank[10cm]，\\[3pt]
+因此 $f(v)$ 这一函数定量反映出\blank[5cm]，称为\blank[3.5cm]。
+\parttitle{三、简答题}{7 分}
+\qt{1} 如图所示，（A）表示一驻波在 $t$ 时刻振动到最大位移处的波形，图中（B）表示一右行波在 $t$ 时刻的波形，分别在图中标出 $a$、$b$、$c$、$d$ 四点此时的运动速度方向，并简要概述驻波和行波的区别？（从振幅、相位以及能量特点三个方面考虑）
+\begin{figcenter}
+ \wavedraw{0}\hfill\wavedraw{1}
+\end{figcenter}
+\brief{填空第 6 题“平动能动能”照录。简答图纵轴标记不清，波形上下界用 $A$ 与 $-A$ 表示。}
+\writing
+\newpage
+\parttitle{四、计算题}{共 42 分}
+\qt{1} （12 分）一质点的运动学方程为 $x=2t,\quad y=4(1-t^2)$（SI）。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 写出质点的轨迹方程；
+ \item 写出任意时刻质点的位置矢量 $\vec r$，并计算 $0\,\mathrm s$ 到 $2\,\mathrm s$ 这段时间的平均速度 $\bar{\vec v}$；
+ \item 求出任意时刻质点的瞬时速度和瞬时加速度，并给出 $2\,\mathrm s$ 末质点的瞬时速度和瞬时加速度。
+\end{enumerate}
+\writing
+\qt{2} （10 分）一根质量为 $m$、长为 $l$ 的均匀细棒，在竖直平面内绕通过其一端并与棒垂直的水平轴转动。现使棒从水平位置自由下摆，求
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 开始摆动时的角加速度；
+ \item 摆到竖直位置时的角速度。
+\end{enumerate}
+\writing
+\newpage
+\parttitle{四、计算题（续）}{第 3、4 题各 10 分}
+\qt{3} （10 分）一平面简谐波在媒质中以速度 $u=20\,\mathrm{cm/s}$ 自左向右传播。已知波线上某点 A 的振动表达式为 $y=3\cos(4\pi t-\pi)$（SI）。D 点在 A 点右方 $9\,\mathrm m$ 处。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 若取 $x$ 轴方向向左，并以 A 为坐标原点，试写出波的表达式，并给出 D 点的振动方程；
+ \item 若取 $x$ 轴方向向右，并以 A 点左方 $5\,\mathrm m$ 处的 O 点为坐标原点，试写出波的表达式及 D 点的振动方程。
+\end{enumerate}
+\writing
+\qt{4} （10 分）如图所示，有一定量的理想气体，从初状态 $a$（$P_1,\ V_1$）开始，经过一个等容过程达到压强为 $P_1/4$ 的 $b$ 态，再经过一个等压过程达到状态 $c$，最后经等温过程而完成一个循环，求该循环过程中系统对外作的功 $A$ 和所吸收的热量 $Q$。
+\begin{figcenter}
+\begin{tikzpicture}[x=1.26cm,y=.83cm,>=Stealth,font=\small]
+ \draw[->](0,0)--(4.64,0)node[right]{$V$};
+ \draw[->](0,0)--(0,4.72)node[above]{$P$};
+ \node[below left]at(0,0){$0$};
+ \draw[dashed](0,4)node[left]{$P_1$}--(1,4);
+ \draw[dashed](0,1)node[left]{$\dfrac{P_1}4$}--(1,1)--(1,0)node[below]{$V_1$};
+ \draw[ink,thick,->](1,4)node[above]{$a$}--(1,2.38);
+ \draw[ink,thick,->](1,2.38)--(1,1)node[below left]{$b$}--(2.65,1);
+ \draw[ink,thick,->](2.65,1)--(4,1)node[below right]{$c$}
+     plot[domain=4:2,samples=44](\x,{4/\x});
+ \draw[ink,thick]plot[domain=2:1,samples=44](\x,{4/\x});
+\end{tikzpicture}
+\end{figcenter}
+\writing
+\end{document}

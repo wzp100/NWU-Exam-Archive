@@ -1,0 +1,35 @@
+% 供同层级的《中国近现代史纲要》题卷与解析共用。Fandol 缺 U+7395 和 U+8D5F。
+% archive-han.ttf 为 Noto Serif SC 字形子集，许可见 archive-han-OFL.txt。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfallbackfamilyfont{\CJKrmdefault}[Path=../../../../../../common/]{archive-han.ttf}
+
+% 练习横线不属于原题文字。
+\newcommand{\historylines}[1]{%
+  \par\begingroup\offinterlineskip
+  \color{ink!32}\count255=#1\relax
+  \loop\ifnum\count255>0
+    \vskip 7.1mm\hrule height .32pt
+    \advance\count255 by -1
+  \repeat
+  \endgroup}
+\newcommand{\historymaterial}[2]{%
+  \par\medskip\begingroup\hangindent=4.3em\hangafter=1
+  \makebox[4.3em][l]{\heiti\color{ink}材料#1：}\ignorespaces“#2”\par\endgroup}
+\newcommand{\historygrid}[1]{%
+  \parttitle{小论文答题纸}{练习附页\qquad 每行 25 格，共 1\,000 格\qquad 原题要求不少于 #1 字}
+  \par\smallskip 题目\enspace\blank[14cm]
+  \begin{figcenter}
+  \begin{tikzpicture}[x=5.5mm,y=-5.5mm]
+    \foreach \x in {1,...,24}{\draw[ink!36,line width=.32pt] (\x,0) -- (\x,40);}
+    \foreach \y in {1,...,39}{\draw[ink!36,line width=.32pt] (0,\y) -- (25,\y);}
+    \draw[ink!70,line width=.6pt] (0,0) rectangle (25,40);
+    \foreach \y [evaluate=\y as \n using int(25*\y)] in {4,8,...,40}{
+      \draw[ink!70,line width=.55pt] (0,\y)--(25,\y);
+      \node[anchor=east,font=\scriptsize,text=ink] at (-.14,\y-.5) {\n};
+      \ifnum\n=#1\relax
+        \draw[ink,line width=.9pt] (0,\y)--(25,\y);
+        \node[anchor=west,font=\scriptsize,text=ink] at (25.1,\y-.5) {#1 格};
+      \fi
+    }
+  \end{tikzpicture}
+  \end{figcenter}}

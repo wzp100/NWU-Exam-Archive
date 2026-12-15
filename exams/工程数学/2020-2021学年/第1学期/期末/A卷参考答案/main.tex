@@ -1,0 +1,218 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2020--2021 学年第 1 学期期末}{工程数学\quad A 卷参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{原卷 1/2、2/2 两页合排。式中 $R$ 表示矩阵的秩，$\varepsilon$ 是单位阶跃，采用角频率 $\omega$ 和核 $\ee^{-\mathrm j\omega t}$。}
+\parttitle{一、填空题}{20 空速查}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.22}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+题号 & 依原卷空格次序填写\\\midrule
+1--3 & $0$ \quad $A$ 为方阵且 $|A|\ne0$，$B^{-1}A^{-1}$ \quad $k^n|A|$\\
+4 & $R(A)<R(A,b)$，$R(A)=R(A,b)=n$，$R(A)=R(A,b)<n$\\
+5--6 & $A\cup B\cup C$，$\overline{AB\cup AC\cup BC}$ \quad $1/2$\\
+7--8 & $13$，$32$ \quad $24$，$\pi/12$\\
+9 & $\int_{-\infty}^{+\infty}f(u)g(t-u)\dd u$，$f(t)$\\
+10--11 & $1/(s-a)$，$\operatorname{Re}s>\operatorname{Re}a$ \quad $1$，$1/s$\\\bottomrule
+\end{tabularx}
+\end{figcenter}
+\q{1．成比例的行或列}{线性相关}
+有比例关系即线性相关，秩不足。也可用一次行变换消出零行，故行列式为 $0$。
+\q{2．可逆与乘积的逆}{满秩、逆序}
+方阵满秩等价于行列式非零。检验 $(AB)(B^{-1}A^{-1})=A E A^{-1}=E$，反向相乘也得 $E$。
+\q{3．整体数乘}{多重线性}
+$n$ 行各提出一个因子 $k$，共提出 $k^n$。取 $A=E$，对角元均变为 $k$，验证 $|kA|=k^n|A|$。
+\q{4．线性方程组的分类}{增广矩阵、自由未知量}
+记 $r=R(A)$，$r'=R(A,b)$。若 $r<r'$，增广列不在系数矩阵列空间内，方程矛盾。若 $r=r'$，自由未知量有 $n-r$ 个，等于 $0$ 时解唯一，大于 $0$ 时有无穷多解。
+\q{5．至少一个和至多一个}{并事件、对立事件}
+至少一个发生对应三事件之并。至少两个发生等于 $AB\cup AC\cup BC$，取补得到至多一个。检验三个都不发生时，前者为假、后者为真。
+\q{6．独立重复事件}{补事件、乘法公式}
+设单次事件发生的概率为 $p$，则 $(1-p)^3=1-7/8=1/8$，得 $p=1/2$。代回 $1-(1/2)^3=7/8$。
+\q{7．均值与方差}{仿射变换}
+$E(Z)=4\cdot4-3=13$，$Z-E(Z)=4[X-E(X)]$，平方取期望得 $D(Z)=4^2\cdot2=32$。
+\newpage
+\parttitle{一、填空题（续）}{}
+\q{8．公共周期}{频率比、最小公倍数}
+两个振荡项的周期分别为 $2\pi/(\pi/4)=8$、$2\pi/(\pi/3)=6$，最小公倍数为 $T=24$，故 $\Omega=2\pi/24=\pi/12$。原来的两个角频率分别是 $3\Omega$、$4\Omega$，倍数互素。
+\q{9．连续时间卷积}{翻转平移、冲激抽样}
+按定义 $(f*g)(t)=\int_{\R} f(u)g(t-u)\dd u$，取 $g=\delta$，只有 $u=t$ 处被抽取，结果为 $f(t)$。令 $v=t-u$ 也可得到等价的 $\int_\R f(t-v)g(v)\dd v$。
+\q{10．因果指数信号}{拉普拉斯积分、收敛域}
+\[
+ \int_0^\infty \ee^{at}\ee^{-st}\dd t
+ =\left[-\frac{\ee^{-(s-a)t}}{s-a}\right]_0^\infty=\frac1{s-a}.
+\]
+无穷远处衰减要求 $\operatorname{Re}(s-a)>0$。若 $a$ 为实数，写为 $\operatorname{Re}s>a$。
+\q{11．冲激和阶跃}{抽样、右边信号}
+从 $0^-$ 计入整个原点冲激，$\int_{0^-}^\infty\delta(t)\ee^{-st}\dd t=1$。阶跃对应上一题 $a=0$，变换为 $1/s$，$\operatorname{Re}s>0$。两者相差因子 $s$，符合阶跃求导得到冲激的关系。
+\parttitle{二、选择题}{答案速查}
+\answers{1&2&3&4&5}{C&A&C&C&B}
+\answers{6&7&8&9&10}{D&A&D&D&D}
+\q{1．C\quad 转置矩阵的下标}{行列相乘}
+$(AB^T)_{ij}=\sum_{k=1}^n a_{ik}(B^T)_{kj}=\sum_{k=1}^n a_{ik}b_{jk}$。取 $B=E$ 可得 $a_{ij}$。
+\q{2．A\quad 反序排列的符号}{按列展开、逆序数}
+最后一列只有末位为 $1$，展开符号为正。余下的 $1998$ 阶反对角矩阵只有一项非零，逆序数 $\binom{1998}{2}=999\cdot1997$ 为奇数，非零项的绝对值为 $1998!$。故 $D=-1998!$。另将首尾列逐对交换，共需 $999$ 次，也为奇数。
+\q{3．C\quad 秩为一}{行向量成比例}
+第一行非零，第二行是其 $4$ 倍。第三行前三项已是第一行对应项的 $3$ 倍，须有 $k=3\cdot3=9$。若 $k\ne9$，取第 1、3 行和第 1、4 列的二阶子式 $k-9$ 非零。
+\newpage
+\parttitle{二、选择题（续）}{}
+\q{4．C\quad 含重复取值的分布律}{归一化、离散期望}
+由 $0.2+a+0.4+0.2=1$ 得 $a=0.2$。按原表首尾两格均为 $1$，合并后概率为 $0.4$，故
+\[
+ 5=1\cdot0.4+3\cdot0.2+0.4b=1+0.4b,\qquad b=10.
+\]
+验算合并后三个概率之和为 $1$。未擅自改变原表末格。
+\q{5．B\quad 正态分布的左尾}{关于均值对称}
+区间 $(1,3)$ 和 $(3,5)$ 关于 $3$ 对称，各占 $0.4$。均值左侧共占 $1/2$，故 $P(X<1)=0.5-0.4=0.1$。左右两尾各占 $0.1$。
+\q{6．D\quad 独立事件的条件概率}{乘法关系}
+由 $P(A)>0$，$P(B\mid A)=0.2/0.4=0.5$。独立给出 $P(B)=P(B\mid A)=0.5$，乘回 $0.4\times0.5=0.2$。
+\q{7．A\quad 奇函数的系数}{奇偶性、对称积分}
+在 $[-T/2,T/2]$ 上，奇函数 $f(t)$ 与偶函数 $\cos(n\Omega t)$ 之积为奇函数，故 $a_n=0$，直流项也为零。取 $f(t)=\sin\Omega t$，则 $b_1=1$，振幅为 $1$，余弦表示的相位为 $-\pi/2$，排除其余各项。
+\q{8．D\quad 选出错误的性质}{矩形门、时间尺度}
+高为 $1$、宽为 $\tau$ 的居中门由在 $-\tau/2$ 上跳、$\tau/2$ 下跳的两个阶跃相减得到，是偶函数。对阶跃求导得 C。$g_\tau(2t)=g_{\tau/2}(t)$，宽度减半而高度仍为 $1$。取 $t=0$，D 左右分别为 $1$ 和 $1/2$。
+\q{9．D\quad 双边拉普拉斯变换}{左右半轴、收敛域交集}
+记 $\sigma=\operatorname{Re}s$。正半轴的绝对积分为 $\int_0^\infty\ee^{(5-\sigma)t}\dd t$，要求 $\sigma>5$。负半轴的绝对积分为 $\int_{-\infty}^0\ee^{(1-\sigma)t}\dd t$，要求 $\sigma<1$。两者没有交集，边界也不收敛。
+\q{10．D\quad 单边尺度变换}{换元、时间压缩}
+令 $u=3t$，则
+\[
+ \int_{0^-}^\infty f(3t)\ee^{-st}\dd t
+ =\frac13\int_{0^-}^\infty f(u)\ee^{-(s/3)u}\dd u=\frac13F(s/3).
+\]
+用 $f(t)=\ee^{-t}\varepsilon(t)$ 验算，得 $1/(s+3)$，正是 $\ee^{-3t}\varepsilon(t)$ 的变换。
+
+\newpage
+\parttitle{三、简单计算题}{按原题号解答}
+\tip{分值校注}{原卷第 2 页印“每题 2 分，共 20 分”，列出 8 个题号。第 5、7 题各有两处作答，共 10 处。按题号计为 16 分，按作答处计为 20 分，未改原题分值。}
+\q{1．三次项的系数}{行列式展开、置换符号}
+末三行只在各自对角线上含 $x$。若首行取 $2x$，其余三行全取对角得四次项，仅两行取对角会迫使第三行也取对角。首行取 $x$ 时，三次项只能来自列序 $(2,1,3,4)$，故系数为 $\boxed{-1}$。直接展开为 $2x^4-x^3-7x^2+12x-8$。
+\q{2．矩阵多项式求逆}{因式分解、单位阵}
+由 $(A-3E)(A+2E)=A^2-A-6E=-E$，得 $\boxed{(A-3E)^{-1}=-A-2E}$。两因子都是 $A$ 的多项式，次序交换乘积不变。
+\q{3．矩阵乘积的秩}{可逆变换}
+$|B|=2[1\cdot3-2(-1)]=10\ne0$。右乘可逆矩阵不改变秩，所以 $R(AB)=R(A)=\boxed2$。也可由 $A=(AB)B^{-1}$ 与 $R(AB)\le R(A)$ 得等号。
+\q{4．第二人取黄球}{全概率、对称性}
+按不放回抽取，第一人取黄或白两种情况给出
+$\frac{20}{50}\frac{19}{49}+\frac{30}{50}\frac{20}{49}=\boxed{2/5}$。任一位置为黄球的边缘概率都等于 $20/50$。若理解为放回抽取，结论也相同。
+\q{5．一次函数密度}{归一条件、一阶矩}
+\[
+ \int_0^1(ax+b)\dd x=\frac a2+b=1,\qquad
+ \int_0^1x(ax+b)\dd x=\frac a3+\frac b2=\frac13.
+\]
+解得 $\boxed{a=-2,\ b=2}$。密度 $2(1-x)$ 在 $(0,1)$ 上非负。
+\q{6．门信号的阶跃表示}{上跳与下跳}
+$\boxed{g_\tau(t)=\varepsilon(t+\tau/2)-\varepsilon(t-\tau/2)}$。门内两项依次为 $1,0$，门外两项相等。若取 $\varepsilon(0)=1/2$，两跳点值均为 $1/2$。
+\q{7．信号压缩再平移}{折点映射、傅里叶变换}
+\begin{figcenter}
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[x=1.76cm,y=1.12cm,>=Stealth]
+ \draw[->](-.1,0)--(3,0)node[below]{$t$};
+ \draw[->](0,-.13)--(0,1.6)node[right]{$f_1(3t-6)$};
+ \draw[dashed](0,1)node[left]{$1$}--(2,1)--(2,0);
+ \draw[very thick,ink](0,0)--(4/3,0)--(2,1)--(7/3,1)--(7/3,0)--(2.79,0);
+ \node[below]at(4/3,0){$\tfrac43$};
+ \node[below]at(2,0){$2$};
+ \node[below]at(7/3,0){$\tfrac73$};
+ \node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+令 $u=3t-6$，则 $t=2+u/3$。原折点 $-2,0,1$ 移到 $4/3,2,7/3$，斜段为 $(3t-4)/2$，平台高 $1$。将换元代入变换积分得
+\[
+ \boxed{\frac13\ee^{-2\mathrm j\omega}F\left(\mathrm j\frac\omega3\right)}.
+\]
+验算面积由 $1+1=2$ 变为 $1/3+1/3=2/3$，与零频值缩小三倍相符。
+\end{minipage}
+\end{figcenter}
+\q{8．由象函数求初值}{初值定理、部分分式}
+$f(0_+)=\lim_{s\to+\infty}s(6s+10)/[(s+2)(s+1)]=\boxed6$。分拆为 $2/(s+2)+4/(s+1)$，原函数右极限也为 $2+4$。
+\newpage
+\parttitle{四、计算题}{第 1 至 3 题}
+\q{1．含参线性方程组（10 分）}{行列式、相容性、自由参数}
+系数矩阵 $A$ 的三个主对角元均为 $\alpha$，其余为 $1$。把第二、三行分别减第一行，提出两个公因子 $\alpha-1$，得
+\[
+ |A|=(\alpha-1)^2\begin{vmatrix}\alpha&1&1\\-1&1&0\\-1&0&1\end{vmatrix}
+ =(\alpha-1)^2(\alpha+2).
+\]
+\stp{（1）无解}
+当 $\boxed{\alpha=-2}$ 时，左端三式相加为 $0$，而右端之和为 $2+2+5=9$，矛盾。
+\stp{（2）唯一解}
+当 $\boxed{\alpha\ne-2,\ \alpha\ne1}$ 时，行列式非零。用第一式分别减去后两式，得 $(\alpha-1)(x_1-x_2)=0$ 和 $(\alpha-1)(x_1-x_3)=\alpha-1$。故 $x_2=x_1,\ x_3=x_1-1$，代回第一式得
+\[
+ (x_1,x_2,x_3)=\frac{1}{\alpha+2}(3,3,1-\alpha).
+\]
+代回第三式，分子为 $6+\alpha-\alpha^2=(3-\alpha)(\alpha+2)$，验证无误。
+\stp{（3）无穷多解}
+当 $\boxed{\alpha=1}$ 时，三式均为 $x_1+x_2+x_3=2$，通解为
+$\boxed{(2-u-v,u,v),\quad u,v\in\R}$，有两个自由参数。
+\q{2．索赔事件的条件概率（6 分）}{划分、全概率、贝叶斯公式}
+记 $Q,N,P$ 分别表示质量、数量短缺、包装问题，$S$ 表示经过协商解决。三类原因互斥且完备。
+\[
+ \begin{aligned}
+ P(S)&=0.50\cdot0.40+0.30\cdot0.60+0.20\cdot0.75\\
+ &=0.20+0.18+0.15=\boxed{0.53},\\
+ P(Q\mid S)&=\frac{P(Q)P(S\mid Q)}{P(S)}=\boxed{\frac{20}{53}}.
+ \end{aligned}
+\]
+另两类的后验概率为 $18/53$、$15/53$，三者之和为 $1$。
+\q{3．由分布函数求密度与区间概率（6 分）}{连续性、分段求导}
+末段取 $x\ge2$，因随机变量为连续型，$F(2-)=F(2)=1$，即 $4k=1$。于是
+\[
+ \boxed{k=\tfrac14},\qquad
+ f_X(x)=\begin{cases}x/2,&0<x<2,\\0,&\text{其他}.\end{cases}
+\]
+$P(-1<X<1)=F(1)-F(-1)=\boxed{1/4}$，$P(X>2)=1-F(2)=\boxed0$。验证 $\int_0^2 (x/2)\dd x=1$。
+\tip{原卷第 2 页}{中段印刷的幂次为 $2$。旁边手写的 $3x^2/8$ 对应另一种分布函数 $x^3/8$，与题面不符，未采用。}
+
+\newpage
+\parttitle{四、计算题（续）}{第 4 至 6 题}
+\q{4．周期矩形脉冲（6 分）}{脉宽、基频、傅里叶系数}
+图中相邻脉冲中心为 $-4,0,4$，故 $T=4$，$\Omega=2\pi/T=\pi/2$。在代表周期 $[-2,2)$ 中，$-1<t<1$ 时幅值为 $1$，其余开区间为零。指数形式的系数为
+\[
+ C_0=\frac14\int_{-1}^1\dd t=\frac12,\qquad
+ C_n=\frac14\int_{-1}^1\ee^{-\mathrm j n\pi t/2}\dd t
+ =\frac{\sin(n\pi/2)}{n\pi}\quad(n\ne0).
+\]
+由 $C_{-n}=C_n$ 合并正负频率，可得三角形式
+\[
+ \boxed{\displaystyle f(t)\sim\frac12+
+ \frac2\pi\sum_{m=0}^\infty\frac{(-1)^m}{2m+1}
+ \cos\left(\frac{(2m+1)\pi t}2\right)} .
+\]
+在连续点收敛到原值，跳点 $t=4k\pm1$ 处为 $1/2$。取 $t=0$，利用 $\sum_{m\ge0}(-1)^m/(2m+1)=\pi/4$，得到 $1$，符合脉冲中心高度。
+\q{5．抽样函数的频谱（6 分）}{矩形谱、角频率与频率}
+采用 $\mathrm{Sa}(x)=\sin x/x$，在 $x=0$ 连续补为 $1$。由逆变换直接核对
+\[
+ \frac1{2\pi}\int_{-2\pi}^{2\pi}\frac12\ee^{\mathrm j\omega t}\dd\omega
+ =\frac{\sin(2\pi t)}{2\pi t}.
+\]
+\begin{figcenter}
+\begin{minipage}{.43\linewidth}\centering
+\begin{tikzpicture}[x=1.12cm,y=2.7cm,>=Stealth]
+ \draw[->](-2.6,0)--(2.8,0)node[below]{$\omega$};
+ \draw[->](0,-.07)--(0,.85)node[right]{$F(\mathrm j\omega)$};
+ \draw[very thick,ink](-2.43,0)--(-2,0)--(-2,.5)--(2,.5)--(2,0)--(2.51,0);
+ \foreach \x in {-2,2}{\fill[tealnote](\x,.25)circle(1.7pt);\node[below]at(\x,0){$\x\pi$};}
+ \node[above left]at(0,.5){$\tfrac12$};
+ \node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+\[
+ F(\mathrm j\omega)=\begin{cases}
+ 1/2,&|\omega|<2\pi,\\
+ 1/4,&|\omega|=2\pi,\\
+ 0,&|\omega|>2\pi .
+ \end{cases}
+\]
+端点取两侧平均值。若 $t$ 以秒计，最高频率为 $2\pi/(2\pi)=1\,\mathrm{Hz}$，奈奎斯特采样频率为 $\boxed{2\,\mathrm{Hz}}$，对应 $4\pi\,\mathrm{rad/s}$。
+\end{minipage}
+\end{figcenter}
+\q{6．有理象函数的逆变换（6 分）}{单边拉普拉斯变换、简单极点}
+按单边变换求 $t\ge0$ 的原函数。分别乘 $s,s+1,s+3$ 并代入相应极点，系数为 $10/3,-2,-1/3$。故
+\[
+ F(s)=\frac{10}{3s}-\frac2{s+1}-\frac1{3(s+3)},\qquad
+ \boxed{f(t)=\frac{10}3-2\ee^{-t}-\frac13\ee^{-3t}\quad(t\ge0)} .
+\]
+写为因果信号时再乘 $\varepsilon(t)$。核对 $f(0_+)=1=\lim_{s\to+\infty}sF(s)$，且 $f(+\infty)=10/3=\lim_{s\to0}sF(s)$。若作双边逆变换而不指定收敛域，则原函数不能唯一确定。
+\end{document}

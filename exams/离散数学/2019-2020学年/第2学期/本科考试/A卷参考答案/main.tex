@@ -1,0 +1,274 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2019--2020 学年第 2 学期本科考试}{离散数学\quad A 卷参考答案}
+\begin{document}
+\input{archive.tex}
+\begingroup
+\setlength{\parskip}{1pt}
+\setlength{\medskipamount}{3pt}
+\setlength{\smallskipamount}{1.5pt}
+\parttitle{一、判断题}{每小题 2 分，共 20 分}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
+\toprule 题号&1&2&3&4&5&6&7&8&9&10\\\midrule
+答案&假&真&真&假&真&真&假&真$^*$&假&真\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+\q{1．假\quad 含自由变元的语句}{命题、赋值}
+$x,y$ 未被量词约束，也没有指定数值。取 $(1,3)$ 得真，取 $(1,2)$ 得假，原语句没有确定真值。
+\q{2．真\quad 量词移出}{蕴含、量词否定}
+$Q$ 不含自由变元 $x$。将右侧读作 $((\exists x)P(x))\to Q$，则
+\[
+ \forall x(\neg P(x)\lor Q)\ \equiv\ (\forall x\neg P(x))\lor Q
+ \ \equiv\ \neg\exists xP(x)\lor Q.
+\]
+故两边等价。若 $Q$ 为假，两边都表示没有对象满足 $P$。
+\q{3．真\quad 集合与幂集}{元素、子集}
+$\mathcal P(A)$ 的元素恰是 $A$ 的所有子集。总有 $A\subseteq A$，故 $A\in\mathcal P(A)$，包括 $A=\varnothing$。
+\q{4．假\quad 非自反与反自反}{存在量词、全称量词}
+取 $X=\{1,2\},\ R=\{\langle1,1\rangle\}$。缺少 $\langle2,2\rangle$ 使它不自反，但已有 $\langle1,1\rangle$，故也不反自反。
+\q{5．真\quad 两个等价关系的交}{自反、对称、传递}
+交集保留全部对角元。若一对属于交，其逆对也属于交。若 $x,y$ 和 $y,z$ 在两关系中都相关，则 $x,z$ 在两关系中也相关。故交集满足这三条性质。
+\q{6．真\quad 幂集的补元}{上下界、交并}
+格的零元和幺元分别是 $\varnothing,A$。每个 $B\subseteq A$ 与 $A\setminus B$ 的交为 $\varnothing$、并为 $A$，故每个元素都有补元。
+\q{7．假\quad 群的等幂元}{逆元、消去律}
+若 $g*g=g$，左乘 $g^{-1}$ 即得 $g=e$。而 $e*e=e$，故群中恰有一个等幂元。
+\q{8．真$^*$\quad 有向欧拉图}{有向闭迹、孤立点}
+按欧拉图要求连通的约定，所有顶点都在欧拉回路上。任意两点可沿回路彼此到达，故强连通。
+\tip{约定差异}{若允许孤立点，有向三圈加一个孤立点即为反例。此时只保证非孤立点诱导的子图强连通。}
+\q{9．假\quad 顶点度数}{握手定理}
+度数和 $6+4+5+3+2+2+1=23$ 为奇数，与 $\sum_v d(v)=2|E|$ 矛盾。
+\q{10．真\quad 树的定义}{连通、无圈}
+若两点之间有两条不同的简单路径，便能取出一个基本循环。连通无圈正是树的定义。
+\endgroup
+\newpage
+\parttitle{二、主合取范式与主析取范式}{10 分}
+\q{化简并按真值展开}{蕴含等值式、极大项、极小项}
+$\neg Q\to R\equiv Q\lor R$，故
+\[
+ F=\neg P\to(Q\lor(\neg Q\to R))\equiv P\lor Q\lor R.
+\]
+按 $P,Q,R$ 排列，$P$ 为最高位，$1$ 表示真。将八种赋值代回原式，结果如下。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}c*{8}{c}@{}}
+\toprule 编号 &0&1&2&3&4&5&6&7\\\midrule
+$PQR$ &000&001&010&011&100&101&110&111\\
+$\neg Q\to R$ &0&1&1&1&0&1&1&1\\
+$F$ &0&1&1&1&1&1&1&1\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+仅 $000$ 使公式为假，故主合取范式为 $\boxed{M_0=P\lor Q\lor R}$。由七个真值行写出主析取范式
+\[
+ \begin{aligned}
+ F={}&(\neg P\land\neg Q\land R)\lor(\neg P\land Q\land\neg R)
+       \lor(\neg P\land Q\land R)\\
+     &{}\lor(P\land\neg Q\land\neg R)\lor(P\land\neg Q\land R)\\
+     &{}\lor(P\land Q\land\neg R)\lor(P\land Q\land R)
+       =\bigvee_{i=1}^7m_i .
+ \end{aligned}
+\]
+\parttitle{三、推理证明}{每小题 5 分，共 10 分}
+\q{1．推出 $R\to S$}{附加前提、析取三段论、分离规则}
+暂设 $R$ 为真。由第二前提 $\neg R\lor(P\land Q)$ 排除 $\neg R$，得 $P\land Q$。简化得 $P$ 和 $Q$。由第一前提 $P\to(Q\to S)$ 和 $P$ 得 $Q\to S$，再用 $Q$ 得 $S$。撤销附加前提，得到 $R\to S$。若 $R$ 为假，该蕴含自然成立。
+\q{2．全称量词下的推理}{全称实例化、全称推广}
+\tip{原文与读法}{原卷左栏第三大题第 2 小题末项印作 $(\forall(x)Q(x)$，括号不配对。按全称量词 $(\forall x)Q(x)$ 理解。}
+以 $\forall x(P(x)\to Q(x))$ 为前提，暂设 $\forall xP(x)$。任取论域中对象 $c$，对两式分别实例化得到 $P(c)\to Q(c)$ 和 $P(c)$，所以 $Q(c)$。因 $c$ 任意且未在前提中被特别指定，可推广得 $\forall xQ(x)$。撤销附加假设，得 $(\forall xP(x))\to(\forall xQ(x))$。
+\parttitle{四、证明 $S$ 是等价关系}{10 分}
+\q{由双向可达定义关系}{自反性、对称性、传递性}
+按定义 $xSy$ 当且仅当 $xRy$ 且 $yRx$，即 $S=R\cap R^{-1}$。
+\stp{自反性} 任取 $x\in X$，由 $R$ 自反知 $xRx$，所以 $xSx$。
+\stp{对称性} 若 $xSy$，交换定义中两条件的次序即得 $ySx$，无需假设 $R$ 对称。
+\stp{传递性} 若 $xSy,\ ySz$，则 $xRy,\ yRz$ 推出 $xRz$，同时 $zRy,\ yRx$ 推出 $zRx$。两次使用 $R$ 的传递性得到 $xSz$。三条均成立，故 $S$ 是等价关系。
+\newpage
+\parttitle{五、二元关系的运算}{10 分}
+\brief{下文为节省篇幅，记 $uv=\langle u,v\rangle$。题给 $R_1=\{aa,ab,bd\}$，$R_2=\{ad,bc,bd,cd\}$。}
+\q{1．$R_1\circ R_2$}{两步路径、合成次序}
+若约定从左到右先沿 $R_1$ 再沿 $R_2$，中间点必须同时是 $R_1$ 的终点和 $R_2$ 的起点。可行路径有
+\[
+ a\xrightarrow{R_1}a\xrightarrow{R_2}d,\qquad
+ a\xrightarrow{R_1}b\xrightarrow{R_2}c,\qquad
+ a\xrightarrow{R_1}b\xrightarrow{R_2}d.
+\]
+所得有序对去重，故 $\boxed{R_1\circ R_2=\{ac,ad\}}$。
+\tip{另一种约定}{若按函数复合的次序，先沿 $R_2$ 再沿 $R_1$，则 $R_2$ 的终点只可能是 $c,d$，而 $R_1$ 只能从 $a,b$ 出发，故此约定下 $R_1\circ R_2=\varnothing$。}
+\q{2．关系平方 $R_1^2$}{长度为二的路径}
+两步均走 $R_1$。仅有 $a\to a\to a$、$a\to a\to b$、$a\to b\to d$ 三条路径，故 $\boxed{R_1^2=\{aa,ab,ad\}}$。
+\q{3．自反闭包 $r(R_1)$}{对角元}
+原关系已有 $aa$，补齐其他三个对角元，得
+$\boxed{r(R_1)=\{aa,ab,bd,bb,cc,dd\}}$。
+\q{4．对称闭包 $s(R_1)$}{逆关系}
+并入每个有序对的逆对，$aa$ 的逆对是自身，故
+$\boxed{s(R_1)=\{aa,ab,bd,ba,db\}}$。
+\q{5．传递闭包 $t(R_1)$}{可达性、最小性}
+因 $ab,bd$ 同在 $R_1$，必须加入 $ad$。此后由 $a$ 到 $d$ 的路径已被覆盖，$d$ 没有后继，$a$ 的自环也不会引入新终点。故 $\boxed{t(R_1)=\{aa,ab,bd,ad\}}$。
+\begin{figcenter}
+\begin{tikzpicture}[>=Stealth,pt/.style={circle,draw,fill=white,minimum size=6mm,inner sep=1pt}]
+ \node[pt](a)at(0,0){$a$};\node[pt](b)at(2.2,0){$b$};
+ \node[pt](d)at(4.4,0){$d$};\node[pt](c)at(6.6,0){$c$};
+ \draw[ink,thick,->](a)to[loop left](a);
+ \draw[ink,thick,->](a)--(b);\draw[ink,thick,->](b)--(d);
+ \draw[tealnote,dashed,thick,->](a)to[bend right=26]node[below,font=\small]{新增的 $ad$}(d);
+\end{tikzpicture}
+\end{figcenter}
+\parttitle{六、子群判别法}{10 分}
+\q{双向证明}{非空条件、单位元、逆元、封闭性}
+\stp{必要性} 若 $S$ 是子群，任取 $a,b\in S$，由逆元和运算的封闭性，$b^{-1}\in S$ 且 $a*b^{-1}\in S$。
+\stp{充分性} 假设任取 $a,b\in S$ 均有 $a*b^{-1}\in S$。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item $S$ 非空，可取 $u\in S$。令 $a=b=u$，得 $e=u*u^{-1}\in S$。
+ \item 对任意 $b\in S$，取 $a=e$，得 $b^{-1}=e*b^{-1}\in S$。
+ \item 对任意 $a,b\in S$，因 $b^{-1}\in S$，再用条件得 $a*(b^{-1})^{-1}=a*b\in S$。
+\end{enumerate}
+结合律从 $G$ 继承，故 $S$ 是子群。若漏掉非空条件，空集会使全称条件空真，却没有单位元。
+\newpage
+\parttitle{七、五元格的哈斯图}{10 分}
+\q{按同构分类}{覆盖关系、模律、补元}
+有限非空格有最小元 $0$ 和最大元 $1$，分别为全体元素的交与并。去掉这两个端点后只剩三个元素 $a,b,c$。从下往上表示偏序，线段仅表示覆盖关系。
+\begin{figcenter}
+\begin{tikzpicture}[x=1cm,y=.91cm,font=\small,
+ box/.style={draw,circle,fill=white,inner sep=1.4pt,minimum size=5.5mm},line width=.65pt]
+ \foreach \j in {0,...,4}{
+  \begin{scope}[shift={({3.17*\j},0)}]
+   \coordinate(O)at(0,0);\coordinate(I)at(0,4);
+   \ifcase\j
+    \coordinate(A)at(0,1);\coordinate(B)at(0,2);\coordinate(C)at(0,3);
+    \draw(O)--(A)--(B)--(C)--(I);
+   \or
+    \coordinate(A)at(0,1.25);\coordinate(B)at(-.87,2.62);\coordinate(C)at(.87,2.62);
+    \draw(O)--(A)--(B)--(I)--(C)--(A);
+   \or
+    \coordinate(A)at(-.87,1.38);\coordinate(B)at(.87,1.38);\coordinate(C)at(0,2.75);
+    \draw(I)--(C)--(A)--(O)--(B)--(C);
+   \or
+    \coordinate(A)at(-1.07,2);\coordinate(B)at(0,2);\coordinate(C)at(1.07,2);
+    \draw(O)--(A)--(I)--(C)--(O)--(B)--(I);
+   \or
+    \coordinate(A)at(-.8,1.32);\coordinate(B)at(-.8,2.68);\coordinate(C)at(.97,2);
+    \draw(O)--(A)--(B)--(I)--(C)--(O);
+   \fi
+   \foreach \v/\t in {O/0,I/1,A/a,B/b,C/c}{\node[box]at(\v){$\t$};}
+   \node at(0,-.7){\ifcase\j (1) $C_5$\or (2) 下接一元\or (3) 上接一元\or (4) $M_3$\or (5) $N_5$\fi};
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{figcenter}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule 图号&(1)&(2)&(3)&(4)&(5)\\\midrule
+模格&是&是&是&是&否\\
+有补格&否&否&否&是&是\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+\stp{（1）为什么恰有这五类}
+在三个中间元素中，若三对均可比，得到全序链 (1)。若两对可比，传递性排除首尾相接的两次严格上升，只能有一个公共下元或一个公共上元，即 (2)、(3)。若没有可比对，得到 (4)。若仅有一对可比，得到 (5)。这些图中每对元素都有唯一的交与并，因而确为格。(2)、(3) 中直接覆盖 $0$ 的元素数不同，所以两者不同构。
+\stp{（2）验证模律}
+当 $x\le z$ 时要验证 $x\lor(y\land z)=(x\lor y)\land z$。若 $x=0$、$z=1$ 或 $x=z$，等式直接成立。因此 (4) 是模格。(1) 的交、并是最小和最大运算，满足分配律。(2)、(3) 由四元布尔格在一端加上新的最小元或最大元得到。原四个点满足分配律，若出现新增端点，代入交并运算即可约去该端点，故二者也分配。分配格在 $x\le z$ 时有
+\[
+ (x\lor y)\land z=(x\land z)\lor(y\land z)=x\lor(y\land z).
+\]
+而 (5) 中取 $x=a,\ z=b,\ y=c$，有 $a\le b$，左边 $a\lor(c\land b)=a$，右边 $(a\lor c)\land b=b$，两者不同。
+\stp{（3）验证补元}
+$0,1$ 互补。(4) 中任意两个不同的中间元素互补，(5) 中 $a,b$ 都与 $c$ 互补。(1) 的中间元素没有补元。(2) 中 $a$ 与任何非零元素的交都不为零，(3) 中 $c$ 与任何非顶元的并都不是顶元，因此这两格也没有给每个元素配齐补元。
+\newpage
+\parttitle{八、六幅无向图的分类}{10 分}
+\brief{交叉处无空心圆时不设顶点。“平面图”按给出的画法没有交叉理解，“可平面图”指可重新布局使边只在公共端点相交。}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule 图&度数（降序）&欧拉图&哈密尔顿图&二分图&平面图&可平面图\\\midrule
+(a)&$4,4,4,4,2,2,2,2$&是&是&否&否&是\\
+(b)&$4,4,4,2,2,2$&是&是&否&是&是\\
+(c)&$4,4,2,2,2,2$&是&否&是&是&是\\
+(d)&$6,3,3,3,3,3,3$&否&是&否&是&是\\
+(e)&$5,5,3,3,3,3$&否&是&否&否&是\\
+(f)&$4,4,2,2,2,2$&是&否&是&是&是\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+\q{（1）欧拉图}{连通、偶度}
+六图都连通。无向连通图有欧拉回路当且仅当所有顶点均为偶度，所以选 (a)、(b)、(c)、(f)。(d) 的六个外顶点均为奇度，(e) 的全部六个点均为奇度。按度数和除以二，六图的边数依次为 $12,9,8,12,11,8$，与题图相符。
+\q{（2）哈密尔顿图}{遍历所有顶点、交替经过两部}
+(a)、(b) 沿外圈一周即可。(d) 将外圈任一条边替换为经过中心的两条辐条。(e) 可取下列回路，
+\[
+ \text{左下}\to\text{左上}\to\text{最左}\to\text{右下}\to
+ \text{右上}\to\text{最右}\to\text{左下}.
+\]
+(c)、(f) 都是 $K_{2,4}$，圈须交替经过两部，所含两部顶点数相同，不能覆盖全部六点。
+\q{（3）二分图}{两部划分、奇圈}
+(c)、(f) 中两个度为 $4$ 的点自成一部，其余四点成另一部，全部边都在两部之间。(a)、(b)、(d)、(e) 都含三角形，有奇圈，故不能二分。
+\q{（4）与（5）平面图和可平面图}{原画法、无交叉嵌入}
+(b)、(c)、(d)、(f) 的题图已无交叉。(a) 的中间四点形成 $K_4$，可以将一点移入三角形，再把左右两条三边路径分别放到相邻面的内部或外部。(e) 由两个 $K_4$ 共用一条边而成，分别画在公共边的两侧即可。两图的无交叉画法如下。
+\begin{figcenter}
+\begin{tikzpicture}[v/.style={draw=ink,circle,fill=white,inner sep=0pt,minimum size=5pt},line width=.75pt]
+ \begin{scope}[x=1.1cm,y=1cm]
+  \foreach \j/\x/\y in {0/-1/1,1/0/1,2/4/1,3/2.6/.68,4/-1/-1.2,5/2/-2,6/2/-.3,7/1.75/.35}
+   \coordinate(a\j)at(\x,\y);
+  \draw(a0)--(a1)--(a2)--(a3)--(a7)--(a6)--(a5)--(a4)--cycle;
+  \draw(a1)--(a5)--(a2)--(a6)--(a1);
+  \foreach \j in {0,...,7}{\node[v] at(a\j){};}
+  \node[font=\small] at(1.5,-2.38){(a) 两条附加路径分置内外};
+ \end{scope}
+ \begin{scope}[shift={(9.3,-.5)},x=.88cm,y=.5cm]
+  \draw[tealnote,very thick](-3,0)--(3,0);
+  \foreach \h in {3,1,-1,-3}{\draw(-3,0)--(0,\h)--(3,0);}
+  \draw(0,3)--(0,1) (0,-3)--(0,-1);
+  \foreach \x/\y in {-3/0,3/0,0/3,0/1,0/-1,0/-3}{\node[v]at(\x,\y){};}
+  \node[font=\small]at(0,-3.76){(e) 两个 $K_4$ 共用中间横边};
+ \end{scope}
+\end{tikzpicture}
+\end{figcenter}
+\newpage
+\parttitle{九、七座城市的通信线路}{10 分}
+\q{最小造价与设计方案}{最小生成树、Kruskal 算法、割性质}
+每座城市为一个顶点，每条可建线路是带权无向边。所有造价均为正，若选出的连通图有圈，删去圈上任一条边仍然连通且造价降低。所以最优方案是有 $7-1=6$ 条边的生成树。
+\stp{（1）按造价递增选择线路}
+从七个单点开始。只在一条边连接两个不同的连通分量时选它，否则跳过，直至形成一棵树。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}ccccr@{}}
+\toprule 线路&造价&处理&理由&累计造价\\\midrule
+$V_1V_7$&1&选取&连接 $V_1,V_7$&1\\
+$V_3V_4$&3&选取&连接 $V_3,V_4$&4\\
+$V_2V_7$&4&选取&接入 $V_2$&8\\
+$V_3V_7$&9&选取&合并两个非单点分量&17\\
+$V_2V_3$&15&跳过&已有 $V_2V_7V_3$&17\\
+$V_4V_7$&16&跳过&已有 $V_4V_3V_7$&17\\
+$V_4V_5$&17&选取&接入 $V_5$&34\\
+$V_1V_2$&20&跳过&已有 $V_1V_7V_2$&34\\
+$V_1V_6$&23&选取&接入 $V_6$，全部连通&57\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+再选权为 $25,28,36$ 的边都会形成圈。粗实线为选用线路，细虚线为未选线路。
+\begin{figcenter}
+\begin{tikzpicture}[font=\small,line width=.68pt,
+ vt/.style={draw,circle,inner sep=0pt,minimum size=6pt,fill=white},
+ cost/.style={inner sep=2pt,fill=white},
+ used/.style={line width=1.45pt,ink},other/.style={gray,dashed,thin}]
+ \coordinate(v1)at(-1.95,2.1); \coordinate(v2)at(1.95,2.1);
+ \coordinate(v3)at(3.9,0);     \coordinate(v4)at(1.95,-2.1);
+ \coordinate(v5)at(-1.95,-2.1);\coordinate(v6)at(-3.9,0);
+ \coordinate(v7)at(0,0);
+ \draw[other](v1)--node[cost,above]{20}(v2)
+  --node[cost,above right]{15}(v3);
+ \draw[other](v5)--node[cost,below left]{28}(v6)
+  --node[cost,above]{36}(v7);
+ \draw[other](v5)--node[cost,above left,pos=.42]{25}(v7)
+  --node[cost,above right,pos=.58]{16}(v4);
+ \draw[used](v6)--node[cost,above left]{23}(v1)
+  --node[cost,above right]{1}(v7)
+  --node[cost,above left]{4}(v2);
+ \draw[used](v7)--node[cost,above]{9}(v3)
+  --node[cost,below right]{3}(v4)
+  --node[cost,below]{17}(v5);
+ \foreach \i/\p in {1/above left,2/above right,3/right,4/below right,5/below left,6/left,7/below}{
+  \node[vt,label=\p:{$V_{\i}$}]at(v\i){};}
+\end{tikzpicture}
+\end{figcenter}
+\stp{（2）求和并独立核验}
+最低总造价为 $\boxed{1+3+4+9+17+23=57}$，单位沿用原题。另从割的角度验证，分别把 $V_1,V_2,V_4,V_5,V_6$ 单独隔开，各割的唯一最轻边权依次是 $1,4,3,17,23$。再把 $\{V_3,V_4,V_5\}$ 与其余城市隔开，跨割的边权为 $9,15,16,25,28$，最轻边是 $V_3V_7$。这六条边分别是相应割的唯一最轻边，因而每棵最小生成树都必须包含它们，所得方案唯一。
+\tip{数值复核}{从 12 条候选线路中任取 6 条，有 $\binom{12}{6}=924$ 种组合。逐一检查连通性，有 320 棵生成树，最小总权为 57，次小为 62。}
+\end{document}

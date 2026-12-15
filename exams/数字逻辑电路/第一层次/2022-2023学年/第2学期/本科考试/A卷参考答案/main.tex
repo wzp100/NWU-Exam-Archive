@@ -1,0 +1,313 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2022--2023 学年第 2 学期本科考试}{数字逻辑电路（第一层次）\quad A 卷参考答案}
+
+\begin{document}
+\input{archive.tex}
+\brief{以下为独立推导。用 $+$ 表示或、相邻变量表示与、横线表示取反，$\oplus$ 表示异或。}
+\parttitle{一、基本题}{每小题 5 分}
+\q{1．化简含整体反号的函数}{德摩根律、吸收律}
+按第 1 面第 1 小题的横线范围，第二项对 $ABC$ 整体取反，末项对 $B+D$ 整体取反。先展开
+\[
+ \overline{ABC}D=\bar AD+\bar BD+\bar CD,\qquad
+ (A\bar B+C)\overline{(B+D)}=(A+C)\bar B\bar D .
+\]
+$A\bar B D$ 和 $\bar B CD$ 被 $\bar BD$ 吸收。利用 $D+\bar DX=D+X$ 及 $A+\bar AD=A+D$，
+\[
+ \begin{aligned}
+ F&=\bar AD+\bar CD+\bar B[D+(A+C)\bar D]\\
+  &=\bar AD+\bar CD+\bar BD+A\bar B+\bar BC\\
+  &=\boxed{\bar AD+\bar CD+A\bar B+\bar BC}.
+ \end{aligned}
+\]
+把 $\bar BD=A\bar BD+\bar A\bar BD$ 分别吸收。两式同为 $\sum m(1,2,3,5,7,8,9,10,11,13)$。其中 $7,13,8,2$ 各自只落在上述四个最大组中的一组，四项均不可少。
+\q{2．由最小项求最简与或式}{卡诺图、相邻合并}
+\begin{figcenter}
+\begin{minipage}{.40\linewidth}\centering
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$&00&01&11&10\\\hline
+00&1&1&0&1\\
+01&0&1&0&0\\
+11&0&0&0&1\\
+10&1&1&0&1
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.57\linewidth}
+行、列按格雷码排列，首尾相邻。取四格组 $(0,1,8,9)$、$(0,2,8,10)$ 及两格组 $(1,5)$、$(10,14)$，分别留下不变的文字。
+\[
+ \boxed{F=\bar B\bar C+\bar B\bar D+\bar A\bar CD+AC\bar D}
+\]
+\end{minipage}
+\end{figcenter}
+合并后的覆盖集恰为题列八项。最小项 $9,2,5,14$ 分别只能被这四个最大组中的一个覆盖。
+\q{3．TTL 集电极开路非门}{灌电流、外接上拉、线与}
+\begin{figcenter}
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[x=.96cm,y=.9cm,thick,>=Stealth,font=\small]
+% 基本 TTL OC 非门的原理电路，省去输入保护与限幅支路
+\draw (1,4.30)node[above]{$V_{\rm CC}$}--(3.70,4.30);
+\draw (1,4.30)--(1,3.99) (.89,3.39)rectangle(1.11,3.99) (1,3.39)--(1,3.03);
+\node[right]at(1.14,3.69){$R_1$};
+\draw[very thick] (.50,3.03)--(1.50,3.03);
+\draw[->] (.77,3.03)--(.38,2.48);
+\draw (.38,2.48)--(-.15,2.48)node[left]{$A$} (1.23,3.03)--(1.62,2.48)--(3.10,2.48);
+\node at(1.05,2.28){$T_1$};
+\draw[very thick] (3.10,1.97)--(3.10,2.99);
+\draw (3.10,2.71)--(3.70,3.08)--(3.70,3.39) (3.59,3.39)rectangle(3.81,3.99)
+ (3.70,3.99)--(3.70,4.30);
+\node[right] at(3.84,3.69){$R_2$}; \node[above] at(2.64,2.52){$T_2$};
+\draw[->](3.10,2.25)--(3.70,1.80);
+\draw (3.70,1.80)--(3.70,1.33)--(5.40,1.33);
+\fill (3.70,1.33)circle(1.4pt);
+\draw (3.70,1.33)--(3.70,1.01) (3.59,.41)rectangle(3.81,1.01)
+ (3.70,.41)--(3.70,0)--(6,0)--(6,.65);
+\node[left]at(3.56,.71){$R_3$};
+\draw[very thick](5.40,.82)--(5.40,1.84);
+\draw[->](5.40,1.10)--(6,.65);
+\draw (5.40,1.56)--(6,2.00)--(6,2.48)--(7.14,2.48)node[right]{$Y$};
+\node[above]at(4.98,1.60){$T_3$};
+\draw[key] (6,2.48)--(6,3.14) (5.89,3.14)rectangle(6.11,3.82)
+ (6,3.82)--(6,4.30)node[above]{$V_P$};
+\fill(6,2.48)circle(1.4pt);
+\node[key,right] at(6.14,3.48){$R_P$};
+\draw (4.85,0)--(4.85,-.17) (4.59,-.17)--(5.11,-.17) (4.69,-.27)--(5.01,-.27) (4.79,-.37)--(4.91,-.37);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.455\linewidth}
+左图为基本原理电路，省略保护支路。$R_P$ 接在芯片外部。$A=0$ 时 $T_1$ 的发射结导通，$T_2,T_3$ 截止，上拉使 $Y=1$。$A=1$ 时经 $T_1$ 的集电结驱动后级，$T_3$ 导通，$Y=0$。故 $Y=\bar A$。
+
+多个 OC 输出可共用上拉实现正逻辑线与。上拉过小会使灌电流过大，过大则高电平裕量不足、上升变慢。还应核对管脚耐压、漏电流与负载，勿将普通推挽输出并接。
+\end{minipage}
+\end{figcenter}
+
+\newpage
+\parttitle{一、基本题（续）}{定时与转换}
+\q{4．555 构成反相施密特触发器}{双阈值、滞回、锁存}
+\begin{figcenter}
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[x=.91cm,y=.91cm,font=\small,thick]
+ \draw (1.23,.7) rectangle (5.31,4.20);
+ \node at(3.27,2.45){\bfseries 555};
+ \draw (2,4.20)--(2,4.89)--(4.4,4.89)--(4.4,4.20);
+ \node at(3.20,5.20){$V_{\rm CC}=6\,\mathrm V$};
+ \node[below]at(2,4.20){8};\node[below]at(4.4,4.20){4};
+ \draw (1.23,3.19)--(.52,3.19)--(.52,1.70)--(1.23,1.70);
+ \draw (.52,2.45)--(-.08,2.45)node[left]{$v_{\rm I}$};
+ \fill(.52,2.45)circle(1.4pt);
+ \node[right]at(1.23,3.19){6\ TH};\node[right]at(1.23,1.70){2\ TR};
+ \node[left]at(5.31,3.19){3\ OUT};\node[left]at(5.31,1.70){7\ DIS};
+ \draw (5.31,3.19)--(6.15,3.19)node[right]{$v_{\rm O}$};
+ \draw (5.31,1.70)--(5.97,1.70) (5.97,1.70)circle(.07);
+ \node[right]at(6.04,1.70){悬空};
+ \node[above]at(2,.70){1};\node[above]at(4.4,.70){5};
+ \draw(2,.70)--(2,-.61)--(4.4,-.61)--(4.4,-.02)
+    (4.14,-.02)--(4.66,-.02) (4.14,.14)--(4.66,.14) (4.4,.14)--(4.4,.70);
+ \node[right]at(4.74,.06){$C_{\rm b}$};
+ \draw(2,-.61)--(2,-.76) (1.7,-.76)--(2.3,-.76) (1.82,-.86)--(2.18,-.86) (1.92,-.96)--(2.08,-.96);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}
+合并 2、6 脚输入，4 脚解除复位，5 脚按原图接旁路电容，7 脚不使用。内部三个等值电阻将电源三等分。
+\[
+ V_{T+}=\tfrac23V_{\rm CC}=4\,\mathrm V,\quad
+ V_{T-}=\tfrac13V_{\rm CC}=2\,\mathrm V.
+\]
+起始 $v_{\rm I}=0$，输出高。上升越过 $4\,\mathrm V$ 时复位变低，下降越过 $2\,\mathrm V$ 时置位变高。输入在两阈值之间时保持，滞回宽度为 $2\,\mathrm V$。高、低输出分别记为 $V_{OH},V_{OL}$。
+\end{minipage}
+\end{figcenter}
+\begin{figcenter}
+\begin{tikzpicture}[x=.73cm,y=.47cm,font=\small,>=Stealth,thick]
+\draw[->](0,0)--(18.87,0)node[right]{$t/T$};
+\draw[->](0,-.18)--(0,7.26)node[right]{$v_{\rm I}\ (\mathrm V)$};
+\foreach \v in {2,4,6}\draw[densely dashed,thin](0,\v)node[left]{$\v$}--(18,\v);
+\foreach \i in {0,1,2}{
+ \draw[ink,very thick](6*\i,0)--(6*\i+3,6)--(6*\i+6,0);
+ \foreach \t/\v in {2/4,5/2}{
+  \draw[thin,densely dashed](6*\i+\t,\v)--(6*\i+\t,-5.04);
+  \fill(6*\i+\t,\v)circle(1.5pt);}}
+\draw[->](0,-4.76)--(18.87,-4.76)node[right]{$t/T$};
+\draw[->](0,-4.9)--(0,-1.01)node[right]{$v_{\rm O}$};
+\node[left] at(0,-1.97){$V_{OH}$};\node[left] at(0,-4.1){$V_{OL}$};
+\draw[very thick,tealnote](0,-1.97)
+ foreach \i in {0,1,2}{--(6*\i+2,-1.97)--(6*\i+2,-4.10)--(6*\i+5,-4.10)--(6*\i+5,-1.97)}--(18,-1.97);
+\foreach \t/\z in {0/0,2/{\frac13},5/{\frac56},6/1,12/2,18/3}
+ \draw(\t,-4.76)--(\t,-4.95)node[below]{$\z$};
+\end{tikzpicture}
+\end{figcenter}
+设三角波周期为 $T$，斜率大小为 $12\,\mathrm V/T$。首个下降沿在 $T/3$，上升沿在 $T/2+T/3=5T/6$。低电平持续 $T/2$，与对称输入的结果一致。仅在理想轨到轨近似下取 $V_{OH}=6\,\mathrm V,\ V_{OL}=0$，实际值取决于器件和负载。
+\q{5．常用 A/D 转换器}{并行比较、逐次逼近、计数、积分}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+类型 & $n$ 位转换的硬件与方法 & 转换时间和取舍\\\midrule
+并联比较型 & $2^n-1$ 个比较器并行判决再编码 & 判决快，面积与功耗大\\
+逐次逼近型 & 比较器、DAC、逐次逼近寄存器 & 约 $n$ 次比较，速度与成本适中\\
+计数型 & 计数器驱动 DAC，配一个比较器 & 最多约 $2^n-1$ 次递增，耗时随输入变\\
+双积分型 & 积分器、比较器、开关及计数器 & 定时积分再反积分，较慢，抗干扰好\\\bottomrule
+\end{tabularx}
+\end{figcenter}
+例如 8 位并行型需要 255 个比较器，逐次逼近只需 8 次判决。位数增加时，两种代价的增长速度不同。
+
+\newpage
+\q{二、由门电路求函数（15 分）}{与非门、互斥最小项、低有效输出}
+\stp{（1）由左向右读图 2}
+前四个门均有输出小圆圈，最后一级为与门，输出端没有小圆圈。故
+\[
+ \begin{aligned}
+ F&=\overline{S_0AB}\cdot\overline{S_1\bar A B}
+    \cdot\overline{S_2A\bar B}\cdot\overline{S_3\bar A\bar B}\\
+  &=\overline{S_0AB+S_1\bar A B+S_2A\bar B+S_3\bar A\bar B}.
+ \end{aligned}
+\]
+\stp{（2）真值表}
+四个关于 $A,B$ 的最小项恰有一项为 1。其余三路与非门恒输出 1，因此用符号 $S_i$ 写成压缩真值表即可覆盖全部 $2^6=64$ 种输入。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{ccccccl}\toprule
+$A$&$B$&第 1 路&第 2 路&第 3 路&第 4 路&$F$\\\midrule
+0&0&1&1&1&$\bar S_3$&$\bar S_3$\\
+0&1&1&$\bar S_1$&1&1&$\bar S_1$\\
+1&0&1&1&$\bar S_2$&1&$\bar S_2$\\
+1&1&$\bar S_0$&1&1&1&$\bar S_0$\\\bottomrule
+\end{tabular}
+\end{figcenter}
+\stp{（3）功能与输入作用}
+把 $A,B$ 看作地址，电路是反相输出的四选一数据选择器，地址 $00,01,10,11$ 依次选 $S_3,S_1,S_2,S_0$。也可把 $A,B$ 作为两个逻辑变量，用 $S_3,S_2,S_1,S_0$ 配置函数。四个配置位能独立指定真值表，因而能实现全部 16 种二变量逻辑函数。取 $S_3S_2S_1S_0=1001$，输出依次为 $0,1,1,0$，正是异或。
+\q{三、用 8 选 1 选择器检验奇偶性（18 分）}{按地址展开、异或}
+设四变量为 $A,B,C,D$，目标函数 $Y=A\oplus B\oplus C\oplus D$。用 $A,B,C$ 分别驱动 $A_2,A_1,A_0$，再将 $D$ 和反相后的 $\bar D$ 分配到各数据端。
+\begin{figcenter}
+\begin{tikzpicture}[thick,x=.97cm,y=.90cm,>=Stealth,font=\small]
+ \draw (2,0)rectangle(10,2.30);
+ \node at(6,1.20){8 选 1};
+ \foreach \i/\v in {0/D,1/{\bar D},2/{\bar D},3/D,4/{\bar D},5/D,6/D,7/{\bar D}}{
+   \draw (2.5+\i,2.30)node[below]{$D_{\i}$}--(2.5+\i,2.91)node[above]{$\v$};}
+ \foreach \i/\v in {0/C,1/B,2/A}
+   \draw(2,.4+.51*\i)node[right]{$A_{\i}$}--(.94,.4+.51*\i)node[left]{$\v$};
+ \draw[->](6,0)node[above]{$Y$}--(6,-.54)node[right]{$Y$};
+ \draw (11.68,1.2)rectangle(12.54,2.08);
+ \node at(12.11,1.64){1};
+ \draw(10.95,1.64)node[left]{$D$}--(11.68,1.64)
+ (12.62,1.64)circle(.08) (12.7,1.64)--(13.23,1.64)node[right]{$\bar D$};
+\end{tikzpicture}
+\end{figcenter}
+地址中 1 的个数为偶数时 $Y=D$，即 $i=0,3,5,6$；为奇数时 $Y=\bar D$，即 $i=1,2,4,7$。八种地址各验 $D=0,1$ 即覆盖全部输入。例如 $1011$ 选 $D_5=D=1$，$1111$ 选 $D_7=\bar D=0$，均相符。
+\tip{原卷校注}{第 1 面第三题将八项拆作三行，续行开头印有等号。按图 3 的 8 选 1 功能，八项应以逻辑或连接，每个地址只选通一项。}
+
+\newpage
+\q{四、两片 74LS161 构成模 24 计数器（22 分）}{同步级联、异步清零、同步置数}
+\stp{（1）两种方法共用的级联电路}
+低片 $L$ 与高片 $H$ 共用 $CP$。两片数据均接 $0000$，两片清零端同接 $r$，两片置数端同接 $l$，均为低电平有效。低片的进位输出 $RCO_L=b_3b_2b_1b_0$ 使高片只在低片为 15 的上升沿进位。设 $n=(b_7\cdots b_0)_2$。
+\begin{figcenter}
+\begin{tikzpicture}[thick,x=.96cm,y=.82cm,font=\small]
+\foreach \x/\letter/\hi/\lo in {0/L/3/0,7.6/H/7/4}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw (1.55,0)rectangle(5.60,4.50);
+ \node at(3.62,4.12){74LS161（$\letter$）};
+ \foreach \y/\pin/\signal in {3.53/{D_3\ldots D_0}/0000,2.98/{\overline{R_D}}/r,2.43/{\overline{LD}}/l,1.88/{EP}/1,.59/{\quad CP}/{CP}}{
+  \draw (1.55,\y)node[right]{$\pin$}--(.87,\y)node[left]{$\signal$};}
+ \draw(1.55,.40)--(1.82,.59)--(1.55,.78);
+ \node[right] at(1.55,1.33){$ET$};
+ \draw(5.60,3.22)node[left]{$Q_3\ldots Q_0$}--(6.06,3.22)node[right]{$b_{\hi}\ldots b_{\lo}$};
+ \node[left]at(5.60,1.33){$RCO$};
+ \end{scope}}
+\draw(1.55,1.33)--(.87,1.33)node[left]{1}
+ (5.60,1.33)--(9.15,1.33)node[midway,above]{$RCO_L$}
+ (13.2,1.33)--(13.81,1.33)node[right]{不用};
+\end{tikzpicture}
+\end{figcenter}
+\stp{（2）分别接入下列译码网络}
+左图采用异步清零，$l=1$。右图采用同步置零，$r=1$。同名端电气相连，多位输入标在同一门旁时表示分接各输入端。
+\begin{figcenter}
+\begin{tikzpicture}[thick,font=\small,x=.99cm,y=.82cm]
+\foreach \x/\y/\t in {1.8/1/{\&},4.25/1.48/{\ge1},8.25/.72/{\&},10.04/1.08/{\ge1},11.65/1.44/{\&},13.32/1.8/{\ge1}}{
+ \draw (\x-.48,\y-.48)rectangle(\x+.48,\y+.48);
+ \node at(\x,\y){$\t$};}
+\draw(1.32,1.00)--(.77,1)node[left]{$b_4,b_3$} (2.28,1)--(3.08,1)|-(3.77,1.23)
+ (3.77,1.73)--(2.63,1.73)node[left]{$b_7,b_6,b_5$}
+ (4.81,1.48)circle(.08) (4.89,1.48)--(5.37,1.48)node[right]{$r$};
+\draw(7.77,.72)--(7.41,.72)node[left]{$b_2,b_1,b_0$} (8.73,.72)--(9.20,.72)|-(9.56,.88)
+ (9.56,1.28)--(9.07,1.28)--(9.07,1.71)node[above]{$b_3$}
+ (10.52,1.08)--(10.84,1.08)|-(11.17,1.24)
+ (11.17,1.64)--(10.85,1.64)--(10.85,2.05)node[above]{$b_4$}
+ (12.13,1.44)--(12.48,1.44)|-(12.84,1.60)
+ (12.84,2)--(12.48,2)--(12.48,2.56)node[above]{$b_7,b_6,b_5$}
+ (13.88,1.80)circle(.08) (13.96,1.80)--(14.41,1.80)node[right]{$l$};
+\node at (2.80,-.12){甲\quad 清零法};
+\node at (10.86,-.12){乙\quad 置数法};
+\end{tikzpicture}
+\end{figcenter}
+\textbf{甲}\quad $r=\overline{b_7+b_6+b_5+b_4 b_3}$。当 $n\ge24$ 时 $r=0$，故 $23$ 的下一拍先出现 $24$，随即异步清到 $0$，$24$ 不占一个完整周期。高三位任一为 1 也会清零。
+
+\textbf{乙}\quad $l=\overline{b_7+b_6+b_5+b_4(b_3+b_2b_1b_0)}$。当 $n\ge23$ 时 $l=0$，下一个上升沿同步装入 $0$，否则正常加一。检验 $22=00010110_2$ 不装入，$23=00010111_2$ 装入。
+\stp{（3）状态图及自校正}
+\begin{figcenter}
+\begin{tikzpicture}[>=Stealth,thick,font=\small,node distance=.68cm]
+\foreach \y/\g in {1.42/甲,0/乙}{
+ \node at(-.88,\y){\g};
+ \foreach \x/\v in {0/0,1.43/1,2.86/2,4.29/{\cdots},5.72/22,7.15/23}{
+  \node[draw,rounded corners,inner xsep=5pt]at(\x,\y){$\v$};}
+ \foreach \x in {0,1.43,2.86,4.29,5.72}\draw[->](\x+.43,\y)--(\x+1.00,\y);}
+\draw[->](7.58,1.42)--(8.38,1.42);
+\node[draw,dashed,rounded corners]at(8.82,1.42){24};
+\draw[dashed,->](8.82,1.7)--(8.82,2.14)node[midway,right]{异步}--(0,2.14)--(0,1.7);
+\draw[->](7.15,-.28)--(7.15,-.67)--(0,-.67)--(0,-.28);
+\node[align=left]at(11.74,1.42){$24\sim255$ 立即回 0};
+\node[align=left]at(11.74,0){$24\sim255$ 下一拍回 0};
+\end{tikzpicture}
+\end{figcenter}
+两法稳定循环均为 $0$ 至 $23$ 共 24 态，能从任意初态进入循环，且非法状态可校正。甲按理想逻辑分析，实物应检查异步译码毛刺与清零脉宽。乙可避免用窄脉冲异步清零。
+\tip{功能表校注}{第 2 面表 1 中置数行的清零端为 $\times$。按 \href{https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf}{\underline{TI 74LS161A 资料}}，异步清零优先，置数行仅在清零无效时适用。}
+
+\newpage
+\q{五、四级异或反馈移位寄存器（20 分）}{次态方程、最大长度序列、锁死状态}
+\stp{（1）逐级读出次态}
+以下状态按图 4 从左至右写成 $Q_0Q_1Q_2Q_3$，每个触发器共用同一上升沿。标有“$=1$”的二输入门为异或门。箭头右侧各量均取时钟到来前的值，故
+\[
+ \boxed{(Q_0^+,Q_1^+,Q_2^+,Q_3^+)=(Q_2\oplus Q_3,\ Q_0,\ Q_1,\ Q_2)}.
+\]
+例如 $0010$ 时末两级为 $1,0$，异或为 1，移位后为 $1001$。$1111$ 时异或为 0，移位后为 $0111$。
+\stp{（2）原电路的全部状态转移}
+\begin{figcenter}
+\begin{tikzpicture}[thick,>=Stealth,font=\small,st/.style={draw=ink,rounded corners=2pt,fill=ink!3,minimum width=1.52cm,minimum height=.74cm}]
+\foreach \i/\x/\y/\s in {
+ 0/0/3.2/1000,1/2.58/3.2/0100,2/5.16/3.2/0010,3/7.74/3.2/1001,4/10.32/3.2/1100,
+ 5/10.32/1.6/0110,6/7.74/1.6/1011,7/5.16/1.6/0101,8/2.58/1.6/1010,9/0/1.6/1101,
+ 10/0/0/1110,11/2.58/0/1111,12/5.16/0/0111,13/7.74/0/0011,14/10.32/0/0001}{
+ \node[st] (s\i) at(\x,\y){$\s$};}
+\foreach \i [evaluate=\i as \j using int(\i+1)]in{0,...,13}\draw[->](s\i)--(s\j);
+\draw[->](s14.south)--(10.32,-.75)--(-1.33,-.75)|-(s0.west);
+\node[st,dashed,draw=key,fill=key!4] (zz) at (12.91,1.60){$0000$};
+\draw[->,key](zz)edge[loop above,looseness=5] (zz);
+\node[below=.10cm of zz,font=\small]{独立自环};
+\end{tikzpicture}
+\end{figcenter}
+逐一代入可见，从 $1000$ 出发经 15 拍首次回到 $1000$，图中列全了 $2^4-1=15$ 个非零状态。因此电路是四级最大长度线性反馈移位寄存器，可产生周期 15 的伪随机序列；各级输出仅有相位差。以首级为例，从 $1000$ 开始读取一个周期为 $100110101111000$，其中 1 有 8 个，0 有 7 个。
+\stp{（3）问题及改进电路}
+当状态为 $0000$，次态仍为 $0000$，故原电路不能保证从任意初态自启动，误入全零也无法自行返回。保留后三级和时钟连线，仅把首级输入改为
+\[
+ \boxed{D_0=(Q_2\oplus Q_3)+\overline{Q_0+Q_1+Q_2+Q_3}} .
+\]
+\begin{figcenter}
+\begin{tikzpicture}[thick,font=\small,>=Stealth]
+\draw (1.45,1.86)rectangle(2.72,2.97) (1.45,-.47)rectangle(2.72,1.20);
+\node at(2.09,2.42){$=1$}; \node at(2.09,.37){$\ge1$};
+\foreach \y/\i in {2.69/2,2.12/3,.99/0,.58/1,.17/2,-.24/3}{
+ \draw(.38,\y)node[left]{$Q_{\i}$}--(1.45,\y);}
+\draw(2.81,.37)circle(.09) (2.9,.37)--(4.44,.37)|-(5.26,1.01)
+ (2.72,2.42)--(4.44,2.42)|-(5.26,1.71);
+\draw(5.26,.68)rectangle(6.54,2.04);
+\node at(5.9,1.36){$\ge1$};
+\draw[->](6.54,1.36)--(8.65,1.36)node[midway,above]{$D_0$};
+\draw(8.65,.19)rectangle(10.55,2.14);
+\node at(9.60,1.36){首级 D};
+\draw (8.65,.51)--(8.91,.69)--(8.65,.87)
+ (7.99,.69)node[left]{$CLK$}--(8.65,.69);
+\draw[->](10.55,1.36)--(12.38,1.36)node[midway,above]{$Q_0$}node[right]{到次级};
+\end{tikzpicture}
+\end{figcenter}
+对 15 个非零状态，新增或非门输出为 0，原转移保持不变。仅在全零时输出 1，使 $0000\to1000$。故修正后最多一拍即可回到原周期，不会把全零并入正常序列。
+\tip{校验范围}{这里的自校正指离开非法状态。若干扰使电路跳到另一个合法非零状态，可能发生相位变化，仅靠全零检测不能恢复原相位。}
+\end{document}

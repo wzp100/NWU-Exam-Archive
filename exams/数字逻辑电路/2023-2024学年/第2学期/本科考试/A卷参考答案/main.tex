@@ -1,0 +1,301 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2023--2024 学年第 2 学期本科考试}{数字逻辑电路\quad A 卷参考答案}
+
+\begin{document}
+\input{archive.tex}
+\brief{以下按原题序独立推导，$+$ 表示逻辑或，横线表示取反，$\oplus$ 表示异或。}
+\parttitle{一、基本题}{每小题 5 分}
+\q{1．利用无关项化简与或式}{卡诺图、无关项}
+按 $ABCD$ 排位，必须为 0 的只有 $m_6,m_{12}$。将无关项记为 $\times$，与相邻的 1 合并。
+\begin{figcenter}
+\begin{minipage}{.39\linewidth}\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$&00&01&11&10\\\hline
+00&$\times$&$\times$&1&$\times$\\
+01&1&1&1&0\\
+11&0&$\times$&$\times$&$\times$\\
+10&1&1&1&1
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}
+取列 $01,11$ 得 $D$，取首尾两行得 $\bar B$，取左上角四格得 $\bar A\bar C$。于是
+\[
+ \boxed{Y=D+\bar B+\bar A\bar C}.
+\]
+三组均不含 $6,12$。$4,7,8$ 中任意两格若归入同一组都会覆盖禁用的 0，故至少需三项。包含 $4$ 的组至多四格，至少需两个文字。
+\end{minipage}
+\end{figcenter}
+\q{2．按 0 合并为或与式}{最大项、反向取值}
+依次令各括号为零，得到 $(0,4)$、$(8,10)$、$(2,3)$、$(5,7)$、$(11,15)$ 五对最小项编号。对其并集按相邻的 0 分组，
+\[
+ (0,2,8,10)\mapsto B+D,\quad(3,7,11,15)\mapsto\bar C+\bar D,\quad
+ (4,5)\mapsto A+\bar B+C.
+\]
+因此 $\boxed{F=(B+D)(\bar C+\bar D)(A+\bar B+C)}$。代回可知仅 $1,6,9,12,13,14$ 取 1，与原式相符。零组至多四格，覆盖 10 格至少需三组，且含 $4$ 的组不能扩到四格。
+\q{3．555 单稳态触发器}{低电平触发、指数充电、阈值}
+\begin{figcenter}
+\begin{tikzpicture}[x=.86cm,y=.78cm,thick,font=\small,>=Stealth]
+\draw (1.85,.81)rectangle(5.38,4.94);
+\node at(3.62,2.79){\bfseries 555};
+\draw (2.50,4.94)--(2.50,5.40)--(4.80,5.40)--(4.80,4.94)
+ (.70,5.40)--(2.5,5.40);
+\node[above] at(3.70,5.4){$V_{\rm CC}$};
+\node[below] at(2.50,4.94){8};\node[below] at(4.80,4.94){4};
+\draw (.70,5.40)--(.70,5.06) (.58,4.30)rectangle(.82,5.06)
+ (.70,4.30)--(.70,2.28) (.70,3.98)--(1.85,3.98) (.70,3.14)--(1.85,3.14);
+\fill (.70,3.98)circle(1.32pt) (.70,3.14)circle(1.32pt) (2.50,5.40)circle(1.32pt);
+\node[left] at(.55,4.67){$R$}; \node[left] at(.70,3.14){$V_C$};
+\node[right] at(1.85,3.98){7\ D};\node[right]at(1.85,3.14){6\ TH};
+\draw (.42,2.28)--(.98,2.28) (.42,2.10)--(.98,2.10)
+ (.70,2.10)--(.70,0)--(4.80,0)--(4.80,.26)
+ (4.52,.26)--(5.08,.26) (4.52,.43)--(5.08,.43) (4.80,.43)--(4.80,.81);
+\node[left]at(.4,2.19){$C$}; \node[right]at(5.10,.35){$C_{\rm b}$};
+\draw(2.50,.81)--(2.50,-.13) (2.19,-.13)--(2.81,-.13)
+ (2.30,-.24)--(2.70,-.24) (2.40,-.35)--(2.60,-.35);
+\fill (2.50,0)circle(1.25pt);
+\node[above]at(2.50,.81){1};\node[above]at(4.80,.81){5};
+\draw(5.38,3.93)node[left]{2\ $\overline{\rm TR}$}--(6.20,3.93)node[right]{$V_I$}
+ (5.38,1.77)node[left]{3\ OUT}--(6.20,1.77)node[right]{$V_O$};
+\begin{scope}[shift={(9.30,0)}]
+ \foreach \h/\t in {4.1/V_I,1.85/V_C,.05/V_O}{
+  \draw[->,thin](0,\h)--(7.87,\h)node[right]{$t$};
+  \node[left]at(0,\h+.55){$\t$};}
+ \draw[dashed,thin] (1.08,.05)--(1.08,5.65) (5.48,.05)--(5.48,3.97);
+ \draw[ink,very thick] (0,5.26)--(1.08,5.26)--(1.08,4.18)--(1.75,4.18)--(1.75,5.26)--(7.46,5.26);
+ \draw[thin,dashed](0,3.33)--(7.46,3.33)node[above left]{$2V_{\rm CC}/3$};
+ \draw[tealnote,very thick] (0,1.85)--(1.08,1.85)
+  plot[domain=0:4.40,samples=50]({1.08+\x},{1.85+2.22*(1-exp(-\x/4))})--(5.48,1.85)--(7.46,1.85);
+ \draw[ink,very thick] (0,.05)--(1.08,.05)--(1.08,1.13)--(5.48,1.13)--(5.48,.05)--(7.46,.05);
+ \draw[<->](1.08,.58)--(5.48,.58)node[midway,fill=white,inner sep=1.6pt]{$t_W$};
+ \node[below]at(1.08,.05){$0$};\node[below]at(5.48,.05){$t_W$};
+\end{scope}
+\end{tikzpicture}
+\end{figcenter}
+稳态时 7 脚放电，$V_C\simeq0$，输出低。令触发时刻为 $t=0$，2 脚短暂低于 $V_{\rm CC}/3$ 后及时恢复，放电管截止，输出高。$V_C=V_{\rm CC}(1-\ee^{-t/(RC)})$ 上升到 $2V_{\rm CC}/3$ 时复位，输出变低，电容迅速放电。解 $\ee^{-t_W/(RC)}=1/3$ 得
+\[
+ \boxed{t_W=RC\ln 3\approx 1.10RC}.
+\]
+这里忽略传播延时和放电时间。$R$ 用欧姆、$C$ 用法拉时，$t_W$ 的单位为秒。
+
+\newpage
+\q{一、4．四位倒 T 形 D/A（5 分）}{虚地、逐级分流、反相求和}
+\stp{（1）等效电阻与各位电流}
+假设运放在线性区且理想，开关导通电阻忽略不计。由负反馈 $V_-\simeq V_+=0$，所以切换到求和端或地端，梯形网络看到的支路末端电位均约为零。
+\[
+ 2R\parallel2R=R,\qquad
+ 2R\parallel(R+R)=R .
+\]
+最左端两只 $2R$ 并联等效为 $R$。每向右多一级，左边等效的 $R$ 与横向 $R$ 串联，再和竖向 $2R$ 并联，又得到 $R$。故参考端总电流 $I=V_{\rm REF}/R$，每级等分。从最高位到最低位各支路电流依次为 $I/2,I/4,I/8,I/16$。余下 $I/16$ 流过终端电阻，各电流之和为 $I$。
+\stp{（2）开关选流与反相输出}
+取 $d_i=1$ 时 $S_i$ 接运放反相端、$d_i=0$ 时接地。运放输入电流为零，选中电流流过反馈电阻 $R$，故
+\[
+ I_\Sigma=I\left(\frac{d_3}2+\frac{d_2}4+\frac{d_1}8+\frac{d_0}{16}\right),
+ \qquad \boxed{v_{\rm O}=-RI_\Sigma=-\frac{V_{\rm REF}}{16}(8d_3+4d_2+2d_1+d_0)} .
+\]
+码 $0000$ 对应 $0$，$1111$ 对应 $-15V_{\rm REF}/16$，每增加一码，输出改变 $-V_{\rm REF}/16$。若另用 $0$ 表示接求和端，则公式中各 $d_i$ 换为 $1-d_i$。
+\q{二、用 74HC138 检测奇数个 1（20 分）}{低有效译码、与非、异或}
+\stp{（1）先求高三位奇偶性}
+用 $A,B,C$ 驱动 $A_2,A_1,A_0$。使能端按图设为 $S_1=1,\ \bar S_2=\bar S_3=0$。高三位中有奇数个 1 的地址为 $001,010,100,111$。被选输出为低，故要用与非门把四根低有效线合成高有效的奇校验位
+\[
+ P=\overline{\bar Y_1\bar Y_2\bar Y_4\bar Y_7}=A\oplus B\oplus C,\qquad
+ \boxed{F=P\oplus D}.
+\]
+\begin{figcenter}
+\begin{tikzpicture}[x=1cm,y=.81cm,>=Stealth,thick,font=\small]
+\draw (1.47,0)rectangle(5,5.33);
+\node[rotate=90,font=\bfseries]at(3.16,2.65){74HC138};
+\foreach \y/\pin/\v in {4.72/A_2/A,4.01/A_1/B,3.30/A_0/C,1.90/S_1/1,1.19/{\bar S_2}/0,.48/{\bar S_3}/0}{
+ \draw(1.47,\y)node[right]{$\pin$}--(.55,\y)node[left]{$\v$};}
+\foreach \i in {0,...,7}{
+ \draw(5,4.97-.66*\i)node[left]{$\bar Y_{\i}$}--(5.46,4.97-.66*\i);}
+\foreach \i/\x/\y in {1/6.69/3.68,2/6.20/3.03,4/6.20/2.33,7/6.69/1.73}{
+ \draw(5.46,4.97-.66*\i)--(\x,4.97-.66*\i)--(\x,\y)--(7.32,\y);}
+\draw(7.32,1.31)rectangle(8.49,4.1) (8.59,2.705)circle(.1);
+\node at(7.905,2.705){\&};
+\draw(8.69,2.705)--(10.81,2.705)node[midway,above]{$P$};
+\draw(10.81,1.03)rectangle(12.19,3.16);
+\node at(11.50,2.10){$=1$};
+\draw(9.62,1.48)node[left]{$D$}--(10.81,1.48);
+\draw[->](12.19,2.10)--(13.68,2.10)node[right]{$F$};
+\end{tikzpicture}
+\end{figcenter}
+\stp{（2）验证}
+当 $D=0$ 时取 $F=P$，当 $D=1$ 时奇偶性翻转，取 $F=\bar P$。按 $ABCD$ 排列，输出为 1 的编号是 $1,2,4,7,8,11,13,14$，恰含所有 4 个单 1 码和 4 个三 1 码。例如 $1111$ 时 $\bar Y_7=0$，所以 $P=1$，最终 $F=0$。
+\tip{极性核对}{图中 $\bar Y_i$ 是器件实际输出端，带横线的端名按题图沿用。若用普通或门直接合并这四根线，其余未选端的高电平会淹没有效的低电平。参阅 \href{https://www.ti.com/lit/ds/symlink/sn74hc138.pdf}{\underline{TI 74HC138 功能表}}。}
+
+\newpage
+\q{三、两个 D 触发器的波形（20 分）}{上升沿、异步低电平清零、或非门}
+\stp{（1）按引脚写出逻辑关系}
+两个时钟端均无反相圈，故共用 $CLK$ 的上升沿。第 2 级下方的反相输出回到第 1 级的 $D$ 端，第 1 级同相输出同时接入第 2 级的 $D$ 端和带小圆圈的复位端。可得
+\[
+ D_1=\bar Q_2,\qquad D_2=Q_1,\qquad \overline{R_2}=Q_1,\qquad
+ \boxed{Y=\overline{CLK+Q_1}=\overline{CLK}\,\bar Q_1}.
+\]
+当 $Q_1=0$ 时，第二级被异步清零。忽略门延时而取稳定值时，可以先求 $Q_1^+=\bar Q_2$，再检查复位端。若新 $Q_1^+=0$，第 2 级须立即归零；否则按原 $Q_1$ 取值。因此对稳定输入状态，
+\[
+ \boxed{Q_1^+=\bar Q_2,\qquad Q_2^+=Q_1\bar Q_2}.
+\]
+\stp{（2）逐拍求稳定状态}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}ccccX@{}}\toprule
+上升沿 & 原 $Q_1Q_2$ & $D_1D_2$ & 稳定 $Q_1Q_2$ & 复位端的作用\\\midrule
+1&00&10&10&沿前清零，沿后 $Q_1$ 变高，解除复位\\
+2&10&11&11&复位无效，第 2 级采样到 1\\
+3&11&01&00&第 1 级变低，立即把第 2 级清零\\
+\bottomrule
+\end{tabularx}
+\end{figcenter}
+因此以 $00$ 为初态，稳定状态按 $00\to10\to11\to00$ 循环。即使从 $01$ 出发，由于 $Q_1=0$，也会无须时钟直接清到 $00$。
+\stp{（3）波形}
+设周期为 $T$，占空比为 $1/2$，时钟初始为低。虚线标明各上升沿。
+\begin{figcenter}
+\begin{tikzpicture}[thick,font=\small,x=1.48cm,y=.89cm,>=Stealth]
+ \foreach \y/\v in {0/Y,2.07/Q_2,4.14/Q_1,6.21/CLK}{
+  \draw[thin,->](0,\y)--(9.85,\y)node[right]{$t$};
+  \draw[thin,->](0,\y)--(0,\y+1.58)node[left]{$\v$};
+  \node[left,font=\scriptsize]at(0,\y+.16){0};
+  \node[left,font=\scriptsize]at(0,\y+1.08){1};}
+ \foreach \i in {0,...,8}{
+    \draw[thin,dashed](.5+\i,.08)--(.5+\i,6.37);
+    \node at(.75+\i,6.82){\the\numexpr\i+1\relax};}
+ \draw (0,6.37)foreach \i in {0,...,8}{--(.50+\i,6.37)--(.5+\i,7.29)--(1+\i,7.29)--(1+\i,6.37)}--(9.43,6.37);
+ \draw[ink,very thick](0,4.30)foreach \i in {0,3,6}{--(.50+\i,4.30)--(.50+\i,5.22)--(2.50+\i,5.22)--(2.50+\i,4.30)}--(9.43,4.30);
+ \draw[ink,very thick](0,2.23)foreach \i in {0,3,6}{--(1.50+\i,2.23)--(1.50+\i,3.15)--(2.50+\i,3.15)--(2.50+\i,2.23)}--(9.43,2.23);
+ \draw[tealnote,very thick](0,1.08)foreach \i in {0,3,6}{--(.50+\i,1.08)--(.50+\i,.16)--(3+\i,.16)--(3+\i,1.08)}--(9.43,1.08);
+ \draw[<->](3,-.34)--(6,-.34)node[midway,fill=white,inner sep=1pt]{$3T$};
+\end{tikzpicture}
+\end{figcenter}
+\stp{（4）验算}
+第 3 个上升沿后虽然 $Q_1=0$，但 $CLK=1$，故 $Y$ 仍为低。直到该拍下降沿 $Y$ 才升高，下一上升沿归零。因而每三个周期出现一个正脉冲，宽 $T/2$，占空比 $1/6$。一般地，若时钟高电平占空比为 $\delta$，脉宽为 $(1-\delta)T$。
+\tip{读图要点}{忽略异步复位会把 $01$ 误画成占据一整拍的稳定状态，并错算分频比。这里画理想稳态波形，不计器件传播延时产生的窄过渡。}
+
+\newpage
+\q{四、周期序列 $1100010101$ 的发生电路（20 分）}{模 10、同步置数、状态译码}
+\stp{（1）分配状态和输出}
+用一片 74LS161 的四位输出作为地址，最低位为 $Q_0$。初始清零后先读状态 0 的输出，再在每个上升沿更新。将所给的十位序列逐位填入表中。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.31}\setlength{\tabcolsep}{4.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}\toprule
+现态 $n$&0&1&2&3&4&5&6&7&8&9\\
+$Q_3Q_2Q_1Q_0$&0000&0001&0010&0011&0100&0101&0110&0111&1000&1001\\
+次态 $n^+$&1&2&3&4&5&6&7&8&9&0\\\midrule
+输出 $Z$&1&1&0&0&0&1&0&1&0&1\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+\stp{（2）计数和返回}
+接 $EP=ET=1$，并行置数端 $D_3D_2D_1D_0=0000$。上电时可给清零端 $r$ 一个低脉冲，正常运行时 $r=1$。将下式接到低有效置数端
+\[
+ \boxed{\overline{LD}=\overline{Q_3(Q_2+Q_1+Q_0)}} .
+\]
+在状态 8 时低三位全零，仍加一。进入状态 9 后置数信号有效，在下一上升沿装入 0。若误入 $10$ 至 $15$，同样在下一拍回到 0。
+\stp{（3）输出门电路}
+在 $0$ 至 $9$ 内，$Z=\sum m(0,1,5,7,9)$。把 $10$ 至 $15$ 作无关项，可合并为 $(0,1)$、$(1,5,9,13)$、$(5,7,13,15)$ 三组，分别对应
+\[
+ \boxed{Z=\overline{Q_3+Q_2+Q_1}+\bar Q_1Q_0+Q_2Q_0}.
+\]
+\begin{figcenter}
+\begin{tikzpicture}[x=.97cm,y=.91cm,thick,font=\small,>=Stealth]
+% 计数器及返回信号
+\draw(1.61,2.98)rectangle(5.09,7.31);
+\node at(3.35,6.92){74LS161};
+\foreach \y/\pin/\sig in {6.25/{D_3\ldots D_0}/0000,5.63/{\overline{R_D}}/r,5.01/{\overline{LD}}/l,4.39/{EP,ET}/{1,1},3.65/{\quad CLK}/{CLK}}{
+ \draw(1.61,\y)node[right]{$\pin$}--(.91,\y)node[left]{$\sig$};}
+\draw(1.61,3.45)--(1.90,3.65)--(1.61,3.85);
+\foreach \i in {0,...,3}{
+ \draw(5.09,3.65+.83*\i)node[left]{$Q_{\i}$}--(5.68,3.65+.83*\i)node[right]{$Q_{\i}$};}
+\draw(2.25,.49)rectangle(3.30,2.14) (4.33,.71)rectangle(5.38,1.92)
+ (5.48,1.315)circle(.10) (5.58,1.315)--(6.02,1.315)node[right]{$l$};
+\node at(2.775,1.315){$\ge1$};\node at(4.855,1.315){\&};
+\foreach \i in{0,1,2}\draw(2.25,.78+.53*\i)--(1.59,.78+.53*\i)node[left]{$Q_{\i}$};
+\draw(3.30,1.315)--(3.79,1.315)|-(4.33,1.05)
+ (4.33,1.62)--(3.91,1.62)--(3.91,2.18)node[above]{$Q_3$};
+% 译码分支
+\foreach \y/\type in {6.32/{\ge1},4.11/{\&},1.90/{\&}}{
+ \draw(9.54,\y-.73)rectangle(10.62,\y+.73);
+ \node at(10.08,\y){$\type$};}
+\foreach \i in {1,2,3}
+ \draw(9.54,5.28+.52*\i)--(8.74,5.28+.52*\i)node[left]{$Q_{\i}$};
+\draw(10.72,6.32)circle(.1) (10.82,6.32)--(11.89,6.32)|-(12.74,4.65)
+ (10.62,4.11)--(12.74,4.11) (10.62,1.90)--(11.89,1.90)|-(12.74,3.57);
+\draw(7.23,4.53)node[left]{$Q_1$}--(7.73,4.53)
+ (7.73,4.15)rectangle(8.56,4.91) (8.66,4.53)circle(.1)
+ (8.76,4.53)--(9.54,4.53);
+\node at(8.145,4.53){1};
+\foreach \y/\v in {3.76/Q_0,2.24/Q_2,1.56/Q_0}
+ \draw(9.54,\y)--(8.74,\y)node[left]{$\v$};
+\draw(12.74,3.10)rectangle(13.83,5.12);
+\node at(13.285,4.11){$\ge1$};
+\draw[->](13.83,4.11)--(14.68,4.11)node[right]{$Z$};
+\end{tikzpicture}
+\par {\small 左侧下方的 $l$ 接入左上方的置数端，重复标号的导线相连。}
+\end{figcenter}
+核对稳定输出，状态 $0,1$ 由首项覆盖，$5,7$ 由末项覆盖，$9$ 由中项覆盖，其余合法状态均输出零。因而十拍后从头重复，每周期有五个 1，末位的 1 与下一周期开头的两个 1 连成三拍高电平。
+\tip{功能表校注}{第 2 面置数行中 $\overline{R_D}$ 印为 $\times$。清零具有优先权，使用同步装入时必须先使 $\overline{R_D}=1$。参阅 \href{https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf}{\underline{TI 74LS161A 资料}}。}
+
+\newpage
+\q{五、由指定波形设计同步时序电路（20 分）}{波形读数、D 触发器、自启动}
+\stp{（1）按上升沿读状态}
+用 $Q_1Q_2Q_3$ 从上至下记录波形，列 0 表示第 1 个上升沿前，其余各列记录该次上升沿之后的稳定值。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c*{13}{c}@{}}\toprule
+时刻&0&1&2&3&4&5&6&7&8&9&10&11&12\\\midrule
+$Q_1$&1&1&1&0&0&1&1&1&0&0&1&1&1\\
+$Q_2$&0&1&1&1&0&0&1&1&1&0&0&1&1\\
+$Q_3$&0&0&1&1&1&0&0&1&1&1&0&0&1\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+可见每五拍重复。$Q_2$ 是 $Q_1$ 延迟一拍，$Q_3$ 又比 $Q_2$ 延迟一拍。用三个上升沿 D 触发器直接输出，无须额外的输出译码。
+\stp{（2）求驱动方程}
+令 $D_i=Q_i^+$。在五个有效状态中，只有 $111$ 与 $011$ 的下一状态首位为 0，两者恰好满足 $Q_2Q_3=1$。故可选
+\[
+ \boxed{D_1=\overline{Q_2Q_3},\qquad D_2=Q_1,\qquad D_3=Q_2}.
+\]
+\begin{figcenter}
+\begin{tikzpicture}[thick,x=.97cm,y=.91cm,font=\small,dot/.style={circle,fill,inner sep=1.35pt}]
+ \draw (.24,0)node[left]{$CLK$}--(9.98,0);
+ \foreach \i in {0,1,2}{
+  \begin{scope}[shift={({1.56+4.63*\i},0)}]
+   \draw (0,.67)rectangle(2.24,3.12)
+     (0,1.22)--(.29,1.42)--(0,1.62)
+     (-.84,0)--(-.84,1.42)--(0,1.42);
+   \ifnum\i<2 \fill(-.84,0)circle(1.35pt);\fi
+   \node[right]at(0,2.49){$D$};
+   \node[left]at(2.24,2.49){$Q$};
+   \node at(1.15,1.42){$\mathrm{FF}_{\the\numexpr\i+1\relax}$};
+   \draw(2.24,2.49)--(3.48,2.49)node[below]{$Q_{\the\numexpr\i+1\relax}$};
+   \ifnum\i<2\draw(3.48,2.49)--(4.63,2.49);\fi
+  \end{scope}}
+ \draw (4.84,3.88)rectangle(6.11,5.24);
+ \node at(5.475,4.56){\&};
+ \draw(4.74,4.56)circle(.1)
+   (4.64,4.56)--(.72,4.56)--(.72,2.49)--(1.56,2.49)
+   (9.67,2.49)node[dot]{}--(9.67,4.23)--(6.11,4.23)
+   (14.30,2.49)--(14.30,4.89)--(6.11,4.89);
+\end{tikzpicture}
+\par{\small 末两级同相输出经与非门反馈到第 1 级。}
+\end{figcenter}
+\stp{（3）逐态检验自启动}
+\begin{figcenter}
+\begin{tikzpicture}[x=1cm,y=.91cm,thick,>=Stealth,font=\small,st/.style={draw,rounded corners=2pt,minimum height=.67cm,minimum width=1.34cm,fill=ink!4},other/.style={st,dashed,draw=key,fill=key!4}]
+ \foreach \x/\s in {0/100,3/110,6/111,9/011,12/001}{
+  \node[st](s\s)at(\x,0){$\s$};}
+ \foreach \a/\b in {100/110,110/111,111/011,011/001}
+  \draw[->](s\a)--(s\b);
+ \draw[->](s001.south)--(12,-.84)--(0,-.84)--(s100.south);
+ \node[other](s000)at(0,1.45){$000$};
+ \node[other](s101)at(3,1.45){$101$};
+ \node[other](s010)at(6,1.45){$010$};
+ \foreach \a/\b in {000/100,101/110,010/101}
+  \draw[->,dashed,key](s\a)--(s\b);
+ \node at(10.50,1.45){虚线为未用状态的转移};
+\end{tikzpicture}
+\end{figcenter}
+在其余三个状态下，$000\to100$、$101\to110$、$010\to101\to110$。故任意初态最多经过两个上升沿即进入五态环，不存在非法自环。从 $100$ 出发，图中的前 12 拍与上表逐位一致。
+\tip{自启动与初相}{自启动保证进入规定周期，不能保证第一次上电就从 $100$ 开始。若要与图中第 1 拍严格对齐，可另在初始化时将第 1 级置 1、其余两级清零，再释放初始化信号。}
+\end{document}

@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2021--2022 学年第 2 学期本科考试}{工程数学\quad A 卷}
+\begin{document}
+\input{archive.tex}
+\brief{本科考试\quad 闭卷\quad 印数手写疑为 230\quad 考试日期原图未显示\quad 总分\blank[1.5cm]}
+\textbf{注意}\quad 所有试题的答案均写在答题纸上，写清题号，不用抄题。
+\parttitle{一、选择题}{本题共 5 小题，每小题 4 分，满分 20 分}
+\brief{每小题给出的四个选项中，只有一项符合题目要求。}
+\qt{1} $n$ 阶行列式的展开式中含 $a_{11}a_{12}$ 的项共有\pick 项。
+\four{$0$}{$n-2$}{$(n-2)!$}{$(n-1)!$}
+\qt{2} 设 $A$、$B$ 均为 $n$ 阶方阵，则必有\pick。
+\two{$|A+B|=|A|+|B|$}{$AB=BA$}{$|AB|=|BA|$}{$|A|^2=|B|^2$}
+\qt{3} 设 $A$ 为 $m\times n$ 阶矩阵，秩 $(A)=r<m<n$，则\pick。
+\two{$A$ 中 $r$ 阶子式不全为零}{$A$ 中阶数小于 $r$ 的子式全为零}
+{$A$ 经行初等变换可化为 $\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$}{$A$ 为满秩矩阵}
+\qt{4} 在下列数组中，\pick 中的数组可以作为离散型随机变量的概率分布。
+\two{$\dfrac12,\dfrac13,\dfrac14,\dfrac15$}{$\dfrac12,\dfrac14,\dfrac18,\dfrac18$}
+{$\dfrac12,\dfrac12,\dfrac12,-\dfrac12$}{$\dfrac12,\dfrac14,\dfrac18,\dfrac1{16}$}
+\qt{5} 设 $f(x)$ 和 $F(x)$ 分别是随机变量 $X$ 的分布密度函数和分布函数，则对任意 $a<b$，有\par $P(a<X\le b)=$\pick。
+\four{$\displaystyle\int_a^b F(x)\dd x$}{$\displaystyle\int_a^b f(x)\dd x$}{$f(b)-f(a)$}{$F(a)-F(b)$}
+\parttitle{二、填空题}{本题共 5 小题，每小题 4 分，满分 20 分}
+\qt{6} 已知 $n$ 元齐次线性方程组 $Ax=0$ 的解集 $S$ 的秩为 $R(S)$，则 $m\times n$ 矩阵 $A$ 的秩为\blank[2.4cm]。
+\qt{7} 若 $A$ 为 $n$ 阶对称的正交矩阵，则 $A$ 的特征值为\blank。
+\qt{8} 设事件 $A,B$ 都不发生的概率为 $0.3$，且 $P(A)+P(B)=0.8$，则 $A,B$ 都发生的概率为\blank[1.9cm]。
+\qt{9} 若随机变量 $X\sim N(1,4)$，且 $Y=2X+1$，则 $Y\sim N(\blank[1.5cm],\blank[1.5cm])$。
+\qt{10} 设随机变量 $X$ 的数学期望为 $\mu$，方差为 $\sigma^2$，则由切比雪夫不等式得 $P\{|X-\mu|\ge2\sigma\}\le$\blank[1.4cm]。
+\newpage
+\parttitle{三、计算题}{本题共 4 小题，每小题 10 分，满分 40 分}
+\qt{11} 已知 $A=\begin{pmatrix}2&-1&2\\5&a&3\\-1&b&-2\end{pmatrix}$ 的一个特征向量 $\xi=(1,1,-1)^T$，求 $a,b$ 及 $\xi$ 所对应的特征值，并写出对应于这个特征值的全部特征向量。
+\writing
+\qt{12} 设实对称矩阵
+\[
+ A=\begin{bmatrix}
+ a&1&1\\1&a&-1\\1&-1&a
+ \end{bmatrix}.
+\]
+求可逆矩阵 $P$，使得 $P^{-1}AP$ 为对角矩阵，并计算行列式 $|A-E|$ 的值。
+\writing
+\newpage
+\parttitle{三、计算题（续）}{每小题 10 分}
+\qt{13} 设随机变量 $(X,Y)$ 的概率密度为
+\[
+ f(x,y)=\begin{cases}k(6-x-y),&0<x<2,\ 2<y<4,\\0,&\text{其他}.\end{cases}
+\]
+（1）确定常数 $k$；（2）求 $P\{X<1,\ Y<3\}$；（3）求 $P\{X<1.5\}$；（4）求 $P\{X+Y\le4\}$。
+\writing
+\qt{14} 已知 $X\sim N(1,3^2)$，$Y\sim N(0,4^2)$，相关系数 $\rho_{XY}=-\dfrac12$，设 $Z=\dfrac X3+\dfrac Y2$，求
+
+（1）$Z$ 的数学期望和方差；\par
+（2）$X$ 与 $Z$ 的相关系数，$X$ 与 $Z$ 是否独立。
+\writing
+\newpage
+\parttitle{四、应用题}{本题共 2 小题，每小题 10 分，满分 20 分}
+\qt{15} 设二次型 $f(x_1,x_2,x_3)=ax_1^2+2x_2^2-2x_3^2+2bx_1x_3$（$b>0$），其中 $A$ 的特征值之和为 $1$，特征值之积为 $-12$。
+
+（1）求 $a,b$；\par
+（2）用正交变换化 $f(x_1,x_2,x_3)$ 为标准型。
+\writing
+\qt{16} 按以往《工程数学》课程的考试结果分析，努力学习的学生有 90\% 的可能考试及格，不努力学习的学生有 90\% 的可能考试不及格。据调查，学生中有 80\% 的人是努力学习的，试问
+
+（1）考试及格的学生有多大可能是不努力学习的人？\par
+（2）考试不及格的学生有多大可能是努力学习的人？
+\writing
+\tip{原件校注}{左右两幅照片分别可辨“2021---2022 学年第”和“二学期本科考试”。院系栏跨折边，出题人中间一字模糊。第 16 题首字较浅，结合字形和文意读作“按”。}
+\end{document}

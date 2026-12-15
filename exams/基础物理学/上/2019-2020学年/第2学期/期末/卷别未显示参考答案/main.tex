@@ -1,0 +1,210 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2019--2020 学年第 2 学期期末}{基础物理学（上）\quad 参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{按原卷顺序独立推导。除相对论题外按经典力学和热学的通常理想模型讨论，使用国际单位制。}
+\parttitle{一、选择题}{答案速查}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{15}{c}@{}}
+\toprule 题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\midrule
+答案&A&C&B&D&D&B&C&D&B&D&C&C&D&B&D\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+\q{1．A\quad 由速度求运动方程}{积分常量、初值}
+$\dot x=4+t^2$，故 $x(t)=4t+t^3/3+C$。代入 $x(3)=9$ 得 $C=9-12-9=-12$。验算 $x(3)=9\,\mathrm m$，且 $\dot x(3)=13\,\mathrm{m/s}$，均与题设一致。
+\q{2．C\quad 质点系机械能的变化}{内力功、势能}
+由动能定理 $\Delta E_k=W_{\text{外}}+W_{\text{内保}}+W_{\text{内非保}}$，而 $\Delta E_p=-W_{\text{内保}}$，相加得
+\[
+ \Delta(E_k+E_p)=W_{\text{外}}+W_{\text{内非保}}.
+\]
+保守内力可在动能和势能间转化能量，其功不单独改变机械能。总动量的改变只由外力冲量决定，故 A、B、D 均不成立。
+\q{3．B\quad 变力产生的动量}{冲量、矢量方向}
+初动量为零，取沿 $x$ 轴正向的单位矢量为 $\vec i$，
+\[
+ \vec p(3)=\int_0^3 12t\vec i\dd t=\boxed{54\vec i\,\mathrm{kg\cdot m\cdot s^{-1}}}.
+\]
+验算 $\vec a=6t\vec i$（SI），故末速度为 $27\vec i\,\mathrm{m/s}$，乘质量 $2\,\mathrm{kg}$ 后得到同一动量。
+\q{4．D\quad 恒定的加速度}{矢量、匀强重力场}
+忽略空气阻力并取恒定重力场，抛体运动满足 $\vec a=\vec g$。单摆的切向加速度随角度改变，行星的引力方向随位置改变。匀速率圆周运动的加速度大小不变，但方向不断变化。
+\q{5．D\quad 在转椅上收臂}{角动量守恒、转动动能}
+把随手运动的哑铃也计入系统。竖直轴所受合外力矩为零，$L=J\omega$ 守恒。收臂使 $J$ 减小，故 $\omega=L/J$ 和 $E_k=L^2/(2J)$ 均增大，增加的动能来自人做功。
+\q{6．B\quad 静止细杆对墙的压力}{对支点取矩、力臂}
+设杆长 $l$，墙对杆的法向力水平向右，大小为 $N_A$。以 $B$ 为矩心，地面支持力和摩擦力的力矩均为零。由重力矩与墙的支持力矩平衡，
+\[
+ mg\frac l2\sin\theta=N_A l\cos\theta,\qquad
+ \boxed{N_A=\frac12mg\tan\theta}.
+\]
+杆对墙的压力等大、方向向左。$\theta\to0$ 时杆趋于竖直，重力臂及压力均趋零。
+\newpage
+\parttitle{一、选择题（续）}{第 7 至 15 题}
+\q{7．C\quad 内力能改变的量}{内力功、系统守恒量}
+经典定质量质点系中，成对的中心内力之和及其合力矩为零，但功之和可非零。例如被压缩的弹簧释放时，两端物体总动量可为零而总动能增加。
+\q{8．D\quad 小球、弹簧和圆筒}{系统边界、弹性势能}
+整个系统所受水平外力为零，故总动量守恒。理想弹簧形变时动能与弹性势能相互转化，任意时刻 $E_k+kx^2/2$ 守恒。即使弹簧恢复原长后总动能也恢复，压缩过程中总动能仍会改变。
+\q{9．B\quad 由静止转过一周}{匀角加速、量纲}
+取转动方向为正，角加速度为 $\beta>0$。由 $2\pi=\beta t^2/2$ 得
+$\boxed{t=\sqrt{4\pi/\beta}}$。若改用弧长方程 $2\pi R=R\beta t^2/2$，半径仍消去。
+\q{10．D\quad 用波形确定初相位}{左行波、瞬时斜率}
+向 $-x$ 传播的简谐波为 $y=A\cos[\omega(t+x/u)+\varphi]$，令 $k=\omega/u$。当 $t=T/4$ 时，原点位移为零，波形斜率为正。因此
+\[
+ \cos(\pi/2+\varphi)=0,\qquad -Ak\sin(\pi/2+\varphi)>0,
+\]
+即 $\varphi=\pi\pmod{2\pi}$。验算选项 D 在此刻为 $A\sin kx$，与图中波峰、波谷顺序一致。
+\q{11．C\quad 旋转矢量的位置}{投影、速度符号}
+取逆时针为正，$x=A\cos(\omega t+\varphi)$。起始时 $\cos\varphi=1/2$ 且 $-A\omega\sin\varphi>0$，故 $\varphi=-\pi/3\pmod{2\pi}$。矢量在第四象限，正投影为 $A/2$，初速度为 $\sqrt3 A\omega/2>0$。
+\q{12．C\quad 内能与体积成正比}{理想气体、等压线}
+按定自由度、采用通常内能零点的理想气体模型，$U=i nRT/2=i pV/2$。过原点的直线给出 $U/V$ 恒定，故 $p$ 恒定。等温过程对应 $U$ 恒定，等体过程对应 $V$ 恒定。
+\q{13．D\quad 行波中质元的能量}{弹性势能密度、能量传递}
+设 $y=A\cos(\omega t-kx)$，介质密度为 $\rho$，波速为 $u=\omega/k$。质元的动能密度与弹性势能密度分别为
+\[
+ w_k=\tfrac12\rho(\partial_t y)^2,\quad
+ w_p=\tfrac12\rho u^2(\partial_x y)^2,\quad
+ w_k=w_p=\tfrac12\rho A^2\omega^2\sin^2(\omega t-kx).
+\]
+由最大位移处回到平衡位置时，两者都从零增大到最大值，能量由相邻质元净传入。
+\q{14．B\quad 刚性双原子分子}{能量均分、自由度}
+三平动、两转动共 5 个自由度，平均总能量为 $5k_{\mathrm B}T/2$。原题选项中的 $K$ 按玻尔兹曼常量 $k_{\mathrm B}$ 理解，$R$ 则用于摩尔量。
+\q{15．D\quad 狭义相对论的适用情形}{惯性系、高速运动}
+狭义相对论描述惯性系中的时空关系与运动规律，高速运动时其效应显著。微观规律与引力场时空结构分别属于量子理论与广义相对论的典型问题，电磁场变化规律由麦克斯韦方程组描述。
+\newpage
+\parttitle{二、判断题}{答案速查}
+\answers{1&2&3&4&5}{错&错&错（见校注）&错&错}
+\q{1．错\quad 流管与截面积}{连续性方程}
+按理想流体不可压缩的约定，稳态流管各截面的体积流量相等，$S_1\bar v_1=S_2\bar v_2$。截面积增大为两倍时，平均流速降为一半。
+\q{2．错\quad 两个垂直振动的合成}{同相反例}
+取 $x=A\cos\omega t,\ y=B\cos\omega t$，则 $\vec r=(A\vec i+B\vec j)\cos\omega t$。合运动沿固定直线进行，振幅为 $\sqrt{A^2+B^2}$，仍是简谐运动。“一定不是”被这一反例否定。
+\q{3．错或对，取决于措辞\quad 角动量守恒}{合外力矩、矩心}
+相对于惯性系固定点，$\dd\vec L/\dd t=\sum\vec M_{\text{外}}$。充要条件是整个考察区间内合外力矩始终为零。两外力矩等大反向，即使各自不为零，角动量也可以守恒。
+\tip{原卷校注}{原文为“不受外力矩的作用”。按字面理解为各个外力矩都没有，条件充分但不必要，表中据此填“错”。若课堂以此简称“不受合外力矩作用”，则填“对”。两种说法对应的定理相同。}
+\q{4．错\quad 最概然速率}{概率密度、峰值}
+$v_p=\sqrt{2k_{\mathrm B}T/m_0}$ 是麦克斯韦速率分布曲线峰值的横坐标。$v>v_p$ 区域仍有非零概率，所以 $v_p$ 不是速率上限。
+\q{5．错\quad 热量传递的方向}{克劳修斯表述、外界做功}
+热量不能在不产生其他影响的情况下从低温物体传到高温物体。电冰箱消耗外界功即可实现这一传热方向，原句遗漏了必要的限定。
+\parttitle{三、证明题}{10 分}
+\q{1．椭圆运动的角动量}{位置叉积、中心力、角动量定理}
+取 $O$ 为惯性系固定点，$\vec k=\vec i\times\vec j$。
+\stp{方法一\quad 由运动方程计算}
+由 $\vec v=-a\omega\sin\omega t\,\vec i+b\omega\cos\omega t\,\vec j$，
+\[
+ \vec L_O=m(x\dot y-y\dot x)\vec k
+ =mab\omega(\cos^2\omega t+\sin^2\omega t)\vec k
+ =\boxed{mab\omega\vec k}.
+\]
+$m,a,b,\omega$ 都是常量，故此矢量与时间无关。
+\stp{方法二\quad 用角动量定理}
+再求一次导数得 $\ddot{\vec r}=-\omega^2\vec r$。合力 $\vec F=-m\omega^2\vec r$ 与位矢共线，故 $\dd\vec L_O/\dd t=\vec r\times\vec F=\vec0$。在 $t=0$ 代入初始位矢和速度，所得常量仍为 $mab\omega\vec k$，单位为 $\mathrm{kg\,m^2/s}$。
+
+\newpage
+\parttitle{四、计算题}{第 1、2 题各 10 分}
+\q{1．等质量小球的碰撞和圆轨道脱离}{机械能守恒、正碰、临界支持力}
+\stp{（1）由脱离条件求 $P$ 点速率}
+\begin{figcenter}
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=1.13,>=Stealth,font=\small]
+ \draw[ink,thick](0,-1.56)arc(-90:90:1.56);
+ \draw[dashed](0,-1.56)node[below]{$B$}--(0,1.56);
+ \coordinate(P)at(30:1.56);
+ \draw(0,0)node[left]{$O$}--(P)node[above right]{$P$};
+ \draw(0,.47)arc(90:30:.47);
+ \node at(60:.86){$60^\circ$};
+ \fill(P)circle(1.9pt);
+ \draw[thick,key,->](P)--++(0,-1.55)node[right]{$mg$};
+ \draw[thick,tealnote,->](P)--++(120:1.10)node[above]{$v_P$};
+ \draw[dashed](P)--(2.43,.78) (0,-1.56)--(2.43,-1.56);
+ \draw[<->](2.34,-1.56)--(2.34,.78)node[midway,right]{$h$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.60\linewidth}
+把小球视作质点。从 $B$ 点向上运动时，小球在圆轨道内侧。角 $\theta$ 从竖直向上方向量起，以指向圆心为径向正方向，
+\[
+ N+mg\cos\theta=m\frac{v_P^2}R.
+\]
+恰脱离意味着 $N=0$，所以
+\[
+ v_P^2=gR\cos60^\circ=\tfrac12gR.
+\]
+\end{minipage}
+\end{figcenter}
+\stp{（2）从 $P$ 点反推碰后速度}
+由几何关系 $h=R+R\cos60^\circ=3R/2$。以最低点为势能零点，支持力不作功，
+\[
+ \tfrac12mv_B^2=\tfrac12mv_P^2+mgh,\qquad
+ v_B^2=\tfrac12gR+3gR=\tfrac72gR.
+\]
+\stp{（3）由正碰求弹簧压缩量}
+以向右为正，$A$ 碰前、碰后速度分别为 $v_0,v_A'$。水平方向动量守恒与完全弹性条件给出
+\[
+ v_0=v_A'+v_B,\qquad v_0^2=(v_A')^2+v_B^2.
+\]
+因 $v_B>0$，解得 $v_A'=0,\ v_0=v_B$。由弹簧势能全部转化为 $A$ 的动能，
+\[
+ \tfrac12kx^2=\tfrac12mv_0^2,\qquad
+ \boxed{x=\sqrt{\frac{7mgR}{2k}}}.
+\]
+验算任一上升位置，令半径与竖直向上的夹角为 $\phi$，则 $N=mg(3/2-3\cos\phi)$。从 $\phi=\pi$ 减至 $\pi/3$ 前，$N$ 始终大于零，首次脱离确在 $P$。$mgR/k$ 的量纲为长度平方。
+\q{2．端点悬挂细杆的下摆}{角度基准、定轴转动}
+按原图，从水平线向下转过的角度为 $\theta$，取下摆为正。均匀细杆对端点的转动惯量 $J_O=ml^2/3$。光滑轴的支承力不做功，质心下降 $(l/2)\sin\theta$，故
+\[
+ \frac12J_O\omega^2=mg\frac l2\sin\theta,\qquad
+ \boxed{\omega=\sqrt{\frac{3g}l\sin\theta}}\quad(\mathrm{rad/s}).
+\]
+重力臂是 $(l/2)\cos\theta$。由 $J_O\alpha=mg(l/2)\cos\theta$ 得
+\[
+ \boxed{\alpha=\frac{3g}{2l}\cos\theta}\quad(\mathrm{rad/s^2}).
+\]
+当 $\theta=0$，$\omega=0$ 且 $\alpha=3g/(2l)$。经过最低点 $\theta=\pi/2$ 时角速度最大、角加速度为零。对 $\omega^2$ 关于 $\theta$ 求导也得到 $2\alpha$。
+\newpage
+\parttitle{四、计算题（续）}{第 3、4 题各 10 分}
+\q{3．固定端反射与波腹}{传播方向、半波损失、叠加}
+\stp{（1）确定入射波}
+记 $\omega=2\pi\nu,\ k=2\pi/\lambda$。题给反射波 $y_2=A\cos(\omega t-kx)$ 沿 $+x$ 方向传播，故介质在 $x\ge0$ 一侧，入射波沿 $-x$ 方向传播。固定端无位移，两波振幅相等，$x=0$ 处相位相差 $\pi$，所以
+\[
+ \boxed{y_1=A\cos(\omega t+kx+\pi)=-A\cos[2\pi(\nu t+x/\lambda)]}.
+\]
+\stp{（2）形成的驻波}
+用和差化积，
+\[
+ y=y_1+y_2=A[\cos(\omega t-kx)-\cos(\omega t+kx)]
+ =\boxed{2A\sin(kx)\sin(\omega t)}.
+\]
+\stp{（3）波腹的位置}
+由振幅 $2A|\sin kx|$ 取最大值得 $\boxed{x=(2n+1)\lambda/4,\ n=0,1,2,\ldots}$。
+\begin{figcenter}
+ \begin{tikzpicture}[x=2.38cm,y=.66cm,>=Stealth,font=\small]
+  \draw[->](-.12,0)--(4.75,0)node[right]{$x$};
+  \draw[->](0,-1.37)--(0,1.46)node[above]{$y$};
+  \node[left] at(0,1){$2A$};
+  \node[left] at(0,-1){$-2A$};
+  \draw[ink,thick]plot[samples=105,domain=0:4.28](\x,{sin(90*\x)});
+  \draw[tealnote,dashed,thick]plot[samples=105,domain=0:4.28](\x,{-sin(90*\x)});
+  \foreach \x/\label in {0/0,1/{\lambda/4},2/{\lambda/2},3/{3\lambda/4},4/\lambda}{
+   \draw[densely dotted](\x,1.06)--(\x,-1.13)node[below]{$\label$};}
+  \foreach \x in {0,2,4}{\fill(\x,0)circle(1.65pt);}
+  \foreach \x in {1,3}{\node[above]at(\x,1.01){波腹};}
+ \end{tikzpicture}
+\end{figcenter}
+实线与虚线分别表示 $t=T/4$ 与 $3T/4$ 的波形。检验 $y(0,t)=0$，且相邻波腹间距为 $\lambda/2$。
+\q{4．单原子理想气体的矩形循环}{分段热量、循环功、效率}
+读图得 $p$ 的单位刻度为 $10^5\,\mathrm{Pa}$，$V$ 的单位刻度为 $10^{-3}\,\mathrm{m^3}$，每单位乘积为 $100\,\mathrm J$。取气体对外做功为正。由 $U=3pV/2$、$W=\int p\dd V$ 和 $Q=\Delta U+W$，
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule 过程 & $pV$ 变化（J）&$\Delta U$（J）&$W$（J）&$Q$（J）\\\midrule
+$A\to B$ 等体 & $200\to400$ &300&0&300\\
+$B\to C$ 等压 & $400\to600$ &300&200&500\\
+$C\to D$ 等体 & $600\to300$ &$-450$&0&$-450$\\
+$D\to A$ 等压 & $300\to200$ &$-150$&$-100$&$-250$\\\midrule
+完整循环 & $200\to200$ &0&100&100\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+\stp{（1）吸热}
+只计 $Q>0$ 的 $AB,BC$ 两段，$Q_{\text{吸}}=300+500=\boxed{800\,\mathrm J}$。
+\stp{（2）净功}
+顺时针有向面积给出 $W=(2-1)10^5(3-2)10^{-3}=\boxed{100\,\mathrm J}$。
+\stp{（3）效率}
+$\eta=W/Q_{\text{吸}}=100/800=\boxed{12.5\%}$。验算 $Q_{\text{放}}=450+250=700\,\mathrm J$，故 $Q_{\text{吸}}-Q_{\text{放}}=W$，与整周内能不变一致。
+\end{document}

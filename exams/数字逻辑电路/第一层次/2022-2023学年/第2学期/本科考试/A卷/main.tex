@@ -1,0 +1,174 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2022--2023 学年第 2 学期本科考试}{数字逻辑电路（第一层次）\quad A 卷}
+\newcommand{\edgeup}{\tikz[baseline=-.25em,x=.5cm,y=.4cm,>=Stealth]{
+ \draw(0,0)--(.32,0)--(.32,1)--(1.08,1)--(1.08,0)--(1.4,0);
+ \draw[->](.32,.05)--(.32,.96);}}
+\begin{document}
+\input{archive.tex}
+\brief{原卷抬头为本科考试出题专用纸，未列期中或期末及考试日期。卷脚印“闭（开）卷”，勾选未辨。第 1 面印数手写似 270，第 2 面该栏留空。}
+姓名\blank[2.2cm]\quad 学号\blank[3.4cm]\quad 院系\blank[2.5cm]\quad 总分\blank[1.3cm]
+\parttitle{一、完成以下小题}{每小题 5 分，$5\times5=25$ 分}
+\qt{1} 化简逻辑函数 $F$ 为最简与或式。
+\[
+ F(A,B,C,D)=A\bar B D+\overline{ABC}D+\bar B CD+(A\bar B+C)\overline{(B+D)}
+\]
+\qt{2} 将逻辑函数 $F$ 化简为最简与或表达式。
+\[
+ F(A,B,C,D)=\sum m(0,1,2,5,8,9,10,14)
+\]
+\qt{3} 画出 TTL 集电极开路输出的非门电路（OC 门）的电路图，并说明 OC 门工作时的注意事项。
+\qt{4} 555 定时器电路结构如图 1 所示，试画出构成施密特触发器的电路连接图。并画出在输入信号 $v_{\rm I}$ 作用下输出信号 $v_{\rm O}$ 的波形图，标出各节点电压值。
+\begin{figcenter}
+\begin{tikzpicture}[x=.92cm,y=.89cm,>=Stealth,font=\small,thick,
+ dot/.style={circle,fill,inner sep=1.1pt},inv/.style={circle,draw,fill=white,inner sep=2pt}]
+% 三级等值分压与电源、复位
+\draw[dashed,thin] (1.1,.25) rectangle (9.94,6.85);
+\draw (2,7.5)node[above]{$V_{\rm CC}\ (6\,\mathrm V)$}--(2,6.5)
+ (2,7.13)node[dot]{}--(5.25,7.13)--(5.25,5.28)--(5.72,5.28);
+\draw (5.25,6.18)node[dot]{}--(7.45,6.18)--(7.45,3.55)--(7.78,3.55);
+\node[below right] at (2,6.87){8}; \node[below right] at (5.25,6.87){4};
+\foreach \y in {6.16,3.96,1.89}{
+ \draw (1.89,\y-.34) rectangle (2.11,\y+.34);}
+\draw (2,5.82)--(2,4.3) (2,3.62)--(2,2.23) (2,1.55)--(2,-.14);
+\draw (1.72,-.14)--(2.28,-.14) (1.83,-.24)--(2.17,-.24) (1.91,-.34)--(2.09,-.34);
+\node[above left] at (2,.25){1};
+% 控制端 5 已在原图中通过电容接地
+\draw (2,5.47)node[dot]{}--(-.68,5.47)--(-.68,2.09)
+ (-.90,2.09)--(-.46,2.09) (-.90,1.93)--(-.46,1.93) (-.68,1.93)|-(2,.02)node[dot]{};
+\node[above,fill=white,inner sep=1.3pt] at (.94,5.47){$\frac23V_{\rm CC}$}; \node[below] at (1.38,5.47){5};
+\draw (2,5.47)--(3.06,5.47)
+ (.38,4.56)node[left]{$v_{\rm I1}$}--(1.86,4.56)arc(180:0:.14)--(3.06,4.56)
+ (.38,3.21)node[left]{$v_{\rm I2}$}--(1.86,3.21)arc(180:0:.14)--(3.06,3.21)
+ (2,2.35)node[dot]{}--(3.06,2.35);
+\node[below] at (1.38,4.56){6}; \node[below] at (1.38,3.21){2};
+\node[left,fill=white,inner sep=1.3pt] at (1.87,2.30){$\frac13V_{\rm CC}$};
+\foreach \y/\i in {5.015/1,2.78/2}{
+ \draw (3.06,\y+.82)--(4.74,\y)--(3.06,\y-.82)--cycle;
+ \node at (3.25,\y+.4){$+$}; \node at (3.25,\y-.4){$-$};
+ \node at (3.74,\y){$C_{\i}$};
+ \draw (4.74,\y)--(5.72,\y);
+ \node[below,font=\scriptsize] at (4.84,\y){$v_{\rm C\i}$};}
+% 与非门锁存器。两条反馈线交叉不接
+\foreach \y in {5.015,3.04}{
+ \draw (5.72,\y-.51)rectangle(6.52,\y+.51);
+ \node at (6.12,\y){\&}; \node[inv]at(6.6,\y){};}
+\draw (6.68,5.015)--(6.98,5.015)--(6.98,4.28)--(5.33,3.78)--(5.33,3.31)--(5.72,3.31);
+\draw (6.68,3.04)--(7,3.04)node[dot]{}--(7.78,3.04);
+\draw (7,3.04)--(7,3.78)--(6.32,3.985) to[out=95,in=65] (6.02,4.08)--(5.33,4.28)--(5.33,4.75)--(5.72,4.75);
+\node[above]at(6.97,5.04){$\bar Q$}; \node[below]at(7,3.03){$Q$};
+\draw(7.78,2.81)rectangle(8.51,3.78) (9.1,2.81)rectangle(9.69,3.78);
+\node at(8.14,3.295){\&};\node at(9.39,3.295){1};
+\node[inv]at(8.59,3.295){};\node[inv]at(9.77,3.295){};
+\draw(8.67,3.295)--(9.1,3.295) (9.85,3.295)--(10.36,3.295)node[right]{$v_{\rm O}$};
+\node[below]at(10.08,3.26){3};
+% 放电管
+\draw(8.86,3.295)node[dot]{}|-(6.19,.98)
+ (5.36,.86)rectangle(6.19,1.10) (5.36,.98)--(3.88,.98)
+ (3.88,.59)--(3.88,1.37) (3.88,1.15)--(3.43,1.31)--(2.13,1.31)arc(0:180:.13)--(.45,1.31);
+\draw[->] (3.88,.81)--(3.43,.49);
+\draw(3.43,.49)--(2,.49)node[dot]{};
+\node[below] at(1.38,1.31){7};\node[above right]at(3.91,1.12){$T_{\rm D}$};
+% 输入波形
+\begin{scope}[shift={(11.65,2.1)}]
+ \draw[->](-.15,0)--(3.82,0)node[right]{$t$};
+ \draw[->](0,-.15)--(0,3.56)node[above]{$v_{\rm I}\ (\mathrm V)$};
+ \draw[dashed,thin](0,3)node[left]{6}--(.55,3);
+ \node[below left]at(0,0){0};
+ \draw (0,0)--(.55,3)--(1.1,0)--(1.65,3)--(2.2,0)--(2.75,3)--(3.3,0);
+\end{scope}
+\end{tikzpicture}
+\par 图 1
+\end{figcenter}
+\qt{5} 简述常用 A/D 转换器的类型，并比较各类型 A/D 转换器在电路复杂性及转换速度上的优缺点。
+\writing
+\newpage
+\parttitle{二、}{15 分}
+写出图 2 电路的输出逻辑函数式，列出电路真值表，总结该电路完成什么逻辑功能。说明输入信号 $A$、$B$，$S_3S_2S_1S_0$ 的作用是什么？
+\begin{figcenter}
+\begin{tikzpicture}[x=1.03cm,y=.96cm,thick,font=\small]
+% 四路控制线自左向右 S3、S2、S1、S0，横线跨越而不接
+\foreach \x/\i/\y in {2/3/.8,2.85/2/2.45,3.7/1/4.1,4.55/0/5.75}{
+ \draw (\x,6.76)node[above]{$S_{\i}$}--(\x,\y+.45)--(5.12,\y+.45);}
+\foreach \y/\a/\b/\jumps in {5.75/A/B/{2,2.85,3.7},4.1/B/{\bar A}/{2,2.85},2.45/A/{\bar B}/{2}}{
+ \foreach \dy/\v in {0/{\a},-.45/{\b}}{
+  \draw(1.3,\y+\dy)node[left]{$\v$}
+    foreach \x in \jumps {--(\x-.10,\y+\dy)arc(180:0:.10)}--(5.12,\y+\dy);}}
+\draw(1.3,.8)node[left]{$\bar B$}--(5.12,.8) (1.3,.35)node[left]{$\bar A$}--(5.12,.35);
+\foreach \y/\x/\z in {5.75/8.22/3.93,4.1/7.42/3.53,2.45/7.42/3.13,.8/8.22/2.73}{
+ \draw(5.12,\y-.63) rectangle(6.03,\y+.63);
+ \node at (5.56,\y){\&};
+ \draw (6.12,\y)circle(.09) (6.21,\y)--(\x,\y)--(\x,\z)--(9.35,\z);}
+\draw (9.35,2.36) rectangle (10.37,4.3);
+\node at (9.86,3.33){\&};
+\draw (10.37,3.33)--(11.5,3.33)node[right]{$F$};
+\end{tikzpicture}
+\par 图 2
+\end{figcenter}
+\writing
+\parttitle{三、}{18 分}
+利用 8 选 1 数据选择器设计一个四变量奇偶检验电路，当四变量中 1 的个数为奇数时，输出为 1，为偶数时，输出为 0。8 选 1 数据选择器逻辑图如图 3 所示，其输出逻辑表达式为
+\[
+ \begin{aligned}
+ Y&=\bar A_2\bar A_1\bar A_0D_0+\bar A_2\bar A_1A_0D_1+\bar A_2A_1\bar A_0D_2+{}\\
+  &=\bar A_2A_1A_0D_3+A_2\bar A_1\bar A_0D_4+A_2\bar A_1A_0D_5\\
+  &=A_2A_1\bar A_0D_6+A_2A_1A_0D_7 .
+ \end{aligned}
+\]
+\brief{校注\quad 以上换行处的等号和加号保留原卷印法。}
+\begin{figcenter}
+\begin{tikzpicture}[thick]
+ \draw (0,0) rectangle (8.2,2.65);
+ \foreach \j in {0,...,7}\node at(.6+\j,.0+2.31){$D_{\j}$};
+ \foreach \j in {0,...,2}\node at(.48,.39+.58*\j){$A_{\j}$};
+ \node at(4.1,1.26){8 选 1 数据选择器};\node at(4.1,.36){$Y$};
+\end{tikzpicture}
+\par 图 3
+\end{figcenter}
+\writing
+\newpage
+\parttitle{四、}{22 分}
+利用集成计数器的级联法、清零法和置数法可以设计任意模 $N$ 计数器。74LS161 是四位二进制同步计数器，其功能表如表 1 所示。试利用两片 74LS161，采用两种方法设计一个模 24 计数器，画出实现逻辑电路图及状态转换图，并说明电路是否具有自启动和自校正能力。
+\begin{figcenter}
+表 1\quad 74LS161 功能表\par\medskip
+\renewcommand{\arraystretch}{1.63}
+\begin{tabular}{|c|cc|c|c|c|}\hline
+$CP$ & $\overline{R_D}$ & $\overline{LD}$ & $EP\cdot ET$ & $Q_3Q_2Q_1Q_0$ & 工作状态\\\hline
+$\times$&0&$\times$&$\times$&$0000$&异步清零\\\hline
+\edgeup&$\times$&0&$\times$&$D_3D_2D_1D_0$&同步置数\\\hline
+\edgeup&1&1&0&\multicolumn{2}{c|}{保\qquad 持}\\\hline
+\edgeup&1&1&1&\multicolumn{2}{c|}{计\qquad 数}\\\hline
+\end{tabular}
+\end{figcenter}
+\writing
+\newpage
+\parttitle{五、}{20 分}
+试分析图 4 电路的逻辑功能，画出在 $CLK$ 作用下电路的状态转换图，说明电路实现的逻辑功能，并分析电路是否具有自启动与自校正能力？若没有，试设计修改电路。
+\begin{figcenter}
+\begin{tikzpicture}[x=1.04cm,y=1cm,thick,font=\small]
+\draw(0,0)node[left]{$CLK$}--(10.6,0);
+\foreach \i in {0,1,2,3}{
+ \begin{scope}[shift={({1.1+3.4*\i},0)}]
+ \draw (0,.62)rectangle(1.64,2.81)
+  (0,1.52)--(.32,1.72)--(0,1.92);
+ \node at(.54,2.36){$1D$}; \node at(.70,1.72){$C1$};
+ \draw (1.73,1.04)circle(.09) (1.82,1.04)--(2.1,1.04);
+ \draw(-.70,0)--(-.70,1.72)--(0,1.72);
+ \ifnum\i<3 \fill(-.70,0)circle(1.3pt);\fi
+ \node[above] at (2.38,2.37){$Q_{\i}$};
+ \ifnum\i<3\draw(1.64,2.36)--(3.4,2.36);\fi
+ \end{scope}}
+\draw(6.48,3.70)rectangle(7.66,4.92);
+\node at(7.07,4.31){$=1$};
+\draw(12.94,2.36)--(14.37,2.36)--(14.37,4.61)--(7.66,4.61)
+ (10.91,2.36)--(10.91,4.01)--(7.66,4.01)
+ (6.48,4.31)--(.40,4.31)--(.40,2.36)--(1.1,2.36);
+\fill(10.91,2.36)circle(1.3pt);
+\end{tikzpicture}
+\par 图 4
+\end{figcenter}
+\brief{重绘说明\quad 图 4 原片输出下标较小，按从左到右 $Q_0,Q_1,Q_2,Q_3$ 标记。异或门两输入取自末两级的同相输出，反馈至首级。}
+\writing
+\end{document}

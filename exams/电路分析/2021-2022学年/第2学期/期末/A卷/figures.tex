@@ -1,0 +1,284 @@
+% 题卷和答案使用同一组题图。各图的参考方向与校注见题卷。
+\newif\ifcsolution
+\newcommand{\cfigsingle}[2]{%
+  \begin{figcenter}#1\par{\small\color{ink}图 #2}\end{figcenter}}
+\newcommand{\cfigpair}[4]{%
+  \par\smallskip\noindent
+  \begin{minipage}[c]{.49\linewidth}\centering #1\par{\small\color{ink}图 #2}\end{minipage}\hfill
+  \begin{minipage}[c]{.49\linewidth}\centering #3\par{\small\color{ink}图 #4}\end{minipage}%
+  \par\smallskip}
+
+% 采用原图的矩形电阻和带横线的圆形电流源。图 4 的虚线箭头仅表示试取方向。
+\newcommand{\cfigone}{%
+\begin{tikzpicture}[font=\small,>=Stealth,line width=.55pt]
+  \draw (0,0) rectangle (3.6,2.92);
+  \draw (0,1.46) circle (.35);
+  \draw[fill=white] (3.6,1.46) circle (.35);
+  \draw (3.25,1.46)--(3.95,1.46);
+  \draw[->] (.72,2.58)--(1.94,2.58) node[midway,below] {$i$};
+  \draw[->] (3.6,1.93)--(3.6,2.66) node[midway,right] {$2\,\mathrm A$};
+  \foreach \x in {-.72,2.85}{
+    \node at (\x,2.16) {$+$};
+    \node at (\x,.76) {$-$};
+  }
+  \node at (-.72,1.46) {$5\,\mathrm V$};
+  \node at (2.85,1.46) {$u$};
+\end{tikzpicture}}
+\newcommand{\cfigtwo}{%
+\begin{tikzpicture}[font=\small,>=Stealth,line width=.55pt]
+  \draw (0,0)--(4.8,0) (0,2.56)--(4.8,2.56);
+  \draw (1,0)--(1,.80) (1,1.76)--(1,2.56);
+  \draw (.85,.80) rectangle (1.15,1.76);
+  \node[right] at (1.32,1.25) {$3\,\Omega$};
+  \draw[->] (1.37,2.46)--(1.37,1.83) node[midway,right] {$i_1$};
+  \draw (2.52,2.56)--(3.08,2.85)--(3.64,2.56)--(3.08,2.27)--cycle;
+  \node at (3.08,3.08) {$5i_1$};
+  \node at (2.34,2.94) {$+$};
+  \node at (3.82,2.94) {$-$};
+  \foreach \x in {0,4.8}{
+    \foreach \y in {0,2.56}{\fill (\x,\y) circle (1.5pt);}
+    \node at (\x,2.19) {$+$};
+    \node at (\x,.37) {$-$};
+  }
+  \node at (0,1.28) {$u_1{=}6\,\mathrm V$};
+  \node at (4.8,1.28) {$u_2$};
+\end{tikzpicture}}
+\newcommand{\cfigthree}{%
+\begin{tikzpicture}[font=\small,line width=.55pt]
+  \draw (0,3.90) node[right] {$a$}--(0,0)--(4.62,0)--(4.62,3.59)--(2.34,3.59)
+        (2.34,3.90) node[left] {$b$}--(2.34,0) (0,1.78)--(2.34,1.78);
+  \foreach \x/\y in {0/3.90,2.34/3.90,0/1.78,2.34/1.78,2.34/3.59,2.34/0}
+    \fill (\x,\y) circle (1.5pt);
+  \foreach \x/\y/\r in {0/2.69/20,2.34/2.69/100,4.62/2.69/10,0/.89/40,2.34/.89/60,4.62/.89/50}{
+    \draw[fill=white] (\x-.135,\y-.40) rectangle (\x+.135,\y+.40);
+    \node[left] at (\x-.16,\y) {$\r\,\Omega$};
+  }
+  \ifcsolution
+    \node[above,text=ink] at (1.17,1.78) {$x$};
+    \node[below right,text=ink] at (2.34,0) {$y$};
+  \fi
+  \draw[fill=white] (.77,-.135) rectangle (1.57,.135);
+  \node[below] at (1.17,-.14) {$80\,\Omega$};
+\end{tikzpicture}}
+\newcommand{\cfigfour}{%
+\begin{tikzpicture}[font=\small,>=Stealth,line width=.55pt]
+  \draw (3.21,3.70)--(0,3.70)--(0,0)--(3.21,0) (1.83,0)--(1.83,3.70);
+  \draw (0,2.80) circle (.30);
+  \draw (1.83,2.80) circle (.30);
+  \draw[fill=white] (-.13,.56) rectangle (.13,1.31);
+  \draw[fill=white] (1.83,.935) circle (.30);
+  \draw (1.53,.935)--(2.13,.935);
+  \draw[->,densely dashed] (2.08,1.36)--(2.08,2.11);
+  \node[right] at (2.08,1.68) {$6\,\mathrm A^{*}$};
+  \node[left] at (-.36,2.80) {$10\,\mathrm V$};
+  \node[left] at (-.18,.94) {$10\,\Omega$};
+  \node[right] at (2.17,2.80) {$10\,\mathrm V$};
+  \foreach \x in {-.49,2.32}{
+    \node at (\x,3.28) {$+$};
+    \node at (\x,2.32) {$-$};
+  }
+  \node at (3.87,1.86) {$\Longleftrightarrow$};
+  \draw (5.84,3.70)--(4.58,3.70)--(4.58,0)--(5.84,0);
+  \draw[fill=white] (4.45,2.41) rectangle (4.71,3.16);
+  \node[right] at (4.77,2.79) {$10\,\Omega^{*}$};
+  \draw (4.58,.935) circle (.30);
+  \node[right] at (4.92,.935) {$U{=}\,?$};
+  \node at (5.07,1.43) {$+$};
+  \node at (5.07,.44) {$-$};
+  \foreach \x in {3.21,5.84}{
+    \foreach \y in {0,3.70}{\fill (\x,\y) circle (1.5pt);}
+  }
+\end{tikzpicture}}
+\newcommand{\cfigfive}{%
+\begin{tikzpicture}[font=\small,>=Stealth,line width=.55pt]
+  \draw (0,0)--(0,2.76)--(3.85,2.76)
+        (4.75,2.76)--(5.56,2.76)--(5.56,0)--(0,0);
+  \draw (0,1.38) circle (.30);
+  \node at (.75,1.92) {$+$};
+  \node at (.79,1.38) {$6\,\mathrm V$};
+  \node at (.75,.84) {$-$};
+  \draw[fill=white] (.81,2.63) rectangle (1.63,2.89);
+  \node[above] at (1.22,2.90) {$2\,\Omega$};
+  \draw[->] (1.81,2.92)--(2.72,2.92) node[midway,above] {$i_1(0)$};
+  \draw (2.90,0)--(2.90,1.25) (2.90,1.51)--(2.90,2.76);
+  \draw[line width=1.5pt] (2.58,1.25)--(3.22,1.25) (2.58,1.51)--(3.22,1.51);
+  \foreach \y in {0,2.76}{\fill (2.90,\y) circle (1.7pt);}
+  \node[right] at (3.24,1.38) {$0.5\,\mu\mathrm F$};
+  \draw[->] (3.10,2.61)--(3.10,1.96) node[midway,right] {$i_C(0)$};
+  \draw (3.85,2.76)--(4.80,2.43);
+  \foreach \x in {3.85,4.75}{\draw[fill=white] (\x,2.76) circle (1.45pt);}
+  \draw[->] (4.35,2.99) to[bend left=20] (4.46,2.25);
+  \node at (4.88,3.20) {$S\ (t{=}0)$};
+  \draw[fill=white] (5.43,.97) rectangle (5.69,1.79);
+  \node[right] at (5.72,1.38) {$4\,\Omega$};
+  \draw[->] (5.76,2.61)--(5.76,1.96) node[midway,right] {$i_2(0)$};
+\end{tikzpicture}}
+\newcommand{\cfigsix}{%
+\begin{tikzpicture}[font=\small,>=Stealth,line width=.55pt]
+  \draw (4.02,1.53)--(4.02,2.78)--(0,2.78)--(0,0)--(4.02,0)--(4.02,1.25);
+  \draw[fill=white] (0,1.39) circle (.34);
+  \node at (-.59,1.97) {$+$};
+  \node at (-.59,1.39) {$u_s$};
+  \node at (-.59,.81) {$-$};
+  \draw[->] (.08,3.02)--(1.13,3.02) node[midway,above] {$i(t)$};
+  \draw[fill=white] (1.72,2.65) rectangle (2.60,2.91);
+  \node[above] at (2.16,2.92) {$5\,\Omega$};
+  \draw[line width=1.45pt] (3.67,1.25)--(4.37,1.25) (3.67,1.53)--(4.37,1.53);
+  \node[left] at (3.64,1.39) {$0.2\,\mu\mathrm F$};
+\end{tikzpicture}}
+
+% 图 7、图 8 使用原图的电源符号。电压源内线平行于支路，电流源内线垂直于支路。
+\newcommand{\cfigseven}{%
+\begin{tikzpicture}[line width=.55pt,line join=round,line cap=round,
+  every node/.style={font=\small,inner sep=1.1pt}]
+  % 上方公共参考结点
+  \draw (0,5.30)--(4.30,5.30)
+        (2.15,5.30)--(2.15,5.72) (1.86,5.72)--(2.44,5.72);
+  \fill (2.15,5.30) circle (1.4pt);
+  % 左、中两支路上方的两个电阻
+  \foreach \x in {0,2.15}{
+    \draw (\x,5.30)--(\x,4.76)
+          (\x-.14,4.76) rectangle (\x+.14,3.98)
+          (\x,3.98)--(\x,3.04)
+          (\x,2.72) circle (.32)
+          (\x,2.40)--(\x,1.25);
+  }
+  \node[left] at (-.22,4.37) {$1\,\Omega$};
+  \node[right] at (2.37,4.37) {$1\,\Omega$};
+  \draw (0,3.04)--(0,2.40);
+  \node at (-.62,3.32) {$-$};
+  \node at (-.77,2.72) {$90\,\mathrm V$};
+  \node at (-.62,2.12) {$+$};
+  % U 只量取 20 A 电流源两端，负端在中间 1 欧电阻之下。
+  \draw (1.83,2.72)--(2.47,2.72);
+  \node at (2.77,3.32) {$-$};
+  \node at (2.77,2.72) {$U$};
+  \node at (2.77,2.12) {$+$};
+  \draw[-{Latex[length=2.3mm,width=1.8mm]}] (2.15,2.26)--(2.15,1.71);
+  \node[left] at (2.00,1.93) {$20\,\mathrm A$};
+  \ifcsolution
+    \foreach \x/\lab in {0/L,2.15/M,4.30/R}
+      \node[below right,text=ink] at (\x,1.22) {$\lab$};
+    \node[left,text=ink] at (2.11,3.39) {$X$};
+    \node[right,text=ink] at (.04,3.39) {$Y$};
+  \fi
+  % 右侧电压源
+  \draw (4.30,5.30)--(4.30,0) (4.30,3.26) circle (.32);
+  \node at (4.91,4.14) {$-$};
+  \node[rotate=-90] at (5.01,3.26) {$100\,\mathrm V$};
+  \node at (4.91,2.38) {$+$};
+  % 下方的两个电阻与最底部的电压源
+  \draw (0,1.25)--(.67,1.25) (.67,1.11) rectangle (1.48,1.39)
+        (1.48,1.25)--(2.82,1.25) (2.82,1.11) rectangle (3.63,1.39)
+        (3.63,1.25)--(4.30,1.25);
+  \foreach \x in {1.075,3.225}
+    \node at (\x,.84) {$2\,\Omega$};
+  \foreach \x in {0,2.15,4.30}
+    \fill (\x,1.25) circle (1.5pt);
+  \draw (0,1.25)--(0,0)--(4.30,0) (2.15,0) circle (.32);
+  \node at (1.50,-.33) {$+$};
+  \node at (2.80,-.33) {$-$};
+  \node at (2.15,-.65) {$110\,\mathrm V$};
+\end{tikzpicture}%
+}
+
+\newcommand{\cfigeight}{%
+\begin{tikzpicture}[line width=.55pt,line join=round,line cap=round,
+  every node/.style={font=\small,inner sep=1.1pt}]
+  % 左支路独立电压源上正下负
+  \draw (0,0)--(0,1.72) (0,.79) circle (.31)
+        (-.14,1.72) rectangle (.14,2.60) (0,2.60)--(0,4.78);
+  \node[left] at (-.21,2.16) {$50\,\Omega$};
+  \node at (-.63,1.34) {$+$};
+  \node at (-.77,.79) {$40\,\mathrm V$};
+  \node at (-.63,.24) {$-$};
+  % 上方受控电流源与横接的 50 欧电阻并联。箭头按暂读方向绘制，正文另注。
+  \draw (0,4.78)--(1.49,4.78)
+        (1.49,4.78)--(2,5.22)--(2.51,4.78)--(2,4.34)--cycle
+        (2,5.22)--(2,4.34) (2.51,4.78)--(4,4.78)--(4,3.13);
+  \draw[-{Latex[length=2.3mm,width=1.8mm]}] (1.26,4.78)--(.62,4.78);
+  \node at (1.00,5.14) {$4i_1$};
+  \draw (0,3.13)--(1.53,3.13) (1.53,2.99) rectangle (2.47,3.27)
+        (2.47,3.13)--(5.42,3.13);
+  \node at (2,3.59) {$50\,\Omega$};
+  % 100 欧电阻位于端口内部，控制电流向下。
+  \draw (4,3.13)--(4,1.98) (3.86,1.98) rectangle (4.14,1.04)
+        (4,1.04)--(4,0) (0,0)--(5.42,0);
+  \draw[-{Latex[length=2.3mm,width=1.8mm]}] (4,2.94)--(4,2.31);
+  \node[right] at (4.13,2.62) {$i_1$};
+  \node[left] at (3.78,1.51) {$100\,\Omega$};
+  \foreach \x/\y in {0/3.13,4/3.13,4/0}
+    \fill (\x,\y) circle (1.5pt);
+  \foreach \y in {0,3.13}
+    \draw[fill=white] (5.42,\y) circle (1.65pt);
+  \ifcsolution
+    \node[above left,text=ink] at (-.02,3.18) {$x$};
+    \draw[-{Latex[length=2mm,width=1.6mm]},ink] (4.18,3.13)--(5.05,3.13) node[midway,above] {$I$};
+  \fi
+  \node[above] at (5.42,3.24) {$a$};
+  \node[below] at (5.42,-.11) {$b$};
+\end{tikzpicture}%
+}
+
+% 图 9、图 10 仅按印刷电路重绘。开关动作箭头指向 b。
+\newcommand{\cfignine}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line width=.65pt,>=Stealth,
+ terminal/.style={draw,circle,fill=white,inner sep=0pt,minimum size=4.6pt}]
+ \draw (0,0)--(10,0) (0,0)--(0,1.57) (0,2.41)--(0,4.72)--(3.06,4.72);
+ \draw (0,1.99)circle(.42) (-.42,1.99)--(.42,1.99);
+ \draw[->](0,2.58)--(0,3.21)node[right,midway]{$6\,\mathrm A$};
+ \draw (1.85,0)--(1.85,1.49) (1.85,2.49)--(1.85,4.72);
+ \draw (1.68,1.49)rectangle(2.02,2.49);
+ \node[right]at(2.07,1.99){$6\,\Omega$};
+ \draw (3.06,4.72)--(4.14,4.72)--(10,4.72);
+ \node[terminal,label=above left:$a$]at(3.06,4.72){};
+ \node[terminal,label=above right:$S$]at(4.14,4.72){};
+ \draw[->](3.36,5.08)to[bend right=12](3.83,3.98);
+ \draw (3.95,3.7)--(3.95,3.2) (3.95,2.2)--(3.95,0);
+ \node[terminal,label=right:$b$]at(3.95,3.7){};
+ \draw (3.78,2.2)rectangle(4.12,3.2);
+ \node[right]at(4.17,2.7){$6\,\Omega$};
+ \draw (3.95,1.05)circle(.42);
+ \node at(4.37,1.64){$+$}; \node at(4.37,.46){$-$};
+ \node[right]at(4.46,1.05){$12\,\mathrm V$};
+ \draw (6.28,4.72)--(6.28,3.87) (6.11,2.87)rectangle(6.45,3.87);
+ \node[right]at(6.49,3.37){$3\,\Omega$};
+ \draw (6.28,2.87)--(6.28,2.23)--(6.56,2.23)
+  \foreach \i in {1,...,4}{arc(90:-90:.16)}
+  --(6.28,.95)--(6.28,0);
+ \node[right]at(6.8,1.59){$3\,\mathrm H$};
+ \draw[->](6.28,.8)--(6.28,.16)node[right,midway]{$i_L$};
+ \draw (8.38,0)--(8.38,1.49) (8.38,2.49)--(8.38,4.72);
+ \draw (8.21,1.49)rectangle(8.55,2.49);
+ \node[right]at(8.6,1.99){$6\,\Omega$};
+ \foreach \x in {1.85,6.28,8.38}{\fill(\x,0)circle(1.35pt) (\x,4.72)circle(1.35pt);}
+ \fill(3.95,0)circle(1.35pt);
+ \node[terminal,label=right:$+$]at(10,4.72){};
+ \node[terminal,label=right:$-$]at(10,0){};
+ \node at(10.37,2.36){$u(t)$};
+\end{tikzpicture}}
+\newcommand{\cfigten}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line width=.65pt,>=Stealth]
+ \draw(0,0)--(0,3.55)--(1.54,3.55)
+  \foreach \i in {1,2,3}{arc(180:0:.27)}
+  --(4.88,3.55)--(7.65,3.55)--(7.65,2.05);
+ \draw (0,1.78)circle(.42);
+ \node[left]at(-.5,1.78){$\dot U_s$};
+ \node at(-.36,2.38){$+$};\node at(-.36,1.18){$-$};
+ \draw[->](.16,3.55)--(1.15,3.55)node[above,midway]{$\dot I$};
+ \node at(2.35,4.15){$\mathrm j\omega L$};
+ \node at(1.55,3.08){$+$};\node at(2.35,3.08){$\dot U_L$};
+ \node at(3.15,3.08){$-$};
+ \draw (4.88,3.55)--(4.88,1.88) (4.88,1.61)--(4.88,0);
+ \draw[->](4.88,3.42)--(4.88,2.69)node[right,midway]{$\dot I_2$};
+ \draw[line width=.9pt](4.47,1.88)--(5.29,1.88) (4.47,1.61)--(5.29,1.61);
+ \node[left]at(4.41,1.75){$-\mathrm j1\,\Omega$};
+ \node at(5.47,2.42){$+$};\node[right]at(5.39,1.75){$\dot U_2$};
+ \node at(5.47,1.09){$-$};
+ \draw[->](5.65,3.55)--(6.92,3.55);
+ \draw[->](7.65,3.4)--(7.65,2.7)node[right,midway]{$\dot I_1$};
+ \draw (7.47,1.03)rectangle(7.83,2.05);
+ \node[right]at(7.88,1.54){$1\,\Omega$};
+ \draw (7.65,1.03)--(7.65,0)--(0,0);
+ \fill(4.88,3.55)circle(1.65pt) (4.88,0)circle(1.65pt);
+\end{tikzpicture}}

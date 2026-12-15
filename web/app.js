@@ -21,7 +21,14 @@ const paths = {
   analog:'M2 6h6l3 5h6M2 18h6l3-5h6M2 12h4M21 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM14 4h7M14 20h7',
   discrete:'M10 6 5 16m9-10 5 10M7 18h10M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM7 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm16 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   physics:'<ellipse cx="12" cy="12" rx="11" ry="4.6" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.6" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1"/>',
-  calculus:'M6 19c2 4 5 2 5-2L13 7c0-4 3-6 5-2M7 12h10'
+  calculus:'M6 19c2 4 5 2 5-2L13 7c0-4 3-6 5-2M7 12h10',
+  analysis:'M3 18h18M6 21V3M3 15C9 15 9 6 15 6h6M9 12h9v6',
+  probability:'M2 19h20M2 16C8 16 8 4 12 4s4 12 10 12M12 18v-2m0-3v-2m0-3V6',
+  engineering:'M7 3H3v18h4M17 3h4v18h-4M8 8h1m6 0h1M8 16h1m6 0h1',
+  digital:'M3 7h4m-4 10h4M7 4h4a8 8 0 0 1 0 16H7ZM19 12h3',
+  history:'M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v14M5 8l4 .6M5 12l4 .6M15 8.6l4-.6m-4 4.6 4-.6',
+  circuit:'M8 5H3v14h7m4 0h7V5h-5M8 3h8v4H8zM10 15v8m4-6v4',
+  ethics:'M12 3v18m-5 0h10M3 7l9-2 9 2M5 7l-3 7a4 4 0 0 0 6 0L5 7Zm14 0-3 7a4 4 0 0 0 6 0l-3-7Z'
 }
 function icon(name) {
   const path = paths[name] || paths.paper
@@ -40,7 +47,10 @@ function notify(msg) {
   timer = setTimeout(() => $('#toast').hidden = true, 2200)
 }
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const meta = r => `${r.year} · 第 ${r.term} 学期 · ${r.exam} ${r.variant} 卷`
+const variantLabel = v => /^[A-Z]$/.test(v) ? v + ' 卷' : v
+const period = r => `${r.year} · 第 ${r.term} 学期`
+const assessment = r => `${r.exam} ${variantLabel(r.variant)}`
+const meta = r => `${period(r)} · ${assessment(r)}`
 const saved = new Set((read('saved') || '').split(',').filter(Boolean))
 let rows, current, mode, scrollYBefore = 0, view = read('view') === 'list' ? 'list' : 'grid'
 const fields = {course:'课程',year:'学年',dept:'院系',variant:'卷别'}
@@ -56,7 +66,7 @@ function filters() {
     const values = options(key)
     if (key==='year') values.sort().reverse()
     $('#selects').insertAdjacentHTML('beforeend',`<label><select id="${key}" aria-label="${name}">
-      <option value="">全部${name}</option>${values.map(v=>`<option value="${esc(v)}">${esc(v)}${key==='variant'?' 卷':''}</option>`).join('')}
+      <option value="">全部${name}</option>${values.map(v=>`<option value="${esc(v)}">${esc(key==='variant'?variantLabel(v):v)}</option>`).join('')}
       </select>${icon('down')}</label>`)
   }
   $('#selects').onchange = $('#sort').onchange = $('#search').oninput = render
@@ -80,7 +90,8 @@ function card(r) {
   const level = r.course.slice(course.length)
   const buttons = Object.keys(modes).filter(k=>k==='paper' || r.answer).map(k =>
     `<a class="${k}" href="${route(r,k)}" aria-label="${esc(r.course+' '+r.year+' '+modes[k])}">${icon(k)}${modes[k]}</a>`).join('')
-  const byline = r.dept === r.author ? '出题信息未显示' : esc(r.dept)
+  const missing = ['原图未显示', '出题院系未显示'].includes(r.dept) && r.author === '原图未显示'
+  const byline = missing ? '出题信息未显示' : esc(r.dept)+icon('user')+'<span>'+esc(r.author)+'</span>'
   return `<article>
     <div class="subject">
       <div class="badge ${type}">${icon(type)}</div>
@@ -89,7 +100,7 @@ function card(r) {
     </div>
     <button class="bookmark" data-id="${r.id}" aria-label="收藏${esc(course+r.year)}" title="${saved.has(r.id)?'取消收藏':'收藏'}" aria-pressed="${saved.has(r.id)}">${icon('bookmark')}</button>
     <div class="facts">
-      <div class="byline">${icon('school')}${byline}${r.dept===r.author?'':icon('user')+'<span>'+esc(r.author)+'</span>'}</div>
+      <div class="byline">${icon('school')}${byline}</div>
       <div class="topics" title="${esc(r.topics)}">${esc(r.topics)}</div>
     </div>
     <div class="actions">${buttons}</div>
@@ -146,7 +157,9 @@ function openReader(r, next) {
   $('#library').hidden = true
   $('#reader').hidden = false
   $('.reader-title strong').textContent = r.course
-  $('.reader-title small').textContent = meta(r)
+  const exam = document.createElement('span')
+  exam.textContent = assessment(r)
+  $('.reader-title small').replaceChildren(period(r), exam)
   $('#modes').innerHTML = Object.keys(modes).filter(k=>k==='paper'||r.answer).map(k=>
     `<a href="${route(r,k)}" aria-current="${mode===k?'page':'false'}">${icon(k)}${modes[k]}</a>`).join('')
   panes.className = mode

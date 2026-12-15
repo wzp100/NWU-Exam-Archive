@@ -1,0 +1,48 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2024--2025 学年第 2 学期期中}{概率论与数理统计\quad 试卷}
+\begin{document}
+\input{archive.tex}
+\brief{卷头为“2024--2025 学年第二学期《概率论与数理统计》期中考试”。原图未显示校名、卷别、开闭卷、印数及考试日期。共 7 题，合计 100 分。}
+\smallskip
+姓名\blank[3cm]\qquad 学号\blank[4cm]\qquad 班级\blank[3cm]
+\qt{1} 【10 分】已知 $P(A)=p,\ P(B)=q,\ P(AB)=r$，求 $P(\overline{AB})$、$P(\bar A\,\bar B)$ 以及 $P(\bar A B)$。
+\writing
+\qt{2} 【10 分】假设两个装有相同零件的箱子，第一箱有 50 件（其中 10 件一等品），第二箱有 30 件（其中 18 件一等品）。现从两箱中任意挑选一箱，再从此箱中先、后不放回地任取两个零件。求
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+\item 先取出一件是一等品的概率；
+\item 在先取出一件是一等品的条件下，后取出的仍是一等品的条件概率。
+\end{enumerate}
+\writing
+\qt{3} 【10 分】袋中有五个编码为 $1,2,3,4,5$ 的相同小球，从中任取三个，记三个球中最小号码为 $X$，最大号码为 $Y$。求 $X$ 与 $Y$ 的联合分布律和边缘分布律。
+\writing
+\newpage
+\qt{4} 【20 分】假设系统由 6 个相同的元件两两串联再并联而成，且各元件工作状态\underline{相互独立}。已知每个元件正常工作的时间 $X$ 服从数学期望为 $\dfrac1\alpha$ 的指数分布，其中 $\alpha>0$。求
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+\item 单个元件正常工作的时间 $X$ 的分布函数 $F_X(x)$；
+\item 系统正常工作的时间 $T$ 的分布函数 $F_T(t)$。
+\end{enumerate}
+\writing
+\qt{5} 【20 分】已知二维随机变量 $(X,Y)$ 的联合概率密度函数为
+\[
+ f(x,y)=\begin{cases}kx,&0<y<x<1,\\0,&\text{其他}.\end{cases}
+\]
+求（1）常数 $k$；（2）$X$ 和 $Y$ 的边缘概率密度；（3）$X$ 和 $Y$ 是否相互独立。
+\writing
+\newpage
+\qt{6} 【10 分】已知随机变量 $X$ 的概率密度函数为
+\[
+ f(x)=\begin{cases}\dfrac12 x^2\ee^{-x},&x>0,\\[2pt]0,&\text{其他}.\end{cases}
+\]
+试用切比雪夫不等式证明 $P\{0<X<6\}\ge2/3$。
+\writing
+\qt{7} 【20 分】已知二维正态随机变量 $(X,Y)\sim N(1,1,2,2,0.25)$，且 $U=X+2Y,\ V=X-2Y$。求
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+\item $U$ 和 $V$ 的数学期望；
+\item $U$ 和 $V$ 的方差；
+\item $U$ 与 $V$ 之间的相关系数。
+\end{enumerate}
+\writing
+\end{document}

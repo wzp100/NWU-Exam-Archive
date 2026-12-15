@@ -1,0 +1,203 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\xeCJKDeclareCharClass{CJK}{"2161}
+\examheader{2018--2019 学年第 2 学期期末}{数学分析Ⅱ\quad A 卷参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{按单页双栏原卷自左向右作答。解析独立推导，第三大题第 1 题有一处字形待核。}
+\parttitle{一、选择题}{每小题 4 分，共 20 分}
+\answers{1&2&3&4&5}{C&D&C&C&B}
+\q{1．C\quad 判断级数收敛性}{极限比较、交错级数}
+A 中 $\sin(\pi/n)\sim\pi/n$，B 中 $n^4/(n^5+1)\sim 1/n$，两者都与调和级数比较而发散。C 中正数 $1/(n+1)$ 单调趋于零，由莱布尼茨判别法知级数收敛，取绝对值则发散。D 的相邻项之比为 $2[n/(n+1)]^3\to2$，通项不能趋于零。
+\q{2．D\quad 两个偏导数与连续性}{充分性、必要性、反例}
+平移考察点到原点。令 $g(0,0)=0$，其他点取 $g(x,y)=xy/(x^2+y^2)$。两坐标轴上函数恒为零，两个偏导数都存在，但沿 $y=x$ 趋于 $1/2$，故此条件不充分。反过来 $h(x,y)=|x|+|y|$ 在原点连续，沿两轴的差商均无双侧极限，故也不必要。
+\q{3．C\quad 周期边界的收敛值}{周期延拓、跳跃点}
+\begin{figcenter}
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[x=1.8cm,y=1.45cm,>=Stealth]
+ \draw[->](-2.22,0)--(.76,0)node[right]{$x$};
+ \draw[->](0,-.18)--(0,1.37)node[above]{$y$};
+ \draw[ink,very thick](-2,1)--(-1,1) (-1,0)--(0,0) (0,1)--(.63,1);
+ \draw[dashed,key](-1,0)--(-1,1);
+ \foreach \x/\y in {-2/1,-1/0,0/1}{\fill[ink](\x,\y)circle(1.9pt);}
+ \foreach \x/\y in {-1/1,0/0}{\draw[ink,thick,fill=white](\x,\y)circle(2pt);}
+ \fill[key](-1,.5)circle(2pt)node[right]{$\pi/2$};
+ \draw(-2,.06)--(-2,-.06)node[below]{$-2\pi$};
+ \node[below]at(-1,-.06){$-\pi$}; \node[below right]at(0,0){$0$};
+ \node[above left]at(0,1){$\pi$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}
+周期延拓后，$f(-\pi-)=f(\pi-)=\pi$，而 $f(-\pi+)=0$。分段常值函数满足狄利克雷条件，傅立叶级数在跳跃点收敛于
+\[
+ \frac{f(-\pi-)+f(-\pi+)}2=\boxed{\frac\pi2}.
+\]
+这与原函数在 $-\pi$ 的取值 $0$ 有别。
+\end{minipage}
+\end{figcenter}
+\q{4．C\quad 交错的幂次分母}{绝对收敛、条件收敛}
+当 $p>0$ 时，$n^{-p}$ 单调递减到零，原交错级数收敛。绝对值级数 $\sum n^{-p}$ 仅在 $p>1$ 时收敛。因此 $0<p\le1$ 时只有条件收敛，特别地 $p=1$ 时取绝对值恰为调和级数。
+\q{5．B\quad 幂级数的收敛半径}{根值法、端点检查}
+系数 $c_n=n^2/3^n$ 满足 $\sqrt[n]{|c_n|}=n^{2/n}/3\to1/3$，从而 $R=3$。代入 $x=\pm3$，通项绝对值为 $n^2$，两端均发散，与收敛区间 $(-3,3)$ 相符。
+\newpage
+\parttitle{二、填空题}{每小题 4 分，共 20 分}
+\answers{1&2&3&4&5}{$\dfrac12$&$8\dd x-\dd y$&$1$&$\dfrac43$&$\displaystyle\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}$}
+\q{1．二重极限}{有理化、定义域}
+在原式有定义的点 $xy\ne0$，分子分母同乘 $\sqrt{1+xy}+1$ 得
+\[
+ \frac{\sqrt{1+xy}-1}{xy}=\frac{1}{\sqrt{1+xy}+1}\longrightarrow\boxed{\frac12}.
+\]
+由于 $|xy|\le(x^2+y^2)/2\to0$，化简后的式子可在原点连续补值。检验时也可令 $t=xy$，利用 $\sqrt{1+t}=1+t/2+o(t)$。
+\q{2．在指定点求全微分}{偏导数、线性主部}
+多项式处处可微，故
+\[
+ f_x=6xy-y^2,\quad f_y=3x^2-2xy,\qquad
+ \left.\dd f\right|_{(1,2)}=(12-4)\dd x+(3-4)\dd y=\boxed{8\dd x-\dd y}.
+\]
+直接展开 $f(1+h,2+k)-f(1,2)$，一次项为 $8h-k$，其余项为 $6h^2+2hk-k^2+3h^2k-hk^2$，均至少二阶。
+\q{3．指数衰减的反常积分}{截断、分部积分}
+先在 $[0,R]$ 上积分，再取 $R\to+\infty$，
+\[
+ \int_0^{+\infty}x\ee^{-x}\dd x
+ =\lim_{R\to+\infty}\left[-(x+1)\ee^{-x}\right]_0^R
+ =\lim_{R\to+\infty}\big[1-(R+1)\ee^{-R}\big]=\boxed{1}.
+\]
+这里 $(R+1)/\ee^R\to0$。对 $-(x+1)\ee^{-x}$ 求导可还原被积函数。
+\q{4．正弦奇次幂的定积分}{换元、对称性}
+留出一个 $\sin x$，其余写为 $1-\cos^2x$。令 $u=\cos x$，上下限由 $1$ 到 $-1$，
+\[
+ \int_0^\pi\sin^3x\dd x=\int_{-1}^{1}(1-u^2)\dd u
+ =2\left[u-\frac{u^3}{3}\right]_0^1=\boxed{\frac43}.
+\]
+另由 $4\sin^3x=3\sin x-\sin3x$，得到 $(3\cdot2-2/3)/4=4/3$。
+\q{5．指数函数的偶部}{麦克劳林展开、奇偶性}
+$\ee^x$ 与 $\ee^{-x}$ 的级数在全实轴绝对收敛，逐项取平均时奇数次项抵消。因此
+\[
+ \frac{\ee^x+\ee^{-x}}2=\sum_{j=0}^\infty\frac{1+(-1)^j}{2j!}x^j
+ =\boxed{\sum_{k=0}^\infty\frac{x^{2k}}{(2k)!}}
+ =1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots,\qquad x\in\R.
+\]
+验算时，和函数满足 $y''=y$ 且 $y(0)=1,\ y'(0)=0$，与原函数一致。
+\newpage
+\parttitle{三、计算与证明题}{每小题 10 分，共 60 分}
+\q{1．抛物面上满足法线条件的点}{梯度、直线与平面垂直}
+\tip{原图校注}{原卷右栏第 1 题末尾读作 $z+2y+z+9=0$，首字母与第三项的 $z$ 相似，但原图较模糊。下面先按这一字面读法计算，再列出首项若为 $x$ 的结果。}
+取 $F(x,y,z)=z-x^2-y^2$。曲面上任一点 $P=(u,v,u^2+v^2)$ 处的法线方向为
+\[
+ \boldsymbol n=\nabla F(P)=(-2u,-2v,1).
+\]
+法线与平面垂直，故 $\boldsymbol n$ 与平面的法向量平行。平面常数项只影响位置，不影响其方向。
+\stp{（1）按首项 $z$ 读}
+平面方程化为 $2y+2z+9=0$。取法向量 $(0,1,1)$。比较第三分量得比例系数为 $1$，故 $-2u=0,\ -2v=1$，即
+\[
+ \boxed{P=(0,-1/2,1/4)}.
+\]
+代回有 $0^2+(-1/2)^2=1/4$，法线方向正是 $(0,1,1)$。
+\stp{（2）若首项为 $x$}
+平面 $x+2y+z+9=0$ 的法向量为 $(1,2,1)$。同理 $-2u=1,\ -2v=2$，故
+\[
+ \boxed{P=(-1/2,-1,5/4)}.
+\]
+代回有 $(-1/2)^2+(-1)^2=5/4$，法线方向为 $(1,2,1)$。
+\q{2．原点处的三种性质}{夹逼、偏导定义、可微余项}
+\stp{（1）连续性}
+记 $r=\sqrt{x^2+y^2}$。当 $r>0$ 时，由 $2|xy|\le x^2+y^2$，
+$|f(x,y)-f(0,0)|\le r/2\to0$，故 $f$ 在原点连续。
+\stp{（2）偏导数}
+两条坐标轴上函数恒为零，因而 $f_x(0,0)=\lim_{h\to0}f(h,0)/h=0$，同理 $f_y(0,0)=0$。
+\stp{（3）可微性}
+若可微，线性主部只能是零，需要 $f(x,y)=o(r)$。但取 $x=y=t\ne0$，
+\[
+ \frac{f(t,t)}{\sqrt{t^2+t^2}}=\frac{t^2}{2t^2}=\frac12.
+\]
+所以函数在原点连续且两个偏导数都存在，却不可微。
+\q{3．积分中值定理}{最值定理、积分保序、介值定理}
+若 $a=b$，等式两边都为零。设 $a<b$。连续性保证 $f$ 可积，且在闭区间上取得最小值 $m$ 和最大值 $M$。由 $m\le f(x)\le M$ 积分，得
+\[
+ m(b-a)\le\int_a^b f(x)\dd x\le M(b-a).
+\]
+故平均值 $\frac1{b-a}\int_a^b f(x)\dd x$ 落在 $[m,M]$ 内。连续函数在最值点之间取遍该区间，故有 $\xi\in[a,b]$ 使平均值等于 $f(\xi)$。两边乘 $b-a$ 即证。若 $m=M$，任一点均可。
+\newpage
+\parttitle{三、计算与证明题（续）}{第 4 至 6 题}
+\q{4．含参数的正项级数}{比值法、临界值、比较法}
+设 $u_n=a^n n^n/n!$。由 $a>0$，各项为正，且
+\[
+ \frac{u_{n+1}}{u_n}=a\left(1+\frac1n\right)^n\longrightarrow a\ee .
+\]
+比值法得 $0<a<1/\ee$ 时收敛，$a>1/\ee$ 时发散。临界值 $a=1/\ee$ 需另判。因 $\ln t$ 递增，$\sum_{k=1}^{n-1}\ln k\le\int_1^n\ln t\dd t$，故
+\[
+ \ln(n!)\le n\ln n-n+1+\ln n,\qquad
+ u_n=\frac{n^n\ee^{-n}}{n!}\ge\frac1{\ee n}.
+\]
+与调和级数比较得临界情形发散。综上，$\boxed{0<a<1/\ee\text{ 收敛，}\ a\ge1/\ee\text{ 发散}}$。斯特林公式给出 $u_n\sim(a\ee)^n/\sqrt{2\pi n}$，可复核临界情形。
+\q{5．同一函数列在不同区间的行为}{逐点收敛、一致界、移动峰值}
+固定 $x>0$，有 $0<S_n(x)\le1/(nx)\to0$，因此逐点极限是零。
+\stp{（1）在 $(1,+\infty)$ 上}
+对所有 $x>1$，$|S_n(x)|\le1/(nx)\le1/n$。任给 $\varepsilon>0$，取 $N>1/\varepsilon$，对一切 $n\ge N$ 和一切 $x>1$ 均有 $|S_n(x)|<\varepsilon$，故一致收敛。
+\stp{（2）在 $(0,1)$ 上}
+当 $n\ge2$ 时取 $x_n=1/n$，则 $S_n(x_n)=1/2$。又由 $2nx\le1+n^2x^2$ 得 $S_n(x)\le1/2$，故此区间上的上确界恒为 $1/2$，不趋于零。
+\begin{figcenter}
+\begin{tikzpicture}[x=8.5cm,y=3.4cm,>=Stealth,font=\small]
+ \draw[->](0,0)--(1.24,0)node[right]{$x$};
+ \draw[->](0,0)--(0,.62)node[above]{$S_n(x)$};
+ \draw[gray,dotted](0,.5)node[left]{$\frac12$}--(.5,.5);
+ \foreach \x/\a in {.125/8,.25/4,.5/2}{\draw[dotted](\x,0)node[below]{$\tfrac1\a$}--(\x,.5);\fill(\x,.5)circle(1.6pt);}
+ \draw(1,0)--(1,-.018)node[below]{$1$};
+ \draw[ink,thick,domain=.003:1.08,samples=160]plot(\x,{2*\x/(1+4*\x*\x)})node[right]{$n=2$};
+ \draw[key,thick,dashed,domain=.003:1.08,samples=160]plot(\x,{4*\x/(1+16*\x*\x)})node[right]{$n=4$};
+ \draw[tealnote,thick,dash dot,domain=.003:1.08,samples=160]plot(\x,{8*\x/(1+64*\x*\x)})node[right]{$n=8$};
+ \draw[fill=white](0,0)circle(1.7pt)node[below left]{$0$};
+\end{tikzpicture}
+\end{figcenter}
+\q{6．反正切函数的泰勒展开}{有限几何和、余项、端点}
+用 $1/(1+t^2)=\sum_{k=0}^{N-1}(-1)^kt^{2k}+(-1)^Nt^{2N}/(1+t^2)$，从 $0$ 积分至 $x$，
+\[
+ \arctan x=\sum_{k=0}^{N-1}\frac{(-1)^kx^{2k+1}}{2k+1}+R_N(x),\qquad
+ |R_N(x)|\le\frac{|x|^{2N+1}}{2N+1}.
+\]
+当 $|x|\le1$ 时余项趋于零，故 $\arctan x=\sum_{n=1}^\infty(-1)^{n-1}x^{2n-1}/(2n-1)$。当 $|x|>1$ 时通项不趋于零。取 $x=1$ 就有 $1-1/3+1/5-\cdots=\arctan1=\boxed{\pi/4}$。
+\newpage
+\parttitle{四、附加题}{原卷未标分值}
+\q{1．证明正弦级数条件收敛}{有界部分和、狄利克雷判别、平方下界}
+\stp{（1）原级数收敛}
+用等比数列求和公式，对 $\theta\notin2\pi\mathbb Z$ 有
+\[
+ \left|\sum_{k=1}^N\ee^{\mathrm i k\theta}\right|
+ =\left|\frac{\ee^{\mathrm i\theta}(1-\ee^{\mathrm i N\theta})}{1-\ee^{\mathrm i\theta}}\right|
+ \le \frac{1}{|\sin(\theta/2)|}.
+\]
+取 $\theta=1$ 并取虚部，知 $\sum_{k=1}^N\sin k$ 关于 $N$ 一致有界。因 $1/n$ 单调递减到零，由狄利克雷判别法，$\sum_{n=1}^\infty\sin n/n$ 收敛。
+\stp{（2）绝对值级数发散}
+因 $|\sin n|\le1$，有 $|\sin n|\ge\sin^2n$。利用降幂公式，
+\[
+ \sum_{n=1}^N\frac{|\sin n|}{n}
+ \ge\frac12\sum_{n=1}^N\frac1n-\frac12\sum_{n=1}^N\frac{\cos(2n)}n.
+\]
+取前式中的 $\theta=2$ 并取实部，知 $\sum_{n=1}^N\cos(2n)$ 有界，再用狄利克雷判别法，右端第二个级数收敛。第一项随 $N$ 增大趋于正无穷，所以原级数仅条件收敛。
+\q{2．由 $x^2$ 的傅立叶级数估计有限和}{偶函数、分部积分、正交性}
+\stp{（1）求系数}
+按 $a_0/2+\sum_{k\ge1}(a_k\cos kx+b_k\sin kx)$ 记。$x^2$ 为偶函数，$b_k=0$，$a_0=(2/\pi)\int_0^\pi x^2\dd x=2\pi^2/3$。对 $k\ge1$，两次分部积分得
+\[
+ a_k=\frac2\pi\int_0^\pi x^2\cos(kx)\dd x
+ =-\frac4{\pi k}\int_0^\pi x\sin(kx)\dd x
+ =\frac{4(-1)^k}{k^2}.
+\]
+周期延拓后函数连续且分段光滑，两端的函数值同为 $\pi^2$，故在 $[-\pi,\pi]$ 上
+\[
+ \boxed{x^2=\frac{\pi^2}{3}+4\sum_{k=1}^\infty\frac{(-1)^k}{k^2}\cos(kx)}.
+\]
+\stp{（2）证明严格不等式}
+因 $\sum 4/k^2$ 收敛，右端级数绝对且一致收敛。乘有界函数 $x^2$ 后仍可逐项积分。用刚求出的系数，
+\[
+ \frac1\pi\int_{-\pi}^\pi x^4\dd x
+ =\frac{\pi^2}3 a_0+\sum_{k=1}^\infty a_k^2,\qquad
+ \frac{2\pi^4}{5}=\frac{2\pi^4}{9}+16\sum_{k=1}^\infty\frac1{k^4}.
+\]
+整理得无穷和为 $\pi^4/90$。每一项为正，任意有限部分和都严格小于无穷和，
+\[
+ \boxed{\displaystyle\sum_{k=1}^n\frac1{k^4}<\frac{\pi^4}{90}\quad(n\ge1)}.
+\]
+\tip{核对}{取 $x=\pi$，余弦项中的 $(-1)^k$ 抵消，得到 $\sum_{k\ge1}k^{-2}=\pi^2/6$。上述四次幂倒数和也符合 $1<\pi^4/90<1+\int_1^\infty t^{-4}\dd t$。}
+\end{document}

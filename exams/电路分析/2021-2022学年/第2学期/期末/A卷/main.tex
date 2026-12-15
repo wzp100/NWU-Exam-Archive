@@ -1,0 +1,103 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\input{figures.tex}
+\examheader{2021–2022 学年第 2 学期本科期末考试}{电路分析\quad A 卷}
+\renewcommand{\qt}[1]{\par\smallskip{\color{ink}\bfseries #1、}\ignorespaces}
+\newcommand{\cspace}[1]{\par\vspace*{#1}}
+\newcommand{\cb}{\blank[1.72cm]}
+\newcommand{\judge}[2]{\par\medskip{\color{ink}\bfseries #1、}#2\hfill\pick\par}
+\begin{document}
+\input{archive.tex}
+\brief{闭卷\quad 学科核心课程\quad 教学课时数 48\hfill 各题分数 26、10、24、40\quad 满分 100 分}
+{\small 院系\blank[2cm]\quad 专业\blank[2cm]\quad 年级\blank[1.5cm]\quad 姓名\blank[1.9cm]\quad 学号\blank[2.8cm]\par}
+\parttitle{一、填空}{每空 1 分，共 26 分}
+\qt{1}电路的基本定律有\cb 定律和\cb 定律（写文字或字母均可），这两个定律列写的表达式是\cb （等式/不等式），总电流是分电流之和这句话体现\cb 定律。
+
+\qt{2}理想电压源输出的\cb 值恒定，该原件的\cb 由它本身和外电路共同决定。两个理想电压源并联时，其电压大小需\cb 。
+
+\qt{3}网孔电流法和回路电流法列写方程时，所设电流是\cb （真实/假想）电流，\\
+方程是根据\cb 定律列写的，方程中的每一项的标准单位（量纲）是\cb  。
+
+\qt{4}如果叠加定理成立，则必须既满足\cb 性质，又满足\cb 性质。应用该定理不能求解\cb （电压/电流/功率）。
+
+\qt{5}在关联参考方向下，电容两端的\cb 在相位上比\cb 超前 $\pi/2$。
+
+\qt{6}换路定律表示电容两端的\cb 在换路前后\cb 。
+
+\qt{7}电流 $i=-14.14\sin(10^3t-60^\circ)$ 的初始相位为\cb 。
+
+\qt{8}耦合电路分析中，如果两个线圈的电路都流进同名端，则互电压的正负号\cb （同于/异于）自电压。
+
+\qt{9}由 RLC 三个原件组成的串联谐振电路，谐振时，电感上的\cb 和电容上的\cb 大小相等，方向相反，故串联谐振又称为\cb 谐振。
+
+\qt{10}两个电感 $L_1$ 和 $L_2$ 反向串联耦合，去耦等效后，$L_1$ 和 $L_2$ 分别变为\cb 和\cb 。
+
+\qt{11}对电源端和负载端都是 Y-Y 型的三相电路，线电流是相电流的\cb 倍，线电压是相电压的\cb 倍。
+
+\vfill
+\tip{重排说明}{原卷第 1 页左右栏分拍，第 2 页为整页，四大题均在。按图号将题图移至相应题干旁。出题人据两页印刷栏暂辨，部分字模糊。原图未列考试日期和印数。}
+
+\newpage
+\parttitle{二、判断下列说法是否正确}{对的填 T，错的填 F，每题 1 分，共 10 分}
+\judge{1}{电压的参考方向与真实方向相反，求解时，该电压不能设为 $-u$。}
+\judge{2}{应用结点电压法求解电路时，可同时任选两个结点设为 0 电位参考点。}
+\judge{3}{两个电路等效，等效之外（未被替换）的部分电路属性不变。}
+\judge{4}{理想电感和电容只转换功率，不产生功率。}
+\judge{5}{电流若同时流出异名端，其感应电压彼此减弱。}
+\judge{6}{在正弦稳态电路计算中，正弦量的三要素最重要的是频率。}
+\judge{7}{求一阶电路时常数中，等效电阻求解时，受控电压源应该短路。}
+\judge{8}{RLC 串联谐振和并联谐振电路的谐振频率都一样。}
+\judge{9}{有功功率和无功功率的单位分别是瓦特和乏。}
+\judge{10}{电源等效变换不改变原件和原件的值，只改变原件的连接形式。}
+
+\bigskip
+\tip{原文校注}{第 1 页左栏右缘个别字按接续的语句补排。填空第 2、9 题和判断第 10 题的“原件”按“元件”理解。填空第 8 题原作“电路都流进”，按“电流都流进”理解。}
+\bigskip
+\brief{演算区}
+\writing
+
+\newpage
+\parttitle{三、简单计算}{只填结果，每空 3 分，共 24 分}
+\qt{1}图 1 中电流 $i$ 的大小为\blank[2.3cm]，电流源吸收功率为\blank[2.3cm]。
+\qt{2}图 2 中电压 $u_2$ 大小为\blank[2.3cm]。
+\cfigpair{\cfigone}{1}{\cfigtwo}{2}
+\qt{3}图 3 中 $ab$ 端口的等效电阻 $R_{ab}$ 为\blank[2.3cm]。
+\qt{4}图 4 电路左边等效为右边后，电压 $U$ 的值为\blank[2.3cm]。
+\cfigpair{\cfigthree}{3}{\cfigfour}{4}
+\brief{图 4 校注\quad 原片折痕附近右侧电阻标值不清，似 $10\,\Omega$。$6\,\mathrm A$ 箭头较淡，虚线上箭头为暂读，两处均以 $*$ 标出。}
+\qt{5}图 5 电路换路前已达稳态，$t=0$ 时开关 $S$ 断开，则换路瞬间\\
+\hspace*{2em}$u_C(0{+})=$\blank[2.5cm]$\mathrm V$，$i_2(0{+})=$\blank[2.5cm]$\mathrm A$。
+\qt{6}图 6 电路，已知 $i(t)=5\sqrt{2}\cos(10^6t+15^\circ)$，则 $u_s(t)$ 的模值是\blank[1.8cm]伏。
+\cfigpair{\cfigfive}{5}{\cfigsix}{6}
+\brief{第 6 题校注\quad 初相末尾有笔迹遮挡，暂读为 $+15^\circ$。“模值”沿用原卷用语。}
+
+\newpage
+\parttitle{四、综合计算}{共 40 分}
+\qt{1}（10 分）电路如图 7，零电位点按照图示选取，用结点电压法求解图中电压 $U$。
+
+\qt{2}（10 分）电路如图 8，
+
+\hspace*{2em}（a）求 $a$、$b$ 两端的戴维宁等效电路；
+
+\hspace*{2em}（b）若 $a$、$b$ 两端接负载 $R_{\mathrm L}$，当 $R_{\mathrm L}$ 为多少时可获最大功率，最大功率为多少？
+
+\medskip
+\cfigpair{\cfigseven}{7}{\cfigeight}{8}
+\tip{图 8 校注}{原图上支路的印刷箭头模糊，受控电流源 $4i_1$ 暂按从右向左重绘，方向待核。$a$、$b$ 间疑有手写连线，按题意保留为外接端口。}
+\bigskip
+\brief{图 7\quad 演算区}
+\cspace{4.6cm}
+\brief{图 8\quad 演算区}
+\writing
+
+\newpage
+\qt{3}（10 分）图 9 电路开关在位置 $a$ 已久。$t=0$ 时开关由 $a$ 打到 $b$，\\
+\hspace*{2em}用三要素法求 $t\ge 0^+$ 时的 $u(t)$。
+\cfigsingle{\cfignine}{9}
+\cspace{3.4cm}
+\qt{3}（10 分）图 10 电路，其中 $\text{〔电流符号被涂改〕}=10\angle0^\circ\,\mathrm A$，$U_s=\dfrac{10}{\sqrt2}\,\mathrm V$（分式待核），求电压 $\dot U_s$ 及元件参数 $\omega L$，并画出电路的相量图。
+\cfigsingle{\cfigten}{10}
+\tip{原图校注}{第 2 页右栏两题均标为第 3 题。图 9 题首行右端截断，按下行“的 $u(t)$”衔接。图 10 题中电流符号被笔迹遮挡，分式按分数线位置暂读，不能由手写标记认定原条件。“并画”后字样据右缘和下行“出电路的相量图”衔接。}
+\end{document}

@@ -25,6 +25,13 @@ def check(page, url):
     page.goto(url)
     page.wait_for_selector('article')
     assert len(page.query_selector_all('article')) == len(rows)
+    for r in rows:
+        card = page.locator('article').filter(has=page.locator(f'.bookmark[data-id="{r["id"]}"]'))
+        byline = card.locator('.byline').text_content()
+        if r['dept'] in ('原图未显示', '出题院系未显示') and r['author'] == '原图未显示':
+            assert byline == '出题信息未显示'
+        else:
+            assert r['dept'] in byline and r['author'] in byline
     for width in (1440, 1024, 768, 390, 320):
         page.set_viewport_size({'width': width, 'height': 920})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -48,6 +55,13 @@ def check(page, url):
     page.click('#grid')
     page.select_option('#year',rows[0]['year'])
     assert page.locator('article').count() == sum(r['year']==rows[0]['year'] for r in rows)
+    page.click('#reset')
+    for variant in sorted({r['variant'] for r in rows}):
+        expected = variant + ' 卷' if len(variant) == 1 else variant
+        page.select_option('#variant', variant)
+        assert page.locator('#variant option:checked').inner_text() == expected
+        assert page.locator('article').count() == sum(r['variant'] == variant for r in rows)
+        assert all(line.endswith(' ' + expected) for line in page.locator('article .meta').all_text_contents())
     page.click('#reset')
     pair = next(r for r in rows if r.get('answer'))
     page.click('a[href="#'+pair['id']+'/both"]')
@@ -80,6 +94,15 @@ def check(page, url):
     page.frame_locator('#pane-answer iframe').locator('.textLayer span').first.wait_for()
     page.click('#back')
     page.wait_for_selector('article')
+    missing = next((r for r in rows if r['variant'] == '卷别未显示'), None)
+    if missing:
+        page.set_viewport_size({'width': 320, 'height': 760})
+        page.click(f'a[href="#{missing["id"]}/paper"]')
+        page.wait_for_selector('#pane-paper iframe')
+        assert page.locator('.reader-title small').inner_text().endswith('卷别未显示')
+        assert page.locator('.reader-title small').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        page.click('#back')
+        page.wait_for_selector('article')
     assert not errors, errors
     print('目录、筛选、收藏、深链、双栏、文本层、阅读位置及移动端检查通过')
 

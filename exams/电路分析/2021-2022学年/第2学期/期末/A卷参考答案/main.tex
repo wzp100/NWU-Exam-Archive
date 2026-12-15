@@ -1,0 +1,382 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\input{../A卷/figures.tex}
+\examheader{2021–2022 学年第 2 学期本科期末考试}{电路分析\quad A 卷参考答案}
+\newcommand{\cmini}[2]{\par\smallskip{\color{ink}\heiti #1}\enspace{\small\color{key}关键词\enspace #2}\quad\ignorespaces}
+\csolutiontrue
+\begin{document}
+\input{archive.tex}
+\parttitle{一、填空}{每空 1 分，共 26 分}
+\begingroup\small\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}c X c X@{}}
+\toprule
+题号 & 按空格顺序填写 & 题号 & 按空格顺序填写\\
+\midrule
+1 & KCL、KVL、等式、KCL & 7 & $120^\circ$（以正弦为基准）\\
+2 & 电压、电流、相等 & 8 & 同于\\
+3 & 假想、KVL、伏特（V）& 9 & 电压、电压、电压\\
+4 & 齐次、可加、功率 & 10 & $L_1-M$、$L_2-M$\\
+5 & 电流、电压 & 11 & $1$、$\sqrt{3}$（对称三相）\\
+6 & 电压、不变 & & \\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\cmini{1}{基尔霍夫定律}结点电流定律（KCL）为 $\sum i=0$，回路电压定律（KVL）为 $\sum u=0$，均为代数等式。取总电流流入、各分电流流出，KCL 即 $i=\sum i_k$。
+
+\cmini{2}{理想电压源}端电压由电源规定，电流由外接电路和给定电压共同确定。按恒压源理解题中的“恒定”。并联源在同一参考方向下的电压必须一致，即等值、同极性。
+
+\cmini{3}{回路电流}回路电流是为列方程而设的变量，共用支路的实际电流按方向代数相加。沿回路用 KVL 列式，各项均为电压，例如 $RI$ 的单位是 $\Omega\cdot\mathrm A=\mathrm V$。
+
+\cmini{4}{线性响应}激励成倍变化，响应同倍变化，称为齐次性。两激励的响应可相加，称为可加性。电阻功率 $R(i_1+i_2)^2$ 有交叉项 $2Ri_1i_2$，应先叠加电流再算功率。
+
+\cmini{5}{电容相位}关联方向下 $i=C\,\dd u/\dd t$。若 $u=U_m\sin(\omega t+\varphi)$，则 $i=\omega C U_m\sin(\omega t+\varphi+\pi/2)$，故电流超前电压 $\pi/2$。
+
+\cmini{6}{电压连续}由 $C[u_C(0^+)-u_C(0^-)]=\int_{0^-}^{0^+}i_C\,\dd t$，无冲激电流时右端为零。电压不变指换路瞬间的左右极限相等，随后仍可随时间变化。
+
+\cmini{7}{初相}将负号并入相位，$-\sin(\omega t-60^\circ)=\sin(\omega t+120^\circ)=\cos(\omega t+30^\circ)$。沿用题给正弦形式填 $120^\circ$，若统一按余弦形式，则为 $30^\circ$。
+
+\cmini{8}{同名端}两电流均流入同名端，电压均取关联参考方向时，$u_1=L_1\,\dd i_1/\dd t+M\,\dd i_2/\dd t$。互感项与自感项前的符号相同，$u_2$ 同理。
+
+\cmini{9}{电压谐振}串联电流相同。谐振时 $\omega L=1/(\omega C)$，所以 $\dot U_L=\mathrm j\omega L\dot I=-\dot U_C$，两电压相量等大反向，和为零。
+
+\cmini{10}{反向串联}按回路电流取两线圈压降，互感项均为 $-M\,\dd i/\dd t$。两等效电感之和 $L_1+L_2-2M$ 与反向串联的总电感一致。
+
+\cmini{11}{星形连接}线电流就是对应的相电流。对称时两相电压相差 $120^\circ$，线电压为两相相量之差，模为 $U_{\rm ph}\sqrt{2-2\cos120^\circ}=\sqrt3\,U_{\rm ph}$。不对称时无此固定电压比。
+
+\newpage
+\parttitle{二、判断下列说法是否正确}{每题 1 分，共 10 分}
+\begingroup\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
+\toprule 题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule 答案 & F & F & T & T$^*$ & T$^*$ & F$^*$ & F & F$^*$ & T & F\\\bottomrule
+\end{tabular*}\par\endgroup
+\brief{带 $*$ 的题目取决于题意或电路模型。下文给出所用假设及不同读法。}
+
+\begingroup
+\setlength{\parskip}{1pt}
+\setlength{\medskipamount}{3pt}
+\q{1．F}{参考方向与代数值}
+若 $u>0$ 表示电压的大小，沿相反极性表示时，电压为 $-u$。若直接以 $u$ 为有符号的未知量，计算结果为负也表示二者相反。
+
+\q{2．F}{参考结点}
+同一连通电路通常只任选一个结点作零电位点。令第二个任意结点也为零就额外要求两点等电位。例如，非零理想电压源的两端不可能同时取零电位。
+
+\q{3．T}{端口等效}
+两个网络的端口电压、电流关系相同，接到同一外部电路，外电路的方程和解保持不变。被替换部分内部的各支路电流、功率则可以不同。
+
+\q{4．T（按无净产能理解）}{储能与瞬时功率}
+理想电感、电容分别储存 $Li^2/2$、$Cu^2/2$ 的能量。吸收功率 $p=\dd W/\dd t$，在周期稳态下平均为零。它们可以放出已有储能，此时 $p<0$。若原句意指“任何瞬间都不能向外供能”，则应判 F。
+
+\q{5．T（按反向耦合理解）}{同名端与互感符号}
+从异名端流出意味着一个电流流入同名端，另一个流出同名端。按关联方向有 $u_1=L_1\,\dd i_1/\dd t-M\,\dd i_2/\dd t$。两电流同向变化时，两项相互抵消。若只给某一瞬间的电流方向，不能断定实际感应电压一定减弱。
+
+\q{6．F（按一般命题判断）}{正弦量三要素}
+幅值、频率和初相共同确定正弦量。题目没有给出重要性的判据。频率决定电抗，也决定能否用同一角频率下的相量法，但同频同幅的两个量，同相相加会加倍，反相相加却为零。采用同频相量法时需先核对频率。
+
+\q{7．F}{受控源与测试源}
+求等效电阻时，将独立电压源短路、独立电流源开路，保留受控源及其控制关系。可在储能元件端口加测试电压，求流入网络的测试电流，取 $R_{\rm eq}=U_{\rm t}/I_{\rm t}$。
+
+\q{8．F（按“都一样”理解）}{串联谐振与并联谐振}
+同一组理想元件纯串联或纯并联时，均有 $\omega_0=1/\sqrt{LC}$，限于这两个模型可判 T。若有损线圈 $R+\mathrm j\omega L$ 与 $C$ 并联，由导纳虚部 $\omega C-\omega L/(R^2+\omega^2L^2)=0$ 得 $\omega_p^2=1/(LC)-R^2/L^2$，有正根时也可与串联值不同。
+
+\q{9．T}{功率单位}
+以有效值计，有功功率 $P=UI\cos\varphi$ 用瓦特（W）表示，无功功率 $Q=UI\sin\varphi$ 用乏（var）表示。
+
+\q{10．F}{实际电源等效变换}
+电压源 $U_s$ 串联电阻 $R$，可等效为电流源 $I_s=U_s/R$ 并联同一电阻。例如 $12\,\mathrm V$ 串联 $4\,\Omega$ 对应 $3\,\mathrm A$ 并联 $4\,\Omega$。电源类型和给定量都改变了。
+\par\endgroup
+
+\newpage
+\parttitle{三、简单计算}{只填结果，每空 3 分，共 24 分}
+\begin{figcenter}
+\begingroup\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clcl@{}}
+\toprule
+题号 & 按图示参考方向填写 & 题号 & 结果或取值条件\\
+\midrule
+1 & $-2\,\mathrm A$，$-10\,\mathrm W$ & 4 & $70\,\mathrm V$（向上）或 $-50\,\mathrm V$（向下）\\
+2 & $-4\,\mathrm V$ & 5 & $4\,\mathrm V$，$0\,\mathrm A$\\
+3 & $70\,\Omega$ & 6 & $25\sqrt{2}\,\mathrm V$（有效值相量的模）\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{figcenter}
+
+\cfigpair{\cfigone}{1}{\cfigtwo}{2}
+\q{1．电流和电流源吸收功率}{参考方向、关联参考方向、功率平衡}
+两源并联，$u=5\,\mathrm V$。上导线的实际电流向左，与 $i$ 相反。由结点电流定律，
+\[
+ i+2\,\mathrm A=0,\qquad i=-2\,\mathrm A,\qquad
+ p_{\text{电流源吸收}}=u i=5\times(-2)=-10\,\mathrm W .
+\]
+负号表示电流源发出功率。电压源正端流入 $2\,\mathrm A$，吸收 $10\,\mathrm W$，两者功率之和为零。
+
+\q{2．受控源电路的输出电压}{电流控制电压源、极性}
+电阻上正下负，$i_1$ 向下，故 $i_1=u_1/(3\,\Omega)=2\,\mathrm A$。受控电压源左正右负，两端电压为 $5i_1$，控制系数的单位为欧姆。两端口共用下导线，故
+\[
+ u_1-u_2=5i_1,\qquad u_2=(6-5\times2)\,\mathrm V=-4\,\mathrm V.
+\]
+代回得 $6-(-4)=10$，恰为受控源从左到右的电压降（单位为伏）。
+
+\tip{“大小”的读法}{若仅问绝对值，则 $|i|=2\,\mathrm A$，$|u_2|=4\,\mathrm V$。吸收功率仍须保留正负号。}
+
+\q{3．端口等效电阻}{识别等电位点、串并联}
+\begin{minipage}[c]{.39\linewidth}\centering
+\cfigthree\par{\small\color{ink}图 3\quad 结点 $x$、$y$}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+左、中两列的中点连成结点 $x$。右列两电阻的中点与 $x$ 不相连。中、右两列的公共下端为 $y$。以下电阻均以欧姆计，$\parallel$ 表示并联。
+\[
+ \begin{aligned}
+ R_{xy}&=60\parallel(40+80)=40,\\
+ R_{yb}&=10+50=60,\\
+ R_{ab}&=20+\bigl[100\parallel(40+60)\bigr]\\
+       &=20+50=\boxed{70\,\Omega}.
+ \end{aligned}
+\]
+\end{minipage}
+\stp{验算}在 $a$、$b$ 间加 $70\,\mathrm V$，取 $V_b=0$。设 $V_x=50\,\mathrm V$、$V_y=30\,\mathrm V$，则 $x$ 点流入 $1\,\mathrm A$，流出 $50/100+20/60+20/120=1\,\mathrm A$。经 $y$ 的电流为 $30/60=0.5\,\mathrm A$，两结点电流均平衡。
+
+\newpage
+\cfigpair{\cfigfour}{4}{\cfigfive}{5}
+\q{4．求等效电压源的电压}{开路电压、内阻、电流源方向}
+\stp{先定方向}记左图端口上对下的电压为 $v$，中间支路向上注入端口的电流为 $J$。中间的 $10\,\mathrm V$ 电压源与理想电流源串联，支路电流由电流源确定。开路时左支路向下的电流正好是 $J$，右图内阻上没有压降，故
+\[
+ \frac{v-10\,\mathrm V}{10\,\Omega}=J,\qquad
+ U=v=\begin{cases}
+ 70\,\mathrm V,& J=+6\,\mathrm A\quad\text{（向上）},\\
+ -50\,\mathrm V,& J=-6\,\mathrm A\quad\text{（向下）}.
+ \end{cases}
+\]
+\stp{内阻及验算}两独立电压源短路、电流源开路，端口只剩 $10\,\Omega$。再把有源端口短路，左支路向上供给 $1\,\mathrm A$，外部短路线向下电流为 $1\,\mathrm A+J$，分别为 $7\,\mathrm A$、$-5\,\mathrm A$，均等于 $U/(10\,\Omega)$。
+
+\tip{图 4 校注}{$6\,\mathrm A$ 箭头在原片上较淡，虚线向上为暂读，故列出两种结果。右图电阻标值靠近折痕，图中所标 $10\,\Omega$ 可由等效条件推得，未以模糊字形单独定值。}
+
+\q{5．开关断开瞬间的电压和电流}{直流稳态、电容电压连续、断路}
+取电容上端为正，与图中 $i_C$ 的向下参考方向关联。换路前 $S$ 闭合，直流稳态下电容支路开路，$2\,\Omega$ 和 $4\,\Omega$ 串联分压。换路时电容电压连续，故
+\[
+ u_C(0^+)=u_C(0^-)=6\times\frac{4}{2+4}\,\mathrm V=4\,\mathrm V.
+\]
+$t=0$ 时 $S$ 断开，右支路上端悬空，故 $i_2(0^+)=0\,\mathrm A$。此时左支路电流为 $(6-4)/2=1\,\mathrm A$，全部流入电容，即 $i_1=i_C+i_2=1+0$（单位为安）。
+
+\q{6．串联 RC 电路的电源电压模值}{有效值相量、容抗、峰值}
+\begin{minipage}[c]{.36\linewidth}\centering
+\cfigsix\par{\small\color{ink}图 6}
+\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}
+电流峰值为 $5\sqrt 2\,\mathrm A$，有效值 $I=5\,\mathrm A$。由 $\omega=10^6\,\mathrm{rad/s}$、$C=0.2\,\mu\mathrm F$，
+\[
+ \begin{aligned}
+  X_C&=\frac{1}{\omega C}=5\,\Omega,\quad Z=(5-\mathrm j5)\,\Omega,\\
+  |\dot U_s|&=I|Z|=5\sqrt{5^2+5^2}\,\mathrm V\\
+            &=\boxed{25\sqrt 2\,\mathrm V}.
+ \end{aligned}
+\]
+\end{minipage}
+\stp{验算及约定}电阻、电容电压有效值各 $25\,\mathrm V$，相差 $90^\circ$，平方和开方仍为 $25\sqrt 2\,\mathrm V$。初相末尾被遮，若记为 $\varphi$，则 $u_s(t)=50\cos(10^6t+\varphi-45^\circ)\,\mathrm V$。故初相不影响所求模值。若按峰值相量，模为 $50\,\mathrm V$。瞬时绝对值 $|u_s(t)|$ 则随时间变化。
+
+\newpage
+\parttitle{四、综合计算}{共 40 分}
+\q{1．用结点电压法求电流源两端的电压}{参考结点、极性、支路电流}
+\cfigsingle{\cfigseven}{7}
+
+\stp{读图与设元}按原图选上方公共导线为零电位点。下方两只 $2\,\Omega$ 电阻连接的三个结点从左到右电位记为 $V_L,V_M,V_R$。中间 $1\,\Omega$ 电阻与电流源之间的结点电位记为 $V_X$。图中 $U$ 的正号在电流源下方，负号在电流源与电阻之间，故
+\[
+  U=V_M-V_X .
+\]
+
+\stp{由电压源确定边界电位}右侧 $100\,\mathrm V$ 电压源下正上负，底部 $110\,\mathrm V$ 电压源左正右负。左侧 $90\,\mathrm V$ 电压源上端的电位记为 $V_Y$，其下端接左结点。因此
+\[
+  V_R=100\,\mathrm V,\qquad V_L=V_R+110\,\mathrm V=210\,\mathrm V,\qquad
+  V_Y=V_L-90\,\mathrm V=120\,\mathrm V .
+\]
+
+\stp{列结点方程}电流源自 $X$ 向 $M$ 提供 $20\,\mathrm A$。在 $X$ 点，电阻中的电流从参考结点流入。在 $M$ 点，这股电流等于流向两侧的电流之和。下式电位用伏，电阻用欧，电流用安。
+\[
+  \begin{aligned}
+    X:\quad &\frac{0-V_X}{1}=20 &&\Longrightarrow\quad V_X=-20\,\mathrm V,\\
+    M:\quad &\frac{V_M-210}{2}+\frac{V_M-100}{2}=20
+       &&\Longrightarrow\quad V_M=175\,\mathrm V .
+  \end{aligned}
+\]
+代回电压的参考极性得
+\[
+  \boxed{U=175\,\mathrm V-(-20\,\mathrm V)=195\,\mathrm V.}
+\]
+
+\stp{验算}左侧 $2\,\Omega$ 电阻向 $M$ 流入 $(210-175)/2=17.5\,\mathrm A$，右侧从 $M$ 流出 $(175-100)/2=37.5\,\mathrm A$，满足 $17.5+20=37.5$。沿中支路从上向下看，先降 $20\,\mathrm V$ 再升 $195\,\mathrm V$，恰好到达 $175\,\mathrm V$。
+\tip{易错点}{$V_M$ 是整条中间支路下端相对零电位点的电压。电流源上端还隔着一只 $1\,\Omega$ 电阻，计算 $U$ 时须扣除 $V_X$。}
+
+\newpage
+\q{2．戴维宁等效电路与负载最大功率}{受控源、端口特性、功率匹配}
+\tip{图 8 的方向约定}{原图上方受控源的箭头不够清晰。以下分别计算两种读法。$i_1$ 均取图中 $100\,\Omega$ 电阻从上向下的电流，这只电阻属于端口内部。}
+
+\begin{minipage}[c]{.415\linewidth}\centering
+\resizebox{.93\linewidth}{!}{\cfigeight}\par{\small\color{ink}图 8\quad 暂取上支路向左}
+\end{minipage}\hfill
+\begin{minipage}[c]{.56\linewidth}
+\stp{（a）求端口特性}取 $b$ 为参考结点，$v=V_a-V_b$，设两只 $50\,\Omega$ 电阻的公共结点电位为 $x$。$40\,\mathrm V$ 电压源上正下负，其上端电位为 $40\,\mathrm V$。令 $I$ 从 $a$ 流向外接负载，$i_1=v/100$。约定从 $a$ 侧流向 $x$ 侧的受控源电流为 $4s i_1$，向左时 $s=1$，向右时 $s=-1$。以伏、欧、安为单位，对 $x$ 和 $a$ 列结点方程，取流出为正。
+\end{minipage}
+\[
+  \frac{x-40}{50}+\frac{x-v}{50}-4s i_1=0,\qquad
+  \frac{v-x}{50}+(1+4s)i_1+I=0 .
+\]
+两式相加得 $x=40-v/2-50I$。第二式又给出 $x=(3/2+2s)v+50I$，消去 $x$ 得
+\[
+  \boxed{2(1+s)v+100I=40.}
+\]
+
+\stp{若上支路向左}取 $s=1$，得 $v=10-25I$。比较 $v=U_{\mathrm{Th}}-R_{\mathrm{Th}}I$，端口等效为 $10\,\mathrm V$ 电压源串联 $25\,\Omega$ 电阻，开路时 $a$ 端电位较高。
+\begin{figcenter}
+\begin{tikzpicture}[line width=.55pt,every node/.style={font=\small,inner sep=1pt}]
+  \draw (0,0)--(0,1.62)--(1.29,1.62) (0,.81) circle (.29)
+        (1.29,1.48) rectangle (2.19,1.76) (2.19,1.62)--(3.55,1.62)
+        (0,0)--(3.55,0);
+  \node at (-.52,1.29) {$+$};
+  \node at (-.52,.33) {$-$};
+  \node at (-.81,.81) {$10\,\mathrm V$};
+  \node at (1.74,2.00) {$25\,\Omega$};
+  \draw[-{Latex[length=2.2mm,width=1.7mm]}] (2.44,1.62)--(3.11,1.62)
+    node[midway,above=2pt] {$I$};
+  \foreach \y/\lab in {1.62/a,0/b}
+    \draw[fill=white] (3.55,\y) circle (1.65pt) node[right=3pt] {$\lab$};
+  \node at (3.55,1.18) {$+$};
+  \node at (3.55,.81) {$v$};
+  \node at (3.55,.44) {$-$};
+\end{tikzpicture}
+\end{figcenter}
+
+\stp{（b）向左时的最大功率}对无源电阻负载，$I=10/(25+R_{\mathrm L})$。由 $(R_{\mathrm L}-25)^2\geq 0$ 可得
+\[
+ P_{\mathrm L}=\frac{100R_{\mathrm L}}{(25+R_{\mathrm L})^2}\leq 1\,\mathrm W,
+ \qquad \boxed{R_{\mathrm L}=25\,\Omega,\quad P_{\max}=1\,\mathrm W.}
+\]
+等号成立时 $v=5\,\mathrm V$，$I=0.2\,\mathrm A$。代回原电路，$x=27.5\,\mathrm V$，横向电阻向 $a$ 送入 $0.45\,\mathrm A$，恰等于 $i_1+4i_1+I=0.05+0.20+0.20=0.45\,\mathrm A$。
+
+\stp{若上支路向右，重算（a）、（b）}取 $s=-1$，端口方程变为 $I=0.4\,\mathrm A$，与 $v$ 无关。等效为从 $b$ 向 $a$ 的理想电流源。开路条件 $I=0$ 与方程矛盾，故不存在有限参数的戴维宁等效电路。对任意有限正电阻，$v=0.4R_{\mathrm L}$，$P_{\mathrm L}=0.16R_{\mathrm L}$，功率随电阻增大而无界，故无有限最大功率。
+\begin{figcenter}
+\begin{tikzpicture}[line width=.55pt,every node/.style={font=\small,inner sep=1pt}]
+  \draw (0,.52)--(0,0)--(3.55,0) (0,1.10)--(0,1.62)--(3.55,1.62)
+        (0,.81) circle (.29) (-.29,.81)--(.29,.81);
+  \draw[-{Latex[length=2.2mm,width=1.7mm]}] (0,1.12)--(0,1.51);
+  \node[left] at (-.40,.81) {$0.4\,\mathrm A$};
+  \draw[-{Latex[length=2.2mm,width=1.7mm]}] (2.44,1.62)--(3.11,1.62)
+    node[midway,above=2pt] {$I$};
+  \foreach \y/\lab in {1.62/a,0/b}
+    \draw[fill=white] (3.55,\y) circle (1.65pt) node[right=3pt] {$\lab$};
+  \node at (3.55,1.18) {$+$};
+  \node at (3.55,.81) {$v$};
+  \node at (3.55,.44) {$-$};
+\end{tikzpicture}
+\end{figcenter}
+例如，取 $R_{\mathrm L}=25\,\Omega$，有 $v=10\,\mathrm V$、$x=15\,\mathrm V$。横向电阻与受控源共向 $a$ 注入 $(15-10)/50+4\times0.1=0.5\,\mathrm A$，正好供给内部电阻和负载所需的 $0.1+0.4=0.5\,\mathrm A$。
+
+\stp{共同校验}短路时 $v=0$，故 $i_1=0$，$I_{\mathrm{sc}}=40/(50+50)=0.4\,\mathrm A$，符合两种端口方程。
+
+\newpage
+\q{3．图 9　换路后的端电压}{电感电流连续、三要素法}
+取下方导线为参考地，端电压 $u$ 上正下负，电感电流 $i_L$ 沿图示方向向下。以下计算中时间以秒计，电阻、电流、电压依次以 $\Omega,\mathrm A,\mathrm V$ 计。
+\stp{（1）换路前与换路瞬间}
+开关接 $a$ 已久，直流稳态下电感相当于短路。此时 $12\,\mathrm V$ 电源所在支路断开，$6\,\mathrm A$ 电流源向两个 $6\,\Omega$ 电阻和一个 $3\,\Omega$ 电阻并联的网络供电，
+\[
+ u(0^-)=\frac{6}{1/6+1/3+1/6}=9\,\mathrm V,\qquad
+ i_L(0^-)=\frac{9}{3}=3\,\mathrm A.
+\]
+开关拨至 $b$，左边的电流源和并联电阻与输出上端脱开。电感电流保持 $i_L(0^+)=3\,\mathrm A$。取流出上结点为正，列结点方程
+\[
+ \frac{u(0^+)-12}{6}+\frac{u(0^+)}{6}+3=0,
+ \qquad \boxed{u(0^+)=-3\,\mathrm V}.
+\]
+\stp{（2）终值}
+换路后达到直流稳态，电感再次相当于短路。右侧负载为 $3\parallel6=2\,\Omega$，与电源支路的 $6\,\Omega$ 串联分压，
+\[
+ u(\infty)=12\frac{2}{6+2}=\boxed{3\,\mathrm V},\qquad
+ i_L(\infty)=\frac{3}{3}=1\,\mathrm A.
+\]
+\stp{（3）时间常数}
+保持开关接 $b$，把独立电压源置零。从电感两端向外看，先经过 $3\,\Omega$，再经过两个 $6\,\Omega$ 的并联部分，
+\[
+ R_{\mathrm{eq}}=3+(6\parallel6)=6\,\Omega,\qquad
+ \tau=\frac{L}{R_{\mathrm{eq}}}=\frac36\,\mathrm s=0.5\,\mathrm s.
+\]
+\stp{（4）代入三要素并验算}
+\[
+ u(t)=u(\infty)+[u(0^+)-u(\infty)]\ee^{-t/\tau}
+ =\boxed{(3-6\ee^{-2t})\,\mathrm V},\qquad t\ge0^+ .
+\]
+结点方程给出 $i_L=2-u/3=1+2\ee^{-2t}$，确实由 $3\,\mathrm A$ 过渡到 $1\,\mathrm A$。代入电阻与电感串联支路，$3i_L+3\,\dd i_L/\dd t=3+6\ee^{-2t}-12\ee^{-2t}=u(t)$。
+\tip{易错点}{换路时连续的是 $i_L$。端电压包含电感电压，允许从 $9\,\mathrm V$ 跳变至 $-3\,\mathrm V$。负号说明换路瞬间电压极性与图中参考极性相反。}
+\begin{figcenter}
+\begin{tikzpicture}[x=4.05cm,y=.32cm,font=\small,>=Stealth]
+ \draw[->](-.53,0)--(2.43,0)node[right]{$t/\mathrm s$};
+ \draw[->](0,-4)--(0,11.1)node[above]{$u/\mathrm V$};
+ \node[below left] at(0,0){$0$};
+ \draw[tealnote,dashed](0,3)--(2.32,3)node[above left]{$u(\infty)=3\,\mathrm V$};
+ \draw[densely dotted,gray](0,9)--(0,-3);
+ \foreach \t in {.5,1,1.5,2}{\draw(\t,.15)--(\t,-.15)node[below]{$\pgfmathprintnumber{\t}$};}
+ \draw[ink,very thick](-.5,9)--(0,9);
+ \draw[ink,fill=white,thick](0,9)circle(2.1pt)node[right]{$9$};
+ \node[left]at(0,3){$3$};
+ \fill[ink](0,-3)circle(2.1pt)node[left]{$-3$};
+ \draw[ink,very thick,domain=0:2.31,samples=105]plot(\x,{3-6*exp(-2*\x)});
+ \fill[key]({ln(2)/2},0)circle(1.7pt);
+ \draw[key,thin,->](.71,6.4)node[above right]{$t_0=\tfrac12\ln2\,\mathrm s\approx0.347\,\mathrm s$}--(.365,.42);
+\end{tikzpicture}
+\par{\small 换路前端电压恒定，换路后从负值单调上升，过零后趋于 $3\,\mathrm V$。}
+\end{figcenter}
+\newpage
+\q{3．图 10　电源相量与感抗}{并联分流、相量和、条件辨析}
+\tip{题号与读数}{原卷此题仍标 3。第 2 页右栏首个电流符号被涂改，不能确认下标。电压分式的横线仅覆盖数字 10，分母可见根号和 2，右上另有笔迹延伸到单位 V 上方。暂按源电压有效值 $U_s=10/\sqrt2\,\mathrm V$ 试算，先给出不依赖该读数的通式。}
+\begin{figcenter}
+\resizebox{8.4cm}{!}{\cfigten}
+\end{figcenter}
+\stp{（1）由电路建立通式}
+令 $x=\omega L/(1\,\Omega)$ 为感抗的数值，$\mathrm j^2=-1$。按图示极性，电容和电阻两端电压均为 $\dot U_2$。由欧姆定律与结点电流定律，
+\[
+ \dot I_1=\frac{\dot U_2}{1\,\Omega},\qquad
+ \dot I_2=\frac{\dot U_2}{-\mathrm j1\,\Omega}=\mathrm j\dot I_1,\qquad
+ \dot I=(1+\mathrm j)\dot I_1 .
+\]
+电感压降为 $\dot U_L=\mathrm j\omega L\dot I=(-x+\mathrm j x)\dot U_2$，故
+\[
+ \boxed{\dot U_s=(1-x+\mathrm j x)\dot U_2},\qquad
+ r=\frac{U_s}{|\dot U_2|},\qquad r^2=(1-x)^2+x^2 .
+\]
+解得 $\boxed{x=(1\pm\sqrt{2r^2-1})/2}$。必有 $r\ge1/\sqrt2$，并按正频率、正电感保留 $x>0$ 的根。若原分式另有读法，只需用实际 $U_s$ 重算 $r$。
+\stp{（2）按暂读值分情况求解}
+下表每行只假设相应的一个电流为 $10\angle0^\circ\,\mathrm A$，并非同时给出三个电流。电压按伏、感抗按欧姆计。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+ \toprule 已知电流若为 & $\dot U_2$ & $r$ & $\omega L$ & $\dot U_s$\\\midrule
+ $\dot I_1$ & $10$ & $1/\sqrt2$ & $0.5$ & $5+\mathrm j5$\\
+ $\dot I_2$ & $-\mathrm j10$ & $1/\sqrt2$ & $0.5$ & $5-\mathrm j5$\\
+ $\dot I$   & $5-\mathrm j5$ & $1$ & $1$ & $5+\mathrm j5$\\
+ \bottomrule
+\end{tabular*}
+\end{figcenter}
+第三行由 $\dot U_2=10/(1+\mathrm j)$ 得出，另一根 $x=0$ 对应零感抗，若允许该退化情形则 $\dot U_s=5-\mathrm j5\,\mathrm V$。三行都满足 $|\dot U_s|=\sqrt{5^2+5^2}=10/\sqrt2\,\mathrm V$，所以仅凭幅值不能确定原题给的是哪个电流。
+\stp{（3）相量图}
+取 $\dot U_2$ 为水平正向，电流以 $|\dot I_1|$、电压以 $|\dot U_2|$ 为单位。按表中三行的顺序，分别将整组向量转过 $0^\circ,-90^\circ,-45^\circ$，即以各行给定电流为零相位。
+\begin{figcenter}
+\begin{tikzpicture}[x=2.75cm,y=2.75cm,font=\small,>=Stealth,line width=.75pt]
+ \begin{scope}
+  \draw[densely dashed,gray,thin](1,0)--(1,1)--(0,1);
+  \draw[->](0,0)--(1,0)node[below,midway]{$\dot I_1$};
+  \draw[->](0,0)--(0,1)node[left,midway]{$\dot I_2$};
+  \draw[->,ink,thick](0,0)--(1,1)node[above left,midway]{$\dot I$};
+  \node at(.5,-.35){电流相量};
+ \end{scope}
+ \foreach \k/\val in {1/.5,2/1}{
+  \begin{scope}[shift={({1.85*\k},0)}]
+   \draw[->](0,0)--(1,0)node[below,midway]{$\dot U_2$};
+   \draw[->,tealnote,dashed,thick](1,0)--({1-\val},\val)node[above right,midway]{$\dot U_L$};
+   \draw[->,ink,thick](0,0)--({1-\val},\val)node[above left,midway]{$\dot U_s$};
+   \node at(.5,-.35){$x=\ifnum\k=1 0.5\else 1\fi$};
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{figcenter}
+\end{document}

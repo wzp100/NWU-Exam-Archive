@@ -1,0 +1,139 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2019--2020 学年第 2 学期本科考试}{离散数学\quad A 卷}
+\begin{document}
+\input{archive.tex}
+\brief{本科考试出题专用纸\quad 闭卷\quad 印数栏留空\quad 考试日期未列\hfill 总分\blank[1.6cm]}
+\textbf{注意}\quad 请将所有答案写在答题纸上。
+\parttitle{一、判断下列命题的真假}{每小题 2 分，共 20 分\qquad (1-1)}
+\qt{1} 语句“$x+y=4$”是个命题。\hfill\pick\ $L_1$
+\qt{2} $(\forall x)(P(x)\to Q)\Leftrightarrow(\exists x)P(x)\to Q$。\hfill\pick\ $L_2$
+\qt{3} 对每个集合 $A$，均有 $A\in\mathcal P(A)$。\hfill\pick\ $L_2$
+\qt{4} 一个不是自反的二元关系，一定是反自反的。\hfill\pick\ $L_2$
+\qt{5} 设 $R$ 和 $S$ 都是集合 $X$ 上的等价关系，则 $R\cap S$ 一定是等价的。\hfill\pick\ $L_2$
+\qt{6} 设 $A$ 为一集合，则 $\langle\mathcal P(A),\subseteq\rangle$ 是有补格。\hfill\pick\ $L_2$
+\qt{7} 一个群可以有多个等幂元。\hfill\pick\ $L_2$
+\qt{8} 若有向图 $D$ 是欧拉图，则 $D$ 必为强连通图。\hfill\pick\ $L_2$
+\qt{9} 一定存在顶点度分别为 $6,\ 4,\ 5,\ 3,\ 2,\ 2,\ 1$ 的无向图。\hfill\pick\ $L_1$
+\qt{10} 连通且无基本循环的简单无向图即为一棵无向树。\hfill\pick\ $L_1$
+\parttitle{二、}{10 分\quad $L_2(2\text{-}1)$}
+求命题公式 $\neg P\to(Q\lor(\neg Q\to R))$ 的主合取范式与主析取范式。
+\writing
+\parttitle{三、推理证明下面结论的有效性}{每小题 5 分，共 10 分\quad $L_3(2\text{-}1)$}
+\qt{1} $P\to(Q\to S),\ \neg R\lor(P\land Q)\ \Rightarrow\ R\to S$
+\writing
+\qt{2} $(\forall x)(P(x)\to Q(x))\ \Rightarrow\ (\forall x)P(x)\to(\forall(x)Q(x)$
+\brief{原卷左栏第三题第 2 小题末项括号如上，按原图保留。}
+\writing
+\newpage
+\parttitle{四、}{10 分}
+设 $R$ 是集合 $X$ 上的自反、传递的二元关系，$S$ 也是 $X$ 上的二元关系，且满足
+\[
+ \langle x,y\rangle\in S\ \Leftrightarrow\
+ \langle x,y\rangle\in R\text{ 且 }\langle y,x\rangle\in R .
+\]
+试证明 $S$ 是 $X$ 上的等价关系。
+\writing
+\parttitle{五、}{10 分\quad $L_2$（2-1）}
+给定集合 $X=\{a,b,c,d\}$ 且 $X$ 中有二元关系
+\[
+ \begin{aligned}
+ R_1&=\{\langle a,a\rangle,\langle a,b\rangle,\langle b,d\rangle\},\\
+ R_2&=\{\langle a,d\rangle,\langle b,c\rangle,\langle b,d\rangle,\langle c,d\rangle\}.
+ \end{aligned}
+\]
+请分别计算\quad 1. $R_1\circ R_2$，\quad 2. $R_1^2$，\quad 3. $r(R_1)$，\quad 4. $s(R_1)$，\quad 5. $t(R_1)$。
+\writing
+\parttitle{六、}{10 分}
+设 $\langle G,*\rangle$ 是群，$S$ 是 $G$ 的非空子集，则 $\langle S,*\rangle$ 是子群的充要条件为，对其中任意元素 $a$ 和 $b$，有 $a*b^{-1}\in S$。
+\writing
+\parttitle{七、}{10 分\quad $L_2$（2-1）}
+在同构的观点下，画出含 5 个元素的格的哈斯图。并指出哪个是模格，哪个是有补格。
+\writing
+\newpage
+\parttitle{八、}{10 分\quad $L_2(2\text{-}1)$}
+下列图中哪些是欧拉图？哪些是哈密尔顿图？哪些是二分图？哪些是平面图？哪些是可平面图？
+\begin{figcenter}
+\begin{tikzpicture}[line width=.66pt,vertex/.style={draw,circle,inner sep=0pt,minimum size=5.3pt,fill=white},font=\small]
+ \begin{scope}[shift={(0,0)}]
+  \foreach \x in {0,...,3}{
+   \coordinate (u\x) at ({1.32*\x},2.05);
+   \coordinate (d\x) at ({1.32*\x},.6);
+   \draw (u\x)--(d\x);
+  }
+  \draw(u0)--(u3) (d0)--(d3) (u1)--(d2) (u2)--(d1);
+  \foreach \x in {0,...,3}{\node[vertex] at(u\x){};\node[vertex] at(d\x){};}
+  \node at(1.98,-.3){(a)};
+ \end{scope}
+ \begin{scope}[shift={(7.1,1.34)}]
+  \foreach \i in {0,...,5}{\coordinate (b\i) at ({90-60*\i}:1.23);}
+  \draw (0,0)circle(1.23) (b0)--(b2)--(b4)--cycle;
+  \foreach \i in {0,...,5}{\node[vertex] at(b\i){};}
+  \node at(0,-1.64){(b)};
+ \end{scope}
+ \begin{scope}[shift={(10.45,.25)}]
+  \coordinate(c0) at(0,0); \coordinate(c1) at(3.55,1.94);
+  \coordinate(c2) at(0,1.94); \coordinate(c3) at(3.55,0);
+  \coordinate(c4) at(1.04,1.29); \coordinate(c5) at(2.51,.65);
+  \foreach \i in {2,...,5}{\draw (c0)--(c\i)--(c1);}
+  \foreach \i in {0,...,5}{\node[vertex] at(c\i){};}
+  \node at(1.775,-.55){(c)};
+ \end{scope}
+ \begin{scope}[shift={(1.98,-2.43)}]
+  \foreach \i in {0,...,5}{\coordinate (h\i) at ({90-60*\i}:1.44);\draw(0,0)--(h\i);}
+  \draw(h0)--(h1)--(h2)--(h3)--(h4)--(h5)--cycle;
+  \foreach \i in {0,...,5}{\node[vertex] at(h\i){};}
+  \node[vertex] at(0,0){};
+  \node at(0,-1.88){(d)};
+ \end{scope}
+ \begin{scope}[shift={(7.1,-2.47)}]
+  \coordinate(e0) at(-.82,-1.27); \coordinate(e1) at(.82,-1.27);
+  \coordinate(e2) at(-.82,1.27);  \coordinate(e3) at(.82,1.27);
+  \coordinate(e4) at(-1.7,0);    \coordinate(e5) at(1.7,0);
+  \draw(e0)--(e1) (e2)--(e4) (e3)--(e5);
+  \foreach \i in {2,...,5}{\draw(e0)--(e\i)--(e1);}
+  \foreach \i in {0,...,5}{\node[vertex] at(e\i){};}
+  \node at(0,-1.84){(e)};
+ \end{scope}
+ \begin{scope}[shift={(12.225,-2.43)}]
+  \coordinate(f0) at(0,1.44); \coordinate(f1) at(0,-1.44);
+  \foreach \i/\x in {2/-1.6,3/-.59,4/.59,5/1.6}{
+   \coordinate(f\i)at(\x,0);\draw(f0)--(f\i)--(f1);}
+  \foreach \i in {0,...,5}{\node[vertex] at(f\i){};}
+  \node at(0,-1.88){(f)};
+ \end{scope}
+\end{tikzpicture}
+\end{figcenter}
+\writing
+\parttitle{九、}{10 分\quad $L_3(2\text{-}1)$}
+下图的权值表示 7 个城市间通信线路造价，试给出一个设计方案，使得各城市之间能够通信且造价最小，并求出最小造价。
+\begin{figcenter}
+\begin{tikzpicture}[font=\small,line width=.68pt,
+ vt/.style={draw,circle,inner sep=0pt,minimum size=6pt,fill=white},
+ cost/.style={inner sep=2pt,fill=white},
+ used/.style={},other/.style={}]
+ \coordinate(v1)at(-1.95,2.1); \coordinate(v2)at(1.95,2.1);
+ \coordinate(v3)at(3.9,0);     \coordinate(v4)at(1.95,-2.1);
+ \coordinate(v5)at(-1.95,-2.1);\coordinate(v6)at(-3.9,0);
+ \coordinate(v7)at(0,0);
+ \draw[other](v1)--node[cost,above]{20}(v2)
+  --node[cost,above right]{15}(v3);
+ \draw[other](v5)--node[cost,below left]{28}(v6)
+  --node[cost,above]{36}(v7);
+ \draw[other](v5)--node[cost,above left,pos=.42]{25}(v7)
+  --node[cost,above right,pos=.58]{16}(v4);
+ \draw[used](v6)--node[cost,above left]{23}(v1)
+  --node[cost,above right]{1}(v7)
+  --node[cost,above left]{4}(v2);
+ \draw[used](v7)--node[cost,above]{9}(v3)
+  --node[cost,below right]{3}(v4)
+  --node[cost,below]{17}(v5);
+ \foreach \i/\p in {1/above left,2/above right,3/right,4/below right,5/below left,6/left,7/below}{
+  \node[vt,label=\p:{$V_{\i}$}]at(v\i){};}
+\end{tikzpicture}
+\end{figcenter}
+\writing
+\brief{原卷页脚印“第一页（共 1 页）”。}
+\end{document}

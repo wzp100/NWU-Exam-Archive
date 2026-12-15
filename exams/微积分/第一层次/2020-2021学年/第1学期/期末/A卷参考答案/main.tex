@@ -1,0 +1,161 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2020--2021 学年第 1 学期期末}{微积分（第一层次）\quad A 卷参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{所附手写答题卡列出选择 D、C、C、B、B。下文独立推导，另补反例、示意图和验算。}
+\parttitle{一、单项选择题}{答案速查}
+\answers{1&2&3&4&5}{D&C&C&B&B}
+\q{1．D\quad 乘积趋零}{数列极限、交错构造}
+若 $1/x_n\to0$，则 $y_n=(x_ny_n)(1/x_n)\to0$，D 成立。其他三项可用满足前提的数列检验。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}cXX@{}}\toprule
+选项 & 反例 & 与结论的矛盾\\\midrule
+A & $x_n=(-1)^n,\ y_n=1/n$ & 前者发散，后者却收敛到 $0$。\\
+B & 偶数项取 $(n,0)$，奇数项取 $(0,n)$ & 每项乘积均为 $0$，两列都无界。\\
+C & $x_n=1/n,\ y_n=1$ & 前者有界，后者不趋于 $0$。\\\bottomrule
+\end{tabularx}
+\end{figcenter}
+\q{2．C\quad 分子与分母的公共零点}{简单零点、可去间断}
+分母在整数处为零，导数在整数 $k$ 处为 $\pi(-1)^k\ne0$。分子 $x(1-x)(1+x)$ 仅在 $-1,0,1$ 为零。用导数比求这三点的极限依次为 $2/\pi,1/\pi,2/\pi$，均有限。其他整数处分子非零，故共 $3$ 个可去间断点。
+\q{3．C\quad 分段点的单侧导数}{差商的基点}
+$f(1)=1$。左导数为 $3$，右侧差商为
+$[2(1+h)^2-1]/h=1/h+4+2h\to+\infty$（$h\downarrow0$）。
+右导数不存在，这与右极限 $2\ne f(1)$ 相符。
+\q{4．B\quad 先消去积分内的参数}{换元、微积分基本定理}
+令 $u=x^2-t^2$，$\dd u=-2t\dd t$。上下限从 $x^2$ 到 $0$，故
+\[
+ \int_0^xtf(x^2-t^2)\dd t=\frac12\int_0^{x^2}f(u)\dd u,\qquad
+ \frac{\dd}{\dd x}\left(\frac12\int_0^{x^2}f(u)\dd u\right)=xf(x^2).
+\]
+连续性足以使用变上限积分求导。取 $f\equiv1$ 可复核系数。
+\newpage
+\parttitle{一、单项选择题（续）}{第 5 题}
+\q{5．B\quad 由斜率推出增长}{中值定理、极限方向}
+若 $f'(x)\to+\infty$（$x\to+\infty$），可取 $R$ 使 $x>R$ 时 $f'(x)>1$。对 $[R,x]$ 用中值定理，得到 $f(x)>f(R)+x-R\to+\infty$，故 B 正确。
+A、C 可用 $f(x)=x$ 排除，因导数恒为 $1$。D 中取 $f(x)=x^2$，则 $x\to-\infty$ 时 $f'(x)=2x\to-\infty$，但 $f(x)\to+\infty$。
+\tip{读图说明}{原卷第 5 题 C、D 的趋向下标较小。按下方两行均为 $x\to-\infty$ 读取。注意 $x$ 向左移动时，负斜率对应函数值上升。}
+\parttitle{二、填空题}{答案速查}
+\answers{6&7&8&9&10}{$\cot^2y\dd x$&$\ln2$&$\pi/4$&$(-1,-6)$&$y=x+3/2$}
+\q{6．隐函数的微分}{隐式微分、可逆条件}
+两边微分，$\sec^2y\dd y=\dd x+\dd y$，所以
+$\tan^2y\dd y=\dd x$。在 $\tan y\ne0$ 的点，
+\[\boxed{\dd y=\cot^2y\dd x=\dd x/(x+y)^2}.\]
+若 $\tan y=0$，则 $x=\tan y-y$ 对 $y$ 的导数为零，原方程不可能有有限的 $\dd y/\dd x$ 满足上述等式。
+\q{7．调和和式}{黎曼和、单调性}
+\[
+ \frac1n\sum_{k=1}^n\frac1{1+k/n}\longrightarrow
+ \int_0^1\frac{\dd t}{1+t}=\boxed{\ln2}.
+\]
+函数连续递减，左右端点和之差为 $1/(2n)$，可作误差检验。
+\q{8．端点带根号的反常积分}{换元、反正切}
+令 $u=\sqrt{1-x^2}$，有 $x\dd x=-u\dd u$，$2-x^2=1+u^2$。将上限从左侧趋近 $1$ 后，
+\[
+ I=\int_1^0\frac{-\dd u}{1+u^2}=\arctan 1-\arctan 0=\boxed{\frac\pi4}.
+\]
+微分 $-\arctan\sqrt{1-x^2}$ 可还原被积函数。
+\newpage
+\parttitle{二、填空题（续）}{第 9 至 10 题}
+\q{9．有尖点曲线的拐点}{实立方根、二阶导数变号}
+按 $x^{2/3}=(\sqrt[3]x)^2$ 理解。对 $x\ne0$，
+\[
+ y'=\frac{5(x-2)}{3\sqrt[3]x},\qquad
+ y''=\frac{10(x+1)}{9x^{4/3}}.
+\]
+二阶导数在 $(-\infty,-1)$ 上为负，在 $(-1,0)$ 及 $(0,+\infty)$ 上均为正。故仅在 $x=-1$ 改变弯曲方向，拐点为 $\boxed{(-1,-6)}$。零点虽不可导，但两侧弯曲方向相同。
+\q{10．无穷远处的直线}{二项展开、直线截距}
+定义域为 $x>0$。将 $x$ 提出可得
+\[
+ y=x(1+1/x)^{3/2}=x+\tfrac32+\tfrac{3}{8x}+O(x^{-2}).
+\]
+差值 $y-(x+3/2)$ 趋零，因此渐近线为 $\boxed{y=x+3/2}$。
+\parttitle{三、计算与证明题}{第 11 至 12 题}
+\q{11．正弦与余弦之和的幂}{取对数、等价无穷小}
+令 $u=\sin(2/x)+\cos(1/x)-1$。由小量展开，$u=2/x-1/(2x^2)+O(x^{-3})$，故 $1+u$ 最终为正。取对数，
+\[
+ x\ln(1+u)=(xu)\frac{\ln(1+u)}u\to 2\cdot1=2.
+\]
+原极限为 $\boxed{\ee^2}$。其中 $x[\cos(1/x)-1]\to0$，决定极限的一阶项完全来自正弦。
+\q{12．参数曲线的曲率半径}{参数求导、曲率的倒数}
+$t=1$ 时对应点为 $(8,6)$，速度向量 $(x',y')=(2,6)$，二阶导数组成的向量为 $(2,2)$，两者行列式为 $2\cdot2-6\cdot2=-8$。因速度非零，
+\[
+ \rho=\frac{[(x')^2+(y')^2]^{3/2}}{|x'y''-y'x''|}
+ =\frac{40^{3/2}}8=\boxed{10\sqrt{10}} .
+\]
+验算可用 $\dd y/\dd x=1+2/t$，$\dd^2y/\dd x^2=-1/t^3$。在 $t=1$ 处代入直角坐标公式 $(1+3^2)^{3/2}/|-1|$，结果一致。
+
+\newpage
+\parttitle{三、计算与证明题（续）}{第 13 至 14 题}
+\q{13．心形线绕极轴旋转}{第一象限、旋转体、极坐标}
+题设两条射线给出 $0\le\theta\le\pi/2$。记 $R(\theta)=4(1+\cos\theta)$。区域沿每条射线从原点延伸到 $R(\theta)$，在极轴上方，旋转一周不会重复计入体积。
+\begin{figcenter}
+\begin{tikzpicture}[x=.95cm,y=.78cm,font=\small,>=Latex]
+\fill[tealnote!12] (0,0)--(8,0) -- plot[domain=0:90,samples=64]
+({4*(1+cos(\x))*cos(\x)},{4*(1+cos(\x))*sin(\x)})--cycle;
+\draw[->](-.35,0)--(9.4,0)node[right]{极轴 $x$};
+\draw[->](0,-.22)--(0,5.85)node[above]{$y$};
+\draw[ink,very thick]plot[domain=0:90,samples=64]
+({4*(1+cos(\x))*cos(\x)},{4*(1+cos(\x))*sin(\x)});
+\draw[thick] (0,4)node[left]{$4$}--(0,0)node[below left]{$O$}--(8,0)node[below]{$8$};
+\draw[->,key,thick](0,0)--(4.8284,4.8284)node[midway,above left]{$R(\theta)$};
+\draw[dashed] (4.8284,4.8284)--(4.8284,0)node[midway,right]{$R(\theta)\sin\theta$};
+\draw[->](1.3,0)arc(0:45:1.3)node[midway,right]{$\theta$};
+\draw (3,5.17)--(4,5.75)node[right]{$r=4(1+\cos\theta)$};
+\end{tikzpicture}
+\end{figcenter}
+将平面面积元 $r\dd r\dd\theta$ 乘以旋转周长 $2\pi r\sin\theta$，再令 $u=1+\cos\theta$，
+\[
+ V=2\pi\int_0^{\pi/2}\int_0^{R(\theta)}r^2\sin\theta\dd r\dd\theta
+ =\frac{128\pi}{3}\int_1^2u^3\dd u=\boxed{160\pi}.
+\]
+\stp{用圆盘复核}在边界上 $x=4u(u-1)$ 从 $0$ 递增至 $8$，
+$y^2=16u^3(2-u)$。由 $\dd x=4(2u-1)\dd u$，
+\[
+ \pi\int_0^8y^2\dd x=64\pi\int_1^2(-2u^5+5u^4-2u^3)\dd u
+ =64\pi\left[-\frac{u^6}3+u^5-\frac{u^4}2\right]_1^2=160\pi.
+\]
+\q{14．恰有两个实根}{单调区间、切触零点、介值定理}
+记 $F(x)=4\arctan x-x+4\pi/3-\sqrt3$。则 $F'(x)=(3-x^2)/(1+x^2)$，函数在 $(-\infty,-\sqrt3)$ 递减，在 $(-\sqrt3,\sqrt3)$ 递增，在 $(\sqrt3,+\infty)$ 递减。
+\[
+ F(-\sqrt3)=0,\quad F(\sqrt3)=8\pi/3-2\sqrt3>0,\quad
+ \lim_{x\to+\infty}F(x)=-\infty .
+\]
+左边两个区间上函数值严格为正，交界处 $-\sqrt3$ 为一根。右边区间由连续性和严格递减性恰有一根。两根互异，且已穷尽所有区间。
+\newpage
+\parttitle{三、计算与证明题（续）}{第 15 至 16 题}
+\q{15．正切函数的双侧估计}{中值定理、严格递增}
+固定 $0<x<\pi/2$。在 $[0,x]$ 上正切无奇点，函数连续且在内部可导。由拉格朗日中值定理，存在 $\xi\in(0,x)$ 使
+\[
+ \tan x-\tan0=x\sec^2\xi .
+\]
+在该区间 $\cos x$ 为正且严格递减，因而 $1<\sec^2\xi<\sec^2x$。同乘 $x>0$ 得
+\[
+ \boxed{x<\tan x<\frac{x}{\cos^2x}} .
+\]
+\tip{端点检查}{当 $x=0$ 时两端都等于零，严格不等号不再成立。当 $x=\pi/2$ 时正切无定义，所以两端都不能取。}
+\q{16．两端为零的函数积分}{两次分部积分、最佳常数}
+\stp{（1）构造权函数}取 $w(x)=(x-a)(x-b)/2$。则 $w(a)=w(b)=0$，且 $w''=1$。$f''$ 连续，所需的两次分部积分均可进行，
+\[
+ \begin{aligned}
+ \int_a^bw(x)f''(x)\dd x
+ &=[wf']_a^b-\int_a^b w'(x)f'(x)\dd x\\
+ &=[wf']_a^b-[w'f]_a^b+\int_a^bw''(x)f(x)\dd x\\
+ &=\int_a^bf(x)\dd x .
+ \end{aligned}
+\]
+第一个边界项由 $w(a)=w(b)=0$ 消去，第二个由 $f(a)=f(b)=0$ 消去。代回 $w$ 即得等式。
+\stp{（2）估计绝对值}区间内 $w\le0$。用 $|f''|\le M$，再作 $t=x-a,\ h=b-a$ 的代换，
+\[
+ \begin{aligned}
+ \left|\int_a^bf(x)\dd x\right|
+ &\le\frac M2\int_a^b(x-a)(b-x)\dd x\\
+ &=\frac M2\int_0^h t(h-t)\dd t
+ =\frac M2\left(\frac{h^3}2-\frac{h^3}3\right)
+ =\boxed{\frac M{12}(b-a)^3}.
+ \end{aligned}
+\]
+\tip{等号检验}{取 $f(x)=M(x-a)(x-b)/2$，满足所有条件且 $f''=M$。其积分等于 $-M(b-a)^3/12$，所以界中的常数不能再减小。}
+\end{document}

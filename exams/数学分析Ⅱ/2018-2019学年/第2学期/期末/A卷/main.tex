@@ -1,0 +1,83 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\xeCJKDeclareCharClass{CJK}{"2161}
+\examheader{2018--2019 学年第 2 学期期末}{数学分析Ⅱ\quad A 卷}
+\begin{document}
+\input{archive.tex}
+\brief{闭卷\quad 印数 190（原卷手写）\quad 考试日期原图未显示\hfill 总分\blank[1.8cm]}
+\textbf{\underline{答案全部写在答题纸上！}}
+\parttitle{一、选择题}{每小题 4 分，共 20 分}
+\qt{1} 下列收敛的级数是\pick。
+\four{$\displaystyle\sum_{n=1}^{\infty}\sin\frac{\pi}{n}$}
+{$\displaystyle\sum_{n=1}^{\infty}\frac{n^4}{n^5+1}$}
+{$\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n+1}$}
+{$\displaystyle\sum_{n=1}^{\infty}\frac{2^n}{n^3}$}
+\qt{2} 二元函数 $f(x,y)$ 在 $(x_0,y_0)$ 点两个偏导数存在是 $f(x,y)$ 在该点连续的\pick。
+\two{充分非必要条件}{必要非充分条件}{充要条件}{无关条件}
+\qt{3} 设 $f(x)$ 是以 $2\pi$ 为周期的函数，在 $[-\pi,\pi)$ 上的表达式为
+\[
+ f(x)=\begin{cases}
+ 0,&-\pi\le x<0,\\
+ \pi,&0\le x<\pi,
+ \end{cases}
+ \qquad\text{则 $f(x)$ 的傅立叶级数在 $x=-\pi$ 收敛于\pick。}
+\]
+\four{$0$}{$\pi$}{$\dfrac{\pi}{2}$}{$-\dfrac{\pi}{2}$}
+\qt{4} 级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^p}$\pick。
+\two{当 $0<p<1$ 时发散}{当 $p=1$ 时绝对收敛}
+{当 $p>1$ 时绝对收敛}{当 $0<p<1$ 时绝对收敛}
+\qt{5} 幂级数 $\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{3^n}x^n$ 的收敛半径为\pick。
+\four{$\dfrac13$}{$3$}{$\dfrac1{\sqrt3}$}{$\sqrt3$}
+\parttitle{二、填空题}{每小题 4 分，共 20 分}
+\qt{1} $\displaystyle\lim_{\substack{x\to0\\y\to0}}\frac{\sqrt{xy+1}-1}{xy}=$\blank。
+\qt{2} $f(x,y)=3x^2y-xy^2$ 在 $(1,2)$ 点处的全微分为\blank[4cm]。
+\qt{3} $\displaystyle\int_0^{+\infty}x\ee^{-x}\dd x=$\blank。
+\qt{4} $\displaystyle\int_0^\pi \sin^3x\dd x=$\blank。
+\qt{5} $\dfrac{\ee^x+\ee^{-x}}{2}$ 在 $x=0$ 处的泰勒展开式为\blank[6cm]。
+\newpage
+\parttitle{三、计算与证明题}{每小题 10 分，共 60 分}
+\qt{1} 在曲面 $z=x^2+y^2$ 上求一点，使得该曲面在该点处的法线垂直于平面 $z+2y+z+9=0$。
+\tip{原图校注}{原卷右栏第三大题第 1 题末尾，平面方程首字母较模糊，与第三项的 $z$ 字形相近，暂按 $z$ 照录，亦可能为 $x$。}
+\writing
+\qt{2} 设
+\[
+ f(x,y)=
+ \begin{cases}
+ \dfrac{xy}{\sqrt{x^2+y^2}},&(x,y)\ne(0,0),\\[4pt]
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+讨论 $f(x,y)$ 在 $(0,0)$ 点处的连续性，可导性（偏导数），可微性。
+\writing
+\qt{3} 证明积分中值定理。设 $f(x)$ 在 $[a,b]$ 连续。证明存在 $\xi\in[a,b]$，使得
+\[
+ \int_a^b f(x)\dd x=f(\xi)(b-a).
+\]
+\writing
+\newpage
+\parttitle{三、计算与证明题（续）}{每小题 10 分}
+\qt{4} 讨论级数 $\displaystyle\sum_{n=1}^{\infty}\frac{a^n\cdot n^n}{n!}\ (a>0)$ 的收敛性。
+\writing
+\qt{5} 设函数列 $S_n(x)=\dfrac{nx}{1+n^2x^2}$，$x\in(0,+\infty)$，$n=1,2,\ldots$。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 证明此函数列在 $(1,+\infty)$ 上一致收敛。
+ \item 证明此函数列在 $(0,1)$ 上不一致收敛。
+\end{enumerate}
+\writing
+\qt{6} 求 $\arctan x$ 在 $x=0$ 处的泰勒展开式，并证明
+\[
+ 1-\frac13+\frac15-\frac17+\cdots+\frac{(-1)^{n-1}}{2n-1}+\cdots=\frac{\pi}{4}.
+\]
+\writing
+\newpage
+\parttitle{四、附加题}{原卷未标分值}
+\qt{1} 证明级数 $\displaystyle\sum_{n=1}^{\infty}\frac{\sin n}{n}$ 条件收敛。
+\writing
+\qt{2} 求 $f(x)=x^2$，$x\in[-\pi,\pi]$ 的傅立叶级数，并证明对任意正整数 $n$，
+\[
+ \frac1{1^4}+\frac1{2^4}+\cdots+\frac1{n^4}<\frac{\pi^4}{90}.
+\]
+\writing
+\end{document}

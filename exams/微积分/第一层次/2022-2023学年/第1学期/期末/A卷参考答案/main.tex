@@ -1,0 +1,186 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2022--2023 学年第 1 学期期末}{微积分（第一层次）\quad A 卷参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{以无批注的两面试题为底本，另对照四张手写解答照片。以下推导与图形重新完成。}
+\parttitle{一、单项选择题}{答案速查}
+\answers{1&2&3&4&5}{C&A&C&A&B}
+\q{1．C\quad 不可能的收敛组合}{数列差、交错数列}
+若其中一列收敛，另一列与它的差趋零，故也收敛到同一极限 $l$，这就排除了 C。由乘积趋于 $1$ 得 $l^2=1$。两列同取 $1$ 即满足 A 和 D，两列同取 $(-1)^n$ 则符合 B。
+\q{2．A\quad 零点拼接}{右极限、连续性}
+由 $\lim_{t\to0}(1-\cos t)/t^2=1/2$，令 $t=\sqrt{x}$ 得
+\[
+ b=f(0)=\lim_{x\downarrow0}\frac{1-\cos\sqrt{x}}{ax}=\frac1{2a},
+ \qquad \boxed{ab=\tfrac12}.
+\]
+分式在正半轴有定义要求 $a\ne0$。左侧常值正好是 $b$。
+\q{3．C\quad 比较绝对值}{平方函数、单调性}
+令 $g(x)=f^2(x)$，则 $g'(x)=2f(x)f'(x)>0$，故 $f^2(1)>f^2(-1)$。两边开方即得 C。取 $f=\ee^x$ 和 $f=-\ee^x$ 均满足题意，而函数值的大小关系相反。
+\q{4．A\quad 整周期内的正负抵消}{周期积分、平移配对}
+记 $h(u)=\ee^{\sin u}\sin u$。由周期性 $F'(x)=h(x+2\pi)-h(x)=0$。取 $x=0$，将后半个周期平移 $\pi$ 得
+\[
+ F(0)=\int_0^\pi\sin u\bigl(\ee^{\sin u}-\ee^{-\sin u}\bigr)\dd u>0.
+\]
+开区间内两个因子均正，故该常数严格为正。
+\q{5．B\quad 根式乘积取对数}{对数运算、黎曼和}
+对正数乘积取对数后，原式化为
+\[
+ \lim_{n\to\infty}\frac1n\sum_{k=1}^n\ln\big[(1+k/n)^2\big]
+ =\int_0^1\ln\big[(1+x)^2\big]\dd x=4\ln2-2 .
+\]
+\tip{符号辨析}{原卷第 5 题 B 写作 $\ln(1+x)^2$，按真数平方理解得 $2\ln(1+x)$。C 写作 $\ln^2(1+x)$，表示对数值的平方。}
+\newpage
+\parttitle{二、填空题}{答案速查}
+\answers{6&7&8&9&10}{$\arcsin(\ln x)+C$&$y=\pm\sqrt3\,x$&$\sin(x^2)$&$16/125$&$\pi/4+(\ln2)/2$}
+\q{6．复合根式的原函数}{换元、实数定义域}
+取 $u=\ln x$，有 $\dd u=\dd x/x$。在 $\ee^{-1}<x<\ee$ 时，
+\[
+ \int\frac{\dd u}{\sqrt{1-u^2}}=\arcsin u+C=\boxed{\arcsin(\ln x)+C}.
+\]
+对结果求导时，内层导数 $1/x$ 正好还原分母中的 $x$。
+\q{7．两端的斜渐近线}{根式有理化、绝对值}
+\[
+ \sqrt{3x^2+1}-\sqrt3\,|x|=\frac1{\sqrt{3x^2+1}+\sqrt3\,|x|}\to0
+ \quad(|x|\to\infty).
+\]
+在正无穷远得到 $y=\sqrt3\,x$，负无穷远得到 $y=-\sqrt3\,x$。函数在整个实轴连续，没有竖直渐近线。
+\q{8．含平移参数的积分}{换元、变上限求导}
+按原图手写答法，将印刷式 $\sin(x-t)^2$ 读作 $\sin\big((x-t)^2\big)$。令 $u=x-t$，则
+\[
+ \frac{\dd}{\dd x}\int_0^x\sin\big((x-t)^2\big)\dd t
+ =\frac{\dd}{\dd x}\int_0^x\sin(u^2)\dd u=\boxed{\sin(x^2)}.
+\]
+若将原式读成 $[\sin(x-t)]^2$，同样换元得 $\sin^2x$。两种读法对应的函数不同。
+\q{9．直角坐标曲率}{切线斜率、二阶导数}
+$y'=1-1/x^2,\ y''=2/x^3$，故 $y'(2)=3/4,\ y''(2)=1/4$。
+\[
+ \kappa=\frac{|y''|}{(1+(y')^2)^{3/2}}=\frac{1/4}{(25/16)^{3/2}}
+ =\boxed{\frac{16}{125}}=0.128.
+\]
+\q{10．反正切反常积分}{分部积分、消去对数发散项}
+$\arctan x$ 有界，积分收敛。先在 $[1,B]$ 分部积分再取极限，
+\[
+ \begin{aligned}
+ I&=\left[-\frac{\arctan x}x\right]_1^\infty+
+ \int_1^\infty\frac{\dd x}{x(1+x^2)}\\
+ &=\frac\pi4+\left[\ln x-\tfrac12\ln(1+x^2)\right]_1^\infty
+ =\boxed{\frac\pi4+\frac{\ln2}2}.
+ \end{aligned}
+\]
+上端的对数之差为 $-\frac12\ln(1+x^{-2})\to0$，不可将两项拆成各自发散的积分。
+\newpage
+\parttitle{三、计算题}{第 11 至 13 题}
+\q{11．两个极限}{指数型极限、有理化}
+\stp{（1）}令 $h=1/x\to0^+$。由于 $\sin h+\cos h=1+h+O(h^2)>0$，对原式取对数，
+\[
+ \frac{\ln(\sin h+\cos h)}h=\frac{h+O(h^2)}h\to1 .
+\]
+故幂式的极限为 $\boxed{\ee}$。直接对上面的对数商用洛必达法则，亦得 $(\cos0-\sin0)/(\sin0+\cos0)=1$。
+\stp{（2）}乘以分母的共轭式并同除以 $x^2$，
+\[
+ \frac{\sqrt{1+x\sin x}+\sqrt{\cos x}}{\sin x/x+(1-\cos x)/x^2}
+ \longrightarrow \frac2{1+1/2}=\boxed{\frac43}.
+\]
+验算时分别展开根式，分母原式为 $3x^2/4+O(x^4)$。
+\q{12．一阶与高阶导数}{反三角函数、部分分式}
+\stp{（1）}设 $\theta=\arctan x\in(-\pi/2,\pi/2)$，则 $\sin\theta=x/\sqrt{1+x^2}$。反正弦在这一值域内还原 $\theta$，故 $y=\arctan x$，$\boxed{y'=1/(1+x^2)}$。
+\stp{（2）}对 $x\ne1,2$，分解 $y=1/(x-2)-1/(x-1)$。逐项求导，由归纳法得
+\[
+ \boxed{y^{(n)}=(-1)^nn!\left[\frac1{(x-2)^{n+1}}-\frac1{(x-1)^{n+1}}\right]}.
+\]
+代 $n=1$ 通分后为 $-(2x-3)/(x^2-3x+2)^2$，与直接求导一致。
+\q{13．定积分}{对称配对、根式换元}
+\stp{（1）}记积分为 $I$。换元 $x\mapsto\pi-x$，除首因子 $x$ 变为 $\pi-x$ 外其余不变，两式相加，
+\[
+ 2I=\pi\int_0^\pi\frac{\sin x}{1+\cos^2x}\dd x
+ =\pi\int_{-1}^1\frac{\dd u}{1+u^2}=\frac{\pi^2}2,
+ \qquad \boxed{I=\frac{\pi^2}4}.
+\]
+\stp{（2）}设 $t=\sqrt{\ee^x-1}$，则 $x=\ln(1+t^2)$，两端分别为 $t=0,1$。所以
+\[
+ \int_0^{\ln2}\sqrt{\ee^x-1}\dd x
+ =\int_0^1\frac{2t^2}{1+t^2}\dd t
+ =[2t-2\arctan t]_0^1=\boxed{2-\frac\pi2}.
+\]
+
+\newpage
+\parttitle{四、解答和证明题}{第 14 至 15 题}
+\q{14．构造内点的极大值}{闭区间最值、费马定理}
+令 $g(x)=f(x)-x$。由于 $f$ 连续，$g$ 在 $[0,1]$ 上有最大值。三个已知的函数值给出
+\[
+ g(0)=0,\qquad g(1/2)=1/2,\qquad g(1)=-1 .
+\]
+因此最大值至少为 $1/2$，不可能在端点取得。取一个最大值点 $\xi\in(0,1)$，由可导性及费马定理，$0=g'(\xi)=f'(\xi)-1$，故 $f'(\xi)=1$。
+\tip{条件的作用}{中点的函数值使两端都被排除。若只有端点条件，$f\equiv0$ 即为反例。}
+\q{15．去绝对值并求全局最值}{偶函数、变号点、分段求导}
+令 $a=|x|$。因 $0\le t\le1$，当 $0\le a\le1$ 时被积式在 $t=a$ 变号，故
+\[
+ f(x)=\int_0^a(a^2-t^2)\dd t+\int_a^1(t^2-a^2)\dd t
+ =\frac13-a^2+\frac43a^3.
+\]
+若 $a\ge1$，整个区间都有 $t^2\le a^2$，所以 $f(x)=a^2-1/3$。两式在 $a=1$ 处都等于 $2/3$，对 $a$ 的导数也都等于 $2$。于是
+\[
+ \boxed{f'(x)=\begin{cases}4x|x|-2x,&|x|\le1,\\2x,&|x|>1.\end{cases}}
+\]
+在 $x=0$ 处可直接用差商验证 $f'(0)=0$。正半轴上先减至 $a=1/2$，再严格增加。由偶性得全局最小值 $\boxed{f(\pm1/2)=1/4}$；随着 $|x|\to\infty$，$f(x)\to+\infty$，故无最大值。$f(0)=1/3$ 只是局部最大值。
+\begin{figcenter}
+\begin{tikzpicture}[x=3.45cm,y=3.4cm,>=Latex,font=\small]
+\draw[->](-1.55,0)--(1.57,0)node[right]{$x$};
+\draw[->](0,-.04)--(0,1.45)node[above]{$f(x)$};
+\draw[thick,ink]plot[domain=-1:1,samples=101](\x,{1/3-(\x)^2+4*abs(\x)^3/3});
+\foreach \s in {-1,1}{
+ \draw[thick,ink]plot[domain=1:1.31,samples=28]({\s*\x},{\x*\x-1/3});
+ \draw[densely dashed](\s,0)node[below]{$\s$}--(\s,.66667);
+ \draw[densely dotted](.5*\s,0)--(.5*\s,.25);
+ \fill[key](.5*\s,.25)circle(1.7pt);
+}
+\draw[key,dashed](-1.3,.25)--(1.34,.25)node[right]{$1/4$};
+\node[below] at (-.5,0){$-1/2$};\node[below]at(.5,0){$1/2$};
+\node[below]at(0,0){$0$};\node[above left]at(0,.33333){$1/3$};
+\end{tikzpicture}
+\end{figcenter}
+\newpage
+\parttitle{四、解答和证明题（续）}{第 16 至 17 题}
+\q{16．比较两个加权积分}{对称换元、正权重}
+设 $b=\pi/2$，$w(x)=1/(1+x^2)$。右边减去左边，将积分在 $b/2$ 处分开，在后半段令 $x=b-t$，利用 $\cos(b-t)-\sin(b-t)=-(\cos t-\sin t)$，得
+\[
+ D=\int_0^{b/2}(\cos x-\sin x)[w(x)-w(b-x)]\dd x.
+\]
+在 $0<x<\pi/4$ 上，$\cos x>\sin x$ 且 $x<b-x$。因 $w$ 在正半轴严格递减，方括号内也严格为正，故 $D>0$，原不等式成立。
+\tip{验算}{若把权函数换成常数，两积分相等。此处的严格不等号正是由较小自变量处较大的权重产生的。}
+\q{17．圆与心形线的重叠面积}{极坐标、交点、分段积分}
+圆 $r=3\cos\theta$ 的圆心为 $(3/2,0)$，半径为 $3/2$，位于右半平面。利用关于极轴的对称性，只在 $[0,\pi/2]$ 上比较两个非负半径。两式相等给出 $\cos\theta=1/2$，即 $\theta=\pi/3$，交点半径为 $3/2$。
+\begin{figcenter}
+\begin{tikzpicture}[x=1.49cm,y=1.49cm,>=Latex,font=\small]
+\fill[tealnote!15] (0,0)
+ --plot[domain=-90:-60,samples=34]({3*cos(\x)*cos(\x)},{3*cos(\x)*sin(\x)})
+ --plot[domain=-60:60,samples=82]({(1+cos(\x))*cos(\x)},{(1+cos(\x))*sin(\x)})
+ --plot[domain=60:90,samples=34]({3*cos(\x)*cos(\x)},{3*cos(\x)*sin(\x)})--cycle;
+\draw[->](-.56,0)--(3.38,0)node[right]{$x$};
+\draw[->](0,-1.7)--(0,1.78)node[above]{$y$};
+\draw[ink,thick](1.5,0)circle(1.5);
+\draw[key,thick,dashed]plot[domain=-180:180,samples=181]({(1+cos(\x))*cos(\x)},{(1+cos(\x))*sin(\x)});
+\draw[densely dotted] (0,0)--(.75,1.299);
+\draw[->](.68,0)arc(0:60:.68)node[midway,right]{$\pi/3$};
+\fill(.75,1.299)circle(1.3pt);\fill(.75,-1.299)circle(1.3pt);
+\node[below left]at(0,0){$O$};\node[below left]at(2,0){$2$};\node[below right]at(3,0){$3$};
+\draw[ink,thick](3.8,.8)--(4.6,.8)node[right]{$r=3\cos\theta$};
+\draw[key,dashed,thick](3.8,.25)--(4.6,.25)node[right]{$r=1+\cos\theta$};
+\filldraw[fill=tealnote!15,draw=ink](3.8,-.49)rectangle(4.6,-.21);
+\node[right]at(4.6,-.35){公共区域};
+\end{tikzpicture}
+\end{figcenter}
+前段取心形线半径，后段取圆的半径。上半面积的两倍恰与极坐标面积公式中的 $1/2$ 抵消。
+\[
+ \begin{aligned}
+ S&=\int_0^{\pi/3}(1+\cos\theta)^2\dd\theta
+   +9\int_{\pi/3}^{\pi/2}\cos^2\theta\dd\theta\\
+  &=\left(\frac\pi2+\frac{9\sqrt3}8\right)
+    +\left(\frac{3\pi}4-\frac{9\sqrt3}8\right)=\boxed{\frac{5\pi}4}.
+ \end{aligned}
+\]
+结果小于心形线面积 $3\pi/2$ 和圆面积 $9\pi/4$，符合包含关系。
+\end{document}

@@ -1,0 +1,270 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2017--2018 学年第 2 学期本科考试}{基础物理学（上）\quad A 卷参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{按原卷四大题的顺序独立推导。未特别说明时取地面为惯性参考系，物理量采用国际单位制。}
+\parttitle{一、选择题}{答案速查}
+\begin{figcenter}
+ \renewcommand{\arraystretch}{1.24}
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
+ \toprule 题号&1&2&3&4&5&6&7&8&9&10\\\midrule
+ 答案&C&C&B&B&A&D&C&C&C&C\\\bottomrule
+ \end{tabular*}
+\end{figcenter}
+\q{1．C\quad 速率与加速度}{弧长导数、切向分量}
+题面中的路程 $S$ 在选项里记作 $s$。由 $\dd s=|\dd\vec r|$，有 $\dd s/\dd t=|\vec v|=v$。$\dd v/\dd t$ 只是切向加速度 $a_\tau$，$\dd r/\dd t$ 是径向速度，D 的左端是标量，右端是矢量。匀速圆周运动中 $\dot v=\dot r=0$，但 $v,a$ 均可非零。
+\q{2．C\quad 一对内力作功之和}{相对位移、参考系}
+设 $\vec F_{12}$ 是质点 2 对质点 1 的力。由 $\vec F_{21}=-\vec F_{12}$，
+\[
+ \dd W_{\text{内}}=\vec F_{12}\cdot\dd\vec r_1+\vec F_{21}\cdot\dd\vec r_2
+ =\vec F_{12}\cdot\dd(\vec r_1-\vec r_2).
+\]
+两点相对静止时此式为零，压缩或释放弹簧时可以非零。伽利略变换不改变这一相对位移，故 D 也不成立。
+\q{3．B\quad 一个恒力的功}{点积、正交}
+\[
+ W=\vec F\cdot\Delta\vec r=[(-3)4+(-3)(-2)+2\cdot3]\,\mathrm J
+ =\boxed{0\,\mathrm J}.
+\]
+另外两个方向的正功恰好抵消 $x$ 方向的负功。只计算题给的力，无需求合力。
+\q{4．B\quad 圆锥摆的张力冲量}{矢量冲量、正交分解}
+运动半周用时 $\Delta t=\pi R/v$。取初速度方向为 $+x$，竖直向上为 $+z$。末速度反向，动量定理给出
+\[
+ \vec I_T-mg\Delta t\,\vec e_z=-2mv\,\vec e_x,\qquad
+ |\vec I_T|=\boxed{\sqrt{(2mv)^2+(mg\pi R/v)^2}}.
+\]
+竖直方向动量始终为零，故张力的竖直冲量必须抵消重力冲量。两分量的量纲都是 $\mathrm{N\,s}$。
+\q{5．A\quad 内力的作用}{质心运动、内力功}
+定质量质点系满足 $\dot{\vec P}=M\vec a_C=\sum\vec F_{\text{外}}$。内力不改变总质量，也不直接改变总动量及既定初值下的质心运动。内力功之和可非零，例如弹簧释放使两端质点的总动能增加。
+\q{6．D\quad 三个守恒条件}{合外力、合外力矩、机械能}
+外力偶的合力为零，但力矩不为零，排除 A。指向固定点的外力对此点的力矩为零，仍会改变动量，排除 B。两质点沿连心线发生非弹性碰撞时总角动量可守恒，机械能仍有损失，排除 C。
+\newpage
+\parttitle{一、选择题（续）}{第 7 至 10 题}
+\q{7．C\quad 收回双臂}{转动惯量、角动量守恒}
+忽略冰面对竖直转轴的阻力矩。原题写“减少为”，即 $J'=J_0/3$，由 $J_0\omega_0=J'\omega'$ 得 $\boxed{\omega'=3\omega_0}$。此时转动动能为原来的 3 倍，增加的能量来自运动员做功。
+\q{8．C\quad 从表达式读取波的参数}{角频率、波数、振幅}
+由相位 $\pi t-2\pi x$ 读出 $\omega=\pi\,\mathrm{rad/s}$，$k=2\pi\,\mathrm{rad/m}$。故
+\[
+ \nu=\frac{\omega}{2\pi}=\frac12\,\mathrm{Hz},\quad
+ u=\frac{\omega}{k}=\frac12\,\mathrm{m/s},\quad
+ A=|-0.05|\,\mathrm m=0.05\,\mathrm m.
+\]
+负号可并入初相位。另由波长 $\lambda=1\,\mathrm m$ 可核实 $u=\lambda\nu$。
+\q{9．C\quad 同时性的相对性}{洛伦兹变换、时空间隔}
+取相对速度沿 $x$ 轴，两事件的时间间隔变换为
+\[
+ \Delta t'=\gamma\left(\Delta t-\frac{u\Delta x}{c^2}\right),\qquad
+ \gamma=\frac1{\sqrt{1-u^2/c^2}}.
+\]
+同地同时有 $\Delta x=\Delta t=0$，所有惯性系都测得 $\Delta t'=0$。异地同时则要看空间间隔在运动方向上的投影，故 A、B 均不能一概而论。若 $0<c|\Delta t|<|\Delta x|$，取 $u=c^2\Delta t/\Delta x$ 可使两事件同时，排除 D。
+\q{10．C\quad 理想气体分子的平均动能}{能量均分、分子与摩尔}
+在经典平衡模型中，每个独立二次型动能项平均贡献 $kT/2$。每个分子有 $i$ 个这类自由度时，$\overline{E_k}=ikT/2$，其中三维平动部分恒为 $3kT/2$。乘阿伏伽德罗常数才得到每摩尔的 $iRT/2$。
+\parttitle{二、填空题}{答案速查，按各空顺序排列}
+\begin{figcenter}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule 题号 & 填写内容\\\midrule
+1 & $m(1+2S)\sqrt{4+(1+2S)^2/R^2}$（SI）\\
+2 & $3.5\,\mathrm J$\\
+3 & $\tfrac12m(w^2-v_0^2)$，$\tfrac12Mw^2$，其中 $w=mv_0/(M+m)$\\
+4 & $\vec 0$，$ml^2\omega^2/24$，$ml^2\omega/12$（沿转轴）\\
+5 & $\vec 0$，否，$(2\vec i-2\vec j)\,\mathrm{N\,s}$\\
+6 & $p=\tfrac23n\overline{\varepsilon_t}$，$\overline{\varepsilon_t}=\tfrac32 kT$，$p,T$，$n,\overline{\varepsilon_t}$，统计平均\\
+7 & 速率 $v$ 附近单位速率区间内的分子数占比，分子按速率分布的规律，速率分布函数\\\bottomrule
+\end{tabularx}
+\end{figcenter}
+\newpage
+\parttitle{二、填空题详解}{第 1 至 5 题}
+\q{1．变速圆周运动}{链式法则、法向加速度}
+路程满足 $\dot S=V$，给定 $V=1+2S$，其中常数项的单位为 $\mathrm{m/s}$，系数 $2$ 的单位为 $\mathrm{s^{-1}}$。沿切线及指向圆心的两分量为
+\[
+ a_\tau=\frac{\dd V}{\dd S}\dot S=2V,\qquad a_n=\frac{V^2}R.
+\]
+两分量垂直，故按 SI 数值写为
+\[
+ \boxed{F=m\sqrt{a_\tau^2+a_n^2}=m(1+2S)\sqrt{4+\frac{(1+2S)^2}{R^2}}}.
+\]
+当 $R\to\infty$，合力趋于切向力 $2mV$，符合直线运动的极限。
+\q{2．外力功}{动能定理、恒力功}
+由运动方程得 $\vec v=5\vec i+t\vec j$（SI）。动能定理给出
+\[
+ W=\tfrac12m\big[(5^2+4^2)-(5^2+3^2)\big]=\boxed{3.5\,\mathrm J}.
+\]
+另由 $\vec F=m\vec a=1\,\vec j\,\mathrm N$ 与 $\Delta y=(4^2-3^2)/2=3.5\,\mathrm m$ 可得同一结果。
+\q{3．完全非弹性碰撞中的内力功}{动量守恒、分别取研究对象}
+把两物体视作质点，以质量 $m$ 的物体初速度方向为正。水平方向无外力，故 $(M+m)w=mv_0$。用同一地面参考系分别计算动能变化，
+\[
+ \boxed{W_{M\to m}=\frac m2\left[\left(\frac{m v_0}{M+m}\right)^2-v_0^2\right]},\qquad
+ \boxed{W_{m\to M}=\frac M2\left(\frac{m v_0}{M+m}\right)^2}.
+\]
+两功一负一正，总和 $-mMv_0^2/[2(M+m)]$ 恰为总动能的变化。作用力与反作用力大小相等，但它们的作用点位移不同。
+\q{4．均质杆绕中心转动}{质心、转动惯量、右手定则}
+质心固定，故 $\vec P=m\vec v_C=\vec0$。以杆中心为坐标原点沿杆积分，
+\[
+ J=\int_{-l/2}^{l/2}x^2\frac ml\dd x=\frac{ml^2}{12},\quad
+ \boxed{E_k=\tfrac12J\omega^2=\frac{ml^2\omega^2}{24}},\qquad
+ \boxed{\vec L=J\vec\omega=\frac{ml^2}{12}\vec\omega}.
+\]
+$\vec L$ 的方向按右手定则沿转轴。验算有 $2E_k=\vec L\cdot\vec\omega$。
+\q{5．动量增量与冲量}{周期、矢量守恒}
+角频率为 $\pi/2$，故周期为 $4\,\mathrm s$。首末速度均为 $-2\vec i\,\mathrm{m/s}$，动量增量为零。但 $1\,\mathrm s$ 时速度为 $2\vec j\,\mathrm{m/s}$，方向发生变化，故动量\textbf{不守恒}。在第（3）问，$2\,\mathrm s$ 时速度为 $2\vec i\,\mathrm{m/s}$，故
+\[
+ \vec I=m[\vec v(2)-\vec v(1)]=\boxed{(2\vec i-2\vec j)\,\mathrm{N\,s}}.
+\]
+\tip{原卷校注}{填空第 5 题的 $t_1$ 在（1）和（3）中分别取 $4\,\mathrm s$ 和 $1\,\mathrm s$。各小问按本问写明的时间计算，不能用首末动量相同推断整个过程守恒。}
+
+\newpage
+\parttitle{二、填空题详解（续）}{第 6、7 题}
+\q{6．压强和温度的统计意义}{各向同性、能量均分}
+设单位体积的分子数为 $n=N/V$，单个分子质量为 $m_0$。由分子与器壁碰撞的动量通量及各向同性，$\overline{v_x^2}=\overline{v^2}/3$。于是
+\[
+ p=nm_0\overline{v_x^2}=\frac23n\overline{\varepsilon_t},\qquad
+ \overline{\varepsilon_t}=\frac12m_0\overline{v^2}=\frac32 kT.
+\]
+压强 $p$、温度 $T$ 是宏观热力学量。分子数密度 $n$ 和分子平均平动动能 $\overline{\varepsilon_t}$ 属于分子描述中的统计量。宏观性质通过对大量分子做统计平均得到。联立两式得 $p=nkT$，即 $pV=NkT$。
+\tip{原卷校注}{原图第 6 题首句印作“平动能动能”，按下句的“平动动能”理解。严格说，单个分子的速度及平动动能是微观量，$n$ 和 $\overline{\varepsilon_t}$ 是由微观信息得到的集合统计量。速查表按气体动理论的分子描述归类。}
+\q{7．分子速率的分布}{概率密度、归一化}
+令 $\dd N$ 为速率在 $[v,v+\dd v]$ 内的分子数，则 $f(v)\dd v=\dd N/N$ 为这个区间的分子占比。$f(v)$ 表示在 $v$ 附近每单位速率区间所占的比例，反映分子按速率分布的规律，称为速率分布函数。检验 $\int_0^\infty f(v)\dd v=1$，而 $f(v)$ 的单位为 $\mathrm{s/m}$。
+\parttitle{三、简答题}{7 分}
+\q{1．四点速度及两类波的比较}{波形斜率、相位、能流}
+取向上为 $+y$。图（A）达到位移极值，四点此时的速度均为零。图（B）满足 $y=f(x-ut)$，故 $\partial y/\partial t=-u\,\partial y/\partial x$。右行波上，斜率为正处向下，斜率为负处向上。
+\begin{figcenter}
+\begin{tikzpicture}[x=.75cm,y=.89cm,>=Stealth,font=\small]
+ \foreach \s/\name in {0/驻波,10/右行波}{
+  \begin{scope}[shift={(\s,0)}]
+  \draw[->](-.15,0)--(8.25,0)node[right]{$x$};
+  \draw[->](0,-1.27)--(0,1.35)node[above]{$y$};
+  \ifnum\s=0
+   \draw[thick,ink]plot[domain=0:8.1,samples=100](\x,{sin(\x*360/5.4)});
+   \node at(4,-1.67){（A）\name\quad $v_a=v_b=v_c=v_d=0$};
+  \else
+   \draw[thick,ink]plot[domain=0:6.75,samples=90](\x,{sin(\x*360/5.4)});
+   \draw[->,thick](3.7,.98)--(5.28,.98)node[midway,above]{$u$};
+   \node at(4,-1.67){（B）\name\quad $a,d$ 向下，$b,c$ 向上};
+  \fi
+  \foreach \t/\p/\where/\v in {a/.52/above left/-1,b/2.18/above right/1,c/3.22/below left/1,d/4.88/below right/-1}{
+   \coordinate (pt)at(\p,{sin(\p*360/5.4)});
+   \fill (pt)circle(1.4pt);
+   \ifnum\s=0
+    \node[\where,inner sep=2pt]at(pt){$\t$};
+   \else
+    \draw[tealnote,very thick,->](pt)--++(0,{.6*\v});
+    \node[\where,inner sep=2pt]at(pt){$\t$};
+   \fi}
+  \end{scope}}
+\end{tikzpicture}
+\end{figcenter}
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule 特征&驻波&无衰减平面行波\\\midrule
+振幅&随位置变化，波节为零，波腹最大&各点振幅相同\\
+相位&同一波段内同相，相邻波段反相，波节不振动&相位随位置连续变化，相距 $\Delta x$ 的两点相位差大小为 $k|\Delta x|$\\
+能量&能量在局部往复转移，平均净能流为零&沿传播方向输送能量，平均能流非零\\\bottomrule
+\end{tabularx}
+\end{figcenter}
+\newpage
+\parttitle{四、计算题}{第 1、2 题}
+\q{1．质点的平面运动（12 分）}{消参、平均速度、时间导数}
+以 $x,y$ 正方向的单位矢量分别为 $\vec i,\vec j$。下列公式以秒为时间单位、米为长度单位。
+\stp{（1）轨迹}
+由 $x=2t$ 得 $t=x/2$，代入 $y=4(1-t^2)$ 有
+\[
+ \boxed{y=4-x^2}.
+\]
+这是开口向下的抛物线。若只讨论 $t\ge0$，则取 $x\ge0$ 的部分。
+\stp{（2）位置与平均速度}
+\[
+ \vec r(t)=[2t\vec i+4(1-t^2)\vec j]\,\mathrm m,\quad
+ \vec r(0)=4\vec j\,\mathrm m,\quad \vec r(2)=(4\vec i-12\vec j)\,\mathrm m.
+\]
+平均速度由位移与时间之比确定，
+\[
+ \bar{\vec v}=\frac{\vec r(2)-\vec r(0)}{2\,\mathrm s}
+ =\boxed{(2\vec i-8\vec j)\,\mathrm{m/s}}.
+\]
+\stp{（3）瞬时速度、瞬时加速度}
+对位置作一阶、二阶时间导数，
+\[
+ \vec v(t)=(2\vec i-8t\vec j)\,\mathrm{m/s},\qquad
+ \vec a(t)=-8\vec j\,\mathrm{m/s^2}.
+\]
+所以 $\boxed{\vec v(2)=(2\vec i-16\vec j)\,\mathrm{m/s},\quad \vec a(2)=-8\vec j\,\mathrm{m/s^2}}$。因加速度恒定，首末速度的算术平均等于 $\bar{\vec v}$，与第（2）问相符。
+\q{2．均匀细棒由水平位置释放（10 分）}{对端点取矩、机械能守恒}
+\begin{figcenter}
+ \begin{minipage}{.38\linewidth}\centering
+ \begin{tikzpicture}[x=1.08cm,y=1.08cm,>=Stealth,font=\small]
+  \draw[very thick,ink](0,0)--(3,0) node[pos=.76,above]{$l$};
+  \fill(0,0)circle(2.3pt)node[above left]{$O$};
+  \fill(1.5,0)circle(1.8pt)node[above right]{$C$};
+  \draw[key,very thick,->](1.5,0)--(1.5,-1.1)node[right]{$mg$};
+  \draw[ink,dashed,thick](0,0)--(0,-3);
+  \draw[dotted](0,-1.5)arc(-90:0:1.5);
+  \draw[->,thick](2.6,0)arc(0:-69:2.6);
+  \draw[<->](-.4,0)--(-.4,-1.5)node[midway,left]{$l/2$};
+  \fill (0,-1.5)circle(1.9pt)node[below right]{$C'$};
+  \node at(2.15,-2.5){下摆为正};
+ \end{tikzpicture}
+ \end{minipage}\hfill
+ \begin{minipage}{.60\linewidth}
+ 忽略轴摩擦和空气阻力。取下摆方向为正，设与初始水平位置的夹角为 $\theta$。端点转动惯量为
+ \[
+ J_O=\int_0^l x^2\frac ml\dd x=\frac13ml^2.
+ \]
+ \stp{（1）开始摆动}
+ 支承力对轴无力矩，重力矩为 $mg(l/2)\cos\theta$。初始 $\theta=0$，故
+ \[
+ \alpha_0=\frac{mgl/2}{J_O}=\boxed{\frac{3g}{2l}}\quad(\mathrm{rad/s^2}).
+ \]
+ \end{minipage}
+\end{figcenter}
+\stp{（2）到达竖直位置}
+质心下降 $l/2$，有 $mgl/2=J_O\omega^2/2$，取下摆的正根，
+\[
+ \boxed{\omega=\sqrt{\frac{3g}l}}\quad(\mathrm{rad/s}).
+\]
+验算用 $\omega\dd\omega=\alpha\dd\theta$ 从 $0$ 积至 $\pi/2$，得 $\omega^2/2=3g/(2l)$，与能量法相同。
+\newpage
+\parttitle{四、计算题（续）}{第 3、4 题}
+\q{3．更换坐标系描述右行波（10 分）}{传播时延、坐标变换}
+波速 $u=20\,\mathrm{cm/s}=0.20\,\mathrm{m/s}$。已知 $\omega=4\pi\,\mathrm{rad/s}$，故 $T=0.50\,\mathrm s$，$\lambda=uT=0.10\,\mathrm m$，波数 $k=\omega/u=20\pi\,\mathrm{rad/m}$。以下 $x,y$ 用米，$t$ 用秒。
+\begin{figcenter}
+\begin{tikzpicture}[x=.77cm,y=.76cm,>=Stealth,font=\small]
+ \draw[thick] (0,0)--(14,0);
+ \foreach \x/\n in {0/O,5/A,14/D} \fill(\x,0)circle(1.8pt)node[above]{$\n$};
+ \draw[<->](0,-.37)--(5,-.37)node[midway,below]{$5\,\mathrm m$};
+ \draw[<->](5,-.37)--(14,-.37)node[midway,below]{$9\,\mathrm m$};
+ \draw[thick,->,tealnote](8,.5)--(11,.5)node[midway,above]{实际波速 $u$};
+\end{tikzpicture}
+\end{figcenter}
+\stp{（1）以 A 为原点，向左为正}
+波沿 $-x$ 方向传播，故用 $t+x/u$ 代替 A 点振动式中的 $t$，
+\[
+ \boxed{y_1(x,t)=3\cos(4\pi t+20\pi x-\pi)}.
+\]
+D 的坐标为 $-9\,\mathrm m$，得 $y_D=3\cos(4\pi t-180\pi-\pi)=\boxed{3\cos(4\pi t-\pi)}$。
+\stp{（2）以 O 为原点，向右为正}
+此时 $x_A=5\,\mathrm m,\ x_D=14\,\mathrm m$，相对 A 点的传播时延为 $(x-5)/u$，所以
+\[
+ \boxed{y_2(x,t)=3\cos[4\pi t-20\pi(x-5)-\pi]},\qquad
+ \boxed{y_D=3\cos(4\pi t-\pi)}.
+\]
+检验两坐标的关系 $x_1=5-x_2$。两种写法给出同一波形，D 滞后 A 共 $9/0.20=45\,\mathrm s$，即 $90$ 个周期，故同相。
+\q{4．等容、等压、等温循环（10 分）}{有向面积、热力学第一定律}
+取气体对外作功为正、吸热为正，$\Delta U=Q-A$。等容段有 $V_b=V_1$，等压段有 $P_c=P_b=P_1/4$。等温段 $P_cV_c=P_1V_1$，故 $V_c=4V_1$。逐段作功为
+\[
+ \begin{aligned}
+ A_{ab}&=0,\qquad A_{bc}=\frac{P_1}4(4V_1-V_1)=\frac34P_1V_1,\\
+ A_{ca}&=\int_{4V_1}^{V_1}\frac{P_1V_1}V\dd V=-P_1V_1\ln4 .
+ \end{aligned}
+\]
+循环回到初态，$\Delta U=0$，于是
+\[
+ \boxed{A=Q_{\text{净}}=P_1V_1\left(\frac34-\ln4\right)<0}.
+\]
+图中循环为逆时针，表示外界净输入功，气体净放热。$P_1V_1$ 的单位为焦耳。
+\tip{“所吸收的热量”的两种读法}{若只计吸热支路，则只有 $b\to c$ 吸热。令物质的量为 $n$，$T_a=T_c=P_1V_1/(nR)$，$T_b=T_a/4$。若摩尔定压热容为常量，则 $Q_{\text{吸}}=nC_{p,m}(T_a-T_b)=3C_{p,m}P_1V_1/(4R)$。若热容随温度变化，改用 $n\int_{T_b}^{T_a}C_{p,m}(T)\dd T$。题面未给分子类型，不能擅取单原子气体的热容。}
+\end{document}

@@ -1,0 +1,139 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2024--2025 学年第 2 学期期中}{概率论与数理统计\quad 参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{本卷均为解答题，按原题号推导。原图未显示校名。第 7 题在末页列出两种记号约定。}
+\q{1．三种补事件（10 分）}{德摩根律、容斥公式}
+整条横线表示对交集取补，分开的两条横线表示两个补集的交集。分解得
+\[
+ \boxed{P(\overline{AB})=1-r},\quad
+ \boxed{P(\bar A\,\bar B)=1-P(A\cup B)=1-p-q+r},\quad
+ \boxed{P(\bar A B)=q-r}.
+\]
+核对互斥的四块 $AB,A\bar B,\bar A B,\bar A\bar B$，概率之和为
+$r+(p-r)+(q-r)+(1-p-q+r)=1$。
+\q{2．从同一箱中不放回抽取（10 分）}{全概率、贝叶斯公式}
+记 $H_i$ 为选中第 $i$ 箱，$A,B$ 分别为第一、二次取出一等品。按“任意挑选一箱”理解为两箱等可能，即 $P(H_1)=P(H_2)=1/2$。
+\stp{（1）先取出一等品}
+\[
+ P(A)=\frac12\frac{10}{50}+\frac12\frac{18}{30}=\boxed{\frac25}.
+\]
+\stp{（2）已知先取出一等品}
+先更新选箱概率。由 $P(H_1\mid A)=(1/2)(10/50)/(2/5)=1/4$，得 $P(H_2\mid A)=3/4$。两箱各按已取走一件一等品计算，
+\[
+ P(B\mid A)=\frac14\frac{9}{49}+\frac34\frac{17}{29}=\boxed{\frac{690}{1421}}.
+\]
+也可把 $(10/50)(9/49)$ 和 $(18/30)(17/29)$ 等权平均得到 $P(AB)$，再除以 $P(A)$，结果相同。
+\q{3．三个球中的极值（10 分）}{等可能组合、联合与边缘分布}
+共有 $\binom53=10$ 种等可能的三元组。若最小值为 $i$、最大值为 $j$，中间球只能从 $i+1,\ldots,j-1$ 选取，故在 $1\le i<j\le5$ 且 $j-i\ge2$ 时，
+$P(X=i,Y=j)=(j-i-1)/10$，其余为零。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{c|ccc|c}\toprule
+$X\backslash Y$&3&4&5&$P(X=i)$\\\midrule
+1&$1/10$&$2/10$&$3/10$&$6/10$\\
+2&$0$&$1/10$&$2/10$&$3/10$\\
+3&$0$&$0$&$1/10$&$1/10$\\\midrule
+$P(Y=j)$&$1/10$&$3/10$&$6/10$&1\\\bottomrule
+\end{tabular}
+\end{figcenter}
+行末和列底即两边缘分布。另按 $\binom{5-i}2/10$ 与 $\binom{j-1}2/10$ 计数可核实。
+\newpage
+\q{4．三条串联支路的并联系统（20 分）}{指数寿命、极小值与极大值}
+\stp{（1）单个元件}
+均值为 $1/\alpha$，故速率为 $\alpha$，密度为 $\alpha\ee^{-\alpha x}$（$x>0$）。从 $0$ 积至 $x$ 得
+\[
+ \boxed{F_X(x)=\begin{cases}0,&x<0,\\1-\ee^{-\alpha x},&x\ge0.\end{cases}}
+\]
+\stp{（2）系统寿命}
+\begin{figcenter}
+\begin{minipage}{.43\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=.82cm,cell/.style={draw=ink,thick,fill=ink!4,minimum width=1.08cm,minimum height=5.6mm}]
+ \draw (0,0)--(.5,0) (.5,-1)--(.5,1) (4.1,-1)--(4.1,1) (4.1,0)--(4.6,0);
+ \foreach \i/\j/\y in {1/2/1,3/4/0,5/6/-1}{
+  \draw (.5,\y)--(4.1,\y);
+  \node[cell] at (1.45,\y){$X_{\i}$};
+  \node[cell] at (3.15,\y){$X_{\j}$};}
+ \fill (.5,0)circle(1.6pt) (4.1,0)circle(1.6pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+设各元件寿命为 $X_1,\ldots,X_6$。同一支路任一元件失效即断开，故第 $i$ 条支路寿命为 $S_i=\min(X_{2i-1},X_{2i})$。三条支路全部失效时系统才失效，故 $T=\max(S_1,S_2,S_3)$。
+\end{minipage}
+\end{figcenter}
+当 $t\ge0$ 时，$P(S_i>t)=\ee^{-\alpha t}\ee^{-\alpha t}=\ee^{-2\alpha t}$。各支路无共用元件且相互独立，所以
+\[
+ \boxed{F_T(t)=\begin{cases}0,&t<0,\\(1-\ee^{-2\alpha t})^3,&t\ge0.\end{cases}}
+\]
+检验 $F_T(0)=0,\ F_T(+\infty)=1$，且 $F_T(t)\le F_{S_i}(t)$，符合并联增加可靠性的直觉。
+\q{5．三角形区域上的密度（20 分）}{归一化、积分限、独立性}
+\begin{figcenter}
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=3.15,>=Stealth]
+ \fill[tealnote!12](0,0)--(1,0)--(1,1)--cycle;
+ \draw[->](-.09,0)--(1.25,0)node[right]{$x$};
+ \draw[->](0,-.1)--(0,1.25)node[above]{$y$};
+ \draw[dashed,ink](0,0)--(1,1)--(1,0);
+ \draw[thick,tealnote,<->](.8,0)--(.8,.8);
+ \draw[thick,key,<->](.32,.32)--(1,.32);
+ \node[above left]at(.65,.65){$y=x$};
+ \node[below]at(1,0){$1$};
+ \node[above]at(1,1){$(1,1)$};
+ \node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.62\linewidth}
+\stp{（1）常数}
+$1=\int_0^1\int_0^x kx\dd y\dd x=k/3$，得 $\boxed{k=3}$。
+\stp{（2）边缘密度}
+固定 $x$ 作竖线，$0<y<x$。固定 $y$ 作横线，$y<x<1$。因此
+\[
+ f_X(x)=\int_0^x 3x\dd y=3x^2,\quad 0<x<1,
+\]
+\[
+ f_Y(y)=\int_y^1 3x\dd x=\tfrac32(1-y^2),\quad 0<y<1.
+\]
+各自区间以外取零。两式单独积分均为 $1$。
+\end{minipage}
+\end{figcenter}
+\stp{（3）判断独立性}
+取事件 $X<1/2$ 与 $Y>1/2$，两者概率分别为 $1/8$ 与 $5/16$，而因 $Y<X$，交事件概率为零。因此 $X$ 与 $Y$ \textbf{不独立}。
+\newpage
+\q{6．用切比雪夫不等式估计区间概率（10 分）}{阶乘积分、方差、对称区间}
+反复分部积分可得 $I_n=\int_0^\infty x^n\ee^{-x}\dd x=nI_{n-1}=n!$，其中 $I_0=1$。因此 $\tfrac12I_2=1$，且
+\[
+ E(X)=\tfrac12 I_3=3,\qquad E(X^2)=\tfrac12 I_4=12,\qquad
+ D(X)=12-3^2=3.
+\]
+区间 $(0,6)$ 的中心恰为均值，半宽为 $3$。由切比雪夫不等式，
+\[
+ P\{0<X<6\}=1-P\{|X-3|\ge3\}
+ \ge1-\frac{D(X)}{3^2}=\boxed{\frac23}.
+\]
+直接积分核对，精确值为 $1-(1+6+6^2/2)\ee^{-6}=1-25\ee^{-6}\approx0.9380$，确实高于下界。
+\q{7．二维正态变量的线性组合（20 分）}{方差记号、协方差、相关系数}
+先按 $N(\mu_X,\mu_Y,\sigma_X^2,\sigma_Y^2,\rho)$ 的约定。记共同方差为 $s^2$，则 $s^2=2$，$\operatorname{Cov}(X,Y)=\rho s^2=s^2/4=1/2$。
+\stp{（1）数学期望}
+\[
+ E(U)=1+2\cdot1=\boxed{3},\qquad
+ E(V)=1-2\cdot1=\boxed{-1}.
+\]
+\stp{（2）方差}
+\[
+ \begin{aligned}
+ D(U)&=D(X)+4D(Y)+4\operatorname{Cov}(X,Y)=6s^2=\boxed{12},\\
+ D(V)&=D(X)+4D(Y)-4\operatorname{Cov}(X,Y)=4s^2=\boxed{8}.
+ \end{aligned}
+\]
+\stp{（3）相关系数}
+协方差展开时两个混合项符号相反，互相抵消，故
+\[
+ \operatorname{Cov}(U,V)=D(X)-4D(Y)=-3s^2=-6,\qquad
+ \rho_{UV}=\frac{-3s^2}{\sqrt{6s^2\cdot4s^2}}=\boxed{-\frac{\sqrt6}4}.
+\]
+用 $U+V=2X$ 验算，$D(U)+D(V)+2\operatorname{Cov}(U,V)=12+8-12=8=4D(X)$；用 $U-V=4Y$ 得 $12+8+12=32=16D(Y)$。
+\tip{记号约定}{原题第 7 题没有解释第三、四个参数。若教材约定它们表示标准差，则 $s=2,\ s^2=4$，此时 $D(U)=24,\ D(V)=16,\ \operatorname{Cov}(U,V)=-12$。期望与相关系数不变。}
+\end{document}

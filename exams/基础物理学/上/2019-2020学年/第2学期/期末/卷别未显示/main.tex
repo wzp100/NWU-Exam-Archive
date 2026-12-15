@@ -1,0 +1,211 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2019--2020 学年第 2 学期期末}{基础物理学（上）\quad 试卷}
+\newcommand{\rotchoice}[7]{%
+\begin{tikzpicture}[x=1.25cm,y=1.25cm,font=\small,>=Stealth]
+ \path[use as bounding box](-1.38,-1.72)rectangle(1.46,1.36);
+ \draw (0,0)circle(1);
+ \draw[->](#6,0)--(1.31,0)node[below]{$x$};
+ \draw[densely dashed](#2:1)--({cos(#2)},0)node[#3,inner sep=2.5pt]{$#4$};
+ \draw[->,thick,ink](0,0)node[#7,inner sep=1pt]{$O$}--(#2:1)node[midway,#5=2pt,inner sep=2pt]{$\vec A$};
+ \draw[thick,->]({#2-18}:1.11)arc[start angle={#2-18},end angle={#2+18},radius=1.11];
+ \node at(#2:1.29){$\omega$};
+ \node at(0,-1.53){（#1）};
+\end{tikzpicture}}
+\begin{document}
+\input{archive.tex}
+\brief{原卷抬头“本科期末考试出题专用纸”\quad 共 100 分\quad 原图未显示开闭卷、印数及考试日期}
+\brief{姓名\blank[1.7cm]\quad 年级\blank[1.5cm]\quad 院系\blank[1.6cm]\quad 专业\blank[1.6cm]\quad 学号\blank[2.1cm]\quad 总分\blank[1.1cm]}
+\parttitle{一、选择题}{每小题 3 分，共 15 小题，45 分}
+\qt{1} 一质点沿 $x$ 轴运动，其速度与时间的关系为 $v=4+t^2\ (\mathrm{m/s})$，当 $t=3\,\mathrm s$ 时，质点位于 $x=9\,\mathrm m$ 处，则质点的运动方程为\pick。
+\two{$x=4t+\dfrac13t^3-12\ (\mathrm m)$}{$x=4t+\dfrac12t^2\ (\mathrm m)$}
+{$x=2t+3\ (\mathrm m)$}{$x=4t+\dfrac13t^3+12\ (\mathrm m)$}
+\qt{2} 对质点系，以下几种说法中正确的是\pick。
+\begin{enumerate}[label=\Alph*.,leftmargin=2.2em,itemsep=0pt]
+ \item 质点系总动量的改变不但与外力有关、也与内力有关；
+ \item 质点系总动能的改变与内力无关；
+ \item 质点系机械能的改变与保守内力无关；
+ \item 质点系总势能的改变与保守内力无关。
+\end{enumerate}
+\qt{3} 力 $\vec F=12t\vec i$（SI）作用在质量 $m=2\,\mathrm{kg}$ 的物体上，使物体由原点从静止开始运动，则它在 $3\,\mathrm s$ 末的动量应为\pick。
+\two{$-54\vec i\,\mathrm{kg\cdot m\cdot s^{-1}}$}{$54\vec i\,\mathrm{kg\cdot m\cdot s^{-1}}$}
+{$-27\vec i\,\mathrm{kg\cdot m\cdot s^{-1}}$}{$27\vec i\,\mathrm{kg\cdot m\cdot s^{-1}}$}
+\qt{4} 以下四种运动形式中，加速度保持不变的运动是\pick。
+\two{单摆运动}{行星的椭圆轨道运动}{匀速率圆周运动}{抛体运动}
+\qt{5} 一人张开双臂手握哑铃坐在转椅上，让转椅转动起来，若此后无外力矩作用，则当此人收回双臂时，人和转椅这一系统的\pick。
+\two{转速加大，转动动能不变}{角动量加大}{转速和转动动能都减小}{角动量保持不变}
+\begin{figcenter}
+\begin{minipage}{.72\linewidth}
+ \qt{6} 如图所示，一质量为 $m$ 的匀质细杆 $AB$，$A$ 端靠在光滑的竖直墙壁上，$B$ 端置于粗糙水平地面上而静止。杆身与竖直方向成 $\theta$ 角，则 $A$ 端对墙壁的压力大小为\pick。
+ \two{$\dfrac14mg\cos\theta$}{$\dfrac12mg\tan\theta$}{$mg\sin\theta$}{不能唯一确定}
+\end{minipage}\hfill
+\begin{minipage}{.24\linewidth}\centering
+\begin{tikzpicture}[x=.92cm,y=.92cm,font=\small,>=Stealth]
+ \draw[thick](0,3.37)--(0,0)--(3.32,0);
+ \draw[ink,double,double distance=2.6pt](.05,2.89)--(2.89,.05);
+ \draw (0,2.91)++(-90:.63)arc(-90:-45:.63);
+ \node at(.39,2.07){$\theta$};
+ \node[right]at(.02,3.1){$A$};
+ \node[right]at(2.84,.2){$B$};
+\end{tikzpicture}
+\end{minipage}
+\end{figcenter}
+\newpage
+\parttitle{一、选择题（续）}{每小题 3 分}
+\qt{7} 质点系的内力可以改变\pick。
+\two{系统的总质量}{系统的总动量}{系统的总动能}{系统的总角动量}
+\qt{8} 在水平光滑的桌面上搁放着一个圆筒，筒底固定着一个轻质弹簧。今有一小球沿水平方向正对着弹簧射入筒内（如图所示），然后又被弹出。圆筒（包括弹簧）、小球系统在这一整个过程中\pick。
+\begin{figcenter}
+ \begin{minipage}{.69\linewidth}
+ \two{动量守恒，动能守恒}{动量不守恒，机械能守恒}{动量不守恒，动能守恒}{动量守恒，机械能守恒}
+ \end{minipage}\hfill
+ \begin{minipage}{.28\linewidth}\centering
+ \begin{tikzpicture}[x=.81cm,y=.87cm,>=Stealth]
+  \fill[pattern=north east lines](-.27,-.13)rectangle(4.88,0);
+  \draw[thick](-.27,0)--(4.88,0);
+  \draw[thick,fill=ink!8](3.4,0)--(0,0)--(0,1.35)--(3.4,1.35)--(3.4,1.2)--(.14,1.2)--(.14,.15)--(3.4,.15)--cycle;
+  \draw[thick,ink] (.14,.675)--(.27,.675)--(.48,1.12)--(.84,.23)--(1.2,1.12)--(1.56,.23)--(1.92,1.12)--(2.28,.23)--(2.46,.675)--(2.56,.675);
+  \draw[very thick](2.56,.19)--(2.56,1.16);
+  \draw(4.23,.675)circle(.28);
+  \draw[->,thick](4.23,.675)--(3.18,.675);
+ \end{tikzpicture}
+ \end{minipage}
+\end{figcenter}
+\qt{9} 一质点从静止出发，绕半径为 $R$ 的圆周做匀变速圆周运动，角加速度为 $\beta$。当该质点走完一周回到出发点时，所经历的时间为\pick。
+\four{$\dfrac{2\pi}{\sqrt\beta}$}{$\sqrt{\dfrac{4\pi}{\beta}}$}{$\sqrt{\dfrac{4\pi R}{\beta}}$}{$\sqrt{\dfrac{2\pi}{\beta}}$}
+\qt{10} 一简谐波沿 $x$ 轴负方向传播，圆频率为 $\omega$，波速为 $u$，设 $t=T/4$ 时刻的波形如图所示，则该波的表达式为\pick。
+\begin{figcenter}
+ \begin{minipage}{.48\linewidth}
+ \begin{enumerate}[label=\Alph*.,leftmargin=2.2em]
+  \item $y=A\cos\omega(t-x/u)$
+  \item $y=A\cos[\omega(t-x/u)+\pi/2]$
+  \item $y=A\cos[\omega(t+x/u)]$
+  \item $y=A\cos[\omega(t+x/u)+\pi]$
+ \end{enumerate}
+ \end{minipage}\hfill
+ \begin{minipage}{.50\linewidth}\centering
+ \begin{tikzpicture}[x=.83cm,y=.96cm,>=Stealth,font=\small]
+  \draw[->](-2.12,0)--(6.46,0)node[right]{$x$};
+  \draw[->](0,-1.4)--(0,1.43)node[above]{$y$};
+  \node[above left]at(0,0){$0$};
+  \draw[dashed](0,1)node[left]{$A$}--(1,1);
+  \draw[dashed](-1,-1)--(0,-1)node[right]{$-A$};
+  \draw[thick,ink]plot[samples=140,domain=-2:6](\x,{sin(90*\x)});
+  \draw[->,thick](3.65,.91)--(2.19,.91)node[midway,above]{$u$};
+ \end{tikzpicture}
+ \end{minipage}
+\end{figcenter}
+\qt{11} 一个质点作简谐运动，振幅为 $A$，在起始时刻质点的位移为 $\dfrac A2$，且向 $x$ 轴正方向运动，代表此简谐运动的旋转矢量为\pick。
+\begin{figcenter}
+ \rotchoice{A}{60}{below}{\tfrac12 A}{left}{0}{below left}\hfill
+ \rotchoice{B}{240}{above}{-\tfrac12 A}{right}{-1}{above right}\hfill
+ \rotchoice{C}{300}{above}{\tfrac12 A}{left}{0}{below left}\hfill
+ \rotchoice{D}{120}{below}{-\tfrac12 A}{right}{-1}{below right}
+\end{figcenter}
+\qt{12} 一定量的理想气体，其内能 $U$ 随体积 $V$ 的变化关系为一直线（其延长线过原点），\\则此过程是\pick。
+\four{等温过程}{等体过程}{等压过程}{绝热过程}
+
+\newpage
+\parttitle{一、选择题（续）}{每小题 3 分}
+\qt{13} 一平面简谐波在弹性媒质中传播，在媒质质元从最大位移处回到平衡位置的过程中\pick。
+\begin{enumerate}[label=\Alph*.,leftmargin=2.2em]
+ \item 它的势能转化为动能；
+ \item 它的动能转化为势能；
+ \item 它把自己的能量传给相邻的一段媒质质元，其能量逐渐减小；
+ \item 它从相邻的一段媒质质元获得能量，其能量逐渐增加。
+\end{enumerate}
+\qt{14} 某种刚性双原子分子的理想气体处于温度为 $T$ 的平衡态下，该分子的平均总能量为\pick。
+\four{$\dfrac32KT$}{$\dfrac52KT$}{$\dfrac32RT$}{$\dfrac52RT$}
+\qt{15} 狭义相对论反映了\pick。
+\begin{enumerate}[label=\Alph*.,leftmargin=2.2em]
+ \item 微观粒子的运动规律
+ \item 电磁场的变化规律
+ \item 引力场的时空结构
+ \item 高速运动物体的运动规律
+\end{enumerate}
+\parttitle{二、判断题}{每小题 1 分，共 5 小题，5 分}
+\qt{1} 作定常流动的理想流体，在同一流管内，横截面大的地方流速大。\hfill\pick
+\qt{2} 两个同频率相互垂直简谐运动的合振动一定不是简谐运动。\hfill\pick
+\qt{3} 刚体角动量守恒的充分必要条件是刚体不受外力矩的作用。\hfill\pick
+\qt{4} 最概然速率 $v_p$ 是气体分子可能具有的最大速率。\hfill\pick
+\qt{5} 热量能从高温物体传到低温物体，但不能从低温物体传到高温物体。\hfill\pick
+\parttitle{三、证明题}{10 分}
+\qt{1} 一个质量为 $m$ 的质点在 $O$-$xy$ 平面上运动，其位置矢量随时间的关系为
+\[
+ \vec r=a\cos\omega t\,\vec i+b\sin\omega t\,\vec j,
+\]
+其中 $a,b$ 和 $\omega$ 都是常量。从质点运动和角动量定理两个方面证明此质点对坐标原点 $O$ 的角动量是守恒的。
+\writing
+\newpage
+\parttitle{四、计算题}{每小题 10 分，共 4 小题，40 分}
+\qt{1} 如图所示，两小球 $A$、$B$ 质量相等，均为 $m$，开始用外力使劲度系数为 $k$ 的弹簧压缩某一距离 $x$，然后释放，将小球 $A$ 弹射出去，并与静止的小球 $B$ 发生完全弹性碰撞，碰后 $B$ 沿半径为 $R$ 的圆轨道上升达到 $P$ 点恰与圆环脱离，已知 $OP$ 与竖直线成 $\theta=60^\circ$。忽略一切摩擦，试求弹簧被压缩的距离 $x$ 等于多少？
+\begin{figcenter}
+ \begin{tikzpicture}[x=1.32cm,y=1.32cm,>=Stealth,font=\small]
+  \fill[pattern=north east lines](-.15,0)rectangle(0,.65);
+  \draw[thick](0,.65)--(0,0)--(6,0)arc(-90:90:1.45);
+  \draw[thick,ink](0,.16)--(.25,.16)
+   \foreach \q in {0,...,5}{--({.34+.32*\q},.29)--({.50+.32*\q},.03)}
+   --(2.23,.16)--(2.48,.16);
+  \draw[dashed](6,0)--(6,2.9);
+  \coordinate(O)at(6,1.45);
+  \coordinate(P)at($(O)+(30:1.29)$);
+  \draw (O)node[left]{$O$}--(P);
+  \draw (O)++(90:.49)arc(90:30:.49);
+  \node at($(O)+(60:.85)$){$60^\circ$};
+  \draw[fill=ink!12,thick](2.64,.16)circle(.16)node[above=6pt]{$A$};
+  \draw[fill=ink!12,thick](6,.16)circle(.16)node[below=7pt]{$B$};
+  \draw[fill=ink!12,thick](P)circle(.16)node[right=7pt]{$P$};
+  \draw (2.64,0)--(2.64,-.59) (4.12,0)--(4.12,-.59);
+  \draw[<->](2.64,-.38)--(4.12,-.38)node[midway,fill=white]{$x$};
+ \end{tikzpicture}
+\end{figcenter}
+\writing
+\qt{2} 如图所示，一根长为 $l$，质量为 $m$ 的匀质细杆，可绕水平光滑轴在竖直平面内转动，最初棒静止在水平位置，求它下摆到 $\theta$ 角时的角速度和角加速度。
+\begin{figcenter}
+ \begin{tikzpicture}[font=\small]
+  \draw[thick,dashed](0,-.16)rectangle(6.2,.16);
+  \node[above]at(3.2,.16){$l,\quad m$};
+  \draw[rotate=-28,thick,ink,fill=ink!5](0,-.16)rectangle(6.2,.16);
+  \fill(0,0)circle(2pt)node[below left]{$O$};
+  \draw(2,0)arc(0:-28:2);
+  \node at(-14:2.39){$\theta$};
+ \end{tikzpicture}
+\end{figcenter}
+\writing
+\newpage
+\parttitle{四、计算题（续）}{每小题 10 分}
+\qt{3} 如果在固定端 $x=0$ 处反射（存在半波损失）的反射波方程是
+\[
+ y_2=A\cos 2\pi(\nu t-x/\lambda),
+\]
+设反射波无能量损失，试求
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 入射波的方程式 $y_1$；
+ \item 形成的驻波表达式 $y$；
+ \item 波腹的位置。
+\end{enumerate}
+\writing
+\qt{4} 如图所示，$ABCDA$ 为 $1\,\mathrm{mol}$ 单原子分子理想气体的循环过程。试求
+\begin{figcenter}
+ \begin{minipage}{.59\linewidth}
+ \begin{enumerate}[label=（\arabic*）,leftmargin=2.8em,itemsep=7pt]
+  \item 气体循环一次，在吸热过程中从外界吸收的热量；
+  \item 气体循环一次对外界做的功；
+  \item 此循环的效率。
+ \end{enumerate}
+ \end{minipage}\hfill
+ \begin{minipage}{.39\linewidth}\centering
+ \begin{tikzpicture}[x=1.45cm,y=1.55cm,font=\small,>=Stealth]
+  \draw[->](0,0)--(0,2.47)node[right]{$p/(1\times10^5\,\mathrm{Pa})$};
+  \draw[->](0,0)--(3.58,0)node[below=8pt,left,yshift=-16pt]{$V/(10^{-3}\,\mathrm{m^3})$};
+  \foreach \p in {1,2} \draw[dashed](0,\p)node[left]{$\p$}--(2,\p);
+  \foreach \v in {2,3} \draw[dashed](\v,0)node[below]{$\v$}--(\v,1);
+  \draw[thick,ink](2,1)node[below left]{$A$}--(2,2)node[above]{$B$}
+    --(3,2)node[above]{$C$}--(3,1)node[below right]{$D$}--cycle;
+ \end{tikzpicture}
+ \end{minipage}
+\end{figcenter}
+\writing
+\end{document}

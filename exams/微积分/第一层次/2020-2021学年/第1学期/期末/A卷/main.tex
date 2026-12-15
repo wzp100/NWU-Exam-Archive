@@ -1,0 +1,58 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-layout.tex}
+\examheader{2020--2021 学年第 1 学期期末}{微积分（第一层次）\quad A 卷}
+\begin{document}
+\input{archive.tex}
+\brief{闭卷\quad 印数 2200\quad 考试日期 2021 年 1 月 6 日}
+\textbf{答题说明}\quad 请将答案全部填写在答题卡相应位置，计算题写出必要的步骤。
+\parttitle{一、单项选择题}{每题 4 分，共 20 分}
+\qt{1} 设数列 $\{x_n\},\{y_n\}$ 满足 $\lim\limits_{n\to\infty}(x_ny_n)=0$，则下列说法中正确的是\pick。
+\two{若 $\{x_n\}$ 发散，则 $\{y_n\}$ 必发散}
+{若 $\{x_n\}$ 无界，则 $\{y_n\}$ 必有界}
+{若 $\{x_n\}$ 有界，则 $\{y_n\}$ 必为无穷小}
+{若 $\{1/x_n\}$ 为无穷小，则 $\{y_n\}$ 必为无穷小}
+\qt{2} 函数 $f(x)=\dfrac{x-x^3}{\sin\pi x}$ 的可去间断点的个数为\pick。
+\four{$1$ 个}{$2$ 个}{$3$ 个}{无穷多个}
+\qt{3} 设 $f(x)=\begin{cases}x^3,&x\le1,\\2x^2,&x>1,\end{cases}$ 则 $f(x)$ 在 $x=1$ 处\pick。
+\two{左、右导数都存在}{左导数不存在，右导数存在}
+{左导数存在，右导数不存在}{左、右导数都不存在}
+\qt{4} 设 $f(x)$ 连续，则 $\displaystyle\frac{\dd}{\dd x}\int_0^x tf(x^2-t^2)\dd t=$\pick。
+\four{$\frac12 f(x^2)$}{$xf(x^2)$}{$2xf(x^2)$}{$-2xf(x^2)$}
+\qt{5} 设 $f(x)$ 处处可导，则\pick。
+\begin{enumerate}[label=\Alph*.,leftmargin=2.4em]
+\item 当 $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$，必有 $\displaystyle\lim_{x\to+\infty}f'(x)=+\infty$
+\item 当 $\displaystyle\lim_{x\to+\infty}f'(x)=+\infty$，必有 $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$
+\item 当 $\displaystyle\lim_{x\to-\infty}f(x)=-\infty$，必有 $\displaystyle\lim_{x\to-\infty}f'(x)=-\infty$
+\item 当 $\displaystyle\lim_{x\to-\infty}f'(x)=-\infty$，必有 $\displaystyle\lim_{x\to-\infty}f(x)=-\infty$
+\end{enumerate}
+\newpage
+\parttitle{二、填空题}{每题 4 分，共 20 分}
+\qt{6} 设函数 $y=y(x)$ 由方程 $\tan y=x+y$ 所确定，则 $\dd y=$\blank[4cm]。
+\qt{7} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+k}=$\blank。
+\qt{8} $\displaystyle\int_0^1\frac{x}{(2-x^2)\sqrt{1-x^2}}\dd x=$\blank。
+\qt{9} 曲线 $y=(x-5)x^{2/3}$ 的拐点坐标为\blank[4cm]。
+\qt{10} 曲线 $y=\dfrac{(1+x)^{3/2}}{\sqrt x}$ 的斜渐近线方程为\blank[4cm]。
+\parttitle{三、计算与证明题}{每小题 10 分，共 60 分}
+\qt{11} 求极限 $\displaystyle\lim_{x\to\infty}\left(\sin\frac2x+\cos\frac1x\right)^x$。
+\writing
+\qt{12} 计算曲线 $\begin{cases}x=t^2+7,\\y=t^2+4t+1\end{cases}$ 上对应于 $t=1$ 的点处的曲率半径。
+\writing
+\newpage
+\parttitle{三、计算与证明题（续）}{每小题 10 分}
+\qt{13} 求心形线 $r=4(1+\cos\theta)$ 和直线 $\theta=0,\theta=\dfrac{\pi}{2}$ 围成图形绕极轴旋转所成旋转体的体积。
+\writing
+\qt{14} 证明方程 $4\arctan x-x+\dfrac{4\pi}{3}-\sqrt3=0$ 恰有两个实根。
+\writing
+\newpage
+\parttitle{三、计算与证明题（续）}{每小题 10 分}
+\qt{15} 证明当 $0<x<\dfrac{\pi}{2}$ 时，有 $x<\tan x<\dfrac{x}{\cos^2 x}$。
+\writing
+\qt{16} 设 $f(x)$ 在 $[a,b]$ 上二阶导数连续且 $|f''(x)|\le M$，$f(a)=f(b)=0$，证明下列结论。
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em]
+\item $\displaystyle\int_a^b f(x)\dd x=\frac12\int_a^b(x-a)(x-b)f''(x)\dd x$；
+\item $\displaystyle\left|\int_a^b f(x)\dd x\right|\le\frac M{12}(b-a)^3$。
+\end{enumerate}
+\writing
+\end{document}

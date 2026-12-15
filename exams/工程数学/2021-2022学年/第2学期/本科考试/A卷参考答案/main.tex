@@ -1,0 +1,176 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-layout.tex}
+\examheader{2021--2022 学年第 2 学期本科考试}{工程数学\quad A 卷参考答案}
+\begin{document}
+\input{archive.tex}
+\brief{以左右两栏的印刷题干为准，原图已有的作答痕迹未作为评分依据。}
+\parttitle{一、选择题}{答案速查}
+\answers{1&2&3&4&5}{A&C&A&B&B}
+\q{1．A\quad 同一行取元}{排列、行列式定义}
+行列式的每个展开项都从每行、每列各取一个元素。$a_{11}$ 和 $a_{12}$ 同在第一行，不能同时出现，故有 $0$ 项。二阶展开 $a_{11}a_{22}-a_{12}a_{21}$ 就可看出这一限制。
+\q{2．C\quad 乘积的行列式}{乘法公式、反例}
+由 $|AB|=|A||B|=|B||A|=|BA|$ 得 C。取二阶 $A=B=E$，则 $|A+B|=4\ne2$。取
+\[
+ A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+ B=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ AB=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+ BA=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+此时 $AB\ne BA$，且 $|A|^2=0,\ |B|^2=1$，另外两项也不恒成立。
+\q{3．A\quad 秩与子式}{非零子式、行变换}
+按秩的定义，至少有一个 $r$ 阶子式非零，所有高于 $r$ 阶的子式为零。低阶子式不必全为零，例如在 $3\times4$ 矩阵左上角嵌入 $I_2$，其余置零，秩为 $2$，仍有非零一阶子式。$r<m$ 排除满秩。仅用行变换一般不能得到 C 中的标准形，例如
+\[
+ \begin{pmatrix}0&1&0\\0&0&0\end{pmatrix}
+\]
+的第一列无论如何作行变换仍为零。若考虑零矩阵，采用零阶子式为 $1$ 的约定。
+\q{4．B\quad 概率分布的条件}{非负性、归一化}
+A 的和为 $77/60>1$，B 的和为 $(4+2+1+1)/8=1$ 且各项非负。C 虽然和为 $1$，却有负数；D 的和为 $15/16$。故只有 B 合格。
+\q{5．B\quad 密度与分布函数}{区间概率、积分}
+由 $F(t)=P(X\le t)=\int_{-\infty}^t f(x)\dd x$ 得
+\[
+ P(a<X\le b)=F(b)-F(a)=\int_a^b f(x)\dd x .
+\]
+用 $[0,1]$ 上的均匀分布检验，$0<a<b<1$ 时结果应为 $b-a$，与 B 一致。
+\newpage
+\parttitle{二、填空题}{答案速查}
+\answers{6&7&8&9&10}{$n-R(S)$&$1$ 或 $-1$&$0.1$&$3,\ 16$&$1/4$}
+\q{6．解空间的秩}{秩与零度定理}
+齐次方程组的基础解系有 $n-R(A)$ 个向量，故 $R(S)=n-R(A)$，即 $\boxed{R(A)=n-R(S)}$。取零矩阵时，解集为整个 $n$ 维空间，公式给出 $R(A)=0$。
+\q{7．对称正交矩阵的特征值}{对称性、正交性}
+$A^T=A$ 且 $A^TA=E$，从而 $A^2=E$。若 $Av=\lambda v,\ v\ne0$，则 $v=A^2v=\lambda^2v$，所以每个特征值属于 $\boxed{\{1,-1\}}$。$E$ 和 $-E$ 各自只有一个不同的特征值，两种取值无需同时出现。
+\q{8．两个事件同时发生}{对立事件、容斥公式}
+$P(A\cup B)=1-P(\bar A\bar B)=0.7$，故 $P(AB)=0.8-0.7=\boxed{0.1}$。检验只发生一个事件的概率为 $0.7-0.1=0.6$，三类概率之和为 $0.3+0.6+0.1=1$。
+\q{9．正态变量的线性变换}{均值、方差}
+按 $N(\mu,\sigma^2)$ 记号，$E(Y)=2+1=3$，$D(Y)=2^2\cdot4=16$。所以 $Y\sim\boxed{N(3,16)}$。若定义 $U=(X-1)/2$，则 $Y=3+4U$，标准差为 $4$。
+\tip{记号}{第 14 题明确用 $3^2$ 和 $4^2$ 书写正态分布的第二个参数，故本题优先作方差解。若教材明确用标准差作第二参数，则 $X$ 的标准差为 $4$，$Y$ 的标准差为 $8$，采用该记号时写 $N(3,8)$。}
+\q{10．离开均值两个标准差}{切比雪夫不等式}
+对 $\sigma>0$，有 $P(|X-\mu|\ge2\sigma)\le\sigma^2/(2\sigma)^2=\boxed{1/4}$。例如以概率 $1/8,3/4,1/8$ 分别取 $\mu-2\sigma,\mu,\mu+2\sigma$ 的分布正好达到上界。若 $\sigma=0$，阈值为零，该不等式的正阈值条件不成立。
+\parttitle{三、计算题}{}
+\q{11．由特征向量补齐矩阵}{特征方程、零空间}
+由 $A\xi=(-1,a+2,b+1)^T=\lambda(1,1,-1)^T$，得
+$\boxed{\lambda=-1,\ a=-3,\ b=0}$。此时
+\[
+ A+E=\begin{pmatrix}3&-1&2\\5&-2&3\\-1&0&-1\end{pmatrix}.
+\]
+由第三行得 $x_3=-x_1$，首行给出 $x_2=x_1$，第二行也成立。全部特征向量为 $\boxed{c(1,1,-1)^T,\ c\ne0}$。排除零向量，代回原矩阵即得其相反向量。
+\newpage
+\parttitle{三、计算题（续）}{}
+\q{12．实对称矩阵的对角化}{秩一矩阵、特征值平移}
+取 $v=(1,-1,-1)^T$，有 $A=(a+1)E-vv^T$。由 $v^Tv=3$ 知 $Av=(a-2)v$。对所有 $v^Tu=0$ 的向量均有 $Au=(a+1)u$。取 $u_1=(1,1,0)^T,u_2=(1,0,1)^T$，则
+\[
+ P=(u_1,u_2,v)=\begin{pmatrix}1&1&1\\1&0&-1\\0&1&-1\end{pmatrix},\qquad
+ \boxed{P^{-1}AP=\operatorname{diag}(a+1,a+1,a-2)}.
+\]
+$|P|=3$ 保证可逆。$A-E$ 的三个特征值分别为 $a,a,a-3$，故 $\boxed{|A-E|=a^2(a-3)}$。验算在 $a=0$ 和 $a=3$ 时上述特征向量中都存在 $A-E$ 的非零核向量。
+\q{13．矩形上的联合密度}{二重积分、边缘分布、斜线截域}
+\stp{（1）常数}在矩形内 $6-x-y>0$。先对 $y$ 积分，
+\[
+ 1=k\int_0^2\int_2^4(6-x-y)\dd y\dd x
+ =k\int_0^2(6-2x)\dd x=8k,\qquad\boxed{k=1/8}.
+\]
+\stp{（2）两个上界}截取左下方的单位正方形，
+\[
+ P(X<1,Y<3)=\frac18\int_0^1\int_2^3(6-x-y)\dd y\dd x
+ =\frac18\int_0^1(7/2-x)\dd x=\boxed{\frac38}.
+\]
+\stp{（3）一个上界}边缘密度为 $f_X(x)=(3-x)/4$（$0<x<2$），其余为零。因此
+\[
+ P(X<1.5)=\left[\frac{3x}4-\frac{x^2}8\right]_0^{3/2}
+ =\frac98-\frac9{32}=\boxed{\frac{27}{32}}.
+\]
+\stp{（4）两变量之和}
+\begin{figcenter}
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[x=1.62cm,y=1.03cm,>=Stealth]
+ \draw[->](-.2,0)--(2.63,0)node[below]{$x$};
+ \draw[->](0,-.10)--(0,4.5)node[above]{$y$};
+ \draw[ink,dashed](0,2)--(2,2)--(2,0);
+ \fill[tealnote!12](0,2)--(2,2)--(0,4)--cycle;
+ \draw[ink,dashed](0,4)--(2,4)--(2,2);
+ \draw[ink,thick](0,4)--(2,2)node[pos=.46,above right,sloped]{$x+y=4$};
+ \draw[tealnote,<->,thick](.6,2)--(.6,3.4);
+ \foreach \i in {2,4}{\node[left]at(0,\i){$\i$};}
+ \foreach \i in {0,2}{\node[below]at(\i,0){$\i$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.6\linewidth}
+横坐标表示 $x$，底边是 $y=2$。固定 $0<x<2$，积分从 $y=2$ 到直线 $y=4-x$，
+\[
+ \begin{aligned}
+ P(X+Y\le4)&=\frac18\int_0^2\int_2^{4-x}(6-x-y)\dd y\dd x\\
+ &=\frac18\int_0^2(6-4x+x^2/2)\dd x=\boxed{\frac23}.
+ \end{aligned}
+\]
+另令 $u=x+y-2$，则 $0<u<2$，$0<x<u$，概率也等于 $\int_0^2 u(4-u)\dd u/8=2/3$。
+\end{minipage}
+\end{figcenter}
+
+\newpage
+\parttitle{三、计算题（续）}{}
+\q{14．不相关能否推出独立}{协方差、边缘正态、反例}
+\stp{（1）}按第 9 题所用参数约定，$D(X)=9,\ D(Y)=16$，$\operatorname{Cov}(X,Y)=-3\cdot4/2=-6$。因而
+\[
+ E(Z)=\boxed{\tfrac13},\qquad D(Z)=\frac99+\frac{16}4+2\cdot\frac13\cdot\frac12(-6)=\boxed3.
+\]
+\stp{（2）}$\operatorname{Cov}(X,Z)=9/3-6/2=0$，故 $\boxed{\rho_{XZ}=0}$。仅凭题给的两个边缘正态分布和相关系数，\textbf{不能确定是否独立}。以下两个模型都满足题设。
+\stp{独立的例子}取相互独立的标准正态变量 $U,V$，令 $X=1+3U$，$Y=-2U+2\sqrt3 V$。则 $D(Y)=4+12=16$，$\operatorname{Cov}(X,Y)=-6$。此时 $Z=1/3+\sqrt3 V$ 与 $X$ 独立。若补充 $(X,Y)$ 联合正态，线性变换后仍联合正态，零相关即可推出独立。
+\stp{不独立的例子}令随机符号 $S$ 与标准正态变量 $U$ 独立，以 $1/4,3/4$ 的概率取 $1,-1$。取 $X=1+3U,\ Y=4SU$。由正态分布对称性，$SU$ 仍为标准正态，且 $\operatorname{Cov}(X,Y)=12E(S)E(U^2)=-6$。但
+\[
+ |Z-1/3|=|1+2S|\,|U|\le3|U|=|X-1|.
+\]
+事件 $|X-1|\le3$ 和 $|Z-1/3|>3$ 都有正概率，却不可能同时发生，故此例中 $X,Z$ 不独立。
+\parttitle{四、应用题}{}
+\q{15．用正交变换化为标准型}{迹、行列式、单位正交基}
+\stp{（1）}二次型的实对称矩阵为 $A=\begin{pmatrix}a&0&b\\0&2&0\\b&0&-2\end{pmatrix}$。由特征值之和得 $\operatorname{tr}A=a=1$，由积得 $2(-2a-b^2)=-12$。结合 $b>0$ 得 $\boxed{a=1,\ b=2}$。
+\stp{（2）}第二坐标轴对应特征值 $2$。另两维的特征方程为 $(1-\lambda)(-2-\lambda)-4=(\lambda-2)(\lambda+3)=0$，可取方向 $(2,0,1)^T,(-1,0,2)^T$。用 $x=Qy$，
+\[
+ Q=\begin{pmatrix}
+ 2/\sqrt5&0&-1/\sqrt5\\0&1&0\\1/\sqrt5&0&2/\sqrt5
+ \end{pmatrix},\qquad
+ Q^TAQ=\operatorname{diag}(2,2,-3).
+\]
+三列两两正交且均为单位向量，故 $\boxed{f=2y_1^2+2y_2^2-3y_3^2}$。验算 $2+2-3=1,\ 2\cdot2\cdot(-3)=-12$。
+\newpage
+\parttitle{四、应用题（续）}{第 16 题}
+\q{16．从考试结果反推学习情况}{条件概率、全概率公式、贝叶斯公式}
+设 $H$ 表示努力学习，$B$ 表示考试及格。原题给出
+\[
+ P(H)=0.8,\qquad P(B\mid H)=0.9,\qquad P(\bar B\mid\bar H)=0.9 .
+\]
+因此 $P(\bar H)=0.2$，$P(\bar B\mid H)=P(B\mid\bar H)=0.1$。
+\begin{figcenter}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ branch/.style={->,thick,draw=ink},edgevalue/.style={fill=white,inner sep=2pt,text=key},
+ result/.style={draw=ink!45,fill=ink!4,rounded corners,minimum width=4cm,minimum height=.75cm}]
+ \node (s)at(0,0){全体学生};
+ \node (h)at(4,1.25){努力 $H$};
+ \node (l)at(4,-1.25){不努力 $\bar H$};
+ \node[result] (a)at(10,1.92){及格\quad $P(HB)=0.72$};
+ \node[result,fill=tealnote!9] (b)at(10,.64){不及格\quad $P(H\bar B)=0.08$};
+ \node[result,fill=tealnote!9] (c)at(10,-.64){及格\quad $P(\bar H B)=0.02$};
+ \node[result] (d)at(10,-1.92){不及格\quad $P(\bar H\bar B)=0.18$};
+ \foreach \a/\b/\v in {s/h/0.8,s/l/0.2,h/a/0.9,h/b/0.1,l/c/0.1,l/d/0.9}
+  \draw[branch] (\a.east)--node[edgevalue]{$\v$}(\b.west);
+\end{tikzpicture}
+\end{figcenter}
+\stp{（1）已知及格，求不努力学习的概率}
+及格来自图中第一条和第三条路径，
+\[
+ P(B)=P(H)P(B\mid H)+P(\bar H)P(B\mid\bar H)
+ =0.8\cdot0.9+0.2\cdot0.1=0.74.
+\]
+其中不努力而及格的联合概率为 $0.02$，故
+\[
+ P(\bar H\mid B)=\frac{P(\bar H B)}{P(B)}
+ =\frac{0.02}{0.74}=\boxed{\frac1{37}}\approx2.70\%.
+\]
+\stp{（2）已知不及格，求努力学习的概率}
+不及格的概率为 $P(\bar B)=0.08+0.18=0.26$。其中努力而不及格的联合概率为 $0.08$，所以
+\[
+ P(H\mid\bar B)=\frac{P(H\bar B)}{P(\bar B)}
+ =\frac{0.08}{0.26}=\boxed{\frac4{13}}\approx30.77\%.
+\]
+\tip{频数核对}{按题设比例设想 100 人，其中努力的 80 人里有 72 人及格，不努力的 20 人里有 2 人及格。74 名及格者中有 2 人不努力，26 名不及格者中有 8 人努力，两问的分母和分子均与上式相符。}
+\end{document}

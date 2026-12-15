@@ -59,8 +59,13 @@ def direct(folder):
     return GE + '/raw/main/' + pdf(folder).as_posix()
 
 
+def variant_label(variant):
+    """字母卷别补单位，缺失说明按原文显示。"""
+    return f'{variant} 卷' if re.fullmatch('[A-Z]', variant) else f'（{variant}）'
+
+
 def heading(row):
-    return f"{row['year']} 学年 第{row['term']}学期 {row['exam']} {row['variant']} 卷"
+    return f"{row['year']} 学年 第{row['term']}学期 {row['exam']} {variant_label(row['variant'])}"
 
 
 def title(row, kind, folder):
@@ -118,11 +123,11 @@ def table(rows):
                 continue
             d = Path(r[k])
             links.append(f"[阅读]({SITE}#{r['id']}/{k}) · [PDF]({pdf(d).as_posix()}) · [源码]({r[k]}/main.tex)")
-        lines.append(f"| {r['course']} | {r['year']} · 第{r['term']}学期 | {r['exam']} {r['variant']} 卷 | "
+        lines.append(f"| {r['course']} | {r['year']} · 第{r['term']}学期 | {r['exam']} {variant_label(r['variant'])} | "
                      f"{r['dept']} | {r['author']} | {r['date']} | {' | '.join(links)} |")
     lines += ['', '### 各卷考点与原件说明', '']
     for r in rows:
-        lines.append(f"- **{r['course']} {r['year']} {r['variant']} 卷**　{r['topics']}。{r['note']}")
+        lines.append(f"- **{r['course']} {r['year']} {variant_label(r['variant'])}**　{r['topics']}。{r['note']}")
     return '\n'.join(lines)
 
 
