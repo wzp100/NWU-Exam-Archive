@@ -23,6 +23,11 @@ __pycache__/
 /tmp/pdfs/catalog/
 /tmp/pages/
 
+# 本地导入素材、群精华索引与客户端调试材料，禁止提交
+/incoming/
+/qq_essence_*
+/tools/qqnt/
+
 # OS / editor
 .DS_Store
 Thumbs.db
