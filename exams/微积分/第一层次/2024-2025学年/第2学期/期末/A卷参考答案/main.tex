@@ -1,0 +1,147 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\oiint}{\mathop{\ooalign{\hfil$\displaystyle\iint$\hfil\cr\hfil$\bigcirc$\hfil\cr}}\nolimits}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{1&2&3&4&5}{C&C&A&A&B}
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+6 & $\ME^{-x}(a\cos x+b\sin x)$ &7& $\dfrac{x-1}2=\dfrac{y+2}{-1}=\dfrac{z-1}{-2}$\\[4pt]
+8 & $\sqrt2/8$&9& $-1/8$\\
+10& $\dfrac{3z^2\ME^{z^3}+1}{\ME^{z^3}+z}$&&\\\bottomrule
+\end{tabular}
+\end{center}
+\Q{一、单项选择题}{}
+\MAns{1}{方向向量} 两方向向量正交，故 $(2,-2,-1)\cdot(c,5,-2)=2c-10+2=0$，解得 $c=4$。
+\MAns{2}{积分估计} 注意分母为 $a$。圆盘半径为 $|a|$，由 $|x|+|y|\le\sqrt2|a|$，
+\[
+ \left|\frac1a\iint_D f\MD\sigma\right|\le\pi|a|\left(\sqrt2|a|+|b|\right)\to0 .
+\]
+\MAns{3}{分离黎曼和} 对每个 $n$ 可将双重和写成
+\[
+ \left[\frac1n\sum_{i=1}^n\frac1{1+i/n}\right]
+ \left[\frac1n\sum_{j=1}^n\frac1{1+(j/n)^2}\right]
+ \longrightarrow\int_0^1\frac{\MD u}{1+u}\int_0^1\frac{\MD v}{1+v^2}
+ =\frac{\pi\ln2}4.
+\]
+\MAns{4}{狄利克雷收敛定理} 函数分段光滑，周期延拓后 $f(\pi^-)=\pi^2+1$，$f(\pi^+)=f(-\pi^+)=\pi^2-1$，取均值为 $\pi^2$。
+\MAns{5}{线性叠加} 设微分算子为 $L$，则 $L[\sum C_i y_i]=\sum C_iL[y_i]=0$。题设没有保证三个解线性无关，例如三者相同就无法张成三维解空间。
+\Q{二、填空题}{}
+\MAns{6}{待定系数法} $-1+\mathrm i$ 不是特征方程 $r^2+1=0$ 的根，不必乘 $x$。代入所设式，比较系数得 $a-2b=1,\ 2a+b=0$，即 $a=1/5,\ b=-2/5$，可作检验。
+\MAns{7}{交线切向量} 对 $x$ 求导，在给定点有 $2yy'=2/\sqrt x,\ 2zz'=-2x$，故 $(1,y',z')=(1,-1/2,-1)$，取其二倍即得表中方向。
+\newpage
+\MAns{8}{梯度模长} 在 $(2,2)$ 处分子为零，故梯度简化为 $(1,-1)/8$。其模长即最大变化率，沿 $(1,-1)/\sqrt2$ 取得。
+\MAns{9}{交换积分次序} 记 $a=\sqrt{\pi/6}$。先倒置内层上下限，再按三角形区域换序：
+\[
+ I=-\int_0^a\frac{\cos(y^2)}{y}\MD y\int_0^y x\MD x
+ =-\frac12\int_0^ay\cos(y^2)\MD y
+ =-\frac14\sin(a^2)=-\frac18.
+\]
+尽管内层函数在 $y=0$ 有奇性，绝对值积分不超过 $\frac12\int_0^a y\MD y$，所以换序有效。原积分非正，也与结果相符。
+\MAns{10}{复合函数} $z>0$ 时直接代入得 $u=\ln(\ME^{z^3}+z)$，求导得速查表结果。按链式法则，分子第二项为 $\ME^y/z=1$。
+\Q{三、计算与证明题}{}
+\MAns{11}{投影平面} 原线上取 $P=(0,2,1)$，方向 $d=(1,-1,1)$，投影面法向量 $n=(1,1,-2)$。经过原直线且包含投影方向 $n$ 的平面法向量为 $d\times n=(1,3,2)$，方程 $x+3y+2z=8$。所求为两平面的交线
+\[
+ \boxed{\begin{cases}x+3y+2z-8=0,\\x+y-2z+5=0.\end{cases}}
+\]
+验算：$L$ 与 $\Pi$ 的交点 $(5/2,-1/2,7/2)$ 满足两式，投影方向 $d-(d\cdot n)n/6=(4,-2,1)/3$ 与两个法向量均正交。
+\MAns{12}{固定和再取极值} $D$ 可写作 $x,y\ge0,\ 0\le s=x+y\le k$。固定 $s$ 后，$0\le xy\le s^2/4$，分别在坐标轴和 $x=y=s/2$ 时取等号。因此一条截线上的两个极值是 $0$ 与
+\[
+ h(s)=\frac{s^4}{16}(4-s),\qquad
+ h'(s)=\frac{s^3}{16}(16-5s).
+\]
+$h$ 先增后减，在 $s=16/5$ 处达峰值 $M=(8/5)^4(4/5)$，在 $s=4$ 处变号，故
+\[
+ \begin{array}{c|ccc}
+ k&0\le k\le16/5&16/5<k\le4&k>4\\\hline
+ \min f&0&0&h(k)\\
+ \max f&h(k)&M&M
+ \end{array}
+\]
+$k=0$ 时按退化区域仅含原点处理。$k=16/5,4$ 两侧结果相接。亦可由内点方程 $8-3x-2y=8-2x-3y=0$ 复核正内点为 $(8/5,8/5)$。
+\MAns{13}{一次共振} 特征多项式为 $(r-1)(r+3)$。令 $y=\ME^x v$，原方程化为 $v''+4v'=-2x+1$。代入 $v_p=ax^2+bx$ 得 $8a=-2,\ 2a+4b=1$。故
+\[
+ \boxed{y=C_1\ME^{-3x}+C_2\ME^x+x\ME^x\left(-\frac x4+\frac38\right)}.
+\]
+核查 $v_p''+4v_p'=-1/2+4(-x/2+3/8)=1-2x$。
+\newpage
+\MAns{14}{关于坐标面对称与球坐标} 取 $R>0$。积分域关于 $x=0$ 和 $y=0$ 对称，前两项分别对 $x$、$y$ 是奇函数，积分均为零。以正 $z$ 轴为极轴，设极角为 $\varphi$，锥内有 $0\le\varphi\le\pi/4$。由 $z=\rho\cos\varphi$ 得
+\[
+ \begin{aligned}
+ I&=2\pi\int_0^R\rho^{2027}\MD\rho\int_0^{\pi/4}
+   \cos^{2025}\varphi\sin\varphi\MD\varphi\\
+ &=\boxed{\frac{2\pi R^{2028}}{2028\cdot2026}
+ \left(1-2^{-1013}\right)} .
+ \end{aligned}
+\]
+水平截面半径为 $\min(z,\sqrt{R^2-z^2})$，以 $a=R/\sqrt2$ 为分点另算：
+\[
+ \pi\int_0^a z^{2027}\MD z+\pi\int_a^R(R^2-z^2)z^{2025}\MD z
+ =\pi R^{2028}\left(\frac1{2026}-\frac1{2028}\right)(1-2^{-1013}),
+\]
+与球坐标结果相同。
+\MAns{15}{直接计算外向通量} 设 $q=x^2+y^2+z^2$，对应向量场为 $\boldsymbol F=(x^2/q,y^2/q,z)$。在顶面与底面，向外单位法向量分别为 $(0,0,1)$ 与 $(0,0,-1)$，因此 $\boldsymbol F\cdot\boldsymbol n$ 均为 $R$，两面合计 $2\pi R^3$。
+\par 侧面上 $\boldsymbol n=(x/R,y/R,0)$，故
+\[
+ \boldsymbol F\cdot\boldsymbol n=\frac{x^3+y^3}{R(R^2+z^2)} .
+\]
+将 $(x,y,z)$ 与 $(-x,-y,z)$ 配对，侧面通量相消，得 $\boxed{I=2\pi R^3}$。
+\Hint{同卷附解挖去半径为 $a$ 的小球时，把球体积写成了 $\pi a^3$。原点处场无定义，若用高斯公式挖球，余域的通量应为 $2\pi R^3-4\pi a^3/3$，内球面向内的通量为 $-4\pi a^3/3$。两处错误在相减时抵消，故附解总结果仍对。}
+\MAns{16}{部分分式与几何级数} 令 $t=x+2$，则
+\[
+ \begin{aligned}
+ f(x)&=\frac17\left(\frac1{x-4}-\frac1{x+3}\right)
+ =-\frac17\left(\frac{1/6}{1-t/6}+\frac1{1+t}\right)\\
+ &=\boxed{\sum_{n=0}^{\infty}\left(\frac{(-1)^{n+1}}7-
+ \frac1{7\cdot6^{n+1}}\right)(x+2)^n}.
+ \end{aligned}
+\]
+两级数要求 $|t|<6$ 和 $|t|<1$，取交集。$t=\pm1$ 时通项的绝对值趋于 $1/7$ 而非零，域外也不趋零，故收敛域为 $\boxed{-3<x<-1}$。常数项 $-1/6$ 与 $f(-2)$ 一致。
+\end{document}

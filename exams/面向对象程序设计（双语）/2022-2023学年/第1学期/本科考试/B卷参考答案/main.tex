@@ -1,0 +1,344 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}面向对象程序设计（双语）}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\setlength{\emergencystretch}{4em}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单项选择题}{20 分，星号题另说明读法}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&a&b&c&d&d&d&c&a&b&c*\\\midrule
+题号&11&12&13&14&15&16&17&18&19&20\\
+选项&b&b&c&b&b&a*&c&d*&d&e\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．执行模型}\quad 按入门教材，Java 源码编译成字节码后可由虚拟机解释执行。实际实现还可即时编译，执行方式也不是语言的唯一分类标准。
+
+\K{2．类库}\quad Java API 给出可用的类和接口。JDK 是包括编译器在内的开发工具集合。
+
+\K{3．命令}\quad 用 \texttt{javac Test.java} 编译源文件。命令名按标准拼写，小写形式可移植，某些系统忽略大小写。
+
+\K{4．扫描顺序}\quad 第一个记号必须可读作整数，带小数点的数不能直接传给 nextInt。空白和换行默认都可作分隔符。
+
+\K{5．幂函数}\quad 计算 $2^3=8$，Math.pow 的返回类型是 double，表示为 8.0。
+
+\K{6．作用域}\quad 方法体内声明的变量是局部变量，作用域受所在块限制。
+
+\K{7．数组引用}\quad 返回的是引用的值，调用者与被调用者可以指向同一数组，没有逐元素复制。
+
+\K{8．封装}\quad 在给出的选项中，私有字段配合受控访问最贴切。封装还包括把数据与操作组织在一起。
+
+\K{9．继承}\quad 类用 extends 扩展基类。c 描述上转型和多态，d 更接近组合。
+
+\K{10．父类访问}\quad Java 没有 \texttt{super.super.p} 这种语法。d 按“不能越过父类的覆盖直接指定祖父实现”读才成立。若中间类没覆盖祖父方法，继承下来的可访问方法仍能调用，因此 d 字面也不严谨。
+
+\newpage
+\Q{一、单项选择题（续）}{第 11–20 题}
+\K{11．关键字}\quad \texttt{instanceof} 全部小写。关键字区分大小写。
+
+\K{12．重写签名}\quad Object 的 equals 参数是 Object，返回 boolean，且为公有实例方法。只接收 String 会形成重载。
+
+\K{13．访问控制}\quad protected 对同包和符合访问规则的异包子类可见。异包子类通过对象访问实例成员时还有接收者类型限制。
+
+\K{14．异常层次}\quad Exception 是程序可能需要捕获或处理的异常一支，RuntimeException 是其子类。Throwable 还包括 Error。
+
+\K{15．抽象方法}\quad abstract 位于返回类型前，void 也必须写，声明以分号结束且没有方法体。
+
+\K{16．场景图}\quad 按通用容器关系选 a，Pane 可将节点放进子节点列表。Scene 的根要求 Parent，任意 Node 不一定满足。某些特定 Control 允许设置图形节点，不能据此概括所有控件。
+
+\K{17．边界布局}\quad BorderPane 的左区域通过 setLeft(node) 设置。
+
+\K{18．匿名类}\quad 常见 javac 在第一个匿名类上使用 \texttt{Test\$1.class}，数字随编号而变。语言规范仅要求外围二进制名后接美元符号和非空数字序列。
+
+\K{19．泛型处理器}\quad 事件类型为 T 时，参数化接口为 \texttt{EventHandler<T>}。c 是未写类型实参的原始形式。
+
+\K{20．外围实例}\quad 非静态成员内部类可使用关联外围实例的私有成员。若可访问，也能在外面通过该外围实例创建。
+
+\Hint{核对条目见 \href{https://docs.oracle.com/javase/specs/jls/se17/html/jls-13.html\#jls-13.1}{\K{Java 语言规范的二进制命名}}、\href{https://openjfx.io/javadoc/17/javafx.graphics/javafx/scene/Scene.html}{\K{Scene 的根节点要求}}。}
+\newpage
+\Q{二、多项选择题}{20 分，原卷漏选扣分，多选不得分}
+\begin{center}
+\begin{tabular}{r*{5}{c}}\toprule
+题号&1&2&3&4&5\\
+选项&abcd&ab&cde&abcd&ae\\\midrule
+题号&6&7&8&9&10\\
+选项&abcde&abcd&bd&abcd*&abce\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．随机区间}\quad Math.random() 满足 $0\le x<1$。乘 4 再转 int，相当于非负数向下取整，只能得到 0、1、2、3。
+
+\K{2．字符赋值}\quad 单引号给出 char 常量。整型常量 100 在 char 范围内可隐式窄化。双引号给出 String。
+
+\K{3．找错误声明}\quad a、b 的两种方括号位置都合法。c 创建数组时错用圆括号，d 把数组赋给单个 int，e 在局部变量名后写了方法式的圆括号。
+
+\K{4．构造函数}\quad 构造器可以重载，无返回类型，与类同名。按通常用 new 创建类实例的情形，构造器会被调用。
+
+\K{5．数字转串}\quad a 先装箱再调用 toString，e 触发字符串连接。直接把 double 赋给 String 不成立。标准方法是 \texttt{String.valueOf(d)}，没有题列的 stringOf。
+
+\K{6．重写与重载}\quad 按普通可继承实例方法理解 a，重写要有相容的签名与返回类型。重载靠参数列表区分，只变返回类型无效。私有方法不被继承，同名静态方法按静态类型隐藏。
+
+\K{7．异常处理}\quad throws 声明可能向外传播的异常，可以列出多种。throw 执行抛出。对可能逃出方法的受检异常，必须捕获或在方法头声明。
+
+\K{8．接口与实现}\quad 实现类 B 的实例可赋给 A 或 B 类型的变量。接口 A 不能直接实例化。
+
+\K{9．设计审查}\quad 按教材常见准则，派生状态冗余、接口存在隐式调用次序、无实例依赖的实例方法、用每次构造参数反复改写共享字段，都是值得检查的设计。缓存、状态机或接口契约下例外可能合理。
+
+\K{10．舞台与场景}\quad 启动 JavaFX 应用时框架提供主舞台。可另建舞台，调用 show 显示。设置场景用 setScene，没有题列的 addScene。
+
+\newpage
+\Q{三、程序填空题}{每题 5 分}
+\K{1．取余与截断}\quad 在空处填入
+\begin{Code}
+while (n!=0) {
+    sum += (int)Math.abs(n%10);
+    n /= 10;
+}
+\end{Code}
+
+每回合取出末位，对这一位求绝对值，再用整数除法去掉末位。以 $-204$ 为例，余数为 $-4,0,-2$，和为 6。输入 0 返回 0。
+
+\Hint{原件把 long 的绝对值转成 int 存入 temp，可能溢出。此解保留原行但不用 temp，直接处理 n。即使 n 为最小负整数，其余数绝对值也至多为 9。}
+
+\K{2．原地洗牌}\quad 在方法体内填入
+\begin{Code}
+java.util.Collections.shuffle(list);
+\end{Code}
+
+也可从末位开始，每轮在尚未固定的前缀中等概率抽一个下标，与当前末位交换。每步只置换顺序，故仍包含 0 到 9 各一次，不应写成某个固定序列。
+\Q{四、读程序写结果题}{每题 5 分}
+\K{1．构造顺序}\quad 建 B 时先执行 A 的字段初始化和构造器，打印时 i 为 7。随后 B 调用覆盖的 setI 把 i 改为 60，没有第二条输出。
+\begin{Code}
+i from A is 7
+\end{Code}
+\K{2．异常转移}\quad 整数除零抛出 ArithmeticException，跳过 try 中第二条输出，进入 RuntimeException 的捕获块。最后执行 finally 及其后的普通语句。
+\begin{Code}
+Welcome to Java
+Welcome to Java
+End of the block
+End of the block
+\end{Code}
+\K{3．共享处理器}\quad 两个按钮都绑定同一对象，处理器没有区分来源，点 Cancel 仍打印
+\begin{Code}
+The OK button is clicked
+\end{Code}
+\K{4．按键事件}\quad 面板获得焦点时，按下方向键产生 KEY\_PRESSED，打印 \texttt{Key pressed DOWN}，尾随一个空格，不换行。方向键单独使用不输入字符，没有对应的 KEY\_TYPED 行。参阅 \href{https://openjfx.io/javadoc/17/javafx.graphics/javafx/scene/input/KeyEvent.html}{\K{JavaFX 按键事件说明}}。
+
+\newpage
+\Q{五、编程题}{第 1 题，10 分}
+\K{1．对象与变长集合}\quad 题首写 personal information，后续字段与示例都指向几何图形，按详细要求实现。两段合在 Main.java 中，id 初始化后只读，name 和 color 可读写。按题设假定输入记录完整。
+\begin{Code}
+import java.util.*;
+class Shape {
+    private final int id;
+    private String name, color;
+    public Shape() { this(0,"",""); }
+    public Shape(int id, String name, String color) {
+        this.id=id; this.name=name; this.color=color;
+    }
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public String getColor() { return color; }
+    public void setName(String n) { name=n; }
+    public void setColor(String c) { color=c; }
+    @Override public String toString() {
+        return "id:"+id+" name:"+name+" color:"+color;
+    }
+}
+\end{Code}
+
+\begin{Code}
+public class Main {
+    public static void main(String[] args) {
+        Scanner in=new Scanner(System.in);
+        ArrayList<Shape> shapes=new ArrayList<>();
+        while (in.hasNext()) {
+            String token=in.next();
+            if (token.equals("quit")) break;
+            int id=Integer.parseInt(token);
+            shapes.add(new Shape(id,in.next(),in.next()));
+        }
+        System.out.println(shapes.size());
+        for (Shape s:shapes) System.out.println(s);
+    }
+}
+\end{Code}
+
+\Hint{输入 \texttt{1 Yuan1 Black} 和结束记号 \texttt{quit} 时，先打印 1，下一行打印 \texttt{id:1 name:Yuan1 color:Black}。若第一项就是结束记号，只打印 0。}
+
+\newpage
+\Q{五、编程题（续）}{第 2 题，10 分}
+\K{2．抽象类与子类}\quad 单独建立第二份 Main.java。保留上一题的导入和 Shape 类成员，将类头改为下列形式并增加抽象方法。原第一题的 main 不再使用。
+\begin{Code}
+abstract class Shape {
+    public abstract double getArea();
+    // Keep the fields, constructors and methods from question 1.
+}
+\end{Code}
+宽、高和半径均检查闭区间，越界抛出异常，写入前完成检查。由各自的覆盖方法计算面积。
+\begin{Code}
+class Rectangle extends Shape {
+    private double width,height;
+    Rectangle(int i,String n,String c,double w,double h) {
+        super(i,n,c); setWidth(w); setHeight(h);
+    }
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+    public void setWidth(double v) {
+        if (!(v>=0 && v<=20)) throw new IllegalArgumentException();
+        width=v;
+    }
+    public void setHeight(double v) {
+        if (!(v>=0 && v<=20)) throw new IllegalArgumentException();
+        height=v;
+    }
+    @Override public double getArea() { return width*height; }
+    @Override public String toString() {
+        return super.toString()+" width:"+width+" height:"+height
+               +" area:"+getArea();
+    }
+}
+class Circle extends Shape {
+    private double radius;
+    Circle(int i,String n,String c,double r) {
+        super(i,n,c); setRadius(r);
+    }
+    public double getRadius() { return radius; }
+    public void setRadius(double v) {
+        if (!(v>=0 && v<=10)) throw new IllegalArgumentException();
+        radius=v;
+    }
+    @Override public double getArea() { return Math.PI*radius*radius; }
+    @Override public String toString() {
+        return super.toString()+" radius:"+radius+" area:"+getArea();
+    }
+}
+\end{Code}
+
+\newpage
+\Q{五、编程题（续）}{第 2 题的输入与统计}
+\K{按行区分形状}\quad 每行 4 个字段表示圆，5 个表示矩形。第一个数是 id，不能拿示例里的 1、2 当作固定类型码。题中一处写 total score，末条明确要求 total area，以下求总面积。
+\begin{Code}
+public class Main {
+    public static void main(String[] args) {
+        Scanner in=new Scanner(System.in);
+        ArrayList<Shape> shapes=new ArrayList<>();
+        while (in.hasNextLine()) {
+            String line=in.nextLine().trim();
+            if (line.equals("quit")) break;
+            if (line.isEmpty()) continue;
+            String[] p=line.split("\\s+");
+            if (p.length!=4 && p.length!=5)
+                throw new IllegalArgumentException();
+            int i=Integer.parseInt(p[0]);
+            double v=Double.parseDouble(p[3]);
+            if (p.length==4)
+                shapes.add(new Circle(i,p[1],p[2],v));
+            else
+                shapes.add(new Rectangle(i,p[1],p[2],v,
+                                         Double.parseDouble(p[4])));
+        }
+        System.out.println(shapes.size());
+        double sum=0;
+        for (Shape s:shapes) {
+            System.out.println(s);
+            sum+=s.getArea();
+        }
+        System.out.println(sum);
+    }
+}
+\end{Code}
+
+\K{验算}\quad 用原题输入，矩形面积为 $10\times15=150$，圆面积为 $\pi\times8^2=64\pi$，所以总面积为 $150+64\pi\approx351.06193$。输出行数包括数量、两行信息和合计，共 4 行。若立即输入 quit，数量与面积均为零。
+
+\K{边界}\quad 半径取 0 或 10、宽高取 0 或 20 都合法。写成“满足闭区间”的否定，也能挡住 NaN。构造与更新共用检查，非法更新不会改掉先前的值。
+\newpage
+\Q{五、编程题（续）}{第 3 题，10 分}
+\K{3．按编号查找}\quad 新建 ShapeWindow.java，和第二题共用图形类。按题设，已有数据在显示前装入 shapes。尺寸按窗口外框，输入编号后单击按钮。未找到时清空上次的颜色和面积。
+\begin{Code}
+import java.util.ArrayList;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+public class ShapeWindow extends Application {
+    private ArrayList<Shape> shapes=new ArrayList<>();
+    private TextField id,name,color,area;
+    @Override public void start(Stage stage) {
+        id=new TextField(); name=new TextField();
+        color=new TextField(); area=new TextField();
+        GridPane g=new GridPane();
+        TextField[] box={id,name,color,area};
+        String[] title={"ID:","Name:","Color:","Area:"};
+        for (int i=0;i<4;i++) {
+            box[i].setEditable(i==0);
+            box[i].setMinSize(0,0);
+            GridPane.setHgrow(box[i],Priority.ALWAYS);
+            g.addRow(i,new Label(title[i]),box[i]);
+        }
+        Button button=new Button("Search");
+        button.setOnAction(e -> search());
+        g.add(button,1,4);
+        for (int j=0;j<5;j++) {
+            RowConstraints r=new RowConstraints();
+            r.setPercentHeight(20);
+            g.getRowConstraints().add(r);
+        }
+        g.setStyle("-fx-font-size: 10px;");
+        button.setStyle("-fx-padding: 1 5 1 5;");
+        stage.setTitle("Shape Information");
+        stage.setScene(new Scene(g,200,125));
+        stage.setWidth(200); stage.setHeight(125);
+        stage.show();
+    }
+    private void search() {
+        name.setText("not exist"); color.clear(); area.clear();
+        int key;
+        try { key=Integer.parseInt(id.getText().trim()); }
+        catch (NumberFormatException e) { return; }
+        for (Shape s:shapes) if (s.getId()==key) {
+            name.setText(s.getName()); color.setText(s.getColor());
+            area.setText(Double.toString(s.getArea()));
+            return;
+        }
+    }
+}
+\end{Code}
+\end{document}

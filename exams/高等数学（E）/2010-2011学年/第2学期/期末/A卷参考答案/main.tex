@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}高等数学（E）}
+\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{一（1）&一（2）&一（3）&一（4）&一（5）}{D&A&B&D&D\\\midrule 二（1）&二（2）&二（3）&二（4）&二（5）\\\midrule
+$\ME^{-x^2}$&$\frac{x+3}4=\frac{y-2}3=z-5$&$3\pi/2$&1&$1/3$}
+\Q{一、单项选择题}{}
+\MAns{(1)}{沿坐标轴考察} $h\ne0$ 时 $f(h,0)=1,\ f(0,h)=-1$，故极限不存在。两偏导的差商分别为 $1/h,-1/h$，也都无极限。
+\MAns{(2)}{旋转曲面} 绕 $z$ 轴旋转保持 $z$ 和到轴的距离不变，原平面的有向坐标可以是 $\pm\sqrt{x^2+y^2}$。A 中两支取并集。若只取正号，原曲线 $y=-1$ 就会丢失。
+\MAns{(3)}{齐次性} 记 $u=y/x,v=z/x$。对恒等式施算子 $x\partial_x+y\partial_y$，第一自变量的贡献为零，故 $F'_2(xz_x+yz_y-z)/x=0$。由 $F'_2\ne0$ 得 $xz_x+yz_y=z$。
+\MAns{(4)}{两个瑕点} 当 $x\to0^+$ 时被积函数等价于 $x^{2/m-1/n}$，因 $2/m-1/n>-1$ 而可积。$x\to1^-$ 时 $x^{-1/n}$ 有界，置 $t=-\ln(1-x)$ 后只需考察 $\int^\infty t^{2/m}\ME^{-t}\MD t$，仍收敛。所有正整数 $m,n$ 都符合。
+\MAns{(5)}{错位求和} 若 $S_N=\sum_{n=1}^N a_n\to S$，D 的部分和为 $(S_N+S_{N+1}-a_1)/2\to S-a_1/2$。以 $a_n=(-1)^n/\sqrt n$ 为例，原级数交错收敛，A、B 发散，C 的通项 $-1/\sqrt{n(n+1)}\sim-1/n$ 也使级数发散。
+\Q{二、填空题}{}
+\MAns{(1)}{变限积分} $F_x=y\ME^{-x^2}$，再对 $y$ 求导得 $\ME^{-x^2}$。
+\MAns{(2)}{两平面交线} 法向量叉积 $(1,0,-4)\times(2,-1,-5)=(-4,-3,-1)$。取其反向并过给定点，得到表中方程。方向向量与两个法向量的点积都为零。
+\MAns{(3)}{正向圆弧} 置 $x=\sqrt2\cos t,\ y=\sqrt2\sin t$，得 $\int_0^{\pi/2}(2\cos^2t+4\sin^2t)\MD t=3\pi/2$。补两段坐标轴后也等于扇形面积的 $3$ 倍。
+\MAns{(4)}{分部积分} 原积分为 $[-(t+1)\ME^{-t}]_0^{+\infty}=1$，也等于 $\Gamma(2)=1!$。
+\MAns{(5)}{单位方向} 梯度为 $(1+3yz,2+3xz,3xy)$，在该点为 $(4,5,3)$。与单位方向 $(2,-2,1)/3$ 点乘得 $(8-10+3)/3=1/3$。
+\newpage
+\Q{三、解答题}{}
+\MAns{(1)}{切平面法向量} 设切点为 $(x_0,y_0,z_0)$。由梯度 $(2x_0,4y_0,2z_0)$ 平行于 $(1,-2,1)$，有 $x_0=-y_0=z_0=t$。代入椭球方程得 $4t^2=1$。切平面为
+\[
+ \boxed{x-2y+z=\pm2}.
+\]
+用柯西不等式核对，$|x-2y+z|\le\sqrt{x^2+2y^2+z^2}\sqrt{1+2+1}=2$，两平面都在边界处相切。
+\MAns{(2)}{常系数方程} 特征多项式 $P(r)=(r-1)(r-3)$，基本解为 $\ME^x,\ME^{3x}$。试取特解 $A\ME^{2x}$，代入得 $P(2)A=-A=2$，故
+\[
+ \boxed{y=C_1\ME^x+C_2\ME^{3x}-2\ME^{2x}}.
+\]
+检验特解系数为 $-8+16-6=2$。
+\MAns{(3)}{闭区域最值} 令 $u=x^2,v=y^2$，则 $u,v\ge0,\ u+v\le4$。上界为
+\[
+ f=u+2v-uv\le u+2v\le2(u+v)\le8 .
+\]
+等号要求 $u=0,v=4$，即 $(0,2)$。若 $0\le v\le1$，则 $f=u(1-v)+2v\ge0$，等号仅在 $u=v=0$。若 $v>1$，则
+\[
+ f\ge(4-v)(1-v)+2v=(v-3/2)^2+7/4>0 .
+\]
+所以最大值为 $\boxed{8}$，最小值为 $\boxed{0}$。两点都在给定半圆盘上，直接代入达到相应界。
+\MAns{(4)}{全微分与有向弧} 把被积式拆为
+\[
+ \MD\left[x+\tfrac12\ln(1+x^2+y^2)\right]+2x\MD y.
+\]
+全微分部分取终点减起点。弧从右向左，取 $x=a(1+\cos t),\ y=a\sin t,\ 0\le t\le\pi$，得
+\[
+ 2\int_L x\MD y=2a^2\int_0^\pi(\cos t+\cos^2t)\MD t=\pi a^2,
+ \qquad\boxed{I=\pi a^2-2a-\tfrac12\ln(1+4a^2)} .
+\]
+沿直径从 $B$ 返回 $A$，$\MD y=0$，由格林公式第二项也等于半圆面积的两倍。
+\newpage
+\MAns{(5)}{高斯公式} 补底面 $z=0,\ x^2+y^2/4\le1$，取下侧。底面通量 $\iint(-3xy)\MD x\MD y$ 因关于 $x$ 为奇函数而为零。抛物面上侧是封闭立体的外侧。向量场 $(xz,2zy,3xy)$ 的散度为 $3z$。
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=2cm,font=\small,>=Stealth]
+\fill[tealnote!13] plot[domain=-2:2,samples=65] (\x,{1-\x*\x/4})--cycle;
+\draw[->] (-2.3,0)--(2.43,0) node[right] {$y$};
+\draw[->] (0,-.22)--(0,1.41) node[above] {$z$};
+\draw[thick,ink] plot[domain=-2:2,samples=65] (\x,{1-\x*\x/4});
+\draw[dashed] (-1.45,.4744)--(1.45,.4744);
+\draw[thick,->] (1,.75)--(1.45,1.16) node[right] {上侧};
+\draw[thick,->] (1,0)--(1,-.34) node[right] {补面外法向};
+\node[below] at (-2,0) {$-2$};\node[below] at (2,0) {$2$};
+\node[above left] at (0,1) {$1$};
+\node[below left] at (0,0) {$O$};
+\node[above] at (-1.4,1.04) {$x=0$ 截面};
+\end{tikzpicture}
+\end{center}
+高度 $z$ 的横截椭圆半轴为 $\sqrt{1-z}$ 与 $2\sqrt{1-z}$，因此
+\[
+ I=\int_0^1 3z\cdot 2\pi(1-z)\MD z=\boxed{\pi}.
+\]
+直接投影复核：上侧面积向量为 $(2x,y/2,1)\MD x\MD y$。代入 $x=r\cos\theta,\ y=2r\sin\theta$，去掉奇项后得
+\[
+ I=2\int_0^1r^3(1-r^2)\MD r\int_0^{2\pi}(2\cos^2\theta+4\sin^2\theta)\MD\theta
+ =2\cdot\frac1{12}\cdot6\pi=\pi .
+\]
+\MAns{(6)}{反正切展开} 绝对值比值极限为 $x^2$，两端 $x=\pm1$ 都得到交错级数 $\sum(-1)^{n-1}/(2n-1)$，故收敛域为 $\boxed{[-1,1]}$。在 $|x|<1$ 时
+\[
+ S(x)=x\int_0^x\sum_{k=0}^\infty(-1)^kt^{2k}\MD t
+ =x\int_0^x\frac{\MD t}{1+t^2}=\boxed{x\arctan x}.
+\]
+由阿贝尔定理，端点也成立，均为 $\pi/4$。展开首两项 $x^2-x^4/3$ 与原级数相符。
+\MAns{(7)}{偶函数的余弦级数} 取 $f\sim a_0/2+\sum_{n=1}^\infty a_n\cos nx$。直接积分得 $a_0=2-2\pi^2/3$。对 $n\ge1$ 分部积分两次，
+\[
+ a_n=\frac2\pi\int_0^\pi(1-x^2)\cos nx\MD x
+ =\frac4{n\pi}\int_0^\pi x\sin nx\MD x=\frac{4(-1)^{n+1}}{n^2}.
+\]
+周期延拓连续且分段光滑，端点也取函数值，故
+\[
+ 1-x^2=1-\frac{\pi^2}3+4\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}\cos nx,\qquad -\pi\le x\le\pi .
+\]
+令 $x=0$ 得 $\boxed{\sum_{n=1}^\infty(-1)^{n+1}/n^2=\pi^2/12}$。令 $x=\pi$ 得 $\sum n^{-2}=\pi^2/6$，再减去两倍偶数项之和也得 $\pi^2/12$。
+\end{document}

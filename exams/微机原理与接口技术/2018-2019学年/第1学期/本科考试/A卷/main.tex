@@ -1,0 +1,186 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微机原理与接口技术}
+\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\gapline}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\opt}[4]{\par\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}llll@{}}A．#1&B．#2&C．#3&D．#4\end{tabular*}\par}
+\newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
+\newcommand{\mx}[1]{\texttt{#1}}
+\newcommand{\CtrlWord}{%
+\begin{tikzpicture}[wire,x=1.55cm,y=.68cm,font=\footnotesize]
+ \foreach\k in {0,...,7}{
+  \pgfmathtruncatemacro{\j}{7-\k}
+  \draw(\k,0)rectangle(\k+1,1);
+  \node at(\k+.5,1.51){$D_{\j}$};}
+ \node at(.5,.5){1};
+ \foreach\x/\a/\b in{.5/{特征位}/{(1)},3.5/{A 口}/{I/O},4.5/{上 C 口}/{I/O},5.5/{B 组工}/{作方式},6.5/{B 口}/{I/O},7.5/{下 C 口}/{I/O}}{
+  \node at(\x,-.51){\a};\node at(\x,-1.26){\b};}
+ \draw[decorate,decoration={brace,mirror,amplitude=5pt}](1.08,-.23)--(2.92,-.23);
+ \node at(2,-1.17){A 组工作方式};
+ \node[align=left] at(8.85,.52){0 为输出\\1 为输入};
+\end{tikzpicture}\par{\small 8255A 控制字格式}}
+\newcommand{\PortDec}[1]{%
+ \begin{tikzpicture}[wire,x=.88cm,y=.96cm,font=\footnotesize]
+  \draw(0,0)rectangle(3.20,6.08);
+  \node[rotate=90] at(2.29,3.04){74LS138};
+  \foreach\h/\a/\b in {5.60/{A_{15}}/G,2.65/{A_6}/{\overline G_{2B}},1.92/{A_5}/C,1.19/{A_4}/B,.46/{A_3}/A}{
+  \draw(-1.65,\h)node[left]{$\a$}--(0,\h)node[right]{$\b$};}
+  \LG{-1.62}{4.11}{\geqslant 1}
+  \draw(-1.09,4.11)--(0,4.11)node[right]{$\overline G_{2A}$};
+  \foreach\k in{0,...,7}{\draw(-2.91,3.58+.15*\k)--(-2.15,3.58+.15*\k);}
+  \draw[decorate,decoration={brace,amplitude=4pt}](-3.06,3.51)--(-3.06,4.71)node[midway,left=4pt]{$A_{14}\sim A_7$};
+  \LG{5.45}{4.91}{\geqslant 1}
+  \draw(3.20,5.18)--(4.92,5.18)node[midway,above]{$\overline Y_0$}
+    (4.13,4.64)node[left]{$A_0$}--(4.92,4.64)
+    (5.98,4.91)--(7.36,4.91)node[right]{$\overline{CS}$};
+  \draw(7.36,0)rectangle(10.65,6.08);
+  \node at(9.01,3.77){8255A};
+  \draw(6.18,2.57)node[left]{$A_2$}--(7.36,2.57)node[right]{$A_1$}
+      (6.18,1.84)node[left]{$A_1$}--(7.36,1.84)node[right]{$A_0$};
+  \ifnum#1=1
+   \draw(13.06,0)rectangle(14.44,5.05);
+   \node[align=center]at(13.75,3.92){打印机};
+   \draw[->,very thick](10.65,2.85)node[left]{A 口}--(13.06,2.85);
+   \draw[->](10.65,2.04)node[left]{PC7}--(13.06,2.04)node[midway,above]{$\overline{OBF}$}node[right]{$\overline{DST}$};
+   \draw[<-](10.65,1.19)node[left]{PC6}--(13.06,1.19)node[midway,above]{$\overline{ACK}$}node[right]{$\overline{ACK}$};
+   \draw[<-](10.65,.36)node[left]{PC4}--(13.06,.36)node[right]{BUSY};
+  \fi
+ \end{tikzpicture}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+闭卷\quad 印数 180 份\quad 原卷共 2 页
+
+\Q{一、填空题}{15 分，每空 1 分，共 15 空}
+\begin{enumerate}[itemsep=5pt]
+\item 计算机内部，一切信息的存取，处理和传送都是以\gapline 进制形式进行的。
+\item 80486 CPU 使用五个步骤的指令流水线技术，即\gapline、译码 D1、译码 D2、\gapline 和\gapline。
+\item 8086 CPU 地址线为\gapline 条，可寻址内存的最大范围为\gapline B，80486 CPU 可寻址内存的最大范围为\gapline B。
+\item 数据传送的控制方式有\gapline、\gapline、\gapline 和 I/O 处理机方式。
+\item I/O 端口的寻址方式分为\gapline 方式和\gapline 方式。
+\item 80486 CPU 的系统总线按功能分为\gapline 总线、\gapline 总线和\gapline 总线。
+\end{enumerate}
+
+\Q{二、阅读程序填空题}{20 分，第 1、2 小题 6 分，第 3 小题 8 分，共 3 小题}
+1．已知各标志位（CF，ZF，SF，PF，OF，AF）初始状态均为 0，执行以下程序段。
+\begin{lstlisting}
+        MOV AL,33H
+        AND AL,0F0H
+        ADD AL,6AH
+\end{lstlisting}
+则运行后，AL=\gapline[1.7cm]，CF=\gapline[1.4cm]，ZF=\gapline[1.4cm]，SF=\gapline[1.4cm]，PF=\gapline[1.4cm]。
+
+2．说明下列程序实现的功能\gapline[6cm]。
+\begin{lstlisting}
+        XOR DL,DL
+        MOV CX,16
+AGAIN:  SHL AX,1
+        JNC NEXT
+        INC DL
+NEXT:   LOOP AGAIN
+\end{lstlisting}
+\newpage
+\Q{二、阅读程序填空题（续）}{}
+3．DMA 控制器 8237A 用通道 0，由外设输入 32K 字节的一个数据块，传送至内存 8000H 开始的区域（增量传送），采用块连续传送方式，传送完不自动预置，8237A 端口地址为 50H～5FH。试将下列部分初始化程序填写完整。
+\begin{lstlisting}[escapeinside={(*}{*)}]
+        MOV AL,________
+        OUT 50H,AL
+        MOV AL,________
+        OUT 51H,AL
+        MOV AL,________
+        OUT 51H,AL        (*\textnormal{；通道 0 基与当前字节计数器}*)
+        MOV AL,________
+        OUT 5BH,AL        (*\textnormal{；方式寄存器}*)
+\end{lstlisting}
+\Warn{扫描件在第一栏的 \mx{OUT 50H,AL} 与第二栏的 \mx{MOV AL} 之间换栏。以上照排能辨认的各行。}
+
+\begin{center}
+\begin{tikzpicture}[wire,x=1.47cm,y=.72cm,font=\small]
+ \foreach\i in{0,...,7}{
+  \pgfmathtruncatemacro{\j}{7-\i}
+  \draw(\i,3)rectangle(\i+1,4);
+  \node at(\i+.5,3.5){$D_\j$};}
+ \foreach\x/\a/\b in{0/{方式选择}/{00　请求传输方式\\01　单字节传输方式\\10　块传输方式\\11　级联传输方式},
+  4/{传输类型选择}/{00　校验传输\\01　写传输\\10　读传输\\11　无意义},
+  6/{通道选择}/{00　通道 0\\01　通道 1\\10　通道 2\\11　通道 3}}{
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}](\x+.06,2.925)--(\x+1.94,2.925);
+  \node at(\x+1,2.31){\a};\node[align=left,anchor=north]at(\x+1,1.99){\b};}
+ \draw(3.5,3)--(3.5,-1.46)--(4,-1.46)node[right]{自动预置功能选择，0 禁止，1 允许};
+ \draw(2.5,3)--(2.5,-2.29)--(3,-2.29)node[right]{地址增/减 1 选择，0 增 1，1 减 1};
+\end{tikzpicture}
+
+{\small 8237A 方式控制字格式}
+\end{center}
+
+\Q{三、简答题}{25 分，每小题 5 分，共 5 小题}
+\begin{enumerate}[itemsep=6pt]
+\item 简述微型计算机的基本组成及各部分作用。
+\item 指出下列指令中源操作数的寻址方式，假设按 16 位实模式操作，确定下列每条指令访问内存的物理地址。设 DS=2000H，SS=3000H，BX=2000H，SI=4000H，BUF=0200H。
+\par（1）\mx{MOV AL, [BX]}\qquad （2）\mx{MOV AH, BUF[BX+SI]}
+\item 简述 32 位微机的分段思想及线性地址的形成过程。
+\item 什么是中断？简述中断执行的过程。
+\item 简述可编程定时/计数器 8253 的六种工作方式。
+\end{enumerate}
+
+\newpage
+\Q{四、编程题}{30 分，每小题 10 分，共 3 小题}
+\begin{enumerate}[itemsep=8pt]
+\item 将内存首地址为 BLOCK 开始的 10 个无符号字节数，按由小到大的次序排列。
+\item 某班 30 个学生的汇编语言考试成绩存放在 MARK 开始的单元，编写程序将其最高分和最低分取出，分别送 HIGH1 和 LOW1 单元。
+\item 在内存 BLOCK 单元开始按字节存放了 8 个有符号数（不含 0），试编程统计其中正数的个数，并将统计结果显示输出。
+\end{enumerate}
+
+\Q{五、接口电路设计题}{10 分}
+已知 8255A 端口地址由下图电路给出，试写出 8255A 各端口地址并编程实现 B 口所接 8 个发光二极管循环依次点亮。发光二极管为共阴极接法，高电平点亮。
+\begin{center}
+\PortDec{0}\par
+{\small 译码电路}
+\par\bigskip
+\CtrlWord
+\end{center}
+\Space{31mm}
+\end{document}

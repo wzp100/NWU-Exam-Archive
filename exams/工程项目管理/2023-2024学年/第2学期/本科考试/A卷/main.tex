@@ -1,0 +1,204 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}工程项目管理}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\newcommand{\PdmCell}[8]{%
+\begin{scope}[shift={(#2,#3)}]
+\draw (-1.08,-.81) rectangle (1.08,.81)
+(-1.08,-.28)--(1.08,-.28) (-1.08,.28)--(1.08,.28);
+\foreach \m in {-.36,.36} {\draw (\m,.28)--(\m,.81) (\m,-.28)--(\m,-.81);}
+\node[font=\bfseries] (#1) at (0,0){#1};
+\node at (-.72,.54){#4};\node at (0,.54){#5};\node at (.72,.54){#6};
+\node at (-.72,-.54){#7};\node at (.72,-.54){#8};
+\coordinate (#1l) at (-1.08,0);\coordinate (#1r) at (1.08,0);
+\end{scope}}
+\newcommand{\PdmNetwork}[1]{%
+\begin{center}
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]},line width=.47pt]
+\ifnum#1=1
+\PdmCell{A}{0}{0}{0}{3}{3}{0}{3}
+\PdmCell{B}{3.16}{1.5}{3}{5}{8}{5}{10}
+\PdmCell{C}{6.18}{1.5}{8}{1}{9}{10}{11}
+\PdmCell{D}{3.16}{-1.5}{3}{3}{6}{3}{6}
+\PdmCell{E}{6.18}{-1.5}{6}{5}{11}{6}{11}
+\PdmCell{G}{9.92}{1.25}{11}{3}{14}{12}{15}
+\PdmCell{F}{9.92}{-1.25}{11}{4}{15}{11}{15}
+\PdmCell{H}{13.04}{0}{15}{4}{19}{15}{19}
+\else
+\PdmCell{A}{0}{0}{0}{}{}{0}{}
+\PdmCell{B}{3.16}{1.5}{}{}{}{}{}
+\PdmCell{C}{6.18}{1.5}{}{}{}{}{}
+\PdmCell{D}{3.16}{-1.5}{}{}{}{}{}
+\PdmCell{E}{6.18}{-1.5}{}{}{}{}{}
+\PdmCell{G}{9.92}{1.25}{}{}{}{}{}
+\PdmCell{F}{9.92}{-1.25}{}{}{}{}{}
+\PdmCell{H}{13.04}{0}{}{}{}{}{}
+\fi
+\draw (Ar)--(1.56,0) coordinate (s);
+\draw[->] (s)|-(Bl);\draw[->] (s)|-(Dl);
+\draw[->] (Br)--(Cl);\draw[->] (Dr)--(El);
+\draw (Cr)--(7.78,1.5)--(7.78,-1.5)--(Er);
+\draw (7.78,0)--(8.32,0);
+\draw[->] (8.32,0)|-(Gl);\draw[->] (8.32,0)|-(Fl);
+\draw (Gr)--(11.45,1.25)--(11.45,-1.25)--(Fr);
+\draw[->] (11.45,0)--(Hl);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\MarkSheet}{\begin{center}\small
+\begin{tabular}{|*{15}{c|}}\hline
+1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+\strut\rule[-2mm]{0pt}{7mm}&&&&&&&&&&&&&&\\\hline\end{tabular}
+\end{center}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\noindent 闭卷\qquad A 卷\qquad 印数 120\qquad 总分 100 分\qquad 考试日期未列出。
+\Q{一、选择题}{每题 1 分，共 15 分}
+\begin{enumerate}[start=1]
+\item 项目经理的职责不包括（\quad ）\ChoiceRow{开发计划}{组织实施}{项目控制}{提供资金}
+\item 在软件项目管理中，以下哪个是关键路径？（\quad ）\Choice{所有任务都是关键路径}{从项目开始到结束最长的路径}{与项目风险相关的路径}{由项目经理先确定的路径}
+\item 在软件开发的各个阶段中，对软件开发成败影响最大的是（\quad ）\ChoiceRow{需求分析}{概要设计}{详细设计}{编码}
+\item 产生变更需要的原因可能是（\quad ）\Choice{对项目章程的审查}{对实施公司战略计划的审查}{项目团队解决问题能力的提高}{项目范围界定中的错误与遗漏}
+\item 对一个任务进行估算时，A 是乐观者，估计 6 天完成，B 是悲观者，估计 24 天完成，C 是有经验者，认为最有可能 12 天完成，那么这个任务历时估算介于 10--16 天的概率为（\quad ）\ChoiceRow{50\%}{68.3\%}{70\%}{99.7\%}
+\item 以下哪个是项目干系人（\quad ）\Choice{项目经理}{开发团队成员}{相关部门经理}{所有选择均是项目干系人}
+\item 如果成本效能指标 CPI$=90\%$，则说明（\quad ）\Choice{目前的预期成本超出计划的 90\%}{投入 1 元产生 0.9 元的效果}{项目完成的时候，将超支 90\%}{项目已经完成计划的 90\%}
+\item 当项目进展到（\quad ）左右时，CPI 处于稳定。\ChoiceRow{10\%}{20\%}{30\%}{40\%}
+\end{enumerate}
+\newpage
+\begin{enumerate}[start=9]
+\item 关于浮动，下面除了哪个之外都是\underline{不正确}的（\quad ）\ChoiceLong{每个任务都有浮动}{只有复杂的项目有浮动}{浮动是在不增加项目成本的条件下，一个活动可以延迟的时间量}{浮动是在不影响项目完成时间的前提下，一个活动可以延迟的时间量}
+\item （\quad ）是用系统的功能数量来测量其规模，与实现产品所使用的语言和技术无关。\ChoiceRow{功能点}{用户故事}{代码行}{用例点}
+\item 风险的三要素是（\quad ）\Choice{风险发生的时间、地点、负责人}{风险事件、时间、影响}{风险事件、概率、影响}{风险数量、风险影响程度、概率}
+\item 项目原来预计 2018 年 5 月 23 日完成 1000 元的工作，但是到 2018 年 5 月 23 日完成了 850 元的工作，而为了完成这些工作花费了 900 元，则成本偏差和进度偏差分别为（\quad ）\Choice{$\mathrm{CV}=50$ 元，$\mathrm{SV}=-150$ 元}{$\mathrm{CV}=-150$ 元，$\mathrm{SV}=-150$ 元}{$\mathrm{CV}=-50$ 元，$\mathrm{SV}=-50$ 元}{$\mathrm{CV}=-50$ 元，$\mathrm{SV}=-150$ 元}
+\item 某项目采用成本加激励费用的成本补偿合同，当预计成本为 20 万元，利润 3 万元，且奖励分配为 70/30 时，如果实际成本降至 17 万元，则项目总价为（\quad ）\ChoiceRow{23 万元}{21.4 万元}{20.9 万元}{20 万元}
+\item 按投资顺序，工程项目投资可分为（\quad ）\Choice{短期投资和长期投资}{生产性投资和非生产性投资}{直接投资和间接投资}{初创投资和后续投资}
+\item 以下哪项不属于风险管理的阶段？（\quad ）\ChoiceRow{风险识别}{风险分析}{风险规划}{风险报告}
+\end{enumerate}
+\MarkSheet
+\Warn{扫描件第 1 页右边稍有裁切，第 2、5、10、12 题句末按语义补足。第 12 题 B 项 SV 数值最左一位有缺笔，按 $-150$ 排印。}
+\newpage
+\Q{二、判断题}{每题 1 分，共 15 分}
+\begin{enumerate}[itemsep=7pt]
+\item 项目具备暂时的特征。
+\item 基线产品是不能修改的。
+\item 下图表示活动 A 开始 8 天后，活动 B 才能开始。\quad
+\begin{tikzpicture}[baseline=-.55ex]
+\node[draw,minimum size=7mm](A) at (0,0){A};
+\node[draw,minimum size=7mm](B) at (2.4,0){B};
+\draw[-{Stealth}] (A)--node[above,font=\small]{FS$+8$}(B);
+\end{tikzpicture}
+\item 职能型组织结构中项目经理的权力最大。
+\item 软件项目估算结果是比较准确的。
+\item 如果一个项目的合同类型是固定价格 FFP，合同价格是 100 万，实际花费是 160 万，则项目结算金额为 160 万。
+\item 在甲乙合同项目中，提出需求的一般是乙方。
+\item 项目早期和信息不足的时候，可以采用自下而上估算方法的估算成本。
+\item 范围与成本成一定的正比关系。
+\item 软件项目管理四个要素是范围、质量、进度、风险。
+\item 进度和成本是关系最为密切的两个目的，几乎成了对立关系，进度的缩短一定依靠增加成本实现，而成本的降低也一定牺牲工期进度为代价。
+\item 在使用应急法压缩进度时，不一定要在关键路径上选择活动来进行压缩。
+\item 项目成果没有完成前，不能终止项目。
+\item 敏捷生存期模型中的每日站立会议是一种很有效的沟通方式。
+\item 在 ADM 网络图中，箭线表示任务之间的逻辑关系，节点表示活动。
+\end{enumerate}
+\MarkSheet
+\newpage
+\Q{三、简答题}{每题 5 分，共 20 分}
+\begin{enumerate}
+\item 《敏捷宣言》的内容是什么？\Space{42mm}
+\item 请写出项目招投标的流程。\Space{42mm}
+\item 项目与日常工作的不同点有哪些？\Space{42mm}
+\item 你认为项目管理中的职能型组织结构有何主要优缺点？\Space{42mm}
+\end{enumerate}
+\newpage
+\Q{四、计算题}{每题 10 分，共 30 分}
+\K{1．}根据下表完成下列问题。
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+活动编号&正常工期（天）&赶工工期（天）&正常费用（元）&赶工费用（元）\\\midrule
+A&3&--&--&--\\
+B&5&4&100&150\\
+C&1&--&--&--\\
+D&3&2&150&200\\
+E&5&4&120&150\\
+F&4&3&80&100\\
+G&3&2&200&300\\
+H&4&2&160&220\\\bottomrule
+\end{tabular}
+\end{center}
+（1）在下面网络图中的相应位置填写出各活动的工期、最早开始时间、最晚开始时间、最早结束时间、最晚结束时间，指出关键路径。（将下网络图画在答题纸上）
+\PdmNetwork{0}
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+最早开始时间&工期&最早结束时间\\\hline
+\multicolumn{3}{|c|}{活动}\\\hline
+最晚开始时间&&最晚结束时间\\\hline
+\end{tabular}
+\end{center}
+\Space{12mm}
+（2）若欲压缩工期 1 天，应选择哪个活动进行压缩？为什么？
+\Space{26mm}
+\newpage
+\K{2．}某软件项目的 PDM 图和项目历时估计值表如下图及下表所示，根据所给任务的流程图，进行计算。
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,minimum width=1.8cm,minimum height=8mm},>={Stealth}]
+\node(s){开始};\node[right=of s](a){任务 1};\node[right=of a](b){任务 2};
+\node[right=of b](e){结束};
+\draw[->](s)--(a);\draw[->](a)--(b);\draw[->](b)--(e);
+\end{tikzpicture}
+
+项目历时估计值表
+
+\begin{tabular}{cccc}\toprule
+任务&最乐观值&最可能值&最悲观值\\\midrule
+1&13&16&18\\
+2&8&11&13\\\bottomrule
+\end{tabular}
+\end{center}
+（1）各任务的 PERT 估计值和项目历时的估计值。 \Space{14mm}
+（2）各任务的标准差和方差。 \Space{15mm}
+（3）采用 PERT 估算方法估算项目在 28.33 天内完成概率的近似值。 \Space{23mm}
+
+\K{3．}某公司希望开发一套软件产品，如果选择自己开发软件的策略，则公司需要花费 31000 元，根据历史信息，维护这个软件每个月需要 3300 元。如果选择购买软件公司产品的策略，则需要 24000 元，同时软件公司为每个安装的软件进行维护的费用是 4000/月。该公司如何决策？
+\Space{30mm}
+\Warn{第 4 张照片左缘裁到题号，按本部分题数及题序将后两题排为 2、3。}
+\newpage
+\Q{五、论述题}{每题 10 分，共 20 分}
+\begin{enumerate}
+\item 假设你是某软件开发公司的员工，公司接到某大学开发一个图书管理系统的项目，你将作为项目经理带领团队完成该项目。请你详细描述在项目的计划过程中你是如何实施计划管理的？\Space{78mm}
+\item 人们已经认识到软件项目失败的主要原因是因为项目的复杂性和缺乏合格有效的项目管理。请论述怎样来进行项目管理以确保项目的成功。\Space{78mm}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,103 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+\newcommand{\ChoiceCC}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&C．#4\end{tabularx}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Hint{考试形式　闭卷，时间为 120 分钟。不允许学生携带任何纸张进入考场。可携带黑或蓝色笔、修正带（液）、计算器等文具进入考场。}
+学号\underline{\hspace{30mm}}\hfill 姓名\underline{\hspace{26mm}}\hfill 成绩\underline{\hspace{17mm}}
+\Q{一、单选题}{每题 1 分，共 20 分}
+\begin{enumerate}[start=1]
+\item 关系数据模型的基本数据结构是（\quad ）。\ChoiceRow{树}{图}{索引}{关系}
+\item 提供数据库定义、数据操纵、数据控制和数据库维护功能的软件称为（\quad ）。\ChoiceRow{OS}{DS}{DBMS}{DBS}
+\item 元数据是指（\quad ）。\ChoiceRow{数据结构的描述}{数据项的描述}{数据的来源}{基本数据}
+\item 下面对关系中属性的描述，错误的是（\quad ）。\Choice{属性的次序可以任意交换}{允许多值属性}{属性名唯一}{每个属性中所有数据来自同一属性域}
+\item 超码、候选码和主码之间的关系是（\quad ）。\Choice{超码$\subseteq$候选码$\subseteq$主码}{超码$\subseteq$主码$\subseteq$候选码}{主码$\subseteq$候选码$\subseteq$超码}{主码$\subseteq$超码$\subseteq$候选码}
+\item 关系数据库实现数据之间联系的方法是（\quad ）。\ChoiceRow{主码}{外码}{候选码}{超码}
+\item 如下所示关系 R（A，B，C，D）中，可以作为主码的属性组是（\quad ）。\[\begin{array}{c|cccc}R&A&B&C&D\\\hline &1&2&1&1\\&2&1&1&2\\&2&1&1&1\\&1&2&1&2\end{array}\]\ChoiceRow{AB}{BC}{CD}{AD 或 BD}
+\item 设有如下所示关系 R（A，B）和 S（C，D，A），R 的主码是 A，S 的主码是 C、外码是 A（参照 R.A），则能够插入关系 S 的元组是（\quad ）。\[\begin{array}{c|cc}R&A&B\\\hline &1&4\\&2&5\\&3&6\end{array}\qquad\begin{array}{c|ccc}S&C&D&A\\\hline &1&3&1\\&2&4&2\end{array}\]\ChoiceRow{（1，2，3）}{（3，2，1）}{（1，2，1）}{（4，5，6）}
+\end{enumerate}
+\newpage
+\begin{enumerate}[start=9]
+\item 将上题中的 2 个关系 R 和 S（未插入元组前）进行 $R*\infty S$ 后的运算结果包含（\quad ）个元组。\ChoiceRow{5}{6}{3}{2}
+\item 对第 8 题中的关系 R 和 S，若将属性 A 定义为 S 的外码时使用了 ON UPDATECASCADE 短语（级联更新），将 R 中第一个元组的 A 属性值更新为 4 时，S 中第一个元组 A 属性的值（\quad ）。\Choice{不变}{变为 4}{变为 NULL}{拒绝更新，返回错误信息}
+\item 设有一个关系 R（A，B），如果要找出 B 属性的最后一个字母为 A，并且至少包含 2 个字母的查询条件子句应写成 WHERE B LIKE（\quad ）。\ChoiceRow{‘\_A\%’}{‘\_A’}{‘\_\%A’}{‘\%A’}
+\item SQL 中谓词 EXIST 可用来测试一个集合是否（\quad ）。\ChoiceRow{有重复元组}{有重复列名}{为非空集合}{有空值}
+\item 条件子句 WHERE 工资$>$ALL（SELECT 工资 FROM 职工 WHERE 部门号=1）的含义为（\quad ）。\Choice{比 1 号部门中某个职工的工资高}{比 1 号部门中所有职工的工资都高}{比 1 号部门中所有职工的工资总和高}{无法比较，返回错误信息}
+\item 下列关于数据库系统中空值的描述错误的是（\quad ）。\Choice{包含空值的算术表达式的运算结果为 NULL}{COUNT（＊）将统计包含空值的行}{空值就是 0 或者空字符串}{可通过 IS NULL 运算符测试是否为空值}
+\item 在视图上不能完成的操作是（\quad ）。\Choice{更新视图}{查询}{在视图上定义新的基本表}{在视图上定义新视图}
+\item 数据库设计的（\quad ）阶段的主要任务是调查和分析用户的应用需要，为概念结构设计做好充分准备。\ChoiceRow{需求分析}{逻辑设计}{物理设计}{运行设计}
+\item 下列关于触发器的描述错误的是（\quad ）。\ChoiceLong{触发器是一种实现复杂完整性约束的特殊存储过程}{触发器必须创建在一个特定的表上}{触发器通过 EXECUTE 语句调用}{触发器中使用了两张专用的临时表 inserted 和 deleted}
+\item 事务使数据库“从一个一致状态转变到另一个一致状态”的性质称为事务的（\quad ）。\ChoiceRow{原子性}{一致性}{隔离性}{持久性}
+\item 下列关于封锁的描述错误的是（\quad ）。\ChoiceLong{封锁可以避免数据的不一致性，但可能会引起系统死锁}{加锁协议中规定“先申请先服务”的原则，可以避免数据库系统出现活锁}{封锁对象的大小称为封锁的粒度}{两段锁协议能够预防死锁}
+\item 以下不属于服务器端脚本语言的是（\quad ）。\ChoiceRow{JSP}{PHP}{ASP}{ADO}
+\end{enumerate}
+\Warn{原卷第 9 题写作 $R*\infty S$。第 11 题用全角横线排印通配符，重排按下划线抄录。第 12 题原写 EXIST。}
+\newpage
+\Q{二、填空题}{每空 2 分，共 16 分}
+\begin{enumerate}
+\item B/S 结构是\blank 结构的简称。
+\item \blank 管理机制可以简化授权的工作量。
+\item \blank 是用于协调 SQL 的集合处理方式与单记录处理方式的机制。
+\item 设有 3 个关系模式：\par 职工（职工号，姓名，年龄，性别）\par 公司（公司号，名称，地址）\par 工作（职工号，公司号，工资）\par 在定义表结构时，用 SQL 子句实现下列完整性约束：\par （1）职工表中职工号非空且唯一\underline{\hspace{44mm}}。\par （2）工作表中职工号的值必须是职工表中的有效职工号\underline{\hspace{44mm}}。\par （3）职工的工资不能低于 800 元\underline{\hspace{44mm}}。\par （4）男职工的年龄在 18--55 岁之间\underline{\hspace{44mm}}。\Space{5mm}
+\item 对上题中的 3 个关系，写出检索金山公司所有职工的姓名和工资的关系代数表达式\par\noindent\rule{0pt}{7mm}\hrulefill。\Space{5mm}
+\end{enumerate}
+\Q{三、简答题}{14 分}
+\begin{enumerate}
+\item 试述文件系统的主要缺陷。（4 分）\Space{18mm}
+\item 简述数据库恢复的基本原理和 REDO/UNDO 恢复策略。（4 分）\Space{18mm}
+\item 设有如下两个事务：\par $T_1$　读 B；A=B+1；写回 A\par $T_2$　读 A；B=A+1；写回 B\par （1）设 A、B 的初值均为 2，若某一并发调度的执行结果为 A=3、B=3，则该调度是否正确？为什么？（3 分）\par （2）利用封锁的方法给出一个可串行化调度，并给出执行结果。（3 分）\Space{18mm}
+\end{enumerate}
+\newpage
+\Q{四、设计题}{50 分}
+\begin{enumerate}
+\item 某企业集团有若干工厂，每个工厂生产多种产品，且每一种产品可以在多个工厂生产，每个工厂按照固定的计划数量生产产品；每个工厂聘用多名职工，且每个职工只能在一个工厂工作，工厂聘用职工有聘期和工资。工厂的属性有工厂编号、厂名、地址，产品的属性有产品编号、产品名、规格，职工的属性有职工号、姓名。\par （1）请根据上述规则设计此数据库的 E-R 模型，要求在 E-R 图中注明属性和联系的类型。（6 分）\par （2）将 E-R 模型转换成关系模型，并指出每个关系模式的主码。（6 分）\Space{47mm}
+\item 设有关系模式 R（运动员编号，比赛项目，成绩，比赛类别，比赛主管），如果规定：每个运动员每参加一个比赛项目，只有一个成绩；每个比赛项目只属于一个比赛类别；每个比赛类别只有一个比赛主管。试完成以下题目：\par （1）写出关系模式 R 的基本函数依赖集，并找出候选码。（4 分）\par （2）判断 R 最高达到第几范式，并说明理由。（2 分）\par （3）如果有必要，将 R 分解成 3NF 模式集。（6 分）\Space{29mm}
+\newpage
+\item 设有图书关系 BOOK（BID，BNAME，QTY），属性依次是书号、书名、库存数量。规定当一批图书出库时，首先判断库存数量，如果大于或等于出库数量，则执行出库操作，并通知客户库存余量；否则，不执行出库操作，并发出“库存不足”警告信息。设计一个存储过程来实现此功能，该存储过程有书号（@bid）和出库数量（@s）2 个参数。同时，要求设计一个 SQL 程序验证存储过程的作用。（10 分）\Space{35mm}
+\item 设有 4 个关系模式：\par 供应商关系　S（SNO，SNAME，CITY），属性依次是供应商号、供应商名称和所在城市；\par 零件关系　P（PNO，PNAME，COLOR），属性依次是零件号、零件名和颜色；\par 工程关系　J（JNO，JNAME，CITY），属性依次是工程号、工程名和所在城市；\par 供应关系　SPJ（SNO，PNO，JNO，QTY），属性依次是供应商号、零件号、工程号和数量。\par 用 SQL 语句实现下列操作：\par （1）查询 S1 号供应商所在城市。（2 分）\par （2）查询为 J1 号工程提供 P1 号零件的供应商号和供应数量，查询结果按供应数量降序排列。（2 分）\par （3）查询为 J1 号工程提供红色零件的供应商号。（2 分）\par （4）查询与其提供零件的供应商所在城市为同一城市的工程号。（2 分）\par （5）统计杭州供应商的数量。（2 分）\par （6）统计每个工程的零件总数。（2 分）\par （7）查询比 S1 号供应商供应的零件数量多的供应商号。（2 分）\par （8）删除为 J1 号工程提供零件的供应商信息。（2 分）
+\end{enumerate}
+\end{document}

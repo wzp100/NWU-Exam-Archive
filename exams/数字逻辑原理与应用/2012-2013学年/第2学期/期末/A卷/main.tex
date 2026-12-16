@@ -1,0 +1,206 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字逻辑原理与应用}
+\fancyhead[R]{\footnotesize 2012–2013学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node[above]at(.85,1.29){FF$_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\gt}[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.44,-.45) rectangle (.44,.45);\node at(0,0){$#3$};
+ \ifnum#4=1 \Nout{.53}{0}\else \draw(.44,0)--(.62,0);\fi
+\end{scope}}
+\newcommand{\hi}[2]{\draw (#1,#2)node[port]{}node[above]{1};}
+\newcommand{\MonoInput}[1]{
+ \draw[->](-.30,0)--(7.50,0)node[right]{$t$};
+ \draw[->](0,-.22)--(0,3.05)node[left]{$u_I$};
+ \foreach \y/\l in {.80/2,1.60/4}{\draw[dashed](0,\y)node[left]{\l}--(6.92,\y);}
+ \draw[thick,domain=0:6.75,samples=120,smooth]plot(\x,{1.20-1.20*cos(120*\x)});
+ \draw[->](-.30,-3.02)--(7.50,-3.02)node[right]{$t$};
+ \draw[->](0,-3.24)--(0,-.54)node[left]{$u_O$};
+ \ifnum#1=1
+ \foreach \u in {.91226,3.91226}{
+   \draw[densely dashed](\u,1.60)--(\u,-3.02);
+   \draw[densely dashed](\u+1.50,.8)--(\u+1.50,-3.02);}
+ \node[left]at(0,-1.08){H};\node[left]at(0,-3.02){L};
+ \draw[very thick](0,-1.08)--(.91226,-1.08)--(.91226,-3.02)--(2.41226,-3.02)--(2.41226,-1.08)
+ --(3.91226,-1.08)--(3.91226,-3.02)--(5.41226,-3.02)--(5.41226,-1.08)--(6.75,-1.08);
+ \fi}
+\newcommand{\schmitt}[1]{\begin{center}
+ \begin{tikzpicture}[wire,font=\small,x=.94cm,y=.89cm]
+ \draw(0,-1.23)rectangle(2.62,1.43);
+ \foreach \x/\y/\l in {.85/1.16/8,1.77/1.16/4,.85/-.96/1,1.77/-.96/5,.22/.52/2,.22/-.34/6,2.37/.09/3}
+ \node at(\x,\y){\l};
+ \draw(.85,1.43)--(.85,2.25)--(2.95,2.25)node[right]{6 V} (1.77,1.43)--(1.77,2.25)node[dot]{};
+ \draw(0,.52)--(-.65,.52)--(-.65,-.34)--(0,-.34)
+ (-.65,.09)node[dot]{}--(-1.49,.09)node[port]{}node[left]{$u_I$};
+ \draw(2.62,.09)--(3.47,.09)node[port]{}node[right]{$u_O$};
+ \draw(.85,-1.23)--(.85,-2.70)--(1.77,-2.70)node[dot]{}--(1.77,-2.11) (1.77,-1.23)--(1.77,-1.93);
+ \draw(1.45,-1.93)--(2.09,-1.93) (1.45,-2.11)--(2.09,-2.11)node[right]{$0.01\,\mu\mathrm F$};\Gr{1.77}{-2.70}
+ \begin{scope}[shift={(6.05,0)}]\MonoInput{0}\end{scope}
+ \end{tikzpicture}\FF{#1}
+\end{center}}
+\newcommand{\tabOneSixOne}[1]{
+ \begin{center}\small
+ \textbf{表 #1\quad 74LS161 功能表}\par\smallskip
+ \begin{tabular}{cccccl}\toprule
+ CP & $\overline R_D$ & $\overline{\rm LD}$ & EP$\cdot$ET & $Q_3Q_2Q_1Q_0$ & 工作状态\\\midrule
+ $\times$ & 0 & $\times$ & $\times$ & 0000 & 异步清零\\
+ $\uparrow$ & $\times$ & 0 & $\times$ & $D_3D_2D_1D_0$ & 同步置数\\
+ $\uparrow$ & 1 & 1 & 0 & \multicolumn{2}{c}{保持}\\
+ $\uparrow$ & 1 & 1 & 1 & \multicolumn{2}{c}{计数}\\\bottomrule
+ \end{tabular}
+ \end{center}}
+\newcommand{\cellSixOne}[3]{\begin{scope}[shift={(#1,#2)},font=\footnotesize]
+ \draw(0,0)rectangle(4.28,3.22) (0,.36)--(.21,.52)--(0,.68);
+ \node at(.54,.74){CP};\node at(2.14,1.76){\textbf{74LS161}};
+ \node[left]at(4.19,2.12){CO};\node[right]at(.09,2.12){ET};
+ \node[right]at(.09,1.30){EP};
+ \node at(2.14,1.25){#3};
+ \foreach \x/\y in {.66/3,1.65/2,2.64/1,3.63/0}{\node at(\x,2.98){$Q_\y$};\node at(\x,.24){$D_\y$};}
+ \node at(1.21,.75){$\overline R_D$};\node at(3.15,.75){$\overline{\mathrm{LD}}$};
+ \draw(1.15,.5)--(1.15,0) (3.15,.5)--(3.15,0);
+ \Nout{1.15}{-.09}\Nout{3.15}{-.09}
+\end{scope}}
+\newcommand{\gap}[1][21mm]{\underline{\hspace{#1}}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数栏留空　考试日期未显示\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\textbf{注意}\quad 所有答案都写在答题纸上，标明题号，本试卷上出现的答案无效！
+
+\Q{一、填空题}{每空 1 分，共 22 分}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.75em,itemsep=5pt]
+\item 已知 $X=-1101$，则 $[X]_{\text{原码}}$ 为\gap，$[X]_{\text{反码}}$ 为\gap，$[X]_{\text{补码}}$ 为\gap。
+\item $(11001010.1101)_2$ 的八进制数是\gap，十六进制数是\gap。
+\item $(10111110.001101)_{2421}$ 的十进制数为\gap。
+\item 逻辑代数中的三种基本逻辑运算分别是\gap、\gap、\gap。
+\item 对于三个变量的逻辑函数，所有最小项有\gap 个。
+\item 判断冒险的两种方法是\gap 和\gap。
+\item 通常 7 段数码显示管有\gap 和\gap 两种连接方法。
+\item 译码器“使能”端的用途有，消除译码器输出的\gap 和\gap，扩大译码器的\gap。
+\item 八选一数据选择器的地址输入端有\gap 位。
+\item[9.] 每个触发器可记录\gap 位二进制码，它有\gap 个稳态。
+\item 时序电路可以分为\gap 和\gap 两大类。
+\end{enumerate}
+\Warn{原卷填空题连续两道编号 9，仍照录。第 3 题小数部分印为 6 位，末组不满 4 位。}
+
+\Q{二、判断题}{每题 2 分，共 10 分}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.75em,itemsep=5pt]
+\item 逻辑代数中，若 $A+B=A+C$，则 $B=C$。\hfill（\quad）
+\item 标准与或式是由最小项相或构成的逻辑表达式。\hfill（\quad）
+\item 余 3 码和格雷码都是有权码。\hfill（\quad）
+\item 设计包含任意项的组合逻辑电路时，利用任意项的随意性有利于输出函数的化简。\hfill（\quad）
+\item 译码器属于组合逻辑电路。\hfill（\quad）
+\end{enumerate}
+
+\newpage
+\Q{三、简答题}{每题 6 分，共 18 分}
+1、简述逻辑代数中的反演规则和对偶规则。\Space{12mm}
+
+2、简述行波进位加法器和先行进位加法器的特点及优缺点。\Space{12mm}
+
+3、简述组合逻辑电路与时序电路的区别。\Space{12mm}
+
+\Q{四、分析题}{每题 10 分，共 20 分}
+1、分析图 1 所示的组合逻辑电路，写出逻辑函数表达式、真值表，并说明电路的逻辑功能。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.09cm,y=1.08cm]
+ \gt{2.85}{4.5}{=1}{0}\gt{6.1}{3.95}{=1}{0}
+ \gt{6.1}{2.35}{\&}{1}\gt{6.1}{.75}{\&}{1}\gt{8.91}{1.55}{\&}{1}
+ \draw(0,4.77)node[left]{$A$}--(.52,4.77)node[dot]{}--(2.41,4.77)
+ (0,4.23)node[left]{$B$}--(1.12,4.23)node[dot]{}--(2.41,4.23)
+ (0,3.68)node[left]{$C$}--(1.72,3.68)node[dot]{}--(5.66,3.68);
+ \draw(.52,4.77)--(.52,4.36)to[vjump](.52,4.10)--(.52,3.81)to[vjump](.52,3.55)--(.52,.48)--(5.66,.48)
+ (1.12,4.23)--(1.12,3.81)to[vjump](1.12,3.55)--(1.12,1.02)--(5.66,1.02)
+ (1.72,3.68)--(1.72,2.08)--(5.66,2.08);
+ \draw(3.47,4.5)--(4.73,4.5)--(4.73,4.22)node[dot]{}--(5.66,4.22)
+ (4.73,4.22)--(4.73,3.81)to[vjump](4.73,3.55)--(4.73,2.62)--(5.66,2.62);
+ \draw(6.72,3.95)--(10.40,3.95)node[right]{$F_1$}
+ (6.72,2.35)--(7.58,2.35)--(7.58,1.82)--(8.47,1.82)
+ (6.72,.75)--(7.58,.75)--(7.58,1.28)--(8.47,1.28)
+ (9.53,1.55)--(10.40,1.55)node[right]{$F_2$};
+\end{tikzpicture}\FF{1}
+\end{center}
+\Space{37mm}
+\newpage
+\Q{四、分析题（续）}{10 分}
+2、分析图 2 所示的同步时序电路。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \foreach\x/\q in{0/2,3.65/1,7.30/0}{
+ \draw(\x,3.30)rectangle(\x+1.96,4.96);
+ \node at(\x+.48,4.52){$\bar Q$};\node at(\x+1.48,4.52){$Q$};
+ \node at(\x+.48,3.73){CP};\node at(\x+1.48,3.73){D};
+ \draw(\x+.48,3.30)--(\x+.48,2.17)
+ (\x+1.48,4.96)--(\x+1.48,6.47)node[above]{$Q_{\q}$};}
+ \draw(-.78,2.17)node[left]{CP}--(.48,2.17)node[dot]{}--(4.13,2.17)node[dot]{}--(7.78,2.17);
+ \draw(1.48,3.30)--(1.48,2.31)to[vjump](1.48,2.03)--(1.48,-.14)--(5.94,-.14)node[dot]{}--(8.22,-.14)--(8.22,.4);
+ \draw(5.13,5.50)node[dot]{}--(5.94,5.50)--(5.94,2.89)to[vjump](5.94,2.61)--(5.94,2.31)to[vjump](5.94,2.03)--(5.94,-.14);
+ \draw(5.13,3.30)--(5.13,2.75)--(6.58,2.75)--(6.58,5.67)--(8.78,5.67)node[dot]{};
+ \draw(7.78,4.96)--(7.78,5.27)--(8.64,5.27)to[jump](8.92,5.27)--(9.99,5.27)to[jump](10.27,5.27)--(10.84,5.27)--(10.84,-.14)--(8.76,-.14)--(8.76,.4);
+ \draw(.48,4.96)--(.48,6.07)--(1.34,6.07)to[jump](1.62,6.07)--(4.99,6.07)to[jump](5.27,6.07)--(8.64,6.07)to[jump](8.92,6.07)--(10.13,6.07)--(10.13,1.53)--(9.09,1.53)--(9.09,1.83);
+ \draw(7.96,.4)rectangle(9.02,1.15);\node at(8.49,.78){\&};\Nout{8.49}{1.24}
+ \draw(8.49,1.33)--(8.49,1.83) (8.25,1.83) rectangle (9.31,2.58) (8.78,2.58)--(8.78,3.30);
+ \node at(8.78,2.21){\&};
+\end{tikzpicture}\FF{2}
+\end{center}
+\Space{16mm}
+\Q{五、设计题}{每题 10 分，共 30 分}
+1、用适当的门，设计实现下列函数
+\[
+ F(A,B,C,D)=\sum m(1,2,3,7)+\sum d(10,11,12,13,14,15).
+\]
+\Space{13mm}
+2、某汽车驾驶员培训班进行结业考试。有三名评判员，其中 $A$ 为主评判员，$B$ 和 $C$ 为副评判员。在评判时，按照少数服从多数原则，但如果主评判员 $A$ 认为合格，亦可通过。试用“与非”门实现该电路。
+\Space{13mm}
+
+3、设计出可重叠 1101 序列检测器的原始状态图和原始状态表，该电路有一个输入 $X$，一个输出 $Z$，当出现 1101 序列时，输出 $Z=1$，否则 $Z=0$。
+\Space{14mm}
+\end{document}

@@ -1,0 +1,154 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2016–2017学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、简答题}{系统与滤波器}
+\keypt{1．收敛域判据}对已约去公因子的有理系统函数，因果要求 ROC 为最外极点以外且包含无穷远点，对应 $h(n)=0$（$n<0$）。稳定的充要条件是 ROC 包含整个单位圆，因为在 $|z|=1$ 时 $\sum_n|h(n)z^{-n}|=\sum_n|h(n)|$。因果且稳定要求极点都严格位于单位圆内。
+\keypt{2．频率采样定理}在 $[0,2\pi)$ 对 DTFT 作 $N$ 点等距采样，得到 $X(k)=X(\eu^{\iu2\pi k/N})$。利用复指数正交性，
+\[
+ \frac1N\sum_{k=0}^{N-1}X(k)\eu^{\iu2\pi kn/N}
+   =\sum_{\ell\in\mathbb Z}x(n+\ell N).
+\]
+要从一个周期恢复始于 0 的长度 $L$ 序列，应取 $N\ge L$，否则周期延拓发生时域混叠。所以本题至少需 \Ans{1024 点}。
+\keypt{3．相位判别}线性相位指通带内展开相位为 $\phi(\omega)=-\alpha\omega+\phi_0$，因而群延迟 $-\ddt\phi/\ddt\omega=\alpha$ 为常数。可直接检验群延迟，或把频响提出延时因子后检查余下部分是否为实函数乘固定相位。对长度 $N$ 的实 FIR，检验 $h(n)=\pm h(N-1-n)$，此时 $\alpha=(N-1)/2$，符号变化所引起的 $\pi$ 跳变按广义线性相位处理。
+\keypt{4．IIR 与 FIR}FIR 的冲激响应有限长，常以非递归抽头实现，系数有限即稳定，对称或反对称时能获得严格的广义线性相位。IIR 的冲激响应无限长，通常靠反馈实现，同样幅频指标下往往阶数较低，但须检查极点及量化后的稳定性，一般只能近似线性相位。递归与否是结构特点，分类依据仍是冲激响应长度。
+\Q{二、填空题}{速查，$q=z^{-1}$}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&8\\
+2&$-3q/(2-5q+2q^2)$，$1/2<|z|<2$\\
+3&8 点为 $\{8,0,0,0,0,0,0,0\}$。16 点的第 0 项为 8，非零偶数项为 0，奇数项为 $1-\iu\cot(\pi k/16)$\\
+4&$(1-q)/(1-5q+6q^2)$，极点 $2,3$\\
+5&并联型，级联型\\\bottomrule
+\end{tabularx}
+\keypt{1．周期}要求 $3\pi N/4=2\pi k$，即 $3N=8k$，最小整数周期为 8。
+\keypt{2．两侧几何和}分别对 $n\ge0$ 与 $n<0$ 求和，
+\[
+ X(z)=\frac1{1-z^{-1}/2}+\frac{z/2}{1-z/2}
+  =\frac{-3z^{-1}}{2-5z^{-1}+2z^{-2}} .
+\]
+收敛域取 $|z|>1/2$ 和 $|z|<2$ 的交集。$z=1$ 时为 3，等于全部样值之和。
+\newpage
+\Q{二、填空题（续）}{几何级数与网络结构}
+\keypt{3．矩形序列}对 $N=8,16$，令 $W_N=\eu^{-\iu2\pi/N}$，第 0 项为 8。其余频点为
+\[
+ X_N(k)=\frac{1-W_N^{8k}}{1-W_N^k}.
+\]
+8 点时分子恒为零。16 点时分子为 $1-(-1)^k$，故偶数点为零，奇数点化简为 $2/(1-\eu^{-\iu\pi k/8})=1-\iu\cot(\pi k/16)$。核验 $X_{16}(2k)=X_8(k)$。
+\keypt{4．信号流图}记中间延时链入口为 $w$。由反馈 $W=X+(5q-6q^2)W$，前馈 $Y=(1-q)W$。分母为 $(1-2q)(1-3q)$，分子在两个极点均不为零，得表中结论。
+\keypt{5．并联与级联}并联型的各支路互不依赖，具备并行计算能力时可同时运算，缩短运算时间。级联型用一、二阶节分组存放零极点，适合单独调整。
+\Q{三、1　共轭对称与反对称}{实偶序列}
+按 $x_e(n)=[x(n)+x^*(-n)]/2$ 和 $x_o(n)=[x(n)-x^*(-n)]/2$。本题 $x(-n)=x(n)$ 且为实数，故 $x_e(n)=x(n),\ x_o(n)=0$。正负指数配对得
+\[
+ X_e(\eu^{\iu\omega})=3+4\cos\omega+2\cos 2\omega=(1+2\cos\omega)^2,
+ \qquad X_o(\eu^{\iu\omega})=0.
+\]
+在 $\omega=0$ 处频谱为 9，等于 $1+2+3+2+1$。变换为实偶函数，符合共轭对称性。
+\Q{三、2　系统性质}{叠加和时移}
+\keypt{（1）$nx(n)$}对输入线性组合逐项分配乘数 $n$，故线性。移位输入后为 $nx(n-1)$，移位输出为 $(n-1)x(n-1)$，取 $x(n)=1$ 即不相等。故是线性时变系统。
+\keypt{（2）$2^{x(n)}$}零输入输出 1，违反线性性。但输入移位和输出移位均给出 $2^{x(n-m)}$，故是非线性时不变系统。两者均非 LTI。
+\newpage
+\Q{四、1　两种卷积}{先展开再折叠}
+记 $q=z^{-1}$。将两个序列的多项式相乘得
+\[
+\begin{aligned}
+ X_l(z)&=(2+q+q^2+2q^3)(1+3q+3q^2+q^3)\\
+ &=2+7q+10q^2+10q^3+10q^4+7q^5+2q^6 .
+\end{aligned}
+\]
+因此 $x_l=\{2,7,10,10,10,7,2\}$。将下标相差 4 的项相加得
+\[
+ x_c=\{2+10,\ 7+7,\ 10+2,\ 10\}=\boxed{\{12,14,12,10\}} .
+\]
+两序列均从 $n=0$ 起。验算 $x_c(0)=2+1+3+6=12$，两种卷积的总和均为 $6\times8=48$。
+\Q{四、2　双边冲激响应}{收敛域与系统性质}
+\keypt{（1）逆变换}按 $\tfrac12<|z|<2$，对极点 $1/2$ 用右边展开，对极点 2 用左边展开。设 $q=z^{-1}$，
+\[
+ H(z)=\frac1{1-\tfrac12 q}-\frac1{1-2q}
+ \ \Longrightarrow\
+ h(n)=2^{-n}u(n)+2^nu(-n-1)=\boxed{2^{-|n|}}.
+\]
+正、负两边各为几何级数，绝对和为 $1+2\sum_{n=1}^\infty2^{-n}=3$。
+\keypt{（2）频率响应}ROC 含单位圆，在 $z=\eu^{\iu\omega}$ 上求值，
+\[
+ H(\eu^{\iu\omega})=\frac{-3\eu^{-\iu\omega}}{2-5\eu^{-\iu\omega}+2\eu^{-2\iu\omega}}
+  =\boxed{\frac{3}{5-4\cos\omega}} .
+\]
+该频响实偶，$H(1)=3,\ H(-1)=1/3$，与双边实偶的冲激响应一致。
+\keypt{（3）判据}冲激响应在负下标处非零，例如 $h(-1)=1/2$，所以系统非因果。冲激响应绝对可和，且 ROC 含单位圆，故系统 BIBO 稳定。
+\Q{四、3　冲激响应不变法}{从模拟域到数字域}
+\keypt{模拟极点与采样}$H_a(s)=(2s+5)/[(s+2)(s+3)]=1/(s+2)+1/(s+3)$。取因果解 $h_a(t)=(\eu^{-2t}+\eu^{-3t})u(t)$。$T=1$ 时，令 $a=\eu^{-2},b=\eu^{-3}$，则
+\[
+ h(n)=(a^n+b^n)u(n),\qquad
+ H(z)=\frac{2-(a+b)z^{-1}}{1-(a+b)z^{-1}+abz^{-2}}.
+\]
+其中 $a+b\approx0.185122,\ ab=\eu^{-5}\approx0.006738$。ROC 为 $|z|>a$，因为 $0<b<a<1$，系统因果稳定。
+\keypt{直接 II 型}两个延时共用，按
+\[
+ w(n)=x(n)+(a+b)w(n-1)-ab\,w(n-2),\qquad
+ y(n)=2w(n)-(a+b)w(n-1)
+\]
+连接各抽头。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[sum](p)at(-3.2,0){$+$};\node[sum](t)at(3.2,0){$+$};
+\draw[axis](-4.5,0)node[left]{$x(n)$}--(p);
+\node[dot,label=above:{$w(n)$}](w0)at(0,0){};
+\draw[axis](p)--(w0);
+\foreach \r/\s in {0/1,1/2}{
+ \node[dot](w\s)at(0,{-1.45*\s}){};
+ \node[box](m\s)at(0,{-1.45*\r-.725}){$z^{-1}$};
+ \draw[axis](w\r)--(m\s);\draw[axis](m\s)--(w\s);
+}
+\draw[axis](w1)--node[above]{$a+b$}(-2.5,-1.45)--(p);
+\draw[axis](w2)--node[above]{$-ab$}(-3.7,-2.9)--(p);
+\draw[axis](w0)--node[above]{$2$}(t);
+\draw[axis](w1)--node[above]{$-(a+b)$}(2.6,-1.45)--(t);
+
+\draw[axis](t)--++(1.3,0)node[right]{$y(n)$};
+\end{tikzpicture}
+\end{center}
+零初态下取 $x(n)=\delta(n)$，输出首两项为 $2,\ 2(a+b)-(a+b)=a+b$，与直接采样一致。
+\end{document}

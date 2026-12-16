@@ -1,0 +1,190 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}基础物理（下）}
+\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usetikzlibrary{decorations.markings}
+\tikzset{flow/.style={postaction={decorate},decoration={markings,mark=at position .62 with {\arrow{Stealth}}}}}
+\newcommand{\varoiint}{\mathop{\vcenter{\hbox{\ooalign{\hfil$\scriptstyle\bigcirc$\hfil\cr$\displaystyle\iint$\cr}}}}\nolimits}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Hint{闭卷，印数手写 600。请把所有的答案写在答题纸上。原卷科目印作“基础物理下”。}
+\Warn{两页出题日期不同。第 1 页为 2016 年 12 月 22 日，第 2 页为 2016 年 12 月 20 日。}
+\Q{一、选择题}{每小题 3 分，共 30 分}
+\begin{enumerate}
+\item 在静电场中，高斯定理告诉我们（\quad ）
+\ChoiceLong{高斯面内不包围电荷，则高斯面上各点 $\vec E$ 的量值处处相等}{高斯面上各点 $\vec E$ 只与面内电荷有关，与面外电荷无关}{穿过高斯面的电通量与面内电荷有关，但与面内电荷分布无关}{穿过高斯面的电通量为零，则高斯面上各点的 $\vec E$ 必为零}
+\item 某电场的电力线分布情况如图所示。一负电荷从 $M$ 点移到 $N$ 点。有人根据这个图作出下列几点结论，其中哪点是正确的？（\quad ）
+\par\noindent\begin{minipage}[c]{.58\linewidth}
+\Choice{电场强度 $E_m>E_n$}{电势 $U_m>U_n$}{电势能 $W_m>W_n$}{电场力的功 $A\le0$}
+\end{minipage}\begin{minipage}[c]{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.88,font=\small,>=Stealth]
+\draw[thick,flow] (0,0) ..controls (.7,1.54) and (1.75,2.12)..(3.18,2.18);
+\draw[thick,flow] (1.6,0) ..controls (2.6,1.38) and (4,1.94)..(5.55,2.12);
+\draw[thick,flow] (2.78,0) ..controls (3.7,.83) and (4.8,1.06)..(5.88,1.09);
+\draw[dashed,->] (4.08,.79) node[below right]{$M$} ..controls (3.22,1.3) and (1.7,1.31)..(.58,.97) node[left]{$N$};
+\end{tikzpicture}\end{minipage}
+\item 在静电场中，下列说法中哪一个是正确的？（\quad ）
+\Choice{带正电荷的导体，其电势一定是正值}{等势面上各点的场强一定相等}{场强为零处，电势也一定为零}{场强相等处，电势梯度矢量一定相等}
+\item 在静电场中作一个闭合曲面 $S$，若有 $\varoiint_S\vec D\cdot\mathrm d\vec s=0$（$\vec D$ 为电位移矢量），则 $S$ 内（\quad ）
+\Choice{既无自由电荷，也无束缚电荷}{自由电荷的代数和为零}{自由电荷和束缚电荷的代数和为零}{没有自由电荷}
+\item 如图所示，流出纸面的电流为 $2I$，流入纸面的电流为 $I$，$L_1$、$L_2$、$L_3$ 和 $L_4$ 分别是图示的闭合积分路径。根据安培环路定理，下列关于磁感应强度 $\vec B$ 的正确表述是（\quad ）
+\par\noindent\begin{minipage}[c]{.59\linewidth}\small
+\Choice{$\oint_{L_1}\vec B\cdot\mathrm d\vec l=2\mu_0 I$}{$\oint_{L_2}\vec B\cdot\mathrm d\vec l=\mu_0 I$}{$\oint_{L_3}\vec B\cdot\mathrm d\vec l=-\mu_0 I$}{$\oint_{L_4}\vec B\cdot\mathrm d\vec l=\mu_0 I$}
+\end{minipage}\begin{minipage}[c]{.4\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth,scale=.94]
+\draw (-1,0) circle(.79) (1,0) circle(.79);
+\draw (0,0) ellipse (2.43 and 1.23) (0,0) ellipse (2.79 and 1.53);
+\draw[->] (-1.79,0) arc (180:158:.79);\draw[->] (1.79,0) arc (0:36:.79);
+\draw[->] (-.35,-1.218)--(.13,-1.229);\draw[->] (.32,1.519)--(-.18,1.526);
+\node at (-1,0){$\odot$};\node at (-1,.39){$2I$};
+\node at (1,0){$\otimes$};\node at (.6,0){$I$};
+\node at (-2.02,0){$L_1$};\node at (2.02,0){$L_2$};
+\node at (0,-.93){$L_3$};\node at (0,1.78){$L_4$};
+\end{tikzpicture}\end{minipage}
+\newpage
+\item 四条相互平行的载流长直导线电流强度均为 $I$，分布在边长为 $2a$ 的正方形四个顶点上，电流方向如图所示。则中心 $O$ 点处的磁感应强度大小为（\quad ）
+\par\noindent\begin{minipage}[c]{.69\linewidth}
+\Choice{$B=\dfrac{2\mu_0I}{\pi a}$}{$B=\dfrac{\sqrt2\mu_0I}{\pi a}$}{$B=0$}{$B=\dfrac{\mu_0I}{\pi a}$}
+\end{minipage}\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+\draw[dashed] (-1,-1) rectangle (1,1) (-1,-1)--(1,1) (-1,1)--(1,-1);
+\foreach \y in {1,-1}{\node[fill=white,inner sep=.3pt] at (-1,\y){$\otimes$};\node[left] at (-1.15,\y){$I$};
+\node[fill=white,inner sep=.3pt] at (1,\y){$\odot$};\node[right] at (1.15,\y){$I$};}
+\node[above] at (0,1){$2a$};\fill(0,0) circle(1.2pt) node[right=2pt]{$O$};
+\end{tikzpicture}\end{minipage}
+\item 一薄金属圆盘放在均匀磁场中，磁场的方向垂直盘面向下，如图所示。当盘以恒定的角速度 $\omega$ 绕通过盘心 $O$ 且与盘面垂直的轴逆时针旋转时，则（\quad ）
+\par\noindent\begin{minipage}[c]{.7\linewidth}
+\ChoiceLong{整个金属盘仍然是个等势体}{盘心的电势高于其它位置的电势}{盘心的电势低于其它位置的电势}{整个圆盘电势为零}
+\end{minipage}\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=.88]
+\foreach \x in {-1.3,-.65,0,.65,1.3}{\draw[->] (\x,1.05)--(\x,-1.14);}
+\draw[fill=black!5] (0,0) ellipse (1.61 and .61);
+\foreach \x in {-1.3,-.65,0,.65,1.3}{\draw[->] (\x,1.05)--(\x,.09);}
+\fill (0,0) circle(1.4pt) node[below]{$O$};
+\draw[->,thick] (1.79,0) arc (0:64:1.79 and .76);
+\node at (1.93,.53){$\omega$};\node at (0,-1.42){$\vec B$};
+\end{tikzpicture}\end{minipage}
+\item 对位移电流有下列四种说法，正确的是（\quad ）
+\Choice{位移电流是由变化电场产生的}{位移电流的热效应服从焦耳—楞次定律}{位移电流是由变化磁场产生的}{位移电流的磁效应不服从安培环路定理}
+\item 在夫琅和费单缝衍射中，若用白色平行光垂直照射，则衍射图样（从中央向两边看）（\quad ）
+\ChoiceLong{不会出现，因为白光为复色光}{中央亮纹为白色，两边对称分布着由紫到红的彩色光谱}{中央亮纹为白色，两边对称分布着由红到紫的彩色光谱}{中央亮纹为白色，两边对称分布着黑白相间的衍射条纹}
+\item 光强为 $I_0$ 的自然光依次通过两个偏振片 $P_1$ 和 $P_2$，若 $P_1$ 和 $P_2$ 的偏振化方向的夹角为 $\alpha=30^\circ$，则该透射偏振光的强度 $I$ 是（\quad ）
+\ChoiceRow{$\dfrac14I_0$}{$\dfrac{\sqrt2}2 I_0$}{$\dfrac18 I_0$}{$\dfrac38 I_0$}
+\end{enumerate}
+\newpage
+\Q{二、填空题}{每小题 4 分，共 20 分}
+\begin{enumerate}
+\item 一无限长的均匀带电直线（电荷的线密度为 $\lambda$）沿 $Z$ 轴放置，线外区域的场强的两个分量为 $E_x=$\blank，$E_y=$\blank。
+\item 如图所示，长直载流导线电流右侧有 $S_1$、$S_2$ 两个矩形回路平行放置，紧密相接，并与直导线共面，且有一边与长直导线平行。则通过 $S_1$、$S_2$ 磁通量的大小之比 $\Phi_1:\Phi_2=$\blank。
+\begin{center}\begin{tikzpicture}[font=\small,>=Stealth,scale=.79]
+\draw[->] (0,0)node[below left]{$O$}--(7,0) node[right]{$x$};
+\draw[very thick] (0,-.6)--(0,2.9);
+\draw[->,very thick] (0,.6)--(0,1.85) node[left]{$I$};
+\draw[thick] (1,0) rectangle (6,1.95) (2,0)--(2,1.95);
+\foreach \i in {1,...,6}\draw(\i,.08)--(\i,-.08) node[below]{$\i$};
+\node at (1.5,.87){$S_1$};\node at (4,.87){$S_2$};
+\end{tikzpicture}\end{center}
+\item 如图所示，两根彼此紧靠的绝缘导线绕成一个线圈，其 $A$ 端用焊锡将两根导线焊接在一起，另一端 $B$ 处作为连接外电路的两个输入端，则整个线圈的自感系数为\blank。
+\begin{center}\begin{tikzpicture}[font=\small]
+\draw (0,0) ellipse (.22 and .5) (0,.5)--(4.5,.5) (0,-.5)--(4.5,-.5) (4.5,.0) ellipse (.22 and .5);
+\foreach \x in {1,1.85,2.7}{
+\draw[thick] (\x,-.54) --++(.29,1.09);
+\draw[thick] (\x+.09,-.54) --++(.29,1.09);
+\foreach \s in {0,.09}\draw[dashed] (\x+.29+\s,.55)--(\x+.85+\s,-.54);}
+\draw[thick] (1,-.54)--(.85,-1.04)--(.94,-1.04)--(1.09,-.54);
+\draw[thick] (3.55,-.54)--(3.45,-1.04) (3.64,-.54)--(3.75,-1.04);
+\node[left] at (.79,-1.04){$A$};\node[right] at (3.78,-1.04){$B$};
+\end{tikzpicture}\end{center}
+\item 在折射率为 $n_A$ 的玻璃 $A$ 上，涂一折射率为 $n_B$ 的透明薄膜 $B$（$n_A>n_B>1$）。如欲使波长为 $\lambda$ 的单色光从空气中垂直入射到薄膜 $B$ 时反射得到加强，则薄膜 $B$ 的厚度至少应为\blank。
+\item 已知钠的逸出功为 2.49\,eV，用波长为 $\lambda=400\,\mathrm{nm}$ 的紫光照射时，钠放出的光电子的最大初动能是\blank。（$1\,\mathrm{eV}=1.60\times10^{-19}$ 焦耳，普朗克常数 $h=6.63\times10^{-34}$ 焦耳$\cdot$秒）
+\end{enumerate}
+\Warn{第 5 题原图第二页左栏字小，波长首位按笔画及“紫光”释读为 4。}
+\newpage
+\Q{计算题}{40 分}
+\begin{enumerate}
+\item 一平行板电容器两极板的面积均为 $S$，相距为 $d$，其间有一厚度为 $t$、面积也是 $S$ 的平行放置着的金属板，如图所示。不计边缘效应。（1）求平行板电容器电容 $C$（6 分）。（2）讨论金属板离两极板的远近对电容 $C$ 有无影响？（2 分）
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.81]
+\foreach \y in {0,1.53,2.6}{\draw[fill=black!10] (0,\y) rectangle (5.6,\y+.22); \node[right] at (5.7,\y+.11){$S$};}
+\draw (2.8,2.82)--(2.8,3.35) (2.8,0)--(2.8,-.53);
+\draw[<->] (-.42,.22)--node[left]{$d$}(-.42,2.6);
+\draw (0,.22)--(-.59,.22) (0,2.6)--(-.59,2.6);
+\draw[->] (5.14,2.39)--(5.14,1.75);\draw[->] (5.14,.83)--(5.14,1.53);
+\node[right] at (6.23,1.64){$t$};
+\end{tikzpicture}\end{center}
+\Space{13mm}
+\item 一长直空心柱形导体的横截面如图所示，内、外半径分别为 $r$ 和 $R$，载有轴向电流 $I$。设电流在其横截面上均匀分布，$P$ 为空间任意一点，并且到轴线的距离为 $d$。请分别计算（1）$d<r$，（2）$r<d<R$，（3）$d>R$ 处的磁感应强度 $B$ 的大小。（共 12 分）
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.85]
+\fill[even odd rule,black!10] (0,0) circle(1.54) (0,0) circle(.82);
+\draw (0,0) circle(1.54) (0,0) circle(.82);
+\draw[->] (0,0) node[left]{$O$} --node[above left]{$r$}(45:.82);
+\draw[->] (0,0)--node[below left]{$R$}(-45:1.54);
+\end{tikzpicture}\end{center}
+\Space{15mm}
+\item 如图所示，无限长直导线中载有交变电流 $I=I_0\sin\omega t$，与其共面的长方形线圈 $ABCD$ 长为 $l$，宽为 $(b-a)$。试求（1）穿过 $ABCD$ 面的磁通量 $\Phi$（4 分）。（2）回路 $ABCD$ 中的感应电动势 $\mathcal E$（4 分）。
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.85]
+\draw[very thick] (0,-.25)--(0,3.57);\draw[very thick,->] (0,1.36)node[left]{$I$}--(0,2.73);
+\draw[thick] (1.65,2.55)node[above left]{$A$}--(1.65,0)node[below left]{$B$}--(3.4,0)node[below right]{$C$}--(3.4,2.55)node[above right]{$D$}--cycle;
+\draw[<->] (0,1.1)--node[above]{$a$}(1.65,1.1);
+\draw[<->] (0,3.1)--node[above]{$b$}(3.4,3.1);
+\draw (3.4,2.76)--(3.4,3.22);
+\draw[<->] (2.48,0)--node[fill=white]{$l$}(2.48,2.55);
+\end{tikzpicture}\end{center}
+\Space{23mm}
+\newpage
+\item 波长为 600\,nm 的单色平行光垂直照射到一光栅上，第 2、第 3 级亮纹分别出现在 $\sin\phi_2=0.20$、$\sin\phi_3=0.30$ 处，第 4 级缺级。试求
+\begin{enumerate}
+\item 光栅常数（4 分）。
+\item 光栅缝宽 $a$ 可能的最小宽度（4 分）。
+\item 按上述选定的 $a$、$b$ 值，求出光屏上实际呈现的全部级数。（4 分）
+\end{enumerate}
+\Space{22mm}
+\end{enumerate}
+\Q{证明题}{10 分}
+如图所示，假如某一区域内的电场线的形状是以 $O$ 点为中心的圆的圆弧。试证明，该区域内各点的电场强度都与该点到 $O$ 点的距离成反比，即有 $E_1:E_2=r_2:r_1$。
+\begin{center}\begin{tikzpicture}[scale=1.04,>=Stealth,font=\small]
+\draw (0,0)node[below]{$O$}--(68:3.75) (0,0)--(112:3.75);
+\foreach \r in {1.65,2.42,3.19}{
+ \draw (112:\r) ..controls +(-.75,-.28) and +(.57,-.33)..({-\r*.52-1.55},\r*.91-.6)
+ (68:\r) ..controls +(.75,-.28) and +(-.57,-.33)..({\r*.52+1.55},\r*.91-.6);
+ \draw[thick,flow] (112:\r) arc (112:68:\r);}
+\foreach \a in {80,100}\draw[dashed] (0,0)--(\a:2.89);
+\draw[<-,thick] (100:2.8) arc(100:80:2.8);\node at (0,3){1};
+\draw[->,thick] (100:2.03) arc(100:80:2.03);\node at (0,1.83){2};
+\node at (-.4,1.12){$r_1$};\node at (.41,1.12){$r_2$};
+\end{tikzpicture}\end{center}
+\end{document}

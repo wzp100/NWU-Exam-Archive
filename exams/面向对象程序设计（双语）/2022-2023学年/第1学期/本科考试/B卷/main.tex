@@ -1,0 +1,505 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}面向对象程序设计（双语）}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\setlength{\emergencystretch}{4em}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数栏留空　考试日期未列出\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\noindent 注意！请将所有试题的答案都书写在答题纸上！
+\Q{一、单项选择题}{20 分，每题 1 分}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.}\enspace \blank{} is interpreted..\par
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\raggedright\arraybackslash}X}@{}}
+a.\ Java&b.\ C++&c.\ C&d.\ Ada&e.\ Pascal\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.}\enspace \blank{} contains predefined classes and interfaces for developing Java programs.\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+a.\ Java language specification&b.\ Java API\\
+c.\ Java JDK&d.\ Java IDE\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.}\enspace The JDK command to just compile a class (not run) in the file Test.java is \blank{}.\par
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{java Test}&b.\ \texttt{java Test.java}&c.\ \texttt{javac Test.java}\\
+d.\ \texttt{javac Test}&e.\ \texttt{JAVAC Test.java}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.}\enspace The following code fragment reads in two numbers. What is the incorrect way to enter these two numbers?\par
+\begin{Code}
+Scanner input = new Scanner(System.in);
+int i = input.nextInt();
+double d = input.nextDouble();
+\end{Code}
+\hangindent=1.4em\noindent a.\ Enter an integer, a space, a double value, and then the Enter key.\par
+\hangindent=1.4em\noindent b.\ Enter an integer, two spaces, a double value, and then the Enter key.\par
+\hangindent=1.4em\noindent c.\ Enter an integer, an Enter key, a double value, and then the Enter key.\par
+\hangindent=1.4em\noindent d.\ Enter a numeric value with a decimal point, a space, an integer, and then the Enter key.\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.}\enspace Math.pow(2, 3) returns \blank{}.\par
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+a.\ 9&b.\ 8&c.\ 9.0&d.\ 8.0\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.}\enspace A variable defined inside a method is referred to as \blank{}.\par
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+a.\ a global variable&b.\ a method variable&c.\ a block variable\\
+d.\ a local variable\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\newpage
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.}\enspace When you return an array from a method, the method returns \blank{}.\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+a.\ a copy of the array&b.\ a copy of the first element\\
+c.\ the reference of the array&d.\ the length of the array\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.}\enspace Encapsulation means \blank{}.\par
+\hangindent=1.4em\noindent a.\ that data fields should be declared private\par
+\hangindent=1.4em\noindent b.\ that a class can extend another class\par
+\hangindent=1.4em\noindent c.\ that a variable of supertype can refer to a subtype object\par
+\hangindent=1.4em\noindent d.\ that a class can contain another class\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.}\enspace Inheritance means \blank{}.\par
+\hangindent=1.4em\noindent a.\ that data fields should be declared private\par
+\hangindent=1.4em\noindent b.\ that a class can extend another class\par
+\hangindent=1.4em\noindent c.\ that a variable of supertype can refer to a subtype object\par
+\hangindent=1.4em\noindent d.\ that a class can contain another class\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.}\enspace Which of the statements regarding the super keyword is incorrect?\par
+\hangindent=1.4em\noindent a.\ You can use super to invoke a super class constructor.\par
+\hangindent=1.4em\noindent b.\ You can use super to invoke a super class method.\par
+\hangindent=1.4em\noindent c.\ You can use super.super.p to invoke a method in superclass's parent class.\par
+\hangindent=1.4em\noindent d.\ You cannot invoke a method in superclass's parent class.\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{11.}\enspace Which of the following are Java keywords?\par
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{instanceOf}&b.\ \texttt{instanceof}&c.\ \texttt{cast}&d.\ \texttt{casting}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{12.}\enspace The equals method is defined in the Object class. Which of the following is correct to override it in the String class?\par
+\hangindent=1.4em\noindent a.\ \texttt{public boolean equals(String other)}\par
+\hangindent=1.4em\noindent b.\ \texttt{public boolean equals(Object other)}\par
+\hangindent=1.4em\noindent c.\ \texttt{public static boolean equals(String other)}\par
+\hangindent=1.4em\noindent d.\ \texttt{public static boolean equals(Object other)}\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{13.}\enspace What modifier should you use on the members of a class so that they are not accessible to another class in a different package, but are accessible to any subclasses in any package?\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+a.\ public&b.\ private\\
+c.\ protected&d.\ Use the default modifier.\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\newpage
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{14.}\enspace An instance of \blank{} describes the errors caused by your program and external circumstances. These errors can be caught and handled by your program.\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+a.\ RuntimeException&b.\ Exception\\
+c.\ Error&d.\ Throwable\\
+e.\ NumberFormatException\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{15.}\enspace Which of the following declares an abstract method in an abstract Java class?\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{public abstract method();}&b.\ \texttt{public abstract void method();}\\
+c.\ \texttt{public void abstract method();}&d.\ \texttt{public void method() \{\}}\\
+e.\ \texttt{public abstract void method() \{\}}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{16.}\enspace Which of the following statements are true?\par
+\hangindent=1.4em\noindent a.\ A Node can be placed in a Pane.\par
+\hangindent=1.4em\noindent b.\ A Node can be placed in a Scene.\par
+\hangindent=1.4em\noindent c.\ A Pane can be placed in a Control.\par
+\hangindent=1.4em\noindent d.\ A Shape can be placed in a Control.\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{17.}\enspace To place a node in the left of a BorderPane p, use \blank{}.\par
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{p.setEast(node);}&b.\ \texttt{p.placeLeft(node);}&c.\ \texttt{p.setLeft(node);}\\
+d.\ \texttt{p.left(node);}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{18.}\enspace Suppose A is an anonymous inner class in Test. A is compiled into a file named \blank{}.\par
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{A.class}&b.\ \texttt{Test\$A.class}&c.\ \texttt{A\$Test.class}\\
+d.\ \texttt{Test\$1.class}&e.\ \texttt{Test\&1.class}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{19.}\enspace A JavaFX event handler for event type T is an instance of \blank{}.\par
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{ActionEvent}&b.\ \texttt{Action}&c.\ \texttt{EventHandler}\\
+d.\ \texttt{EventHandler<T>}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{20.}\enspace Which statement is true about a non-static inner class?\par
+\hangindent=1.4em\noindent a.\ It must implement an interface.\par
+\hangindent=1.4em\noindent b.\ It is accessible from any other class.\par
+\hangindent=1.4em\noindent c.\ It can only be instantiated in the enclosing class.\par
+\hangindent=1.4em\noindent d.\ It must be final if it is declared in a method scope.\par
+\hangindent=1.4em\noindent e.\ It can access private instance variables in the enclosing object.\par
+\end{minipage}\par\medskip
+
+\newpage
+\Q{二、多项选择题}{20 分，每题 2 分，漏选扣分，多选不得分}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{1.}\enspace What is the possible output from System.out.println((int)(Math.random() * 4))?\par
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\raggedright\arraybackslash}X}@{}}
+a.\ 0&b.\ 1&c.\ 2&d.\ 3&e.\ 4\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{2.}\enspace Which of the following assignment statements is correct?\par
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{char c = 'd';}&b.\ \texttt{char c = 100;}&c.\ \texttt{char c = "d";}\\
+d.\ \texttt{char c = "100";}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{3.}\enspace Which of the following are incorrect?\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{int[] a = new int[2];}&b.\ \texttt{int a[] = new int[2];}\\
+c.\ \texttt{int[] a = new int(2);}&d.\ \texttt{int a = new int[2];}\\
+e.\ \texttt{int a() = new int[2];}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{4.}\enspace Which of the following statements are true?\par
+\hangindent=1.4em\noindent a.\ Multiple constructors can be defined in a class.\par
+\hangindent=1.4em\noindent b.\ Constructors do not have a return type, not even void.\par
+\hangindent=1.4em\noindent c.\ Constructors must have the same name as the class itself.\par
+\hangindent=1.4em\noindent d.\ Constructors are invoked using the new operator when an object is created.\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{5.}\enspace Which of the following statements convert a double value d into a string s?\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{s = Double.valueOf(d).toString();}&b.\ \texttt{s = d;}\\
+c.\ \texttt{s = Double.valueOf(d).stringOf();}&d.\ \texttt{s = String.stringOf(d);}\\
+e.\ \texttt{s = d + "";}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\newpage
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{6.}\enspace Which of the following statements are true?\par
+\hangindent=1.4em\noindent a.\ To override a method, the method must be defined in the subclass using the same signature and compatible return type as in its superclass.\par
+\hangindent=1.4em\noindent b.\ Overloading a method is to provide more than one method with the same name but with different signatures to distinguish them.\par
+\hangindent=1.4em\noindent c.\ It is a compile error if two methods differ only in return type in the same class.\par
+\hangindent=1.4em\noindent d.\ A private method cannot be overridden. If a method defined in a subclass is private in its superclass, the two methods are completely unrelated.\par
+\hangindent=1.4em\noindent e.\ A static method cannot be overridden. If a static method defined in the superclass is redefined in a subclass, the method defined in the superclass is hidden.\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{7.}\enspace Which of the following statements are true?\par
+\hangindent=1.4em\noindent a.\ You use the keyword throws to declare exceptions in the method heading.\par
+\hangindent=1.4em\noindent b.\ A method may declare to throw multiple exceptions.\par
+\hangindent=1.4em\noindent c.\ To throw an exception, use the key word throw.\par
+\hangindent=1.4em\noindent d.\ If a checked exception occurs in a method, it must be either caught or declared to be thrown from the method.\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{8.}\enspace Suppose A is an interface, B is a concrete class with a no-arg constructor that implements A. Which of the following is correct?\par
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
+a.\ \texttt{A a = new A();}&b.\ \texttt{A a = new B();}&c.\ \texttt{B b = new A();}\\
+d.\ \texttt{B b = new B();}\\
+\end{tabularx}
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{9.}\enspace Which of the following is poor design?\par
+\hangindent=1.4em\noindent a.\ A data field is derived from other data fields in the same class.\par
+\hangindent=1.4em\noindent b.\ A method must be invoked after/before invoking another method in the same class.\par
+\hangindent=1.4em\noindent c.\ A method is an instance method, but it does not reference any instance data fields or invoke instance methods.\par
+\hangindent=1.4em\noindent d.\ A parameter is passed from a constructor to initialize a static data field.\par
+\end{minipage}\par\medskip
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{10.}\enspace Which of the following statements are true?\par
+\hangindent=1.4em\noindent a.\ A primary stage is automatically created when a JavaFX main class is launched.\par
+\hangindent=1.4em\noindent b.\ You can have multiple stages displayed in a JavaFX program.\par
+\hangindent=1.4em\noindent c.\ A stage is displayed by invoking the show() method on the stage.\par
+\hangindent=1.4em\noindent d.\ A scene is placed in the stage using the addScene method\par
+\hangindent=1.4em\noindent e.\ A scene is placed in the stage using the setScene method\par
+\end{minipage}\par\medskip
+
+\newpage
+\Q{三、程序填空题}{10 分，每题 5 分}
+\noindent 1. Complete the following program and calculate the sum of all numbers of an integer.
+\begin{Code}
+public class Main {
+    public static void main(String[] args) {
+        java.util.Scanner input = new java.util.Scanner(System.in);
+        //System.out.print("Enter a number: ");
+        int value = input.nextInt();
+        System.out.println("The sum of digits for " + value +
+                           " is " + sumDigits(value));
+    }
+    public static int sumDigits(long n) {
+        int temp = (int)Math.abs(n);
+        int sum = 0;
+        __________
+        return sum;
+    }
+}
+\end{Code}
+
+\Space{10mm}
+\noindent 2. Write the following method that shuffles the elements in an ArrayList of integers:
+
+\texttt{public static void shuffle(ArrayList<Integer> list)}
+\begin{Code}
+import java.util.ArrayList;
+public class Test {
+    public static void main(String[] args) {
+        ArrayList<Integer> list = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            list.add(i);
+        }
+        shuffle(list);
+        for (int i = 0; i < list.size(); i++) {
+            System.out.print(list.get(i) + " ");
+        }
+    }
+    public static void shuffle(ArrayList<Integer> list) {
+        ____________________________
+    }
+}
+\end{Code}
+
+\Space{10mm}
+\Warn{原第 4 页卷首印为“2023–2023 学年第一学期”，其余六页均为“2022–2023 学年第一学期”。}
+\newpage
+\Q{四、读程序写结果题}{20 分，每题 5 分}
+\noindent 1. What is the output when execute the following program?
+\begin{Code}
+public class Test {
+    public static void main(String[] args) {
+        new B();
+    }
+}
+class A {
+    int i = 7;
+    public A() {
+        System.out.println("i from A is " + i);
+    }
+    public void setI(int i) {
+        this.i = 2 * i;
+    }
+}
+class B extends A {
+    public B() {
+        setI(20);
+    }
+    @Override
+    public void setI(int i) {
+        this.i = 3 * i;
+    }
+}
+\end{Code}
+
+\Space{8mm}
+\noindent 2. What is displayed on the console when running the following program?
+\begin{Code}
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Welcome to Java");
+            int i = 0;
+            int y = 2/i;
+            System.out.println("Welcome to Java");
+        }
+        catch (RuntimeException ex) {
+            System.out.println("Welcome to Java");
+        }
+        finally {
+            System.out.println("End of the block");
+        }
+        System.out.println("End of the block");
+    }
+}
+\end{Code}
+
+\Space{15mm}
+\newpage
+\noindent 3. Supose the following program displays a pane in the stage. What is the output when clicking the Cancel button?
+\begin{Code}
+import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
+public class Test extends Application {
+    @Override
+    public void start(Stage primaryStage) {
+        Button btOK = new Button("OK");
+        Button btCancel = new Button("Cancel");
+
+        EventHandler<ActionEvent> handler = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e) {
+                System.out.println("The OK button is clicked");
+            }
+        };
+
+        btOK.setOnAction(handler);
+        btCancel.setOnAction(handler);
+
+        HBox pane = new HBox(5);
+        pane.getChildren().addAll(btOK, btCancel);
+
+        Scene scene = new Scene(pane, 200, 250);
+        primaryStage.setTitle("Test");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+}
+\end{Code}
+
+\Space{18mm}
+\newpage
+\noindent 4. Supose the following program displays a pane in the stage. What is the output if the user presses the DOWN arrow key?
+\begin{Code}
+import javafx.application.Application;
+import static javafx.application.Application.launch;
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+public class Test1 extends Application {
+    @Override
+    public void start(Stage primaryStage) {
+        // Code to create and display pane omitted
+        Pane pane = new Pane();
+        Scene scene = new Scene(pane, 200, 250);
+        primaryStage.setTitle("MyJavaFX"); // Set the stage title
+        primaryStage.setScene(scene); // Place the scene in the stage
+        primaryStage.show(); // Display the stage
+        pane.requestFocus();
+        pane.setOnKeyPressed(e ->
+            System.out.print("Key pressed " + e.getCode() + " "));
+        pane.setOnKeyTyped(e ->
+            System.out.println("Key typed " + e.getCode()));
+    }
+}
+\end{Code}
+
+\Space{22mm}
+\Q{五、编程题}{30 分，答案中的 import 可以省略}
+\noindent 1. （10 分）Write a program to read and store personal information.
+
+(1) Create \emph{Shape} class to store shape information which must includes
+\begin{itemize}[nosep]
+\item A String property named \emph{name} to store name of a shape.
+\item An int property named \emph{id} to store id number of a shape.
+\item An String property named \emph{color} to store color of a shape.
+\item Provide setter and getter methods for \emph{color} and \emph{name}. Only provide getter method for \emph{id}.
+\item Define at least two constructors, one is a no-args constructor and the other should initialize all the properties by user input.
+\item Override the \emph{toString} method properly.
+\end{itemize}
+(2) Write a \emph{main} method to create \emph{Shape} objects by user input and output the detail information of all the \emph{Sahpe} objects.
+\begin{itemize}[nosep]
+\item The format of user input is like “1 Yuan1 Black”, a space is used to separate every input and there is no space in one input.
+\item User input ends with a “quit”.
+\item The number of \emph{Shape} objects are not known at the beginning.
+\item Please print the number of \emph{Shape} objects in the first line and list all the information of \emph{Shape} objects. Each line of output should be like “id:1 name:Yuan1 color:Black”.
+\end{itemize}
+\newpage
+\noindent 2. （10 分）Write a program to read and store information of \emph{Rectangle} and \emph{Circle}.
+
+(1) We should add an abstract method named \emph{getArea()} with a double return type to \emph{Shape} class. Please write the header of \emph{Shape} class and the definition of \emph{getArea()}.
+
+(2) Create \emph{Rectangle} class based on \emph{Shape} class which must includes
+\begin{itemize}[nosep]
+\item A double property named \emph{width} to store width of a rectangle.
+\item A double property named \emph{height} to store height of a rectangle.
+
+Provide setter and getter methods for those two properties, the value should $\ge0$ and $\le20$.
+\item Override the \emph{toString} method properly.
+\item Override the \emph{getArea()} method, it should return \emph{width}$\times$\emph{height}.
+\end{itemize}
+(3) Create \emph{Circle} class based on \emph{Shape} class which must includes
+\begin{itemize}[nosep]
+\item An double property named \emph{radius} to store the radius of a circle.
+\item Provide setter and getter method for \emph{radius} properties, the value should $\ge0$ and $\le10$.
+\item Override the \emph{toString} method properly.
+\item Override the \emph{getArea()} method, it should return the area of the circle.
+\end{itemize}
+(4) Write a \emph{main} method to create \emph{Rectangle} and \emph{Circle} objects by user input. The output the method should be the detail information of all the objects and the total score of all the objects.
+\begin{itemize}[nosep]
+\item The format of user input for \emph{Rectangle} is like “1 JuXing1 Blue 10 15”. The format of user input for \emph{Circle} is like “2 Yuan1 Yellow 8”. A space is used to separate every input and there is no space in one input.
+\item User input ends with a “quit”.
+\item The number of objects are not known at the beginning.
+\item The type of every object is determined by the input format.
+\item Please print the number of all the objects in the first line and list all the information of objects.
+\item The last line of output should be the total area of all the objects.
+\end{itemize}
+\Space{27mm}
+\newpage
+\noindent 3. （10 分）Please write a class \emph{ShapeWindow} with graphical user interface (GUI) to display the detail information of \emph{Rectangle} and \emph{Circle} objects. This class is write based on the second program. Suppose all the \emph{Rectangle} and \emph{Circle} objects already input and stored by a private \texttt{ArrayList<Shape>} property named \emph{shapes} in class \emph{ShapeWindow}, so you can directly use all the classes defined in the second program and \emph{shapes}.
+
+(1) Please design a GUI interface like the image showed below. This window has a title of “Shape Information”. The width of the window is 200 px, height is 125 px.
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,font=\small\sffamily]
+\draw[rounded corners=2mm] (0,0) rectangle (7.05,5.25);
+\node[anchor=west] at (.25,4.75) {Sha\ldots};
+\draw (4.45,4.62) rectangle (4.75,4.92);
+\node at (6.3,4.76) {$\times$};
+\foreach \yy/\lab in {3.90/ID,3.13/Name,2.36/Color,1.59/Area}{
+\node[anchor=west] at (.03,\yy) {\lab:};
+\draw[rounded corners=1pt] (1.45,\yy-.385) rectangle (6.96,\yy+.385);
+}
+\draw[very thick] (1.69,3.63)--(1.69,4.17);
+\draw[rounded corners=2pt,fill=black!6] (1.45,.36) rectangle (3.48,1.19) node[midway] {Search};
+\end{tikzpicture}
+
+Fig 1 User Interface Demo
+\end{center}
+(2) User input the id of the object and click Search button. If the id exists, please display the name, color, area of the shape. If the id doesn’t exist, please display “not exist” in the TextField behind name.
+\Space{73mm}
+\end{document}

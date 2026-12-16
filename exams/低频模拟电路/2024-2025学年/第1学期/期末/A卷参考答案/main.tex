@@ -153,20 +153,25 @@
 \draw[<->,ink] (4,.43)--(12,.43) node[midway,above]{$8$};
 \end{tikzpicture}
 \end{center}
-\step{（2）求中频参数。}电源端交流接地，耦合电容近似短路。按题给 $r_{be}=1.2\,\mathrm{k}\Omega$，忽略晶体管输出电阻，输出未接外负载。
+\step{（2）求中频参数。}电源端交流接地，耦合电容近似短路。忽略晶体管输出电阻，输出开路。题给 $r_{bb^{\prime}}$ 是基区体电阻，还需加上发射结折算到基极的动态电阻。由 $I_{EQ}=(1+\beta)I_{BQ}$，
+\[
+ r_{be}=r_{bb^{\prime}}+(1+\beta)\frac{U_T}{I_{EQ}}
+ =1.2\,\mathrm{k}\Omega+\frac{26\,\mathrm{mV}}{20\,\mu\mathrm A}
+ =2.50\,\mathrm{k}\Omega.
+\]
 \[
  i_b=u_i/r_{be},\qquad u_o=-\beta i_b R_c,\qquad
- A_u=-\frac{\beta R_c}{r_{be}}=-\frac{80\times5}{1.2}\approx\boxed{-333.3}.
+ A_u=-\frac{\beta R_c}{r_{be}}=-\frac{80\times5}{2.5}=\boxed{-160}.
 \]
 从输入端看，$R_b$ 与 $r_{be}$ 均接交流地。求输出电阻时令 $u_i=0$，受控源电流也为零。
 \[
- R_i=R_b\parallel r_{be}=\frac{565\times1.2}{565+1.2}\,\mathrm{k}\Omega
- \approx\boxed{1.197\,\mathrm{k}\Omega},\qquad R_o\simeq\boxed{5\,\mathrm{k}\Omega}.
+ R_i=R_b\parallel r_{be}=\frac{565\times2.5}{565+2.5}\,\mathrm{k}\Omega
+ \approx\boxed{2.489\,\mathrm{k}\Omega},\qquad R_o\simeq\boxed{5\,\mathrm{k}\Omega}.
 \]
 \vfill
 \step{（3）改变 $R_b$ 能否消除失真？}图 1(b) 上下两端都被削平。输出上升受到截止限制，下降受到饱和限制。若取 $U_{CE(\rm sat)}\approx0.2\,\mathrm V$，当前两侧余量分别约为 $12-4=8\,\mathrm V$ 与 $4-0.2=3.8\,\mathrm V$。
 增大 $R_b$ 会减小基流并提高 $U_{CEQ}$，给下侧腾出空间，却减少上侧空间。减小 $R_b$ 作用相反。
-\tip{结论}{按中频增益近似不变的教材模型，单独调整偏置无法同时消除双侧削波。应减小输入幅度或降低增益，并把工作点调到允许摆幅的中间附近。题给 $U_T$ 无需再用于重算已知的 $r_{be}$。}
+\tip{结论与校验}{单独调整偏置不能同时消除双侧削波，应减小输入幅度并合理设置工作点。按原工作点，输入增加 $1\,\mathrm{mV}$ 时基流增加 $0.4\,\mu\mathrm A$，集流增加 $32\,\mu\mathrm A$，故输出下降 $160\,\mathrm{mV}$，与增益相符。}
 
 \nextpart{三、两级放大器的交流负反馈}
 \q{沿信号通路判断组态}{瞬时极性、电压取样、串联比较}

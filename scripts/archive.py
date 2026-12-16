@@ -110,25 +110,99 @@ def qr(url):
     return buf.getvalue()
 
 
-def table(rows):
+def anchor(text):
+    """生成与 GitHub / Gitee 兼容的标题锚点。"""
+    cleaned = re.sub(r'[^\w\s-]', '', text.lower(), flags=re.UNICODE)
+    return re.sub(r'\s+', '-', cleaned.strip())
+
+
+def course_groups(rows):
+    """按课程分组；课程按套数降序、课名升序排列，组内按学年学期降序排列。"""
+    grouped = {}
+    for r in rows:
+        grouped.setdefault(r['course'], []).append(r)
+    result = []
+    for course, items in sorted(grouped.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        ordered = sorted(
+            items,
+            key=lambda r: (r['year'], int(r['term']), r['exam'], r['variant']),
+            reverse=True,
+        )
+        result.append((course, ordered))
+    return result
+
+
+def readme_table(rows):
+    """生成 README 中的 3 课一行（6 列：课程｜完整学年）精简概览表。"""
+    groups = course_groups(rows)
     count = sum(bool(r.get('answer')) for r in rows)
-    lines = [f"共 **{len(set(r['course'] for r in rows))} 门课程**，**{len(rows)} 套试卷**，**{count} 份参考答案**。",
-             '', '| 课程 | 学年 · 学期 | 考试 | 出题院系 | 出题人 | 出题日期 | 试卷 | 参考答案 |',
-             '|---|---|---|---|---|---|---|---|']
-    for r in rows:
-        links = []
-        for k in ('paper', 'answer'):
-            if not r.get(k):
-                links.append('待补充')
-                continue
-            d = Path(r[k])
-            links.append(f"[阅读]({SITE}#{r['id']}/{k}) · [PDF]({pdf(d).as_posix()}) · [源码]({r[k]}/main.tex)")
-        lines.append(f"| {r['course']} | {r['year']} · 第{r['term']}学期 | {r['exam']} {variant_label(r['variant'])} | "
-                     f"{r['dept']} | {r['author']} | {r['date']} | {' | '.join(links)} |")
-    lines += ['', '### 各卷考点与原件说明', '']
-    for r in rows:
-        lines.append(f"- **{r['course']} {r['year']} {variant_label(r['variant'])}**　{r['topics']}。{r['note']}")
+    lines = [
+        f"共 **{len(groups)} 门课程**，**{len(rows)} 套试卷**，**{count} 份参考答案**。"
+        f"完整明细（出题信息、考点说明、PDF 与源码链接）见 **[完整试卷目录](CATALOG.md)**，"
+        f"也可在 **[在线试卷库]({SITE})** 检索与对照阅读。",
+        '',
+        '| 课程 | 学年 | 课程 | 学年 | 课程 | 学年 |',
+        '|---|---|---|---|---|---|',
+    ]
+    cells = []
+    for course, items in groups:
+        years = '、'.join(sorted({r['year'] for r in items}, reverse=True))
+        cells.append((f'[{course}](CATALOG.md#{anchor(course)})', years))
+    for i in range(0, len(cells), 3):
+        chunk = cells[i:i + 3]
+        while len(chunk) < 3:
+            chunk.append(('', ''))
+        row_parts = []
+        for course_link, years in chunk:
+            row_parts.extend([course_link, years])
+        lines.append('| ' + ' | '.join(row_parts) + ' |')
     return '\n'.join(lines)
+
+
+def table(rows):
+    """生成按课程分组的完整试卷明细与各卷考点说明。"""
+    groups = course_groups(rows)
+    count = sum(bool(r.get('answer')) for r in rows)
+    lines = [f"共 **{len(groups)} 门课程**，**{len(rows)} 套试卷**，**{count} 份参考答案**。"]
+    for course, items in groups:
+        lines += [
+            '',
+            f'## {course}',
+            '',
+            '| 学年 · 学期 | 考试 | 出题院系 | 出题人 | 出题日期 | 试卷 | 参考答案 |',
+            '|---|---|---|---|---|---|---|',
+        ]
+        for r in items:
+            links = []
+            for k in ('paper', 'answer'):
+                if not r.get(k):
+                    links.append('待补充')
+                    continue
+                d = Path(r[k])
+                links.append(f"[阅读]({SITE}#{r['id']}/{k}) · [PDF]({pdf(d).as_posix()}) · [源码]({r[k]}/main.tex)")
+            lines.append(
+                f"| {r['year']} · 第{r['term']}学期 | {r['exam']} {variant_label(r['variant'])} | "
+                f"{r['dept']} | {r['author']} | {r['date']} | {' | '.join(links)} |"
+            )
+        lines.append('')
+        for r in items:
+            lines.append(
+                f"- **{r['year']} 第{r['term']}学期 {r['exam']} {variant_label(r['variant'])}**"
+                f"　{r['topics']}。{r['note']}"
+            )
+    return '\n'.join(lines)
+
+
+def catalog_page(rows):
+    """生成独立的 CATALOG.md 完整目录文档。"""
+    return (
+        '<!-- 由 scripts/archive.py 生成。编辑 catalog.json 后重新运行脚本。 -->\n'
+        '# 西北大学试卷完整目录\n\n'
+        f'[返回项目主页](README.md) · [在线试卷库]({SITE}) · '
+        f'[提交试卷或纠错]({GH}/issues/new/choose) · [贡献指南](CONTRIBUTING.md)\n\n'
+        + table(rows)
+        + '\n'
+    )
 
 
 def render(rows, check=False):
@@ -165,7 +239,8 @@ def render(rows, check=False):
     old = readme.read_text(encoding='utf-8')
     if old.count(START) != 1 or old.count(END) != 1:
         raise ValueError('README 缺少目录标记')
-    sync(readme, old.split(START)[0] + START + '\n\n' + table(rows) + '\n\n' + END + old.split(END)[1])
+    sync(readme, old.split(START)[0] + START + '\n\n' + readme_table(rows) + '\n\n' + END + old.split(END)[1])
+    sync(ROOT / 'CATALOG.md', catalog_page(rows))
     if check and pending:
         sys.exit('需要重新生成或补交：\n' + '\n'.join(map(str, pending)))
     print(f'{len(rows)} 套试卷，{len(pending)} 个文件需要更新。')

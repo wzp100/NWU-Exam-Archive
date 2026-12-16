@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}工程数学}
+\fancyhead[R]{\footnotesize 2014–2015学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　满分 100 分　印数栏留空　考试日期未显示\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题}{每题 5 分，共 25 分}
+\MI{(1)} 排列 $54132$ 的逆序数是\MF。
+\MI{(2)} 设 $A,B$ 为 3 阶方阵，且 $|A|=2,\ |B|=-4$，则 $|2AB^{-1}|=$\MF。
+\MI{(3)} 已知线性方程组
+$\begin{cases}
+\lambda x_1+x_2+x_3=1,\\
+x_1+x_2+\lambda x_3=\lambda,\\
+x_1+\lambda x_2+x_3=\lambda^2,
+\end{cases}$
+当 $\lambda=$\MF 时该方程组无解。
+\MI{(4)} 已知 $P(A)=0.5,\ P(B)=0.7,\ P(B\mid A)=0.8$，则 $P(A\cup B)=$\MF。
+\MI{(5)} 从有 10 件正品、2 件次品的箱子中有放回地任取两次，每次取一件，则取得一件正品、一件次品的概率是\MF。
+\Q{二}{10 分}
+设 $D=\begin{vmatrix}
+-2&-1&-4&-1\\3&-1&2&1\\5&4&-1&3\\5&0&6&2
+\end{vmatrix}$，$D$ 的 $(i,j)$ 元的代数余子式记为 $A_{ij}$，求
+\[
+ A_{31}+2A_{32}+3A_{33}+2A_{34}
+\]
+的值。
+\Space{14mm}
+\Q{三}{10 分}
+求 $A=\begin{pmatrix}1&2&3&0\\2&2&1&0\\3&4&3&0\\0&0&0&2\end{pmatrix}$ 的逆矩阵。
+\Space{17mm}
+\newpage
+\Q{四}{10 分}
+求下列非齐次线性方程组对应的齐次线性方程组的基础解系，以及非齐次线性方程的通解。
+\[
+\begin{cases}
+-x_1+x_2+x_3-x_4=0,\\
+x_1-3x_2+x_3-x_4=1,\\
+-2x_1+3x_2+x_3-x_4=-\dfrac12 .
+\end{cases}
+\]
+\Space{15mm}
+\Q{五}{10 分}
+求下列矩阵 $A$ 的列向量组的一个最大无关组，并把其余列向量用最大无关组线性表示。
+\[
+ A=\begin{pmatrix}1&1&2&1\\0&2&3&3\\1&1&0&-1\end{pmatrix}.
+\]
+\Space{14mm}
+\Q{六}{每小题 10 分}
+设 $A=\begin{pmatrix}0&-1&1\\-1&0&1\\1&1&0\end{pmatrix}$。
+\MI{(1)} 求 $A$ 的特征值与特征向量。
+\MI{(2)} 求一个正交矩阵 $P$ 使得 $P^{-1}AP$ 为对角矩阵。
+\Space{23mm}
+\Q{七}{15 分}
+设随机变量 $\xi$ 具有概率密度 $\varphi(x)=\begin{cases}kx,&0\le x<4,\\0,&\text{其他},\end{cases}$ 求
+\MI{(1)} 常数 $k$；
+\MI{(2)} 分布函数 $F(x)$；
+\MI{(3)} $P\{2\le \xi<6\}$。
+\end{document}

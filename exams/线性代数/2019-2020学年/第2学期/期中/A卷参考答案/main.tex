@@ -1,0 +1,117 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{1}{列的多线性}
+记 $u=(1,2,\ldots,n)^T$，第 $j$ 列为 $xe_j+u$。按各列分配展开，凡至少两列选 $u$ 者因列相同都为零。各列都选 $xe_j$ 时为 $x^n$；仅第 $j$ 列选 $u$ 时为 $x^{n-1}u_j$。故
+\[
+ D_n=x^n+x^{n-1}\sum_{j=1}^nj
+ =\boxed{x^{n-1}\left(x+\frac{n(n+1)}2\right)} .
+\]
+全程未除以 $x$，故 $x=0$ 也适用。$n=2$ 时直接算得 $(x+1)(x+2)-2=x(x+3)$。
+\Q{2}{代数余子式与行替换}
+第四行各元素的代数余子式不依赖该行。把第四行改成 $(1,1,1,1)$，按这行展开就是所求之和。新第四行与第二行成比例，所以答案为 $\boxed0$。直接计算四个代数余子式依次为 $-896,0,672,224$，和确为零。
+\Q{3}{伴随矩阵}
+按代数余子式展开得 $\det A=4$，故 $A$ 可逆且 $AA^*=4E$。左乘 $A$ 得 $(4E-2A)X=B$，其中
+\[
+ C=4E-2A=\begin{pmatrix}2&-2&2\\2&2&-2\\-2&2&2\end{pmatrix},\quad
+ C^{-1}=\frac14\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}.
+\]
+上述逆矩阵可由第一、二式相加，第二、三式相加以及第一、三式相加分别解得三行，因而
+\[
+ X=C^{-1}B=\boxed{\frac14\begin{pmatrix}2&1\\1&-1\\1&0\end{pmatrix}}.
+\]
+检验：$CX$ 三行依次为 $(1,1),(1,0),(0,-1)$，且 $\det C=32\ne0$，解唯一。
+\Q{4}{秩一矩阵的平方}
+令 $P=XX^T$。由 $P^T=P$ 可得 $H^T=E-aP^T=H$，证明了（1）。再用结合律
+\[
+ P^2=X(X^TX)X^T=aP
+\]
+可得（2）：
+\[
+ HH^T=(E-aP)^2=E-2aP+a^2P^2
+ =\boxed{E-2aXX^T+a^3XX^T}.
+\]
+复核：作用在 $X$ 上时，两边都给出 $(1-a^2)^2X$；对满足 $X^Tv=0$ 的向量，两边都给出 $v$。
+\newpage
+\Q{5}{像空间等于零空间}
+由 $(A^2-E)A^3=0$ 可知 $\operatorname{Im} A^3\subseteq\ker(A^2-E)$。反之，若 $A^2v=v$，则 $v=A^4v=A^3(Av)$，所以反向包含也成立。用秩零度定理，
+\[
+ R(A^3)=\dim\ker(A^2-E)=n-R(A^2-E).
+\]
+检验：$A=0$ 时两秩分别为 $0,n$，$A=E$ 时正好对调。
+\Q{6}{矩阵单位}
+\MAns{（1）}{逐项比较} 写 $A=(a_{kl})$，$H=H(i,j)$。两种乘积的第 $(k,l)$ 元分别为
+\[
+ (AH)_{kl}=a_{ki}\delta_{jl},\qquad (HA)_{kl}=\delta_{ki}a_{jl}.
+\]
+比较 $l=j,k\ne i$、$k=i,l\ne j$ 和 $k=i,l=j$ 三种位置可得
+\[
+ \boxed{a_{ki}=0\ (k\ne i),\quad a_{jl}=0\ (l\ne j),\quad a_{ii}=a_{jj}}.
+\]
+其余元素任意。上述条件下两积都等于 $a_{ii}H$，故也充分。当 $i=j$ 时，末条件自动成立。
+\MAns{（2）}{中心} 对每个 $H(i,i)$ 应用（1），得 $A$ 对角。再对每个 $H(i,j)$ 应用（1），得所有对角元相等，即 $A=aE$。反之标量矩阵确与任意矩阵交换。
+\Q{7}{按参数分类}
+系数矩阵为 $(1-\lambda)E+\bm1\bm1^T$，其中 $\bm1=(1,1,1)^T$。在 $\bm1$ 的方向和其正交补上的特征值分别为 $4-\lambda,\ 1-\lambda$，故行列式是 $(4-\lambda)(1-\lambda)^2$。
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item $\lambda\ne1,4$ 时唯一解。相减得 $x_1-x_2=1,\ x_2=x_3$，代入可验 $(x_1,x_2,x_3)=(\lambda-1,3,3)/(\lambda-4)$。
+\item $\lambda=4$ 时三式相加给出 $0=-9$，故无解。
+\item $\lambda=1$ 时三式均为 $x_1+x_2+x_3=-2$，无穷多解。通解为 $\boxed{(-2-s-t,s,t)}$，$s,t\in\MR$。
+\end{itemize}
+\Q{8}{解任意右端}
+设原矩阵为 $M$，求 $Mu=d$。第二行减第四行得 $u_2=d_2-d_4$，第四行给出 $u_4=d_4-u_2-2u_3$。代回第一、三行分别得
+$3u_1+2u_3=d_1+d_2,\ u_1+u_3=d_3+2d_4$。消去 $u_3$ 并依次回代，读出各 $d_i$ 的系数：
+\[
+ \boxed{M^{-1}=\begin{pmatrix}
+ 1&1&-2&-4\\0&1&0&-1\\-1&-1&3&6\\2&1&-6&-10
+ \end{pmatrix}} .
+\]
+对照核验：$\det M=1$，把上述矩阵右乘到 $M$ 上，四行依次为 $e_1^T,e_2^T,e_3^T,e_4^T$。
+\end{document}

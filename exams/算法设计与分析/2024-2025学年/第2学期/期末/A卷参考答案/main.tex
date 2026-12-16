@@ -1,0 +1,189 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}算法设计与分析}
+\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\qgap}[1]{\underline{\makebox[26mm]{\small(#1)}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Hint{随卷参考资料署名为 Claude Sonnet 4.6。本稿按原卷独立推导，涉及随机算法的放大条件、背包排序和矩阵连乘下标等处，附有与原参考资料的区别。}
+\Q{一、简答题}{每题 5 分}
+\K{1．分治}\quad 分解，将原问题拆成规模更小、结构相同的若干子问题。求解，达到边界时直接计算，否则递归处理。合并，将子问题答案组合成原问题的解。递归中规模应严格减小，并覆盖所有边界情况。
+
+\K{2．回溯与分支限界}\quad 二者都从根开始在解空间树中搜索，可以利用可行性约束和目标函数界剪去无效子树。回溯通常采用深度优先，沿一条路径试探，失败后撤销选择，能枚举可行解，也能求最优解。分支限界通常面向最优化，用队列或优先队列维护待扩展的活结点，分支生成子问题，用现有可行解与各结点的界作比较。例如最小化时，某子树下界不小于当前最优值，就无须再搜索该子树来找严格更优解。
+
+\K{3．随机算法}\quad 两者均在执行中使用随机性。拉斯维加斯算法返回的有效解一定正确，代价或结束时间有随机性；有限次试探的版本也可能明确报告本次未找到。蒙特卡洛算法通常在规定的工作量内返回判断，允许有界的错误概率。一侧错误可按错误方向用“或”或“与”放大成功率。两侧错误且单次正确率严格大于 $1/2$ 时，可以独立重复、取多数。原参考资料关于一类一侧错误无法提高正确率的说法过强。
+
+\K{4．活结点表}\quad FIFO 队列按生成顺序取结点，通常逐层扩展。优先队列按限界值等优先级取结点，例如最大化时优先取上界大的结点，最小化时优先取下界小的结点。若使用堆，插入和弹出通常为 $O(\log L)$，$L$ 是当前活结点数。
+
+\Q{二、选择题}{速查及依据}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\\midrule
+答案&B&D&C&B&D&B&D&C&C&B\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．健壮性}\quad 对非法或意外输入也能妥善处理是健壮性。正确性主要对满足前置条件的输入而言。
+
+\K{2．渐近界}\quad $\frac12n^2+2^n=\Theta(2^n)$，$\log_2(n^3)=3\log_2 n$。后者除以 $n^3$ 趋于零，所以 D 不成立。
+
+\K{3．主定理}\quad $\log_3 8<2$，且 $8 f(n/3)/f(n)=\frac89(1-\log_n 3)<8/9$，其中 $f(n)=n^2\log_2 n$。满足主定理第三种情形，故 $T(n)=\Theta(n^2\log n)$。按最紧的给定上界选 C。若严格只问大 $O$ 上界，D 也是较松的上界。
+
+\K{4．格数守恒}\quad 总格数 $4^k$，除去一个特殊格，三格一块，需 $(4^k-1)/3$ 块。取 $k=1$ 时正好为 1。
+
+\K{5．选主元}\quad 三种方法均能完成正确的划分。随机基准期望线性，固定首元素最坏可退化到平方级，五个一组的中位数的中位数选择算法最坏为线性。
+
+\K{6．子集树}\quad 每个元素有选、不选两种可能。最坏情况下未能剪枝，叶子数 $2^n$，$2^{n+1}-1$ 为整棵树结点数。
+
+\K{7．搜索次序}\quad 回溯在当前结点继续试探子结点，不可行则退回，因此是深度优先。
+
+\K{8．备忘录}\quad 自顶向下递归并缓存子问题结果，是动态规划的一种实现。
+
+\K{9．最优装载}\quad 按重量非降序排列，依次装入不超过容量的最轻箱子。对任一给定件数，最轻的若干件总重量最小。常规比较排序耗时 $O(n\log n)$，扫描为 $O(n)$，按该实现选 C。
+
+\K{10．随机失败}\quad “失败”按明确返回未找到解理解，选 B。蒙特卡洛的风险是结论有误，通常不会发出已知错误的信号。
+
+\Q{三、填空题}{每空 2 分}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule 空号&填入内容\\\midrule
+1、2&使用分数背包上界的回溯法和分支限界法；普通动态规划法。若回溯只做容量剪枝，按下文另一口径。\\
+3&$7/8=0.875$（独立且每次正确识别可验证）。\\
+4、5、6、7&\texttt{++sum}，\texttt{j<=n}，\texttt{x[t]=j}，\texttt{queen(t+1)}。\\
+8&$f(n,m-1)+f(n-m,m)$。\\
+9、10&$dp[i-1][j-1]+1$，$\max(dp[i-1][j],dp[i][j-1])$。\\\bottomrule
+\end{tabularx}
+
+\K{1．背包上界}\quad 按单位重量价值从大到小装剩余物品，最后一件允许分割，得到放宽约束后的上界。这一剪枝技巧可用于回溯和分支限界。原参考资料把第 1 空仅列为分支限界，第 2 空为动态规划和回溯，对应回溯不采用上述限界函数的版本。能否省去排序取决于界的实现。
+
+\K{2．至少一次成功}\quad 独立调用三次全部未识别的概率为 $(1-0.5)^3=1/8$，取补集得 $7/8$。主元素可计数验证。若既不能验证又简单多数表决，单次正确率恰为 $1/2$ 时不会因此提高。
+
+\K{3．皇后}\quad 第 $t$ 行枚举第 $1$ 到第 $n$ 列，记录位置后用 \texttt{place(t)} 检查同列与两条对角线冲突，无冲突才递归。$t>n$ 表明所有行均已放妥。以 $n=4$ 检查，列序 $2413$ 与 $3142$ 恰为两解。
+
+\K{4．整数划分}\quad 不含 $m$ 的归入第一项，至少含一个 $m$ 的去掉一个 $m$ 后归入第二项。两类互斥且完备。例 $f(5,2)=1+2=3$。
+
+\K{5．最长公共子序列}\quad 末字符相等可让一组最优匹配使用这两个字符；不同时至少舍弃其中一个，取两个子问题的最大值。空前缀长度为 0。若实际下标从 0 到 $m,n$，应分配 $(m+1)\times(n+1)$ 个单元。
+
+\Q{四、分析与构造题}{每题 10 分}
+\K{1．递归选择排序}\quad 按题意从下标 1 起存放元素。在第 $i$ 趟找出 $a[i\ldots n]$ 的最小元素，必要时和 $a[i]$ 交换，故每趟结束时前 $i$ 项已在最终位置。
+\begin{center}
+\begin{tabular}{rrrrrrrl}\toprule
+$i$&\multicolumn{6}{c}{本趟后的数组}&说明\\\midrule
+1&1&9&4&3&5&6&交换 1、3\\
+2&1&3&4&9&5&6&交换 2、4\\
+3&1&3&4&9&5&6&无须交换\\
+4&1&3&4&5&9&6&交换 4、5\\
+5&1&3&4&5&6&9&交换 5、6\\\bottomrule
+\end{tabular}
+\end{center}
+第 6 层直接返回。若尚有 $m$ 项，则 $C(1)=0$，$C(m)=C(m-1)+m-1$。累加得 $C(n)=n(n-1)/2$，本例比较 15 次，最坏时间 $\Theta(n^2)$，且元素的初始次序不影响比较数。
+
+\K{2．矩阵连乘}\quad 以 $A_i$ 的维数 $p_{i-1}\times p_i$ 为准。若在 $k$ 处断开，左右结果的维数分别为 $p_{i-1}\times p_k$ 和 $p_k\times p_j$，合并代价为 $p_{i-1}p_kp_j$。原卷的 $p_i p_{k+1}p_{j+1}$ 对应从 0 编号的矩阵。混用会在末项读到不存在的 $p_7$。以下统一从 1 编号。
+\[
+ d_{ii}=0,\quad d_{ij}=\min_{i\le k<j}\{d_{ik}+d_{k+1,j}+p_{i-1}p_kp_j\},\qquad
+ s_{ij}=\arg\min_k(\cdots).
+\]
+按区间长度递增填表。例 $d_{13}=\min(360+600,150+180)=330$。行列号依次为 1 至 6，$d$ 和 $s$ 为
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{pmatrix}
+0&150&330&405&1655&2010\\
+ &0&360&330&2430&1950\\
+ &&0&180&930&1770\\
+ &&&0&3000&1860\\
+ &&&&0&1500\\
+ &&&&&0
+\end{pmatrix}\qquad
+\begin{pmatrix}
+-&1&2&2&4&2\\
+ &-&2&2&2&2\\
+ &&-&3&4&4\\
+ &&&-&4&4\\
+ &&&&-&5\\
+ &&&&&-
+\end{pmatrix}.
+\]
+$s_{16}=2$，$s_{36}=4$，故为
+$\boxed{(A_1A_2)((A_3A_4)(A_5A_6))}$。
+先求三个二矩阵积用 $150+180+1500=1830$ 次，后两积相乘用 $3\cdot5\cdot6=90$ 次，最后用 $5\cdot3\cdot6=90$ 次，共 \Ans{2010 次}。另枚举 42 种完整括号化，第二小代价 2055，最优一致。
+
+\K{3．单机调度}\quad 按作业所需时间非降序执行。假设同时到达、无切换开销、各作业权重相等。设顺序为 $\pi$，则
+\[
+ \bar W=\frac1n\sum_{i=1}^n\sum_{j<i}t_{\pi(j)}
+       =\frac1n\sum_{j=1}^n(n-j)t_{\pi(j)} .
+\]
+若相邻两项 $a,b$ 满足 $t_a>t_b$，交换后只改变这两个作业的等待时间之和，原值比新值大 $t_a-t_b>0$，其余作业不变。故消除逆序总会改进，首项可取最短者，等时任取。固定最短的首项后，剩余作业等待总量等于它们独立调度的等待总量加 $(n-1)t_{\min}$。若余下安排非最优即可替换并改善全局，与最优性矛盾。因而同时满足贪心选择和最优子结构。
+\Q{五、算法设计}{C++17 参考实现}
+两段代码均按标准库配置，使用头文件 \texttt{<cstddef>}、\texttt{<algorithm>}、\texttt{<string>} 和 \texttt{<vector>}。假设链表无环，字符串的每个待处理字符对应一个存储单元。
+
+\K{1．不带头节点的单链表}\quad 空表长度为零。非空时首结点计一次，余下恰为后继所指子链。每次递归去掉一个结点，必到空指针。
+\begin{Code}
+struct Node { int value; Node* next; };
+std::size_t length(const Node* head) {
+    if (head == nullptr) return 0;
+    return 1 + length(head->next);
+}
+\end{Code}
+当有 $n$ 个结点，$T(n)=T(n-1)+\Theta(1)$，$T(0)=\Theta(1)$，共 $n+1$ 次调用。时间 $\Theta(n)$，按普通递归调用栈计辅助空间 $\Theta(n)$。空链表返回 0，三个结点返回 3。
+
+\Needspace{6\baselineskip}
+\K{2．编辑距离}\quad 定义 $d[i][j]$ 为 $A$ 的前 $i$ 个字符变为 $B$ 的前 $j$ 个字符需要的最少操作数。$d[i][0]=i$，$d[0][j]=j$。按最后一次对齐所做的操作，有
+\[
+ d[i][j]=\min\begin{cases}
+ d[i-1][j]+1 &\text{删除 }A[i-1],\\
+ d[i][j-1]+1 &\text{插入 }B[j-1],\\
+ d[i-1][j-1]+\mathbf 1_{\{A[i-1]\ne B[j-1]\}} &\text{匹配或替换}.
+ \end{cases}
+\]
+每个分支都能构造一个可行的操作序列。反过来，最优对齐最后一列必为字符对空位、空位对字符或字符对字符。删去这一列后前缀若非最优，替换它即可改进原解，故上述递推恰好取到最小值。
+\begin{Code}
+std::size_t distanceDP(const std::string& A, const std::string& B) {
+    using T = std::size_t;
+    T m = A.size(), n = B.size();
+    std::vector<std::vector<T>> d(m+1, std::vector<T>(n+1));
+    for (T i=0; i<=m; ++i) d[i][0] = i;
+    for (T j=0; j<=n; ++j) d[0][j] = j;
+    for (T i=1; i<=m; ++i)
+        for (T j=1; j<=n; ++j)
+            d[i][j] = std::min({d[i-1][j]+1, d[i][j-1]+1,
+                      d[i-1][j-1] + (A[i-1]!=B[j-1])});
+    return d[m][n];
+}
+\end{Code}
+共 $(m+1)(n+1)$ 个状态，每个状态常数次比较，时间、空间均为 $O((m+1)(n+1))$。若只要距离可滚动保存两行，并让较短串对应列。例 \texttt{kitten} 到 \texttt{sitting} 可替换首字母、替换第 5 个字母，再添加末尾字母，所得距离为 3。空串与任意串的距离等于后者长度。
+\end{document}

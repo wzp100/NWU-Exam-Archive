@@ -1,0 +1,115 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2016–2017学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small 西北大学本科考试\qquad 闭卷\hfill 总分\gap}
+\par\textbf{答题说明}\quad 所有试题答案需在答题纸上作答，否则无效。试卷及答题纸上均需正确填写姓名、学号和班级专业等个人信息。
+\Q{一、简答题}{共 4 题，每题 5 分，共 20 分}
+\begin{enumerate}[itemsep=7pt]
+\item 简述利用 Z 变换收敛域判断系统因果性和稳定性的方法。
+\item 简述频率采样定理，并说明对长度为 1024 的序列至少做多少点的 DFT 可以保证信息不丢失？
+\item 简述什么是线性相位？并说明判断线性相位的方法。
+\item 简述 IIR 数字滤波器和 FIR 数字滤波器的区别。
+\end{enumerate}
+\Q{二、填空题}{共 5 题，每题 4 分，共 20 分}
+\begin{enumerate}[itemsep=7pt]
+\item 序列 $x(n)=\cos\!\left(\dfrac{3\pi}{4}n\right)$ 的周期是\gap。
+\item 序列 $\left(\dfrac12\right)^{|n|}$ 的 Z 变换为\gap[4cm]，其收敛域为\gap。
+\item 序列 $R_8(n)$ 的 8 点 DFT 为\gap[3cm]，16 点 DFT 为\gap[4cm]。
+\item 某系统的信号流图如下图所示，其系统函数为 $H(z)=$\gap[3.6cm]，该系统的极点为\gap。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,]
+\coordinate(i)at(-4,0);\coordinate(a)at(-2.3,0);\coordinate(b)at(0,0);\coordinate(c)at(2.3,0);\coordinate(o)at(4,0);
+\coordinate(d)at(-2.3,-1);\coordinate(e)at(0,-1);\coordinate(f)at(2.3,-1);
+\coordinate(g)at(-2.3,-2);\coordinate(h)at(0,-2);\coordinate(l)at(2.3,-2);
+\foreach \so/\ta in {i/a,a/b,c/o,g/d,d/a,f/c} \draw[axis](\so)--(\ta);
+\foreach \so/\ta in {b/e,e/h} \draw[axis](\so)--node[right]{$z^{-1}$}(\ta);
+\draw[axis](b)--node[above]{$1$}(c);
+\draw[axis](e)--node[above]{$-1$}(f);
+\draw[axis](e)--node[above]{$5$}(d);
+\draw[axis](h)--node[above]{$-6$}(g);
+
+
+\foreach \so in {i,a,b,c,d,e,h,o} \node[dot]at(\so){};
+\node[left]at(i){$x(n)$};\node[right]at(o){$y(n)$};
+\end{tikzpicture}
+\end{center}
+\item IIR 滤波器的基本网络结构中，\gap 结构运算速度最快，\gap 结构调整零极点最方便。
+\end{enumerate}
+\Q{三、计算题}{共 2 题，每题 10 分，共 20 分}
+\textbf{1．}已知序列 $x(n)=\delta(n+2)+2\delta(n+1)+3\delta(n)+2\delta(n-1)+\delta(n-2)$，求该序列的共轭对称序列 $x_e(n)$、共轭反对称序列 $x_o(n)$，并分别计算 $x_e(n)$ 和 $x_o(n)$ 的序列傅里叶变换（DTFT）。
+\par\medskip
+\textbf{2．}判断下列系统是否为线性时不变系统，并说明理由。（假定 $x(n)$ 为实序列）
+\[
+ (1)\quad y(n)=nx(n);\qquad (2)\quad y(n)=2^{x(n)}.
+\]
+\newpage
+\Q{四、综合题}{共 3 题，共 40 分}
+\textbf{1．}（12 分）已知长度为 4 的有限长序列
+\[
+ x_1(n)=\{\underline 2,1,1,2;\ n=0,1,2,3\},\qquad
+ x_2(n)=\{\underline 1,3,3,1;\ n=0,1,2,3\}.
+\]
+试计算线性卷积 $x_l(n)$ 和 4 点循环卷积 $x_c(n)$。
+\Space{34mm}
+\textbf{2．}（14 分）已知线性时不变系统函数为
+\[
+ H(z)=\frac{-3z^{-1}}{2-5z^{-1}+2z^{-2}},\qquad
+ \text{收敛域为 }\frac12<|z|<2.
+\]
+\begin{enumerate}
+\item 求系统的单位冲激响应 $h(n)$。
+\item 求系统的频率响应 $H(\eu^{\iu\omega})$。
+\item 判断该系统的因果和稳定性，并说明依据。
+\end{enumerate}
+\Space{32mm}
+\textbf{3．}（14 分）已知二阶连续系统的系统函数为 $H_a(s)=\dfrac{2s+5}{s^2+5s+6}$，设采样周期为 $T=1\,\mathrm{s}$。
+\begin{enumerate}
+\item 用冲激响应不变法将 $H_a(s)$ 转换为数字滤波器 $H(z)$。
+\item 画出 $H(z)$ 的直接 II 型网络结构的信号流图。
+\end{enumerate}
+\par 参考数值\quad $\eu\approx2.7183,\ \eu^2\approx7.3891,\ \eu^3\approx20.0855,\ \eu^{-2}\approx0.1353,\ \eu^{-3}\approx0.0498$。
+\end{document}

@@ -1,0 +1,134 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数学分析}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题速查}{每小题 4 分}
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{clcl}\toprule
+题号&结果&题号&结果\\\midrule
+1&$-2$&5&$y=3x-3$\\
+2&$-3/2$&6&原式有矛盾，局部连续时推得 $1/12$\\
+3&$2$&7&$(1-2\ln x)/x+C$\\
+4&$-1$&8&$2/\pi$\\\bottomrule
+\end{tabular}\end{center}
+\MAns{1}{可去间断点}
+分母在 $1$ 处应为零，故 $1-3-a=0$，得 $a=-2$。此时分母为 $(x-1)(x-2)$，极限等于 $-1$，确实可去。
+\MAns{2}{同阶项系数}
+两端分别是 $ax^2/3+o(x^2)$ 和 $-x^2/2+o(x^2)$。比值趋于 $1$ 要求 $a/3=-1/2$，即 $a=-3/2$。
+\MAns{3}{差商}
+$\dfrac{f(x)-f(0)}x=2\dfrac{\sin x}{x}+\dfrac{\alpha(x)}x\to2+0$，所以 $f'(0)=2$。
+\MAns{4}{隐函数求导}
+令 $x=0$ 得 $y=0$。对原式求导得 $2x-y-xy'+\ME^{x+y}(1+y')=0$，故 $1+y'(0)=0$。原式左侧对 $y$ 的偏导在原点是 $1\ne0$。
+\MAns{5}{多项式除法}
+$f(x)=3x-3+5/(x+1)$。当 $x\to\pm\infty$，末项趋零，故斜渐近线为 $y=3x-3$。
+\MAns{6}{原式检查和局部求导}
+若原等式对包括 $1$ 的全部 $x$ 成立，令 $x=1$ 就得到 $0=1$，所以按这一解释不存在满足条件的 $f$。
+若只在 $2$ 附近取原式且 $f$ 在 $7$ 处连续，由变上限求导得
+$3\cdot 2^2 f(7)=1$，即 $f(7)=1/12$。
+\Hint{把右端改为 $x-1$ 可在正半轴上使等式成立，取 $f(t)=1/[3(t+1)^{2/3}]$ 代回即可。这是一种可能的订正。若不给连续性等附加条件，改变单点值也不影响积分。}
+\MAns{7}{分部积分}
+记 $F(x)=(\ln x)/x$，$x>0$。则 $f=F'=(1-\ln x)/x^2$，
+$\int xf'(x)\MD x=xf(x)-F(x)+C=(1-2\ln x)/x+C$。求导得 $(2\ln x-3)/x^2=xf'(x)$。
+\MAns{8}{黎曼和}
+以 $i/n$ 为右端点，极限为 $\int_0^1\sin(\pi t)\MD t=2/\pi$。和式各项非负且不超过 $1$，结果符合范围。
+\newpage
+\Q{二、计算题}{每小题 8 分}
+\MAns{9}{乘积求导}
+令 $g(x)=2^x f(x)$，则 $g(0)=3$，原极限是 $g'(0)$，
+\[
+ g'(0)=2^0\ln2\cdot3+2^0\cdot2=\boxed{3\ln2+2}.
+\]
+把 $2^x=1+x\ln2+o(x)$ 和 $f(x)=3+2x+o(x)$ 相乘也得到相同的一次项系数。
+\MAns{10}{分部积分}
+注意 $\bigl(x/\sqrt{1+x^2}\bigr)'=(1+x^2)^{-3/2}$。在 $x>0$ 上，
+\[
+ \begin{aligned}
+ \int\frac{\ln x}{(1+x^2)^{3/2}}\MD x
+ &=\frac{x\ln x}{\sqrt{1+x^2}}-\int\frac{\MD x}{\sqrt{1+x^2}}\\
+ &=\boxed{\frac{x\ln x}{\sqrt{1+x^2}}
+      -\ln\left(x+\sqrt{1+x^2}\right)+C}.
+ \end{aligned}
+\]
+第一项求导产生的 $1/\sqrt{1+x^2}$ 正好与对数项导数相消。
+\MAns{11}{牛顿迭代和舍入界}
+在 $x>0$ 上，$x^3-7$ 严格增加。取 $x_0=2$，迭代
+\[
+ x_{n+1}=x_n-\frac{x_n^3-7}{3x_n^2}=\frac{2x_n+7/x_n^2}{3}.
+\]
+得 $x_1=23/12$，$x_2\approx1.91293846$，$x_3\approx1.91293118$。
+直接比较立方得
+$1.91285^3<7<1.91295^3$，所以保留四位小数为 $\boxed{1.9129}$。
+\MAns{12}{区间中心与对称性}
+令 $u=x-1$，则根式为 $\sqrt{1-u^2}$，积分等于
+\[
+ \int_{-1}^{1}u\sqrt{1-u^2}\MD u+2\int_{-1}^1\sqrt{1-u^2}\MD u
+ =0+2\cdot\frac{\pi}{2}=\boxed{\pi}.
+\]
+第一项是奇函数的对称区间积分，第二项可用上半圆面积计算。也可令 $u=\sin t$，
+结果为 $2\int_{-\pi/2}^{\pi/2}\cos^2 t\MD t=\pi$。
+\newpage
+\Q{三、证明和解答题}{每小题 12 分}
+\MAns{13}{有界子列与聚点}
+由有界数列的收敛子列定理，先选出一条子列 $x_{n_k}\to a$。整个数列不收敛，特别地不趋于 $a$。因此有 $\varepsilon_0>0$，对任意正整数 $N$，都能找到 $n>N$ 使
+$|x_n-a|\ge\varepsilon_0$。
+
+由此依次选取严格递增的下标 $m_j$，使 $|x_{m_j}-a|\ge\varepsilon_0$。这条子列仍有界，所以它含有一条收敛子列 $x_{m_{j_k}}\to b$。令 $k\to\infty$，得 $|b-a|\ge\varepsilon_0>0$，于是 $b\ne a$。
+\Hint{第二次选子列之前必须先排除 $a$ 的一个邻域，才能保证两个极限不同。}
+\MAns{14}{罗尔定理与变下限积分}
+令 $F(x)=x\int_x^1 f(t)\MD t$。由连续性，$F$ 在 $[0,1]$ 连续且在 $(0,1)$ 可导。
+一端的因子为零，另一端的积分上下限重合，所以 $F(0)=F(1)=0$。由罗尔定理存在 $\xi\in(0,1)$ 使
+\[
+ 0=F'(\xi)=\int_\xi^1 f(t)\MD t-\xi f(\xi).
+\]
+将等式乘 $-1$ 即得所需。以 $f\equiv1$ 验算可取 $\xi=1/2$。
+\MAns{15}{两次比较导数}
+令 $h(x)=\tan x-x$，在 $0<x<\pi/2$ 上有 $h'(x)=\tan^2x>0$，所以 $h(x)>h(0)=0$。
+再令 $g(x)=\tan x-x-x^3/3$，则
+\[
+ g'(x)=\tan^2x-x^2=(\tan x-x)(\tan x+x)>0.
+\]
+故 $g(x)>g(0)=0$。亦可直接积分 $\int_0^x\tan^2t\MD t>\int_0^x t^2\MD t$ 验证。
+\end{document}

@@ -1,0 +1,195 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2025–2026学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、选择题}{速查}
+\begin{center}
+\begin{tabular}{r*{15}{c}}\toprule 题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\midrule
+选项&B&B&A&B&B&A&D&C&B&D&B&A&A&A&D\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．系统组成}\quad DBS 包含数据集合 DB、管理它的软件 DBMS，以及应用程序、人员和运行环境等。
+\par\K{2．数据独立性}\quad 三级模式间的映像使存储改变或部分逻辑结构调整对上层透明。B 概括两类独立性，C 只涉及物理独立性。
+\par\K{3．元组}\quad 一个元组相当于文件中的一条记录，属性更接近字段。
+\par\K{4．选择}\quad $\sigma$ 按条件筛行，$\pi$ 按属性取列，连接组合相关元组。
+\par\K{5．表定义}\quad \texttt{DROP TABLE} 删除表定义及其数据；\texttt{DELETE} 只删除满足条件的行。
+\par\K{6．视图}\quad 普通视图存储查询定义及相关元数据，查询时求值。物化视图另有实际存储。
+\par\K{7．触发器}\quad 由表上的指定事件自动激活，可维护跨行、跨表等完整性规则。
+\par\K{8．设计阶段}\quad E-R 模型属于概念层，将其转换为关系模式属于逻辑设计。
+\par\K{9．第二范式}\quad 按题目以主键代表唯一候选码的通常假设，完全依赖消除了非主属性对码的部分依赖，选 B。严格的 2NF 要求对\emph{每个}候选码均如此。若有多码，单看主键不足。例 $R(A,B,C,D)$ 有 $AB\to C,C\to B,C\to D$，码为 $AB,AC$。$D$ 完全依赖主键 $AB$，却部分依赖 $AC$，故严格说仅能保证题给的 1NF。
+\par\K{10．游标}\quad 逐行处理有额外开销，大批量数据通常优先采用集合操作。游标不能保证提高批处理效率。
+\par\K{11．完整性}\quad 保证数据满足规定的正确性、有效性和相容性要求。
+\par\K{12．原子性}\quad 同一事务的操作要么全部生效，要么全部撤销。隔离性、持久性分别对应 C、D。
+\par\K{13．脏读}\quad 读到了另一个事务尚未提交的修改，该修改随后可能被撤销。
+\par\K{14．封锁}\quad 封锁按相容关系限制冲突的读写。日志、备份主要支持故障恢复。
+\par\K{15．中间结果}\quad 在保持语义和后续所需列的前提下，尽早进行选择、投影，以连接代替适用的乘积加选择。等值谓词才可直接合并为等值连接。先完全形成笛卡尔积通常产生过大的中间表。
+
+\Q{二、填空题}{按空序列出}
+\begin{tabularx}{\linewidth}{@{}rllX@{}}
+\toprule 题号&第一空&第二空&说明\\\midrule
+1&数据转储&登记日志文件&前者保存副本，后者记录更新。\\
+2&静态转储&动态转储&按转储时是否允许事务运行划分。若按覆盖范围，也可答海量转储和增量转储。\\
+3&代数优化&物理优化&分别优化逻辑表达式和具体执行计划。\\
+4&缓冲区&执行结果&逐行读取结果集的教学模型，实际系统可使用惰性获取。\\
+5&SQL 通信区&主变量&前者传递执行状态，后者在宿主程序与 SQL 之间交换数据，另有游标协调集合与逐条处理。\\
+\bottomrule\end{tabularx}
+
+\Q{三、简答题}{规范化、并发控制与恢复}
+\K{1．从 1NF 到 BCNF}\quad 先求属性闭包和候选码。1NF 要求属性值不可再分。到 2NF 时消除非主属性对任一候选码的部分函数依赖。到 3NF 时进一步消除非主属性对码的传递依赖。精确定义为每个非平凡依赖 $X\to A$，要么 $X$ 是超码，要么 $A$ 为主属性。到 BCNF 时去掉后一例外，每个非平凡依赖的决定因素都必须是超码。若 $X\to Y$ 违反 BCNF，可将 $R$ 分为 $X\cup Y$ 和 $R-(Y-X)$，二者公共属性 $X$ 决定前者，故无损；再对投影出的依赖重复检查。BCNF 分解未必保持全部依赖。
+
+\K{2．共享锁与排他锁}\quad 事务取得对象的 S 锁可读，其他事务也可读。取得 X 锁后可读写，其他事务不能在该对象上再获得 S 或 X 锁。下表行是已有锁，列是另一事务的申请。
+\begin{center}
+\begin{tabular}{lcc}\toprule 已持有 / 申请&S&X\\\midrule
+S&相容&不相容\\X&不相容&不相容\\\bottomrule\end{tabular}
+\end{center}
+
+\K{3．故障种类与恢复}\quad
+\begin{itemize}
+\item 事务故障，如逻辑错误或死锁回滚。沿日志逆序撤销失败事务已经做出的修改，其他已提交事务不应受损。
+\item 系统故障，如断电导致内存内容丢失而磁盘仍在。在允许未提交页写回且提交不强制刷页的常用模型中，从检查点分析日志，必要时重做已提交更新、撤销未完成更新。
+\item 介质故障，如磁盘损坏。用最近的可用后援副本恢复数据，再按日志恢复到目标一致点。
+\item 教材有时另列恶意破坏。先隔离故障、确认可信恢复点，再恢复干净副本并核对业务数据。
+\end{itemize}
+
+\Q{四、关系代数及 SQL 语句}{每题 4 分}
+\K{1．先选后投影}\quad
+$\pi_{\mathrm{Sname,Sno}}(\sigma_{\mathrm{City}=\text{“西安”}}(\mathrm{Supplier}))$。
+
+\K{2．按供应商号连接}\quad 两表同名列只有 Sno，可用自然连接
+\[
+ \pi_{\mathrm{Sname,City,Qty}}\bigl(\mathrm{Supplier}\bowtie
+       \sigma_{\mathrm{Pno}=\text{“P1”}}(\mathrm{Supply})\bigr).
+\]
+
+\K{3．合计件数}\quad 题目的“零件总数”按供应数量之和解释。空集返回 0。若问零件种类数才改用 \texttt{COUNT(DISTINCT Pno)}。
+\begin{Code}
+SELECT COALESCE(SUM(Qty), 0) AS Total_Qty
+FROM Supply
+WHERE Sno = 'S1';
+\end{Code}
+\K{4．三表连接}\quad 供应商名称和零件规格来自不同的表，按 Sno 和 Pno 分别连接。题目是严格大于 100，数量恰好为 100 的记录不入选。
+\begin{Code}
+SELECT s.Sname, p.Spec, q.Qty
+FROM Supply AS q
+JOIN Supplier AS s ON s.Sno = q.Sno
+JOIN Part AS p ON p.Pno = q.Pno
+WHERE q.Pno = 'P2' AND q.Qty > 100;
+\end{Code}
+
+\K{5．反连接}\quad 对每个供应商检查是否不存在其 P3 供应记录。只供应其他零件和没有任何记录的供应商都符合。按通常业务约定，一条供应记录代表已供应。
+\begin{Code}
+SELECT s.*
+FROM Supplier AS s
+WHERE NOT EXISTS (
+    SELECT 1 FROM Supply AS q
+    WHERE q.Sno = s.Sno AND q.Pno = 'P3'
+);
+\end{Code}
+直接在连接结果里筛选 \texttt{Pno <> 'P3'} 会误选既供 P3 又供其他零件的商家，并漏掉没有供应记录的商家。
+
+\Q{五、数据库设计}{教学管理}
+\K{1．E-R 模型}\quad 方框为实体，菱形为联系，椭圆为联系属性。数字标在参与实体的一侧，例如多个学生对应一个专业。为简化图形，实体标识及名称列在下一表。
+\begin{center}
+\begin{tikzpicture}
+\node[entity](s) at (0,3){学生};
+\node[rel](sm) at (3.3,3){主修};
+\node[entity](m) at (6.6,3){专业};
+\node[rel](mc) at (9.6,3){设置};
+\node[entity](c) at (12.6,3){学院};
+\node[rel](en) at (0,1.4){选修};
+\node[att](grade) at (1.8,1.4){成绩};
+\node[entity](j) at (0,-.4){课程};
+\node[rel](oc) at (6.6,1.1){开设};
+\node[entity](t) at (12.6,-.4){教师};
+\node[rel](ct) at (12.6,1.3){隶属};
+\node[rel](tj) at (6.6,-.4){讲授};
+\node[att](room) at (5.1,-1.5){教室};
+\node[att](hour) at (8.1,-1.5){课时};
+\draw (s)--node[num,above]{n}(sm)--node[num,above]{1}(m)--node[num,above]{n}(mc)--node[num,above]{1}(c);
+\draw (s)--node[num,left]{m}(en)--node[num,left]{n}(j);
+\draw (c)--node[num,right]{1}(ct)--node[num,right]{n}(t);
+\draw (j)--node[num,above]{m}(tj)--node[num,above]{n}(t);
+\draw (j.north east)--node[num,pos=.24,above]{n}(oc.west);
+\draw (oc.east)--node[num,pos=.8,above]{1}(c.south west);
+\draw[tealnote] (en)--(grade) (room)--(tj)--(hour);
+\end{tikzpicture}
+\end{center}
+
+\K{2．关系模式}\quad 各编号作为实体标识。下表的外键均引用对应实体同名编号。每名学生只主修一个专业，每个专业、课程、教师只归属一个学院，故相应外键放在多方且不得为空。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule 关系（属性）&主键&外键\\\midrule
+学院（学院号，学院名）&学院号&无\\
+专业（专业号，专业名，学院号）&专业号&学院号\\
+学生（学号，姓名，专业号）&学号&专业号\\
+课程（课程号，课程名，学院号）&课程号&学院号\\
+教师（教师号，教师名，学院号）&教师号&学院号\\
+选修（学号，课程号，成绩）&学号、课程号&学号、课程号\\
+讲授（教师号，课程号，教室，课时）&教师号、课程号&教师号、课程号\\\bottomrule
+\end{tabularx}\end{center}
+
+\K{3．范式判断}\quad 假定只记录一个教学周期，每个学生对每门课只有一条成绩，每个教师与课程的搭配只有一组授课安排，且不附加其他非平凡依赖。前五表由各自编号决定其余属性。选修表的成绩依赖完整的学生和课程组合，讲授表的教室、课时依赖完整的教师和课程组合。因而七表的非平凡依赖左部均为超码，达到 BCNF，也满足 3NF。
+
+若题意为同一课程的所有教师共用相同教室和课时，则有“课程号 $\to$ 教室、课时”。原讲授表出现部分依赖，应把这两列移到课程表，讲授只保留两个编号。若允许重修或同一搭配多次开课，须增加开课标识并相应改键。
+
+\Q{六、SQL 编程}{MySQL 存储过程示例}
+假设 \texttt{emp\_id} 为主键。无分组聚合即使没有匹配行仍返回一个结果，因而每条路径都给输出参数赋值。
+\begin{Code}
+DELIMITER //
+CREATE PROCEDURE proc_get_employee_name(
+    IN in_emp_id INT, OUT out_emp_name VARCHAR(50))
+BEGIN
+    SELECT CASE WHEN COUNT(*) = 0 THEN '无此员工'
+                ELSE MAX(e.emp_name) END
+      INTO out_emp_name
+      FROM Employees AS e
+     WHERE e.emp_id = in_emp_id;
+END//
+DELIMITER ;
+\end{Code}
+\texttt{DELIMITER} 是客户端分隔符指令。若传入 NULL，则等号比较为未知，无匹配行，与不存在的编号同样返回“无此员工”。若员工存在，匹配至多一行，\texttt{MAX} 取回其姓名，即使该姓名本身为 NULL 也不会误报无此员工。可运行 \texttt{CALL proc\_get\_employee\_name(NULL,@n);} 后用 \texttt{SELECT @n;} 查看结果。过程语法参见\href{https://dev.mysql.com/doc/refman/8.0/en/create-procedure.html}{\K{MySQL 存储过程说明}}。
+\end{document}

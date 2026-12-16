@@ -1,0 +1,121 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2020–2021学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small 西北大学本科考试\qquad 闭卷\hfill 总分\gap}
+\par\textbf{答题说明}\quad 所有试题答案需在答题纸上作答，否则无效。试卷及答题纸上均需正确清晰填写姓名、学号和班级专业等信息。重修同学请在试卷左上角注明重修。
+\Q{一、单选题}{共 8 题，每题 2 分，共 16 分}
+\begin{enumerate}[itemsep=4pt]
+\item 序列 $x(n)=\cos(7\pi n/3)$ 的周期是\pick
+\four{$6/7$}{$7/3$}{$6$}{$7$}
+\item 序列 $x(n)$ 为共轭反对称序列，则需要满足的条件是\pick
+\four{$x(n)=x^*(-n)$}{$x(n)=-x^*(-n)$}{$x(n)=x^*(n)$}{$x(n)=-x^*(n)$}
+\item 序列 $x(n)$ 的 $z$ 变换为 $X(z)=z/[(z-0.5)(z+1)]$，收敛域为 $0.5<|z|<1$，则 $x(n)$ 为\pick
+\four{有限长序列}{因果序列}{反因果序列}{双边序列}
+\item 已知因果稳定系统的系统函数为 $H(z)=z/(z-a)$，若系统具有低通特性，则利用零极点定性分析方法，判断 $a$ 的取值范围应是\pick？
+\four{$a\le-1$}{$-1<a<0$}{$0<a<1$}{$a>1$}
+\item 用基 2 时域抽取算法的 FFT 计算 8 点 DFT，需要\pick 次复数乘法。
+\four{64}{56}{24}{12}
+\item 已知序列 $x(n)=\{1,4,0,3\},\ n\in[0,3]$，则进行圆周（循环）左移 1 位后的序列为\pick
+\two{$\{1,4,0,3\},\ n\in[0,3]$}{$\{1,4,0,3\},\ n\in[1,4]$}{$\{3,1,4,0\},\ n\in[0,3]$}{$\{4,0,3,1\},\ n\in[0,3]$}
+\item 在双线性变换法中，模拟角频率 $\Omega$ 和数字角频率 $\omega$ 的关系是\pick，假设 $T$ 为采样周期。
+\four{$\Omega=\omega T$}{$\omega=\Omega T$}{$\Omega=\dfrac2T\tan\!\dfrac{\omega}{2}$}{$\omega=\dfrac2T\tan\!\dfrac{\Omega}{2}$}
+\item 设计具有第一类线性相位 FIR 高通滤波器时，哪种情况不能满足要求。\pick
+\two{$h(n)=h(N-1-n)$，$N$ 为奇数}{$h(n)=h(N-1-n)$，$N$ 为偶数}{$h(n)=-h(N-1-n)$，$N$ 为奇数}{$h(n)=-h(N-1-n)$，$N$ 为偶数}
+\end{enumerate}
+\Q{二、简答题}{共 5 题，每题 5 分，共 25 分}
+\begin{enumerate}[itemsep=1pt]
+\item 简述利用定义、单位脉冲响应和系统函数收敛域判定系统因果性的方法。
+\item 简述线性卷积和圆周（循环）卷积的区别，说明两类卷积相等条件。
+\item 简述利用 DFT 对连续信号进行谱分析过程中的误差问题。
+\item 简述 IIR 数字滤波器设计中的脉冲响应不变法和双线性变换法的优缺点。
+\item 简述利用窗函数方法设计 FIR 数字滤波器的设计步骤和关键要点。
+\end{enumerate}
+\newpage
+\Q{三、计算题}{共 2 题，每题 10 分，共 20 分}
+\textbf{1．}已知 $X(z)=\dfrac{-3z^{-1}}{2-5z^{-1}+2z^{-2}}$，$0.5<|z|<2$，求序列 $x(n)$。
+\Space{12mm}
+\textbf{2．}已知某系统的信号流图如下所示，写出该系统的差分方程和系统函数。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,]
+\coordinate(i)at(-4,0);\coordinate(a)at(-2.3,0);\coordinate(b)at(0,0);\coordinate(c)at(2.3,0);\coordinate(o)at(4,0);
+\coordinate(d)at(-2.3,-1);\coordinate(e)at(0,-1);\coordinate(f)at(2.3,-1);
+\coordinate(g)at(-2.3,-2);\coordinate(h)at(0,-2);\coordinate(l)at(2.3,-2);
+\foreach \so/\ta in {i/a,a/b,c/o,g/d,d/a,f/c} \draw[axis](\so)--(\ta);
+\foreach \so/\ta in {b/e,e/h} \draw[axis](\so)--node[right]{$z^{-1}$}(\ta);
+\draw[axis](b)--node[above]{$2$}(c);
+\draw[axis](e)--node[above]{$1$}(f);
+\draw[axis](e)--node[above]{$-0.5$}(d);
+\draw[axis](h)--node[above]{$-0.8$}(g);
+
+
+\foreach \so in {i,a,b,c,d,e,h,o} \node[dot]at(\so){};
+\node[left]at(i){$x(n)$};\node[right]at(o){$y(n)$};
+\end{tikzpicture}
+\end{center}
+\Q{四、综合题}{共 3 题，共 39 分}
+\textbf{1．}（12 分）设 LTI 系统的单位脉冲响应 $h(n)=\{1,3,3,1;\ n=0,1,2,3\}$，若输入序列 $x(n)=\{1,1,1,2;\ n=0,1,2,3\}$。
+\begin{enumerate}
+\item 求该系统的零状态响应 $y(n)=x(n)*h(n)$。
+\item 求 4 点循环（圆周）卷积 $x(n)\circledast_4 h(n)$。
+\end{enumerate}
+\Space{10mm}
+\textbf{2．}（12 分）设某 LTI 因果稳定系统的差分方程为
+\[
+ 6y(n)=x(n)-5y(n-1)-y(n-2).
+\]
+\begin{enumerate}
+\item 求系统函数 $H(z)$ 和收敛域 ROC，并画出系统的零极点分布图。
+\item 求系统的单位脉冲响应 $h(n)$。
+\end{enumerate}
+\Space{10mm}
+\textbf{3．}（15 分）已知某系统的传输函数为 $H_a(s)=\dfrac1{2s^2+3s+1}$，设 $T=2\,\mathrm s$。
+\begin{enumerate}
+\item 用脉冲响应不变法将 $H_a(s)$ 转换为数字滤波器系统函数 $H(z)$。
+\item 用直接 II 型网络结构画出 $H(z)$ 的网络结构图。
+\end{enumerate}
+\par 参考数值\quad $\eu^{-1}\approx0.368,\ \eu^{-2}\approx0.135,\ \eu^{-3}\approx0.050,\ \eu^{-4}\approx0.018,\ \eu^{-5}\approx0.007$。
+\end{document}

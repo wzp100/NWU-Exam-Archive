@@ -29,13 +29,21 @@
 \input{archive.tex}
 % ====== 一、选择题 ======
 \section*{一、选择题（每小题 3 分，共 45 分）}
+\begin{center}\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{c|*{15}{c}}
+题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline
+选项&B&C&C&A&A&A&B&C&C&C&B&D&D&D&A
+\end{tabular}
+\end{center}
+{\small\color{guide}读图核对\quad 第 6 至 9 题按原卷照片的箭头、极性和端点作答。有重排稿改变了三角形朝向、霍尔电流方向及磁场标记，相应选项不能直接套用。}
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
     \item \ans{B} \\
-    \analysis 根据电场强度的定义式 $\vec{E} = \vec{F}/q$，电场强度 $\vec{E}$ 描述的是场源电荷 $Q$ 产生的电场性质。为了准确探测某一点的电场而不干扰原电场分布，试探电荷 $q$ 必须电量足够小且几何尺寸足够小，即必须是\textbf{点电荷}。而对场源电荷 $Q$ 没有形状或大小的限制。
+    \analysis 由 $\vec E=\vec F/q$ 测定一点的场强，要求试探电荷 $q$ 的尺寸可忽略，电量足够小，以免扰动原场。它应视为点电荷，场源 $Q$ 可为任意电荷分布。
 
     \item \ans{C} \\
-    \analysis 在圆环轴线上的一点 $P$，无论电荷是均匀分布还是无规则分布，只要总电荷量 $Q$ 和圆环半径 $R$ 相同，所有电荷元 $dq$ 到 $P$ 点的距离 $r = \sqrt{R^2+z^2}$ 都相等，且 $dq$ 在轴向（$z$ 方向）的分量 $dE_z = \frac{dq}{4\pi\varepsilon_0 r^2} \cos\theta$ 仅与 $z$ 有关。对所有电荷积分后，轴向总场强 $E_z$ 相同。而 $x$、$y$ 方向的分量会因分布不同而抵消情况不同。
+    \analysis 轴上点 $P$ 到每个电荷的距离均为 $\sqrt{R^2+z^2}$。故轴向分量为 $E_z=Nqz/[4\pi\varepsilon_0(R^2+z^2)^{3/2}]$。横向分量在均匀分布时抵消，无规则分布时未必抵消。
 
     \item \ans{C} \\
     \analysis 平行板电容器充电后断开电源，电荷量 $Q$ 保持不变。
@@ -121,6 +129,7 @@
 
 % ====== 二、判断题 ======
 \section*{二、判断题（每小题 1 分，共 5 分）}
+\noindent\textbf{速查}\quad 1．对\qquad 2．错\qquad 3．对\qquad 4．错（由中央向外）\qquad 5．错\par
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
     \item \ans{$\checkmark$} \\
@@ -213,7 +222,7 @@
              &= \frac{\mu_0 I_0 b \sin \omega t}{2\pi} \ln\left(1 + \frac{a}{d}\right)
     \end{align*}
 
-    各匝所交链的磁通相同，总磁链为 $\Psi=N\Phi$。\par
+    各匝所交链的磁通相同，总磁链为 $\Psi=N\Phi$。若把题中的“通过 $N$ 匝矩形线圈的磁通量”理解为总磁通，应填 $\Psi$。下两问都要计入匝数，只有单匝时才能直接使用 $\Phi$。\par
     (2) 对总磁链求时间导数，得到感应电动势
     \[ \mathcal{E} = -\frac{d\Psi}{dt} = -\frac{N\mu_0 I_0 b \omega \cos \omega t}{2\pi} \ln\left(1 + \frac{a}{d}\right) \]
 

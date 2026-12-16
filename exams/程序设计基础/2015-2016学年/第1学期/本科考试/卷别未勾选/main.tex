@@ -1,0 +1,223 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}程序设计基础}
+\fancyhead[R]{\footnotesize 2015–2016学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+闭卷\quad 卷别栏 A、B 均未勾选\quad 考试日期、印数未列出
+\par\K{注意}\quad 请将答案全部写在统一配发的答题纸上。
+\Warn{第 1 张与第 2 张的文本框各有一段程序，已放回对应空位处。代码中的全角标点按半角排印，程序原有运算符、变量及缺字保留。}
+\Q{一、选择题，可以多选}{每小题 2 分，共 20 分}
+\par\noindent\textbf{1．}下面用指数形式表示的浮点数正确的是 \blank。
+\ChoiceRow{8.88e+18}{e8}{0.88e4.5}{.e5}
+\medskip
+\par\noindent\textbf{2．}有以下函数，该函数的返回值是 \blank。
+\begin{Code}
+char *fun(char *p) {return p;}
+\end{Code}
+\Choice{无确切的值}{形参 p 中存放的地址值}{一个临时存储单元的地址}{形参 p 自身的地址值}
+\medskip
+\par\noindent\textbf{3．}表达式 \texttt{(a=2*5,a*4),a+10} 的值是 \blank。
+\ChoiceRow{10}{20}{40}{50}
+\medskip
+\par\noindent\textbf{4．}switch 语句后面跟的表达式取值的类型不能为 \blank。
+\ChoiceRow{整型}{字符型}{浮点型}{长整型}
+\medskip
+\par\noindent\textbf{5．}下面说法正确的是 \blank。
+\ChoiceLong{for，while 和 do while 三个循环语句是等价的，可以互相转换}{for 语句括号中的三个表达式可以是任意类型表达式}{for 语句括号中的第二个表达式必须是条件判断表达式}{while 语句（）中语句必须是条件判断表达式}
+\medskip
+\par\noindent\textbf{6．}下面说法正确的是 \blank。
+\ChoiceLong{设有 \texttt{int a[6][6];}，则 a 和 \texttt{\&a[0]} 为行指针，而 \texttt{a[0]}、\texttt{\&a[0][0]} 为列指针。}{设有 \texttt{int a[6][6]=\{6,3,8,5\},(*p)[6];} 则 \texttt{p=a} 和 \texttt{p=a[0]} 是等价的。}{设有 \texttt{int a[6]=\{4,3,2,1,5,6\},*p; p=a;} 则 \texttt{p[1]} 和 \texttt{*(a+1)} 是等价的。}{已知 \texttt{char a1[20]=\{"C Program"\}, a2[20]=\{"C Program "\};}，则 \texttt{a1==a2} 为真。}
+\medskip
+\newpage
+\par\noindent\textbf{7．}下面说法正确的是 \blank。
+\ChoiceLong{函数体为空的函数没有意义，不应该出现在程序中。}{函数中的形参为局部变量。}{static 加在局部变量和全局变量前面意义不同，加在局部变量前面改变了变量的存储位置，加在全局变量前面改变了变量的作用域。}{函数前面也可以加 static，extern 和 register 关键词。}
+\medskip
+\par\noindent\textbf{8．}主调函数 main() 通过调用函数 f（参数）可以得到多个修改的值，下面哪个选项可以实现这个功能？
+\ChoiceLong{数组做函数 f 的参数}{函数 f 修改全局变量}{函数 f 修改静态局部变量}{采用结构体变量作为函数 f 的参数}
+\medskip
+\par\noindent\textbf{9．}函数中语句 \texttt{for(j=0;j<10;j++)} 的执行次数为 \blank。
+\begin{Code}
+main()
+{
+    int i,j,s;
+    for(i=0; i<10; i++)
+        for(j=0; j<10; j++)
+            s=i+j;
+    printf("%d ", s);
+}
+\end{Code}
+\ChoiceRow{100}{110}{81}{90}
+\medskip
+\par\noindent\textbf{10．}设有定义 \texttt{int n1=0, n2, *p=\&n2, *q=\&n1;} 以下赋值语句中与 \texttt{n2=n1;} 语句等价的是 \blank。
+\ChoiceRow{\texttt{*p=*q;}}{\texttt{p=q;}}{\texttt{*p=\&n1;}}{\texttt{p=*q;}}
+\medskip
+
+\newpage
+\Q{二、填空题}{每空 2 分，共 20 分}
+\K{1．}完善下面程序，实现任给正整数 $n$，计算 $1!+2!+3!+\cdots+n!$ 的功能。
+\begin{Code}
+main()
+{
+    long int sum,t;
+    int i,n;
+    printf("input  n=");
+    scanf("%d",&n);
+    t=1;sum=0;
+    for (i=1;i<=n;i++) {
+        ___(1)___;
+        ___(2)___;
+    }
+    printf("sum=%ld\n",sum);
+}
+\end{Code}
+
+\K{2．}共用体和结构体的区别为 \underline{\hspace{18mm}（3）\hspace{65mm}}。
+\Space{5mm}
+\K{3．}递归函数和普通函数的区别是 \underline{\hspace{18mm}（4）\hspace{55mm}}。
+\Space{5mm}
+\K{4．}完善下面程序实现打印 $1!$ 到 $5!$。
+\begin{Code}
+main()
+{
+    int i;
+    for(i=1;i<=5;i++)
+        printf("%d!=%d\n",i,fac(i));
+}
+int fac(int n)
+{
+    ___(5)___;
+    ___(6)___;
+    return(f)
+}
+\end{Code}
+
+\K{5．}定义字符指针数组变量 p 的语句为（7）\blank，定义字符数组指针变量 p 的语句为（8）\blank，定义字符指针的指针变量 p 的语句为（9）\blank，定义指向返回值为字符的函数的指针变量 p 为（10）\blank。
+\newpage
+\Q{三、分析下面程序，若有错误请指出，若没有请写出运行结果}{每题 3 分，共 15 分}
+\K{1．}
+\begin{Code}
+main()
+{
+    int a=100,b=200,*p,*q,*r;
+    p=&a; q=&b;
+    r=p; p=q; q=r;
+    printf("%d,%d,%d,%d\n",*p,*q,a,b);
+}
+\end{Code}
+\Space{10mm}
+\K{2．}
+\begin{Code}
+void fun(char *c, int d)
+{
+    *c=*c+1; d=d+1;
+    printf("%c, %c,",*c,d);
+}
+main()
+{
+    char a='Q',b='q';
+    fun(&b,a); printf("%c,%c\n",a,b);
+}
+\end{Code}
+\Space{10mm}
+\K{3．}
+\begin{Code}
+int f(int n)
+{
+    static m=1;
+    if (n=<1) return m;
+    else return 2*(n+m)*f(n-1);
+}
+main()
+{
+    int m=4;
+    printf("m=%d",f(m));
+}
+\end{Code}
+\Space{10mm}
+\newpage
+\K{4．}
+\begin{Code}
+char *GetMemory(void)
+{
+    char p[] = "C Program";
+    return p;
+}
+void Test(void)
+{
+    char *str = NULL;
+    str = GetMemory();
+    printf(str);
+}
+\end{Code}
+\Space{10mm}
+\K{5．}
+\begin{Code}
+int f(int n) {
+    while(n) s*=n - - ;
+    return s;
+}
+int s=10;
+main() {
+    int i,j;i=f(3);j=f(4);
+    printf("\nThe  output is: \n");
+    printf("i=%d j=%d s=%d \n",i,j,s);
+}
+\end{Code}
+\Space{10mm}
+
+\newpage
+\Q{四、写程序题}{共 45 分}
+\K{1．（10 分）}编写程序模拟 $n$ 个人选举班长并统计选票结果的过程。假设候选人有 3 人，分别用 a、b、c 表示。$n$ 个人每人有一张选票并且一张选票只能写一个人名。这些选票上的人名由程序键盘输入，若输入的不是 a、b、c 则视为无效票，选举结束后输出每个候选人的得票数。
+\Space{83mm}
+\K{2．（10 分）}任意输入 10 个正整数，找出其中的素数，并将这些素数由小到大排列。要求判断是否为素数和排序过程都用函数实现。
+\Space{69mm}
+\newpage
+\K{3．（15 分）}写几个函数实现下面功能。
+\begin{enumerate}[label=（\arabic*）]
+\item 输入 10 个学生的学号、姓名、三门课程的成绩。
+\item 打印出 10 个学生三门课程的总平均成绩。
+\item 输出平均分最高的学生信息（包括学号、姓名、三门课程成绩、平均分数）。
+\item 从主函数输入要查找的学号，编写函数输出该学生的姓名。
+\end{enumerate}
+\Space{95mm}
+\K{4．（10 分）}写一个函数完成查找串 s2 在串 s1 中第一次出现的位置，要求用指针实现。
+\Space{61mm}
+\end{document}

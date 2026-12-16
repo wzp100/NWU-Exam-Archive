@@ -211,10 +211,10 @@ $t=0$ 时 $S$ 断开，右支路上端悬空，故 $i_2(0^+)=0\,\mathrm A$。此
 
 \newpage
 \q{2．戴维宁等效电路与负载最大功率}{受控源、端口特性、功率匹配}
-\tip{图 8 的方向约定}{原图上方受控源的箭头不够清晰。以下分别计算两种读法。$i_1$ 均取图中 $100\,\Omega$ 电阻从上向下的电流，这只电阻属于端口内部。}
+\tip{图 8 的方向约定}{原图菱形左侧的印刷箭头向左。下文以此为准，另将反向接法用作对照。$i_1$ 取图中 $100\,\Omega$ 电阻从上向下的电流，这只电阻属于端口内部。}
 
 \begin{minipage}[c]{.415\linewidth}\centering
-\resizebox{.93\linewidth}{!}{\cfigeight}\par{\small\color{ink}图 8\quad 暂取上支路向左}
+\resizebox{.93\linewidth}{!}{\cfigeight}\par{\small\color{ink}图 8\quad 上支路向左}
 \end{minipage}\hfill
 \begin{minipage}[c]{.56\linewidth}
 \stp{（a）求端口特性}取 $b$ 为参考结点，$v=V_a-V_b$，设两只 $50\,\Omega$ 电阻的公共结点电位为 $x$。$40\,\mathrm V$ 电压源上正下负，其上端电位为 $40\,\mathrm V$。令 $I$ 从 $a$ 流向外接负载，$i_1=v/100$。约定从 $a$ 侧流向 $x$ 侧的受控源电流为 $4s i_1$，向左时 $s=1$，向右时 $s=-1$。以伏、欧、安为单位，对 $x$ 和 $a$ 列结点方程，取流出为正。
@@ -228,7 +228,7 @@ $t=0$ 时 $S$ 断开，右支路上端悬空，故 $i_2(0^+)=0\,\mathrm A$。此
   \boxed{2(1+s)v+100I=40.}
 \]
 
-\stp{若上支路向左}取 $s=1$，得 $v=10-25I$。比较 $v=U_{\mathrm{Th}}-R_{\mathrm{Th}}I$，端口等效为 $10\,\mathrm V$ 电压源串联 $25\,\Omega$ 电阻，开路时 $a$ 端电位较高。
+\stp{原图上支路向左}取 $s=1$，得 $v=10-25I$。比较 $v=U_{\mathrm{Th}}-R_{\mathrm{Th}}I$，端口等效为 $10\,\mathrm V$ 电压源串联 $25\,\Omega$ 电阻，开路时 $a$ 端电位较高。
 \begin{figcenter}
 \begin{tikzpicture}[line width=.55pt,every node/.style={font=\small,inner sep=1pt}]
   \draw (0,0)--(0,1.62)--(1.29,1.62) (0,.81) circle (.29)
@@ -255,7 +255,7 @@ $t=0$ 时 $S$ 断开，右支路上端悬空，故 $i_2(0^+)=0\,\mathrm A$。此
 \]
 等号成立时 $v=5\,\mathrm V$，$I=0.2\,\mathrm A$。代回原电路，$x=27.5\,\mathrm V$，横向电阻向 $a$ 送入 $0.45\,\mathrm A$，恰等于 $i_1+4i_1+I=0.05+0.20+0.20=0.45\,\mathrm A$。
 
-\stp{若上支路向右，重算（a）、（b）}取 $s=-1$，端口方程变为 $I=0.4\,\mathrm A$，与 $v$ 无关。等效为从 $b$ 向 $a$ 的理想电流源。开路条件 $I=0$ 与方程矛盾，故不存在有限参数的戴维宁等效电路。对任意有限正电阻，$v=0.4R_{\mathrm L}$，$P_{\mathrm L}=0.16R_{\mathrm L}$，功率随电阻增大而无界，故无有限最大功率。
+\stp{反向接法对照（非本题答案）}取 $s=-1$，端口方程变为 $I=0.4\,\mathrm A$，与 $v$ 无关。等效为从 $b$ 向 $a$ 的理想电流源。开路条件 $I=0$ 与方程矛盾，故不存在有限参数的戴维宁等效电路。对任意有限正电阻，$v=0.4R_{\mathrm L}$，$P_{\mathrm L}=0.16R_{\mathrm L}$，功率随电阻增大而无界，故无有限最大功率。
 \begin{figcenter}
 \begin{tikzpicture}[line width=.55pt,every node/.style={font=\small,inner sep=1pt}]
   \draw (0,.52)--(0,0)--(3.55,0) (0,1.10)--(0,1.62)--(3.55,1.62)

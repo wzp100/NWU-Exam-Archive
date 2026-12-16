@@ -1,0 +1,128 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}现代通信原理}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、选择题}{速查\quad 1．D\quad 2．C\quad 3．D\quad 4．B\quad 5．A}
+\keypt{1．码型约束}AMI 的传号应交替变号，HDB3 的破坏脉冲也遵守交替规则，CMI 的传号按 00 和 11 交替，空号用 01。违反这些限制就可检出某些误码，不能保证全部检出。
+\keypt{2．眼图}波形按码元周期折叠，码间干扰使轨迹分叉，噪声使轨迹增粗，两者都缩小眼口。
+\keypt{3．传输效率}传码率、传信率描述每秒的符号数和信息量，除以带宽得到相应的频带利用率，三者均可表征有效性。
+\keypt{4．位同步}数字判决要确定每个符号的边界或抽样时刻。基带传输无须载波恢复，独立点对点系统也未必需要网同步。
+\keypt{5．二阶矩}$R(0)=\mathrm E|X(t)|^2=\operatorname{var}X+|\mathrm E X|^2$，含交流、直流两部分功率，等于功率谱密度的全频积分。
+\Q{二、填空题}{速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule 1&全双工，单工\\
+2&$1/3$，3\\
+3&幅频失真、相频（群时延）失真\\
+4&限制连续零数，利于定时提取\\
+5&使时间离散，实际脉冲抽样（常用平顶抽样，也有自然抽样）\\
+6&带通高斯噪声，窄带条件下为窄带高斯噪声\\\bottomrule
+\end{tabularx}
+\keypt{1、2．方向与进制}电话两方可同时收发，广播只有单向传递。独立等概时 $R_b=R_B\log_2M$，每个八进制符号带 3 bit，每个二进制符号带 1 bit。固定 $R_B$ 与固定 $R_b$ 时的两个比值互为倒数。
+\keypt{3、4．波形与自同步}无失真要求带内幅度增益为常数、相位随频率线性变化。否则不同分量幅度或时延不一致，使脉冲展宽并造成串扰。HDB3 把每组四连零换成 $000V$ 或 $B00V$，相邻传号间至多三个零。
+\keypt{5、6．抽样与带通}实际抽样以有限宽脉冲工作，自然抽样脉顶跟随输入，平顶抽样在一个脉宽内保持样值。线性滤波保留高斯性，输出噪声谱为 $n_0|H(f)|^2/2$。窄带时可写作 $n_I(t)\cos(2\pi f_ct)-n_Q(t)\sin(2\pi f_ct)$。
+\newpage
+\Q{三、简答计算题}{容量、码型频谱、串扰和相位参考}
+\keypt{1．连续信道容量}一般定义为在输入约束下每单位时间互信息的上确界。对白高斯噪声加性信道，带宽 $B$、平均信号功率 $S$、噪声单边谱密度 $n_0$，总噪声功率 $N=n_0B$，香农公式为
+\[
+ C=B\log_2(1+S/N)=B\log_2\left(1+\frac{S}{n_0B}\right)\quad \mathrm{bit/s}.
+\]
+若固定信噪比，容量正比于带宽。若固定 $S,n_0$，令 $x=S/(n_0B)$，则
+\[
+ \frac{\ddt C}{\ddt B}=\frac{\ln(1+x)-x/(1+x)}{\ln 2}>0.
+\]
+分子在 $x=0$ 为 0，导数 $x/(1+x)^2>0$。容量随带宽增加而增加，但由 $\ln(1+x)\sim x$ 可知其极限是 $S/(n_0\ln2)$。
+\keypt{2．单极性 RZ 与 NRZ}设矩形脉冲幅度为 1、宽 $\tau$、码元周期 $T$，$R_B=1/T$。独立等概时，平均波形是占空比 $\tau/T$ 的周期脉冲列的一半，故有非零直流项。位频 $1/T$ 的离散谱线幅度正比于 $\sin(\pi\tau/T)$。连续谱由单脉冲幅度谱的平方决定，首个正零点在 $1/\tau$。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+码型&直流分量&位频离散谱线&首零点单边带宽\\\midrule
+单极性 RZ，$\tau<T$&有&有&$1/\tau$，半占空时 $2R_B$\\
+单极性 NRZ，$\tau=T$&有&无&$R_B$\\\bottomrule
+\end{tabular}
+\end{center}
+\keypt{3．码间串扰}收发滤波和信道合成脉冲记为 $g(t)$，在第 $k$ 个判决时刻，样值中的有用项与干扰项分别是
+\[
+ a_k g(0),\qquad \sum_{m\ne k}a_mg((k-m)T).
+\]
+后一项来自相邻码元的拖尾，常由幅相失真、多径或定时偏差引起。按奈奎斯特条件设计总响应，例如升余弦成形，必要时做信道均衡及定时恢复，使 $g(nT)=0$ 对一切非零整数 $n$ 成立。代回即得干扰项为零。
+\keypt{4．相位参考}2PSK 用相对固定参考的绝对相位 $0,\pi$ 携带信息，2DPSK 用相邻相位差 $0,\pi$ 携带信息。后者可先作差分编码再作 2PSK。若载波恢复有 $\pi$ 模糊，绝对相位判决整体反相，而相邻相位差不变。按此题语境，实际中常用差分方式解决相位模糊。已有可靠相位参考时也可用相干 2PSK，它有更好的理论差错性能。
+\newpage
+\Q{四、1　2ASK}{调制、相干接收与误码率}
+\keypt{（1）首零点}$T_b=1\,\mu\mathrm s$，$f_c=2\,\mathrm{MHz}$。矩形码元对应两侧首零点 $f_c\pm1/T_b$ 即 1、3 MHz，总宽 $\boxed{2\,\mathrm{MHz}}$。
+\keypt{（2）开关键控}用 $m(t)\in\{0,1\}$ 控制载波开关，$s(t)=Am(t)\cos(2\pi f_ct)$。接收端乘同频同相余弦后做积分判决。每码元含两个载波周期。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[sum](s) at(1,0){$\times$};\node[box](b) at(3.7,0){带通};\node[sum](d)at(5.4,0){$\times$};
+\node[box](i)at(7.7,0){$\frac{2}{T_b}\int_{kT_b}^{(k+1)T_b}\!$};
+\node[box](q)at(10.4,0){门限 $a/2$};
+\draw[->](-.6,0)node[left]{$m(t)$}--(s);\draw[->](1,-.93)node[below]{$A\cos(2\pi f_ct)$}--(s);
+\draw[->](s)--node[above]{$s(t)$}node[below]{信道}(b);\draw[->](b)--(d);
+\draw[->](5.4,-.93)node[below]{$\cos(2\pi f_ct)$}--(d);
+\draw[->](d)--(i);\draw[->](i)--(q);\draw[->](q)--++(1.2,0)node[right]{输出};
+\end{tikzpicture}
+\par
+\begin{tikzpicture}[x=1.65cm,y=.47cm,font=\small]
+\foreach\i in {0,...,7}{\draw[dashed,gray](\i,1.4)--(\i,-6.5);\node[below]at(\i,-6.5){\i};}
+
+\draw[axis](-.12,0)node[left]{$m$}--(7.35,0);
+\draw[axis](-.12,-2.45)node[left]{$c/A$}--(7.35,-2.45);
+\draw[axis](-.12,-5.15)node[left]{$s/A$}--(7.35,-5.15);
+\draw[sig](0,0)-|(1,1)-|(2,0)-|(4,1)-|(6,0)--(7,0);
+\foreach \i/\v in {0/0,1/1,2/0,3/0,4/1,5/1,6/0}{
+ \node at(\i+.5,1.95){\v};
+ \draw[ink,thick,domain=0:1,samples=52]plot({\i+\x},{-2.45+cos(720*\x)});
+ \draw[sig,domain=0:1,samples=52]plot({\i+\x},{-5.15+\v*cos(720*\x)});}
+\node[right] at(7,-7){$t/T_b$};
+\end{tikzpicture}
+\end{center}
+\keypt{（3）相干误码率}按等概 OOK、单位电阻、$n_0$ 单位 $\mathrm{W/Hz}$ 计算。发送 1 的能量 $E_1=a^2T_b/2=2\times10^{-16}\,\mathrm J$。归一化积分输出的均值为 $0$ 或 $a$，方差 $n_0/T_b$，两类条件误码率相等，
+\[
+ P_e=Q\left(\frac{a}{2\sqrt{n_0/T_b}}\right)
+ =Q\!\left(\sqrt{\frac{E_1}{2n_0}}\right)=Q(\sqrt{50})\approx7.69\times10^{-13}.
+\]
+\Hint{若按教材宽 $2R_B$ 的带通滤波、低通抽样模型，用有载波时 $r=a^2/(2n_0B)=50$，则 $P_e=Q(\sqrt{r/2})=Q(5)\approx2.87\times10^{-7}$。积分接收与该矩形带通噪声带宽不同。}
+\Q{四、2　A 律 PCM}{量化、线性码和速率}
+$635\in[512,1024)$，步长 $32$，$635=512+3\times32+27$。正极性码 1、段码 110、段内码 0011，得 $\boxed{1\,110\,0011}$。下沿 608，残差 27。重构值 $608+16=624$，误差 $635-624=11<16$。对应 11 位幅度码按下沿为 $01001100000$，按译码中点为 $01001110000$。最低采样率 $2\times4=8\,\mathrm{kHz}$，每样值 8 bit，单路传输速率 $\boxed{64\,\mathrm{kbit/s}}$。
+\end{document}

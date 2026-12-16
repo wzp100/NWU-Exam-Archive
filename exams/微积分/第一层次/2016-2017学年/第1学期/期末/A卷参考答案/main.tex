@@ -1,0 +1,134 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{1&2&3&4&5}{C&C&C&B&C\\\midrule6&7&8&9&10\\\midrule
+$4$&$y=1$&$\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$&$-3\sin3x\, f(\cos3x)$&$4$}
+\Q{一、单项选择题}{}
+\MAns{1}{无穷小阶数} A、B、D 都与 $x$ 等价，$1-\cos x=2\sin^2(x/2)\sim x^2/2$，比它们高一阶。
+\MAns{2}{可去间断} $x=0$ 处分式无定义，而左右极限均为 $1$，补定义 $f(0)=1$ 即连续。
+\MAns{3}{绝对值的零点} 多项式 $P=x(x-1)(x-2)$ 仅有三个单根。$x=0$ 时 $f=O(x^2)$，故 $f'(0)=0$。$x=1,2$ 时 $\sin x\ne0$，左右导数分别为 $\mp|P'(x)|\sin x$，不相等。
+\MAns{4}{乘积取对数} 平方在真数上，故所求为
+\[
+ \lim_{n\to\infty}\frac2n\sum_{k=1}^n\ln\left(1+\frac kn\right)
+ =2\int_0^1\ln(1+x)\MD x=2\int_1^2\ln u\MD u=4\ln2-2.
+\]
+\Hint{同题印刷残页标 D，另附手写解为 B。因 $\ln(u^2)=2\ln u$，且积分换元同时改变上下限，应选 B。}
+\MAns{5}{定积分的可加性} $I_{k+1}-I_k=\int_k^{k+1}\ME^{x^2}\sin x\MD x>0$，因为 $[1,3]\subset(0,\pi)$。原下限 $\ME$ 对比较没有影响。
+\Q{二、填空题}{}
+\MAns{6}{夹逼} 根式在 $4$ 与 $4\sqrt[n]3$ 之间，两端趋于 $4$。
+\MAns{7}{无穷远极限} $x\to\pm\infty$ 时 $\ME^{-x^2}\to0$，两侧都以 $y=1$ 为水平渐近线。
+\MAns{8}{拉格朗日余项} 取到 $n$ 次项，若满足泰勒定理的可导性条件，余项如表，$\xi$ 在 $x_0$ 与 $x$ 之间。令 $n=0$ 即还原微分中值定理。
+\MAns{9}{变上限} 设 $f$ 在上限处连续。由积分上限函数求导法则乘 $(\cos3x)'=-3\sin3x$，得表中结果。
+\MAns{10}{曲率} $y'=4(x-1),\ y''=4$，故 $\kappa(1)=4/(1+0)^{3/2}=4$。
+\Q{三、计算与证明题}{}
+\MAns{11}{取对数} $\ln(\sin x/x)=-x^2/6+O(x^4)$，$1-\cos x=x^2/2+O(x^4)$，比值趋于 $-1/3$，原极限为 $\boxed{\ME^{-1/3}}$，小于 $1$，与底数相符。
+\MAns{12}{参数方程与隐函数} 由 $x'= (1+t)\ME^t$ 和 $\ME^t+\ME^y y'_t=0$，
+\[
+ \boxed{\frac{\MD y}{\MD x}=-\frac1{(1+t)(2\ME-\ME^t)}}\quad
+ (t<\ln(2\ME),\ t\ne-1).
+\]
+直接写 $y=\ln(2\ME-\ME^t)$ 可复核。$t=-1$ 时为竖直切线。
+\MAns{13}{不可导点与凹凸性} 定义域为 $\MR$。当 $x\ne0$ 时，
+\[
+ y'=\frac{5x-2}{3\sqrt[3]x},\qquad
+ y''=\frac{2(5x+1)}{9x\sqrt[3]x}.
+\]
+在 $x=0$ 处，差商 $(x-1)/\sqrt[3]x$ 左右分别趋于 $+\infty,-\infty$，故不可导。分母 $x\sqrt[3]x$ 在 $x\ne0$ 时恒正。判号为
+\MTable{ccccc}{区间&$(-\infty,-1/5)$&$(-1/5,0)$&$(0,2/5)$&$(2/5,+\infty)$}{$y'$&$+$&$+$&$-$&$+$\\$y''$&$-$&$+$&$+$&$+$}
+因此在 $(-\infty,0),(2/5,\infty)$ 上递增，在 $(0,2/5)$ 上递减。极大值点 $(0,0)$，极小值点 $\left(\frac25,-\frac35\sqrt[3]{4/25}\right)$。在 $(-\infty,-1/5)$ 向下弯，在 $(-1/5,0)$ 和 $(0,\infty)$ 分别向上弯。拐点只有 $\left(-\frac15,-\frac65\sqrt[3]{1/25}\right)$。
+\Hint{印刷残页把极小值写成了正数，并将两个向上弯的区间跨过 $0$ 合并。代入 $2/5$ 立即可见函数值为负；$0$ 处是尖点极大值，不能跨点合并。}
+\begin{center}
+\begin{tikzpicture}[x=4.5cm,y=3.2cm,>=Stealth,font=\small]
+\draw[->] (-.83,0)--(1.34,0) node[right] {$x$};
+\draw[->] (0,-1.37)--(0,.6) node[above] {$y$};
+\draw[ink,very thick] plot[domain=-.75:0,samples=100] (\x,{(\x-1)*(-\x)^(2/3)}) -- plot[domain=0:1.27,samples=160] (\x,{(\x-1)*\x^(2/3)});
+\fill (0,0) circle(1.5pt) node[above left] {$O$} (1,0) circle(1.4pt) node[below right] {$1$};
+\fill (-.2,-.4104) circle(1.5pt) node[left] {拐点} (.4,-.3257) circle(1.5pt) node[below] {极小值点};
+\draw[dashed] (-.2,-.4104)--(-.2,0) node[above] {$-\frac15$} (.4,-.3257)--(.4,0) node[above] {$\frac25$};
+\node[anchor=west] at (.24,-1.04) {$y=(x-1)\sqrt[3]{x^2}$};
+\end{tikzpicture}
+\end{center}
+\newpage
+\MAns{14}{按极角分割} 圆位于右半平面，图形关于极轴对称，非原点交点满足 $3\cos\theta=1+\cos\theta$，即 $\theta=\pm\pi/3$。
+\begin{center}
+\begin{tikzpicture}[scale=1.45,>=Stealth,font=\small]
+\fill[tealnote!16] plot[domain=-90:-60,samples=22] ({3*cos(\x)*cos(\x)},{3*cos(\x)*sin(\x)})
+ -- plot[domain=-60:60,samples=85] ({(1+cos(\x))*cos(\x)},{(1+cos(\x))*sin(\x)})
+ -- plot[domain=60:90,samples=22] ({3*cos(\x)*cos(\x)},{3*cos(\x)*sin(\x)}) -- cycle;
+\draw[->] (-.7,0)--(3.7,0) node[right] {$x$};
+\draw[->] (0,-1.55)--(0,1.6) node[above] {$y$};
+\draw[ink,thick] (1.5,0) circle (1.5);
+\draw[thick,dashed] plot[domain=0:360,samples=130] ({(1+cos(\x))*cos(\x)},{(1+cos(\x))*sin(\x)});
+\draw[dotted] (60:1.5)--(0,0) node[below right] {$O$}--(-60:1.5);
+\fill (60:1.5) circle(1.4pt) (-60:1.5) circle(1.4pt);
+\draw[ink,thick] (4.4,.65)--(5.2,.65) node[right] {$r=3\cos\theta$};
+\draw[thick,dashed] (4.4,0)--(5.2,0) node[right] {$r=1+\cos\theta$};
+\draw[fill=tealnote!16] (4.4,-.85) rectangle (5.2,-.45) ;\node[right] at (5.2,-.65) {公共部分};
+\end{tikzpicture}
+\end{center}
+上半部取两半径的较小者，利用对称性抵消面积公式中的 $1/2$，得
+\[
+ S=\int_0^{\pi/3}(1+\cos\theta)^2\MD\theta+
+ 9\int_{\pi/3}^{\pi/2}\cos^2\theta\MD\theta
+ =\left(\frac\pi2+\frac{9\sqrt3}8\right)+\left(\frac{3\pi}4-\frac{9\sqrt3}8\right)=\boxed{\frac{5\pi}4}.
+\]
+作为复核，心形线的面积为 $\tfrac12\int_{-\pi}^{\pi}(1+\cos\theta)^2\MD\theta=3\pi/2$，圆的面积为 $9\pi/4$。所得公共面积小于二者，且大于心形线内 $|\theta|\le\pi/3$ 的部分。
+\MAns{15}{两次使用罗尔定理} 令 $g(x)=f(x)-x^2$，则 $g(0)=g(1)=g(2)=0$。由罗尔定理，存在 $u\in(0,1),v\in(1,2)$ 使 $g'(u)=g'(v)=0$。因 $g'$ 可导，对其再用罗尔定理，得 $\xi\in(u,v)$ 使 $0=g''(\xi)=f''(\xi)-2$。
+检验特例 $f(x)=x^2$，此时 $g\equiv0$，每个内点都满足要求。
+\MAns{16}{中点作差} 令 $m=(a+b)/2$。由单调性，$(x-m)[f(x)-f(m)]\ge0$。又 $\int_a^b(x-m)\MD x=0$，故
+\[
+ 2\int_a^b xf(x)\MD x-(a+b)\int_a^b f(x)\MD x
+ =2\int_a^b(x-m)[f(x)-f(m)]\MD x\ge0 .
+\]
+若允许单调不减，常函数给出等号。若严格递增且 $a<b$，则上式被积函数除中点外都为正，故不等号严格成立。
+\end{document}

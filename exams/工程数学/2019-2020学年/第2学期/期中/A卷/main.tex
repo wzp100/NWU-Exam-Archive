@@ -1,0 +1,115 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}工程数学}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　满分 100 分　印数栏留空　考试日期未列出\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一}{10 分}
+计算 $n$ 阶行列式
+\[
+ D_n=\begin{vmatrix}
+ a_1+b_1&a_1+b_2&a_1+b_3&\cdots&a_1+b_n\\
+ a_2+b_1&a_2+b_2&a_2+b_3&\cdots&a_2+b_n\\
+ a_3+b_1&a_3+b_2&a_3+b_3&\cdots&a_3+b_n\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\
+ a_n+b_1&a_n+b_2&a_n+b_3&\cdots&a_n+b_n
+ \end{vmatrix}.
+\]
+\Space{18mm}
+\Q{二}{15 分}
+设 $n$ 阶行列式
+\[
+ D_n=\begin{vmatrix}
+ 1-a_1&a_2&0&0&\cdots&0&0\\
+ -1&1-a_2&a_3&0&\cdots&0&0\\
+ 0&-1&1-a_3&a_4&\cdots&0&0\\
+ 0&0&-1&1-a_4&\cdots&0&0\\
+ \vdots&\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+ 0&0&0&0&\cdots&1-a_{n-1}&a_n\\
+ 0&0&0&0&\cdots&-1&1-a_n
+ \end{vmatrix}.
+\]
+（1）证明：$D_n=(1-a_n)D_{n-1}+a_nD_{n-2}$。\par
+（2）根据（1）中的结论求行列式 $D_n$。
+\Space{24mm}
+\Q{三}{10 分}
+已知 $A=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix}$，$A^*$ 是 $A$ 的伴随矩阵，矩阵 $B$ 满足 $A^*B=A^{-1}+2B$，求矩阵 $B$。
+\newpage
+\Q{四}{15 分}
+设 $V$ 是 $m\times n$ 矩阵，$W$ 是 $n\times m$ 矩阵。构造 $(m+n)$ 阶方阵
+\[
+ X=\begin{pmatrix}E_m&V\\W&E_n\end{pmatrix},\quad
+ Y=\begin{pmatrix}E_m&-V\\O&E_n\end{pmatrix},
+\]
+其中 $E_k$ 为 $k$ 阶单位阵，$O$ 为 $n\times m$ 零矩阵。
+\par （1）计算 $XY$ 和 $YX$。
+\par （2）证明：$|X|=|E_m-VW|=|E_n-WV|$。
+\Space{24mm}
+\Q{五}{15 分}
+讨论 $\alpha,\beta$ 为何值时，线性方程组
+\[
+ \begin{cases}
+ x-3y+4z=0,\\
+ -x+4y-5z=\alpha,\\
+ 2x-y+3z=5,\\
+ -x+2y+(\beta-2)z=-1
+ \end{cases}
+\]
+无解，有解，并在有解时写出所有解。
+\Space{26mm}
+\Q{六}{10 分}
+已知 $A_1=\begin{pmatrix}1&2&3&4\\2&3&4&5\\3&4&5&6\\4&5&6&7\end{pmatrix}$，
+$A_2=\begin{pmatrix}0&1&-1&2\\0&-1&2&3\\0&0&1&4\\0&0&0&2\end{pmatrix}$，求 $2A_1+A_1A_2$ 的秩。
+\newpage
+\Q{七}{10 分}
+设 $b_1=(1,2,-1,0)^T,\ b_2=(1,1,0,2)^T,\ b_3=(2,1,1,x)^T$，若由 $b_1,b_2,b_3$ 生成的向量空间的维数是 $2$，求 $x$。
+\Space{78mm}
+\Q{八}{15 分}
+设 $n$ 维向量组 $a_1,a_2,a_3,a_4$ 线性无关，且 $b$ 可由该向量组线性表示，而 $c$ 不能由该向量组线性表示。证明：对任意常数 $k_0$，向量组 $a_1,a_2,a_3,a_4,k_0b+c$ 线性无关。
+\end{document}

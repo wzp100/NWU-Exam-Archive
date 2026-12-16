@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2016–2017学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{1&2&3&4&5}{B&D&D&C（见校注）&B\\\midrule6&7&8&9&10\\\midrule
+$0$&$C\left|\frac{x}{x-4}\right|^{1/4}$&$\frac29(1,2,-2)$&$\pi/2$&$\int_0^2\MD y\int_{\sqrt{2y}}^{\sqrt{8-y^2}}f(x,y)\MD x$}
+\Q{一、单项选择题}{}
+\MAns{1}{坐标运算} $3\vec a-2\vec b=(9,3)-(-4,10)=(13,-7)$。
+\MAns{2}{截线连续性} 沿两条坐标截线可导，故相应一元函数连续。令 $u=x-x_0,v=y-y_0$，在原点取 $0$，别处取 $uv/(u^2+v^2)$，则两偏导均为 $0$，沿 $u=v\ne0$ 却取 $1/2$，排除 A、B、C。
+\MAns{3}{非齐次通解} $y_1-y_3$ 与 $y_2-y_3$ 都是齐次解，且由原三函数线性无关可知二者线性无关。通解为 $y_3+C_1(y_1-y_3)+C_2(y_2-y_3)$，三项系数和恰为 $1$。
+\MAns{4}{比较判别} 从 $n=1$ 起，$|\sin(na)/n^2|\le n^{-2}$，故第一部分绝对收敛，第二部分 $\sum n^{-1/2}$ 发散。总和的部分和趋于 $-\infty$，与 $a$ 无关。
+\MAns{5}{周期延拓} $f(\pi-)=1$，$f(\pi+)=f(-\pi+)=\pi$。分段光滑，取左右极限的算术平均值 $(1+\pi)/2$。
+\Q{二、填空题}{}
+\MAns{6}{线面夹角} $L$ 在 $x-y-z=0$ 上，此平面与 $\Pi$ 平行且不重合，故夹角为 $0$。直线方向 $(1,2,-1)$ 与 $(1,-1,-1)$ 的内积也为 $0$。
+\MAns{7}{分离变量} 当 $x\ne0,4$ 且 $y\ne0$ 时，$y'/y=\tfrac14(1/x-1/(x-4))$。积分取指数得表中通解，各区间的 $C$ 独立，取 $C=0$ 补回零解。若按微分形式求积分曲线，另有竖直直线 $x=0,4$。
+\MAns{8}{复合函数求导} $\nabla u=2(x,y,z)/(x^2+y^2+z^2)$，所给点分母为 $9$。
+\MAns{9}{端点瑕积分} 置 $t=\ln x$，得 $\int_0^1(1-t^2)^{-1/2}\MD t=\arcsin1-\arcsin0=\pi/2$。上端奇性与 $(1-t)^{-1/2}$ 同阶，可积。
+\newpage
+\MAns{10}{水平截线} 抛物线 $y=x^2/2$ 与圆弧 $x^2+y^2=8$ 在第一象限交于 $(2,2)$。横截线从抛物线至圆弧，故
+\[
+ \boxed{\int_0^2\MD y\int_{\sqrt{2y}}^{\sqrt{8-y^2}} f(x,y)\MD x}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.42,>=Stealth,font=\small]
+\fill[tealnote!15] plot[domain=0:2] (\x,{\x*\x/2}) arc(45:0:2.82843)--cycle;
+\draw[->] (-.3,0)--(3.65,0) node[right] {$x$};
+\draw[->] (0,-.18)--(0,2.5) node[above] {$y$};
+\draw[thick,ink] plot[domain=0:2] (\x,{\x*\x/2}) ;
+\node at (.87,1.23) {$y=x^2/2$};
+\draw[thin] (1,1.03)--(1.12,.6272);
+\draw[thick] (2,2) arc(45:0:2.82843) node[midway,right] {$x^2+y^2=8$};
+\draw[dashed] (0,2) node[left] {$2$}--(2,2) node[above] {$(2,2)$}--(2,0) node[below] {$2$};
+\draw[->,very thick] (1.4142,1)--(2.6458,1);
+\node[below left] at (0,0) {$O$};\node[below] at (2.8284,0) {$2\sqrt2$};
+\end{tikzpicture}
+\end{center}
+在 $y=0$ 时横截长 $2\sqrt2$，$y=2$ 时长 $0$，均符合原积分。
+\Q{三、计算与证明题}{}
+\MAns{11}{逆雅可比矩阵} 记 $D=1+\ME^u(\sin v-\cos v)$。对两式取全微分得
+\[
+ \binom{\MD x}{\MD y}=
+ \begin{pmatrix}\ME^u+\sin v&u\cos v\\\ME^u-\cos v&u\sin v\end{pmatrix}
+ \binom{\MD u}{\MD v}.
+\]
+行列式为 $uD$，在 $uD\ne0$ 处求逆，按题目次序得到
+\[
+ \boxed{u_x=\frac{\sin v}D,\quad v_x=\frac{\cos v-\ME^u}{uD},\quad
+ u_y=-\frac{\cos v}D,\quad v_y=\frac{\ME^u+\sin v}{uD}}.
+\]
+回乘原矩阵，对角项均为 $1$，非对角项均为 $0$。若 $uD=0$，矩阵无右逆，不能有可微的局部逆。
+\Hint{印刷附解将 $v_y$ 分子中的 $\sin v$ 误写为 $\sin x$。该项来自 $\partial x/\partial u$。}
+\MAns{12}{驻点与全局界} 令 $s=x+y$。两偏导为零给出 $1=2xs=2ys$，故恰有 $(1/2,1/2)$ 与 $(-1/2,-1/2)$ 两个驻点。由 $x^2+y^2\ge s^2/2$，
+\[
+ |z|\le |s|\ME^{-s^2/2}\le\ME^{-1/2}.
+\]
+最后一步由 $(r\ME^{-r^2/2})'=(1-r^2)\ME^{-r^2/2}$ 在 $r\ge0$ 上判号。两点分别达到极大值 $\boxed{\ME^{-1/2}}$ 和极小值 $\boxed{-\ME^{-1/2}}$。
+另验海森矩阵为 $\mp\ME^{-1/2}\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)$，判别式为 $AC-B^2=8/\ME$，附解的 $AC-B$ 漏掉平方。
+\newpage
+\MAns{13}{常系数非齐次方程} 令 $y=\ME^{2x}w$，则左端成为 $\ME^{2x}(w''-w')$。解 $w''-w'=x$，齐次解为 $C_1+C_2\ME^x$。试取 $w_p=ax^2+bx$，比较系数得 $-2a=1,\ 2a-b=0$，故
+\[
+ \boxed{y=C_1\ME^{2x}+C_2\ME^{3x}-\left(\frac{x^2}2+x\right)\ME^{2x}}.
+\]
+代入检验 $w_p''-w_p'=-1-(-x-1)=x$。
+\MAns{14}{双锥与球坐标} 取 $R>0$。区域关于 $z=0$ 对称，含 $\sin z$ 的项积分为零。上锥内取极角 $\varphi$ 从 $z$ 轴正向量起，则
+\[
+ I=2\int_0^{2\pi}\MD\theta\int_0^{\pi/4}\cos^2\varphi\sin\varphi\MD\varphi
+ \int_0^R r^4\MD r
+ =\frac{4\pi R^5}{15}\left(1-\frac{\sqrt2}4\right)
+ =\boxed{\frac{4-\sqrt2}{15}\pi R^5}.
+\]
+截面法核对：固定 $z$ 的圆盘半径平方为 $\min\{z^2,R^2-z^2\}$，在 $R/\sqrt2$ 处分段计算 $2\pi\int_0^R z^2\min\{z^2,R^2-z^2\}\MD z$ 得同值。
+\MAns{15}{幂级数求导} 系数比 $n/(n+2)\to1$，收敛半径为 $1$，两端点通项均不趋于零。收敛区间为 $(-1,1)$。由几何级数逐项求导两次，
+\[
+ S(x)=\left(\sum_{n=1}^\infty x^{n+1}\right)''
+ =\left(\frac1{1-x}-1-x\right)''=\boxed{\frac2{(1-x)^3}}.
+\]
+在 $x=0$ 处得 $2$，正是原式常数项。
+\MAns{16}{闭路积分与奇点} 记 $\MD x,\MD y$ 的系数为 $P,Q$，令 $t=y/x$。在 $x>0$ 和 $x<0$ 两个单连通半平面，闭路积分恒为零等价于 $P_y=Q_x$。故
+\[
+ 2t+f'(t)=-f'(t)+tf''(t),\qquad tf''-2f'=2t .
+\]
+在 $t>0$ 和 $t<0$ 上分别求解 $(f'/t^2)'=2/t^2$，得 $f'=3C_\pm t^2-2t$ 和 $f=C_\pm t^3-t^2+B_\pm$。由 $f'(1)=f(1)=1$ 得 $C_+=B_+=1$，在零点连续给出 $B_-=1$。所以全部解为
+\[
+ \boxed{f(x)=\begin{cases}x^3-x^2+1,&x\ge0,\\ Cx^3-x^2+1,&x<0,\end{cases}\qquad C\in\MR.}
+\]
+两侧 $f'(0)=0$、$f''(0)=-2$，故确为二阶连续可导，并在 $t=0$ 也满足方程。代回即得 $P_y=Q_x$，每条允许的曲线均在一个半平面内，充分性成立。
+\Hint{印刷解取了 $C=1$，是其中一解。照片手写解 $2x-x^3/3-2/3$ 代回得到 $tf''-2f'=-4$，不满足要求。若只求含 $1$ 的正半轴，解唯一。}
+\end{document}

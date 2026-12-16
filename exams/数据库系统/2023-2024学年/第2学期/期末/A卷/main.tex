@@ -1,0 +1,167 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Hint{闭卷，印数栏下缘被截，末位似 7。共六大题，满分 100 分。}
+\Q{一、选择题}{每题 1 分，共 15 分}
+\begin{enumerate}[start=1]
+\item 数据库系统中的数据模型通常由（\quad ）三部分组成。\Choice{数据结构、数据操作和完整性约束}{数据定义、数据操作和安全性约束}{数据结构、数据管理和数据保护}{数据定义、数据管理和运行控制}
+\item 数据库系统的核心是（\quad ）。\ChoiceRow{数据库}{数据库管理系统}{数据模型}{软件工具}
+\item 下列四项中，不属于数据库系统的特点的是（\quad ）\Choice{数据结构化}{数据由DBMS统一管理}{数据冗余度大}{数据独立性高}
+\item E-R 图是数据库设计的工具之一，它适用于建立数据库的（\quad ）。\ChoiceRow{概念模型}{逻辑模型}{结构模型}{物理模型}
+\item 在关系数据库设计中，设计关系模式是数据库设计中（\quad ）阶段的任务。\ChoiceRow{逻辑设计}{物理设计}{需求分析}{概念设计}
+\item 数据的物理独立性是指（\quad ）\ChoiceLong{数据库与数据库管理系统相互独立}{用户程序与数据库管理系统相互独立}{用户的应用程序与存储在磁盘上数据库中的数据是相互独立的}{应用程序与数据库中数据的逻辑结构是相互独立的}
+\item 要保证数据库的数据独立性，需要修改的是（\quad ）\Choice{三层模式之间的两种映射}{模式与内模式}{模式与外模式}{三层模式}
+\item “授权”和“撤权”是DBS采用的（\quad ）措施。\ChoiceRow{安全性}{完整性}{并发控制}{数据恢复}
+\item DBMS能实现对数据库中数据的查询、插入、修改和删除等操作，这种功能称为（\quad ）\ChoiceRow{数据定义功能}{数据管理功能}{数据操纵功能}{数据控制功能}
+\item 有一名为“列车运营”实体，含有车次、日期、实际发车时间、实际抵达时间、情况摘要等属性，该实体主键是（\quad ）\ChoiceRow{车次}{日期}{车次+日期}{车次+情况摘要}
+\end{enumerate}
+\newpage
+\begin{enumerate}[start=11]
+\item 学校数据库中有学生和宿舍两个关系，学生(学号，姓名)和宿舍(楼名，房间号，床位号，学号)。假设有的学生不住宿，床位也可能空闲，如果要列出所有学生住宿和宿舍分配的情况，包括没有住宿的学生和空闲的床位，则应执行（\quad ）\ChoiceRow{全外连接}{左外连接}{右外连接}{自然连接}
+\item 关系规范化中的插入操作异常是指（\quad ）\Choice{不该删除的数据被删除}{不该插入的数据被插入}{应该删除的数据未被删除}{应该插入的数据未被插入}
+\item 设 D1=\{张三，李四\}， D2=\{数学，语文\}， D3=\{优，良\} 则笛卡尔积D1×D2×D3的基是（\quad ）\ChoiceRow{3}{6}{8}{9}
+\item 在视图上不能完成的操作是（\quad ）。\Choice{更新视图}{查询}{在视图上定义新的基本表}{在视图上定义新视图}
+\item 在数据库中，产生数据不一致的根本原因是（\quad ）。\Choice{数据存储量太大}{没有严格保护数据}{未对数据进行完整性控制}{数据冗余}
+\end{enumerate}
+\Q{二、填空题}{每空 1 分，共 10 分}
+\begin{enumerate}
+\item 数据库与文件系统的根本区别是\underline{\hspace{54mm}}。
+\item 关系 $R(A,B,C)$ 和 $S(A,D,E)$ 中，$R$ 的主键是 $(A,B,C)$，$S$ 是的主键是 $A$，则 $A$ 在 $R$ 中称为\blank。
+\item SQL 是一种综合性的语言，是\blank、\blank、\blank、数据控制语言的组合。
+\item 关系模型的基本数据结构是\blank，其数据库存储时的基本组织方式\blank。
+\item 关系的完整性包含\blank、\blank 和\blank。
+\end{enumerate}
+\Q{三、简答题}{每题 5 分，共 20 分}
+\begin{enumerate}
+\item 试述使用数据库系统的好处。\Space{13mm}
+\item 试述视图的优点。\Space{13mm}
+\item 请描述数据库设计的步骤，并对每个步骤进行描述。\Space{13mm}
+\item 请简述关系的完整性与安全性的不同。\Space{12mm}
+\end{enumerate}
+\newpage
+\Q{四、SQL 语句}{共 20 分}
+设有选课管理数据库，并有如下关系。
+\begin{itemize}
+\item 学生 Student（学号 Sno，学生姓名 Sname，性别 Sgender，出生日期 Birthday，系 Sdept）。
+\item 课程 Course（课程号 Cno，课程名 Cname，先行课 Cpno，学分 Ccredit）。
+\item 学生选课 SC（学号 Sno，课程号 Cno，分数 Grade）。
+\end{itemize}
+试用 SQL 查询语句表达下列查询。
+\begin{enumerate}
+\item 在 Student 表中新增一个 Email 列，其数据类型为 varchar(30)。（2 分）\Space{8mm}
+\item 为出生日期 Birthday 列创建索引。（2 分）\Space{8mm}
+\item 在 Student 表中查询性别为“男”且系别为“计算机科学与技术”的学生数据。（2 分）\Space{8mm}
+\item 在 Student 表中查询邮箱域名为“@stumail.nwu.edu.cn”的学生数据。（2 分）\Space{8mm}
+\item 找出 Student 表中年龄最大和年龄最小的学生出生日期。（4 分）\Space{8mm}
+\item 分系别统计 Student 表中的学生人数。（4 分）\Space{8mm}
+\item 将学生的学号及其平均成绩定义为一个试图。（4 分）\Space{8mm}
+\end{enumerate}
+\Q{五、数据库设计}{共 20 分}
+设有关系模式 $R$（读者编号，姓名，单位编号，单位名称，图书号，书名，借阅日期，还书日期），用来表示读者借阅图书信息。
+
+如果规定，每个读者只属于一个单位；每个读者可以借阅多本图书，每本图书也可以被多名读者借阅。每个读者也可以对某本图书多次借阅，但每个读者每本图书每天最多借一次。
+\begin{enumerate}
+\item 根据上述条件，试画出反应 $R$ 中关系的 E-R 图（不必画实体的属性）。（6 分）
+\item $R$ 最高属于第几范式，为什么？（5 分）
+\item 举例说明 $R$ 在何种情况下会发生删除异常。（5 分）
+\item 请将 $R$ 规范到 3NF，并标注每种关系中的主码。（4 分）
+\end{enumerate}
+\Warn{二 2 原写“$S$ 是的主键”，四 7 的“试图”、五 1 的“反应”均照录。}
+\newpage
+\Q{六、嵌入式 SQL 填空}{15 分}
+下面代码实现了检查某个系学生记录，交互式更新某些学生年龄，请补充空格处代码。
+\Warn{原件中的连接参数改为占位符。其余按原程序排录，保留 Int、if 后未见花括号等写法。}
+\begin{Code}
+EXEC SQL BEGIN DECLARE SECTION;  /* 主变量说明开始 */
+char deptname[64];
+char HSno[64];
+char HSname[64];
+char HSsex[64];
+int HSage;
+int NEWAGE;
+EXEC SQL END DECLARE SECTION;    /* 主变量说明结束 */
+long SQLCODE;
+____(1)____;                     /* 定义 SQL 通信区 */
+int main(void)                   /* C 语言主程序开始 */
+{
+    Int count = 0;
+    char yn;                     /* 变量 yn 代表 yes 或 no */
+    printf("Please input the department name(CS/MA/IS): ");
+    scanf("%s", deptname);       /* 为主变量 deptname 赋值 */
+    EXEC SQL CONNECT TO TEST@<host>:<port> USER
+    "<user>"/"<password>";       /* 连接数据库 TEST */
+    ____(2)____                  /* 定义游标 */
+    SELECT Sno, Sname, Ssex, Sage /* SX 对应语句的执行结果 */
+    FROM Student
+    WHERE SDept = :deptname;
+    ____(3)____                  /* 打开游标 SX */
+    for (;;)                     /* 用循环结构逐条处理结果集中的记录 */
+    {   ____(4)____              /* 推进游标，将当前数据放入主变量 */
+        if (sqlca.sqlcode != 0)  /* sqlcode != 0，表示操作不成功 */
+            break;              /* 利用 SQLCA 中的状态信息决定何时退出循环 */
+        if(count++ == 0)
+        printf("%-10s %-20s %-10s %-10d\n", HSno, HSname, HSsex, HSage);
+        printf("UPDATE AGE(y/n)?");
+        do {
+            scanf("%c",&yn);
+        } while(yn != 'N' && yn != 'n' && yn != 'Y' && yn != 'y');
+        if (yn == 'y' || yn == 'Y')
+        {                        /* 如果选择更新操作 */
+            printf("INPUT NEW AGE:");
+            scanf("%d",&NEWAGE); /* 用户输入新年龄到主变量中 */
+            ____(5)____          /* 嵌入式 SQL 更新 */
+            SET Sage = :NEWAGE
+            WHERE CURRENT OF SX; /* 对当前游标指向的学生年龄进行更新 */
+        }
+    }
+    EXEC SQL CLOSE SX;           /* 关闭游标 SX */
+    EXEC SQL COMMIT WORK;        /* 提交更新 */
+    EXEC SQL DISCONNECT TEST;    /* 断开数据库连接 */
+}
+\end{Code}
+\end{document}

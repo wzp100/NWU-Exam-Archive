@@ -1,0 +1,82 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}马克思主义基本原理概论}
+\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、名词解释}{每题 4 分}
+\K{1．马克思主义}\quad 由马克思、恩格斯创立并由后继者发展的科学理论体系，研究自然、社会、人类思维发展的一般规律及人类解放的条件和道路，具有科学性、人民性、实践性和发展性。
+
+\K{2．价值}\quad 哲学上指客体的属性、功能对主体需要的意义，体现主客体之间的关系。若置于商品理论中，商品价值是凝结在商品中的无差别的一般人类劳动，价值量由生产商品的社会必要劳动时间决定。两种含义适用的语境不同。
+
+\K{3．扬弃}\quad 辩证否定既克服旧事物中阻碍发展的方面，又保留并改造其中的积极因素。它使事物的发展具有联系性和阶段性。
+
+\K{4．劳动二重性}\quad 生产商品的同一劳动，从特定有用形式看是具体劳动，创造使用价值，从一般人类劳动力耗费看是抽象劳动，形成商品价值。它解释了商品二因素的来源。
+
+\K{5．空想社会主义}\quad 科学社会主义产生以前批判资本主义、设想和探索理想社会的思潮。它提供了有价值的批判和构想，但受历史条件限制，未能科学揭示社会变革的物质条件和现实力量。
+
+\Q{二、简答题}{每题 8 分}
+\K{1．哲学基本问题}\quad 思维和存在即意识和物质的关系问题。第一方面问何者为第一性，依据回答划分唯物主义与唯心主义。第二方面问思维能否认识存在，依据回答区分可知论与不可知论。
+
+\K{2．唯物主义的三个历史形态}\quad 古代朴素唯物主义把世界本原理解为某种具体物质形态，直观而朴素。近代形而上学唯物主义以近代自然科学为依据，但易用机械运动解释复杂联系，并难以贯通社会历史领域。辩证唯物主义与历史唯物主义以实践为基础，把唯物论与辩证法结合并贯彻到社会历史领域。
+
+\K{3．商品二因素与交换价值}\quad 使用价值是物品满足需要的有用性，是价值的物质承担者。有用的物品未必是商品。价值是不同商品能进行量的比较的共同社会基础，交换价值是价值在另一种商品上的表现形式，通常表现为某种交换比例。商品生产者必须让渡使用价值，才能在交换中实现价值。
+
+\K{4．实践标准}\quad 真理要求主观认识与客观实际相符合。单凭主观判断不能完成这种比较。实践能把预期变成客观结果，使二者可以对照，故成为检验真理的唯一标准。逻辑证明保证推理有效，但前提是否符合实际仍需实践检验。具体实践受历史条件限制，检验常须持续进行。
+
+\K{5．社会基本矛盾}\quad 生产力决定生产关系，生产关系反作用于生产力。经济基础决定上层建筑，上层建筑也反作用于经济基础。生产关系一定要适合生产力状况，上层建筑一定要适合经济基础状况。二者从基本适合到出现不适合，再到调整后新的基本适合，推动社会发展。
+
+\newpage
+\Q{三、论述题}{每题 12 分}
+\K{1．辩证否定与传统文化}
+
+辩证否定是事物内部矛盾引起的自我否定，是联系和发展的环节，其实质是扬弃。对传统文化不能全盘照收，也不能简单割断历史。应考察传统观念形成的物质条件、解决过的问题及其今天的影响。
+
+例如传统孝亲观念中关心老年人生活、尊重长者经验的部分仍有积极意义，而把长幼关系理解为无条件服从会妨碍平等交流。可以把前者转化为尊重老年人意愿、家庭共担照护和社区支持等实践，同时克服压抑个人选择的部分。
+
+具体做法是保存并核实原始材料，区分历史含义与现代解释，再以现实需要和社会效果检验改造方案。在继承中创新，也在新的实践中纠正片面理解。
+
+\K{2．马克思主义实践唯物主义}
+
+世界具有客观物质性。实践是人有目的地改造客观世界的物质活动，具有客观实在性、自觉能动性和社会历史性。主体在既有条件中行动，行动又能改变现实条件。
+
+在认识论上，问题来自实践，知识经由感性到理性的加工形成，再回到实践接受检验。在历史观上，物质生产实践构成社会生活的基础，人在生产中形成社会关系，也通过实践改变这些关系。在人的发展上，主体改造对象的同时也改变自己的能力与需要。
+
+以生产工具改进为例，劳动者发现旧工具的限制，形成设计方案，制作并试验样机。结果迫使人修正知识，工具投入使用又会改变协作方式。这说明认识世界与改造世界的统一，并不意味着人的愿望可以替代客观规律。
+
+\Q{四、材料题}{每题 8 分}
+\K{1．普遍性与特殊性}\quad 矛盾具有普遍性，具体事物及其不同阶段又有各自特点。共性存在于个性之中，个性联系着共性。材料反复以实践结果检验道路选择，说明社会主义建设的一般原则必须同中国具体国情和发展阶段结合。改革开放针对不适应生产力发展的具体体制环节作出调整。不同国家可以借鉴经验，但需要从自身条件出发。面对新矛盾，还要在实践中继续调整和发展认识。
+
+\K{2．真理观和价值观}\quad 真理尺度要求认识符合客观实际，价值尺度要求活动满足人的合理需要并接受社会评价。材料把个人职业同他人的幸福联系起来。大学生择业可先调查岗位的真实工作、所需能力及服务对象，再衡量个人条件与社会需要，通过实习或志愿活动检验判断。若服务对象没有获得预期帮助，即使初衷良好也要改进方案。由此在尊重事实、遵守规律的基础上统一个人价值与社会价值。
+\end{document}

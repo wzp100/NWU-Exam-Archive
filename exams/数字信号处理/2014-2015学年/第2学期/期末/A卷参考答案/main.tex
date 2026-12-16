@@ -1,0 +1,135 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2014–2015学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单项选择题}{答案速查}
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+题号&1&2&3&4&5\\\midrule 答案&C（按题意补足条件）&D&C&A&C\\\bottomrule
+\end{tabular}
+\end{center}
+\keypt{1．条件判断}原句中 $y(n)$ 与 $3^nu(n)$ 之间仅见逗号，未明确输入输出关系。若按常见考法把 $3^nu(n)$ 视为 LTI 系统的 $h(n)$，则 $n<0$ 为零，因果。又 $\sum_{n\ge0}3^n$ 发散，输入单位冲激即有无界输出，故按此理解为 C。若原意是固定输出 $y(n)=3^nu(n)$，则不依赖任何未来输入，且仍不稳定。若该式只是一例输出而输入未知，不能由此单独定性。
+\keypt{2．离散性}DFT 把 $N$ 个离散时间样点变为 $N$ 个离散频率样点。连续频率变量对应的是 DTFT。
+\keypt{3．几何级数}$X(z)=\sum_{n=0}^\infty(az^{-1})^n$ 要求 $|a/z|<1$，即 $|z|>|a|$，边界不收敛。若 $a=0$ 并取 $x=\delta$，则 $X=1$，无通常非零极点。
+\keypt{4．保持稳定}模拟因果稳定系统的极点在左半平面，数字因果稳定系统的极点必须在单位圆内。例如 $p\mapsto\eu^{pT}$ 的模为 $\eu^{T\Re p}<1$。
+\keypt{5．零极点距离}幅值正比于单位圆上考察点到零点距离之积与到极点距离之积的比。靠近未被抵消的极点时分母变小，可形成峰值。
+\Q{二、填空题}{答案速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&$\cos\omega$\\
+2&$\displaystyle\sum_{k=0}^5(k+2)\delta(n-k)$\\
+3&$\ge64$\\
+4&级联，并联（常用近似比较）\\\bottomrule
+\end{tabularx}
+\keypt{1．时移}由冲激的 DTFT 得 $(\eu^{\iu\omega}+\eu^{-\iu\omega})/2=\cos\omega$，为实偶函数。
+\keypt{2．抽头}沿主链每经过一个 $z^{-1}$，时标减 1。第一支路没有延时，$h(0)=2$，以后各系数依次为 $3,4,5,6,7$。代入冲激输入正好得到表中抽头，且直流增益为 $2+3+4+5+6+7=27$。
+\keypt{3．采样定理}频谱取 $N$ 点作 IDFT 后，时域是按 $N$ 点折叠的和。$R_{64}$ 的支撑为 0 至 63，故至少 64 点。
+\keypt{4．网络结构}级联型按节放置零极点，调整方便。并联型各支路的局部误差不会通过后级级联放大，按常见教材的定性比较可填并联型。严格比较舍入噪声还取决于字长、量化位置、各节缩放和信号统计，不能从拓扑一项推出无条件最小。
+\newpage
+\Q{三、1　系统分类}{固定下限的影响}
+\keypt{（1）带偏置放大}输入零时输出 3，故非线性。输入延时与输出延时都给出 $2x(n-k)+3$，故时不变。此系统不是 LTI。
+\keypt{（2）累加器}对 $y(n)=\sum_{m=0}^n x(m)$，求和对输入线性。固定下限 0 时，先移位一位得 $\sum_{m=-1}^{n-1}x(m)$，先求和再移位得 $\sum_{m=0}^{n-1}x(m)$，在 $n\ge1$ 相差 $x(-1)$。故对全体双边输入为线性时变。若只讨论从 0 开始、负下标补零的输入和右移，或题意为从 $-\infty$ 起的累加器，则可写 $y=x*u$，在相应定义域内是 LTI。
+\Q{三、2　加窗对频响的影响}{主瓣与旁瓣}
+时域乘窗对应频域周期卷积，$H(\eu^{\iu\omega})=(2\pi)^{-1}\int_{-\pi}^{\pi}H_d(\eu^{\iu\theta})W(\eu^{\iu(\omega-\theta)})\ddt\theta$。窗谱主瓣使理想边缘展宽，旁瓣使通、阻带产生波纹，跳变附近有吉布斯现象。加长窗可缩窄过渡带。改选旁瓣更低的窗能减小波纹，但同长度下主瓣通常变宽，应相应增加长度。保持窗与理想响应的对称中心一致，用实际频响复核边缘及衰减。
+\Q{四、1　线性卷积与时域波形}{长度 3 与长度 3}
+\keypt{（1）卷积}$x_2$ 在 $0,1,2$ 各为 1，所以 $x_l(n)=x_1(n)+x_1(n-1)+x_1(n-2)$。逐点得到
+\[
+ x_l=\{1,\ 1+3,\ 1+3+2,\ 3+2,\ 2\}=\boxed{\{1,4,6,5,2\}},\quad n=0,\ldots,4.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.47cm,font=\small]
+\draw[axis](-1,0)--(5,0)node[right]{$n$};
+\draw[axis](0,-1.170212765957447)--(0,7.638297872340425)node[above]{$x_l(n)$};
+\foreach \n/\v in {0/1,1/4,2/6,3/5,4/2} {
+ \draw[sig](\n,0)--(\n,\v)node[dot]{};
+ \node[anchor=south]at(\n,\v){$\v$};
+ \node[below]at(\n,0){$\n$};
+}
+\end{tikzpicture}
+\end{center}
+其余均为 0，序列和 $18=(1+3+2)(1+1+1)$。
+\keypt{（2）圆周卷积}必须将两序列补零到共同的 $N\ge3+3-1=5$ 点，按模 $N$ 循环卷积，这时没有重叠。若 $N=4$，末项 2 会加到首项 1 上，直接验证不相等。
+\newpage
+\Q{四、2　双线性变换}{分母降阶和共用延时}
+\keypt{（1）系统函数}令 $q=z^{-1}$。$T=1$ 时 $s=2(1-q)/(1+q)$，所以
+\[
+ H(z)=\frac{1}{(s+1)(s+2)}
+      =\frac{(1+q)^2}{(3-q)\cdot4}
+      =\boxed{\frac{1/12+q/6+q^2/12}{1-q/3}} .
+\]
+在 $z=1$ 处响应 $1/2$ 与模拟直流增益相同。$z=-1$ 处有二重零点。化成 $z$ 的多项式，极点为 $0,1/3$，与 $s=-2,-1$ 映射一致。
+\keypt{（2）直接 II 型}以 $w(n)=x(n)+w(n-1)/3$ 为延时入口，输出 $y(n)=[w(n)+2w(n-1)+w(n-2)]/12$。第二延时只作前馈。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[sum](p)at(-3.2,0){$+$};\node[sum](t)at(3.2,0){$+$};
+\draw[axis](-4.5,0)node[left]{$x(n)$}--(p);
+\node[dot,label=above:{$w(n)$}](w0)at(0,0){};
+\draw[axis](p)--(w0);
+\foreach \r/\s in {0/1,1/2}{
+ \node[dot](w\s)at(0,{-1.45*\s}){};
+ \node[box](m\s)at(0,{-1.45*\r-.725}){$z^{-1}$};
+ \draw[axis](w\r)--(m\s);\draw[axis](m\s)--(w\s);
+}
+\draw[axis](w1)--node[above]{$1/3$}(-2.5,-1.45)--(p);
+
+\draw[axis](w0)--node[above]{$1/12$}(t);
+\draw[axis](w1)--node[above]{$1/6$}(2.6,-1.45)--(t);
+\draw[axis](w2)--node[above]{$1/12$}(3.8,-2.9)--(t);
+\draw[axis](t)--++(1.3,0)node[right]{$y(n)$};
+\end{tikzpicture}
+\end{center}
+\Q{四、3　矩形窗低通设计}{理想响应、对称中心与长度}
+\keypt{（1）逆 DTFT}在通带内积分得
+\[
+ h_d(n)=\frac1{2\pi}\int_{-\omega_c}^{\omega_c}\eu^{\iu\omega(n-\alpha)}\ddt\omega
+ =\begin{cases}
+ \dfrac{\sin[\omega_c(n-\alpha)]}{\pi(n-\alpha)},& n\ne\alpha,\\[4pt]
+ \omega_c/\pi,& n=\alpha .
+ \end{cases}
+\]
+中心值也可由 $\sin x/x\to1$ 验证。
+\keypt{（2）截断}取 $h(n)=h_d(n)R_N(n)$，其中 $R_N$ 在 $0\le n\le N-1$ 为 1，其余为 0。为使两端关于同一中心对称，必须取 $\alpha=(N-1)/2$。代回即得 $h(n)=h(N-1-n)$。
+\keypt{（3）奇偶限制}一般低通允许 $N$ 为正奇数或正偶数。奇长对应 I 型，整数延时，偶长对应 II 型，半整数延时，强制在 $\pi$ 为零，符合低通阻带要求。若另加整数延时条件才须取奇数。实际长度还需满足过渡带和衰减指标。
+\end{document}

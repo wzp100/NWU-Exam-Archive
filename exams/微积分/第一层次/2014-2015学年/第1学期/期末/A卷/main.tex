@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2014–2015学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}微积分 I（第一层次 I）　闭卷　印数 1300　考试日期 2015 年 1 月，日未填\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small\heiti 答题说明：答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
+\Q{一、单项选择题}{每题 3 分，共 15 分}
+\MI{1} 函数 $y=\log_a(x+\sqrt{x^2+1})$ 是\MPick。
+\MABpair{偶函数}{奇函数}{非奇非偶函数}{既是奇函数又是偶函数}
+\MI{2} 若曲线 $y=f(x)$ 在区间 $(a,b)$ 内有 $f'(x)<0,\ f''(x)>0$，则曲线在此区间内\MPick。
+\MABCD{单增上凹}{单增下凹}{单减上凹}{单减下凹}
+\MI{3} 下列等式中，正确的是\MPick。
+\MABpair{$\displaystyle\int f'(x)\MD x=f(x)$}{$\displaystyle\frac{\MD}{\MD x}\int f(x)\MD x=f(x)+C$}{$\displaystyle\int\MD f(x)=f(x)$}{$\displaystyle\MD\int f(x)\MD x=f(x)\MD x$}
+\MI{4} 函数 $F(x)=\displaystyle\int_0^x\frac{3t}{t^2-t+1}\MD t$ 在区间 $[0,1]$ 上的最小值为\MPick。
+\MABCD{$\frac12$}{$\frac13$}{$\frac14$}{$0$}
+\MI{5} 极限 $\displaystyle\lim_{n\to\infty}\left(\frac n{n^2+1}+\frac n{n^2+2^2}+\cdots+\frac n{n^2+n^2}\right)=$\MPick。
+\MABCD{$\frac\pi4$}{$\frac\pi3$}{$\frac\pi2$}{$\pi$}
+\Q{二、填空题}{每题 3 分，共 15 分}
+\MI{6} 若 $\displaystyle\lim_{x\to-1}\frac{x^3-ax-x+4}{x+1}=l$，则 $a=$\MF[20mm]，$l=$\MF[20mm]。
+\MI{7} 设函数 $f(x)$ 在 $x_0$ 点可导，则 $\displaystyle\lim_{h\to0}\frac{f(x_0-2h)-f(x_0+h)}h=$\MF[30mm]。
+\MI{8} 设曲线方程是 $y=\ln(1+x^2)$，则曲线的拐点是\MF[51mm]。
+\MI{9} 设 $\begin{cases}x=a(t-\sin t),\\y=a(1-\cos t),\end{cases}$ 则 $\dfrac{\MD y}{\MD x}=$\MF[38mm]。
+\MI{10} 设 $f(x)=\dfrac1{1+x^2}+3\displaystyle\int_0^1 f(t)\MD t$，$f(x)$ 是连续函数，则 $f(x)=$\MF[38mm]。
+\newpage
+\Q{三、计算题与证明题}{每题 10 分，共 70 分}
+\MI{11} 计算下列函数的极限（每个小题 5 分）。
+\[
+ (1)\ \lim_{x\to+\infty}\left(\frac\pi2-\arctan x\right)^{1/\ln x}
+ \qquad
+ (2)\ \lim_{x\to a}\frac1{x-a}\int_a^x x f(t)\MD t,\quad\text{其中 }x\text{ 连续。}
+\]
+\Warn{原件第 2 问末尾印作“其中 $x$ 连续”，解析另列可能的解释。}
+\Space{29mm}
+\MI{12} 计算下列不定积分（每个小题 5 分）。
+\[
+ (1)\ \int_0^1 x\arctan x\MD x
+ \qquad\qquad (2)\ \int\frac1{x^3+x}\MD x.
+\]
+\Warn{第 1 问原有积分限，保留原题干和积分限。}
+\Space{31mm}
+\MI{13} 求由方程 $x^2+xy+y^2=4$ 所确定的隐函数曲线上点 $(2,-2)$ 处的切线与法线方程。
+\Space{34mm}
+\MI{14} 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=f(1)=0$，试证明在 $(0,1)$ 内至少存在一点 $\xi$，使得 $f'(\xi)=-f(\xi)$。
+\newpage
+\MI{15} 计算定积分 $\displaystyle\int_{-2}^2(x-2)\sqrt{(4-x^2)^3}\MD x$。
+\Space{63mm}
+\MI{16} 求由曲线 $y=x^2$ 和 $y=\sqrt x$ 所围成的平面图形绕 $y$ 轴旋转一周形成的旋转体体积。
+\Space{65mm}
+\MI{17} 设 $f(x)$ 在 $[a,b]$ 上连续且单调增加，证明：
+\[
+ (a+b)\int_a^b f(x)\MD x\le2\int_a^b xf(x)\MD x.
+\]
+\end{document}

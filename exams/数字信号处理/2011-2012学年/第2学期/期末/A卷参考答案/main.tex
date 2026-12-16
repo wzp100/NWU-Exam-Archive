@@ -1,0 +1,187 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2011–2012学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单项选择题}{答案速查}
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+题号&1&2&3&4&5\\\midrule 答案&C&D&A&A&C\\\bottomrule
+\end{tabular}
+\end{center}
+\keypt{1．因果稳定性}冲激响应在 $n<0$ 为零，故因果。$\sum_{n=0}^{\infty}3^n$ 发散，冲激输入已产生无界输出，不稳定。
+\keypt{2．离散性}DFT 以 $N$ 个离散频点表示 $N$ 个离散时域样值。二域均离散。
+\keypt{3．左边序列}对 $a\ne0$，令 $m=-n$，则 $X(z)=-\sum_{m=1}^\infty(z/a)^m=1/(1-az^{-1})$。公比的模必须小于 1，故 $|z|<|a|$，包含原点，不含边界。
+\keypt{4．极点映射}左半平面极点对应随时间衰减的指数，离散化后极点应在单位圆内，保证因果实现时单位圆落在 ROC 内。
+\keypt{5．零极点几何}极点到考察点的距离出现在幅值分母，故未抵消的极点靠近单位圆时可能形成峰。原点到单位圆上各点的距离均为 1，不影响幅频形状。
+\Q{二、填空题}{答案速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&$\cos4\omega$\\2&5\\3&$\ge32$\\4&反馈支路，级联\\
+5&直接型、级联型、线性相位型、频率采样型\\\bottomrule
+\end{tabularx}
+\keypt{1．对称冲激}提前、延迟 4 点的 DTFT 相加后得到 $(\eu^{4\iu\omega}+\eu^{-4\iu\omega})/2=\cos4\omega$。
+\keypt{2．抽头}沿主链每经过一个 $z^{-1}$，时标减 1。第一支路没有延时，$h(0)=2$，以后各系数依次为 $3,4,5,6,7$。代入冲激输入正好得到表中抽头，且直流增益为 $2+3+4+5+6+7=27$。第 3 个延时之后的抽头正是 5。
+\keypt{3．频域采样}取 $N$ 点频域样值作 IDFT，得到按 $N$ 折叠的序列。原序列从 0 开始连续 32 个非零点，故至少需 32 点。
+\keypt{4．IIR}有限阶 IIR 的常用实现包含反馈支路。级联型以一、二阶节分组存放零极点，便于局部调整。
+\keypt{5．FIR}分别可按多项式系数、乘积因式、对称抽头折叠或频域等距样值实现。
+\newpage
+\Q{三、1　系统性质}{固定下限与时移}
+\keypt{（1）偏置}输入为 0 时输出 3，所以非线性。无论先后顺序，移位 $k$ 都给出 $2x(n-k)+3$，故为时不变系统。
+\keypt{（2）累加器}对 $y(n)=\sum_{m=0}^n x(m)$，求和对输入线性。固定下限 0 时，先移位一位得 $\sum_{m=-1}^{n-1}x(m)$，先求和再移位得 $\sum_{m=0}^{n-1}x(m)$，在 $n\ge1$ 相差 $x(-1)$。故对全体双边输入为线性时变。若只讨论从 0 开始、负下标补零的输入和右移，或题意为从 $-\infty$ 起的累加器，则可写 $y=x*u$，在相应定义域内是 LTI。
+\Q{三、2　线性卷积与时域波形}{长度 3 与长度 3}
+\keypt{（1）卷积}$x_2$ 在 $0,1,2$ 各为 1，所以 $x_l(n)=x_1(n)+x_1(n-1)+x_1(n-2)$。逐点得到
+\[
+ x_l=\{1,\ 1+3,\ 1+3+2,\ 3+2,\ 2\}=\boxed{\{1,4,6,5,2\}},\quad n=0,\ldots,4.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.47cm,font=\small]
+\draw[axis](-1,0)--(5,0)node[right]{$n$};
+\draw[axis](0,-1.170212765957447)--(0,7.638297872340425)node[above]{$x_l(n)$};
+\foreach \n/\v in {0/1,1/4,2/6,3/5,4/2} {
+ \draw[sig](\n,0)--(\n,\v)node[dot]{};
+ \node[anchor=south]at(\n,\v){$\v$};
+ \node[below]at(\n,0){$\n$};
+}
+\end{tikzpicture}
+\end{center}
+其余均为 0，序列和 $18=(1+3+2)(1+1+1)$。
+\keypt{（2）圆周卷积}必须将两序列补零到共同的 $N\ge3+3-1=5$ 点，按模 $N$ 循环卷积，这时没有重叠。若 $N=4$，末项 2 会加到首项 1 上，直接验证不相等。
+\newpage
+\Q{三、3　因果稳定系统}{零极点、幅频响应与复指数输入}
+\keypt{（1）系统函数}对差分方程作零状态变换，将反馈项移至左边，有
+\[
+ H(z)=\frac{1+0.6z^{-1}}{1-0.8z^{-1}}=\frac{z+0.6}{z-0.8},\qquad |z|>0.8 .
+\]
+零点为 $-0.6$，极点为 $0.8$，因果 ROC 包含单位圆。
+\begin{center}
+\begin{tikzpicture}[scale=1.57,font=\small]
+\draw[axis](-2.45,0)--(2.3,0)node[below]{$\Re z$};
+\draw[axis](0,-1.2)--(0,1.26)node[right]{$\Im z$};
+\draw[densely dashed,ink](0,0)circle(1) node[below right,xshift=1.7mm,yshift=-1.57cm]{$|z|=1$};
+\node[key,inner sep=0pt]at(0.8,0){$\boldsymbol{\times}$};\node[above left]at(0.8,0){$0.8$};
+\node[draw=tealnote,fill=white,thick,circle,inner sep=2.25pt]at(-0.6,0){};\node[below right]at(-0.6,0){$-0.6$};
+\node[anchor=west]at(1.2,1){$\times$ 极点};
+\node[anchor=west]at(1.2,.68){$\circ$ 零点};
+
+\end{tikzpicture}
+\end{center}
+\keypt{（2）频率响应}令 $z=\eu^{\iu\omega}$，乘共轭求模得
+\[
+ H(\eu^{\iu\omega})=\frac{1+0.6\eu^{-\iu\omega}}{1-0.8\eu^{-\iu\omega}},\qquad
+ |H|=\sqrt{\frac{1.36+1.2\cos\omega}{1.64-1.6\cos\omega}} .
+\]
+幅值对 $\cos\omega$ 单调增加，所以在 $0\le\omega\le\pi$ 从 8 降到 $2/9$，又与 $2\pi-\omega$ 处相等。
+\begin{center}
+\begin{tikzpicture}[x=4.6cm,y=0.406cm,font=\small]
+\draw[axis](-.08,0)--(2.29,0)node[right]{$\omega$};
+\draw[axis](0,-.15)--(0,9)node[above]{$|H(\eu^{\iu\omega})|$};
+\foreach \v in {0,1,2,4,6,8}\draw(-.02,\v)node[left]{$\v$}--(.02,\v);
+\foreach \xx/\lab in {.5/{\pi/2},1/{\pi},1.5/{3\pi/2},2/{2\pi}}
+ \draw(\xx,.05)--(\xx,-.1)node[below]{$\lab$};
+\draw[sig,domain=0:2,samples=202]plot(\x,{sqrt((1.36+1.2*cos(180*\x))/(1.64-1.6*cos(180*\x)))});
+\end{tikzpicture}
+\end{center}
+\keypt{（3）复指数特征函数}给出的双边复指数输入只乘相应的复增益，故
+\[
+ y(n)=\frac{1+0.6\eu^{-\iu\pi/4}}{1-0.8\eu^{-\iu\pi/4}}\,\eu^{\iu\pi n/4}
+ \approx\boxed{2.08378\,\eu^{\iu(\pi n/4-1.20553)}} .
+\]
+把 $y(n)=Cx(n)$ 代回原式，恰有 $C(1-0.8\eu^{-\iu\pi/4})=1+0.6\eu^{-\iu\pi/4}$。
+\newpage
+\Q{三、4　两种离散化}{统一使用 $q=z^{-1}$}
+\keypt{（1）双线性变换}因 $T=0.5$，$s=4(1-q)/(1+q)$。由 $2s^2+3s+1=(2s+1)(s+1)$，
+\[
+ H_B(z)=\frac{(1+q)^2}{(9-7q)(5-3q)}
+ =\boxed{\frac{1+2q+q^2}{45-62q+21q^2}}.
+\]
+极点 $7/9,3/5$ 均在单位圆内。直流增益 $4/(45-62+21)=1$，符合模拟原型。
+\keypt{（2）脉冲响应不变法}因 $H_a(s)=1/(s+1/2)-1/(s+1)$，因果模拟冲激响应为 $h_a(t)=(\eu^{-t/2}-\eu^{-t})u(t)$。令 $a=\eu^{-1/4},b=\eu^{-1/2}$，则 $h(n)=Th_a(nT)=\tfrac12(a^n-b^n)u(n)$，
+\[
+ H_I(z)=\boxed{\frac{(a-b)q/2}{1-(a+b)q+abq^2}}
+ \approx\frac{0.086135q}{1-1.385331q+0.472367q^2}.
+\]
+若按 $h(n)=h_a(nT)$，将分子加倍即可。两种约定下 $h(0)=0$。
+\keypt{（3）直接 II 型}各自将分母常数项化为 1。双线性变换的两个反馈系数是 $62/45,-21/45$，三个前馈系数是 $1/45,2/45,1/45$。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[sum](p)at(-3.2,0){$+$};\node[sum](t)at(3.2,0){$+$};
+\draw[axis](-4.5,0)node[left]{$x(n)$}--(p);
+\node[dot,label=above:{$w(n)$}](w0)at(0,0){};
+\draw[axis](p)--(w0);
+\foreach \r/\s in {0/1,1/2}{
+ \node[dot](w\s)at(0,{-1.45*\s}){};
+ \node[box](m\s)at(0,{-1.45*\r-.725}){$z^{-1}$};
+ \draw[axis](w\r)--(m\s);\draw[axis](m\s)--(w\s);
+}
+\draw[axis](w1)--node[above]{$62/45$}(-2.5,-1.45)--(p);
+\draw[axis](w2)--node[above]{$-21/45$}(-3.7,-2.9)--(p);
+\draw[axis](w0)--node[above]{$1/45$}(t);
+\draw[axis](w1)--node[above]{$2/45$}(2.6,-1.45)--(t);
+\draw[axis](w2)--node[above]{$1/45$}(3.8,-2.9)--(t);
+\draw[axis](t)--++(1.3,0)node[right]{$y(n)$};
+\end{tikzpicture}
+\end{center}
+脉冲响应不变法只有中间抽头参与输出，反馈系数为 $a+b,-ab$。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[sum](p)at(-3.2,0){$+$};\node[sum](t)at(3.2,0){$+$};
+\draw[axis](-4.5,0)node[left]{$x(n)$}--(p);
+\node[dot,label=above:{$w(n)$}](w0)at(0,0){};
+\draw[axis](p)--(w0);
+\foreach \r/\s in {0/1,1/2}{
+ \node[dot](w\s)at(0,{-1.45*\s}){};
+ \node[box](m\s)at(0,{-1.45*\r-.725}){$z^{-1}$};
+ \draw[axis](w\r)--(m\s);\draw[axis](m\s)--(w\s);
+}
+\draw[axis](w1)--node[above]{$a+b$}(-2.5,-1.45)--(p);
+\draw[axis](w2)--node[above]{$-ab$}(-3.7,-2.9)--(p);
+
+\draw[axis](w1)--node[above]{$(a-b)/2$}(2.6,-1.45)--(t);
+
+\draw[axis](t)--++(1.3,0)node[right]{$y(n)$};
+\end{tikzpicture}
+\end{center}
+校验首两个输出样点。第一种为 $1/45$ 与 $(2+62/45)/45$，第二种为 0 和 $(a-b)/2$，均与对应的 $H(z)$ 在 $q=0$ 处的前两项系数相符。
+\end{document}

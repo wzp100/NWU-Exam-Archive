@@ -1,0 +1,258 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}程序设计基础}
+\fancyhead[R]{\footnotesize 2015–2016学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、选择题}{多选，附带歧义的项目用星号标出}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&A&B&B&C&A、D*&A、C&B*&A、B&A/B*&A\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．指数表示}\quad 尾数中须有数字，指数须为带可选正负号的十进制整数。B、D 缺有效尾数，C 的指数含小数点。
+
+\K{2．指针返回}\quad 执行 return p 复制 p 内保存的地址。若返回形参自身的地址，须写成 \texttt{\&p} 且类型不同。
+
+\K{3．逗号运算符}\quad 先赋 $a=10$，再计算并舍弃 $a\times4$，最后算 $a+10$，得到 20。
+
+\K{4．整型控制式}\quad switch 需要整数类型，字符型和长整型均属整数类型。浮点数不能直接作为控制表达式。
+
+\K{5．控制表达式}\quad 三种循环可经等价改写互相模拟，需处理第一次执行和 continue 的位置。while 必须提供能作条件的标量表达式。for 中间一项可以省略，表示一直为真，若写出则应有标量类型。因此 B 过宽，C 的“必须”若指不能省略就有误。
+
+\K{6．数组转换}\quad A 在一般表达式中成立，前两者指向含 6 个 int 的一行，后两者指向一个 int。“列指针”取教材俗称。B 的两种赋值右端指针类型不同，C 二者均为 3。D 比较两个独立数组的地址，没有比较内容。
+
+\K{7．作用域与链接}\quad 普通形参具有局部作用域。空函数可用作占位。static 使普通局部变量有静态存储期，在文件作用域使名字有内部链接。C 用“作用域”指代链接属性不准确。register 不能给函数指定存储类。
+
+\K{8．多值写回}\quad 可以在被调函数中更改实参数组的不同元素，或改写多个全局变量。静态局部变量不自动对调用方可见，结构体按值传入时改的是副本。
+
+\K{9．执行频次}\quad 按循环体的执行次数为 $10\times10=100$，选 A。若数的是内层条件测试，每次还要多一次失败的判断，$10\times11=110$，选 B。整个内层循环启动 10 次。
+
+\K{10．解引用赋值}\quad p 指向 n2，q 指向 n1，故间接赋值恰为 n2 取得 n1 的值。B 只改变指针，C、D 混淆了整数和指针。
+
+\Hint{第 5 题若教材把“条件判断表达式”理解为“出现时用于判断的表达式”，可另计 C。第 7 题若按常见的文件内可见性口语说法，教材可能含 C。此处区分作用域、链接与存储期，参看 \href{https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf}{\K{N1570 第 6.2 和 6.8.5 节}}。}
+\newpage
+\Q{二、填空题}{每空 2 分}
+\begin{tabularx}{\linewidth}{@{}cX@{}}\toprule
+空位&建议填入\\\midrule
+（1）、（2）&\texttt{t*=i}，\texttt{sum+=t}\\
+（3）&共用体各成员共用同一段存储，结构体各普通成员分开存储。\\
+（4）&递归函数直接或间接调用自己，须有停止条件并向它推进。\\
+（5）、（6）&\texttt{int f=1}，\texttt{for(int i=2;i<=n;++i) f*=i}\\
+（7）、（8）&\texttt{char *p[10];}，\texttt{char (*p)[10];}\\
+（9）、（10）&\texttt{char **p;}，\texttt{char (*p)(void);}\\\bottomrule
+\end{tabularx}
+
+\K{1．双累积量}\quad 第 $i$ 轮开头，$t=(i-1)!$，先乘 i 才得到本项，再计入总和。$n=4$ 时输出 33。阶乘增长很快，应保证中间积和总和在 long int 可表示范围内。
+
+\K{2．存储布局}\quad 结构体能同时保留不同成员的值，成员间可有对齐填充。共用体的存储容量至少容得下最大成员，写入某成员会改变这段共享存储的内容。
+
+\K{3．递归调用}\quad 各层有各自的普通自动局部变量及返回位置。要能回到终止情形。例如阶乘可从 $n$ 递减到 0，再逐层相乘返回。
+
+\K{4．打印阶乘}\quad 两个空分别用于初始化及累乘。结果从 $1!$ 至 $5!$ 依次为 1、2、6、24、120。题中 \texttt{return(f)} 后缺分号，需补上。若按 C17 编译，在使用前声明 \texttt{int fac(int n);}，再补头文件和 main 的返回类型。
+
+\K{5．声明结合次序}\quad （7）先按下标读，p 是数组，每项为字符指针。（8）先读括号里的解引用，p 指向一个字符数组。（9）两级指针。（10）先解引用再作函数调用。题未限定长度和形参，用长度 10 与无参数函数举例。四种 p 分开声明。
+
+\newpage
+\Q{三、程序分析}{每题 3 分}
+\K{1．交换指针}\quad 原数值未动，p、q 改为分别指向 b、a。输出
+\begin{Code}
+200,100,100,200
+\end{Code}
+
+\K{2．地址与值}\quad c 持有 b 的地址，写入后 b 从小写 q 变为 r。d 只收到 a 的副本，局部变为大写 R，外面的 a 仍是大写 Q。第一条打印的两个字符之间还带一个空格。
+\begin{Code}
+r, R,Q,r
+\end{Code}
+
+\K{3．关系运算符}\quad 原文 \texttt{n=<1} 语法有误。改为 \texttt{n<=1}，并把 \texttt{static m=1;} 补成 \texttt{static int m=1;}。该 m 与主函数的局部 m 不同。修正后
+\[
+ f(1)=1,\quad f(2)=2(2+1)=6,\quad
+ f(3)=2(3+1)6=48,\quad f(4)=2(4+1)48=480.
+\]
+打印的是函数值，故为 \texttt{m=480}。
+
+\K{4．局部数组生存期}\quad p 是函数内的自动数组，函数返回时它的生存期结束，返回的指针不能再用于读取字符串。不能断定程序会打印哪段文本。若只需返回固定字符串，可直接返回字符串字面量，使用只读指针。
+\begin{Code}
+const char *GetMemory(void) { return "C Program"; }
+void Test(void) {
+    const char *str = GetMemory();
+    printf("%s", str);
+}
+\end{Code}
+
+\K{5．声明位置与自减}\quad 原题中 s 在 f 的定义之后才声明，函数体内不可见。排作 \texttt{n - -} 的两个减号不能构成后缀自减。先把 \texttt{int s=10;} 移到函数前，改用 \texttt{n--}，即可得到 $i=10\cdot 3!=60$，$j=s=60\cdot4!=1440$。打印前有一个换行。
+\begin{Code}
+The  output is:
+i=60 j=1440 s=1440
+\end{Code}
+
+\Hint{旧式程序统一按补齐标准输入输出头文件和 main 返回类型后分析。第 3、5 题的数值属于校正后程序，第 4 题只列合法改写。}
+\newpage
+\Q{四、写程序题}{独立示例，按 C17 编写}
+\K{1．选票计数（10 分）}\quad 约定输入总票数后，各票用空白隔开，每个记号至多 127 字节。每票只有恰为单个小写 a、b 或 c 才计入。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    int n, count[3]={0};
+    char name[128];
+    if (scanf("%d",&n)!=1 || n<0) return 1;
+    for (int i=0; i<n; ++i) {
+        if (scanf("%127s",name)!=1) return 1;
+        if (name[1]!='\0') continue;
+        if (name[0]=='a') ++count[0];
+        if (name[0]=='b') ++count[1];
+        if (name[0]=='c') ++count[2];
+    }
+    printf("a=%d b=%d c=%d\n",count[0],count[1],count[2]);
+    return 0;
+}
+\end{Code}
+
+输入 \texttt{7 a c b bb c A a}，各得票 2、1、2，另有两张无效票，合计 7。
+
+\K{2．筛选与插入排序（10 分）}\quad 排除小于 2 的值，试除到平方根，写成除法界限避免乘法溢出。把找到的素数放入数组，再对有效部分排序。
+\begin{Code}
+#include <stdio.h>
+int prime(int n) {
+    if (n<2) return 0;
+    for (int i=2;i<=n/i;++i)
+        if (n%i==0) return 0;
+    return 1;
+}
+void sort(int v[],int n) {
+    for (int i=1;i<n;++i) {
+        int x=v[i],j=i;
+        while (j>0 && v[j-1]>x) { v[j]=v[j-1]; --j; }
+        v[j]=x;
+    }
+}
+int main(void) {
+    int a[10],n=0,x;
+    for (int i=0;i<10;++i) {
+        if (scanf("%d",&x)!=1) return 1;
+        if (prime(x)) a[n++]=x;
+    }
+    sort(a,n);
+    for (int i=0;i<n;++i) printf("%s%d",i?" ":"",a[i]);
+    putchar('\n');
+    return 0;
+}
+\end{Code}
+
+输入 1 到 10 得 \texttt{2 3 5 7}。并列的素数保留重数，没有素数时只换行。
+\newpage
+\K{3．学生记录与查找（15 分）}\quad 每行按学号、姓名、三科成绩输入。学号用字符串保留前导零，姓名不含空白。第 2 问同时输出各人平均分和十人三科总平均分。并列最高时先出现者优先。
+\begin{Code}
+#include <stdio.h>
+#include <string.h>
+#define N 10
+typedef struct {
+    char id[32],name[64];
+    double score[3],avg;
+} Student;
+
+int read_all(Student s[]) {
+    for (int i=0;i<N;++i) {
+        double *v=s[i].score;
+        if (scanf("%31s%63s%lf%lf%lf",s[i].id,s[i].name,
+                  &v[0],&v[1],&v[2])!=5) return 0;
+        s[i].avg=(v[0]+v[1]+v[2])/3.0;
+    }
+    return 1;
+}
+void averages(const Student s[]) {
+    double sum=0;
+    for (int i=0;i<N;++i) {
+        printf("%s %.2f\n",s[i].id,s[i].avg);
+        sum+=s[i].avg;
+    }
+    printf("overall %.2f\n",sum/N);
+}
+void best(const Student s[]) {
+    int k=0;
+    for (int i=1;i<N;++i)
+        if (s[i].avg>s[k].avg) k=i;
+    const Student *x=&s[k];
+    printf("%s %s %.2f %.2f %.2f %.2f\n",x->id,x->name,
+           x->score[0],x->score[1],x->score[2],x->avg);
+}
+\end{Code}
+
+\newpage
+\K{3．查询与主函数（续）}\quad 使用字符串内容比较来定位学号，匹配成功后直接返回。以下代码接上一页。
+\begin{Code}
+void lookup(const Student s[],const char *id) {
+    for (int i=0;i<N;++i)
+        if (strcmp(id,s[i].id)==0) { puts(s[i].name); return; }
+    puts("not found");
+}
+int main(void) {
+    Student s[N]; char key[32];
+    if (!read_all(s)) return 1;
+    averages(s);
+    best(s);
+    if (scanf("%31s",key)!=1) return 1;
+    lookup(s,key);
+    return 0;
+}
+\end{Code}
+
+用十条虚构记录测试，依次令第 $i$ 人的分数为 $i,i+1,i+2$（$1\le i\le 10$）。个人均分依次为 2 至 11，总平均分为 6.50，最高者均分为 11。查找不存在的学号输出 \texttt{not found}。
+
+\medskip
+\K{4．首次匹配（10 分）}\quad 返回首个匹配位置的指针，若不存在则返回空指针。空模式串在开头就匹配。若要从 0 起算下标，可在找到后用返回指针减去 s1。
+\begin{Code}
+const char *first(const char *s1,const char *s2) {
+    if (!*s2) return s1;
+    for (const char *p=s1; *p; ++p) {
+        const char *a=p, *b=s2;
+        while (*a && *b && *a==*b) { ++a; ++b; }
+        if (!*b) return p;
+    }
+    return 0;
+}
+\end{Code}
+
+外层 p 从左至右逐个试起点，内层用两个副本同步前进。若 b 到达串尾，表示整个模式匹配，当前 p 就是最早位置。对 \texttt{ababa} 查找 \texttt{aba} 返回开头，查找 \texttt{bab} 返回偏移 1。对长度 $n,m$ 的两串，最坏时间 $O(nm)$，辅助空间 $O(1)$。
+
+\Hint{用长度不超过 4、字母仅 a 和 b 的所有短串两两组合，含空串和重叠匹配，共 961 组，与独立搜索结果一致。}
+\end{document}

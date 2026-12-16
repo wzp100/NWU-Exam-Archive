@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微机原理}
+\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\gapline}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\opt}[4]{\par\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}llll@{}}A．#1&B．#2&C．#3&D．#4\end{tabular*}\par}
+\newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+闭卷\quad 印数 160\quad 原卷共 2 页\qquad 总分\ \gapline
+
+\textbf{注意　所有题目均要求在答题纸上解答。}
+\Q{一、单项选择题}{10 小题，每小题 2 分，共 20 分}
+\begin{enumerate}[itemsep=6pt]
+\item 计算机中数制表示中（\qquad）的补码和原码一致。
+\opt{$-1$}{0}{1}{无}
+\item 8086CPU 具有（\qquad）条引出线。
+\opt{10}{20}{30}{40}
+\item 四种基本输入/输出方法中，（\qquad）不需 CPU 参与数据传输过程。
+\optx{无条件传送方式}{查询传送方式}{中断方式}{DMA 方式}
+\item 以下存储器中（\qquad）需要刷新。
+\opt{ROM}{SRAM}{DRAM}{EEPROM}
+\item 程序计数器中存放的是（\qquad）。
+\opt{数据}{地址}{下一指令的地址}{下一指令的数据}
+\item 8086 中状态寄存器为（\qquad）位寄存器。
+\opt{8}{16}{10}{32}
+\item SRAM 是一种（\qquad）。
+\opt{动态 RAM}{静态 RAM}{动态 ROM}{静态 ROM}
+\item 8259 是（\qquad）。
+\optx{中断控制器}{可编程计数器}{DMA 控制器}{可编程并行接口}
+\item 8237 两层级连后，最多可管理（\qquad）个通道。
+\opt{15}{16}{64}{32}
+\item 8250 芯片共占用（\qquad）个接口地址。
+\opt{4}{5}{6}{7}
+\end{enumerate}
+
+\newpage
+\Q{二、填空题}{20 分，每空 1 分，共 20 空}
+\begin{enumerate}[itemsep=5pt]
+\item 补码为 $(01111100)_2$，其对应的真值为\gapline。
+\item 8 位二进制定点整数原码表示的数值范围是\gapline[4cm]。
+\item 在 8086 状态寄存器中，OF 表示\gapline，CF 表示\gapline，当 IF=1 时，表示\gapline[4cm]。
+\item 8086 微处理器内部可分成两部分，\gapline[4cm]和\gapline[4cm]。
+\item 指令 \mx{MOV BX, [SI]} 中，源操作数是\gapline 寻址方式，目的操作数是\gapline 寻址方式。
+\item INT 是\gapline 指令，LES 是\gapline 指令。
+\item 半导体存储器可分为\gapline[4cm]和\gapline[4cm]。
+\item 8086（8088）内部中断主要有 5 种，分别是\gapline、\gapline、\gapline 和\gapline、\gapline。
+\item CS 是指\gapline 寄存器，用来存放\gapline[4cm]。
+\end{enumerate}
+
+\Q{三、简答题}{6 小题，每小题 5 分，共 30 分}
+\begin{enumerate}[itemsep=6pt]
+\item 简述外设接口的编址方式，及其二者的优缺点。
+\item 画出 8086 基本的存储器读总线周期时序图。
+\item 简述中断的一般过程。
+\item 什么是中断类型码？什么是中断向量？什么是中断向量表？三者之间的联系是什么？
+\item 简述 8237 的三种数据传送类型及基本过程。
+\item 简述 8250 发送和接受数据的工作过程。
+\end{enumerate}
+
+\Q{四、计算题}{共 5 分}
+已知 $(DS)=4000\mathrm H,\ (BX)=2000\mathrm H,\ (SI)=100\mathrm H,\ \mathrm{BUFF}=0350\mathrm H,\ \mathrm{DISP}=100\mathrm H$。则以下指令的源操作数的物理地址分别是？
+\begin{enumerate}[label=（\arabic*）]
+\item \mx{MOV AX, [100H]}
+\item \mx{MOV AX, [SI]}
+\item \mx{MOV AX, [DISP+SI]}
+\item \mx{MOV AX, [SI+BX]}
+\item \mx{MOV AX, [BUFF+SI+BX]}
+\end{enumerate}
+
+\newpage
+\Q{四、编程题}{25 分，共 2 小题}
+\Warn{原卷把计算题和编程题均编号“四”，原号保留。}
+\K{1．编程填空题}\quad 每空 2 分，共 10 分。
+
+冒泡排序，将这 100 个数按大小顺序排序。
+\begin{lstlisting}
+        LEA     DI,BUFFER
+        MOV     BL,________
+NEXT0:  MOV     SI,DI
+        MOV     CL,BL
+NEXT3:  MOV     AX,[SI]
+        ______  SI,2
+        CMP     AX,[SI]
+        JNC     __________
+        MOV     DX,[SI]
+        MOV     [SI-2],DX
+        MOV     [SI],AX
+NEXT5:  DEC     CL
+        JNZ     __________
+        DEC     BL
+        JNZ     __________
+        HLT
+\end{lstlisting}
+
+\K{2．编程设计题}\quad 15 分。
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em]
+\item 利用三态门（74LS244）作为输入接口，接口地址规定为 04E5H。利用具有三态输出的锁存器（74LS374）作为输出接口，接口地址为 E504H，试画连接图。（6 分）
+\Space{35mm}
+\item 若输入接口的 bit3、bit4 和 bit7 同时为 1 时，将 DATA 为首地址的 10 个内存数据连续由输出接口输出。若不满足条件则等待，试编程序。（9 分）
+\Space{28mm}
+\end{enumerate}
+\end{document}

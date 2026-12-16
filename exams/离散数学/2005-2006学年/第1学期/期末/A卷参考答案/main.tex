@@ -1,0 +1,193 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}离散数学}
+\fancyhead[R]{\footnotesize 2005–2006学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+\tikzset{DIS/.style={circle,draw,fill=white,inner sep=0pt,minimum size=4.5pt},WGT/.style={fill=white,font=\small,inner sep=1.5pt}}
+\newcommand{\DGraphA}{\begin{tikzpicture}[>=Stealth,font=\small,scale=.96,shorten >=.4pt]
+\node[DIS,label=above left:$v_1$] (a) at (0,2.35) {};
+\node[DIS,label=below left:$v_2$] (b) at (0,0) {};
+\node[DIS,label=below left:$v_3$] (c) at (2.52,0) {};
+\node[DIS,label=above left:$v_4$] (d) at (2.52,2.35) {};
+\node[DIS,label=right:$v_5$] (e) at (4,1.1) {};
+\draw[->] (a)--node[above] {$e_1$} (d);
+\draw[->] (d) to[out=5,in=78,looseness=7,min distance=9mm] node[right] {$e_2$} (d);
+\draw[->] (b) to[bend left=46] node[left] {$e_3$} (a);
+\draw[->] (b)--node[right] {$e_4$} (a);
+\draw[->] (b)--node[below right] {$e_5$} (d);
+\draw[->] (d)--node[right] {$e_6$} (c);
+\draw[->] (c)--node[below] {$e_7$} (b);
+\draw[->] (c) to[out=-78,in=-5,looseness=7,min distance=9mm] node[right] {$e_8$} (c);
+\end{tikzpicture}}
+\newcommand{\DGraphB}{\begin{tikzpicture}[font=\small]
+\coordinate (a) at (0,2.6);\coordinate (b) at (-1.55,1.56);\coordinate (c) at (1.55,1.56);
+\coordinate (d) at (-.94,0);\coordinate (e) at (.94,0);
+\draw (a)--node[above left] {1} (b)--node[above] {3} (c)--node[above right] {2} (a);
+\draw (b)--node[left] {5} (d)--node[below] {8} (e)--node[right] {7} (c);
+\draw (b)--node[pos=.28,above right,inner sep=1.2pt] {4} (e);
+\draw (c)--node[pos=.28,above left,inner sep=1.2pt] {6} (d);
+\draw (a)..controls (-2.85,2.77) and (-3.11,.99)..node[pos=.5,left] {4} (d);
+\draw (a)..controls (2.85,2.77) and (3.11,.99)..node[pos=.5,right] {4} (e);
+\foreach \v in {a,b,c,d,e} \node[DIS] at (\v) {};
+\end{tikzpicture}}
+\newcommand{\DGraphC}{\begin{tikzpicture}[font=\small]
+\draw (-1.88,-1.45) rectangle (1.88,1.45);
+\draw (-.95,-.74) rectangle (.95,.74);
+\foreach \x in {-1,1}{\foreach \y in {-1,1}{
+ \draw (1.88*\x,1.45*\y)..controls (1.55*\x,.21*\y) and (1.07*\x,.09*\y)..(0,0);
+ \node[DIS] at (1.88*\x,1.45*\y) {};
+ \node[DIS] at (.95*\x,.74*\y) {};
+}}
+\node[DIS] at (0,0) {};
+\end{tikzpicture}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、逻辑、偏序和有向图}{}
+\MAns{1}{主范式} 原式化为 $(P\land\neg Q)\lor P\lor R\equiv P\lor R$。按 $P,Q,R$ 的顺序，只有 $000,010$ 取假。主析取范式为
+\[
+ \begin{aligned}
+ &(\neg P\land\neg Q\land R)\lor(\neg P\land Q\land R)
+ \lor(P\land\neg Q\land\neg R)\\
+ &\qquad\lor(P\land\neg Q\land R)\lor(P\land Q\land\neg R)\lor(P\land Q\land R).
+ \end{aligned}
+\]
+主合取范式为 $(P\lor Q\lor R)\land(P\lor\neg Q\lor R)$，消去 $Q$ 后恢复 $P\lor R$。
+\MAns{2}{关系与分划} $X^2$ 有 $9$ 个有序对，每个独立决定取舍，故共 $\boxed{2^9=512}$ 种。等价关系与集合分划一一对应，分划为 $abc,\ a\mid bc,\ b\mid ac,\ c\mid ab,\ a\mid b\mid c$，共 $\boxed5$ 种。
+\MAns{3}{极小元与最大下界}\par\nobreak
+\noindent\begin{minipage}[c]{.67\linewidth}
+取 $L=\{a,b,c,d,e\},\ Q=\{c,d,e\}$。向上表示变大，图中划线为覆盖关系。$e$ 同时为 $Q$ 的最大元与最小上界。$c,d$ 是不可比的两个极小元，所以没有最小元。$Q$ 在 $L$ 中的全部下界为 $a,b$，二者不可比，因而不存在最大下界。
+\end{minipage}\hfill
+\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[scale=.99]
+\foreach \v/\x/\y/\p in {a/0/0/left,b/1.68/0/right,c/0/1.25/left,d/1.68/1.25/right,e/.84/2.1/above}
+\node[DIS,label=\p:$\v$] (\v) at (\x,\y) {};
+\draw (a)--(c)--(e)--(d)--(b) (a)--(d) (b)--(c);
+\end{tikzpicture}
+\end{minipage}
+\MAns{4}{有向多重图} 按图 1 的点号和边号排序，八条弧的起终点依次是 $14,44,21,21,24,43,32,33$，其中 $ij$ 表示 $v_i\to v_j$。取出发为 $+1$、到达为 $-1$，环列相消，关联矩阵为
+\[
+ B=\begin{pmatrix}
+ 1&0&-1&-1&0&0&0&0\\
+ 0&0&1&1&1&0&-1&0\\
+ 0&0&0&0&0&-1&1&0\\
+ -1&0&0&0&-1&1&0&0\\
+ 0&0&0&0&0&0&0&0
+ \end{pmatrix}.
+\]
+若约定弧头取正，则用 $-B$。邻接矩阵按弧数计，可达矩阵含零长路，分别为
+\[
+ A=\begin{pmatrix}0&0&0&1&0\\2&0&0&1&0\\0&1&1&0&0\\0&0&1&1&0\\0&0&0&0&0\end{pmatrix},
+ \qquad
+ T=\begin{pmatrix}1&1&1&1&0\\1&1&1&1&0\\1&1&1&1&0\\1&1&1&1&0\\0&0&0&0&1\end{pmatrix}.
+\]
+各列关联数和为零，邻接数总和为 $8$。回路 $1\to4\to3\to2\to1$ 使前四点互达，孤点 $v_5$ 只经零长路到自己；只认正长路时令 $T_{55}=0$。
+\MAns{5}{零元唯一性} 若 $O,O'$ 都是双侧零元，则 $O=O*O'=O'$，两次等号分别使用左右吸收性。
+\newpage
+\Q{二、命题推理}{互斥析取}
+用 $P(x),O(x),E(x),D(x)$ 表示正整数、奇数、偶数和能被 $2$ 整除。将“不是奇数就是偶数”作恰有一个成立的解释，则前提为
+\[
+ \begin{gathered}
+ \forall x\,[P(x)\to((O(x)\lor E(x))\land\neg(O(x)\land E(x)))],\\
+ \forall x\,[P(x)\to(O(x)\leftrightarrow\neg D(x))],\qquad
+ P(7)\land\neg D(7).
+ \end{gathered}
+\]
+把第二式实例化得 $O(7)$，再用第一式的互斥条件得 $\boxed{\neg E(7)}$。
+\Hint{若把第一式只写为相容析取，且未加入偶数的定义，则单凭这些形式前提无法推出结论。令 $O(7)$ 和 $E(7)$ 同真即可构成反例。}
+\Q{三、等价关系}{双向关联}
+$S=R\cap R^{-1}$。对任意 $x\in X$，由 $R$ 自反可知 $xRx$，故 $xSx$。若 $xSy$，则 $xRy$ 且 $yRx$，交换顺序即 $ySx$。若 $xSy,ySz$，则 $xRy,yRz$ 给出 $xRz$，且 $zRy,yRx$ 给出 $zRx$，两次用到 $R$ 的传递性。故 $xSz$。三条性质齐备，$S$ 为等价关系。
+\Q{四、整环}{是否要求乘法单位元}
+$X=3\mathbb Z$ 对加、减、乘均封闭，因 $(3a)(3b)=3(3ab)$。其加法构成交换群，乘法交换、结合且满足分配律，均继承自整数。它含非零元 $3$，且整数无零因子，所以这里也无零因子。
+
+若要求整环有乘法单位元，则 $\boxed{X\text{ 不是整环}}$：假设单位元为 $e$，由 $3e=3$ 得 $e=1\notin X$。若教材仅要求非零交换环无零因子，不要求单位元，则按该约定 $X$ 是整环。
+\Q{五、最小生成树}{克鲁斯卡尔算法}
+把图 2 的顶点按顶部、左中、右中、左下、右下依次记为 $a,b,c,d,e$。先取 $ab(1),ac(2)$，跳过成圈的 $bc(3)$，再取 $ad(4),ae(4)$，连通全部五点且无圈。总权为
+\[
+ \boxed{1+2+4+4=11}.
+\]
+验证：任一生成树有 4 条边，权小于 4 的三条边构成三角形，至多取两条，所以权不小于 11。也可用 $be(4)$ 替换 $ae(4)$。
+\newpage
+\Q{六、平面嵌入与对偶}{按圆点识别顶点}
+原图的外框四边、中心与外框四角相连的四条弧组成一个轮图。原内框四边组成单独的四边形，弧与内框交叉处未画顶点。将四边形移到轮图外，得到下图左侧的无交叉嵌入。在各面内部标出面名，外部面记为 $E$。
+\begin{center}
+\begin{tikzpicture}[scale=1.03,font=\small]
+\begin{scope}
+\draw (-1.4,-1.4) rectangle (1.4,1.4);
+\foreach \x in {-1.4,1.4} \foreach \y in {-1.4,1.4} {\draw (0,0)--(\x,\y);\node[DIS] at (\x,\y) {};}
+\node[DIS] at (0,0) {};
+\draw (2,-.8) rectangle (3.6,.8);
+\foreach \x in {2,3.6} \foreach \y in {-.8,.8} \node[DIS] at (\x,\y) {};
+\foreach \a/\x/\y in {T/0/.97,B/0/-.97,L/-.97/0,R/.97/0,X/2.8/0,E/2.8/1.35} \node[ink] at (\x,\y) {$\a$};
+\node at (1.1,-2) {一个平面嵌入};
+\end{scope}
+\begin{scope}[xshift=4.92cm]
+\foreach \a/\x/\y/\p in {T/0/1.48/above,R/0/-1.48/below,B/1.08/-.52/left,L/1.08/.52/left,E/3/0/above,X/5/0/right} \node[DIS,label=\p:$\a$] (\a) at (\x,\y) {};
+\draw (T)--(R)--(B)--(L)--(T);
+\foreach \a in {T,R,B,L} \draw (E)--(\a);
+\foreach \s in {1.12,.38,-.38,-1.12} \draw[ink] (E)..controls (3.57,\s) and (4.43,\s)..(X);
+\node at (2.5,-2) {对应的平面对偶图};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+每条原边对应一条对偶边。轮的四条辐条给出 $TR,RB,BL,LT$，轮缘四边给出 $ET,ER,EB,EL$。独立四边形的四条边均分隔 $X,E$，因此有四条 $EX$ 平行边。
+
+核对：原图 $n=9,m=12$，有两个连通分量，故 $k=m-n+1+2=6$。对偶图恰有 $6$ 个顶点和 $12$ 条边，度数总和为 $8+4+4\times3=24$。
+
+原图不是极大可平面图。在左侧嵌入中，从轮图右上角到独立四边形左上角加一条边，不经过其他顶点也不与其他边相交。
+\Q{七、同态的逐点和}{结合律与交换律}
+因 $+$ 在 $B$ 上封闭，$g$ 的值属于 $B$。任取 $a,b\in A$，
+\[
+ \begin{aligned}
+ g(a*b)&=f_1(a*b)+f_2(a*b)\\
+ &=\bigl(f_1(a)+f_1(b)\bigr)+\bigl(f_2(a)+f_2(b)\bigr)\\
+ &=\bigl(f_1(a)+f_2(a)\bigr)+\bigl(f_1(b)+f_2(b)\bigr)\\
+ &=g(a)+g(b).
+ \end{aligned}
+\]
+第二步用两个同态的定义。第三步先用结合律去括号，再用交换律交换中间两项，最后重新结合。故 $g$ 保持运算，结论成立。
+\end{document}

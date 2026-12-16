@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 
-from archive import heading, table, title, variant_label
+from archive import anchor, catalog_page, heading, readme_table, table, title, variant_label
 
 
 class VariantTest(unittest.TestCase):
@@ -22,6 +22,28 @@ class VariantTest(unittest.TestCase):
         catalog = table([row])
         self.assertEqual(catalog.count('（卷别未显示）'), 2)
         self.assertNotIn('卷别未显示 卷', catalog)
+
+    def test_readme_three_per_row_and_catalog_page(self):
+        base = dict(term=1, exam='期末', variant='A', dept='数学学院', author='教师组',
+                    date='2024-12-01', topics='极限', note='闭卷。', answer=None)
+        rows = [
+            dict(base, id='c1', course='微积分（第一层次）', year='2024–2025', paper='exams/a/1'),
+            dict(base, id='c2', course='微积分（第一层次）', year='2023–2024', paper='exams/a/2'),
+            dict(base, id='c3', course='数字信号处理', year='2025–2026', paper='exams/b/1'),
+            dict(base, id='c4', course='线性代数', year='2020–2021', paper='exams/c/1'),
+            dict(base, id='c5', course='数据库系统', year='2022–2023', paper='exams/d/1'),
+        ]
+        summary = readme_table(rows)
+        self.assertIn('| 课程 | 学年 | 课程 | 学年 | 课程 | 学年 |', summary)
+        self.assertIn(f'[微积分（第一层次）](CATALOG.md#{anchor("微积分（第一层次）")})', summary)
+        self.assertIn('2024–2025、2023–2024', summary)
+        table_rows = [line for line in summary.splitlines() if line.startswith('| ')]
+        # Header + 2 data rows (4 courses -> 3 + 1 padded)
+        self.assertEqual(len(table_rows), 3)
+        self.assertEqual(table_rows[-1].count('|'), 7)
+        page = catalog_page(rows)
+        self.assertIn('# 西北大学试卷完整目录', page)
+        self.assertIn('## 微积分（第一层次）', page)
 
 
 if __name__ == '__main__':

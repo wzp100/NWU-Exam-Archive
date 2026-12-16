@@ -1,0 +1,173 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微机原理实验}
+\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\gapline}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\opt}[4]{\par\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}llll@{}}A．#1&B．#2&C．#3&D．#4\end{tabular*}\par}
+\newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\Q{题一．命令与地址速查}{30 分，DEBUG 用十六进制}
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{.98\linewidth}{lX}\toprule
+空格&一种可行写法\\\midrule
+命令（1）&\mx{U 5B02:0000 0020}\\
+开始、结束地址&5B02:0000、5B02:001E，若填偏移则为 0000、001E。\\
+代码段、数据段&5B02、5B01\\
+命令（2）&\mx{D 5B01:0000 L 80}\\
+命令（3）&\mx{G=5B02:0000 5B02:001E}\\
+再查数据段&\mx{D 5B01:0000 L 80}，此时也可用 \mx{D DS:0000 L 80}。\\
+结果&偏移 0002 至 0005 依次为 36H、35H、36H、31H，即 \mx{6561}。\\
+功能&把无符号字按十进制从低位到高位转为 ASCII 数字，依次写入 data2。\\\bottomrule
+\end{tabularx}
+\end{center}
+
+命令格式可对照 \href{https://msarchive.pcjs.org/mspl13/msdos/encyclopedia/section4/}{MS-DOS 百科全书第 IV 部分}中的 DEBUG 命令说明。
+
+\K{（1）由反汇编定界}　\mx{U} 显示机器码及对应指令。题中从 0000 起，到 001F 的双字节指令为止，所以显示范围可取 0000 至 0020。程序本身以 001E 的 \mx{HLT} 为界，后面显示的 \mx{XCHG} 不在本题执行流程中。第一条将 5B01 送 AX，随后装入 DS。
+
+\K{（2）运行前的内存}　\mx{D} 查看内存，8 行各 16 字节，合计 $128=80\mathrm H$ 字节。此时 DS 未必已是 5B01，显式给出段号最稳妥。检查 $5\mathrm{B01H}\times10\mathrm H+10\mathrm H=5\mathrm{B020H}$，故偏移 0010 开始正好是代码段，首条机器码 B8 01 5B 与反汇编一致。
+
+\K{（3）停在 HLT 之前}　\mx{G} 从入口运行并在 001E 下断点，停下时 DEBUG 显示寄存器及当前指令。仅输入 \mx{R} 可以显示当前寄存器，却不能把尚未运行的程序推进到该地址。
+
+\K{（4）跟踪结果}　低地址在前，78H、06H 构成 $0678\mathrm H=6\times256+7\times16+8=1656$。SI=000AH，每次 \mx{DIV SI} 前都把 DX 清零，商留 AX，余数在 DX。加 30H 后将 DL 写入 DS:DI。
+\begin{center}
+\begin{tabular}{cccccc}\toprule
+轮&被除数&商&余数&写入偏移&字节\\\midrule
+1&1656&165&6&0002&36H\\
+2&165&16&5&0003&35H\\
+3&16&1&6&0004&36H\\
+4&1&0&1&0005&31H\\\bottomrule
+\end{tabular}
+\end{center}
+最后 AX=0、DX=0031H、DI=0006H，和断点显示逐一相符。反向读回四个字符才是通常书写顺序的 \mx{1656}，程序没有直接向屏幕打印这些数字。
+
+\newpage
+\Q{题二．ASCII 冒泡排序}{30 分，按升序作答}
+\K{第一组空格}　DOS 0AH 功能以 DS:DX 指向整个缓冲区，从第一个字节读取容量，第二个字节接收实际字符数（不含回车），从第三个字节起放入字符。
+\begin{lstlisting}
+        MOV DX,OFFSET BUFFER
+        MOV AH,0AH
+        INT 21H
+\end{lstlisting}
+题设容量字节为十进制 30，末尾回车也要占空间，通常可录入 29 个普通字符。
+
+\K{第二组空格}　以 BX 指向相邻两字符的左边，比较按无符号字节进行。标号 \mx{INLP} 在原卷已给。
+\begin{lstlisting}
+INLP:   MOV AL,[BX]
+        CMP AL,[BX+1]
+        JBE NEXT
+        XCHG AL,[BX+1]
+        MOV [BX],AL
+\end{lstlisting}
+左侧较大才交换，交换后原左侧存至右侧，AL 留下原右侧，再写回左侧。每趟结束，未排定区间的最大值移到最右边。首趟做 $n-1$ 次比较，再做 $n-2$ 次，直至 1 次。降序则把 \mx{JBE} 改为 \mx{JAE}。
+
+\K{第三组空格}　按已排序次序显示。标号 \mx{DISP} 及后面的 \mx{LOOP DISP} 已给。
+\begin{lstlisting}
+DISP:   MOV DL,[SI]
+        MOV AH,02H
+        INT 21H
+        INC SI
+\end{lstlisting}
+
+\K{回车换行}　若要求写全开头的 CRLF 宏，可在 \mx{macro} 与 \mx{Endm} 间用以下语句。宏之后题中会重装 CX 和 SI。
+\begin{lstlisting}
+        MOV AH,02H
+        MOV DL,0DH
+        INT 21H
+        MOV AH,02H
+        MOV DL,0AH
+        INT 21H
+\end{lstlisting}
+
+\Hint{原框架默认 $n\ge2$。若 $n=0$，第一次 \mx{DEC CX} 下溢；若 $n=1$，内层 DX 从零开始也会下溢。应在首次装入 CL 后、\mx{DEC CX} 前加 \mx{CMP CX,2} 和 \mx{JB SORTED}，把 \mx{SORTED:} 放在 \mx{CRLF} 之前。显示前在 \mx{MOV SI,OFFSET BUF} 后加 \mx{JCXZ QUIT}，把 \mx{QUIT:} 放在 \mx{MOV AH,4CH} 之前。独立构建 EXE 时还要提供有效栈。}
+
+\K{手算检查}　输入 \mx{bA1}，第一趟先得 \mx{Ab1}，再得 \mx{A1b}。第二趟得 \mx{1Ab}，其 ASCII 码依次为 31H、41H、62H，恰按升序。共比较 $2+1=3$ 次，和 $3(3-1)/2=3$ 一致。
+
+\newpage
+\Q{题三．八灯循环}{40 分，8255 方式 0}
+假设 PA0 至 PA7 分别控制第 1 至第 8 个灯，端口输出高电平时对应灯亮。A 口为方式 0 输出，其余不用的口设为输入，控制字按 $D_7$ 至 $D_0$ 排列如下。
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccccccc}\toprule
+方式设置&A 组方式&A 方向&C 高位&B 组方式&B 方向&C 低位\\\midrule
+1&00&0&1&0&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+故写入 73H 的方式字为 $1000\,1011_2=8\mathrm{BH}$。将第一灯的码 01H 写入 70H，每次延时后把 AL 循环左移一位。以下为连续显示的程序段。
+\begin{lstlisting}
+        MOV AL,8BH
+        OUT 73H,AL
+        MOV AL,01H
+LIGHT:  OUT 70H,AL
+        MOV DX,8
+WAIT1:  MOV CX,0FFFFH
+WAIT2:  LOOP WAIT2
+        DEC DX
+        JNZ WAIT1
+        ROL AL,1
+        JMP LIGHT
+\end{lstlisting}
+延时环只占用 CX 和 DX，故 AL 不受影响。题目未给处理器时钟和每次点亮时间，此处的延时只用于使逐灯变化便于观察，实际时间可通过外层次数调整。
+
+\begin{center}
+\begin{tikzpicture}[wire,x=1.18cm,y=.68cm,font=\footnotesize]
+ \foreach\i in{0,...,8}{\draw[gray,densely dashed,thin](\i,.6)--(\i,-8);}
+ \foreach\i in{0,...,7}{
+  \draw(0,-\i-.55)node[left]{$\mathrm{PA}_\i$}--(\i,-\i-.55)--(\i,-\i+.1)--(\i+1,-\i+.1)--(\i+1,-\i-.55)--(8,-\i-.55);}
+ \draw(8,-.55)--(8,.1)--(9,.1);
+ \foreach\i in{1,...,7}{\draw(8,-\i-.55)--(9,-\i-.55);}
+ \foreach\k/\lab in{0/01,1/02,2/04,3/08,4/10,5/20,6/40,7/80,8/01}{\node at(\k+.5,.83){\lab H};}
+ \draw[->](0,-8.17)--(9.48,-8.17)node[right]{$t$};
+ \node[below]at(4.5,-8.21){相邻竖线间为一次点亮间隔};
+\end{tikzpicture}
+\end{center}
+\K{验算}　每轮 AL 中只有一个 1。第八个灯的 80H 经循环左移回到 01H，若误用逻辑左移则会变成全灭的 00H。若实际接线为低电平亮，初始灯码改成 FEH，仍用 \mx{ROL} 循环，就得到 FDH、FBH 等，始终只有一位为零。
+\end{document}

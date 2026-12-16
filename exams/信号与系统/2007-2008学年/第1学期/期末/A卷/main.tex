@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}信号与系统}
+\fancyhead[R]{\footnotesize 2007–2008学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数及考试日期未显示\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\sname
+\Q{一、选择题}{10 小题，每题 2 分，共 20 分}
+\begin{enumerate}[itemsep=6pt]
+\item 信号 $f(t)$ 的带宽为 $\Delta\omega$，则信号 $f(2t-1)$ 的带宽为\pick。
+\four{$2\Delta\omega$}{$\Delta\omega-1$}{$\Delta\omega/2$}{$(\Delta\omega-1)/2$}
+\item 已知周期电流 $i(t)=1+2\sqrt2\cos t+2\sqrt2\cos2t$，则该电流信号的平均功率 $P_T$ 为\pick。
+\four{17 W}{9 W}{4 W}{10 W}
+\item 已知信号 $f(t)$ 的波形如题 3 图所示，则 $f(t)$ 的表达式为\pick。\par
+\begin{minipage}{.5\linewidth}
+A.\ $(t+1)\varepsilon(t)$\par
+B.\ $\delta(t-1)+(t-1)\varepsilon(t)$\par
+C.\ $(t-1)\varepsilon(t)$\par
+D.\ $\delta(t+1)+(t+1)\varepsilon(t)$
+\end{minipage}\hfill
+\begin{minipage}{.45\linewidth}\centering
+\begin{tikzpicture}[font=\small,x=1.1cm,y=.86cm]
+\draw[axis](-1.68,0)--(2.27,0)node[right]{$t$};\draw[axis](0,-.43)--(0,3.12)node[right]{$f(t)$};
+\draw[sig,->](-1,0)node[below]{$-1$}--(-1,1)node[left]{$(1)$};
+\draw[sig](0,0)--(0,1)node[left]{$1$}--(1.77,2.77);\node[below left]at(0,0){$0$};
+\draw[dashed](0,2)node[left]{$2$}--(1,2)--(1,0)node[below]{$1$};
+\end{tikzpicture}\\题 3 图
+\end{minipage}
+\item 某系统的系统函数为 $H(s)$，若同时存在频响函数 $H(\iu\omega)$，则该系统必须满足条件\pick。
+\two{时不变系统}{因果系统}{稳定系统}{线性系统}
+\item 已知 $f(t)$ 的拉普拉斯变换为 $F(s)$，则 $\frac{\ddt f(t)}{\ddt t}$ 的拉普拉斯变换为\pick。
+\two{$sF(s)$}{$sF(s)-f(0_-)$}{$sF(s)+f(0_-)$}{$sF(s)+\frac1s\int_{-\infty}^{0_-}f(\tau)\ddt\tau$}
+\item 某系统的输入信号为 $f(t)$，输出信号为 $y(t)$，且 $y(t)=f(3t)$，则该系统是\pick。
+\two{线性非时变系统}{线性时变系统}{非线性非时变系统}{非线性时变系统}
+\item 已知 $f(t)$ 的频谱为 $F(\iu\omega)$，则 $f(2t-4)$ 的频谱为\pick。
+\two{$-\frac12F(\iu\omega/2)\eu^{-\iu2\omega}$}{$\frac12F(\iu\omega/2)\eu^{-\iu2\omega}$}{$\frac12F(\iu\omega/2)\eu^{-\iu\omega/2}$}{$2F(\iu2\omega)\eu^{\iu2\omega}$}
+\item 若 $x(t)$ 是已录制声音的磁带，则下列表述错误的是：
+\begin{enumerate}[label=\Alph*.,itemsep=0pt]
+\item $x(-t)$ 表示将此磁带倒转播放产生的信号
+\item $x(2t)$ 表示将此磁带放音速度降低一半播放
+\item $x(t-t_0)$ 表示将此磁带延迟 $t_0$ 时间播放
+\item $2x(t)$ 表示将磁带的音量放大一倍播放
+\end{enumerate}
+\end{enumerate}
+\newpage
+\begin{enumerate}[start=9]
+\item 若矩形脉冲信号的宽度变窄，则它的有效频带宽度\pick。
+\four{变宽}{变窄}{不变}{无法确定}
+
+\item 周期信号 $f(t)$ 如题 10 图所示，其傅里叶级数系数的特点是\pick。\par
+\begin{minipage}{.47\linewidth}
+A.\ 只有正弦项\par B.\ 只有余弦项\par C.\ 既有正弦项，又有直流项\par D.\ 既有余弦项，又有直流项
+\end{minipage}\hfill
+\begin{minipage}{.5\linewidth}\centering
+\begin{tikzpicture}[x=1.4cm,y=.98cm,font=\small]
+\draw[axis](-2,0)--(2.35,0)node[right]{$t$};\draw[axis](0,-1.37)--(0,1.51)node[right]{$f(t)$};
+\draw[sig](-1.83,.34)--(-1.5,1)--(-1.5,-1)--(-.5,1)--(-.5,-1)--(.5,1)--(.5,-1)--(1.5,1)--(1.5,-1)--(1.82,-.36);
+\node[below]at(-1,0){$-T$};\node[below]at(1,0){$T$};\node[left]at(0,1){$1$};\node[right]at(0,-1){$-1$};
+\end{tikzpicture}\\题 10 图
+\end{minipage}
+\end{enumerate}
+\Q{二、填空题}{10 空，每空 2 分，共 20 分}
+\begin{enumerate}[itemsep=5pt]
+\item 无失真传输系统的频域条件为\gap[47mm]。
+\item 某系统的系统函数为 $H(\iu\omega)=|H(\iu\omega)|\eu^{\iu\varphi(\omega)}$，则 $|H(\iu\omega)|$ 称为系统的\gap[17mm] 特性，是 $\omega$ 的\gap[14mm] 函数，$\varphi(\omega)$ 称为系统的\gap[17mm] 特性，是 $\omega$ 的\gap[14mm] 函数。
+\item 若描述某线性时不变连续系统的微分方程为 $y''(t)+2y'(t)+2y(t)=f'(t)+3f(t)$，则该系统的系统函数 $H(s)=$\gap[35mm]。
+\item 若某连续时间系统稳定，则其系统函数 $H(s)$ 的极点一定在 $s$ 平面的\gap[32mm]。
+\item 信号 $x(t)=\eu^{-2|t|}$ 的双边拉普拉斯变换 $X(s)=$\gap[28mm]，收敛域为\gap[30mm]。
+\item 以 $-1+\iu$ 为极点的二阶全通系统的系统函数为\gap[49mm]。
+\end{enumerate}
+\Q{三、简答题}{4 小题，每题 5 分，共 20 分}
+\begin{enumerate}[itemsep=8pt]
+\item 简述周期信号频谱的特点。
+\item 简述理想低通滤波器不可实现的原因。
+\item 简述吉布斯现象。
+\item 简述傅立叶变换在信号分析中的优缺点。
+\end{enumerate}
+\Q{四、综合题}{4 小题，每题 10 分，共 40 分}
+\begin{enumerate}
+\item 已知理想低通滤波器的频率特性 $H(\iu\omega)=\begin{cases}1,&|\omega|<\omega_c,\\0,&|\omega|>\omega_c,\end{cases}$ 输入信号为 $x(t)=\dfrac{\sin\alpha t}{\pi t}$。
+\begin{enumerate}[label=\arabic*)]
+\item 求 $\alpha<\omega_c$ 时，滤波器的输出 $y(t)$；
+\item 求 $\alpha>\omega_c$ 时，滤波器的输出 $y(t)$。
+\end{enumerate}
+\end{enumerate}
+\newpage
+\begin{enumerate}[start=2]
+\item 如图 (a) 一采样系统，$x(t)$ 是实信号，且其频谱函数为 $X(\iu\omega)$，如图 (b)。频率 $\omega_0$ 选为 $\omega_0=\frac12(\omega_1+\omega_2)$，低通滤波器 $H(\iu\omega)$ 的截至频率为 $\omega_c=\frac12(\omega_2-\omega_1)$。
+\begin{enumerate}[label=（\arabic*）]
+\item 画出输出 $x_2(t)$ 的频谱 $X_2(\iu\omega)$；
+\item 确定最大采样周期 $T$，以使得 $x(t)$ 可以从 $x_p(t)$ 恢复。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[sum](a)at(0,0){$\times$};\node[box](g)at(2.1,0){$H(\iu\omega)$};\node[sum](b)at(4.4,0){$\times$};
+\draw[axis](-1.22,0)node[above]{$x(t)$}--(a);\draw[axis](a)--node[above]{$x_1(t)$}(g);\draw[axis](g)--node[above]{$x_2(t)$}(b);
+\draw[axis](b)--(5.85,0)node[above]{$x_p(t)$};\draw[axis](0,-.8)node[below]{$\eu^{-\iu\omega_0 t}$}--(a);
+\draw[axis](4.4,-.8)node[below]{$P(t)=\sum_{n=-\infty}^{\infty}\delta(t-nT)$}--(b);
+\node at(2.15,-2.27){图 (a)};
+\begin{scope}[shift={(10.1,-1)},x=1cm]
+\draw[axis](-2.78,0)--(2.79,0)node[right]{$\omega$};\draw[axis](0,-.52)--(0,1.73)node[right]{$X(\iu\omega)$};
+\draw[sig](-2.3,0)node[below]{$-\omega_2$}--(-.91,1)--(-.91,0)node[below]{$-\omega_1$}
+(.91,0)node[below]{$\omega_1$}--(.91,1)--(2.3,0)node[below]{$\omega_2$};
+\node[right]at(0,1){$1$};\node[below]at(0,0){$0$};\node at(0,-1.27){图 (b)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 已知如图 5 所示的系统。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.42cm,y=1cm]
+\foreach \idx in {0,...,8} \node[dot](u\idx)at(\idx,0){};
+\node[left]at(u0){$F(s)$};\node[right]at(u8){$Y(s)$};
+\draw[sflow](u0)--node[above]{$1$}(u1);
+\draw[sflow](u1)--node[above]{$s^{-1}$}(u2);
+\draw[sflow](u2)--node[above]{$1$}(u3);
+\draw[sflow](u3)--node[above]{$1$}(u4);
+\draw[sflow](u4)--node[above]{$s^{-1}$}(u5);
+\draw[sflow](u5)--node[above]{$s^{-1}$}(u6);
+\draw[sflow](u6)--node[above]{$10$}(u7);
+\draw[sflow](u7)--node[above]{$1$}(u8);
+\draw[sflow](u7)..controls +(-0.47,-2.57) and +(0.47,-2.57)..node[pos=0.52,below]{$-1$}(u1);
+\draw[sflow](u6)..controls +(-0.47,-0.91) and +(0.47,-0.91)..node[pos=0.52,below]{$-1$}(u5);
+\draw[sflow](u1)..controls +(0.47,1.52) and +(-0.47,1.52)..node[pos=0.52,above]{$1$}(u3);
+\draw[sflow](u7)..controls +(-0.47,1.79) and +(0.47,1.79)..node[pos=0.52,above]{$-K$}(u4);
+\end{tikzpicture}\\图 5
+\end{center}
+（1）求系统函数 $H(s)$；（2）欲使系统稳定，试确定 $K$ 的取值范围；
+\item 如图 6 所示 RLC 系统，$u_s(t)=6\,\mathrm V,\ L=1\,\mathrm H,\ C=1\,\mathrm F,\ R_1=3\,\Omega,\ R_2=2\,\Omega,\ R_3=1\,\Omega$。$t<0$ 时电路已达稳态，$t=0$ 时开关 $s$ 闭合。求解下列问题：
+\begin{center}
+\begin{tikzpicture}[font=\small,thick]
+\draw(0,0)--(0,.86) (0,1.54)--(0,2.4)--(1,2.4) (1,2.22)rectangle(1.83,2.58)
+(1.83,2.4)--(2.33,2.4) arc(180:0:.19)arc(180:0:.19)arc(180:0:.19)arc(180:0:.19)
+--(5.28,2.4) (5.28,2.22) rectangle(6.08,2.58) (6.08,2.4)--(7,2.4)--(7,1.63)
+(6.82,.84) rectangle(7.18,1.63) (7,.84)--(7,0)--(0,0);
+\draw(0,1.2)circle(.34) (4.53,2.4)--(4.53,1.29)(4.2,1.29)--(4.86,1.29)(4.2,1.1)--(4.86,1.1)(4.53,1.1)--(4.53,0);
+\draw(4.53,2.4)--(4.53,3.34)--(5.31,3.34)--(6.11,3.65) (6.16,3.34)--(7,3.34)--(7,2.4);
+\foreach \x/\y in {4.53/0,4.53/2.4,7/2.4,5.31/3.34,6.16/3.34}\node[dot]at(\x,\y){};
+\node at(1.4,2.91){$R_1$};\node at(3.05,3){$L$};\node at(5.69,1.95){$R_2$};
+\node[left]at(6.68,1.21){$R_3$};\node[left]at(4.12,1.2){$C$};\node at(5.75,3.94){$S$};
+\node[left]at(-.42,1.2){$u_s(t)$};\node at(-.42,1.72){$+$};\node at(-.42,.7){$-$};
+\node[right]at(7.46,1.2){$y(t)$};\node at(7.5,1.72){$+$};\node at(7.5,.7){$-$};
+\end{tikzpicture}\\图 6
+\end{center}
+（1）画出开关 $s$ 闭合后的图 6 所示电路的 $s$ 域模型。\par
+（2）求开关 $s$ 闭合后电压 $y(t)$ 的零输入响应和零状态响应。
+\end{enumerate}
+\end{document}

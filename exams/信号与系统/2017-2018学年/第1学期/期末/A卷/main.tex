@@ -1,0 +1,124 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}信号与系统}
+\fancyhead[R]{\footnotesize 2017–2018学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　满分 100 分　印数及考试日期未显示\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\sname
+\Q{一、简答题}{每题 5 分，共 20 分}
+\begin{enumerate}
+\item 简述周期信号频谱的特点。
+\item 以门函数 $g_\tau(t)$ 的频谱为例，说明带宽的定义以及带宽与脉冲宽度的关系。
+\item 简述幅频特性和相频特性的定义，简单说明这两个特性反映了系统的哪些特征。
+\item 比较傅里叶变换与拉普拉斯变换，说明傅里叶变换的优点和缺点。
+\end{enumerate}
+\Q{二、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}[itemsep=6pt]
+\item 信号的三个属性分别为\gap、\gap、\gap。
+\item 线性非时变系统稳定的频域条件为\gap[50mm]。
+\item 无失真传输系统的幅频特性为\gap[50mm]。
+\item 以 $p_{1,2}=-2\pm3\iu$ 为极点的二阶全通系统的系统函数为\gap[42mm]。
+\item 信号 $\dfrac{\sin100t}{t}$ 的奈奎斯特采样间隔为\gap[45mm]。
+\item 某连续系统的系统函数 $H(s)=\dfrac{2s+8}{s^3+5s^2+8s+4}$，则该系统的微分方程为\\\gap[62mm]，极点为\gap[32mm]，零点为\gap。
+\end{enumerate}
+\Q{三、计算题}{每题 5 分，共 20 分}
+\begin{enumerate}[itemsep=12pt]
+\item 计算积分 $\displaystyle\int_{-\infty}^t\eu^{-2\tau}\delta(2\tau-1)\ddt\tau$。
+\item 计算信号 $f(t)=\dfrac{\sin\pi t}{\pi t}\cos2000\pi t$ 的傅里叶变换。
+\item 计算冲击函数序列 $\displaystyle\delta_T(t)=\sum_{n=-\infty}^\infty\delta(t-nT)$ 的傅里叶变换。
+\item 计算象函数 $F(s)=\dfrac{2s+8}{s^3+6s^2+5s}\eu^{-2s}$ 的拉普拉斯逆变换。
+\end{enumerate}
+\newpage
+\Q{四、综合题}{每题 10 分，共 40 分}
+\begin{enumerate}
+\item 已知某带限信号 $f(t)$ 的最高频率为 10 kHz，对其进行采样，要使采样信号通过一个理想低通滤波器后能完全恢复，则
+\begin{enumerate}[label=（\arabic*）]
+\item 抽样间隔 $T_s$ 应满足何条件？
+\item 若以 $T_s=0.01$ ms 抽样，理想低通滤波器的截止频率 $f_c$ 应在什么范围内选择？
+\end{enumerate}
+\Space{11mm}
+\item 已知某系统的信号流图如下。（1）用梅森公式计算系统函数 $H(s)$；（2）依据 $H(s)$ 的极点分布，判断该系统是否稳定。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.95cm,y=1cm]
+\foreach \idx in {0,...,6} \node[dot](u\idx)at(\idx,0){};
+\node[left]at(u0){$F(s)$};\node[right]at(u6){$Y(s)$};
+\draw[sflow](u0)--node[above]{$1$}(u1);
+\draw[sflow](u1)--node[above]{$s^{-1}$}(u2);
+\draw[sflow](u2)--node[above]{$4$}(u3);
+\draw[sflow](u3)--node[above]{$1$}(u4);
+\draw[sflow](u4)--node[above]{$s^{-1}$}(u5);
+\draw[sflow](u5)--node[above]{$1$}(u6);
+\draw[sflow](u2)..controls +(-0.47,-1.03) and +(0.47,-1.03)..node[pos=0.52,below]{$-3$}(u1);
+\draw[sflow](u5)..controls +(-0.47,-1.03) and +(0.47,-1.03)..node[pos=0.52,below]{$-2$}(u4);
+\draw[sflow](u1)..controls +(0.47,1.45) and +(-0.47,1.45)..node[pos=0.52,above]{$1$}(u3);
+\draw[sflow](u1)..controls +(0.47,2.45) and +(-0.47,2.45)..node[pos=0.52,above]{$2$}(u4);
+\end{tikzpicture}
+\end{center}
+\Space{8mm}
+\item 某 LTI 系统的微分方程为 $y''(t)+7y'(t)+12y(t)=2f'(t)+3f(t)$，已知输入 $f(t)=\eu^{-t}\varepsilon(t)$，系统的初始状态为 $y(0_-)=1,\ y'(0_-)=-1$。请利用拉普拉斯变换方法，计算下列问题。
+\begin{enumerate}[label=（\arabic*）]
+\item 求系统的零输入响应 $y_x(t)$。
+\item 求系统的零状态响应 $y_f(t)$。
+\end{enumerate}
+\Space{14mm}
+\item 已知系统如下图 (a) 所示，周期信号 $s(t)$ 如下图 (b) 所示，$H(\iu\omega)=g_{2\pi}(\omega)$。请利用傅里叶分析方法计算 $y(t)$。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[box](g)at(0,0){$H(\iu\omega)$};\draw[axis](-1.7,0)node[left]{$s(t)$}--(g);\draw[axis](g)--(1.7,0)node[right]{$y(t)$};
+\node at(0,-1.62){(a)};
+\begin{scope}[shift={(7.1,-.55)},x=2.42cm]
+\draw[axis](-1.64,0)--(1.86,0)node[right]{$t$};\draw[axis](0,-.35)--(0,1.93)node[right]{$s(t)$};
+\foreach \xx in {-1,0,1}\draw[sig](\xx-.25,0)--++(0,1.32)--++(.5,0)--++(0,-1.32);
+\foreach \xx/\lbl in {-1/-T,-.25/{-T/4},.25/{T/4},1/T}\draw(\xx,.1)--(\xx,0)node[below]{$\lbl$};
+\node[above left]at(0,1.35){$1$};\node at(1.1,1.81){$T=1$ ms};\node at(0,-1.07){(b)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\Warn{四、4 门函数下标按合订件暂读 $2\pi$，原图中数值下标很小。}
+\end{document}

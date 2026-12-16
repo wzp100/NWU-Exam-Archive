@@ -1,0 +1,96 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}高等代数}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+闭卷\quad 印数 200\qquad {\small\heiti 注意：答案一律答在答题纸上，否则无效！}
+\Q{一、填空题}{每小题 5 分，共 15 分}
+\MI{(1)} 多项式 $x^5+4x^3-2x^2+4x+1$ 在有理数域上可约吗？\MF。
+\MI{(2)} 已知 $A=\begin{bmatrix}3&-1&1&1\\1&0&1&1\\1&1&3&1\\1&2&1&3\end{bmatrix}$，那么 $A_{12}+3A_{22}+A_{32}+A_{42}=$\MF。
+\MI{(3)} 设 $A,B$ 都是 $n$ 阶可逆矩阵，则 $\begin{pmatrix}0&B\\A&0\end{pmatrix}^{*}=$\MF[74mm]。
+\Q{二}{10 分}
+设 $f(x)=x^4+x^3-3x^2-4x-1,\ g(x)=x^3+x^2-x-1$。求 $u(x),v(x)$，使得
+\[
+ u(x)f(x)+v(x)g(x)=(f(x),g(x)).
+\]
+\Space{12mm}
+\Q{三}{10 分}
+计算 $n$ 阶行列式
+$\begin{vmatrix}
+a_1&x&x&\cdots&x\\
+x&a_2&x&\cdots&x\\
+x&x&a_3&\cdots&x\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+x&x&x&\cdots&a_n
+\end{vmatrix}$。
+\Space{12mm}
+\Q{四}{10 分}
+设 $n$ 元线性非齐次方程组系数矩阵的秩是 $r$，$r\le n$，$\alpha_1,\ldots,\alpha_{n-r+1}$ 是该方程组的 $n-r+1$ 个线性无关的解。求该方程组的通解。
+\newpage
+\Q{五}{10 分}
+已知 $n$ 阶方阵 $A$ 满足 $A^2+A+E=0$。证明：$A+2E$ 是可逆矩阵。
+\Space{24mm}
+\Q{六}{20 分}
+讨论当 $\lambda$ 取何值时，线性方程组
+\[
+\begin{cases}
+(1-\lambda)x_1+\lambda^2x_2+\lambda x_3=0,\\
+\lambda x_1+\lambda x_2-\lambda x_3=1,\\
+(1+\lambda^2)x_1+\lambda^2x_2-\lambda^2x_3=1+\lambda
+\end{cases}
+\]
+有唯一解、无解、有无穷多解？并求出有无穷多解时的通解。
+\Space{34mm}
+\Q{七}{10 分}
+设 $A$ 是 $n$ 阶方阵，并且 $A^2=A$。证明：$R(A)+R(A-E)=n$，其中 $E$ 是单位矩阵。
+\Space{25mm}
+\Q{八}{15 分}
+设 $A$ 为 2 阶非零方阵，且存在正整数 $l$ 使得 $A^l=0$。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 存在不全为零的数 $a_1,a_2,b_1,b_2$，使得 $A=\begin{pmatrix}a_1\\a_2\end{pmatrix}(b_1\quad b_2)$；
+\item 存在 $k$ 使得 $A^2=kA$；
+\item $A^2=0$。
+\end{enumerate}
+\end{document}

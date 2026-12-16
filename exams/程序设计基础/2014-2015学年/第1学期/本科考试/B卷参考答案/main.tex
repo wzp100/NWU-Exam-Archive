@@ -1,0 +1,189 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}程序设计基础}
+\fancyhead[R]{\footnotesize 2014–2015学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、阅读程序}{每题 4 分}
+\begin{center}
+\begin{tabular}{cl}\toprule 题号&主要输出内容\\\midrule
+1&\texttt{6}\\
+2&\texttt{33}\\
+3&\texttt{sum=40}\\
+4&先空一行，随后两行见下\\
+5&\texttt{countryside}\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．先减后取值}\quad 初始 p 指向下标 4，\texttt{--p} 先退到下标 3，取到数值 6，按十进制打印。数组装的是数值，并非字符编码形式的数字。
+
+\K{2．间接下标}\quad $i(i+1)$ 依次为 0、2、6，而 $a[j]=j$，故最终 $k=1+4(0+2+6)=33$。
+
+\K{3．偶数项}\quad 数组第十项是 20，实际相加的是 $2+4+6+8+20=40$。循环含下标 10，其值 11 不参加求和。
+
+\K{4．静态局部变量}\quad 静态 s 只初始化一次。第一次 $s=1\cdot3!=6$，第二次在该值上乘 $4!$，得 144。第一个打印以换行开始，接下来是
+\begin{Code}
+The  output is:
+i=6 j=144
+\end{Code}
+
+\K{5．字符串拼接}\quad 第一段循环结束时 $i=7$，把第二串的四个字符依次复制到下标 7 至 10，再将下标 11 置为终止符，得到 \texttt{countryside}。
+
+\Hint{上述五段程序沿用旧式题面。校验时加入标准输入输出头文件，并将省略返回类型的入口补写为 \texttt{int main(void)}，其余计算逻辑不变。}
+\newpage
+\Q{二、补充程序}{按空位出现的顺序给出}
+\K{1．每行的最大值}\quad 依次填 \texttt{p=j}、\texttt{x[i][p]}、\texttt{LineMax(x)}。每轮外循环都重新令 $p=0$，比较至当前列时 p 指向已经检查过的最大值。三行依次得到 7、6、8，输出行号为 0、1、2。
+
+\K{2．两条对角线}\quad 依次填 \texttt{j==k || j+k==4}、\texttt{a[j][k]=1}、\texttt{else a[j][k]=0}。副对角线的行列下标和为 $5-1=4$。中心位置只置一次 1，共有 $5+5-1=9$ 个 1。
+\[
+ \begin{pmatrix}
+ 1&0&0&0&1\\0&1&0&1&0\\0&0&1&0&0\\0&1&0&1&0\\1&0&0&0&1
+ \end{pmatrix}
+\]
+
+\K{3．首尾互换}\quad 填 \texttt{k} 和 \texttt{j--}。初始化部分先令 j 为字符串长度，再减 1，指向最后一个有效字符。每轮交换两端并向内收缩，直到 $i\ge j$。比如 \texttt{abc} 得到 \texttt{cba}。空串在长度可用 int 表示的前提下，j 初值减一后为 $-1$，不会进入循环。
+
+\K{4．素数判定}\quad 两空依次放 \texttt{a[i]} 与 \texttt{return x>=2}。小于 2 的数不能由于没有进入循环就被算成素数。原题还多写了一个右括号，正确条件为 \texttt{if (isprime(a[i])==1)}。程序开头应补函数声明。保留原有试除范围时即可正确筛选，若要减少试除次数，可以写成
+\begin{Code}
+int isprime(int x) {
+    if (x < 2) return 0;
+    for (int i=2; i<=x/i; ++i)
+        if (x%i==0) return 0;
+    return 1;
+}
+\end{Code}
+
+例如输入 $-1,0,1,2,3,4,5,6,7,8$，输出素数 $2,3,5,7$，和为 17。
+
+\K{5．最长字符串}\quad 填 \texttt{str[0]}、\texttt{sp=str[i]}、\texttt{sp}、\texttt{(int)strlen(sp)}。最后一空强转是为了与原格式 \texttt{\%d} 匹配，长度上限 80。比较使用严格小于号，并列时保留最先出现者。原题中的 \texttt{chanr} 应为 \texttt{char}，循环上界 \texttt{n} 应为 \texttt{N}。
+
+\Warn{原稿用 \texttt{gets}，无法限定长度。实际程序可用 \texttt{fgets} 按容量读入并处理换行、读入失败和超长行，再调用 \texttt{strlen}。}
+\newpage
+\Q{四、编程题}{每题 10 分，按原卷编号}
+\K{1．按奇偶选择倒数和}\quad 输入正整数，分母步长是 2。用 1.0 避免整数除法使大多数项变为零。
+\begin{Code}
+#include <stdio.h>
+double f1(int n) {
+    double sum = 0;
+    for (long long i = 2; i <= n; i += 2) sum += 1.0/i;
+    return sum;
+}
+double f2(int n) {
+    double sum = 0;
+    for (long long i = 1; i <= n; i += 2) sum += 1.0/i;
+    return sum;
+}
+int main(void) {
+    int n;
+    if (scanf("%d",&n) != 1 || n < 1) return 1;
+    printf("%.12g\n", n % 2 ? f2(n) : f1(n));
+    return 0;
+}
+\end{Code}
+
+$n=4$ 时为 $1/2+1/4=0.75$，$n=3$ 时为 $1+1/3$，$n=1$ 时恰得 1。
+
+\K{2．复制字符串}\quad 假设源串有效，缓冲区不重叠，目标容量至少为源串长度加一。先复制普通字符，再补终止符，空字符串也成立。
+\begin{Code}
+void copy_string(const char *S, char *T) {
+    while (*S) *T++ = *S++;
+    *T = '\0';
+}
+\end{Code}
+
+\K{3．九九表}\quad 第 $i$ 行写 $j=1,\ldots,i$，用制表符分列。总计 $1+2+\cdots+9=45$ 项，末项为 $9\times9=81$。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    for (int i = 1; i <= 9; ++i) {
+        for (int j = 1; j <= i; ++j)
+            printf("%d*%d=%2d%c", j,i,i*j,j==i ? '\n' : '\t');
+    }
+    return 0;
+}
+\end{Code}
+
+\newpage
+\K{4．矩阵极值及坐标}\quad 以行指针表传入矩阵。每行至少有 cols 列，按行优先次序扫描。用首个元素初始化两个位置，严格改进才更新，并列时取最先遇到者。打印的行号、列号均从 1 开始。
+\begin{Code}
+#include <stdio.h>
+void extrema(const int *const a[], int rows, int cols) {
+    if (rows <= 0 || cols <= 0) return;
+    int hi=0, hj=0, li=0, lj=0;
+    for (int i=0; i<rows; ++i)
+        for (int j=0; j<cols; ++j) {
+            if (a[i][j] > a[hi][hj]) { hi=i; hj=j; }
+            if (a[i][j] < a[li][lj]) { li=i; lj=j; }
+        }
+    printf("max=%d (%d,%d)\n", a[hi][hj],hi+1,hj+1);
+    printf("min=%d (%d,%d)\n", a[li][lj],li+1,lj+1);
+}
+\end{Code}
+
+例 $\begin{pmatrix}2&-3&9\\9&4&0\end{pmatrix}$ 的最大值为 9，位置 $(1,3)$，最小值为 $-3$，位置 $(1,2)$。只遍历一次，耗时与矩阵元素个数成正比。
+
+\K{5．逐项递推}\quad 由 $1/k!=(1/(k-1)!)/k$，初始化时先计入 $1/0!=1$，循环再加 10 项。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    double term = 1, sum = 1;
+    for (int k = 1; k <= 10; ++k) {
+        term /= k;
+        sum += term;
+    }
+    printf("%.12f\n",sum);
+    return 0;
+}
+\end{Code}
+
+结果为 $2.718281801146$。这是截断值，未计入的正项之和小于 $\frac{1}{11!}\frac{1}{1-1/12}<2.74\times10^{-8}$。
+
+\K{6．选择排序}\quad 每轮在未排序后缀找到最小元素，交换到后缀首位。九轮后最后一个元素自然就位，共比较 45 次，辅助空间为常数。
+\begin{Code}
+void sort10(int a[10]) {
+    for (int i=0; i<9; ++i) {
+        int p = i;
+        for (int j=i+1; j<10; ++j)
+            if (a[j] < a[p]) p = j;
+        int temp = a[i];
+        a[i] = a[p];
+        a[p] = temp;
+    }
+}
+\end{Code}
+
+例如 $[3,0,1,1,9,-1,7,5,2,4]$ 排序为 $[-1,0,1,1,2,3,4,5,7,9]$。
+\end{document}

@@ -1,0 +1,246 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+\newcommand{\ChoiceCC}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&C．#4\end{tabularx}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单选题}{每题 1 分，共 20 分}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&D&C&A&B&C&B&D&B&C 或 D&B\\\midrule
+题号&11&12&13&14&15&16&17&18&19&20\\
+选项&C&C&B&C&C&A&C&B&D&D\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．关系模型}\quad 关系即二维表意义下的基本逻辑结构。索引服务于访问。
+
+\K{2．管理软件}\quad DBMS 负责定义、操纵、控制和维护数据库。DBS 还包含数据库和使用环境等。
+
+\K{3．元数据}\quad 元数据是描述数据的数据。在给定选项中，对数据结构的描述最全面，还可包含类型和约束信息。
+
+\K{4．属性原子性}\quad 按传统 1NF 关系的定义，一个属性位置不应同时装入多个值，属性名在同一关系中可区分。
+
+\K{5．三种码}\quad 按码的集合分类，主码是选中的候选码，候选码为极小超码。这里的包含指码的类别，不能解作所有超码都含指定主码。
+
+\K{6．参照联系}\quad 外码的取值关联被参照表的候选码。
+
+\K{7．组合唯一性}\quad $AD$ 为 $(1,1),(2,2),(2,1),(1,2)$，$BD$ 也有四种不同组合。其余候选组合均有重复。这只是就题给实例判断，长期唯一性须由业务规则保证。
+
+\K{8．实体与参照完整性}\quad 新行的 C 不能取已有的 1 或 2，A 必须能在 R 中找到。只有 $(3,2,1)$ 满足。
+
+\K{9．连接记号}\quad 保留左表的外连接按 C 作答。$A=1,2$ 各匹配一行，$A=3$ 在右表找不到，补空后共 3 行。若原记号被课程用作普通自然连接，仅保留前两行，选 D。题面未给符号表，故列出两种结果。
+
+\K{10．级联更新}\quad 主表从 1 改到未占用的 4，S 首元组的外键 A 随之改为 4。
+
+\K{11．通配符}\quad \texttt{\_\%A} 中下划线占恰一个字符，百分号允许零个或多个字符，最后一个必须是 A。原选项的排印空隙按非字面空格处理。
+
+\K{12．存在谓词}\quad SQL 的标准拼写为 EXISTS。子查询至少有一行就为真，行中某列为 NULL 也可。
+
+\K{13．全称比较}\quad 大于 ALL 要求超过集合中每个值。假设工资已知；存在未知时比较可能返回 UNKNOWN。
+
+\K{14．三值逻辑}\quad NULL 是空值标记，不等同于数值 0 或普通空串。COUNT(*) 计所有行。
+
+\K{15．视图层次}\quad 可在视图上查询和定义视图，符合条件的视图也可更新。基本表有独立存储定义。
+
+\K{16．需求分析}\quad 调查用户的数据、处理和约束需要，为概念结构设计准备材料。
+
+\K{17．事件驱动}\quad 按 SQL Server 表级 DML 触发器语境，触发器由事件自动触发。显式 EXECUTE 调用的是一般存储过程。视图及 DDL 触发器的作用范围更广。
+
+\K{18．一致性}\quad 正确的事务在合适隔离与约束下，应将一个一致状态带到另一个一致状态。
+
+\K{19．两段锁}\quad 两段锁保证冲突可串行化，却允许两个事务先各持一把锁再互相等对方，仍可能死锁。
+
+\K{20．访问技术}\quad ADO 用于数据访问，其他三项为服务器端页面或脚本技术。
+\Q{二、填空题}{共 8 空}
+\K{1 至 3．体系结构与数据访问}\quad 浏览器／服务器（Browser/Server）；角色；游标。浏览器充当访问入口，服务器承载主要服务。以角色为中介向用户分配一组权限可减少重复操作。游标从查询结果集中逐条提取记录，协调 SQL 与宿主语言。
+
+\K{4．完整性约束}\quad 依四个空分别写在职工表、工作表、工作表和职工表的相应位置。
+\begin{Code}
+PRIMARY KEY (职工号)
+FOREIGN KEY (职工号) REFERENCES 职工(职工号)
+CHECK (工资 >= 800)
+CHECK (性别 <> '男' OR 年龄 BETWEEN 18 AND 55)
+\end{Code}
+主码兼有非空与唯一约束，也可对该列写 \texttt{NOT NULL UNIQUE}。若字段必须有值，相应外键列、工资、性别、年龄还要在列定义中加 \texttt{NOT NULL}。最后一个条件等价于男性年龄在闭区间 $[18,55]$，并不强加女性年龄范围。
+
+\K{5．关系代数}\quad 先按公司名称选出公司，再沿公司号和职工号自然连接。工资来自工作表，姓名来自职工表。
+\[
+ \pi_{\text{姓名，工资}}\bigl(\text{职工}\bowtie\text{工作}\bowtie
+   \sigma_{\text{名称}=\text{‘金山公司’}}(\text{公司})\bigr).
+\]
+
+\Q{三、简答题}{14 分}
+\K{1．文件系统局限}\quad 文件结构往往与应用程序高度耦合，修改文件格式时相关程序也需调整。不同程序各自维护相近的数据，冗余大、共享差，重复副本容易不一致。跨文件约束、并发访问控制、安全和故障恢复通常由各程序自行实现，难以统一维护。
+
+\K{2．恢复原理}\quad 保留后援副本与日志等冗余信息。先写日志原则要求相关日志先于被修改的数据页持久化，提交成功前提交日志也应落盘。系统故障后先确定已提交、未完成事务及需要检查的脏页。对已提交而结果未持久化的更新，使用新值重做 REDO；对未提交而效果已写回的更新，按相反顺序使用旧值撤销 UNDO。若介质损坏，先装入有效副本，再应用日志。不同恢复算法的具体扫描次序可有区别。
+
+\K{3．调度的正确性}\quad 从 $A=B=2$ 出发，串行执行 $T_1,T_2$ 得 $(A,B)=(3,4)$；串行执行 $T_2,T_1$ 得 $(4,3)$。若两事务都先读到旧值再写回，就会得到 $(3,3)$，与任一串行结果均不等，因此这个调度不正确。先读 $B$ 后由另一事务写 $B$ 产生 $T_1\to T_2$ 的冲突边，$A$ 上的读写产生反向边，冲突图有环。
+
+用两段锁并使双方都按 $A$、$B$ 顺序申请，S 表示共享锁，X 表示排他锁。可行调度为
+\[
+\begin{array}{lll}
+T_1:&X(A),\,S(B),\,R(B)=2,\,W(A)=3,&\text{提交，释放两锁},\\
+T_2:&S(A),\,X(B),\,R(A)=3,\,W(B)=4,&\text{提交，释放两锁}.
+\end{array}
+\]
+若 $T_2$ 在 $T_1$ 提交前申请 $S(A)$，须等到对方释放 $X(A)$。该调度等价于 $T_1,T_2$ 的串行顺序，结果为 $(3,4)$。
+
+\Q{四、设计题 1}{工厂、产品与职工，12 分}
+\K{E-R 模型}\quad 各实体框内列出属性，主码加下划线，联系属性由椭圆标出。计划数量依赖工厂与产品组合。聘期和工资描述聘用关系，按题设每人只在一个工厂工作。
+\begin{center}
+\begin{tikzpicture}
+\node[entity,font=\footnotesize] (f) at (0,1){工厂\\\underline{工厂编号}、厂名、地址};
+\node[rel] (pr) at (4.5,1){生产};
+\node[entity,font=\footnotesize] (p) at (9.2,1){产品\\\underline{产品编号}、产品名、规格};
+\node[rel] (hi) at (0,-1.6){聘用};
+\node[entity,font=\footnotesize] (em) at (4.5,-1.6){职工\\\underline{职工号}、姓名};
+\node[att] (plan) at (4.5,2.4){计划数量};
+\node[att] (term) at (-1.3,-3){聘期};
+\node[att] (salary) at (1.3,-3){工资};
+\draw (f)--node[num,above]{m}(pr)--node[num,above]{n}(p);
+\draw (f)--node[num,left]{1}(hi)--node[num,above]{n}(em);
+\draw[tealnote] (term)--(hi)--(salary) (pr)--(plan);
+\end{tikzpicture}
+\end{center}
+
+\K{关系模式}\quad 多对多联系独立成表，一对多联系在多方引入外键及联系属性。下划线为主码。
+\begin{itemize}
+\item 工厂（\underline{工厂编号}，厂名，地址）。
+\item 产品（\underline{产品编号}，产品名，规格）。
+\item 生产（\underline{工厂编号，产品编号}，计划数量），前两列分别外键引用工厂和产品。
+\item 职工（\underline{职工号}，姓名，工厂编号，聘期，工资），工厂编号非空且引用工厂。
+\end{itemize}
+若按多期保留聘用史，应另设聘用表并引入能区分各次聘用的日期或编号。本题按当前聘用关系设计。
+
+\Q{四、设计题 2}{函数依赖与分解，12 分}
+\K{1．依赖与码}\quad 依次用 $A,E,G,C,M$ 代表运动员编号、比赛项目、成绩、比赛类别和比赛主管。三条规则直接给出 $AE\to G,\ E\to C,\ C\to M$。$A,E$ 都不出现在右部，故任一码都须包含二者。$(AE)^+$ 能再推出 $G,C,M$，所以 $AE$ 是唯一候选码。
+
+\K{2．范式}\quad 各属性原子化时达到 1NF。因 $E\to C$，非主属性比赛类别仅依赖于复合码的一部分，违反 2NF。另有 $E\to C\to M$ 的传递依赖。
+
+\K{3．分解}\quad 成绩（\underline{运动员编号，比赛项目}，成绩）、项目（\underline{比赛项目}，比赛类别）、类别（\underline{比赛类别}，比赛主管）。依赖各自保留；成绩与项目交于比赛项目，决定项目表，连接后再与类别表交于比赛类别，决定类别表，故分解无损。三个子关系的决定因素都是各自的码，均达到 BCNF。
+
+\Needspace{24\baselineskip}
+\Q{四、设计题 3}{图书出库，10 分}
+\K{SQL Server 示例}\quad 设 \texttt{BID} 为整数主键，\texttt{QTY} 非空且非负。将库存判断和扣减放入同一条条件更新，避免先查后改时被其他事务抢占。用\href{https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql/}{\K{OUTPUT 子句}}捕获本次操作的余量。
+\begin{Code}
+CREATE PROCEDURE dbo.StockOut @bid int, @s int AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @bid IS NULL OR @s IS NULL OR @s <= 0
+        THROW 50002, N'出库参数无效', 1;
+    DECLARE @after table(q int);
+    UPDATE dbo.BOOK
+       SET QTY = QTY - @s
+       OUTPUT inserted.QTY INTO @after
+     WHERE BID = @bid AND QTY >= @s;
+    IF EXISTS (SELECT 1 FROM @after)
+        SELECT q AS Remaining FROM @after;
+    ELSE
+        PRINT N'库存不足';
+END;
+GO
+\end{Code}
+
+\K{验证程序}\quad 在独立样例库选择未占用书号。先从 10 扣减 4 得 6；再申请 7，因不足而拒绝，库存仍为 6；最后申请 6，恰好扣减至 0。无此书时也不会更新任何记录。
+\begin{Code}
+BEGIN TRAN;
+INSERT dbo.BOOK(BID,BNAME,QTY) VALUES (91002,N'样书',10);
+EXEC dbo.StockOut @bid=91002, @s=4;
+EXEC dbo.StockOut @bid=91002, @s=7;
+SELECT QTY FROM dbo.BOOK WHERE BID=91002;
+EXEC dbo.StockOut @bid=91002, @s=6;
+SELECT QTY FROM dbo.BOOK WHERE BID=91002;
+ROLLBACK;
+\end{Code}
+\Q{四、设计题 4}{每问 2 分}
+\Hint{数量按实际供应的件数求和。表中红色若编码为“红色”，须同步替换筛选常量。第 8 问以样例库中已定义级联删除为前提，见下文。}
+\Needspace{4\baselineskip}\K{（1）按主码定位}
+\begin{Code}
+SELECT CITY FROM S WHERE SNO = 'S1';
+\end{Code}
+\Needspace{6\baselineskip}\K{（2）筛选后降序}
+\begin{Code}
+SELECT SNO, QTY FROM SPJ
+WHERE JNO = 'J1' AND PNO = 'P1'
+ORDER BY QTY DESC;
+\end{Code}
+\Needspace{6\baselineskip}\K{（3）多种红件可能导致重复，故去重}
+\begin{Code}
+SELECT DISTINCT q.SNO
+FROM SPJ AS q JOIN P AS p ON p.PNO = q.PNO
+WHERE q.JNO = 'J1' AND p.COLOR = '红';
+\end{Code}
+\Needspace{7\baselineskip}\K{（4）沿真实供应关系核对城市}
+\begin{Code}
+SELECT DISTINCT q.JNO
+FROM SPJ AS q JOIN S AS s ON q.SNO = s.SNO
+              JOIN J AS j ON q.JNO = j.JNO
+WHERE s.CITY = j.CITY;
+\end{Code}
+\Needspace{4\baselineskip}\K{（5）计数}
+\begin{Code}
+SELECT COUNT(*) AS n FROM S WHERE CITY = '杭州';
+\end{Code}
+\Needspace{6\baselineskip}\K{（6）保留零供应者或未开工项目，按件数求和}
+\begin{Code}
+SELECT j.JNO, COALESCE(SUM(q.QTY),0) AS total_qty
+FROM J AS j LEFT JOIN SPJ AS q ON j.JNO = q.JNO
+GROUP BY j.JNO;
+\end{Code}
+\Needspace{6\baselineskip}\K{（7）按组合计，基准为空时按零处理}
+\begin{Code}
+SELECT SNO FROM SPJ GROUP BY SNO
+HAVING SUM(QTY) > (SELECT COALESCE(SUM(QTY),0)
+                   FROM SPJ WHERE SNO = 'S1');
+\end{Code}
+\Needspace{5\baselineskip}\K{（8）按主表记录删除}
+\begin{Code}
+DELETE FROM S
+WHERE SNO IN (SELECT SNO FROM SPJ WHERE JNO = 'J1');
+\end{Code}
+\K{外键与范围}\quad 第 8 问删除给 J1 供货的供应商实体，可能同时影响其向其他工程的供应。若只要取消 J1 的供应记录，只删 SPJ 中 JNO 为 J1 的行。若外键限制而不级联，须先核对目标编号、保存这组编号，再在同一事务中依次处理相应的引用行和主表行。仅在独立样例库演练，检查结果后回滚。
+\end{document}

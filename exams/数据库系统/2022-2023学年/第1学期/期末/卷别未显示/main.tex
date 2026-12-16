@@ -1,0 +1,112 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+\newcommand{\ChoiceCC}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&C．#4\end{tabularx}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Hint{考试形式　闭卷，时间为 120 分钟。不允许学生携带任何纸张进入考场。可携带黑或蓝色笔、修正带（液）、计算器等文具进入考场。}
+学号\underline{\hspace{30mm}}\hfill 姓名\underline{\hspace{26mm}}\hfill 成绩\underline{\hspace{17mm}}
+\Q{一、单选题}{每题 1 分，共 20 分}
+\begin{enumerate}[start=1]
+\item DB、DBMS 和 DBS 三者之间的关系是（\quad ）\ChoiceCC{DB 包括 DBMS 和 DBS}{DBS 包括 DB 和 DBMS}{DBMS 包括 DB 和 DBS}{DBS 与 DB 和 DBMS 无关}
+\item 在数据库系统中，读脏数据是指一个事务读了另一个事务（\quad ）\ChoiceRow{未更新的数据}{未撤销的数据}{未提交的数据}{未刷新的数据}
+\item 加锁协议中规定“先申请先服务”的原则，可以避免数据库系统出现（\quad ）\ChoiceRow{活锁}{死锁}{读-写冲突}{写-写冲突}
+\item 语句 DELETE FROM SC 表明（\quad ）\Choice{删除 SC 中的全部记录}{删除基本表 SC}{删除基本表 SC 中的列数据}{删除基本表 SC 中的部分行}
+\item 数据库设计阶段分为（\quad ）\ChoiceLong{物理设计阶段、逻辑设计阶段、编程和调试阶段}{模型设计阶段、程序设计阶段和运行阶段}{方案设计阶段、总体设计阶段、个别设计阶段和编程阶段}{概念设计阶段、逻辑设计阶段、物理设计阶段、实施和调试阶段}
+\item 关系笛卡尔积运算记号 $R\times S$ 表示（\quad ）\Choice{R 为关系名，S 为属性名}{R 和 S 均为属性名}{R 为属性名，S 为关系名}{R 和 S 均为关系名}
+\item 在 DB 应用中，一般一条 SQL 语句可产生或处理一组记录，而 DB 主语言语句一般一次只能处理一条记录，其协调可通过哪种技术实现（\quad ）\ChoiceRow{指针}{游标}{数组}{栈}
+\item 下列说法中不正确的是（\quad ）\ChoiceLong{任何一个包含两个属性的关系模式一定满足 3NF}{任何一个包含两个属性的关系模式一定满足 BCNF}{任何一个包含三个属性的关系模式一定满足 3NF}{任何一个关系模式都一定有码}
+\newpage
+\item 在下列基本表中数值 5 表示（\quad ）\par CREATE TABLE student（Snum CHAR（5）NOT NULL UNIQUE，Sname CHAR（2））；\Choice{表中有 5 条记录}{表中有 5 列}{表中字符串 Snum 的长度}{表格的大小}
+\end{enumerate}
+\begin{enumerate}[start=10]
+\item 在视图上不能完成的操作是（\quad ）\Choice{更新视图}{查询}{在视图上定义新的基本表}{在视图上定义新视图}
+\item 在 DBS 中，DBMS 和 OS 之间的关系是（\quad ）\Choice{相互调用}{DBMS 调用 OS}{OS 调用 DBMS}{并发运行}
+\item 关系中行列次序的变换性质是（\quad ）\Choice{行可以交换，列不可交换}{行不可交换，列可交换}{行、列均不可交换}{行、列均可以交换}
+\item 单个用户使用的数据视图的描述称为（\quad ）\ChoiceRow{外模式}{概念模式}{内模式}{存储模式}
+\item 数据库系统安排多个事务并发执行的过程称为（\quad ）\ChoiceRow{步骤}{进程}{调度}{优先级}
+\item SQL 语言有两种使用方式，分别称为交互式和（\quad ）\ChoiceRow{提示式 SQL}{多用户 SQL}{嵌入式 SQL}{解释式 SQL}
+\item 以下不属于服务器端脚本语言的是（\quad ）。\ChoiceRow{JSP}{PHP}{ASP}{ADO}
+\item 在数据库系统中，空值是（\quad ）\ChoiceRow{0}{空格}{空字符串}{不确定}
+\item 下列关于触发器的描述错误的是（\quad ）。\ChoiceLong{触发器是一种实现复杂完整性约束的特殊存储过程}{触发器必须创建在一个特定的表上}{触发器通过 EXECUTE 语句调用}{触发器中使用了两张专用的临时表 inserted 和 deleted}
+\item 数据库并发操作可能带来的问题包括（\quad ）\ChoiceRow{丢失更新}{数据独立性会提高}{非法用户的使用}{增加数据冗余度}
+\item 下面不是数据库系统必须提供的数据控制功能的是（\quad ）\ChoiceRow{安全性}{完整性}{可移植性}{并发控制}
+\end{enumerate}
+\Warn{原卷第 1 题最后两项均标 C。保留原标记和顺序。}
+\newpage
+\Q{二、填空题}{每空 2 分，共 16 分}
+\begin{enumerate}
+\item C/S 结构是\blank 结构的简称。
+\item 角色管理机制可以简化\blank 的工作量。
+\item 完全恢复模型是以后援副本和\blank 为基础的恢复方法。
+\item 设有 3 个关系模式：\par 职工（职工号，姓名，年龄，性别）\par 公司（公司号，名称，地址）\par 工作（职工号，公司号，工资）\par 在定义表结构时，用 SQL 子句实现下列完整性约束：\par （1）公司表中公司号非空且唯一\underline{\hspace{44mm}}。\par （2）工作表中公司号的值必须是公司表中的有效公司号\underline{\hspace{44mm}}。\par （3）职工的性别为‘男’或‘女’\underline{\hspace{44mm}}。\par （4）女职工的年龄在 18--50 岁之间\underline{\hspace{44mm}}。\Space{5mm}
+\item 对上题中的 3 个关系，写出检索金山公司所有男职工的姓名和年龄的关系代数表达式\par\noindent\rule{0pt}{7mm}\hrulefill。\Space{5mm}
+\end{enumerate}
+\Q{三、简答题}{14 分}
+\begin{enumerate}
+\item 试述 DBMS 的主要功能。（4 分）\Space{24mm}
+\item 简述产生死锁的原因以及预防死锁的三种方法。（5 分）\Space{24mm}
+\item 试述事务的概念及事务的四个特性。（5 分）\Space{24mm}
+\end{enumerate}
+\newpage
+\Q{四、设计题}{50 分}
+\begin{enumerate}
+\item 某医院病房计算机管理中需要如下信息：\par 科室　科名，科地址，科电话，医生姓名\par 病房　病房号，床位号，所属科室名\par 医生　姓名，职称，所属科室名，年龄，工作证号\par 病人　病历号，姓名，性别，诊断，主管医生，病房号\par 其中，一人科室有多个病房，多个医生，一个病房只能属于一个科室，一个医生只属于一个科室，但可负责多个病人的诊治，一个病人的主管医生只有一个。\par （1）请根据上述规则设计此数据库的 E-R 模型，要求在 E-R 图中注明属性和联系的类型。（6 分）\par （2）将 E-R 模型转换成关系模型，并指出每个关系模式的主码。（6 分）\Warn{原卷“一人科室”依上下文读作“一个科室”。}\Space{47mm}
+\item 现有一个未规范化的表，包含了项目、部件和已提供的数量信息。要求：
+\begin{center}\small
+\begin{tabular}{ccccccc}\toprule 部件号&部件名&现有数量&项目代号&项目内容&项目负责人&已提供数量\\\midrule
+205&CAM&30&12&AAA&01&10\\
+&&&20&BBB&02&15\\
+210&COG&155&12&AAA&01&30\\
+&&&25&CCC&11&25\\
+&&&30&DDD&12&15\\
+\multicolumn{7}{c}{$\cdots$}\\\bottomrule\end{tabular}\end{center}
+\par （1）写出基本函数依赖集，并找出候选码。（4 分）\par （2）判断最高达到第几范式，并说明理由。（2 分）\par （3）如果有必要，将其分解成 3NF 模式集。（6 分）\Space{29mm}
+\newpage
+\item 设有图书关系 BOOK（BID，BNAME，QTY），属性依次是书号、书名、库存数量。规定当一批图书入库时，首先判断是否存在该书，如果存在则更改其库存数量，并通知客户最新的库存数量；否则，插入该书信息（书名暂时为空），并发出“新书入库”的提示信息。设计一个存储过程来实现此功能，该存储过程有书号（@bid）和入库数量（@s）2 个参数。同时，要求设计一个 SQL 程序验证存储过程的作用。（10 分）\Space{35mm}
+\item 设有 4 个关系模式：\par 供应商关系　S（SNO，SNAME，CITY），属性依次是供应商号、供应商名称和所在城市；\par 零件关系　P（PNO，PNAME，COLOR），属性依次是零件号、零件名和颜色；\par 工程关系　J（JNO，JNAME，CITY），属性依次是工程号、工程名和所在城市；\par 供应关系　SPJ（SNO，PNO，JNO，QTY），属性依次是供应商号、零件号、工程号和数量。\par 用 SQL 语句实现下列操作：\par （1）查询 P1 号零件的颜色。（2 分）\par （2）查询 S1 号供应商为 J1 号工程提供零件的编号和供应数量，查询结果按零件号降序排列。（2 分）\par （3）查询由 S1 号供应商提供红色零件的工程号。（2 分）\par （4）查询与其提供零件的供应商所在城市为同一城市的工程号。（2 分）\par （5）统计所在地为杭州的工程数量。（2 分）\par （6）统计每个供应商提供的零件总数。（2 分）\par （7）查询比 J1 号工程使用的零件数量多的工程号。（2 分）\par （8）删除为由 S1 号供应商提供零件的工程信息。（2 分）
+\end{enumerate}
+\end{document}

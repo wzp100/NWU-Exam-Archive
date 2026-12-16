@@ -1,0 +1,262 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}工程项目管理}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\newcommand{\PdmCell}[8]{%
+\begin{scope}[shift={(#2,#3)}]
+\draw (-1.08,-.81) rectangle (1.08,.81)
+(-1.08,-.28)--(1.08,-.28) (-1.08,.28)--(1.08,.28);
+\foreach \m in {-.36,.36} {\draw (\m,.28)--(\m,.81) (\m,-.28)--(\m,-.81);}
+\node[font=\bfseries] (#1) at (0,0){#1};
+\node at (-.72,.54){#4};\node at (0,.54){#5};\node at (.72,.54){#6};
+\node at (-.72,-.54){#7};\node at (.72,-.54){#8};
+\coordinate (#1l) at (-1.08,0);\coordinate (#1r) at (1.08,0);
+\end{scope}}
+\newcommand{\PdmNetwork}[1]{%
+\begin{center}
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]},line width=.47pt]
+\ifnum#1=1
+\PdmCell{A}{0}{0}{0}{3}{3}{0}{3}
+\PdmCell{B}{3.16}{1.5}{3}{5}{8}{5}{10}
+\PdmCell{C}{6.18}{1.5}{8}{1}{9}{10}{11}
+\PdmCell{D}{3.16}{-1.5}{3}{3}{6}{3}{6}
+\PdmCell{E}{6.18}{-1.5}{6}{5}{11}{6}{11}
+\PdmCell{G}{9.92}{1.25}{11}{3}{14}{12}{15}
+\PdmCell{F}{9.92}{-1.25}{11}{4}{15}{11}{15}
+\PdmCell{H}{13.04}{0}{15}{4}{19}{15}{19}
+\else
+\PdmCell{A}{0}{0}{0}{}{}{0}{}
+\PdmCell{B}{3.16}{1.5}{}{}{}{}{}
+\PdmCell{C}{6.18}{1.5}{}{}{}{}{}
+\PdmCell{D}{3.16}{-1.5}{}{}{}{}{}
+\PdmCell{E}{6.18}{-1.5}{}{}{}{}{}
+\PdmCell{G}{9.92}{1.25}{}{}{}{}{}
+\PdmCell{F}{9.92}{-1.25}{}{}{}{}{}
+\PdmCell{H}{13.04}{0}{}{}{}{}{}
+\fi
+\draw (Ar)--(1.56,0) coordinate (s);
+\draw[->] (s)|-(Bl);\draw[->] (s)|-(Dl);
+\draw[->] (Br)--(Cl);\draw[->] (Dr)--(El);
+\draw (Cr)--(7.78,1.5)--(7.78,-1.5)--(Er);
+\draw (7.78,0)--(8.32,0);
+\draw[->] (8.32,0)|-(Gl);\draw[->] (8.32,0)|-(Fl);
+\draw (Gr)--(11.45,1.25)--(11.45,-1.25)--(Fr);
+\draw[->] (11.45,0)--(Hl);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\MarkSheet}{\begin{center}\small
+\begin{tabular}{|*{15}{c|}}\hline
+1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+\strut\rule[-2mm]{0pt}{7mm}&&&&&&&&&&&&&&\\\hline\end{tabular}
+\end{center}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、选择题}{每题 1 分}
+\begin{center}
+\begin{tabular}{r*{15}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+选项&D&B&A&D&B&D&B&B&D&A&C&D&C&D&D\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．职责}\quad 经理组织计划、实施和控制，编制资金需求并管理预算。提供资金通常由发起人或出资方负责。
+
+\K{2．关键路径}\quad 按图中依赖关系累计工期，最长路径限制最早完工时刻。若多条路径并列最长，则均为关键路径。
+
+\K{3．需求基准}\quad 需求确定要解决的问题和验收标准。需求偏离目标会连带影响设计、编码和测试。本题按开发阶段的典型影响选择。
+
+\K{4．范围变更}\quad 界定时遗漏必要工作，后续需补齐并走变更程序。A、B 的审查也可能发现问题，但审查本身未必要求改变已批准范围。
+
+\K{5．三点估计}\quad PERT 的期望为 $(6+4\times12+24)/6=13$ 天，标准差约为 $(24-6)/6=3$ 天。区间是均值上下各一个标准差，正态近似给出 $2\Phi(1)-1\approx68.27\%$。
+
+\K{6．干系人}\quad 经理、开发者和相关部门负责人均可能影响项目或受到项目影响。
+
+\K{7．成本效率}\quad $\mathrm{CPI}=\mathrm{EV}/\mathrm{AC}=0.90$，实际花 1 元取得预算价值 0.90 元的工作量。它不表示项目已完成的百分数。
+
+\K{8．累计指标}\quad 常用经验是完成约两成后，累计 CPI 才逐渐稳定。该经验需结合具体项目使用，见 \href{https://www.pmi.org/learning/library/earned-value-body-of-knowledge-10378}{\K{PMI 挣值管理资料}}。
+
+\K{9．总浮动时间}\quad 题目要选正确的一项。给定项目总工期，活动允许推迟而不延误项目完工的最大时间为总浮动时间。关键活动的总浮动通常为零。
+
+\K{10．功能点}\quad 按用户可识别的输入、输出、查询、内部文件、外部接口等功能计量规模，同一功能的不同语言实现可有不同代码行数。
+
+\K{11．风险描述}\quad 说明什么事件可能发生、发生的概率和对目标的影响，才能分析风险大小与优先级。
+
+\K{12．挣值偏差}\quad 计划价值 $PV=1000$ 元，挣值 $EV=850$ 元，实际成本 $AC=900$ 元。$CV=EV-AC=-50$ 元，$SV=EV-PV=-150$ 元，实际成本超支且进度落后。
+
+\K{13．成本加激励}\quad 按买方、卖方依次分担 $70\%$、$30\%$。节约 $20-17=3$ 万元，卖方获得激励 $0.9$ 万元，总价 $17+3+0.9=20.9$ 万元。原目标价 $23$ 万元减去买方节省的 $2.1$ 万元亦得此值。
+
+\K{14．分类依据}\quad 初创和后续按先后区分。A 按期限，B 按用途，C 按投资方式。
+
+\K{15．风险过程}\quad 规划、识别、分析后还要规划应对、实施和监控。风险报告记录或沟通这些工作的结果。
+
+\newpage
+\Q{二、判断题}{每题 1 分}
+\begin{center}
+\begin{tabular}{r*{15}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+判断&对&错&错&错&错&错&错&错&错&错&错&错&错&对&错\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．临时性}\quad 项目有明确的起点和终点，交付物可以长期使用。
+
+\K{2．基线}\quad 批准后的配置项可经变更申请、影响评估、批准及版本更新进行受控修改。
+
+\K{3．时距}\quad FS 为完成到开始。约束是 $S_B\ge F_A+8$。题干说的开始到开始应标 SS$+8$。
+
+\K{4．职权}\quad 职能型中人员和资源主要由职能经理调配。项目经理在项目型组织的权限通常更大。
+
+\K{5．不确定性}\quad 软件估算受需求成熟度、相似数据和人员能力等影响，需给出假设与区间，随信息增加校正。
+
+\K{6．固定总价}\quad 若约定范围和价格均未变，仍按 100 万元结算。卖方超出合同价的成本为 60 万元。
+
+\K{7．需求来源}\quad 甲方通常提出业务目标与需求，乙方协助澄清、分析、确认并负责合同约定的交付。
+
+\K{8．估算层次}\quad 信息不足通常先用类比等方法作粗估。自下而上需先把需求细化为可估的工作包，再逐项汇总。
+
+\K{9．比例}\quad 范围扩大通常增加工作量，但固定成本、复用和规模效应会破坏正比关系。例如固定成本加按件收费就不成正比。
+
+\K{10．目标约束}\quad 按常见的范围、时间、成本和质量四项约束，题干漏掉成本。若采用软件项目管理的 4P 框架，则为人员、产品、过程、项目。风险也应管理。
+
+\K{11．绝对命题}\quad 返工减少可以同时缩短工期并降低成本。赶工通常增加直接成本，但不能把这一现象反推成必然规律。
+
+\K{12．压缩对象}\quad 只压缩有正时差的非关键活动，原关键路径仍在，项目总工期不变。多条关键路径并存时，还须兼顾全部关键路径。
+
+\K{13．提前终止}\quad 预算中断、目标不再可行或商业价值消失都可能导致提前终止。应保存已有成果并正式收尾。
+
+\K{14．短周期协调}\quad 每日短会可暴露阻塞、检查朝目标的进展、调整当天计划。详细技术讨论可另行安排。
+
+\K{15．箭线图}\quad ADM 用箭线表示活动，节点表示事件。PDM 才用节点表示活动，箭线表示逻辑关系。
+
+\newpage
+\Q{三、简答题}{每题 5 分}
+\K{1．敏捷价值观}\quad 根据\href{https://agilemanifesto.org/iso/zhchs/manifesto.html}{\K{《敏捷软件开发宣言》}}，可用下列四项说明取舍。右侧工作同样有价值，当两端需权衡时更重视左侧。
+\begin{center}\begin{tabular}{ll}\toprule
+优先关注&同时保留价值的工作\\\midrule
+开发参与者的直接沟通与协作&既定流程和工具\\
+可以交给用户运行的软件&详尽的说明文档\\
+和客户持续合作解决问题&对合同条款的谈判\\
+根据变化及时调整&依照原计划执行\\\bottomrule
+\end{tabular}\end{center}
+例如，先交付可用的借还书功能，让馆员试用，再据反馈调整流程。保留必要的接口、测试和交接文档。
+
+\K{2．招标与投标}\quad 招标方先明确采购范围、资金、评审标准及合同条件，编制文件，发布公告或邀请，按需进行资格预审。投标方取得文件，了解需求、提问并接收统一澄清，编制技术、商务、报价文件，在截止前提交。随后按规定开标，由评标组织依据预先公布的标准评审和推荐候选人。招标方按程序公示、定标、发出中标通知，双方按约定订立合同并安排交接。资格后审的项目将资格审查放在评标环节。
+
+\K{3．项目与日常工作}\quad 项目有明确起止，围绕一项特定成果组织临时团队，按范围、工期、预算与质量要求验收，完成或终止时收尾。日常运营强调持续和重复，团队与流程相对稳定，关注单位成本、服务水平和持续改进。例如，迁移一次旧馆藏数据库属于项目，每日办理借还属于运营。两者都需计划、资源与控制。
+
+\K{4．职能型组织}\quad 按专业归口，人员可共同使用专业设备，技术把关和业务传承较容易，成员有稳定的发展路径。缺点是跨部门协调层次多，项目经理对资源调配的权力有限，各部门可能优先部门目标，用户反馈与决策链条变长。可指定跨部门接口人与升级路径来缓解。
+
+\Hint{主观题按要点给出一种写法，原图没有评分细则。}
+\newpage
+\Q{四、计算题}{每题 10 分}
+\K{1（1）．关键路径和时差}\quad 从时刻 0 开始，以天为单位，默认完成到开始、无时距。前推取所有紧前活动结束时间的最大值，后推取所有紧后活动开始时间的最小值。设活动历时为 $d$，有
+\[
+ ES_i=\max_{j\to i} EF_j,\quad EF_i=ES_i+d_i,\qquad
+ LF_i=\min_{i\to k} LS_k,\quad LS_i=LF_i-d_i.
+\]
+A 取 $ES=0$，H 取 $LF=EF$。C 和 E 都完成后，F、G 才可开始，即 $\max(9,11)=11$。H 须等两条支路，故 $ES_H=\max(14,15)=15$。
+\PdmNetwork{1}
+\begin{center}\small
+\begin{tabular}{|c|c|c|}\hline
+$ES$&工期&$EF$\\\hline\multicolumn{3}{|c|}{活动}\\\hline
+$LS$&&$LF$\\\hline
+\end{tabular}\quad
+\begin{tabular}{c*{8}{c}}\toprule
+活动&A&B&C&D&E&F&G&H\\\midrule
+总浮动 $LS-ES$&0&2&2&0&0&0&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+从 H 回推，F、G 的最晚结束时刻均为 15，C、E 均为 $\min(11,12)=11$。零总浮动活动相连，关键路径为 \Ans{$A\to D\to E\to F\to H$}，总工期 $3+3+5+4+4=$\Ans{19 天}。另三条路径历时分别为 16、17、18 天。
+
+\K{1（2）．单位压缩费用}\quad 以赶工费用增量除以可缩短天数。只比较可压缩的关键活动，D、E、F、H 依次为 $50,30,20,(220-160)/(4-2)=30$ 元/天。选 \Ans{F}，工期从 4 天减至 3 天，多花 $100-80=$\Ans{20 元}。F、G 现在同时结束，H 于第 14 天末开始，第 18 天末结束。即使 H 只允许整项赶工，最优选择仍是 F。
+
+\Hint{验算时枚举 B、D、E、F、G 各两种工期与 H 的三种工期，共 96 种。92 种可将总工期压至 18 天以内，其中仅压缩 F 一天时增量费用最低。}
+
+\newpage
+\K{2（1）．PERT 历时}\quad 设最乐观、最可能、最悲观历时依次为 $a,m,b$，均以天计。按三点估计 $\mu=(a+4m+b)/6$。两任务串联，
+\[
+ \mu_1=\frac{13+4(16)+18}{6}=\frac{95}{6},\quad
+ \mu_2=\frac{8+4(11)+13}{6}=\frac{65}{6},\quad
+ \mu_T=\frac{80}{3}\approx26.67\ \text{天}.
+\]
+\K{2（2）．离散程度}\quad 各任务标准差估计均为 $(b-a)/6=5/6$ 天，方差均为 $25/36$ 天$^2$。假定历时相互独立，可相加的是方差，
+\[
+ \sigma_T^2=\frac{25}{18}\ \text{天}^2,\qquad
+ \sigma_T=\frac{5\sqrt 2}{6}\approx1.179\ \text{天}.
+\]
+\K{2（3）．按时完成概率}\quad 采用题设 PERT 的常用正态近似。保留未舍入的均值和标准差，
+\[
+ P(T\le 28.33)\approx\Phi\!\left(\frac{28.33-80/3}{5\sqrt 2/6}\right)
+ =\Phi(1.4114)\approx\boxed{92.09\%}.
+\]
+\Hint{验算时 $28.33$ 比均值晚约 $1.41$ 个标准差，概率应介于 $\Phi(1)$ 与 $\Phi(2)$ 之间。这里只有两项任务，正态近似可能有误差，仅凭三点估计无法求精确分布。}
+
+\Q{四、计算题续}{第 3 题}
+\K{3．自制或外购}\quad 按一套安装、两方案功能和服务相当、购入即开始维护估算，暂不考虑折现及残值。以使用月数 $n$ 为横轴，总费用单位为元，
+\[
+ C_{\text{自}}=31000+3300n,\qquad C_{\text{购}}=24000+4000n.
+\]
+作差 $C_{\text{自}}-C_{\text{购}}=7000-700n$。取 $n=10$，两边均为 $64000$ 元。
+\begin{itemize}
+\item 少于 10 个月选外购。用 9 个月时外购可省 700 元。
+\item 恰好 10 个月费用相等，可再比较上线期限、可维护性与交付风险。
+\item 超过 10 个月选自制。用 12 个月时自制可省 1400 元。
+\end{itemize}
+若有多套安装，应核实授权价是否逐套收取以及自制维护是否共用，再按相同方法列式。题面未给预计使用年限，结论按月数分段。
+
+\newpage
+\Q{五、论述题}{每题 10 分，参考作答}
+\K{1．高校图书管理系统的计划管理}
+
+\K{范围与验收}\quad 与馆员、师生和信息中心逐项走查业务，确定馆藏编目、读者管理、查询、借还续借、预约和逾期处理的边界。把馆际互借等尚未批准的功能放入后续清单。将“避免重复借出”写成可验收的情景，例如两位读者同时借最后一册时只允许一笔成功，库存、借阅记录和日志保持一致。
+
+\K{任务与进度}\quad 建立工作分解结构，划分需求确认、数据模型、借阅服务、读者端、校园身份接口、旧数据迁移、联调、试运行、培训和上线。每个工作包指定负责人、完成条件与交付件。先确定图书和复本的唯一标识，再做借阅和迁移。根据依赖、人员日历和估算排出里程碑，留出寒暑假窗口与回退时间。
+
+\K{资源与费用}\quad 汇总开发、测试、运维及馆员投入，计入设备、软件许可、培训和数据整理费用。为历史条码重复、字段缺失等已知风险预留处理工时。明确校方接口人和每项验收的签字责任。
+
+\K{质量、沟通与变更}\quad 制定测试计划，覆盖并发借阅、逾期规则、权限隔离、迁移核账和恢复演练。每周与馆方确认原型、风险和待决事项。计划经双方评审后确定基线，变更需估算工期和预算影响，批准后同步更新基线与测试用例。正式切换前完成小范围试点和新旧账核对，交接培训资料与运维手册。
+
+\medskip
+\K{2．控制复杂性与交付风险}
+
+\K{让目标可检查}\quad 在立项时约定业务收益、负责人与成功标准，确认资源和决策权。需求按价值排序，用原型或样例及早暴露歧义，逐项关联到验收测试。
+
+\K{让任务可以独立验证}\quad 按可演示的功能拆分增量，明确模块契约。优先验证技术和依赖风险最大的环节，建立统一版本库、代码评审、自动测试和持续集成，减少集中联调时才暴露的问题。
+
+\K{用偏差驱动决策}\quad 定期对照实际完成的可验收工作、进度和支出，跟踪关键路径、未解决缺陷和干系人反馈。为风险指定责任人、触发条件和预案。例如接口延期时先按约定样例联调，再保留真实接口验收节点。超出允许偏差时提出范围、资源、日期的备选方案并正式审批。
+
+\K{闭环验收}\quad 分阶段演示与复盘，在功能、性能、数据核对和交接清单均通过后，由使用方确认成果。记录遗留问题、维护责任和效果跟踪日期，沉淀可复用的估算数据。
+\end{document}

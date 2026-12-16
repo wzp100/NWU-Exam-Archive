@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}算法设计与分析}
+\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\qgap}[1]{\underline{\makebox[26mm]{\small(#1)}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Hint{原卷“闭（开）卷”未见明确勾选。印数 245。答题时数组下标按各题原文。}
+\Q{一、简答题}{每题 5 分，共 20 分}
+\begin{enumerate}
+\item 简述分治法进行算法设计的三个基本步骤。\Space{10mm}
+\item 简述回溯法与分支限界法的异同。\Space{10mm}
+\item 简述拉斯维加斯算法与蒙特卡洛算法的异同。\Space{10mm}
+\item 简述分支限界法中活结点表的组织方式。\Space{10mm}
+\end{enumerate}
+\Q{二、选择题}{每题 1 分，共 10 分}
+\begin{enumerate}[start=1]
+\item 在算法设计中，要求算法对于错误的输入也有相应的处理即要求设计的算法具有（\quad ）\ChoiceRow{确定性}{健壮性}{可行性}{正确性}
+\item 下述表达不正确的选项是（\quad ）\Choice{$\frac{n^2}{2}+2^n$ 上界函数是 $O(2^n)$}{$\frac{n^2}{2}+2^n$ 的下界函数是 $\Omega(2^n)$}{$\log_2 n^3$ 上界函数是 $O(\log_2 n)$}{$\log_2 n^3$ 的下界函数是 $\Omega(n^3)$}
+\item 某递归算法的时间复杂度公式为 $T(n)=8T(n/3)+n^2\log_2 n$，则该算法的时间复杂度为（\quad ）\ChoiceRow{$O(n)$}{$O(n^2)$}{$O(n^2\log_2 n)$}{$O(n^{8/3})$}
+\item 在棋盘覆盖问题中，关于 $2^k\times2^k$ 的特殊棋盘（有一个特殊方块），所需的 L 型骨牌（可以覆盖 3 个方格）的个数是（\quad ）\ChoiceRow{$4^k/3$}{$(4^k-1)/3$}{$4^k$}{$2^k/3$}
+\item 在求解 $n$ 个元素中第 $k$ 小元素问题中，假设利用快速排序算法思想对 $n$ 个元素进行划分，应如何选择划分基准（\quad ）\ChoiceLong{随机选择一个元素作为划分基准}{取子序列的第一个元素作为划分基准}{用中位数的中位数方式寻觅划分基准}{以上皆可行。但不同方式，算法复杂度上界可能不同}
+\newpage
+\item 用回溯法求解子集树问题，最坏情况下其解空间的叶结点数量为（\quad ）\ChoiceRow{$2^{n+1}$}{$2^n$}{$n!$}{$2^{n+1}-1$}
+\item 以深度优先方式对解空间进行搜索的算法是（\quad ）\ChoiceRow{分支限界}{贪心算法}{动态规划}{回溯法}
+\end{enumerate}
+\begin{enumerate}[start=8]
+\item 备忘录算法是（\quad ）的变形。\ChoiceRow{分治法}{贪心算法}{动态规划法}{分支限界法}
+\item 利用贪心算法求解 $n$ 个集装箱最优装载问题（已知轮船载重量为 $W$，有 $n$ 个集装箱重量分别为 $w_i$，设计使得轮船上能装载更多的集装箱）时间复杂度的是（\quad ）\ChoiceRow{$O(n)$}{$O(n^2)$}{$O(n\log_2n)$}{$O(\sqrt n)$}
+\item 调用一次下列随机算法进行问题求解时，可能成功也可能失败的是（\quad ）\ChoiceRow{蒙特卡洛算法}{拉斯维加斯算法}{舍伍德算法}{数值概率算法}
+\end{enumerate}
+\Q{三、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}
+\item 求解 0/1 背包问题可采用动态规划法、回溯法和分支限界法，其中需要按照单位重量价值比进行排序以提高算法效率的是\qgap{1}，不需要进行排序的是\qgap{2}。
+\item 标识主元素的蒙特卡洛算法，获得正确解的概率为 0.5，则调用该算法 3 次可以将获得正确接的概率提高到\qgap{3}。
+\item $n$ 皇后问题的满 $n$ 叉树的求解算法的框架如下，补充完整该算法。
+\begin{Code}
+int sum=0;                 // sum 用于记录可行解个数
+void queen(int t)          // 放第 t 个皇后
+{
+    if (t>n)  ____[4]____; // 可行解个数加 1
+    else
+        for (int j=1; ____[5]____; j++)
+        {
+            ____[6]____;   // 给第 t 个皇后一个安放位置
+            if (place(t))  ____[7]____;
+        }
+}
+\end{Code}
+\item 利用分治法求解正整数的划分数问题时，$f(n,m)$ 表示将正整数 $n$ 划分成最大正整数不超过 $m$ 的划分数，当 $n>m$ 时（$n>0,m>0$）$f(n,m)=$\qgap{8}。
+\item 利用动态规划法求解最长公共子序列问题时，设计动态规划数组 \texttt{dp[m][n]}，其中 \texttt{dp[i][j]} 为长度为 $i$ 的 $X$ 子序列 $(x_0,x_1,\ldots,x_{i-1})$ 和长度为 $j$ 的 $Y$ 子序列 $(y_0,y_1,\ldots,y_{j-1})$ 的最长公共子序列的长度。若 $x[i-1]=y[j-1]$（当前两个字符相同）则 \texttt{dp[i][j]}$=$\qgap{9}；若 $x[i-1]\ne y[j-1]$ 则 \texttt{dp[i][j]}$=$\qgap{10}。
+\end{enumerate}
+\Warn{三 2 原写“正确接”，结合前文按“正确解”理解。第 3 小题中的方括号数字为待填空号。}
+\newpage
+\Q{四、分析与构造题}{每题 10 分，共 30 分}
+\begin{enumerate}
+\item 根据如下算法，回答问题。
+\begin{Code}
+void fun(int a[], int i, int n)   // 首次调用时 i 为 1
+{
+    int j, k;
+    if (i==n) return;
+    else
+    {
+        k=i;
+        for (j=i+1; j<=n; j++) if (a[j]<a[k]) k=j;
+        if (k!=i) swap(a[i],a[k]);
+        fun(a, i+1, n);
+    }
+}
+\end{Code}
+\begin{enumerate}
+\item 若 $a$ 数组中元素依次为 $4,9,1,3,5,6$，分析并写出调用 \texttt{fun(a,1,6)} 后 $a$ 数组中元素值并回答该算法完成的功能。（5 分）\Space{12mm}
+\item 给出该算法时间复杂度递归方程（仅针对元素比较次数分析即可）并分析该算法的最坏时间复杂度。（5 分）\Space{12mm}
+\end{enumerate}
+\item 给定 $n$ 个矩阵 $\{A_1,A_2,\ldots,A_n\}$，其中 $A_i$ 与 $A_{i+1}$ 保证是可乘的 $(i=1,2,\ldots,n-1)$。不同的计算次序需要的乘法次数不同，计算矩阵最少需要的乘法次数。用动态规划算法求解该问题时，假设动态规划数组 $dp[i][j]$ 表示矩阵 $A_i$ 到 $A_j$ 连乘时的最小乘法次数，且动态转移方程如下
+\[
+ dp[i][j]=\begin{cases}
+ 0,&i=j,\\
+ \min_{i\le k<j}\{dp[i][k]+dp[k+1][j]+p_i p_{k+1}p_{j+1}\},&i<j.
+ \end{cases}
+\]
+当给定矩阵 $A1_{5*10},A2_{10\mid3},A3_{3*12},A4_{12*5},A5_{5*50},A6_{50*6}$，即
+$p_0=5,p_1=10,p_2=3,p_3=12,p_4=5,p_5=50,p_6=6$。
+\begin{enumerate}
+\item 给出动态规划数组 $dp$ 及矩阵连乘的断点数组 $s$。（8 分）\Space{25mm}
+\item 写出最优的矩阵乘法运算顺序。（2 分）
+\end{enumerate}
+\Warn{第二个矩阵的维数分隔符不清，以下方 $p$ 为准。原式乘法项的下标与正文的矩阵编号基准不一致，保留所见式。}
+\end{enumerate}
+\newpage
+\begin{enumerate}[start=3]
+\item 在操作系统的单机作业调度问题中，$n$ 个作业同时提交给系统，每个作业需要 CPU 处理的时间分别为 $t_i$，$1\le i\le n$。
+\begin{enumerate}
+\item 请设计一种贪心策略对作业进行调度，使得 $n$ 个作业的平均等待时间最短？（平均等待时间是 $n$ 个作业等待服务时间的总和除以 $n$）。（5 分）\Space{15mm}
+\item 证明该贪心策略满足贪心选择和最优子结构性质。（5 分）\Space{24mm}
+\end{enumerate}
+\end{enumerate}
+\Q{五、算法设计}{每题 10 分，共 20 分}
+\begin{enumerate}
+\item 设计递归算法求一个不带头节点的单链表长度。
+\begin{enumerate}
+\item 编写该算法。（5 分）\Space{21mm}
+\item 分析所涉及的算法的时间和空间复杂度。（5 分）\Space{13mm}
+\end{enumerate}
+\item 利用动态规划法设计算法求两个字符串 $A$ 和 $B$ 的编辑距离。设 $A$ 和 $B$ 是两个字符串。所谓的编辑距离即将字符串 $A$ 转换成字符串 $B$ 所经历的最少编辑操作次数。编辑操作共有 3 种。（1）删除一个字符 delete，（2）插入一个字符 insert，（3）将一个字符替换另一个字符 replace。
+\begin{enumerate}
+\item 设计动态规划数组 \texttt{dp[i][j]}（将长度为 $i$ 的字符串 $A$ 转换成长度为 $j$ 的字符串 $B$ 的最少编辑操作次数）并给出其动态转移方程。（5 分）\Space{21mm}
+\item 编写该算法。（5 分）\Space{25mm}
+\end{enumerate}
+\end{enumerate}
+\end{document}

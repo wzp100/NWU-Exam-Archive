@@ -1,0 +1,241 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}基础物理实验}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{第一部分　误差理论}{客观题速查}
+\begin{center}\small\begin{tabularx}{\linewidth}{lX}\toprule
+填 1&可溯源的标准值、高精度测量的参考值、满足条件的多次等精度测量平均值\\
+填 2&覆盖区间 $[8.28,8.42]\,\mathrm{kg/m^3}$，覆盖概率约 $68.3\%$\\
+填 3&减小均值的随机误差影响并估计测量不确定度\\
+填 4&$10.6$，$5.84$，1（有时保留 2 位）\\
+填 5&坐标含物理量与单位，等距合理分度并标明数据点\\
+单选&1．A\qquad 2．D\qquad 3．A\qquad 4．D\\\bottomrule
+\end{tabularx}\end{center}
+\K{填 1　参考量值}　可用标准器经校准赋予的值、误差可忽略的更高等级测量值或在系统误差已修正时以多次测量的均值作最佳估计。已知的公认理论值也常用于课堂校核。任何均值都不能自动消除系统偏差。
+
+\K{填 2　覆盖概率}　上、下限分别为 $8.35\pm0.07$。这里的 $p$ 是所报区间的覆盖概率。若将误差近似为正态，则该区间约为一个标准差。原件印作 $\mathrm{Kg/m3}$，数值按印字远小于通常的铜密度。若原意为 $\mathrm{g/cm^3}$，换算为 SI 单位须将中心值和半宽均乘 $10^3$，不能只改其中一个。
+
+\K{填 3　重复测量}　对独立同分布读数 $s_{\bar x}=s_x/\sqrt n$。样本方差用于评定重复性，固定的零点偏移需要另行处理。
+
+\K{填 4　有效数字}　$10.58361$ 按加数中最粗小数位取到十分位。乘积 $5.8361$ 按较少的 3 位有效数字修约。绝对误差一般留 1 位有效数字，首位较小时可按实验规则留 2 位，结果末位与之对齐。
+
+\K{填 5　制图}　自变量取横轴，跨度使数据充分铺开，标数据点、图名和图例。先判断函数关系再作拟合线。
+
+\K{选 1　修约}　取 4 位有效数字时 $4.32749\to4.327$。按四舍六入五留双，B 尾数恰为五且前位奇，D 前位偶，C 的五之后非零，三者均得 $4.328$。
+
+\K{选 2　逐差}　线性关系 $y=ax+b$ 下有 $y_{i+k}-y_i=ak\Delta x$。成对作差可去固定截距。只有数据多，不能保证它适用。
+
+\K{选 3　贝塞尔公式}　单次测量的实验方差为 $\sum_i(x_i-\bar x)^2/(n-1)$，均值的实验方差还应除以 $n$。C、D 的根号内量纲也不对。
+
+\K{选 4　量具与量级}　量具决定末位所处的位置，被测量的数量级决定首位。同一把尺读出 $1.2$ 和 $10.2$\,cm，有效数字位数不同。
+\newpage
+\Q{第二部分　第一题　杨氏模量}{逐差法}
+\K{填空}　钢丝粗细、圆度不完全均匀，沿不同高度、不同方向取样求均值，减小局部差异的影响。由 $\Delta L=4MgL/(\pi d^2E)$，细长形状可在弹性限内放大伸长，圆截面也便于用直径确定面积。
+
+\K{计算}　挂码增多时标尺读数下降，取下降量的绝对值。跨 3 个砝码的差依次为
+\[
+ 1.905-0.395=1.510,\quad 1.435+0.125=1.560,\quad 0.910+0.610=1.520\quad(\mathrm{cm}).
+\]
+每加 $1\,\mathrm{kg}$，$\Delta n=(1.510+1.560+1.520)/9=0.510\,\mathrm{cm}$。取 $g=9.80\,\mathrm{m/s^2}$，各长度换成米，
+\[
+ E=\frac{8\times1\times9.80\times1.0450\times1.5370}
+ {\pi(0.715\times10^{-3})^2(75.76\times10^{-3})(5.10\times10^{-3})}
+ =\boxed{2.03\times10^{11}\,\mathrm{Pa}} .
+\]
+\Hint{若用三只砝码的平均位移 1.530\,cm，则分子须取 3\,kg。全部六点的线性拟合斜率为每只 $-0.5077$\,cm，量级和逐差结果相符。}
+\Q{第二题　声速}{驻波与相位}
+\K{填空}　接收波形振幅周期性地变大、变小。相邻两个极大（或相邻两个极小）位置相距 $\lambda/2$，跨 $k$ 个间隔有 $\lambda=2|x_{i+k}-x_i|/k$。相位比较时，两次同斜率的直线间相位变化 $2\pi$，故 $\lambda=9.27\,\mathrm{mm}$，
+\[
+ v=f\lambda=37.109\times10^3\times9.27\times10^{-3}
+  =\boxed{344\,\mathrm{m/s}}\quad\text{（三位有效数字）}.
+\]
+相同日常环境下换成水，声速\Ans{增大}。液体的体积弹性模量大，由 $v=\sqrt{K/\rho}$ 判断，密度一项不足以判定大小。
+
+\K{简答}　超声波波长短、方向性好，给定轨道可测多个间隔，也能避开大部分可听声干扰。40\,kHz 左右通常接近配套压电换能器的共振频率，调整到接收幅度大且稳定时信噪比较好。代入计算用实际频率。
+\Q{第三题　金属线胀}{温度平衡与斜率}
+\K{误差}　管内外或不同部位温度不均，温度计滞后，表座同样受热膨胀，测头接触不良、回程间隙及端部滑动都会显著影响不足 1\,mm 的读数。可等待热平衡、保持预压、单向取数，并检查支架热胀修正。
+
+\K{作图}　以 $T$ 为横轴，读数 $\Delta l$ 为纵轴。初读数含常量偏置，不强制拟合直线过原点。
+\begin{center}\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\draw[black!13] (0.51282,0) -- ++(0,3.2);\draw (0.51282,0) -- ++(0,-.08) node[below]{25};
+\draw[black!13] (1.79487,0) -- ++(0,3.2);\draw (1.79487,0) -- ++(0,-.08) node[below]{30};
+\draw[black!13] (3.07692,0) -- ++(0,3.2);\draw (3.07692,0) -- ++(0,-.08) node[below]{35};
+\draw[black!13] (4.35897,0) -- ++(0,3.2);\draw (4.35897,0) -- ++(0,-.08) node[below]{40};
+\draw[black!13] (5.64103,0) -- ++(0,3.2);\draw (5.64103,0) -- ++(0,-.08) node[below]{45};
+\draw[black!13] (6.92308,0) -- ++(0,3.2);\draw (6.92308,0) -- ++(0,-.08) node[below]{50};
+\draw[black!13] (8.20513,0) -- ++(0,3.2);\draw (8.20513,0) -- ++(0,-.08) node[below]{55};
+\draw[black!13] (9.48718,0) -- ++(0,3.2);\draw (9.48718,0) -- ++(0,-.08) node[below]{60};
+\draw[black!13] (0,0.36571) -- ++(10,0);\draw (0,0.36571) -- ++(-.08,0) node[left]{0.2};
+\draw[black!13] (0,1.28) -- ++(10,0);\draw (0,1.28) -- ++(-.08,0) node[left]{0.3};
+\draw[black!13] (0,2.19429) -- ++(10,0);\draw (0,2.19429) -- ++(-.08,0) node[left]{0.4};
+\draw[black!13] (0,3.10857) -- ++(10,0);\draw (0,3.10857) -- ++(-.08,0) node[left]{0.5};
+\draw[->] (0,0)--(10.28,0) node[right]{$T/{}^\circ\mathrm C$};\draw[->] (0,0)--(0,3.45) node[above]{$\Delta l/\mathrm{mm}$};
+\draw[ink,thick] plot coordinates{(0.25641,0.29051) (9.74359,3.01692)};
+\fill (0.51282,0.37486) circle(1.6pt);\fill (1.79487,0.74057) circle(1.6pt);\fill (3.07692,1.09714) circle(1.6pt);\fill (4.35897,1.39886) circle(1.6pt);\fill (5.64103,1.90171) circle(1.6pt);\fill (6.92308,2.20343) circle(1.6pt);\fill (8.20513,2.56914) circle(1.6pt);\fill (9.48718,2.944) circle(1.6pt);
+
+\end{tikzpicture}\end{center}
+直线为 $\Delta l/\mathrm{mm}=0.0080595\,T/{}^\circ\mathrm C-0.001655$。从直线上相距较远的两点 $(25,0.1998)$、$(60,0.4819)$ 读出
+\[
+ \alpha=\frac{1}{L_{25}}\frac{\mathrm d(\Delta l)}{\mathrm dT}
+ \simeq\frac{0.4819-0.1998}{400.0(60-25)}=\boxed{2.01\times10^{-5}\,\mathrm{K^{-1}}}.
+\]
+直接用两端实测值复核，$(0.482-0.201)/(400.0\times35)=2.007\times10^{-5}\,\mathrm{K^{-1}}$。
+\Q{第四题　光电效应}{截止电压法}
+\K{简答 1}　常用高压汞灯配窄带滤光片。强度较高的多条离散谱线便于选取不同的已知频率，其中有高于阴极截止频率的光。原卷未列仪器型号，此处按常用装置作答，可参看\href{https://pec.jmu.edu.cn/Teaching/Guide/NO_75.htm}{\K{集美大学物理实验中心实验指导}}。
+
+\K{简答 2}　频率 $\nu_0$ 为恰能使电子逸出的极限频率，逸出功 $W=h\nu_0$。取遏止电压大小 $U_s\ge0$，反向电场使最大初动能的光电子也恰好无法到达阳极，故
+\[
+ eU_s=\tfrac12mv_{\max}^2=h\nu-W,\qquad U_s=\frac he\nu-\frac We.
+\]
+逐个频率测 $U_s$ 并作直线，取斜率 $k$ 得 $\boxed{h=ek}$。用两点表示为 $e(U_{s2}-U_{s1})/(\nu_2-\nu_1)$，其单位为 $\mathrm{C\,V\,s}=\mathrm{J\,s}$。若记录的是有符号的负截止电压，应取斜率绝对值。
+\Q{第五题　单缝衍射}{一级极小}
+\K{填空}　中央亮纹加宽、相邻暗纹间距变大。用半导体激光器。白光下中央是白色，向两侧出现内紫外红的彩色条纹，高级次相互重叠。改用圆孔，单色光下出现中央亮斑（艾里斑）及明暗交替的同心圆环，旁环渐弱。
+
+\K{作图}　首点置 $x=0$，相邻采样点相距 0.30\,mm。实点为测量值，曲线仅引导读图。
+\begin{center}\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\draw[black!13] (0.2037,0) -- ++(0,3.65);\draw (0.2037,0) -- ++(0,-.08) node[below]{0};
+\draw[black!13] (0.81481,0) -- ++(0,3.65);\draw (0.81481,0) -- ++(0,-.08) node[below]{0.3};
+\draw[black!13] (2.03704,0) -- ++(0,3.65);\draw (2.03704,0) -- ++(0,-.08) node[below]{0.9};
+\draw[black!13] (3.25926,0) -- ++(0,3.65);\draw (3.25926,0) -- ++(0,-.08) node[below]{1.5};
+\draw[black!13] (4.48148,0) -- ++(0,3.65);\draw (4.48148,0) -- ++(0,-.08) node[below]{2.1};
+\draw[black!13] (5.7037,0) -- ++(0,3.65);\draw (5.7037,0) -- ++(0,-.08) node[below]{2.7};
+\draw[black!13] (6.92593,0) -- ++(0,3.65);\draw (6.92593,0) -- ++(0,-.08) node[below]{3.3};
+\draw[black!13] (8.14815,0) -- ++(0,3.65);\draw (8.14815,0) -- ++(0,-.08) node[below]{3.9};
+\draw[black!13] (9.37037,0) -- ++(0,3.65);\draw (9.37037,0) -- ++(0,-.08) node[below]{4.5};
+\draw[black!13] (10.59259,0) -- ++(0,3.65);\draw (10.59259,0) -- ++(0,-.08) node[below]{5.1};
+\draw[black!13] (0,0.15532) -- ++(11,0);\draw (0,0.15532) -- ++(-.08,0) node[left]{0};
+\draw[black!13] (0,0.93191) -- ++(11,0);\draw (0,0.93191) -- ++(-.08,0) node[left]{300};
+\draw[black!13] (0,1.70851) -- ++(11,0);\draw (0,1.70851) -- ++(-.08,0) node[left]{600};
+\draw[black!13] (0,2.48511) -- ++(11,0);\draw (0,2.48511) -- ++(-.08,0) node[left]{900};
+\draw[black!13] (0,3.2617) -- ++(11,0);\draw (0,3.2617) -- ++(-.08,0) node[left]{1200};
+\draw[->] (0,0)--(11.28,0) node[right]{$x/\mathrm{mm}$};\draw[->] (0,0)--(0,3.9) node[above]{光强};
+\draw[ink,thick] plot[smooth,tension=.6] coordinates{(0.2037,0.22159) (0.81481,0.1724) (1.42593,0.24566) (2.03704,0.57416) (2.64815,1.10872) (3.25926,1.91483) (3.87037,2.83716) (4.48148,3.38207) (5.09259,3.39605) (5.7037,3.40304) (6.31481,3.03209) (6.92593,2.18249) (7.53704,1.336) (8.14815,0.70178) (8.75926,0.32798) (9.37037,0.17448) (9.98148,0.19467) (10.59259,0.26145)};
+\draw[dashed] plot coordinates{(0.81481,0.1724) (0.81481,1.37199)};
+\draw[dashed] plot coordinates{(9.37037,0.17448) (9.37037,1.37199)};
+\draw[<->,key] plot coordinates{(0.81481,1.21667) (9.37037,1.21667)};
+\fill (0.2037,0.22159) circle(1.6pt);\fill (0.81481,0.1724) circle(1.6pt);\fill (1.42593,0.24566) circle(1.6pt);\fill (2.03704,0.57416) circle(1.6pt);\fill (2.64815,1.10872) circle(1.6pt);\fill (3.25926,1.91483) circle(1.6pt);\fill (3.87037,2.83716) circle(1.6pt);\fill (4.48148,3.38207) circle(1.6pt);\fill (5.09259,3.39605) circle(1.6pt);\fill (5.7037,3.40304) circle(1.6pt);\fill (6.31481,3.03209) circle(1.6pt);\fill (6.92593,2.18249) circle(1.6pt);\fill (7.53704,1.336) circle(1.6pt);\fill (8.14815,0.70178) circle(1.6pt);\fill (8.75926,0.32798) circle(1.6pt);\fill (9.37037,0.17448) circle(1.6pt);\fill (9.98148,0.19467) circle(1.6pt);\fill (10.59259,0.26145) circle(1.6pt);
+\node[fill=white,text=key] at (5.1,1.218){一级暗纹间距};
+\end{tikzpicture}\end{center}
+按两侧最低采样点读 $x_-=0.30\,\mathrm{mm}$、$x_+=4.50\,\mathrm{mm}$，一级暗纹间距 $W=4.20\,\mathrm{mm}$。取远场小角近似，由 $a\sin\theta_1=\lambda$ 及 $\tan\theta_1=W/(2D)$ 得
+\[
+ a\simeq\frac{2D\lambda}{W}
+  =\frac{2(953.0)(0.000650)}{4.20}\,\mathrm{mm}
+  =\boxed{0.295\,\mathrm{mm}},\qquad
+ \frac{a-0.30}{0.30}\simeq-1.67\%.
+\]
+\Hint{误差大小约为 1.7\%。原题没有规定插值法。若取谷底左右各一采样点作三点抛物线插值，则谷底约为 0.271、4.615\,mm，缝宽约 0.285\,mm，相对误差大小约 4.95\%。这组数据的采样间距不足以把两种读图差异当成精确结论。}
+\Q{第六题　电表改装}{等效替代与校准}
+\K{简答}　图中 $A_0$ 为独立监视电流表，$G$ 是待测表，$R_b$ 为电阻箱，$R_p$ 负责限流。双掷开关每次只接一支。
+\begin{center}\begin{tikzpicture}[thick,scale=.87,transform shape,font=\small]
+\draw (0,0) -- (0,1.5) -- (1,1.5) ++(1.2,0) -- (2.8,1.5) (1,1.22) rectangle (2.2,1.78);
+\node at (1.6,1.5){$R_p$};
+\draw (3.2,1.5) circle(.4) node{$A_0$} (3.6,1.5)--(4.4,1.5)--(5.25,2.03);
+\fill (4.4,1.5) circle(1.6pt);\node[below left] at (4.4,1.5){$S$};
+\draw (5.4,2.18) circle(.05) -- (6.3,2.18) (6.7,2.18) circle(.4) node{$G$} (7.1,2.18)--(8,2.18)--(8,0)--(3.6,0);
+\draw (5.4,.82) circle(.05)--(6.1,.82) (6.1,.54) rectangle (7.3,1.1) (7.3,.82)--(8,.82);
+\node at (6.7,.82){$R_b$};\fill(8,.82) circle(1.6pt);
+\draw (3.6,-.16)--(3.6,.16) (3.38,-.32)--(3.38,.32) (3.38,0)--(0,0);
+\node[below] at (3.48,-.31){直流电源};
+\begin{scope}[xshift=9.4cm,yshift=1cm]
+\draw (0,0) node[left]{$+$} circle(.05)--(.65,0) (.65,-.25) rectangle (2,.25) (2,0)--(2.45,0) (2.85,0) circle(.4) node{$G$} (3.25,0)--(4,0) circle(.05) node[right]{$-$};
+\node at (1.32,0){$R_s$};\node at (2,-.88){改装电压表};
+\end{scope}\end{tikzpicture}\end{center}
+先把限流电阻调大，接 $G$，调至安全且可读的监视电流 $I_0$。保持电源与其余电阻不变，断开后改接电阻箱，调至 $A_0$ 仍指 $I_0$。两次串联回路总阻相同，因此 $R_G=R_b$。
+
+\K{设计（1）}　串联分压，$R_s=U_m/I_g-R_g=1.0/0.001-160=\boxed{840\,\Omega}$。满偏时表头和分压电阻分别承受 0.160、0.840\,V，和为 1.000\,V。
+
+\K{设计（2）}　以改装表示值为横轴，修正值 $C=U_{\text{标}}-U_{\text{改}}$ 为纵轴，五点依次为 $+4,-1,-3,+3,-6$\,mV，使用时将读数加上相应修正值。
+\begin{center}\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\draw[black!13] (0.91837,0) -- ++(0,2.95);\draw (0.91837,0) -- ++(0,-.08) node[below]{0.2};
+\draw[black!13] (2.7551,0) -- ++(0,2.95);\draw (2.7551,0) -- ++(0,-.08) node[below]{0.4};
+\draw[black!13] (4.59184,0) -- ++(0,2.95);\draw (4.59184,0) -- ++(0,-.08) node[below]{0.6};
+\draw[black!13] (6.42857,0) -- ++(0,2.95);\draw (6.42857,0) -- ++(0,-.08) node[below]{0.8};
+\draw[black!13] (8.26531,0) -- ++(0,2.95);\draw (8.26531,0) -- ++(0,-.08) node[below]{1};
+\draw[black!13] (0,0.24583) -- ++(9,0);\draw (0,0.24583) -- ++(-.08,0) node[left]{-6};
+\draw[black!13] (0,0.7375) -- ++(9,0);\draw (0,0.7375) -- ++(-.08,0) node[left]{-4};
+\draw[black!13] (0,1.22917) -- ++(9,0);\draw (0,1.22917) -- ++(-.08,0) node[left]{-2};
+\draw[black!13] (0,1.72083) -- ++(9,0);\draw (0,1.72083) -- ++(-.08,0) node[left]{0};
+\draw[black!13] (0,2.2125) -- ++(9,0);\draw (0,2.2125) -- ++(-.08,0) node[left]{2};
+\draw[black!13] (0,2.70417) -- ++(9,0);\draw (0,2.70417) -- ++(-.08,0) node[left]{4};
+\draw[->] (0,0)--(9.28,0) node[right]{$U_{\text{改}}/\mathrm V$};\draw[->] (0,0)--(0,3.2) node[above]{修正值 / mV};
+\draw[ink,thick] plot coordinates{(0.88163,2.70417) (2.76429,1.475) (4.61939,0.98333) (6.40102,2.45833) (8.32041,0.24583)};
+\draw[dashed] plot coordinates{(0,1.72083) (9,1.72083)};
+\fill (0.88163,2.70417) circle(1.6pt);\fill (2.76429,1.475) circle(1.6pt);\fill (4.61939,0.98333) circle(1.6pt);\fill (6.40102,2.45833) circle(1.6pt);\fill (8.32041,0.24583) circle(1.6pt);
+
+\end{tikzpicture}\end{center}
+按给定各点，最大引用误差的绝对值为 $0.006/1.0=0.6\%$，超过 0.5 级范围。按常用等级取能包住此值的\Ans{1.0 级}。该判断仅据所列检定点。
+\Q{第七题　等厚干涉}{差分消去中心偏移}
+\K{简答 1}　中心可能有灰尘、压陷或微小间隙 $t_0$。反射暗纹满足 $2(t_0+r_k^2/(2R))=k\lambda$。量直径 $D_k=2r_k$ 后两环相减，$D_m^2-D_n^2=4R(m-n)\lambda$。这样不必精定圆心和绝对级次，常量间隙也消去。跨多环可降低读数相对误差。
+
+\K{简答 2}　反射钠黄光下为明暗相间的黄色同心圆环，接触良好时中心暗，$r_k\propto\sqrt k$，越向外越密。若用其他单色光，亮纹为该光颜色，透射明暗互补。
+
+\K{简答 3}　把纸片夹在距接触棱 $L$ 处，形成空气劈尖。相邻同类条纹对应厚度差 $\lambda/2$，间距为 $s$。由相似三角形得厚度 $t=\lambda L/(2s)$。量 $N$ 个完整间隔长度 $l$，则 $t=N\lambda L/(2l)$，平行于棱的条纹数比间隔数多一。
+\Q{第八题　示波器}{李萨如图与扫描}
+\K{速查}　$1:1$，$\pm\pi/2\pmod{2\pi}$，$1:1$（同灵敏度），X 通道的偏转灵敏度或增益调节。单选 1 为 B，2 为 C。
+
+\K{填空}　以 $x=k_xA_x\cos\omega t,\ y=k_yA_y\cos(\omega t+\phi)$ 表示，正交时消去 $t$ 得椭圆。成圆还要 $|k_x A_x|=|k_y A_y|$，故若两轴增益不等，真实振幅比为 $|k_y/k_x|$。静止圆不能判定超前或滞后。X--Y 模式调 X 输入挡位，普通扫描模式水平展缩才调 TIME/DIV。
+
+\K{单选}　幅值由竖直格数、VOLT/DIV 与探头倍率相乘。普通扫描中水平偏转电压随时间线性增加，再快速回扫，为锯齿波。
+\newpage
+\Q{第九题　惠斯通电桥}{交换法与非平衡输出}
+\K{填空}　桥臂电阻（含比率臂、标准阻值及接触）的误差和灵敏度有限造成的判零误差。采用交换法。提高检流计灵敏度，或在额定功耗允许范围内适当增加桥压。选择接近单位的比例臂通常也有帮助。若交换前后 $R_x=qR_a$、$R_x=R_b/q$，两式相乘得 $R_x=\sqrt{R_aR_b}$，比例因子消去。
+
+\K{设计}　两列分压器的上端同接稳定电压 $E$，下端共地，左列上、下臂均为 $R$，右列上臂为 $R$、下臂为 $R_T$。以高输入阻抗电压表读右中点减左中点，
+\[
+ U_o=E\left(\frac{R_T}{R+R_T}-\frac12\right),\qquad
+ R_T=R\frac{E+2U_o}{E-2U_o}.
+\]
+让温度计与热敏电阻在同一恒温环境中达到平衡，在基准温度 $T_0$ 令 $R=R_{T_0}$ 使输出为零。多点记录 $(T,U_o)$，查表插值，或反算 $R_T$ 后拟合 $R_T=R+k(T-T_0)$。用额外温度点复核。电阻线性不意味着大范围内输出也线性，桥流应小以免自热。
+\Q{第十题　伏安法}{内接法及误差传递}
+\K{填空 1}　按题给公式，单位均为 $\Omega$，表内保留保护位便于复核。
+\begin{center}\begin{tabular}{crrr}\toprule
+次数&$R'_x$&$R_x$&题式 $\sigma_{R_x}$\\\midrule
+1&158.896&150.296&3.660\\
+2&107.158&98.558&1.030\\\bottomrule
+\end{tabular}\end{center}
+电流表内接，有 $U=I(R_x+R_A)$，$R'_x=1000U/I_{\rm mA}$，$R_x=R'_x-8.6\,\Omega$。电压表并联在总支路外，分流不经过电流表。准确度按满量程算，
+\[
+ \sigma_A=\frac{10\times0.005}{\sqrt3}=0.02887\,\mathrm{mA},\qquad
+ \sigma_V=\frac{1.5\times0.005}{\sqrt3}=0.004330\,\mathrm V.
+\]
+两行的相对因子依次为 0.024355、0.010455，分别乘修正值即得表中末列。
+\Warn{严格对 $U/I-R_A$ 求偏导并视 $R_A$ 为已知常数，根号前应为 $U/I=R'_x$，相应得 $3.870,1.120\,\Omega$。两次修正电阻差远大于仪表波动，不能直接平均当作恒定电阻的精确结果。}
+\K{填空 2}　$\sqcap$ 表示按水平方向放置使用，表盘朝上。
+\end{document}

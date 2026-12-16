@@ -1,0 +1,241 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字逻辑电路}
+\fancyhead[R]{\footnotesize 2017–2018学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node[above]at(.85,1.29){FF$_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\gt}[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.44,-.45) rectangle (.44,.45);\node at(0,0){$#3$};
+ \ifnum#4=1 \Nout{.53}{0}\else \draw(.44,0)--(.62,0);\fi
+\end{scope}}
+\newcommand{\hi}[2]{\draw (#1,#2)node[port]{}node[above]{1};}
+\newcommand{\MonoInput}[1]{
+ \draw[->](-.30,0)--(7.50,0)node[right]{$t$};
+ \draw[->](0,-.22)--(0,3.05)node[left]{$u_I$};
+ \foreach \y/\l in {.80/2,1.60/4}{\draw[dashed](0,\y)node[left]{\l}--(6.92,\y);}
+ \draw[thick,domain=0:6.75,samples=120,smooth]plot(\x,{1.20-1.20*cos(120*\x)});
+ \draw[->](-.30,-3.02)--(7.50,-3.02)node[right]{$t$};
+ \draw[->](0,-3.24)--(0,-.54)node[left]{$u_O$};
+ \ifnum#1=1
+ \foreach \u in {.91226,3.91226}{
+   \draw[densely dashed](\u,1.60)--(\u,-3.02);
+   \draw[densely dashed](\u+1.50,.8)--(\u+1.50,-3.02);}
+ \node[left]at(0,-1.08){H};\node[left]at(0,-3.02){L};
+ \draw[very thick](0,-1.08)--(.91226,-1.08)--(.91226,-3.02)--(2.41226,-3.02)--(2.41226,-1.08)
+ --(3.91226,-1.08)--(3.91226,-3.02)--(5.41226,-3.02)--(5.41226,-1.08)--(6.75,-1.08);
+ \fi}
+\newcommand{\schmitt}[1]{\begin{center}
+ \begin{tikzpicture}[wire,font=\small,x=.94cm,y=.89cm]
+ \draw(0,-1.23)rectangle(2.62,1.43);
+ \foreach \x/\y/\l in {.85/1.16/8,1.77/1.16/4,.85/-.96/1,1.77/-.96/5,.22/.52/2,.22/-.34/6,2.37/.09/3}
+ \node at(\x,\y){\l};
+ \draw(.85,1.43)--(.85,2.25)--(2.95,2.25)node[right]{6 V} (1.77,1.43)--(1.77,2.25)node[dot]{};
+ \draw(0,.52)--(-.65,.52)--(-.65,-.34)--(0,-.34)
+ (-.65,.09)node[dot]{}--(-1.49,.09)node[port]{}node[left]{$u_I$};
+ \draw(2.62,.09)--(3.47,.09)node[port]{}node[right]{$u_O$};
+ \draw(.85,-1.23)--(.85,-2.70)--(1.77,-2.70)node[dot]{}--(1.77,-2.11) (1.77,-1.23)--(1.77,-1.93);
+ \draw(1.45,-1.93)--(2.09,-1.93) (1.45,-2.11)--(2.09,-2.11)node[right]{$0.01\,\mu\mathrm F$};\Gr{1.77}{-2.70}
+ \begin{scope}[shift={(6.05,0)}]\MonoInput{0}\end{scope}
+ \end{tikzpicture}\FF{#1}
+\end{center}}
+\newcommand{\tabOneSixOne}[1]{
+ \begin{center}\small
+ \textbf{表 #1\quad 74LS161 功能表}\par\smallskip
+ \begin{tabular}{cccccl}\toprule
+ CP & $\overline R_D$ & $\overline{\rm LD}$ & EP$\cdot$ET & $Q_3Q_2Q_1Q_0$ & 工作状态\\\midrule
+ $\times$ & 0 & $\times$ & $\times$ & 0000 & 异步清零\\
+ $\uparrow$ & $\times$ & 0 & $\times$ & $D_3D_2D_1D_0$ & 同步置数\\
+ $\uparrow$ & 1 & 1 & 0 & \multicolumn{2}{c}{保持}\\
+ $\uparrow$ & 1 & 1 & 1 & \multicolumn{2}{c}{计数}\\\bottomrule
+ \end{tabular}
+ \end{center}}
+\newcommand{\cellSixOne}[3]{\begin{scope}[shift={(#1,#2)},font=\footnotesize]
+ \draw(0,0)rectangle(4.28,3.22) (0,.36)--(.21,.52)--(0,.68);
+ \node at(.54,.74){CP};\node at(2.14,1.76){\textbf{74LS161}};
+ \node[left]at(4.19,2.12){CO};\node[right]at(.09,2.12){ET};
+ \node[right]at(.09,1.30){EP};
+ \node at(2.14,1.25){#3};
+ \foreach \x/\y in {.66/3,1.65/2,2.64/1,3.63/0}{\node at(\x,2.98){$Q_\y$};\node at(\x,.24){$D_\y$};}
+ \node at(1.21,.75){$\overline R_D$};\node at(3.15,.75){$\overline{\mathrm{LD}}$};
+ \draw(1.15,.5)--(1.15,0) (3.15,.5)--(3.15,0);
+ \Nout{1.15}{-.09}\Nout{3.15}{-.09}
+\end{scope}}
+\newcommand{\MuxFour}[3]{\begin{scope}[shift={(#1,#2)},font=\footnotesize]
+ \draw(0,0)rectangle(1.77,2.29);
+ \foreach\n in{0,...,3}{\node at(.33,2.02-.42*\n){$D_{\n}$};}
+ \node at(.65,.29){$A_1$};\node at(1.27,.29){$A_0$};
+ \ifnum#3=1
+ \foreach\n/\k in{0/1,1/0,2/1,3/1}{\draw(0,2.02-.42*\n)--(-.57,2.02-.42*\n)node[left]{\k};}
+ \fi
+ \ifnum#3=2
+ \foreach\n/\k in{0/0,1/1,2/0,3/1}{\draw(0,2.02-.42*\n)--(-.57,2.02-.42*\n)node[left]{\k};}
+ \fi
+ \ifnum#3>0
+ \draw(.65,0)--(.65,-.42)node[below]{$B$} (1.27,0)--(1.27,-.42)node[below]{$A$};
+ \else
+ \draw(.65,0)--(.65,-.42) (1.27,0)--(1.27,-.42)node[below]{$C$};\Gr{.65}{-.42}
+ \fi
+ \end{scope}}
+\newcommand{\wavesB}[1]{\begin{scope}[font=\small]
+ \foreach\i/\t in {0/F,1.46/C,2.92/B,4.38/A}{\node[left]at(-.21,\i+.35){$\t$};}
+ \foreach\i in{1.5,3.5,5.5,7.5}{\draw[dashed,thin](\i,5.17)--(\i,1.46);}
+ \draw(0,4.38)--(.50,4.38);
+ \foreach\i in{.5,2.5,4.5,6.5}{\draw(\i,4.38)--(\i,5.17)--(\i+1,5.17)--(\i+1,4.38);}
+ \foreach\i in{1.5,3.5,5.5}{\draw(\i,4.38)--(\i+1,4.38);}
+ \draw(7.5,4.38)--(8,4.38);
+ \draw (0,2.92)--(1.5,2.92)--(1.5,3.71)--(3.5,3.71)--(3.5,2.92)--(5.5,2.92)--(5.5,3.71)--(7.5,3.71)--(7.5,2.92)--(8,2.92);
+ \draw(0,1.46)--(3.5,1.46)--(3.5,2.25)--(7.5,2.25)--(7.5,1.46)--(8,1.46);
+ \ifnum#1=1
+ \foreach\i in{.5,1.5,...,7.5}{\draw[dotted,thin](\i,1.46)--(\i,0);}
+ \draw[very thick](0,.79)--(.5,.79)--(.5,0)--(1.5,0)--(1.5,.79)--(3.5,.79)--(3.5,0)--(4.5,0)--(4.5,.79)--(5.5,.79)--(5.5,0)--(6.5,0)--(6.5,.79)--(8,.79);
+ \foreach\i/\u in{0/1,1/0,2/1,3/1,4/0,5/1,6/0,7/1,8/1}{\node[below]at(\i,-.06){\u};}
+ \fi
+\end{scope}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Warn{闭卷，B 卷。题号与图号依照原件，图号从 2 跳到 4。}
+\Q{一、完成以下小题}{原印 $5\times4=20$ 分}
+1．图 1-1 电路是由两个三态门构成的逻辑电路，写出 $F$ 的逻辑表达式。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,y=.81cm]
+ \draw(0,0)rectangle(1.82,1.73) (0,2.86)rectangle(1.82,4.59);
+ \foreach\y/\n in{.86/II,3.72/I}{
+  \node[above]at(.91,\y+.9){门 \n};\node at(1.31,\y+.40){\&};
+  \node at(1.44,\y-.07){$\triangledown$};\Nout{1.91}{\y}}
+ \node[right]at(.02,3.19){EN};\node[right]at(.02,1.36){EN};
+ \draw(0,4.16)--(-2.35,4.16)node[left]{$B$}
+ (0,3.19)--(-1.21,3.19)--(-1.21,1.36)--(-.18,1.36) (-1.21,2.30)node[dot]{}--(-2.35,2.3)node[left]{$C$};
+ \Nout{-.09}{1.36}
+ \draw(0,.84)--(-2.35,.84)node[left]{$A$};
+ \draw(0,.34)--(-.95,.34)--(-.95,-1.12);\Gr{-.95}{-1.12}
+ \draw[fill=white](-1.08,-.82)rectangle(-.82,.04);\node[right]at(-.73,-.42){$50\,\Omega$};
+ \draw(2,3.72)--(2.90,3.72)--(2.90,.86)--(2,.86)
+ (2.90,2.30)node[dot]{}--(3.90,2.30)node[port]{}node[right]{$F$};
+\end{tikzpicture}
+\FF{1-1}
+\end{center}
+2．化简 $F(A,B,C,D)=\sum(m_0,m_1,m_2,m_3,m_8,m_9,m_{10},m_{12},m_{14})$。
+\Space{14mm}
+
+3．某 D/A 转换器的最大输出电压 $V_o=10$ 伏，若要求输出端能分辨 0.1 伏电压（即 $V_{\rm LSB}=0.1$ 伏），问输入二进制数码位数 $n$ 多大？
+\Space{9mm}
+
+4．555 定时器电路如图 1-2 所示，已知输入波形 $U_I$，画出输出波形 $U_O$。
+\schmitt{1-2}
+
+\newpage
+\Q{二、数据选择器}{20 分}
+四选一数据选择器组成的电路和输入波形如图 2 所示。写出逻辑函数 $F$ 的表达式并根据给出的输入波形画出函数 $F$ 的输出波形。
+\begin{center}
+\begin{tikzpicture}[wire,x=.97cm,font=\small]
+ \MuxFour{0}{3.20}{1}\MuxFour{0}{0}{2}\MuxFour{3.42}{1.78}{0}
+ \draw(1.77,4.34)--(2.64,4.34)node[midway,above]{$F_1$}--(2.64,3.80)--(3.42,3.80)
+ (1.77,1.14)--(2.64,1.14)node[midway,above]{$F_2$}--(2.64,3.38)--(3.42,3.38);
+ \draw(5.19,2.93)--(5.73,2.93)node[above]{$F$};
+ \begin{scope}[shift={(7.14,0)},x=.97cm]\wavesB{0}\end{scope}
+\end{tikzpicture}
+\FF{2}
+\end{center}
+\Space{22mm}
+\Q{三、十二进制计数器}{20 分}
+利用 4 位二进制计数器 74LS161 和门电路实现十二进制计数器。要求
+\begin{enumerate}[label=（\arabic*）,nosep]
+ \item 用置数法，初态为 $Q_3Q_2Q_1Q_0=0011$。
+ \item 画出状态转移图。
+ \item 画出逻辑电路图。
+\end{enumerate}
+\tabOneSixOne{1}
+\Space{38mm}
+\newpage
+\Q{四、时序逻辑电路设计}{20 分}
+时序逻辑电路状态转换图如图 4 所示。试用 JK 触发器实现该电路。（可附加门电路）
+\begin{center}
+\begin{tikzpicture}[wire,st/.style={draw,circle,minimum size=9mm}]
+ \node[st](a)at(0,2.80){00};\node[st](b)at(5.60,2.80){01};\node[st](c)at(2.80,0){10};
+ \node[above]at(0,3.44){$Q_1Q_0$};
+ \draw[->](a)edge[loop left]node[left]{0/0}(a);
+ \draw[->](a)to[bend left=25]node[above]{1/0}(b);
+ \draw[->](b)to[bend left=25]node[above]{0/0}(a);
+ \draw[->](c)--node[left]{0/0}(a);\draw[->](b)--node[right]{1/0}(c);
+ \draw[->](c)edge[loop below]node[right]{1/1}(c);
+ \node at(6.12,.81){$X/Y$};
+\end{tikzpicture}
+\FF{4}
+\end{center}
+\Space{37mm}
+\Q{五、移位寄存器型计数器}{20 分}
+图 5 是一个移位寄存型计数器，画出它的状态转换图，说明这是几进制计数器，能否自启动。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.03cm]
+ \foreach \i/\x in {1/0,2/3.57,3/7.14}{
+  \Dedge{\x}{.92}{\i}
+  \node[below]at(\x+.85,.90){FF\i};
+  \draw(\x,2.20)--(\x-.44,2.20)--(\x-.44,.06)node[dot]{};
+ }
+ \draw(-1.11,.06)node[left]{CP}--(6.70,.06);
+ \draw(1.70,2.84)--(3.57,2.84) (5.27,2.84)--(7.14,2.84) (8.84,2.84)--(10.79,2.84)--(10.79,6.99);
+ \draw(6.50,2.84)node[dot]{}--(6.50,6.55)--(5.94,6.55);
+ \draw(10.79,6.99)--(5.94,6.99);
+ \draw(4.70,6.77)--(4.31,6.77)--(4.31,6.10)--(3.56,6.10);
+ \draw(9.08,5.54)--(6.66,5.54)to[jump](6.34,5.54)--(3.56,5.54);
+ \draw(2.50,5.82)--(-.94,5.82)--(-.94,2.84)--(0,2.84);
+ \draw(10.14,5.81)--(10.79,5.81)node[dot]{};
+ \draw(10.14,5.27)--(10.36,5.27)--(10.36,4.25)node[dot]{};
+ \draw(6.50,4.25)node[dot]{}--(10.63,4.25)to[jump](10.95,4.25)--(11.51,4.25);
+ \draw(10.79,4.79)node[dot]{}--(11.51,4.79);
+ \LG{3.03}{5.82}{\ge1}\LG{5.41}{6.77}{\ge1}\Nout{4.79}{6.77}
+ \LG{9.61}{5.54}{=1}\LG{12.04}{4.52}{\&}
+ \draw(12.57,4.52)--(13.13,4.52)node[right]{$Y$};
+\end{tikzpicture}
+\FF{5}
+\end{center}
+\Space{34mm}
+\end{document}

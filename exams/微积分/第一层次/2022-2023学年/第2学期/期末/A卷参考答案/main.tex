@@ -1,0 +1,135 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{1&2&3&4&5}{B&D&C&C&A\\\midrule6&7&8&9&10\\\midrule
+$2$&$2\sqrt5$&$1-\sqrt3$&$4(\pi+2)/\pi^3$&$2x+y-4=0$}
+\Q{一、单项选择题}{}
+\MAns{1}{混合积} 方向向量 $\bm u=(2,3,5),\bm v=(-3,2,4)$，基点差为 $(-5,2,5)$。因 $\bm u\times\bm v=(2,-23,13)$ 与基点差点乘得 $9\ne0$，两直线不共面。
+\MAns{2}{必要性和充分性} 平移到原点。函数 $|x|+|y|$ 连续，但两偏导不存在。函数 $xy/(x^2+y^2)$ 在原点补零后，两偏导都为零，但沿 $y=x\ne0$ 恒为 $1/2$，不连续。故两种蕴含均不成立。
+\MAns{3}{补面与高斯公式} 取向量场 $(x+y+z,0,0)$，散度为 $1$。圆柱上下底法向沿 $z$ 轴，补面通量都为零，故积分为圆柱体积 $\pi$。直接参数化也只剩 $\int_0^{2\pi}\cos^2\theta\MD\theta=\pi$。
+\MAns{4}{交错级数} 正因子 $1/n+a/n^2$ 单调趋零，故交错级数收敛。但绝对值之和不小于调和级数，故条件收敛。
+\MAns{5}{周期端点} $f(\pi-)=1,\ f(\pi+)=f(-\pi+)=\pi$。分段光滑，故在跳跃点取左右极限均值 $(\pi+1)/2$。
+\Q{二、填空题}{}
+\MAns{6}{拉格朗日恒等式} $|\bm a\times\bm b|^2=|\bm a|^2|\bm b|^2-(\bm a\cdot\bm b)^2=8-4=4$。取非负平方根得 $2$。
+\MAns{7}{距离最小化} 取 $x=t$，线上点为 $(t,9-t,4-2t)$，距 $A$ 的距离平方为 $(t-4)^2+(8-t)^2+(6-2t)^2=6(t-4)^2+20$。最小距离为 $2\sqrt5$，垂足 $(4,5,-4)$ 与 $A$ 的连线垂直于方向向量 $(1,-1,-2)$。
+\MAns{8}{方向导数} 梯度为 $(2,-2)$。按从 $x$ 轴正向逆时针量取 $60^\circ$ 的通常约定，单位方向为 $(1/2,\sqrt3/2)$，点乘得 $1-\sqrt3$。若只指定无向夹角、取第四象限方向，则为 $1+\sqrt3$。
+\newpage
+\MAns{9}{交换积分次序} 区域边界由 $y=x$、$y=\sqrt x$ 和 $y=2$ 组成。固定 $1\le y\le2$，则 $y\le x\le y^2$。因此
+\[
+ \begin{aligned}
+ I&=\int_1^2\MD y\int_y^{y^2}\sin\frac{\pi x}{2y}\MD x
+ =-\frac2\pi\int_1^2y\cos\frac{\pi y}2\MD y\\
+ &=-\frac2\pi\left[\frac{2y}\pi\sin\frac{\pi y}2
+ +\frac4{\pi^2}\cos\frac{\pi y}2\right]_1^2
+ =\boxed{\frac{4(\pi+2)}{\pi^3}}.
+ \end{aligned}
+\]
+原相角介于 $\pi/2$ 与 $\pi$，结果为正且小于区域面积 $\int_1^2(y^2-y)\MD y=5/6$。
+\MAns{10}{隐式曲面} 左端的梯度为 $(2y,2x,1-\ME^z)$，在该点为 $(4,2,0)$，得 $4(x-1)+2(y-2)=0$，即 $2x+y-4=0$。法向量无竖直分量，平面平行于 $z$ 轴。
+\Q{三、计算与证明题}{}
+\MAns{11}{极坐标下的拉普拉斯算子} 在 $r>0$ 处简记 $c=\cos\theta,\ s=\sin\theta$。链式法则给出
+\[
+ \begin{aligned}
+ z_r&=cz_x+sz_y,& z_\theta&=r(-sz_x+cz_y),\\
+ z_{rr}&=c^2z_{xx}+2csz_{xy}+s^2z_{yy}.&&
+ \end{aligned}
+\]
+二阶偏导连续，故混合偏导能互换。再对 $\theta$ 求导，既要对 $c,s$ 求导，也要对 $z_x,z_y$ 求导：
+\[
+ z_{\theta\theta}=-rz_r+r^2(s^2z_{xx}-2scz_{xy}+c^2z_{yy}).
+\]
+把它除以 $r^2$，加上 $z_r/r+z_{rr}$，一阶项与混合项都消去，由 $c^2+s^2=1$ 得所证等式。以 $z=x^2+y^2=r^2$ 检验，两侧都是 $4$。
+\MAns{12}{球面与隐函数分支} 配方得
+\[
+ (x-1)^2+(y+1)^2+(z-2)^2=16,\qquad
+ z_\pm=2\pm\sqrt{16-(x-1)^2-(y+1)^2}.
+\]
+在投影圆盘内部，两个光滑分支均只在 $(1,-1)$ 驻定。上支在这里取极大值 $\boxed6$，下支在这里取极小值 $\boxed{-2}$，由根式不超过 $4$ 知两者也是整球的最大、最小高度。
+\Hint{若把两支分别视作闭圆盘上的函数，边界圆上 $z=2$ 是上支的最小值、下支的最大值。它们不是整球的极值，且在边界 $F_z=2z-4=0$，不能直接用常规隐函数求导。}
+\newpage
+\MAns{13}{指数平移与共振} 置 $y=\ME^x u$，原方程化为 $u''+u=x\cos x$。齐次通解为 $C_1\cos x+C_2\sin x$。为找特解，注意
+\[
+ (\partial_x^2+1)(x^2\sin x)=4x\cos x+2\sin x,\qquad
+ (\partial_x^2+1)(x\cos x)=-2\sin x.
+\]
+两式相加再除以 $4$，右侧恰为 $x\cos x$，故
+\[
+ \boxed{y=\ME^x\left(C_1\cos x+C_2\sin x+\frac{x^2\sin x+x\cos x}{4}\right)} .
+\]
+\MAns{14}{圆锥与柱坐标} 有界区域在上锥内部。取 $x=r\cos\theta,\ y=r\sin\theta$，则 $0\le r\le z\le1$。被积函数是 $r$，体积元另含一个 $r$，所以
+\[
+ I=\int_0^{2\pi}\MD\theta\int_0^1\MD z\int_0^z r^2\MD r
+ =\frac{2\pi}3\int_0^1z^3\MD z=\boxed{\frac\pi6}.
+\]
+先对高度积分得到 $2\pi\int_0^1r^2(1-r)\MD r$，结果相同。
+\MAns{15}{逐项积分与端点} 当 $|x|<1$，对 $1/(1+t^2)$ 的几何级数从 $0$ 积到 $x$，有
+\[
+ \arctan x=\int_0^x\sum_{k=0}^\infty(-1)^kt^{2k}\MD t
+ =\boxed{\sum_{k=0}^\infty\frac{(-1)^k x^{2k+1}}{2k+1}} .
+\]
+$x=\pm1$ 时交错收敛，由阿贝尔定理等式在两端也成立，$|x|>1$ 时通项不趋于零。取 $x=1$，换下标 $n=k+1$，得
+\[
+ \boxed{\sum_{n=1}^\infty\frac{(-1)^{n+1}}{2n-1}=\frac\pi4}.
+\]
+\MAns{16}{闭路积分与奇点} 记 $\MD x,\MD y$ 的系数为 $P,Q$，令 $t=y/x$。在 $x>0$ 和 $x<0$ 两个单连通半平面，闭路积分恒为零等价于 $P_y=Q_x$。故
+\[
+ 2t+f'(t)=-f'(t)+tf''(t),\qquad tf''-2f'=2t .
+\]
+在 $t>0$ 和 $t<0$ 上分别求解 $(f'/t^2)'=2/t^2$，得 $f'=3C_\pm t^2-2t$ 和 $f=C_\pm t^3-t^2+B_\pm$。由 $f'(1)=f(1)=1$ 得 $C_+=B_+=1$，在零点连续给出 $B_-=1$。所以全部解为
+\[
+ \boxed{f(x)=\begin{cases}x^3-x^2+1,&x\ge0,\\ Cx^3-x^2+1,&x<0,\end{cases}\qquad C\in\MR.}
+\]
+两侧 $f'(0)=0$、$f''(0)=-2$，故确为二阶连续可导，并在 $t=0$ 也满足方程。代回即得 $P_y=Q_x$，每条允许的曲线均在一个半平面内，充分性成立。
+
+\Hint{随卷手写解取 $C=1$，是其中一解。方程在零点奇异，不能由正半轴的初值唯一确定负半轴三次项系数。若只求正半轴，则解唯一。}
+\end{document}

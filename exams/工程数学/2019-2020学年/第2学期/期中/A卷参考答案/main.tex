@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}工程数学}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{3pt}
+\Q{一}{列向量的张成空间}
+第 $j$ 列为 $a+b_j\bm1$，其中 $a=(a_1,\ldots,a_n)^T$，$\bm1$ 为全一列。各列均属于 $\operatorname{span}\{a,\bm1\}$，秩不超过 $2$。因此 $n\ge3$ 时 $\boxed{D_n=0}$。小阶情况由定义和直接展开得到
+\[
+ D_1=a_1+b_1,\qquad D_2=(a_1-a_2)(b_2-b_1).
+\]
+检验：第 $2$ 列起各列减去首列，所得列都是 $\bm1$ 的倍数。
+\Q{二}{三对角递推}
+\MAns{（1）}{末行展开} 记 $D_0=1$。按第 $n$ 行展开，末元给出 $(1-a_n)D_{n-1}$。次末元为 $-1$，代数余子式的符号为 $(-1)^{2n-1}=-1$，两负相消。该余子式的末列仅末项 $a_n$ 非零，展开后为 $a_nD_{n-2}$。相加即得
+\[
+ \boxed{D_n=(1-a_n)D_{n-1}+a_nD_{n-2}}.
+\]
+\MAns{（2）}{差分连乘} 令 $\Delta_n=D_n-D_{n-1}$，则 $\Delta_n=-a_n\Delta_{n-1}$，且 $\Delta_1=-a_1$，故 $\Delta_n=(-1)^n\prod_{j=1}^n a_j$。从 $1$ 累加至 $n$，
+\[
+ \boxed{D_n=1+\sum_{k=1}^n(-1)^k\prod_{j=1}^k a_j}.
+\]
+复核：直接展开三阶行列式得 $(1-a_1)[(1-a_2)(1-a_3)+a_3]+a_2(1-a_3)=1-a_1+a_1a_2-a_1a_2a_3$。
+\Q{三}{伴随恒等式}
+由 $\det A=4$ 和 $AA^*=4E$，将原式左乘 $A$，得到
+\[
+ (4E-2A)B=E,\qquad 4E-2A=2\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix}.
+\]
+将三条行方程按第 $1,2$ 行，第 $2,3$ 行，第 $3,1$ 行分别相加，得到 $4B$ 的各行，所以
+\[
+ \boxed{B=\frac14\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}}.
+\]
+检验：左侧系数矩阵的行列式为 $32$，乘以所得 $B$ 正好为单位阵。
+\newpage
+\Q{四}{分块三角化}
+按行列相乘，非对角块 $V-V$ 抵消，得到
+\[
+ XY=\begin{pmatrix}E_m&O\\W&E_n-WV\end{pmatrix},\qquad
+ YX=\begin{pmatrix}E_m-VW&O\\W&E_n\end{pmatrix}.
+\]
+此处右上零块的大小为 $m\times n$。因 $|Y|=1$，$|XY|=|YX|=|X|$。两乘积均为分块下三角阵，取对角块行列式的乘积，得到 $\boxed{|X|=|E_m-VW|=|E_n-WV|}$。
+\Q{五}{超定方程组}
+按题序标为（1）至（4）。作（1）加（2）、（3）减两倍（1）、（4）加（1），保留（1），得到等价系统
+\[
+ x=3y-4z,\quad y-z=\alpha,\quad5(y-z)=5,\quad -y+(\beta+2)z=-1.
+\]
+中间两式要求 $\alpha=1$，此时 $y=1+z,\ x=3-z$，最后一式为 $(\beta+1)z=0$，于是
+\[
+ \boxed{\begin{array}{ll}
+ \alpha\ne1:&\text{无解，与 }\beta\text{ 无关},\\
+ \alpha=1,\ \beta\ne-1:&(x,y,z)=(3,1,0),\\
+ \alpha=1,\ \beta=-1:&(x,y,z)=(3-t,1+t,t),\ t\in\MR.
+ \end{array}}
+\]
+检验：把参数解代回四式，左端依次为 $0,1,5,-1+(\beta+1)t$，得到相同限制。
+\Q{六}{右乘可逆矩阵}
+$2A_1+A_1A_2=A_1(2E_4+A_2)$。右因子为上三角阵，行列式为 $2\cdot1\cdot3\cdot4=24$，不改变秩。$A_1$ 的相邻两行之差均为 $(1,1,1,1)$，所以行空间由首行和该向量张成。左上二阶子式 $1\cdot3-2\cdot2=-1$ 非零，故秩恰为 $\boxed2$。
+\Q{七}{线性表示}
+$b_1,b_2$ 的第一、三分量构成的二阶子式为 $1$，故二者无关。维数为 $2$ 等价于存在 $s,t$ 使 $b_3=sb_1+tb_2$。逐分量比较得
+\[
+ s+t=2,\quad 2s+t=1,\quad -s=1,\quad 2t=x.
+\]
+所以 $s=-1,\ t=3,\ \boxed{x=6}$。验证：$-b_1+3b_2=(2,1,1,6)^T$，四个分量全部相符。
+\Q{八}{向量空间的封闭性}
+令 $U=\operatorname{span}\{a_1,a_2,a_3,a_4\}$。对任意常数 $k_0$，因 $b\in U$，有 $k_0b\in U$。若 $k_0b+c\in U$，则相减可知 $c\in U$，与题设矛盾，故 $k_0b+c\notin U$。
+\par 考察任一线性关系
+\[
+ \sum_{j=1}^4\lambda_ja_j+\mu(k_0b+c)=0.
+\]
+若 $\mu\ne0$，移项除以 $-\mu$ 即使 $k_0b+c$ 能由前四个向量表示，矛盾。因此 $\mu=0$，再由前四个向量线性无关得 $\lambda_1=\cdots=\lambda_4=0$。这证明了所求结论，也包含 $k_0=0$ 的情形。
+\end{document}

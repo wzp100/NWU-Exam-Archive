@@ -1,0 +1,253 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+\newcommand{\ChoiceCC}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&C．#4\end{tabularx}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单选题}{每题 1 分，共 20 分}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&B&C&A&A&D&D&B&C&C&C\\\midrule
+题号&11&12&13&14&15&16&17&18&19&20\\
+选项&B&D&A&C&C&D&D&C&A&C\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．组成}\quad 数据库系统 DBS 包含数据库、数据库管理系统及相关应用、人员和运行环境。末两项虽重号，不影响选择 B。
+
+\K{2．脏读}\quad 读到其他事务已修改而尚未提交的数据，若对方回滚，本次读取就失去了依据。
+
+\K{3．活锁}\quad 按申请顺序排队避免某事务长期被后来的申请者抢先。不同对象上仍可发生循环等待。
+
+\K{4．整表删行}\quad 不带条件的 DELETE 删除所有行，表定义仍在。
+
+\K{5．设计阶段}\quad 四项中 D 覆盖概念、逻辑、物理及实施。完整生命周期还须包括前期需求分析和运行维护。
+
+\K{6．笛卡尔积}\quad 运算的两个输入都是关系，其元组两两配对。
+
+\K{7．集合与单条}\quad 游标定位结果集，宿主程序按次取出记录。
+
+\K{8．规范化反例}\quad 取 $R(A,B,C)$，依赖 $A\to B,B\to C$。码是 $A$，$B$ 不是超码而 $C$ 为非主属性，违反 3NF。二元关系的常规论断预设无空集决定的常量属性。
+
+\K{9．字段宽度}\quad CHAR(5) 中的 5 规定该列的定长宽度，具体是字节还是字符由数据库和编码规则决定。
+
+\K{10．视图}\quad 可查视图、在视图上再定义视图，满足条件时还可更新。用查询复制数据建表与在视图上定义基本表不同。
+
+\K{11．软件层次}\quad 数据库管理系统通过操作系统的文件、内存和进程等服务管理数据。
+
+\K{12．关系的无序性}\quad 关系是元组集合。按属性名识别各列，重排元组或属性的显示顺序不改变关系含义。
+
+\K{13．外模式}\quad 用户所见的局部数据及其逻辑结构由外模式描述。
+
+\K{14．调度}\quad 多个事务的操作排列在时间上形成调度，须保持每个事务内部的先后次序。
+
+\K{15．嵌入式 SQL}\quad 把 SQL 语句放入宿主语言，由相应的预处理或运行机制协调执行。
+
+\K{16．访问组件}\quad ADO 是数据访问组件。JSP、PHP、ASP 属于服务器端页面或脚本技术，题中用广义称呼。
+
+\K{17．空标记}\quad NULL 可表示未知、缺失或不适用。数值 0、空格、空串一般是具体值。
+
+\K{18．触发方式}\quad 按 SQL Server 表级 DML 触发器语境，指定操作发生时自动触发，不能按普通过程使用 EXECUTE 显式调用。视图触发器和数据库级触发器另有适用范围。
+
+\K{19．并发异常}\quad 两个事务按同一旧值分别改写同一数据，后写覆盖先写，会丢失一次更新。
+
+\K{20．数据控制}\quad 安全性、完整性、并发控制属于数据库的数据控制功能。可移植性是系统质量属性。
+\Q{二、填空题}{共 8 空}
+\K{1 至 3．体系结构与管理}\quad 客户机／服务器（Client/Server）；授权（用户权限管理）；事务日志（及其备份）。客户机承担交互，服务器管理数据；把权限成组授给角色，能减少逐一授权的工作；完整恢复的目标点依赖备份和连续的日志记录。
+
+\K{4．完整性约束}\quad 字段在相应的表中声明。第 2 空的公司号若不允许缺失，除了外键还需在该列加 \texttt{NOT NULL}。下列 CHECK 假定性别、年龄也声明为非空，以免未知值绕过检查。
+\begin{Code}
+PRIMARY KEY (公司号)
+FOREIGN KEY (公司号) REFERENCES 公司(公司号)
+CHECK (性别 IN ('男','女'))
+CHECK (性别 <> '女' OR 年龄 BETWEEN 18 AND 50)
+\end{Code}
+第 1 空也可以在公司号的列定义中加 \texttt{NOT NULL UNIQUE}。第 4 空将“若为女，则年龄满足范围”改写为析取式，不限制男性年龄。
+
+\K{5．关系代数}\quad 三表分别用职工号、公司号自然连接，先筛选再投影。
+\[
+ \pi_{\text{姓名，年龄}}\bigl(
+ \sigma_{\text{名称}=\text{‘金山公司’}\,\land\,\text{性别}=\text{‘男’}}
+ (\text{职工}\bowtie\text{工作}\bowtie\text{公司})\bigr).
+\]
+
+\Q{三、简答题}{14 分}
+\K{1．DBMS 功能}\quad 数据定义，建立和修改模式及约束。数据操纵，查询、插入、修改、删除记录。存储管理，组织文件、索引、缓冲区及访问路径。运行控制，检查安全性与完整性，提供事务管理、并发控制和故障恢复。另提供数据库建立、备份、维护和数据字典管理等工具。
+
+\K{2．死锁及预防}\quad 两个事务各持排他锁，互等对方已经锁定的对象，且锁不能强行收回，会形成环路。互斥、持有并等待、不可剥夺和循环等待是典型必要条件。可采用以下三种预防策略。
+\begin{enumerate}
+\item 一次封锁。事务开始前一次申请全部需要的锁，申请不到全套就不占有其中任何锁，打破持有并等待。
+\item 顺序封锁。全体事务按同一对象顺序申请锁，等待边不可能绕回起点。
+\item 时间戳预防。例如等待–死亡策略，较老的申请者可以等待较新的持有者，较新的申请者遇到老持有者则回滚，重启时保留时间戳。等待只沿一个方向发生，不能形成环。
+\end{enumerate}
+检测到环后再回滚属于检测与解除，和预防的时点不同。
+
+\K{3．事务与 ACID}\quad 事务是由一系列数据库操作构成的逻辑工作单元。原子性要求全部生效或全部回滚；一致性要求从一个满足约束的状态迁移到另一个满足约束的状态；隔离性控制并发事务间中间状态的可见性和相互干扰；持久性要求成功提交的效果在故障恢复后仍保留。以转账为例，扣款和入账应同时完成，金额守恒，其他事务不应观察到不合规定的中间状态，提交后不能无故消失。
+
+\Q{四、设计题 1}{医院病房管理，12 分}
+\K{实体、属性和联系}\quad 方框内上行为实体、下方为属性，下划线为主码。按一名病人当前住一间病房建模，病房号全院唯一，床位号只在本病房内唯一。
+\begin{center}
+\begin{tikzpicture}[e/.style={entity,font=\footnotesize,minimum height=11mm}]
+\node[e] (dep) at (0,3.8){科室\\\underline{科名}、科地址、科电话};
+\node[e] (room) at (6.2,3.8){病房\\\underline{病房号}};
+\node[e] (bed) at (11,3.8){床位\\\underline{病房号、床位号}};
+\node[e] (doc) at (0,0){医生\\\underline{工作证号}、姓名、职称、年龄};
+\node[e] (pat) at (6.2,0){病人\\\underline{病历号}、姓名、性别、诊断};
+\node[rel](a) at (3.1,3.8){设有};
+\node[rel](b) at (8.5,3.8){包含};
+\node[rel](c) at (0,1.9){隶属};
+\node[rel](d) at (6.2,1.9){入住};
+\node[rel](e1) at (3.1,0){主管};
+\draw (dep)--node[num,above]{1}(a)--node[num,above]{n}(room)--node[num,above]{1}(b)--node[num,above]{n}(bed);
+\draw (dep)--node[num,left]{1}(c)--node[num,left]{n}(doc);
+\draw (room)--node[num,right]{1}(d)--node[num,right]{n}(pat);
+\draw (doc)--node[num,above]{1}(e1)--node[num,above]{n}(pat);
+\end{tikzpicture}
+\end{center}
+\K{转换为关系模式}\quad 下划线为主码。科室所列医生姓名由医生表连接得到，无须存一串人名。医生用工作证号标识，避免同名。
+\begin{itemize}
+\item 科室（\underline{科名}，科地址，科电话）。
+\item 病房（\underline{病房号}，科名），科名引用科室。
+\item 床位（\underline{病房号，床位号}），病房号引用病房。
+\item 医生（\underline{工作证号}，姓名，职称，年龄，科名），科名引用科室。
+\item 病人（\underline{病历号}，姓名，性别，诊断，主管医生工作证号，病房号），末两项分别引用医生及病房。
+\end{itemize}
+若要求记录具体床位，病人表增加床位号，用组合外键引用床位，并在当前占用记录上保证一床至多一人。题面只要求病房号，不能据此补出某人的床位。
+
+\Q{四、设计题 2}{部件和项目，12 分}
+\K{1．依赖与候选码}\quad 记部件号为 $P$，项目代号为 $J$。假定每个项目只有一位负责人，每个部件在每个项目上有一个累计供应量。按业务语义而非样表巧合得
+\begin{align*}
+ P&\to\text{部件名，现有数量},\\
+ J&\to\text{项目内容，项目负责人},\\
+ PJ&\to\text{已提供数量}.
+\end{align*}
+右部多属性可逐项拆开。$P,J$ 均不能由其他属性推出，而 $(PJ)^+$ 为全部属性，故唯一候选码为 $(P,J)$。
+
+\K{2．最高范式}\quad 纸面把同一部件下的多个项目合并展示，若一条记录确实存有重复组，则尚未达到 1NF。把空白格按上一行同部件补齐、每行一个部件项目对后，各值原子化，达到 1NF。存在非主属性对 $P$ 或 $J$ 的部分依赖，故不达 2NF。
+
+\K{3．分解}\quad 部件（\underline{部件号}，部件名，现有数量），项目（\underline{项目代号}，项目内容，项目负责人），供给（\underline{部件号，项目代号}，已提供数量）。前两表各自的码成为供给表的外键。按两标识回连，公共列分别决定相应维表且原依赖各自保留，因而无损并保持依赖。各表在所列依赖下均达 BCNF。
+
+\Q{四、设计题 3}{图书入库，10 分}
+\K{SQL Server 示例}\quad 假设 \texttt{dbo.BOOK} 的 \texttt{BID} 为主键，\texttt{QTY} 非空，\texttt{BNAME} 可空。以下用整数书号示例，实际参数类型应与表相同。先在事务内尝试更新，使用范围保护避免两个入库者对同一新书同时插入。先保存更新后的数量再提交。锁提示语义参见\href{https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table}{\K{SQL Server 表提示说明}}。
+\begin{Code}
+CREATE PROCEDURE dbo.StockIn @bid int, @s int AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    IF @bid IS NULL OR @s IS NULL OR @s <= 0
+        THROW 50001, N'入库参数无效', 1;
+    DECLARE @after table(q int);
+    BEGIN TRAN;
+    UPDATE dbo.BOOK WITH (UPDLOCK, HOLDLOCK)
+       SET QTY = QTY + @s
+       OUTPUT inserted.QTY INTO @after
+     WHERE BID = @bid;
+    IF NOT EXISTS (SELECT 1 FROM @after)
+    BEGIN
+        INSERT dbo.BOOK(BID,BNAME,QTY) VALUES (@bid,NULL,@s);
+        PRINT N'新书入库';
+    END
+    ELSE SELECT q AS NewQty FROM @after;
+    COMMIT;
+END;
+GO
+\end{Code}
+\K{验证程序}\quad 在独立练习库中选择尚不存在的书号。外层事务在末尾回滚测试数据。第一条应提示新书入库，第二条应返回 15。最后查询应有一行，书名为 NULL，数量为 15。
+\begin{Code}
+BEGIN TRAN;
+EXEC dbo.StockIn @bid=91001, @s=10;
+EXEC dbo.StockIn @bid=91001, @s=5;
+SELECT BID,BNAME,QTY FROM dbo.BOOK WHERE BID=91001;
+ROLLBACK;
+\end{Code}
+\Q{四、设计题 4}{每问 2 分}
+\Hint{数量按实际供应的件数求和。表中红色若编码为“红色”，须同步替换筛选常量。第 8 问以样例库中已定义级联删除为前提，见下文。}
+\Needspace{4\baselineskip}\K{（1）按主码定位}
+\begin{Code}
+SELECT COLOR FROM P WHERE PNO = 'P1';
+\end{Code}
+\Needspace{6\baselineskip}\K{（2）筛选后降序}
+\begin{Code}
+SELECT PNO, QTY FROM SPJ
+WHERE SNO = 'S1' AND JNO = 'J1'
+ORDER BY PNO DESC;
+\end{Code}
+\Needspace{6\baselineskip}\K{（3）多种红件可能导致重复，故去重}
+\begin{Code}
+SELECT DISTINCT q.JNO
+FROM SPJ AS q JOIN P AS p ON p.PNO = q.PNO
+WHERE q.SNO = 'S1' AND p.COLOR = '红';
+\end{Code}
+\Needspace{7\baselineskip}\K{（4）沿真实供应关系核对城市}
+\begin{Code}
+SELECT DISTINCT q.JNO
+FROM SPJ AS q JOIN S AS s ON q.SNO = s.SNO
+              JOIN J AS j ON q.JNO = j.JNO
+WHERE s.CITY = j.CITY;
+\end{Code}
+\Needspace{4\baselineskip}\K{（5）计数}
+\begin{Code}
+SELECT COUNT(*) AS n FROM J WHERE CITY = '杭州';
+\end{Code}
+\Needspace{6\baselineskip}\K{（6）保留零供应者或未开工项目，按件数求和}
+\begin{Code}
+SELECT s.SNO, COALESCE(SUM(q.QTY),0) AS total_qty
+FROM S AS s LEFT JOIN SPJ AS q ON s.SNO = q.SNO
+GROUP BY s.SNO;
+\end{Code}
+\Needspace{6\baselineskip}\K{（7）按组合计，基准为空时按零处理}
+\begin{Code}
+SELECT JNO FROM SPJ GROUP BY JNO
+HAVING SUM(QTY) > (SELECT COALESCE(SUM(QTY),0)
+                   FROM SPJ WHERE JNO = 'J1');
+\end{Code}
+\Needspace{5\baselineskip}\K{（8）按主表记录删除}
+\begin{Code}
+DELETE FROM J
+WHERE JNO IN (SELECT JNO FROM SPJ WHERE SNO = 'S1');
+\end{Code}
+\K{外键与范围}\quad 第 8 问按“删除由 S1 提供零件的工程信息”理解。若同一工程还有其他供应商，删除整个工程会影响这些记录。若实际只取消 S1 的供应，应只删 SPJ 中 SNO 为 S1 的行。若外键限制而不级联，须先核对目标编号、保存这组编号，再在同一事务中依次处理相应的引用行和主表行。仅在独立样例库演练，检查结果后回滚。
+\end{document}

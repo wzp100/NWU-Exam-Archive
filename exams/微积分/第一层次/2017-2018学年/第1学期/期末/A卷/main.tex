@@ -1,0 +1,92 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2017–2018学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数 1250　考试日期 2018-01-04\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\begingroup\small\setlength{\medskipamount}{4pt}
+{\small\heiti 答题说明：请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
+\Q{一、单项选择题}{每题 4 分，共 20 分}
+\MI{1} 设数列 $\{a_n\}$ 收敛，则\MPick。
+\MABpair{当 $\lim\limits_{n\to\infty}\sin a_n=0$ 时，$\lim\limits_{n\to\infty} a_n=0$}{当 $\lim\limits_{n\to\infty}(a_n+\sqrt{|a_n|})=0$ 时，$\lim\limits_{n\to\infty}a_n=0$}{当 $\lim\limits_{n\to\infty}(a_n+a_n^2)=0$ 时，$\lim\limits_{n\to\infty}a_n=0$}{当 $\lim\limits_{n\to\infty}(a_n+\sin a_n)=0$ 时，$\lim\limits_{n\to\infty}a_n=0$}
+\MI{2} 若函数 $f(x)=\begin{cases}\dfrac{1-\cos\sqrt x}{ax},&x>0,\\b,&x\le 0\end{cases}$ 在 $x=0$ 点连续，则\MPick。
+\MABCD{$ab=\dfrac12$}{$ab=-\dfrac12$}{$ab=0$}{$ab=2$}
+\MI{3} 函数 $f(x)=|x(x-2)(x-3)|\sin x$ 的不可导点的个数为\MPick。
+\MABCD{1 个}{2 个}{3 个}{4 个}
+\MI{4} 设函数 $f(x)$ 具有二阶导数，$g(x)=f(0)(1-x)+f(1)x$，则在 $[0,1]$ 上\MPick。
+\MABpair{当 $f'(x)\ge0$ 时，$f(x)\ge g(x)$}{当 $f''(x)\ge0$ 时，$f(x)\ge g(x)$}{当 $f'(x)\ge0$ 时，$f(x)\le g(x)$}{当 $f''(x)\ge0$ 时，$f(x)\le g(x)$}
+\MI{5} 设 $I_x=\displaystyle\int_{\ME}^x\ME^{t^2}\sin t\MD t\ (x\in\MR)$，则有\MPick。
+\MABCD{$I_3<I_2<I_1$}{$I_2<I_1<I_3$}{$I_1<I_2<I_3$}{$I_2<I_3<I_1$}
+\Q{二、填空题}{每题 4 分，共 20 分}
+\MI{6} $\displaystyle\lim_{n\to\infty}\sqrt[n]{2^n+\ME^n+\pi^n}=$\MF。
+\MI{7} 曲线 $y=\ln(\ME^x+1)$ 有\MF[18mm]条渐近线。
+\MI{8} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{k}{n^2}\ln\left(1+\frac kn\right)=$\MF。
+\MI{9} 设 $\displaystyle\lim_{h\to0}\frac{f(x_0+kh)-f(x_0)}h=\frac13f'(x_0)$，则 $k=$\MF。
+\MI{10} 曲线 $y=x+\dfrac1x$ 在 $(1,2)$ 点处的曲率为\MF。
+\Warn{第 9 题据原卷照片，重排资料将 $h\to0$ 错排成了 $h\to\infty$。}
+\par\endgroup
+\newpage
+\Q{三、计算与证明题}{解答应写出文字说明、证明过程或演算步骤。每小题 10 分}
+\MI{11} 求极限 $\displaystyle\lim_{x\to0^+}\frac{\int_0^x\sqrt{x-t}\,\ME^t\MD t}{\sqrt{x^3}}$。
+\Space{55mm}
+\MI{12} 设 $y=f(x)$ 是由方程 $y+\sin(xy)-x=0$ 在原点的某邻域内所确定的隐函数，计算 $f'(x)$ 以及 $f''(0)$。
+\Space{54mm}
+\MI{13} 讨论函数 $y=\dfrac{x^2}{x+1}$ 的单调性和凹凸性，并求其极值点与拐点。
+\newpage
+\MI{14} 求由 $y=x^3,x=2,y=0$ 所围的平面图形绕 $y$ 轴旋转一周所得旋转体的体积。
+\Space{58mm}
+\MI{15} 设函数 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f(a)=f(b)=0$。证明：在 $(a,b)$ 内至少存在一点 $\xi$，使得 $f'(\xi)-f(\xi)=0$。
+\Space{60mm}
+\MI{16} 设函数 $f(x)$ 与 $g(x)$ 在 $[a,b]$ 连续且 $f(x)$ 单调递增，$0\le g(x)\le1$，证明：
+\[
+ \text{（1）}\ 0\le\int_a^x g(t)\MD t\le x-a,\quad x\in[a,b]\,;
+ \qquad
+ \text{（2）}\ \int_a^{a+\int_a^b g(t)\MD t}f(x)\MD x\le\int_a^b f(x)g(x)\MD x .
+\]
+\end{document}

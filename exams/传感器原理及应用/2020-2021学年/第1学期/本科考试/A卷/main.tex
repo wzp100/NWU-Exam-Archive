@@ -1,0 +1,153 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}传感器原理及应用}
+\fancyhead[R]{\footnotesize 2020–2021学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+闭卷\qquad 印数 58\qquad 总分\ \gap
+
+\Q{一、填空题}{33 分，每空 1 分}
+\begin{enumerate}[itemsep=16pt]
+\item （9 分）气敏传感器的定义是\gap[79mm]；测试气体信息时需要的电路模块有：\gap、\gap、\gap 和\gap 等四个模块。N 型半导体电阻测量前通常需要工作条件：\gap，目的是\gap[54mm]，若遇到氧气时阻值将\gap，其灵敏度表示为\gap[32mm]。
+\item （8 分）锗磁敏三极管的结构被称为\gap[42mm]，在\gap[29mm]极间下侧还有\gap[10mm]个\gap 区，其作用是载流子进入其中就\gap[33mm]；在进入纸面的磁场作用下，其基极电流会\gap，集电极电流会\gap，放大倍数会\gap。
+\item （9 分）压电式力传感器的原理是\gap[34mm]，其压电片受力时可等效为\gap 与\gap 的并联；压电式超声波换能器的基本结构包括\gap、\gap、\gap；它产生超声波发射的原理是\gap[36mm]；超声波探头测厚的原理是\gap[40mm]，厚度公式为\gap[33mm]。
+\item （7 分）光电池的基本原理是\gap[37mm]，其核心元件是\gap；其断路电压与光强的关系为\gap[54mm]；其短路电流与光强成\gap 关系；若设计成元件阵列，白天元件阵列产生\gap[15mm]端正电源供给电源调节控制器且管理给\gap 充电供用电器晚上使用，为防止晚上元件阵列反向放电，增加一个\gap。
+\end{enumerate}
+\Warn{原件左栏右缘有少量截边。第 2 题“个”前按小题 8 分和原图中行末的横线补留一空。}
+
+\newpage
+\Q{二、简答与原理分析题}{48 分}
+1．（15 分）简述光电倍增管的基本原理；并（1）绘出光–电子倍增路径图和加驱动电压的电路、输出电路图；（2）写出阴极灵敏度、倍增因子、二次电子发射公式。
+\Space{49mm}
+
+2．（15 分）推导电压集成温度传感器测试温度的公式，若后者供电的稳压值为 6.85 V，设计将温度控制到 $97\,^\circ\mathrm C$ 的电路。
+\Space{48mm}
+
+3．（8 分）图 1 中 $R_T$ 为一突变型 PTC 热敏电阻，TR 为一个变压器，$R_L$ 为一负载显示屏。给出 PTC 的测温公式及其温度系数，并分析电路中变压器的温度变化规律。
+\begin{center}
+\begin{tikzpicture}[wire]
+ \draw(0,1.12)node[port]{}--(0,0)--(5.46,0)--(5.46,3.79)--(3.46,3.79)--(3.46,2.62);
+ \draw(0,1.71)node[port]{}--(0,2.25)node[port]{}--(-.32,2.83);
+ \draw(0,2.98)node[port]{}--(0,3.79)--(2.20,3.79)--(2.20,2.62);
+ \node at(0,1.42){$\sim$};
+ \Rh{1.1}{3.79}{}
+ \draw[->](.72,3.42)--(1.49,4.16);
+ \node[below]at(1.32,3.60){$R_T$};
+ \Rv{5.46}{1.91}{R_L}
+ \draw(2.20,1.18)--(2.20,0)node[dot]{} (3.46,1.18)--(3.46,0)node[dot]{};
+ \foreach\k in{0,...,3}{
+  \draw(2.20,2.62-.36*\k)arc[start angle=90,end angle=-90,x radius=.31,y radius=.18];
+  \draw(3.46,2.62-.36*\k)arc[start angle=90,end angle=270,x radius=.31,y radius=.18];}
+ \draw(2.75,1.15)--(2.75,2.65) (2.91,1.15)--(2.91,2.65);
+ \node[above]at(2.83,2.73){TR};
+\end{tikzpicture}
+\FF{1}
+\end{center}
+\Space{18mm}
+
+\newpage
+\Q{二、简答与原理分析题（续）}{}
+4．（10 分）（1）图 2 为差动电容，若电容的电极相对的面积为 $S$，气体空间的介电常数为 $\varepsilon_0\varepsilon_r$；当 $P_x$ 大于 $P_0$ 时电容 $C_1$ 的间距减小 $\Delta d$，$C_2$ 的间距增大 $\Delta d$，分析推导出两个电容值与 $\Delta d$ 的正比变化关系。（2）若图 3 中 $R_1=R_2$，$e$ 为高 $U_p$ 的正负周期脉冲时，分析 $R_L$ 的输出信号随 $\Delta d$ 变化的原理。
+\begin{center}
+\begin{minipage}[t]{.47\linewidth}\centering
+\begin{tikzpicture}[wire,x=.85cm,y=.95cm,font=\footnotesize]
+ \draw[pattern=north east lines](-1.6,0)rectangle(1.6,.28);
+ \foreach\s in{-1,1}{
+ \draw[pattern=north east lines](1.09*\s,.28)rectangle(1.49*\s,3.56);
+ \draw[fill=white](1.09*\s,1.36)rectangle(1.49*\s,1.52);
+ \draw[very thick](1.09*\s,.61)--(1.09*\s,1.36) (1.09*\s,1.52)--(1.09*\s,3.12);
+ \draw[->](2.40*\s,1.44)--(1.50*\s,1.44);
+ \draw(1.09*\s,3.56)--(1.09*\s,4.29);
+ \draw[<->](0,3.90)--(1.09*\s,3.90)node[midway,above]{$d$};}
+ \draw(0,2.55)--(0,4.29);
+ \draw[line width=2.7pt](0,.62)--(0,2.55);
+ \node at(-.55,2.70){$C_1$};\node at(.55,2.70){$C_2$};
+ \node[above]at(-2,1.5){$P_0$};\node[above]at(2,1.5){$P_x$};
+ \draw[->](-2.84,2.95)node[above]{动极板}--(0,2.14);
+ \draw[->](-2.43,.65)node[left]{底座}--(-1.27,.19);
+ \draw[->](2.71,3.05)node[above]{悬丝}--(0,3.28);
+ \draw[->](2.45,.33)node[below]{固定极板}--(1.09,.86);
+ \draw[->](2.45,.33)--(-1.09,.62);
+\end{tikzpicture}
+\FF{2}
+\end{minipage}\hfill
+\begin{minipage}[t]{.51\linewidth}\centering
+\begin{tikzpicture}[wire,x=1cm,y=1.04cm,font=\footnotesize]
+ \draw(0,.84)--(0,0)--(6.42,0)--(6.42,3.45)--(0,3.45)--(0,1.90);
+ \draw(0,1.37)circle(.53);
+ \draw(-.45,1.20)--(-.35,1.20)--(-.35,1.55)--(-.12,1.55)--(-.12,1.20)--(.12,1.20)--(.12,1.55)--(.35,1.55)--(.35,1.20)--(.45,1.20);
+ \node[left]at(-.53,1.37){$e$};
+ \draw(0,2.45)node[dot]{}--(3.25,2.45)to[jump](3.60,2.45)--(6.42,2.45)node[dot]{};
+ \Dio{1.26}{3.45}{180}{\mathrm{VD}_2}
+ \Dio{1.26}{2.45}{0}{\mathrm{VD}_1}
+ \Rh{5}{3.45}{R_2}\Rh{5}{2.45}{R_1}\Rv{6.42}{1.20}{R_L}
+ \foreach\x/\y/\k in{2.03/2.45/1,3.43/3.45/2}{
+ \draw(\x,\y)node[dot]{}--(\x,0)node[dot]{};
+ \Cv{\x}{1.18}{C_\k}
+ \draw[->](\x-.28,.75)--(\x+.27,1.63);}
+\end{tikzpicture}
+\FF{3}
+\end{minipage}
+\end{center}
+\Space{25mm}
+\Q{三、设计题}{19 分}
+用一个霍尔元件设计一个带遥控启动的汽车转速测量电路。并要求
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em]
+\item 设计遥控的接收启动测量电路。
+\item 设计若转速超过 4000 转的报警电路。
+\end{enumerate}
+\Space{37mm}
+\end{document}

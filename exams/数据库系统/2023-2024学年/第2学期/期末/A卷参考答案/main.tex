@@ -1,0 +1,183 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Hint{同卷整理资料的 15 个选择答案均与下表一致。其余各题依扫描原卷作答。SQL 示例只使用教学表名，连接参数已省去。}
+\Q{一、选择题}{每题 1 分}
+\begin{center}
+\begin{tabular}{r*{15}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+选项&A&B&C&A&A&C&A&A&C&C&A&D&C&C&D\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．数据模型}\quad 数据结构描述组织方式，数据操作描述允许的处理，完整性约束规定合法状态。
+
+\K{2．管理系统}\quad DBMS 是统一管理数据库并提供数据访问等功能的核心软件。
+
+\K{3．冗余}\quad 统一管理和共享使不必要的重复存储减少。冗余度大不属于应有特点。
+
+\K{4．E-R 图}\quad 用实体、属性和联系表达独立于具体数据库产品的概念结构。
+
+\K{5．逻辑设计}\quad 从概念模型转为关系模式，确定表、属性、键和依赖，属于逻辑设计。
+
+\K{6．物理独立性}\quad 存储组织和访问路径改变时，仍可通过调整映像保持逻辑模式及应用稳定。选项 C 中的“数据”按物理存储细节理解。
+
+\K{7．两级映像}\quad 调整外模式与模式、模式与内模式之间的相应映射，隔离下层变化。
+
+\K{8．权限}\quad 授予或收回权限决定谁能对什么对象执行什么操作，属于安全性控制。
+
+\K{9．数据操纵}\quad 查询、插入、修改、删除针对数据内容。定义功能主要用于定义对象及结构。
+
+\K{10．复合标识}\quad 车次可跨日期重复，同一天也有许多车次。按每车次每天一次运营的假定，用车次与日期组成主键。
+
+\K{11．全外连接}\quad 双方未匹配的行都须保留。未住宿学生和空床的另一侧用空值补齐。
+
+\K{12．插入异常}\quad 有独立存在的新事实，却因缺少同表中无关事实的必填数据而无法录入。
+
+\K{13．笛卡尔积}\quad 三个集合各有两个元素，任取一个组成三元组，基数为 $2\times2\times2=8$。
+
+\K{14．视图}\quad 可以查询视图、由视图再建视图，某些视图还可更新。基本表并非定义在视图上的虚拟对象。
+
+\K{15．不一致}\quad 在多份冗余副本中只修改部分副本会产生矛盾。题目按冗余引起更新异常的常见语境选 D。
+
+\Q{二、填空题}{10 空}
+\K{1．系统区别}\quad 数据的整体结构化（及由此实现的共享与统一管理）。文件系统主要在单个文件内部组织记录。
+
+\K{2．键}\quad 预期填外键，也称外码。严格地说，只有当 $R.A$ 参照 $S.A$ 且满足相应的参照约束时才成立。单靠同名不能推出外键。由原题给定的 $R$ 的主键则一定能判断 $A$ 是主属性。
+
+\K{3．语言分类}\quad 数据定义语言、数据查询语言、数据操纵语言，和题给的数据控制语言。按四分法把查询与增删改分列。
+
+\K{4．结构与存储}\quad 关系（二维表）；文件。前者是逻辑结构，后者描述物理存储组织。
+
+\K{5．约束}\quad 实体完整性、参照完整性、用户定义的完整性。分别关注主键、引用是否合法以及具体业务条件。
+
+\Q{三、简答题}{每题 5 分}
+\K{1．使用数据库系统的好处}\quad 统一组织数据和描述联系，便于多个应用共享。减少不必要的冗余和副本不一致。借助模式映射提高独立性。由系统集中实施访问控制、完整性检查、事务调度、日志记录和恢复，减轻应用的重复工作。
+
+\K{2．视图优点}\quad 封装多表连接和计算，简化常用查询。为不同用户提供不同的逻辑表示。只暴露获准的数据列和行。底层结构调整后可修改视图定义以兼顾原有应用。普通视图不复制整份结果，查询复杂时仍要考虑执行代价。
+
+\K{3．设计流程}\quad 需求分析，调查用户、流程、数据和约束。概念设计，构造并整合局部 E-R 图。逻辑设计，转换关系模式并规范化。物理设计，根据访问需求确定存储、索引等。实施，创建对象、装入数据、调试和验证。运行维护，备份恢复、监测性能并适应新需求。
+
+\K{4．完整性与安全性}\quad 完整性检查数据值和数据库状态是否符合约束，如成绩不能超过规定上限。安全性检查主体是否有权执行指定动作，如只有获授权的教师才能改分。一次写入必须同时经得起两类检查。
+
+\Q{四、SQL 语句}{20 分}
+\K{1．新增可空列}\quad 对既有行可暂时保留空值。
+\begin{Code}
+ALTER TABLE Student ADD Email VARCHAR(30);
+\end{Code}
+\K{2．出生日期索引}\quad 未要求唯一，允许多人同日出生。
+\begin{Code}
+CREATE INDEX idx_student_birthday ON Student(Birthday);
+\end{Code}
+\K{3．两个条件均满足}
+\begin{Code}
+SELECT * FROM Student
+WHERE Sgender='男' AND Sdept='计算机科学与技术';
+\end{Code}
+\K{4．邮箱末尾}\quad 假定邮箱格式合法。下划线要求至少有一个用户名字符，百分号匹配其余字符，域名后不再跟通配符。
+\begin{Code}
+SELECT * FROM Student WHERE Email LIKE '_%@stumail.nwu.edu.cn';
+\end{Code}
+\K{5．年龄与生日}\quad 年龄最大的学生出生最早，年龄最小的出生最晚。聚合忽略未知日期。
+\begin{Code}
+SELECT MIN(Birthday) AS oldest, MAX(Birthday) AS youngest
+FROM Student;
+\end{Code}
+\K{6．逐系计数}\quad 用星号计行，即使个别其他列为空也能统计。
+\begin{Code}
+SELECT Sdept, COUNT(*) AS student_count
+FROM Student GROUP BY Sdept;
+\end{Code}
+\K{7．平均成绩视图}\quad 原题“试图”按“视图”理解。左连接使未选课者仍有一行，未有有效成绩时平均分为 NULL。先转小数可避免某些系统对整数平均值取整。
+\begin{Code}
+CREATE VIEW StuAvg AS
+SELECT s.Sno, AVG(CAST(x.Grade AS DECIMAL(12,4))) AS avg_grade
+FROM Student AS s LEFT JOIN SC AS x ON s.Sno=x.Sno
+GROUP BY s.Sno;
+\end{Code}
+
+\Q{五、数据库设计}{借阅关系，20 分}
+\K{1．E-R 图}\quad 为保留同一读者对同一本书的多次借阅，把借阅事件建成联系实体。每次借阅属于一名读者和一本书，记录借阅、还书日期，其中借阅日期参与标识。
+\begin{center}
+\begin{tikzpicture}
+\node[entity](u) at (0,1.5){单位};
+\node[rel](a) at (2,1.5){所属};
+\node[entity](r) at (4,1.5){读者};
+\node[rel](b) at (6,1.5){发起};
+\node[entity](l) at (8,1.5){借阅};
+\node[rel](c) at (10,1.5){涉及};
+\node[entity](k) at (12,1.5){图书};
+\draw (u)--node[num,above]{1}(a)--node[num,above]{n}(r)--node[num,above]{1}(b)--node[num,above]{n}(l)--node[num,above]{n}(c)--node[num,above]{1}(k);
+\node[att](d) at (6.8,.1){借阅日期};
+\node[att](t) at (9.2,.1){还书日期};
+\draw[tealnote] (d)--(l)--(t);
+\end{tikzpicture}
+\end{center}
+
+\K{2．候选码与范式}\quad 三属性组合（读者编号，图书号，借阅日期）由每天每本书最多借一次的条件保证唯一，不能任意删掉其中一列。读者编号决定姓名和单位编号，单位编号决定单位名称，图书号决定书名，三属性合起来决定还书日期。原表各列若均为原子值，属于 1NF；非主属性姓名、书名部分依赖组合码，故未达 2NF。
+
+\K{3．删除异常}\quad 某读者仅有一次借阅，在此大表中删除该借阅行，就同时丢失仍应保留的读者姓名及单位归属。若该单位也只有这一次出现，其名称也会丢失。
+
+\K{4．分解}\quad 单位（\underline{单位编号}，单位名称），读者（\underline{读者编号}，姓名，单位编号），图书（\underline{图书号}，书名），借阅（\underline{读者编号，图书号，借阅日期}，还书日期）。下划线为主码，读者的单位编号和借阅中的两个编号分别引用对应实体。三次连接的公共编号都能决定相应实体行，分解无损且保留上述依赖，各表均达 3NF。
+
+\newpage
+\Q{六、嵌入式 SQL 填空}{按原程序的五个空填写}
+\begin{Code}
+(1) EXEC SQL INCLUDE SQLCA
+(2) EXEC SQL DECLARE SX CURSOR FOR
+(3) EXEC SQL OPEN SX;
+(4) EXEC SQL FETCH SX INTO :HSno, :HSname, :HSsex, :HSage;
+(5) EXEC SQL UPDATE Student
+\end{Code}
+\K{1．通信区}\quad 声明或包含 SQLCA，以便检查最近的 SQL 执行状态。原题第一空后已有分号。
+\par\K{2．定义游标}\quad 后接 SELECT，按查询列定义结果集。若预处理器要求显式声明可更新游标，在查询条件之后、分号之前补 \texttt{FOR UPDATE OF Sage}。
+\par\K{3．打开}\quad 给系别主变量赋值后打开 SX，准备读取该系记录。
+\par\K{4．获取}\quad FETCH 按选择列顺序把当前一行送入四个主变量。应区分正常到达末行和真正错误，后者应按异常路径撤销事务并报告。
+\par\K{5．定位更新}\quad 与后文拼成 \texttt{UPDATE Student SET Sage = :NEWAGE WHERE CURRENT OF SX}，只修改当前行。
+
+\Hint{代码校注　这里另用含 Ssex、Sage 的学生表，和第四题的 Sgender、Birthday 不同。若要编译示例，C 的 Int 应为 int，字符串读入应限定长度，例如 \texttt{\%63s}。扫描原件中条件 \texttt{if(count++ == 0)} 后直接跟打印语句，会导致只打印第一行。若想显示每条记录，应删除该条件或仅让其控制表头。整理稿中有重复的连接文字，已按扫描原件校正。不同嵌入式 SQL 环境的连接、通信区写法应以相应预处理器为准。}
+\end{document}

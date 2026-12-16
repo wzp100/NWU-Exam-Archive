@@ -1,0 +1,165 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}基础物理（下）}
+\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usetikzlibrary{decorations.markings}
+\tikzset{flow/.style={postaction={decorate},decoration={markings,mark=at position .62 with {\arrow{Stealth}}}}}
+\newcommand{\varoiint}{\mathop{\vcenter{\hbox{\ooalign{\hfil$\scriptstyle\bigcirc$\hfil\cr$\displaystyle\iint$\cr}}}}\nolimits}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、选择题}{速查与解析}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&C&C&D&B&D&D&B&A&B&D\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．通量和电场}\quad $\varoiint_S\vec E\cdot\mathrm d\vec S=Q_{\text{内}}/\varepsilon_0$。面外电荷可改变局部场强，其净通量为零。均匀非零场穿过空球的总通量也为零。
+
+\K{2．电势与负电荷}\quad 按图中箭头从左下向右上，$M\to N$ 为逆场方向的位移，$U_N-U_M=-\int_M^N\vec E\cdot\mathrm d\vec l>0$。因 $q<0$，$W_N-W_M=q(U_N-U_M)<0$，电场力做正功。局部场强须由垂直于场线的面密度比较，不能只按图中两条线端点的水平间隔断言 A。原图箭头细，若反向则电势差和功的符号同时翻转。
+
+\K{3．梯度}\quad $\vec E=-\nabla U$，同一场强矢量给出同一电势梯度。电势零点任取，等势面上也可能有大小不同的法向场。
+
+\K{4．介质高斯定理}\quad $\vec D$ 的闭面通量等于所包围的自由电荷代数和，正负自由电荷可以抵消。
+
+\K{5．环路方向}\quad 取逆时针为正向时，纸面向外电流为正。$L_1$ 顺时针圈住 $2I$，$L_2$ 逆时针圈住入纸面的 $I$，$L_3,L_4$ 逆时针圈住二者。因此四个环量依次为 $(-2,-1,1,1)\mu_0I$。
+
+\K{6．矢量合成}\quad 中心距各导线 $\sqrt2 a$，每根产生的场大小 $B_0=\mu_0I/(2\pi\sqrt2a)$。由右手定则，水平分量相消，竖直分量均向下，$4B_0\cos45^\circ=\mu_0I/(\pi a)$。不能把四个场的大小直接相加。
+
+\K{7．旋转导体}\quad 从上方看逆时针，$\vec\omega$ 向上而 $\vec B$ 向下，$\vec v\times\vec B=-\omega r B\hat r$。平衡时 $\vec E=-\vec v\times\vec B$ 指向外，$U(r)-U(0)=-\omega Br^2/2<0$，盘心高。反转转速或场向任一个，电势差会反号。
+
+\K{8．位移电流}\quad $\vec J_d=\partial\vec D/\partial t$，它和传导电流一起进入安培—麦克斯韦方程。真空中没有与之对应的欧姆热。
+
+\K{9．白光衍射}\quad 零角方向不同波长都取主极大，中央近白色。相同级次的特征角随波长增大，紫光偏角小，红光偏角大，高级次彼此重叠。
+
+\K{10．马吕斯定律}\quad 自然光通过理想起偏片后剩 $I_0/2$，通过第二片后 $I=(I_0/2)\cos^2 30^\circ=3I_0/8$。
+
+\Q{二、填空题}{速查}
+\begin{center}\small\begin{tabularx}{\linewidth}{cX}\toprule
+1&$E_x=\dfrac{\lambda x}{2\pi\varepsilon_0(x^2+y^2)}$，$E_y=\dfrac{\lambda y}{2\pi\varepsilon_0(x^2+y^2)}$\\[6pt]
+2&$\ln 2:\ln 3$\\
+3&理想双线并绕且磁通完全耦合时为 0\\
+4&$\lambda/(2n_B)$（最小正厚度）\\
+5&$9.89\times10^{-20}\,\mathrm J$，约 0.618\,eV（按 400\,nm）\\\bottomrule
+\end{tabularx}\end{center}
+\K{1．无限长线电荷}　设 $\rho=\sqrt{x^2+y^2}>0$。以长度 $L$ 的同轴圆柱作高斯面，$2\pi\rho L E_\rho=\lambda L/\varepsilon_0$。乘方向余弦 $x/\rho,y/\rho$ 即得两个分量。$E_z=0$，若 $\lambda<0$，矢量指向轴线。
+
+\K{2．非均匀磁通}　长直电流在距导线 $x$ 处有 $B=\mu_0 I/(2\pi x)$。两环有相同高度 $h$，面法向取同向后，磁通大小之比为
+\[
+ \frac{|\Phi_1|}{|\Phi_2|}=
+ \frac{\int_1^2 \mathrm dx/x}{\int_2^6 \mathrm dx/x}=\frac{\ln2}{\ln3}\simeq0.631.
+\]
+核查时加起来是 $1$ 到 $6$ 的总积分 $\ln6$。不能按两块面积直接作比。
+
+\K{3．反向绕组}　远端焊在一起，电流沿一根去、另一根回。磁链相消，$L=L_1+L_2-2M$。完全相同且紧耦合时 $L_1=L_2=M$，所以为零。实际引线和间距引入漏感，只有近似为零。
+
+\K{4．反射加强}　空气到膜、膜到基底均由光疏到光密，两束反射光各有一次 $\pi$ 相变，反射相位差互相抵消。由 $2n_Bt=k\lambda$，最小正解在 $k=1$。
+
+\K{5．光电效应}　取 $c=3.00\times10^8\,\mathrm{m/s}$，
+\[
+ K_{\max}=\frac{hc}{\lambda}-W
+ =\frac{6.63\times10^{-34}\times3.00\times10^8}{400\times10^{-9}}
+ -2.49\times1.60\times10^{-19}=9.885\times10^{-20}\,\mathrm J .
+\]
+\Warn{照片首位发虚。若按 100\,nm 读，结果为 $1.5906\times10^{-18}\,\mathrm J$，波段也应为紫外。结合题干“紫光”采用 400\,nm。核对原图时不以手写演算为判据。}
+\Q{计算题 1　平行板中的金属板}{串联模型}
+\K{（1）电容}　设金属板不带净电荷、不接地且不碰任一极板。设两侧空气隙分别为 $x,d-t-x$，忽略边缘场。导体内部 $\vec E=0$，两个间隙的场强大小均为 $Q/(\varepsilon_0S)$。从高电势极板走向低电势极板，
+\[
+ U=\frac{Q}{\varepsilon_0 S}\big[x+(d-t-x)\big],\qquad
+ C=\frac QU=\boxed{\frac{\varepsilon_0S}{d-t}}.
+\]
+\K{（2）位置}　移动金属板只改变两个间隙各自厚度，不改变总厚度 $d-t$，故 $C$ 不变。代入两个空气电容的串联关系同样得到 $1/C=(d-t)/(\varepsilon_0 S)$。令 $t=0$ 还原为空气平板电容。
+\Q{计算题 2　空心圆柱导体}{安培环路定理}
+\K{对称性}　取 $I$ 为电流大小，磁场沿绕轴圆周，方向按右手定则。在半径 $d$ 的同轴环上，$2\pi d B=\mu_0 I_{\rm enc}$。电流密度 $J=I/[\pi(R^2-r^2)]$。
+
+\K{分段}　孔内未包围电流，导体内部包围电流为 $J\pi(d^2-r^2)$，导体外包围全部电流。因此
+\[
+ \boxed{B(d)=
+ \begin{cases}
+ 0,&0\le d<r,\\
+ \dfrac{\mu_0 I(d^2-r^2)}{2\pi d(R^2-r^2)},&r\le d\le R,\\[4pt]
+ \dfrac{\mu_0 I}{2\pi d},&d>R.
+ \end{cases}}
+\]
+\begin{center}\begin{tikzpicture}[x=1.8cm,y=2.2cm,>=Stealth,font=\small]
+\draw[->] (0,0)--(4.7,0) node[right]{$d$};
+\draw[->] (0,0)--(0,1.24)node[above]{$B$};
+\draw[dashed] (1,0)--(1,.88) (2,0)--(2,1)--(0,1)node[left]{$\dfrac{\mu_0 I}{2\pi R}$};
+\draw[ink,very thick](0,0)--(1,0) plot[domain=1:2,samples=48] (\x,{2*(\x*\x-1)/(3*\x)}) plot[domain=2:4.5,samples=55](\x,{2/\x});
+\node[below] at (1,0){$r$};\node[below] at (2,0){$R$};
+\node at (3.54,1.02){示意取 $R=2r$};
+\end{tikzpicture}\end{center}
+\Hint{在 $d=r$ 处第二段为零，在 $d=R$ 处与外场相接。$r\to0$ 时中段正比于 $d$，还原为均匀实心圆柱。}
+\Q{计算题 3　交流电流的感应}{先定回路方向}
+\K{（1）磁通}　选 $A\to B\to C\to D\to A$ 为正向，面积法向朝纸外。直线电流向上为正，导线右侧磁场向纸内。按准静态近似，对竖条 $l\,\mathrm dx$ 积分，
+\[
+ \Phi(t)=-\frac{\mu_0 l I_0}{2\pi}\sin(\omega t)\int_a^b\frac{\mathrm dx}x
+ =\boxed{-\frac{\mu_0 lI_0}{2\pi}\ln\frac ba\sin(\omega t)} .
+\]
+\K{（2）感应电动势}　由 $\mathcal E=-\mathrm d\Phi/\mathrm dt$，
+\[
+ \boxed{\mathcal E(t)=\frac{\mu_0 l I_0\omega}{2\pi}\ln\frac ba\cos(\omega t)} .
+\]
+初始时刻入纸面的磁通增强，正向感应电流产生出纸面的磁场，与楞次定律一致。若法向改朝里，两式同时变号。磁通的单位 Wb，电动势的单位 V。
+\Q{计算题 4　光栅衍射}{主极大与缺级}
+\K{（1）光栅常数}　设 $D=a+b$，其中 $b$ 是不透光宽度。由 $D\sin\phi_k=k\lambda$，
+\[
+ D=\frac{2(600\,\mathrm{nm})}{0.20}=\frac{3(600\,\mathrm{nm})}{0.30}=\boxed{6.00\,\mu\mathrm m}.
+\]
+\K{（2）缝宽}　第 4 级主极大被单缝暗纹消去，$a\sin\phi_4=m\lambda$，即 $4a/D=m$。最小正整数为 1，故 $a_{\min}=D/4=\boxed{1.50\,\mu\mathrm m}$，$b=4.50\,\mu\mathrm m$。这时第 2、3 级均不缺。
+
+\K{（3）屏上级次}　有限距离平面屏要求 $|\sin\phi|<1$，所以 $|k|<10$。从 $-9$ 到 $9$ 中去掉非零的 4 的倍数，
+\[
+ k=0,\ \pm1,\ \pm2,\ \pm3,\ \pm5,\ \pm6,\ \pm7,\ \pm9,
+ \qquad\boxed{15\text{ 条}}.
+\]
+零级不会因 $m=0$ 消失。$k=\pm10$ 仅对应掠射极限，不打到前方光屏上。
+\Q{证明题　同心圆弧电场线}{静电环量}
+\K{条件}　按静电场理解。若只给瞬变电场的几何形状，不能直接断言环量为零。取相同两条径向线及半径 $r_1,r_2$ 的两小段圆弧为闭合回路，张角 $\Delta\theta$。圆弧段沿相反方向走，径向段处处与场垂直、积分为零。因此
+\[
+ 0=\oint\vec E\cdot\mathrm d\vec l
+ =\int_\theta^{\theta+\Delta\theta}\!
+ [r_1 E_\theta(r_1,\varphi)-r_2 E_\theta(r_2,\varphi)]\,\mathrm d\varphi.
+\]
+\K{局部结论}　除以 $\Delta\theta$ 并令其趋于零，由连续性，$r_1E_\theta(r_1,\theta)=r_2E_\theta(r_2,\theta)$。据此，同一径向线上有
+\[
+ \boxed{E_1:E_2=r_2:r_1}.
+\]
+
+\Hint{严格地说，一般只能推出 $E_\theta=f(\theta)/r$。若要求不同方位的任意两点也有同一个比例常量，还需角向对称性，或区域内真空无电荷，此时 $\nabla\cdot\vec E=f'(\theta)/r^2=0$。若存在时变磁通，则原题的静电环量前提也需单独核实。}
+\end{document}

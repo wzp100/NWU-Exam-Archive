@@ -1,0 +1,182 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2020–2021学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单选题}{答案速查}
+\begin{center}
+\begin{tabular}{@{}ccccccccc@{}}\toprule
+题号&1&2&3&4&5&6&7&8\\\midrule
+答案&C&B&D&C&D&D&C&原题无唯一单选\\\bottomrule
+\end{tabular}
+\end{center}
+\keypt{1．离散周期}$7\pi N/3=2\pi k$，$7N=6k$。因 7 与 6 互素，最小正整数 $N=6$。
+\keypt{2．共轭反对称}先反转下标再共轭，若与原序列相反，则 $x(n)=-x^*(-n)$，特别地 $x(0)$ 为纯虚数或零。
+\keypt{3．收敛域}两个极点为 $0.5$ 和 $-1$，环形 ROC 对前者取右边、后者取左边，二者均未消去，故为双边。
+\keypt{4．低通极点}稳定且因果要求 $|a|<1$。实数 $a$ 下，$|H(\eu^{\iu\omega})|^{-2}=1+a^2-2a\cos\omega$。低频增益高于高频要求 $a>0$，合得 $0<a<1$。
+\keypt{5．基 2 蝶形}8 点共 3 级，每级有 4 个蝶形，按每个蝶形 1 次复乘计为 12 次，包括平凡旋转因子。
+\keypt{6．循环左移}$y(n)=x((n+1)\bmod4)$，依次读原下标 $1,2,3,0$，得 $\{4,0,3,1\}$。
+\keypt{7．频率映射}把 $z=\eu^{\iu\omega}$ 代入 $s=(2/T)(1-z^{-1})/(1+z^{-1})$，提取公因子 $\eu^{-\iu\omega/2}$ 得 $s=\iu(2/T)\tan(\omega/2)$。
+\keypt{8．题干的分类与否定词}对称且偶长度的 II 型在 $\omega=\pi$ 时相邻镜像项符号相反，必有 $H(\eu^{\iu\pi})=0$。反对称且奇长度的 III 型在 $0,\pi$ 均为零。I 型无强制端点零，IV 型只要求直流为零。因此若高通要求在 $\pi$ 处有非零增益，不能用 II、III 型。
+\Warn{若“第一类”特指对称冲激响应，只有 A 既对称又可做高通。B 在 $\pi$ 为零，C、D 又非对称型，所以问“不能满足”时 B、C、D 均可。若只在对称的 A、B 中比较，才可选 B。若单问四型中不能做高通的，则是 B、C。}
+\Q{二、1　因果性}{三种判据}
+\keypt{定义}在任意 $n_0$ 前及当时完全相同的两组输入，若在 $n_0$ 处输出也必相同，则系统因果。即 $y(n)$ 只依赖现在与过去的输入。
+\keypt{冲激响应与收敛域}对零状态 LTI 系统，$y(n)=\sum_k h(k)x(n-k)$，故因果当且仅当 $h(k)=0$（$k<0$）。有理系统函数约去公因子后，ROC 须是最外极点之外并包含无穷远点，排除正次 $z$ 项引入超前。
+\newpage
+\Q{二、2　两类卷积}{补零与折叠}
+线性卷积按区间外补零相乘累加，长度至多 $L+M-1$。$N$ 点圆周卷积按模 $N$ 取下标，等于把线性卷积每隔 $N$ 点折叠相加。将始于 0 的两序列补零到 $N\ge L+M-1$，结果无时域混叠，前 $L+M-1$ 点就是线性卷积。
+\Q{二、3　DFT 谱分析}{采样、截断和频率网格}
+采样率不足会使谱副本重叠，应先抗混叠滤波并选合适的采样率。有限时长截断造成谱泄漏，宜延长观测并按主瓣和旁瓣要求选窗。仅看离散频点会有栅栏效应，补零可细化频率网格，却不能提高由有效观测时长决定的真实分辨率。
+\Q{二、4　模拟域到数字域}{两种转换}
+\keypt{脉冲响应不变法}对因果模拟滤波器，若 $H_a(s)=\sum_i A_i/(s-p_i)$，取 $h(n)=T h_a(nT)$，则
+\[
+ H(z)=T\sum_i\frac{A_i}{1-\eu^{p_iT}z^{-1}} .
+\]
+模拟左半平面极点映入单位圆，保留采样时刻的冲激响应形状，主频带频率线性对应 $\omega=\Omega T$。模拟谱以 $2\pi/T$ 为间隔重复叠加，故高频不充分衰减时会混叠，适于带限近似较好的低通或带通。若定义不乘 $T$，仅改变增益。
+\keypt{双线性变换法}双线性变换 $s=(2/T)(1-z^{-1})/(1+z^{-1})$ 保持稳定性，在主值频带内一一映射，无频率混叠，适用低通、高通等多种滤波器。代价是 $\Omega=(2/T)\tan(\omega/2)$ 非线性，须在指定边缘预畸变，且一般不保持采样冲激响应。
+\Q{二、5　窗函数法}{逼近理想滤波器}
+由通、阻带边缘选理想截止频率，由阻带衰减和容许波纹选窗型，再按主瓣宽度和过渡带估计长度 $N$。选合适的对称性和奇偶长度，把理想冲激响应平移 $(N-1)/2$ 后乘窗，$h(n)=h_d(n-(N-1)/2)w(n)$。计算频率响应，检查边缘及峰值波纹，不满足则调整长度、窗或截止频率。
+\Q{三、1　双边序列}{收敛域决定取向}
+令 $q=z^{-1}$，分解为
+\[
+ X(z)=\frac{-3q}{2(1-\tfrac12q)(1-2q)}
+     =\frac1{1-\tfrac12q}-\frac1{1-2q}.
+\]
+对 $1/(1-pq)$，当 $|z|>|p|$ 时展开为右边序列 $p^nu(n)$，当 $|z|<|p|$ 时展开为左边序列 $-p^nu(-n-1)$。
+在 $\tfrac12<|z|<2$ 内，首项取右边，第二项取左边并保留外侧负号，故
+\[
+ \boxed{x(n)=2^{-n}u(n)+2^nu(-n-1)=2^{-|n|}} .
+\]
+核验 $x(0)=1$ 且 $X(1)=\sum_n2^{-|n|}=3$，与原有理式相符。
+\newpage
+\Q{三、2　信号流图}{反馈为负，前馈为正}
+以延时链顶端为 $w(n)$。读图有
+\[
+ w(n)=x(n)-0.5w(n-1)-0.8w(n-2),\qquad y(n)=2w(n)+w(n-1).
+\]
+消去 $W$，得
+\[
+ H(z)=\boxed{\frac{2+z^{-1}}{1+0.5z^{-1}+0.8z^{-2}}},\qquad
+ y(n)+0.5y(n-1)+0.8y(n-2)=2x(n)+x(n-1).
+\]
+零初态冲激输入时，$w$ 的前 3 项是 $1,-0.5,-0.55$，故 $y$ 的前 3 项是 $2,0,-1.6$，与差分式吻合。
+\Q{四、1　零状态响应与循环卷积}{多项式相乘，再按模 4 折叠}
+\keypt{（1）线性卷积}令 $q=z^{-1}$，则
+\[
+\begin{aligned}
+ Y(z)&=(1+q+q^2+2q^3)(1+3q+3q^2+q^3)\\
+ &=1+4q+7q^2+9q^3+10q^4+7q^5+2q^6 .
+\end{aligned}
+\]
+故从 $n=0$ 起有 $y(n)=\boxed{\{1,4,7,9,10,7,2\}}$。
+\keypt{（2）4 点循环卷积}以 $q^4=1$ 合并同余项得 $\{1+10,4+7,7+2,9\}=\boxed{\{11,11,9,9\}}$。循环卷积首项用圆周反折直接计算为 $1+1+3+6=11$。两种卷积的总和都是 $5\times8=40$。
+\Q{四、2　因果稳定系统}{部分分式与原点重零}
+\keypt{（1）系统函数}从零初态差分式得
+\[
+ H(z)=\frac1{6+5z^{-1}+z^{-2}}=\frac{z^2}{6(z+1/2)(z+1/3)}.
+\]
+因果 ROC 为 $|z|>1/2$。两个极点 $-1/2,-1/3$ 均在单位圆内，原点为二重零点。
+\begin{center}
+\begin{tikzpicture}[scale=2,font=\small]
+\draw[axis](-2.45,0)--(2.3,0)node[below]{$\Re z$};
+\draw[axis](0,-1.2)--(0,1.26)node[right]{$\Im z$};
+\draw[densely dashed,ink](0,0)circle(1) node[below right,xshift=1.7mm,yshift=-2cm]{$|z|=1$};
+\node[key,inner sep=0pt]at(-0.5,0){$\boldsymbol{\times}$};\node[above left]at(-0.5,0){$-1/2$};
+\node[key,inner sep=0pt]at(-0.3333333333333333,0){$\boldsymbol{\times}$};\node[below left]at(-0.3333333333333333,0){$-1/3$};
+\node[draw=tealnote,fill=white,thick,circle,inner sep=2.25pt]at(0,0){};\node[below right]at(0,0){$0\ (2)$};
+\node[anchor=west]at(1.2,1){$\times$ 极点};
+\node[anchor=west]at(1.2,.68){$\circ$ 零点};
+
+\end{tikzpicture}
+\end{center}
+\keypt{（2）逆变换}拆分为
+\[
+ H(z)=\frac{1/2}{1+\tfrac12 z^{-1}}-\frac{1/3}{1+\tfrac13 z^{-1}}
+ \ \Longrightarrow\
+ h(n)=\boxed{\left[\tfrac12(-\tfrac12)^n-\tfrac13(-\tfrac13)^n\right]u(n)}.
+\]
+代入 $n=0,1$ 得 $h(0)=1/6,\ h(1)=-5/36$，满足 $6h(0)=1$ 及 $6h(1)=-5h(0)$。
+\newpage
+\Q{四、3　脉冲响应不变法}{采样间隔 $T=2$ 与直接 II 型}
+\keypt{（1）模拟冲激响应}
+\[
+ H_a(s)=\frac1{2(s+1/2)(s+1)}
+   =\frac1{s+1/2}-\frac1{s+1},\qquad
+ h_a(t)=(\eu^{-t/2}-\eu^{-t})u(t).
+\]
+按 $h(n)=T h_a(nT)$，得 $h(n)=2(\eu^{-n}-\eu^{-2n})u(n)$。记 $a=\eu^{-1},b=\eu^{-2}$，于是
+\[
+\begin{aligned}
+ H(z)&=\frac2{1-az^{-1}}-\frac2{1-bz^{-1}}\\
+ &=\boxed{\frac{2(a-b)z^{-1}}{1-(a+b)z^{-1}+abz^{-2}}}
+ \approx\frac{0.465088z^{-1}}{1-0.503215z^{-1}+0.049787z^{-2}} .
+\end{aligned}
+\]
+若教材采用 $h(n)=h_a(nT)$，分子及下图输出支路系数均除以 2，分母不变。两种约定都满足 $h(0)=0$，ROC 均为 $|z|>\eu^{-1}$。
+\keypt{（2）直接 II 型}共用两级延时。令 $w$ 为延时链输入，写作
+\[
+ w(n)=x(n)+(a+b)w(n-1)-ab\,w(n-2),\qquad y(n)=2(a-b)w(n-1).
+\]
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[sum](p)at(-3.2,0){$+$};\node[sum](t)at(3.2,0){$+$};
+\draw[axis](-4.5,0)node[left]{$x(n)$}--(p);
+\node[dot,label=above:{$w(n)$}](w0)at(0,0){};
+\draw[axis](p)--(w0);
+\foreach \r/\s in {0/1,1/2}{
+ \node[dot](w\s)at(0,{-1.45*\s}){};
+ \node[box](m\s)at(0,{-1.45*\r-.725}){$z^{-1}$};
+ \draw[axis](w\r)--(m\s);\draw[axis](m\s)--(w\s);
+}
+\draw[axis](w1)--node[above]{$a+b$}(-2.5,-1.45)--(p);
+\draw[axis](w2)--node[above]{$-ab$}(-3.7,-2.9)--(p);
+
+\draw[axis](w1)--node[above]{$2(a-b)$}(2.6,-1.45)--(t);
+
+\draw[axis](t)--++(1.3,0)node[right]{$y(n)$};
+\end{tikzpicture}
+\end{center}
+\Hint{从左到右检查反馈符号。单位冲激输入时 $w(0)=1,w(1)=a+b$，故 $y(1)=2(a-b)$，$y(2)=2(a^2-b^2)$，与直接采样结果一致。}
+\end{document}

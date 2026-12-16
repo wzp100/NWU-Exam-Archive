@@ -1,0 +1,160 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}复变函数与数学物理方程}
+\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、选择题}{速查\quad 1．D\quad 2．D\quad 3．B\quad 4．A}
+\MAns{1}{解析与奇点}
+$\sin z$ 和多项式均为整函数，后者在任一圆周的积分为零。
+$\partial_{\bar z}(z\ME^{\bar z})=z\ME^{\bar z}$，故在任何开域内都不能恒满足柯西-黎曼方程，单独在 $0$ 点则满足。D 在 $z=\pm i$ 有极点，故选 D。
+\MAns{2}{可去奇点与收敛半径}
+$\sin z/z=1-z^2/3!+\cdots$ 可在 $0$ 点补值为 $1$。补值后 $4(\sin z/z)^2$ 是整函数，其在 $1$ 处的泰勒级数半径为无穷大。
+\MAns{3}{极点的阶}
+$(z-1)f(z)=1/(z-3)$ 在 $1$ 处解析，值为 $-1/2\ne0$，即一阶极点。
+\MAns{4}{留数定义}
+第 2 题的展开中没有负次项，特别是 $z^{-1}$ 系数为零。
+\Q{二、填空题}{速查与推导}
+\begin{center}\begin{tabular}{cl}\toprule
+题号 & 填入内容\\\midrule
+1 & $\dfrac{k!}{2\pi i}\displaystyle\oint_{|\zeta|=r}\dfrac{f(\zeta)}{\zeta^{k+1}}\MD\zeta\quad(0<r<1,\text{逆时针})$\\[7pt]
+2 & $(3-2i)z+iC,\quad C\in\MR$\\
+3 & $(n\pi/\ell)^2,\quad\sin(n\pi x/\ell),\quad n\ge1$\\
+4 & $-1$\\\bottomrule
+\end{tabular}\end{center}
+\MAns{1}{柯西导数公式}
+选任意 $0<r<1$，闭圆盘完全位于解析域内。在柯西积分公式中对中心变量求 $k$ 阶导数，再令中心为 $0$，即得表中积分。取 $f(z)=z^k$ 可验得 $k!$。
+\MAns{2}{调和共轭}
+设 $f=u+iv$，有 $v_y=u_x=3$、$v_x=-u_y=-2$，故 $v=3y-2x+C$。展开 $(3-2i)(x+iy)$ 的实部正是 $3x+2y$。
+\MAns{3}{两端固定}
+将方程乘 $\overline X$ 后积分并用端点条件，得
+$\lambda\int_0^\ell|X|^2=\int_0^\ell|X'|^2>0$。
+非零解必为 $A\sin(\sqrt\lambda x)$，右端条件给出 $\sqrt\lambda\,\ell=n\pi$，$n=1,2,\ldots$。非零常数倍等价。
+\MAns{4}{无穷远处的符号}
+在 $|z|>1$，$1/(z-1)=z^{-1}+z^{-2}+\cdots$，$\ME^z$ 没有负次幂。
+无穷远留数为 $z^{-1}$ 系数的相反数，等于 $-1$，与有限极点 $1$ 的留数之和为零。
+\newpage
+\Q{三、计算题}{每题 10 分}
+\MAns{1}{指数展开与移项}
+对一切 $z\ne0$，
+\[
+ (z+1)\ME^{1/z}=(z+1)\sum_{k=0}^{\infty}\frac{z^{-k}}{k!}
+ =\boxed{z+2+\sum_{n=1}^{\infty}\frac{n+2}{(n+1)!}\,z^{-n}}.
+\]
+对 $z^{-n}$，两项贡献分别为 $1/(n+1)!$ 和 $1/n!$。
+代入前两项检查，得 $3/(2z)+2/(3z^2)$。
+指数幂级数对有限 $1/z$ 绝对收敛，故任意 $R>0$ 均可，最大环域是 $0<|z|<+\infty$。
+\MAns{2}{零点阶数}
+\[
+ \frac{z(1-\cos z)}{z-\sin z}
+ =\frac{z^3/2+O(z^5)}{z^3/6+O(z^5)}\longrightarrow\boxed{3}.
+\]
+分子分母三阶导数在原点的值分别为 $3,1$，也给出相同比值。
+\MAns{3}{幂级数唯一性}
+在原点附近两边乘 $1-z-z^2$，
+\[
+ 1=c_0+(c_1-c_0)z+\sum_{n=2}^{\infty}(c_n-c_{n-1}-c_{n-2})z^n.
+\]
+比较系数有 $c_0=c_1=1$ 且 $c_n=c_{n-1}+c_{n-2}$（$n>1$）。检验 $1+z+2z^2+3z^3$ 乘回后为 $1+O(z^4)$。
+\MAns{4}{正切换元}
+置 $t=\tan\theta$，则 $\sin^2\theta=t^2/(1+t^2)$，
+$\MD\theta=\MD t/(1+t^2)$。故
+\[
+ I=\int_0^\infty\frac{\MD t}{4+6t^2}
+   =\frac1{2\sqrt6}\left[\arctan\left(\sqrt{3/2}\,t\right)\right]_0^\infty
+   =\boxed{\frac{\pi}{4\sqrt6}}.
+\]
+校验 $\pi/12<I<\pi/8$，与原分母介于 $4$ 和 $6$ 相符。
+\MAns{5}{固定端的单模振动}
+原题未指定波速，用 $a>0$ 表示。对 $u_{tt}=a^2u_{xx}$，长 $2\pi$ 的固定弦取空间模态 $\sin(nx/2)$。
+正交性和初位移表明只有 $n=6$ 的模态系数为 $c$。时间因子满足 $T''+9a^2T=0$，$T(0)=c,\ T'(0)=0$。故
+\[
+ \boxed{u(x,t)=c\sin(3x)\cos(3at)} .
+\]
+两端的正弦因子均为零，求导得 $u_{tt}=-9a^2u=a^2u_{xx}$，初值亦相符。
+\newpage
+\Q{三、计算题（续）}{第 6 题}
+\MAns{6（1）}{达朗贝尔公式，6 分}
+令 $\varphi(s)=\cos(3s)\,\mathbf1_{[0,2\pi]}(s)$，初速度 $\psi\equiv0$。
+比较 $u_{tt}=a^2u_{xx}$ 得波速 $a=3$。以初时刻为基准，
+\[
+ u(x,t)=\frac{\varphi(x-3t)+\varphi(x+3t)}2+
+ \frac16\int_{x-3t}^{x+3t}\psi(s)\MD s.
+\]
+本题积分项为零，故两列波分别以速度 $3$ 向右、向左传播，
+\[
+ \boxed{u(x,t)=
+ \tfrac12\cos(3x-9t)\,\mathbf1_{[0,2\pi]}(x-3t)+
+ \tfrac12\cos(3x+9t)\,\mathbf1_{[0,2\pi]}(x+3t)} .
+\]
+在各光滑区域对 $x,t$ 求两次偏导可验方程。$t=0$ 时两项相加得到初始位移，时间导数相消。
+\Hint{原位移在 $0$ 和 $2\pi$ 处跳跃。穿过从这些点出发的特征线时，按分片或分布解理解。初位移、初速度在跳点处按弱迹理解，不存在跨越这些线的全局经典解。}
+\MAns{6（2）}{决定区域与影响区域，4 分}
+过 $(x,t)$ 的两条反向特征线在初始轴上的交点是 $x-3t$ 和 $x+3t$。
+区间 $[1,2]$ 能完全决定该点的解，当且仅当整个依赖区间落在 $[1,2]$ 内。
+所以决定区域是
+\[
+ \boxed{0\le t\le\tfrac16,\qquad 1+3t\le x\le2-3t}.
+\]
+若只要求依赖区间与 $[1,2]$ 有交，则一般初值的影响区域是
+\[
+ \boxed{t\ge0,\qquad 1-3t\le x\le2+3t}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.15cm,y=6cm,>=Stealth,font=\small]
+ \fill[tealnote!9] (1,0)--(2,0)--(3.2,.4)--(-.2,.4)--cycle;
+ \fill[ink!20] (1,0)--(2,0)--(1.5,{1/6})--cycle;
+ \draw[->] (-.5,0)--(3.8,0)node[right]{$x$};
+ \draw[->] (0,-.04)--(0,.49)node[left]{$t$};
+ \draw[tealnote,thick,dashed,->] (1,0)--(-.26,.42);
+ \draw[tealnote,thick,dashed,->] (2,0)--(3.26,.42);
+ \draw[ink,thick] (1,0)--(1.5,{1/6})--(2,0)--cycle;
+ \node[below] at (1,0){$1$};\node[below] at (2,0){$2$};
+ \node at (1.5,.053){决定};
+ \node[above] at(1.5,{1/6}){$(3/2,1/6)$};
+ \node[tealnote] at (1.5,.34){影响区域向上延伸};
+\end{tikzpicture}
+\end{center}
+\Hint{若固定初速度为零，只改变初位移，达朗贝尔公式仅用到两个端点。实际可能受影响的点满足 $x-3t\in[1,2]$ 或 $x+3t\in[1,2]$，是上述外侧区域内两条带的并。}
+\end{document}

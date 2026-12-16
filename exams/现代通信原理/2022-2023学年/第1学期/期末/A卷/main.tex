@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}现代通信原理}
+\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small 西北大学本科考试\qquad 闭卷\qquad 印数手写似 85\hfill 总分\gap}
+\Q{一、选择题}{每题 2 分，共 10 分}
+\begin{enumerate}[itemsep=5pt]
+\item 具有检测误码能力的传输码型是\pick。
+\four{AMI 码}{HDB3 码}{CMI 码}{以上都是}
+\item 在数字通信中，眼图是用实验方法观察\pick 对系统性能的影响。
+\four{码间干扰}{噪声}{码间干扰和噪声}{不定}
+\item 衡量数字通信系统的重要指标中，\pick 表征的是系统传输的有效性。
+\four{传码率}{传信率}{频带利用率}{以上都是}
+\item 一般来说数字通信系统要实现多种同步功能才能实现正确的数据通信任务，\pick 是所有数字通信系统可靠传输必不可少的条件。
+\four{群同步}{位同步}{载波同步}{网同步}
+\item 自相关函数是表述平稳随机过程特性的一个很重要的函数，它与平稳随机过程的谱特性有着内在的联系，$R(0)$ 表示的是平稳随机过程的\pick。
+\four{平均功率}{直流功率}{交流功率}{功率谱密度}
+\end{enumerate}
+\Q{二、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}[itemsep=10pt]
+\item 按消息传递的方向和时间关系，通信方式可分为单工、半双工和全双工通信，其中电话网络采用的方式是\gap，广播采用的方式是\gap。
+\item 码元速率相同时，二进制的信息速率是八进制的\gap 倍。传信率相同时，二进制是八进制的传码率\gap 倍。
+\item 信号在恒参信道中传输产生失真，对信号传输的主要影响是\gap 和\gap。
+\item HDB3 码和 AMI 相比，优势是\gap[6cm]。
+\item 抽样的目的是\gap[3cm]，实际常采用的抽样方式是\gap[4cm]。
+\item 平稳高斯白噪声经过接收端的带通滤波器后信号的形式是\gap[4.3cm]。
+\end{enumerate}
+\newpage
+\Q{三、简答计算题}{每小题 10 分，共 40 分}
+\begin{enumerate}
+\item 连续变量的信道容量如何计算？其中信道容量与信道带宽的关系是什么？
+\Space{11mm}
+\item 在单极性归零和单极性不归零信号中，是否含直流分量、同步信号？信号带宽如何计算？
+\Space{11mm}
+\item 什么是码间串扰？它是怎样产生的？如何解决码间串扰问题？
+\Space{11mm}
+\item 2PSK 和 2DPSK 的调制有什么区别？实际应用中普遍采用哪种调制方式？为什么？
+\Space{11mm}
+\end{enumerate}
+\Q{四、综合题}{每小题 15 分，共 30 分}
+\begin{enumerate}
+\item 设某 2ASK 系统的码数率为 $1\times10^6\,\mathrm B$，载波信号为 $A\cos(4\pi\times10^6t)$，发送的二进制信息为 $0100110$，信道加性高斯白噪声的单边功率谱密度 $n_0=2\times10^{-18}$，接收端解调器输入信号的峰值振幅 $a=20\,\mu\mathrm V$，试求
+\begin{enumerate}[label=（\arabic*）]
+\item 2ASK 信号的第一零点带宽。
+\item 设计发送端的调制电路及接收端的相干解调电路，并画出调制电路各点时间波形。
+\item 系统的误码率。
+\end{enumerate}
+\Space{16mm}
+\item 对最高频率均为 $4\,\mathrm{kHz}$ 模拟话音信号进行 PCM 传输。采用 13 折线 A 律编码，设最小量化间隔为 1 个单位，设传输信号的波形为矩形脉冲，其宽度为 $\tau$，且占空比为 1。
+\begin{enumerate}[label=（\arabic*）]
+\item 若某抽样脉冲值为 $+635$ 单位，试求此时编码器输出码组，并计算量化误差。
+\item 写出对应该 7 位码（不包括极性码）的均匀量化 11 位码（采用自然二进制码）。
+\item 求传输此 PCM 信号的系统传输速率。
+\end{enumerate}
+\end{enumerate}
+\Warn{四、1 原卷写“码数率”，按码元速率理解。$n_0$ 原卷未印单位。}
+\end{document}

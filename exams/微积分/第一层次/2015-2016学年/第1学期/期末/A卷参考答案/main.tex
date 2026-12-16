@@ -1,0 +1,113 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2015–2016学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{1&2&3&4&5}{A&B&A&C&D\\\midrule6&7&8&9&10\\\midrule
+$1/6$&$\frac{\cos t-\sin t}{\cos t+\sin t}$&$1/3$（见下）&$(0,1/4)$&$\sqrt2/4$}
+\Q{一、单项选择题}{}
+\MAns{1}{幂指型极限} 取对数得 $x[\ln(1+a/x)-\ln(1-a/x)]\to2a$，故 $2a=\ln9$，解得 $a=\ln3$，代回 $\ME^{2\ln3}=9$。
+\MAns{2}{左右极限} 当 $x\to0^-$ 时 $2^{1/x}\to0$，左极限为 $-1$；当 $x\to0^+$ 时 $2^{1/x}\to+\infty$，右极限为 $1$，故为跳跃间断点。
+\MAns{3}{数学归纳法} $n=1$ 时 $f'=f^2$。若 $f^{(n)}=n!f^{n+1}$，则
+\[
+ f^{(n+1)}=n!(n+1)f^nf'=(n+1)!f^{n+2}.
+\]
+故选 A。直接求得 $f'''=6f^4$，能区分高阶表达式。
+\MAns{4}{凹凸与单调} 一阶导数为负故单减，二阶导数为正故曲线向上弯，按题中术语为上凹。
+\MAns{5}{不定积分的常数} 不定积分表示一族原函数，A、C 少了任意常数。求导时常数消失，B 多了 $C$。若 $F'=f$，则 $\MD(F+C)=f(x)\MD x$，D 正确。
+\Q{二、填空题}{}
+\MAns{6}{正弦差的阶} 原式为 $(x-\sin x)\cos x/(x\sin^2x)$。因 $x-\sin x\sim x^3/6,\ \sin x\sim x$，极限为 $1/6$。
+\MAns{7}{参数曲线} $x'=\ME^t(\sin t+\cos t),\ y'=\ME^t(\cos t-\sin t)$，故 $x'\ne0$ 时相除得表中结果。在 $t=0$ 时斜率为 $1$，$x'=0$ 时为竖直切线。
+\MAns{8}{导数与退化情形} 由可微性 $f(x_0+k\Delta x)-f(x_0)=k f'(x_0)\Delta x+o(\Delta x)$，得 $(k-1/3)f'(x_0)=0$。
+\Hint{若 $f'(x_0)\ne0$，或要求对一切可微函数均成立，则 $k=1/3$。原题未排除 $f'(x_0)=0$，此时任意实数 $k$ 都适用，例如常值函数。}
+\MAns{9}{变限积分} $F'(x)=2-1/\sqrt x$，在 $0<x<1/4$ 为负，在 $x>1/4$ 为正。递减区间也可包含右端点 $1/4$。直接积分得 $F(x)=2x-2\sqrt x$，与判号一致。
+\newpage
+\MAns{10}{曲率公式} $f'(1)=1,\ f''(1)=-1$，所以 $\kappa=|f''(1)|/[1+f'(1)^2]^{3/2}=1/(2\sqrt2)$。
+\Q{三、计算与证明题}{}
+\MAns{11}{比较消失阶} 在实数定义域内令 $g(t)=\ln(1+t^3)/t$，以 $g(0)=0$ 连续延拓。除 $t=0$ 外，$g(t)>0$。因分子趋于零且极限非零，分母也应趋于零，所以 $\int_b^0g(t)\MD t=0$，只能 $b=0$。再用展开
+\[
+ \int_0^x g(t)\MD t=\frac{x^3}3+O(x^6),\qquad
+ ax-\sin x=(a-1)x+\frac{x^3}6+O(x^5).
+\]
+有限非零极限要求 $\boxed{a=1,\ b=0,\ c=1/2}$。用洛必达法则核查，$x(1-\cos x)/\ln(1+x^3)\to1/2$。
+\MAns{12}{根式换元与配方} (1) 令 $t=\sqrt[3]{x+1}$，则 $\MD x=3t^2\MD t$。原式为
+\[
+ 3\int\left(t-1+\frac1{1+t}\right)\MD t
+ =\boxed{\frac32 t^2-3t+3\ln|1+t|+C},\qquad t=\sqrt[3]{x+1}.
+\]
+在 $x=-2$ 处分开取常数。$t=0$ 时原函数增量为 $t^3+O(t^4)$，而 $x+1=t^3$，故 $x=-1$ 处导数仍为 $1$。
+\par (2) 写成 $x+5=(x-3)+8$，$x^2-6x+13=(x-3)^2+4$。于是
+\[
+ I_2=\boxed{\tfrac12\ln(x^2-6x+13)+4\arctan\frac{x-3}2+C}.
+\]
+两项求导后有公共分母 $(x-3)^2+4$，分子分别为 $x-3$ 和 $8$。
+\MAns{13}{隐函数切线} 代入已知点满足原式。求导得 $y+(x+\ME^y)y'=0$，故 $y'(0)=-1/\ME$，切线为 $\boxed{x+\ME(y-1)=0}$。其法向量 $(1,\ME)$ 正是左端在该点的梯度。
+\MAns{14}{奇偶性与三角换元} 含 $x$ 的奇函数项积分为零。对余项令 $x=2\sin t$，
+\[
+ I=-4\int_0^2(4-x^2)^{3/2}\MD x
+ =-64\int_0^{\pi/2}\cos^4t\MD t=-64\cdot\frac{3\pi}{16}=\boxed{-12\pi}.
+\]
+末步可用 $8\cos^4t=3+4\cos2t+\cos4t$ 验证。原被积函数非正，符号相符。
+\MAns{15}{零点定理与罗尔定理} 令 $g(x)=f(x)-x$，则 $g$ 连续且 $g(0)>0,\ g(1)<0$，故开区间内至少有一个零点。若有两个不同零点，罗尔定理给出中间一点 $\xi$ 满足 $g'(\xi)=0$，即 $f'(\xi)=1$，与假设矛盾。
+\MAns{16}{面积约束与最小体积} (1) $x>0$ 时 $(f/x)'=3a/2$，故 $f(x)=3ax^2/2+Cx$，原方程在 $0$ 处给出 $f(0)=0$。由非负性，
+$\int_0^1 f(x)\MD x=(a+C)/2=2$，得
+\[
+ \boxed{f(x)=x(4-a+3ax/2)}.
+\]
+括号内为一次式，两个端点都非负即 $4-a\ge0,\ 4+a/2\ge0$，故 $-8\le a\le4$。
+\par (2) 圆盘法给出
+\[
+ \frac{V}{\pi}=\int_0^1x^2(4-a+3ax/2)^2\MD x
+ =\frac{a^2}{30}+\frac a3+\frac{16}3
+ =\frac{(a+5)^2}{30}+\frac92 .
+\]
+故 $\boxed{a=-5}$ 时体积最小，$V_{\min}=9\pi/2$。此时 $f=x(9-15x/2)\ge0$，积分为 $2$，确实可取。
+\end{document}

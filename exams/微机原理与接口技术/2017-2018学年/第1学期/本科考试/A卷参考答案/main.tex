@@ -1,0 +1,243 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微机原理与接口技术}
+\fancyhead[R]{\footnotesize 2017–2018学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\gapline}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\opt}[4]{\par\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}llll@{}}A．#1&B．#2&C．#3&D．#4\end{tabular*}\par}
+\newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
+\newcommand{\mx}[1]{\texttt{#1}}
+\newcommand{\CtrlWord}{%
+\begin{tikzpicture}[wire,x=1.55cm,y=.68cm,font=\footnotesize]
+ \foreach\k in {0,...,7}{
+  \pgfmathtruncatemacro{\j}{7-\k}
+  \draw(\k,0)rectangle(\k+1,1);
+  \node at(\k+.5,1.51){$D_{\j}$};}
+ \node at(.5,.5){1};
+ \foreach\x/\a/\b in{.5/{特征位}/{(1)},3.5/{A 口}/{I/O},4.5/{上 C 口}/{I/O},5.5/{B 组工}/{作方式},6.5/{B 口}/{I/O},7.5/{下 C 口}/{I/O}}{
+  \node at(\x,-.51){\a};\node at(\x,-1.26){\b};}
+ \draw[decorate,decoration={brace,mirror,amplitude=5pt}](1.08,-.23)--(2.92,-.23);
+ \node at(2,-1.17){A 组工作方式};
+ \node[align=left] at(8.85,.52){0 为输出\\1 为输入};
+\end{tikzpicture}\par{\small 8255A 控制字格式}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\begingroup\small
+\Q{一、填空题速查}{}
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{cl}\toprule
+题号&各空\\\midrule
+1&运算器、控制器、存储器\\
+2&预取指令、执行、写回\\
+3&22234H\\
+4&$2^{20}$、$2^{32}$\\
+5&程序控制、中断、DMA\\
+6&INTR、NMI，前者受 IF 屏蔽，后者不受 IF 屏蔽\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item \K{五大部件}　运算器负责算术逻辑处理，控制器协调取指与执行，存储器保存程序和数据。输入、输出设备负责与外界交换信息。
+\item \K{流水线}　预取后依次为两级译码 D1、D2，再执行运算、写回结果。不同指令可同时处在不同阶段。
+\item \K{实模式}　段值左移四位后加偏移，$21000\mathrm H+1234\mathrm H=22234\mathrm H$，减回偏移得 21000H。
+\item \K{物理地址}　20 位、32 位字节地址分别覆盖 1 MiB 和 4 GiB，末地址分别为 FFFFFH、FFFFFFFFH。
+\item \K{控制方式}　程序控制含无条件和查询，中断由设备提出服务请求，DMA 由控制器直接组织数据搬运。加上 I/O 处理机即原题四类。
+\item \K{外部中断}　INTR 为可屏蔽请求，通常由外部中断控制器给出类型号。NMI 不受 IF 控制，类型号固定为 2，常用于紧急事件。
+\end{enumerate}
+\Q{二、程序填空速查}{}
+\begin{center}
+\begin{tabular}{cl}\toprule
+1&0C0H、JZ、1、EXIT、0\\
+2&AL=A0H，CF=0，ZF=0，SF=1，AF 未定义\\
+3&AX 为原 AL 的无符号值乘 10\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．掩码与跳转}\quad 掩码 $1100\,0000_2$ 只保留最高两位。TEST 为零说明两位全零，应跳至 KKK 写入 0。否则 AL 置 1 并跳过 KKK。3FH 和 40H 分别输出 0、1。若把第二空改成 JNZ，第三、五空须互换。
+
+\K{2．最后一条指令的影响}\quad $85\mathrm H+1C\mathrm H=A1\mathrm H$，再与 F0H 得 A0H，即 $1010\,0000_2$。AND 清 CF、OF，结果非零且最高位为 1，所以 ZF=0、SF=1。虽然 ADD 时低半字节 $5+C$ 产生进位，但 \href{https://www.felixcloutier.com/x86/and}{AND 指令的标志位规则}明确不定义 AF。因此不能由初值或前一步推出最终 AF 的固定数值。
+
+\K{3．移位相加}\quad 清 AH 后 $AX=X$。左移一位得 $2X$，复制给 BX。再左移两位得 $8X$，两者相加得 $10X$。以 $X=255$ 验算，结果 $2550=09F6\mathrm H$，不超 16 位。
+\endgroup
+\newpage
+\Q{三、1．实地址方式下的数据寻址}{立即数、寄存器与内存}
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lll}\toprule
+方式&示例&操作数或有效地址\\\midrule
+立即&\mx{MOV AX,20H}&常数 20H\\
+寄存器&\mx{MOV AX,BX}&BX 的内容\\
+直接&\mx{MOV AX,[200H]}&$200\mathrm H$\\
+寄存器间接&\mx{MOV AX,[SI]}&$SI$\\
+寄存器相对&\mx{MOV AX,[BX+2]}&$BX+2$\\
+基址变址&\mx{MOV AX,[BP+DI]}&$BP+DI$，默认 SS\\
+相对基址变址&\mx{MOV AX,[BX+SI+4]}&$BX+SI+4$\\\bottomrule
+\end{tabular}
+\end{center}
+这是 16 位有效地址的常用分类。80486 还可加地址大小前缀使用 32 位有效地址，按基址加比例变址和位移形成偏移，比例可取 1、2、4、8，但须服从实模式的段限制。
+
+\Q{三、2．指令纠错}{每项给一组合法写法}
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em]
+\item 普通 MOV 不允许源、目的均为内存。若按字传送，先 \mx{MOV AX,[SI]} 再 \mx{MOV [BX],AX}。
+\item AX 为 16 位，BL 为 8 位。只传低字节可用 \mx{MOV AL,BL}，若应零扩展，则用 80486 的 \mx{MOVZX AX,BL}。
+\item 段寄存器之间不能直接 MOV。可先 \mx{MOV AX,SS}，再 \mx{MOV DS,AX}。
+\item 立即数不能作目的。若要修改偏移 1234H 的字，应写 \mx{ADD [1234H],AX}。若要使 AX 增加该常量，则是 \mx{ADD AX,1234H}。
+\item 间接 I/O 端口号须在 DX。若 BX 已存端口号，先 \mx{MOV DX,BX}，再 \mx{IN AL,DX}。
+\end{enumerate}
+\Q{三、3．地址变换}{保护方式的两步转换}
+由逻辑地址的段选择子定位描述符表中的段描述符，取段基址，检查权限、界限后加段内偏移得线性地址。不开分页时，这就是物理地址。开分页时，以普通 4 KiB 页为例，线性地址最高 10 位索引页目录，中间 10 位索引页表，低 12 位为页内偏移。页框物理基址加低 12 位得到物理地址。页表项还必须满足存在性和访问权限等条件。
+
+\Q{三、4．8237A}{DMA 通道配置}
+8237A 管理四路 DMA 请求，负责仲裁、申请总线、产生地址与读写选通、更新计数及报告传送完成。先复位或屏蔽目标通道，再设置命令字、清字节顺序触发器，按低字节在先写入起始地址和 $N-1$，必要时设置外部页寄存器。再写方式字选择通道、方向、增减地址、自动预置与工作方式，最后解除屏蔽，等待请求。若传送 1 字节，计数初值应为 0。
+\newpage
+\Q{三、5．中断与入口地址}{保护方式的 IDT}
+中断是处理器因事件暂时转入相应服务程序，处理后再按规定返回的机制。保护方式下，类型码 $n$ 对应门描述符的线性地址为
+\[
+ \mathrm{IDTR.base}+8n.
+\]
+先确认 $8n+7$ 未超过表界限，再读取门并检查类型、权限和存在性。对中断门或陷阱门，由门取目标段选择子与入口偏移，用选择子查 GDT 或 LDT 得到代码段描述符，检查段界限与权限。必要时切换栈，保存返回现场，装载 CS、EIP。入口线性地址是段基址加偏移，若分页开启还要完成页转换。任务门则按其目标 TSS 完成任务切换。例 $n=21\mathrm H$ 时门偏移是 108H。
+
+\Q{四、1．十六进制显示}{四位值到大写 ASCII}
+以下均为独立程序片段，假定 DS 已初始化指向数据段。数值 0 至 9 加 30H，数值 10 至 15 加 $41\mathrm H-0A\mathrm H=37\mathrm H$。用 DOS 的 INT 21H、AH=02H 输出 DL 的字符。
+\begin{lstlisting}
+        MOV SI,OFFSET BUF
+        MOV CX,10
+DIGIT:  MOV DL,[SI]
+        CMP DL,9
+        JBE DECIM
+        ADD DL,7
+DECIM:  ADD DL,30H
+        MOV AH,02H
+        INT 21H
+        INC SI
+        LOOP DIGIT
+\end{lstlisting}
+校验。09H、0AH、0FH 分别产生 39H、41H、46H，即 9、A、F。只输出十个字符，不改变原数组。
+
+\Q{四、2．成绩极值}{首项初始化，无符号比较}
+\begin{minipage}[c]{.47\linewidth}
+\begin{lstlisting}
+        MOV SI,OFFSET MARK
+        MOV BH,[SI]
+        MOV BL,BH
+        MOV CX,29
+SCAN:   INC SI
+        MOV AL,[SI]
+        CMP AL,BH
+        JBE LTEST
+        MOV BH,AL
+LTEST:  CMP AL,BL
+        JAE ADV
+        MOV BL,AL
+ADV:    LOOP SCAN
+        MOV [HIGH1],BH
+        MOV [LOW1],BL
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+成绩按无符号字节处理。某些汇编器把 HIGH 和 LOW 作为操作符，故令 HIGH1 和 LOW1 分别代表题设的两个单元。
+
+BH、BL 始终分别保存已扫描成绩的最大、最小值。第一项用于初始化，余下 29 项在循环中处理，末次访问 MARK+29。全班同分时两个输出相同，若分数中同时出现 100、0 且其余在此区间，输出 64H、00H。
+\end{minipage}
+
+
+\newpage
+\begingroup\small
+\lstset{basicstyle=\footnotesize\ttfamily}
+\Q{四、3．由小到大排列}{无符号字节冒泡排序}
+\begin{minipage}[c]{.47\linewidth}
+\begin{lstlisting}
+        MOV BL,9
+PASS:   MOV SI,OFFSET BLOCK
+        XOR CH,CH
+        MOV CL,BL
+PAIR:   MOV AL,[SI]
+        CMP AL,[SI+1]
+        JBE KEEP
+        XCHG AL,[SI+1]
+        MOV [SI],AL
+KEEP:   INC SI
+        LOOP PAIR
+        DEC BL
+        JNZ PASS
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+若左字节不大于右字节，JBE 跳过交换。否则把较大者移到右边。每趟完成后，未排部分的最后一项已是最大者，此后无须再比较，故每趟比较次数减 1。
+
+首趟比较 9 对，最后一次只比较一对，合计 $9+8+\dots+1=45$ 次。例 00H、FFH、7FH 应排成 00H、7FH、FFH，FFH 按 255 处理。
+\end{minipage}
+
+\Q{五、十二灯循环点亮}{两个端口与延时子程序}
+选择 PA0 至 PA7 接第 1 至 8 盏灯，PB0 至 PB3 接第 9 至 12 盏灯。各阳极经限流与必要的同相驱动接相应输出，各阴极共地。A、B 均方式 0 输出，C 口按输出设置且不用，故控制字 $1000\,0000_2=80\mathrm H$。用 BX 的低 12 位维持仅一位为 1 的灯码。循环中先全灭再写新值，避免从最后一盏回到第一盏时两灯短暂同亮。
+\begin{lstlisting}
+        MOV DX,8026H
+        MOV AL,80H
+        OUT DX,AL
+        MOV BX,1
+NEXT12: XOR AL,AL
+        MOV DX,8020H
+        OUT DX,AL
+        ADD DX,2
+        OUT DX,AL
+        MOV AL,BH
+        OUT DX,AL
+        SUB DX,2
+        MOV AL,BL
+        OUT DX,AL
+        CALL DELAY
+        SHL BX,1
+        CMP BX,1000H
+        JB  NEXT12
+        MOV BX,1
+        JMP NEXT12
+DELAY:  PUSH CX
+        MOV CX,0FFFFH
+WAIT1:  LOOP WAIT1
+        POP CX
+        RET
+\end{lstlisting}
+\Hint{假定已建立可用堆栈。灯码从 0001H 左移到 0080H，再到 0100H，意味着亮灯从 PA7 交到 PB0。0800H 点亮 PB3，再左移到 1000H 时先回卷，不输出越界灯码。延时长度取决于处理器时钟。}
+\endgroup
+\end{document}

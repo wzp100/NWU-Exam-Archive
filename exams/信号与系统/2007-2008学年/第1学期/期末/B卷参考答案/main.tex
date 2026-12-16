@@ -1,0 +1,187 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}信号与系统}
+\fancyhead[R]{\footnotesize 2007–2008学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题}{速查}
+\begin{enumerate}[itemsep=1pt]
+\item 线性；时变；非因果。
+\item $1$。
+\item $3$。
+\item $\iu\eu^{-\iu\omega}\left.\dfrac{\mathrm d F(\iu\nu)}{\mathrm d\nu}\right|_{\nu=-\omega}$。
+\item 离散性；谐波性；收敛性。
+\item $\pi/4$ s。
+\item $t\,u(t-2)$。
+\item $K\eu^{-\iu\omega t_d}$（在信号频带内）。
+\item 因果有理系统全部极点实部为负。
+\item 是。
+\item $\sigma_t\sigma_\omega\ge1/2$，即 $\sigma_t\sigma_f\ge1/(4\pi)$。
+\item 带通。
+\item 最小相位。
+\item $(s^2-2s+2)/(s^2+2s+2)$（正单位高频增益）。
+\end{enumerate}
+\Hint{约定 $F(\iu\omega)=\int_{-\infty}^{\infty}f(t)\eu^{-\iu\omega t}\ddt t$，逆变换含 $1/(2\pi)$，$\operatorname{Sa}(x)=\sin x/x$，在 0 处取连续极限 1。}
+\keypt{1　时反}$af(-t)+bg(-t)$ 满足叠加。推迟输入得 $f(-t-t_0)$，推迟输出得 $f(-t+t_0)$，不同。$t=-1$ 时要用 $f(1)$，故非因果。
+\keypt{2、3　分布抽样与卷积}$\int g\delta'=-g'(0)$，故积分为 $2-1=1$。另 $y(0)=\int u(\lambda+1)f_2(-\lambda)\ddt\lambda$，重叠区间 $[-1,2]$ 长 3。
+\keypt{4　先乘后反折}令 $v=1-t$，积分变为 $\eu^{-\iu\omega}\int vf(v)\eu^{\iu\omega v}\ddt v$，即先对频率变量求导、乘 $\iu$，再代入 $-\omega$。若对整个 $F(-\iu\omega)$ 求导，则系数要改为 $-\iu$。
+\keypt{5、6　谱线与带宽}周期谱只分布在基频整数倍，常见分段光滑信号高次谐波趋零。时间压缩两倍使最高角频率为 4，临界采样间隔为 $\pi/4$ s。
+\keypt{7、8　延迟}拆开为 $(2/S+1/S^2)\eu^{-2S}$，逆变换为 $[2+(t-2)]u(t-2)$。无失真要求 $y(t)=Kf(t-t_d)$，对应固定增益和线性相位。
+\keypt{9、10　稳定与级联}收敛域包含虚轴，因果条件下有限极点均在左半平面。若可非因果，左右两侧都可能有极点。两 LTI 的零状态级联为卷积 $h_1*h_2$，仍满足叠加和移位不变。
+\newpage
+\Q{一、填空题（续）}{第 11—14 小题}
+\keypt{11　时频分辨率}以归一化能量分布的标准差定义宽度。窗函数 $w$ 移至时、频重心为零并归一化，分部积分给 $|\Re\int t w^*w'\ddt t|=1/2$，柯西不等式及帕塞瓦尔关系给出 $\sigma_t\sigma_\omega\ge1/2$。频率由 rad/s 换为 Hz 要除以 $2\pi$。
+\keypt{12　带通特性}直流和无穷频率增益均零，中间 $\omega=10$ rad/s 时 $|H|=1/10$ 为最大值，因为 $|H|^{-2}=100+(100/\omega-\omega)^2$。
+\keypt{13、14　零极点}第 13 题零点 $-8\pm8\iu$ 和极点 $-10\pm10\iu$ 都在左半平面，因果系统和其逆均稳定。第 14 题按实系数补共轭极点 $-1-\iu$，零点取 $1\pm\iu$，虚轴上分子分母互为共轭。
+\Q{二}{三角包络的调幅频谱}
+设 $g(t)$ 为中心在原点、宽 $\tau/2$、高 1 的矩形。图示三角脉冲在 $|t|<\tau/2$ 取 $1-2|t|/\tau$，可由两个矩形卷积后归一化得到：
+\[
+ f_1(t)=\frac2\tau(g*g)(t),\quad
+ G(\iu\omega)=\frac\tau2\operatorname{Sa}\left(\frac{\omega\tau}4\right),
+ \quad F_1(\iu\omega)=\frac\tau2\operatorname{Sa}^2\left(\frac{\omega\tau}4\right).
+\]
+因 $f=f_1\cos(\omega_0t)$，将上述频谱平移至 $\pm\omega_0$ 各取一半，
+\[
+ \boxed{F(\iu\omega)=\frac\tau4\left[
+ \operatorname{Sa}^2\left(\frac{(\omega-\omega_0)\tau}4\right)+
+ \operatorname{Sa}^2\left(\frac{(\omega+\omega_0)\tau}4\right)\right]} .
+\]
+当 $\omega_0=0$，还原 $F_1$，且 $F_1(0)=\tau/2$ 等于三角形面积。
+\Q{三、（1）}{时域乘积的带宽}
+图 3 的两矩形半宽为 $1000\pi$、$2000\pi$，卷积后除以 $2\pi$。在频率 $\omega$ 处，谱值等于区间 $[-1000\pi,1000\pi]$ 与 $[\omega-2000\pi,\omega+2000\pi]$ 的交叠长度除以 $2\pi$，故
+\[
+ F(\iu\omega)=\begin{cases}
+ 1000,&|\omega|\le1000\pi,\\
+ (3000\pi-|\omega|)/(2\pi),&1000\pi<|\omega|<3000\pi,\\
+ 0,&|\omega|\ge3000\pi .
+ \end{cases}
+\]
+临界采样角频率为 $6000\pi$ rad/s，最大采样间隔为 \Ans{$T_{\max}=1/3000$ s}。
+\newpage
+\Q{三、（2）（3）}{采样后的重复谱}
+冲激采样给 $F_s(\iu\omega)=T^{-1}\sum_{n\in\mathbb Z} F[\iu(\omega-2\pi n/T)]$。两图均以 $\nu=\omega/(1000\pi)$ 为横坐标，仅画出中心与相邻两份频谱，左右继续重复。
+\keypt{（2）$T=1/3000$ s}相邻中心间隔 $6000\pi$ rad/s，边缘相接于零，平台高 $3000\times1000$。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=0.63cm,y=1cm]
+\draw[axis](-9.91,0)--(10.55,0)node[above right]{$\nu$};\draw[axis](0,-.42)--(0,2.13)node[right]{$F_s(\iu\omega)$};
+\foreach \xx in {-6,0,6}{
+\draw[sig](\xx-3,0)--(\xx-1,1.33)--(\xx+1,1.33)--(\xx+3,0);
+\draw[dashed](\xx-1,0)--(\xx-1,1.33) (\xx+1,0)--(\xx+1,1.33);}
+\node[above right]at(0,1.35){$3\times10^6$};\foreach \xx in {-9,-7,-5,-3,-1,0,1,3,5,7,9}\draw(\xx,.06)--(\xx,-.06)node[below]{\scriptsize $\xx$};
+\end{tikzpicture}
+\end{center}
+\keypt{（3）$T=1/6000$ s}间隔变为 $12000\pi$ rad/s，平台高加倍，首个正频副本从 $9000\pi$ 起。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=0.443cm,y=1cm]
+\draw[axis](-15.91,0)--(16.55,0)node[above right]{$\nu$};\draw[axis](0,-.42)--(0,2.13)node[right]{$F_s(\iu\omega)$};
+\foreach \xx in {-12,0,12}{
+\draw[sig](\xx-3,0)--(\xx-1,1.33)--(\xx+1,1.33)--(\xx+3,0);
+\draw[dashed](\xx-1,0)--(\xx-1,1.33) (\xx+1,0)--(\xx+1,1.33);}
+\node[above right]at(0,1.35){$6\times10^6$};\foreach \xx in {-15,-13,-11,-9,-3,-1,0,1,3,9,11,13,15}\draw(\xx,.06)--(\xx,-.06)node[below]{\scriptsize $\xx$};
+\end{tikzpicture}
+\end{center}
+因此重建低通须满足 \Ans{$3000\pi\le\omega_c\le9000\pi$ rad/s}，通带增益为 $T$。两端对应的频谱值均为零，临界相切不改变频谱面积。
+\Q{四}{流图和临界稳定}
+记第一、二、三个积分器的输出分别为 $A,B,C$。左侧减去 $Y$，中间还有增益 $-K$ 的回授，第三积分器输出以 $-1$ 回授至第二积分器输出端，因此
+\[
+ sA=F-Y,\quad B=(F-Y+A-KY)/s-C,\quad sC=B,\quad Y=10C .
+\]
+由 $s(s+1)Y=10[(1+1/s)(F-Y)-KY]$ 消去中间量得
+\[
+ \boxed{H(s)=\frac{10(s+1)}{s^3+s^2+10(1+K)s+10}} .
+\]
+三阶劳斯表首列为 $1,1,10K,10$，故严格稳定条件为 \Ans{$K>0$}。直流增益 1 符合外环积分负反馈。
+\keypt{（3）临界极点}代入 $s=\iu\omega$，实部给 $10-\omega^2=0$，虚部给 $\omega[10(1+K)-\omega^2]=0$，故 $K=0$ 且 \Ans{$s=\pm\iu\sqrt{10}$}。此时分母为 $(s+1)(s^2+10)$，公因子 $s+1$ 消去后仍保留一对虚轴单极点。系统处于临界振荡状态，不满足 BIBO 稳定。
+\newpage
+\Q{五}{电感电流、电容电压及换路响应}
+\keypt{初始储能}取 $i_L$ 从左向右，电容电压上正下负。闭合前直流稳态，电感短路、电容开路，$i_L(0^-)=6/(3+2+1)=1$ A，$u_C(0^-)=1\times(2+1)=3$ V。闭合后 $R_2$ 被短接，$y(0^+)=3$ V，但原输出 $y(0^-)=1$ V。
+\keypt{$s$ 域模型}电感初态用串联电压源，电容初态用并联电流源，图中阻抗和源值已代入。电感电压沿电流为 $sI-1$，电容向下电流为 $sY-3$。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[thick](0,0)--(0,.82) (0,1.48)--(0,2.3)--(1,2.3) (1,2.12)rectangle(1.83,2.48)
+(1.83,2.3)--(2.47,2.3)(2.47,2.12)rectangle(3.24,2.48)(3.24,2.3)--(3.97,2.3)
+(4.63,2.3)--(9.5,2.3)--(9.5,1.62)(9.3,.75)rectangle(9.7,1.62)
+(9.5,.75)--(9.5,0)--(0,0)
+(5.8,2.3)--(5.8,1.62)(5.6,.75)rectangle(6,1.62)
+(5.8,.75)--(5.8,0) (7.65,2.3)--(7.65,1.48)(7.65,.82)--(7.65,0);
+\foreach \x/\y in {0/1.15,4.3/2.3,7.65/1.15}\draw[thick](\x,\y)circle(.33);
+\foreach \x in {5.8,7.65}\foreach \y in {0,2.3}\node[dot]at(\x,\y){};
+\draw[axis](7.65,.93)--(7.65,1.37);\node[right]at(8,1.15){$3$};
+\draw[axis](.03,2.3)--(.72,2.3)node[above left]{$I$};
+\node[left]at(-.41,1.14){$6/s$};\node at(-.3,1.65){$+$};\node at(-.3,.63){$-$};
+\node at(1.4,2.8){$3$};\node at(2.85,2.8){$s$};\node at(4.3,2.93){$1$};
+\node at(3.79,2.61){$-$};\node at(4.81,2.61){$+$};
+\node[left]at(5.53,1.18){$1/s$};\node[left]at(9.26,1.18){$1$};
+\node[right]at(9.93,1.18){$Y$};\node at(10,1.8){$+$};\node at(10,.6){$-$};
+\end{tikzpicture}
+\end{center}
+\keypt{节点与回路}用 $I=sY-3+Y$ 和 $6/s=(s+3)I-1+Y$，消元得
+\[
+ (s+2)^2Y=\underbrace{3s+10}_{\text{初态}}+\underbrace{6/s}_{\text{电源}}.
+\]
+由此零输入、零状态响应分别为（$t\ge0$）
+\begin{align*}
+ Y_x&=\frac3{s+2}+\frac4{(s+2)^2},&
+ y_x(t)&=(3+4t)\eu^{-2t}\ \mathrm V,\\
+ Y_f&=\frac{3}{2s}-\frac{3}{2(s+2)}-\frac3{(s+2)^2},&
+ y_f(t)&=\tfrac32[1-(1+2t)\eu^{-2t}]\ \mathrm V .
+\end{align*}
+两者相加得 $y(t)=\tfrac32+(\tfrac32+t)\eu^{-2t}$ V，$t\ge0$。初始斜率为 $-2$ V/s，与 $C\dot y(0^+)=1-3=-2$ A 一致，终值 $1.5$ V 正是 $R_3$ 对 $6$ V 的直流分压。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=2.85cm,y=1.25cm]
+\draw[axis](-.55,0)--(3.42,0)node[right]{$t/\mathrm{s}$};\draw[axis](0,-.25)--(0,3.61)node[right]{$y/\mathrm V$};
+\draw[sig](-.45,1)--(0,1);\draw[tealnote,fill=white](0,1)circle(1.6pt);
+\draw[sig,domain=0:3,samples=101]plot(\x,{1.5+(1.5+\x)*exp(-2*\x)});
+\fill[tealnote](0,3)circle(1.6pt);
+\draw[dashed](0,1.5)node[left]{$1.5$}--(3.22,1.5)node[right]{稳态};
+\draw[dotted](0,1)node[left]{$1$}--(0,3)node[left]{$3$};
+\foreach \xx in {1,2,3}\draw(\xx,.08)--(\xx,0)node[below]{$\xx$};
+\node[right]at(.95,2.53){换路后 $y(t)=u_C(t)$};
+\end{tikzpicture}
+\end{center}
+\Hint{电容电压本身连续。合闸前输出只取 $R_3$ 上的分压，合闸后才取整个电容电压，这使输出在切换瞬间由 1 V 跳到 3 V。}
+\end{document}

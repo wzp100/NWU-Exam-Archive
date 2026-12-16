@@ -1,0 +1,156 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}人工智能概述}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单项选择题}{速查}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule 题号&1&2&3&4&5&6&7&8&9&10\\\midrule
+选项&A&D&D&A&A$^*$&B&B&C&B$^*$&B\\\bottomrule\end{tabular}
+\end{center}
+\K{1．顿悟}\quad 对问题关系的突然把握具有突发性，符合“灵感思维”的提示。
+
+\K{2．量词次序}\quad 学生、课程分别作为 $x,y$ 的论域。先任取学生，再找他喜欢的课，故 $\forall x\exists y\,\operatorname{Like}(x,y)$。不同学生的课可以不同。
+
+\K{3．子句}\quad 子句是文字的析取。A、B 为合取，C 带有显式全称量词，虽可省去量词化成单文字子句，但给出的写法中 D 已是标准子句形式。
+
+\K{4．可信度}\quad 正的非完全支持对应 $0<\mathrm{CF}(H,E)<1$。0 表示不提供支持或反对，负值表示反对。题面将因子写作 CH，B、D 相同。
+
+\K{5．锦标赛选择}\quad 依单选意图选 A，须限定选择压力。一次随机抽取 $K$ 名候选者，比较适应度后选出胜者，再重复比赛。极优个体的数值优势不会像按比例抽样那样直接变成极大的选择概率，有助于保持多样性。C 把参赛者都当作保留者，B、D 均非该规则。若 $K$ 很大，选择压力也可能很大，A 并非对所有参数都成立。
+
+\K{6．信息素更新}\quad 蚂蚁圈系统（Ant-Cycle）在走完一轮后，以整条路径长度决定信息素增量，例如 $Q/L_k$。蚂蚁数量与密度模型使用局部信息。
+
+\K{7．状态空间}\quad 四元组可记为 $(S,S_0,G,O)$，分别为状态、初始状态、目标状态与操作算子的集合。算子描述允许的状态迁移。
+
+\K{8．半监督学习}\quad 以少量标注样本配合大量未标注样本，可节约标注开销。训练时间、优化难度和预测效果仍受算法及数据分布影响。
+
+\K{9．生成模型}\quad 取 B。常用连续潜变量模型不把可能输出限制于一组预先列举的有限样本。A 说的是训练不稳定，D 是生成器的作用。C 中的“对抗网络”按出题意图指判别器，更规范的称呼为“生成器与判别器”。若只讨论固定分辨率的有限位深数字图片，可能的不同编码确实有限，须区别模型层面和存储层面。
+
+\K{10．零可信度}\quad 按可信度因子模型，数值 0 代表没有支持或反对该命题的有效信息，故 B。完全否定才对应 $-1$。
+
+\Q{二、填空题}{各空与说明}
+\K{1．知识表示}\quad 谓词逻辑、产生式规则、语义网络。三者分别用逻辑公式、条件与结论、节点与关系边表示知识。框架表示也可作为例子。
+
+\K{2．OPEN 表}\quad 栈、队列。深度优先取最近加入的待扩展节点，后进先出；宽度优先取最先加入的节点，先进先出。
+
+\K{3．遗传算法}\quad 一种常见五要素划分为染色体编码、初始种群、适应度函数、遗传操作、控制参数。另有教材按编码、适应度评价、选择、交叉、变异列五项，把初始种群和终止条件单列为运行设置。两种划分中的操作含义一致。
+
+\Q{三、简答题}{结构与训练流程}
+\K{1．生成对抗网络}\quad 生成器 $G$ 使噪声样本 $z$ 变成候选样本，判别器 $D$ 对输入来自真实数据的可能性打分。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,b/.style={draw=ink,rounded corners=2pt,align=center,minimum height=7mm,font=\small}]
+\node[b] (x) at (0,1) {真实样本 $x$};
+\node[b] (z) at (0,0) {噪声 $z$};
+\node[b] (g) at (3,0) {生成器 $G$};
+\node[b] (d) at (6,.5) {判别器 $D$};
+\node[b] (out) at (9,.5) {真伪得分};
+\draw[->] (x) -| (d.north);
+\draw[->] (z)--(g);
+\draw[->] (g.east)--node[below,font=\scriptsize]{$G(z)$}(d.south west);
+\draw[->] (d)--(out);
+\draw[dashed,tealnote,->] (out.south)--++(0,-1.2) -|node[pos=.25,below,font=\scriptsize]{更新 $G$ 时反传梯度} (g.south);
+\end{tikzpicture}
+\end{center}
+固定 $G$，用真实样本和生成样本训练 $D$，增大
+$\mathbb E_x\log D(x)+\mathbb E_z\log(1-D(G(z)))$。
+再固定 $D$ 的参数，保留对输入的梯度，训练 $G$，例如最小化 $-\mathbb E_z\log D(G(z))$。交替更新并监测生成质量、样本多样性和训练稳定性。理想情况下两分布相同，等先验的最优判别器输出 $1/2$。
+
+\K{2．遗传算法}\quad 将候选解编码，生成可行的初始种群，逐个解码并计算适应度。按适应度选择亲本，用交叉重组信息，以小概率变异维持多样性。检查可行性并选出新一代，记录当前最优。达到精度、代数或停滞阈值时输出历史最优个体。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,b/.style={draw=ink,rounded corners=2pt,align=center,minimum height=7mm,font=\small}]
+\node[b] (x) at (0,0) {编码与初始化};
+\node[b] (e) at (3.4,0) {评价并记最优};
+\node[b] (t) at (6.8,0) {满足终止条件？};
+\node[b] (o) at (10.2,0) {输出最优解};
+\node[b] (r) at (6.8,-1.3) {选择、交叉、变异};
+\node[b] (n) at (3.4,-1.3) {更新种群};
+\draw[->] (x)--(e);\draw[->](e)--(t);\draw[->](t)--node[above]{是}(o);
+\draw[->](t)--node[right]{否}(r);\draw[->](r)--(n);\draw[->](n)--(e);
+\end{tikzpicture}
+\end{center}
+
+\K{3．盲目搜索}\quad 不使用指向目标的启发式估价，按问题定义、搜索深度或已走代价决定扩展顺序。基本的两类是宽度优先和深度优先。共同步骤是把初态放入 OPEN 表，反复取出待扩展节点，检验目标，生成合法后继，保存父指针，必要时按策略去重。成功时回溯路径，OPEN 为空时失败。
+
+宽度优先用队列逐层扩展，分支有限、步长代价相等时可得最少步数解。深度优先用栈沿一路深入，无后继时回退，在无限深或有环空间须限深或检查重复。若课程采用更宽的分类，还包括一致代价搜索（按已走代价从小到大）、深度受限搜索、迭代加深搜索以及能从两端生成后继时的双向搜索。
+
+\K{4．专家系统}\quad 领域专家经知识获取模块维护知识库。推理机读取规则和当前事实，推导中间结论，写入综合数据库。人机接口负责收集问题和展示结果，解释模块依据推理记录说明结论的依据。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,b/.style={draw=ink,rounded corners=2pt,minimum height=7mm,minimum width=20mm,font=\small}]
+\node[b] (p) at (0,1.5){领域专家};
+\node[b] (a) at (3,1.5){知识获取};
+\node[b] (k) at (6,1.5){知识库};
+\node[b] (d) at (9.4,0){综合数据库};
+\node[b] (i) at (6,0){推理机};
+\node[b] (e) at (6,-1.5){解释模块};
+\node[b] (h) at (3,0){人机接口};
+\node[b] (u) at (0,0){用户};
+\draw[->](p)--(a);\draw[->](a)--(k);\draw[->](k)--(i);
+\draw[<->](i)--(d);\draw[<->](h)--(i);\draw[<->](u)--(h);
+\draw[->](i)--(e);\draw[->](e)-|(h);
+\end{tikzpicture}
+\end{center}
+
+\Q{四、应用题}{归结、模糊关系、卷积运算}
+\K{1．归结求值}\quad 令 $T(t,x)$ 表示“$t$ 是 $x$ 的老师”，$C(x,y)$ 表示“$x,y$ 同班”。以 $W,L,Z$ 依次简记 Wang、Li、Zhang。三个已知条件写成子句
+\[
+ T(W,L),\quad C(L,Z),\quad
+ \neg C(x,y)\vee\neg T(t,x)\vee T(t,y).
+\]
+将目标否定并带上回答文字，得 $\neg T(u,Z)\vee\mathrm{Ans}(u)$。用 $x=L,y=Z$ 把第二、三子句归结得 $\neg T(t,L)\vee T(t,Z)$。再与第一子句按 $t=W$ 归结得 $T(W,Z)$，最后令 $u=W$，归结得 $\mathrm{Ans}(W)$。因此可推出\Ans{王先生是小张的老师}。若直接加入 $\neg T(W,Z)$ 可归结为空子句，完成反证。原有前提未排除还有其他老师。
+
+\K{2．模糊控制}\quad 依论域顺序写出三个隶属度向量
+\[
+ A=(1,.6,.3,0,0),\quad B=(0,0,.3,.6,1),\quad A'=(.8,1,.6,.3,0).
+\]
+按 Mamdani 最小蕴含和最大最小合成，先求匹配度
+\[
+ \alpha=\max_i\min(A'_i,A_i)=\max(.8,.6,.3,0,0)=.8.
+\]
+故 $R_{ij}=\min(A_i,B_j)$，$B'_j=\max_i\min(A'_i,R_{ij})=\min(.8,B_j)$，输出 $(0,0,.3,.6,.8)$。最大值 $.8$ 仅在第 5 项取得，选\Ans{开度 5}。原表示中的斜线分隔隶属度与元素，不做除法。
+
+若采用 $R_{ij}=\max(1-A_i,\min(A_i,B_j))$，另外的一项为
+$\max_i\min(A'_i,1-A_i)=.6$，输出改为 $(.6,.6,.6,.6,.8)$，决策仍是 5。
+
+\K{3．卷积与最大池化}\quad 未注明填充，先取无填充、无偏置，不另加激活。卷积核旋转 $180^\circ$ 后不变，故与互相关结果相同。一个卷积窗口取四角及中心之和。左上为 $1+1+1+0+1=4$，右下为 $1+1+1+1+0=4$。输出边长 $(5-3)/1+1=3$，逐项得到
+\[
+ C=\begin{bmatrix}4&3&3\\2&3&4\\2&3&4\end{bmatrix}.
+\]
+若池化步长等于核大小 2，舍弃不完整窗口，仅左上 $2\times2$ 窗口，故输出为 $\boxed{[4]}$。若池化步长为 1，四个窗口最大值为
+$\boxed{\begin{bmatrix}4&4\\3&4\end{bmatrix}}$。若步长为 2 且保留末行末列的部分窗口，得到 $\begin{bmatrix}4&4\\3&4\end{bmatrix}$。原卷只给池化核大小，须随答案注明所用约定。
+\end{document}

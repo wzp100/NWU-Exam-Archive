@@ -1,0 +1,235 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据库系统}
+\fancyhead[R]{\footnotesize 2020–2021学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+ entity/.style={draw=ink,thick,minimum width=15mm,minimum height=7mm,align=center,fill=ink!4,font=\small},
+ rel/.style={diamond,draw=ink,minimum width=15mm,minimum height=7mm,inner sep=1pt,aspect=2.0,font=\small},
+ att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
+ num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题}{每题 2 分，按空序列出}
+\begin{tabularx}{\linewidth}{@{}r X r X@{}}
+\toprule 题号&答案要点&题号&答案要点\\\midrule
+1&冗余结点分解法，虚拟结点分解法&6&$4^N,\ 3^N,\ 4^N-3^N$\\
+2&型，值&7&命名冲突，结构冲突\\
+3&关系数据结构，关系操作，关系完整性约束&8&选择条件等价，所用属性均在 $L$ 中\\
+4&关系是元组的集合，集合中元素无序&9&$F^+=G^+$\\
+5&大于子查询结果中的每一个值&10&超码（超键）\\\bottomrule
+\end{tabularx}
+\K{1．层次结构}\quad 前者通过增加重复结点表示多对多联系，会产生冗余；后者用虚拟结点指向对应的实际记录，避免重复存放完整内容。参见\href{https://oss0-cdn.changxianggu.com/book/chapter/5_9787111646334.pdf}{\K{层次数据模型教材章节}}。
+
+\K{2．类型与实例}\quad 例如列名、类型、宽度等构成记录的型，一组具体的字段取值给出记录值。
+
+\K{3．组成}\quad 分别说明如何组织数据、如何使用数据和什么数据状态合法。
+
+\K{4．行序}\quad 集合本身不规定先后。要使查询结果按指定次序返回，须明确规定排序。
+
+\K{5．全称判断}\quad 非空且无 NULL 时等价于大于最大值；对空集为真，有未知比较而无假值时可能是 UNKNOWN。
+
+\K{6．枚举依赖}\quad 按 $X,Y$ 均可为属性全集任意子集（含空集）、记有序对 $X\to Y$，每个属性有四种去向，故共 $4^N$。平凡要求 $Y\subseteq X$，不能只在右边出现，每个属性只剩三种去向，故共 $3^N$。非平凡为二者之差。若规定右边非空，总数和平凡数各减去 $2^N$，差不变。若只数单属性右端，则在允许左端为空且 $N\ge1$ 时三数为 $N2^N,N2^{N-1},N2^{N-1}$。
+
+\K{7．视图集成}\quad 同名异义、异名同义是命名冲突。不同局部模型把同一对象画成实体或属性等是结构冲突。类型、单位不同属于属性冲突。
+
+\K{8．选择与投影}\quad 按原卷 $\delta$ 表示选择，且 $f,F$ 为相同或等价的条件。只要投影保留选择谓词涉及的全部属性，投影后仍能判断该谓词，两个次序产生同一组元组。
+
+\K{9．依赖集等价}\quad 每组都能推出另一组，等价于两组的逻辑闭包相同。
+
+\K{10．最小性}\quad 只要求能决定全体属性就称超码，再要求不存在仍能决定全部属性的真子集才称候选码。
+
+\Q{二、选择题}{每题 2 分}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&B&D&D&B&B&D&B&D&A&A\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．磁盘组织}\quad 关系表属于逻辑视图，物理上以文件组织数据，通常再分为页或块。
+
+\K{2．整体结构化}\quad 数据库在整个系统范围内组织数据及联系，并由统一机制共享和管理。
+
+\K{3．德摩根律}\quad $P_1\land P_2\equiv\neg(\neg P_1\lor\neg P_2)$，内外均有否定。
+
+\K{4．组成}\quad DB 是数据集合，DBMS 是管理软件，两者均为 DBS 的组成部分。
+
+\K{5．模式级依赖}\quad 对任一合法实例和其中任意两行，若它们在 $X$ 上相同，则在 $Y$ 上也相同。一个样本满足并不充分。
+
+\K{6．授权依据}\quad 可按对象和身份授予、转授权限是自主存取控制的特征。许可级别与对象密级的强制比较属于强制存取控制的语境。
+
+\K{7．模式数}\quad 按常用合并规则，10 个实体各一表，$1:1$、$1:N$ 可把键和联系属性并入一方。5 个 $M:N$ 联系各建一表，共 15 表。若选择对每个联系独立建表，表数会不同。
+
+\K{8．等值连接}\quad 从笛卡尔积中筛选，故 $p\le mn$。两边连接列都为同一个常量时取等号。
+
+\K{9．提交后保留}\quad 持续性即持久性。事务提交后，已生效的更新应能在故障后恢复。
+
+\K{10．标量子查询}\quad 先查 WANG 的年龄，再比较所有学生。假定姓名唯一且年龄已知，运行时把原卷弯引号改为 SQL 单引号。若存在多个同名学生，需进一步指定与谁相比或使用 ALL 等口径。
+
+\Q{三、简答题}{每题 4 分}
+\K{1．索引原理}\quad 用较小的查找结构保存键和行定位信息。以 B$^+$ 树为例，内部结点按键范围导航，叶层定位数据或行地址。高扇出使查找只需访问少量页。范围查询可以顺着叶结点读取相邻项。索引会占空间并增加写入代价，命中表中大多数记录时全表扫描有时更省。
+
+\K{2．需求调查}\quad 可走访和访谈业务人员、发放问卷、跟班观察流程、开讨论会、查阅现有表格报表与制度、分析旧系统的数据和事务，再用样例、原型和确认会议检查是否遗漏约束或例外。
+
+\K{3．3NF 与 BCNF}\quad $R(A,B,C)$，$F=\{AB\to C,C\to B\}$。$AB$ 和 $AC$ 均为候选码，三属性全为主属性，故满足 3NF。$C^+=\{B,C\}$ 不包含 $A$，决定因素 $C$ 不是超码，$C\to B$ 违反 BCNF。
+
+\K{4．属性闭包}\quad 由 $AC$ 出发，通过 $C\to E$ 得 $ACE$，通过 $EC\to B$（也可以直接用 $AC\to B$）得 $ABCE$，再由 $B\to D$ 得全部五项。因此 $\boxed{(AC)^+_F=\{A,B,C,D,E\}}$。
+
+\K{5．意向锁}\quad 多粒度树中若某事务锁定一行，其他事务申请整表锁时，逐一检查所有行代价很高。先在祖先结点登记意向，能从表级检测到下层的锁需求。例，事务甲在表上取得 IX，再对一行持 X。乙申请表级 S 与 IX 冲突，须等待。另一事务可兼容地申请表级 IX，再对另一行加 X。IS 预告后代的共享锁需求，IX 预告后代的排他锁需求，SIX 表示本结点共享并预告下层排他需求。
+
+\Q{四、综合题 1}{挂号与诊疗，12 分}
+\K{实体与联系}\quad 保留原题拼写。一个科室包含多名医生，每名医生隶属一个科室。病人与医生之间的挂号就诊为多对多。按只关心是否有挂号关系的模型作图。
+\begin{center}
+\begin{tikzpicture}[e/.style={entity,font=\footnotesize}]
+\node[e](d) at (0,0){科室 Deptment\\\underline{Deptno}，Deptname};
+\node[e](t) at (5.9,0){医生 Doctor\\\underline{Dno}，Dname，Sex，Tilte};
+\node[e](p) at (12,0){病人 Paient\\\underline{Pno}，Pname，Sex，Age};
+\node[rel](a) at (2.65,0){所属};
+\node[rel](b) at (9.15,0){挂号};
+\draw (d)--node[num,above]{1}(a)--node[num,above]{n}(t)--node[num,above]{m}(b)--node[num,above]{n}(p);
+\end{tikzpicture}
+\end{center}
+\K{关系转换}\quad 下划线标出主码。科室和病人保留图中属性与主码。医生 Doctor（\underline{Dno}，Dname，Sex，Tilte，Deptno），其中 Deptno 非空、引用 Deptment。挂号 Visit（\underline{Pno，Dno}），两列分别引用 Paient 和 Doctor。
+
+\K{BCNF}\quad 假定编号唯一，除题给依赖外没有其他非平凡依赖，科室、病人、医生表均由编号决定其他列。Visit 仅含组合码，无非平凡依赖。四表均为 BCNF，不必继续分解。若需区分同一病人找同一医生的多次挂号，可采用 Visit（\underline{挂号号}，Pno，Dno，时间），科室仍由医生关联取得。
+
+\Q{四、综合题 2}{每问 4 分}
+令 $T=D\bowtie DC\bowtie C$，两次自然连接的同名列依次是 Dno 和 Cno。\par
+记输出列 $L=(\mathrm{Dname,Cno,Cname,Grade})$。车手编号、车赛编号按字符类型处理，以保留前导零。假定同一车手在同一车赛只有一条记录。
+
+\K{a）指定车手的参赛信息}\quad $\pi_L(\sigma_{\mathrm{Dno}=\text{‘116401’}} T)$。
+\begin{Code}
+SELECT d.Dname, c.Cno, c.Cname, dc.Grade
+FROM D AS d JOIN DC AS dc ON d.Dno=dc.Dno
+            JOIN C AS c ON dc.Cno=c.Cno
+WHERE d.Dno='116401';
+\end{Code}
+
+\K{b）未参加 1 号赛}\quad 先取出所有编号再做差，能保留一场也没参加过的人。
+\[
+ \pi_{\mathrm{Dno,Dname}}\bigl(D\bowtie
+ (\pi_{\mathrm{Dno}}D-\pi_{\mathrm{Dno}}(\sigma_{\mathrm{Cno}=\text{‘1’}}DC))\bigr).
+\]
+\begin{Code}
+SELECT d.Dno,d.Dname FROM D AS d
+WHERE NOT EXISTS (SELECT 1 FROM DC AS x
+                  WHERE x.Dno=d.Dno AND x.Cno='1');
+\end{Code}
+
+\K{（3）两场均参加}\quad
+$\pi_{\mathrm{Dno}}(\sigma_{\mathrm{Cno}=\text{‘1’}}DC)
+\cap\pi_{\mathrm{Dno}}(\sigma_{\mathrm{Cno}=\text{‘2’}}DC)$。筛出这两场，再检查不同比赛编号的数量。
+\begin{Code}
+SELECT Dno FROM DC WHERE Cno IN ('1','2')
+GROUP BY Dno HAVING COUNT(DISTINCT Cno)=2;
+\end{Code}
+
+\K{（4）各场人数}\quad 采用扩展关系代数，令 $\mathbin{\ltimes_{\!L}}$ 在此特指以左表为保留端的左外连接。先对参赛者去重，再按车赛分组。
+\[
+ \gamma_{\mathrm{Cno}\,;\,\operatorname{count}(\mathrm{Dno})\to n}
+  (C\mathbin{\ltimes_{\!L}}\pi_{\mathrm{Cno,Dno}}DC).
+\]
+\begin{Code}
+SELECT c.Cno, COUNT(DISTINCT x.Dno) AS racer_count
+FROM C AS c LEFT JOIN DC AS x ON c.Cno=x.Cno
+GROUP BY c.Cno;
+\end{Code}
+统计非空车手号，未有人报名的车赛得到 0。若改为 \texttt{COUNT(*)}，外连接填入的空行也会计入。
+
+\K{（5）嵌套查询}\quad
+$\pi_{\mathrm{Dno,Dname}}(D\bowtie DC\bowtie\sigma_{\mathrm{Cname}=\text{‘法国拉力赛’}}C)$。先选比赛号，再选车手号，最后查姓名。
+\begin{Code}
+SELECT Dno, Dname FROM D
+WHERE Dno IN (SELECT Dno FROM DC
+              WHERE Cno IN (SELECT Cno FROM C
+                            WHERE Cname='法国拉力赛'));
+\end{Code}
+
+\K{（6）按参赛成绩筛行}\quad
+令 $F=(\mathrm{Dno}=\text{‘001’}\land\mathrm{Grade}>1000)$，则 $\pi_L(\sigma_F T)$。
+\begin{Code}
+SELECT d.Dname, c.Cno, c.Cname, x.Grade
+FROM D AS d JOIN DC AS x ON x.Dno=d.Dno
+            JOIN C AS c ON x.Cno=c.Cno
+WHERE d.Dno='001' AND x.Grade>1000;
+\end{Code}
+\K{另一读法}\quad 若“所有参赛”要求先确认该车手至少一次超过 1000 分，再列出其全部成绩，则为 $\pi_L(T\bowtie\pi_{\mathrm{Dno}}(\sigma_F DC))$。
+\begin{Code}
+SELECT d.Dname, c.Cno, c.Cname, x.Grade
+FROM D AS d JOIN DC AS x ON x.Dno=d.Dno
+            JOIN C AS c ON x.Cno=c.Cno
+WHERE d.Dno='001' AND EXISTS
+      (SELECT 1 FROM DC AS t
+       WHERE t.Dno=d.Dno AND t.Grade>1000);
+\end{Code}
+例如 001 有 1001 分和 1000 分两次成绩。第一种只列 1001 分，第二种两条都列。
+
+\Q{四、综合题 3}{语法树，4 分}
+\K{原始树}\quad 以下按第六问的第一种读法。设 $F_D$ 表示 $D.\mathrm{Dno}=\text{‘001’}$，$F_G$ 表示 $DC.\mathrm{Grade}>1000$。连接条件 $J_1$ 为 $D.\mathrm{Dno}=DC.\mathrm{Dno}$，$J_2$ 为 $DC.\mathrm{Cno}=C.\mathrm{Cno}$。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small,inner sep=3pt}]
+\node (p) at (0,3.6){$\pi_L$};
+\node (s) at (0,2.7){$\sigma_{J_1\land J_2\land F_D\land F_G}$};
+\node (x) at (0,1.8){$\times$};
+\node (y) at (-1.55,.9){$\times$};
+\node (d) at (-2.6,0){$D$};
+\node (dc) at (-.5,0){$DC$};
+\node (c) at (1.55,.9){$C$};
+\foreach \a/\b in {p/s,s/x,x/y,x/c,y/d,y/dc}\draw[ink,->] (\a)--(\b);
+\end{tikzpicture}
+\end{center}
+
+\K{优化树}\quad 把选择下推到各自的基表，保留输出列与连接列，乘积加相等选择改为等值连接。可由 $J_1$ 与 $F_D$ 推出 $F_X=(DC.\mathrm{Dno}=\text{‘001’})$。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small,inner sep=3pt}]
+\node (p) at (0,4.6){$\pi_L$};
+\node (j) at (0,3.7){$\bowtie_{J_2}$};
+\node (x) at (-2.2,2.7){$\bowtie_{J_1}$};
+\node (q) at (3.5,2.7){$\pi_{\mathrm{Cno,Cname}}$};
+\node (c) at (3.5,1.7){$C$};
+\node (pd) at (-4.5,1.8){$\pi_{\mathrm{Dno,Dname}}$};
+\node (sd) at (-4.5,.9){$\sigma_{F_D}$};
+\node (d) at (-4.5,0){$D$};
+\node (sq) at (0,1.8){$\sigma_{F_G\land F_X}$};
+\node (dc) at (0,.9){$DC$};
+\foreach \a/\b in {p/j,j/x,j/q,q/c,x/pd,pd/sd,sd/d,x/sq,sq/dc}\draw[ink,->] (\a)--(\b);
+\end{tikzpicture}
+\end{center}
+$DC$ 中三列都要保留。若按第二种读法，先从 $DC$ 单独求出满足条件的车手号集合，用它筛选车手，再与保留全部成绩的 $DC$ 连接，不能把分数条件下推到展示成绩的那份关系上。
+\end{document}

@@ -1,0 +1,195 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微机原理实验}
+\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\gapline}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\opt}[4]{\par\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}llll@{}}A．#1&B．#2&C．#3&D．#4\end{tabular*}\par}
+\newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+闭卷\quad 原科目栏“微机原理实验试题”\qquad 总分\ \gapline
+
+\Q{题一}{30 分}
+汇编语言程序 ABC.ASM 的数据段定义如下。
+\begin{lstlisting}
+data segment
+    data1 dw 678h
+    data2 db 5 dup(0)
+data ends
+\end{lstlisting}
+此程序经编译、连接后，键入以下命令进入 DEBUG 调试状态。
+\begin{lstlisting}
+C:\masm>DEBUG ABC.EXE
+\end{lstlisting}
+问在（1）位置键入 DEBUG 命令\gapline[4.5cm]，屏幕显示下列内容。
+\begin{lstlisting}
+-________ (1)
+5B02:0000 B8015B      MOV    AX,5B01
+5B02:0003 8ED8        MOV    DS,AX
+5B02:0005 A10000      MOV    AX,[0000]
+5B02:0008 BF0200      MOV    DI,0002
+5B02:000B BE0A00      MOV    SI,000A
+5B02:000E BA0000      MOV    DX,0000
+5B02:0011 F7F6        DIV    SI
+5B02:0013 83C230      ADD    DX,+30
+5B02:0016 8815        MOV    [DI],DL
+5B02:0018 47          INC    DI
+5B02:0019 3D0000      CMP    AX,0000
+5B02:001C 75F0        JNZ    000E
+5B02:001E F4          HLT
+5B02:001F 86C4        XCHG   AL,AH
+\end{lstlisting}
+此程序在 DEBUG 中的开始地址为\gapline[3cm]，结束地址为\gapline[3cm]。
+
+代码段的段地址是\gapline[3cm]，程序数据段的段地址是\gapline[3cm]。
+\Space{18mm}
+
+\newpage
+\Q{题一（续）}{}
+问在（2）位置键入 DEBUG 命令\gapline[4cm]，屏幕显示下列内容。
+\begingroup
+\lstset{basicstyle=\footnotesize\ttfamily}
+\begin{lstlisting}
+-________ (2)
+5B01:0000   78 06 00 00 00 00 00 00-00 00 00 00 00 00 00 00   x...............
+5B01:0010   B8 01 5B 8E D8 A1 00 00-BF 02 00 BE 0A 00 BA 00   ..[.............
+5B01:0020   00 F7 F6 83 C2 30 88 15-47 3D 00 00 75 F0 F4 86   .....0..G=..u...
+5B01:0030   C4 AA 86 C4 B1 03 F3 AA-32 C0 AA C3 BE BC 98 BF   ........2.......
+5B01:0040   82 93 B4 60 CD 21 BE 2B-93 BF 82 93 E8 93 E3 C3   ...`.!.+........
+5B01:0050   33 C0 89 3E E6 99 A2 E9-99 A2 EA 99 8A F8 9C 57   3..>...........W
+5B01:0060   33 C9 88 0E 15 98 AC E8-3B E3 75 1D 3C 20 74 F6   3.......;.u.< t.
+5B01:0070   3C 09 74 F2 86 06 EA 99-0A C0 74 EA F6 C7 80 74   <.t.......t....t
+\end{lstlisting}
+问在（3）位置键入 DEBUG 命令\gapline[4cm]，屏幕显示下列内容。
+\begin{lstlisting}
+-________ (3)
+AX=0000   BX=0000   CX=002F   DX=0031   SP=0000   BP=0000   SI=000A   DI=0006
+DS=5B01   ES=5AF1   SS=5B01   CS=5B02   IP=001E   NV UP EI PL ZR NA PE NC
+5B02:001E F4                 HLT
+\end{lstlisting}
+此程序执行结束后，键入\gapline[4cm]命令，数据段显示如下内容。
+\begin{lstlisting}
+5B01:0000   78 06 36 35 36 31 00 00-00 00 00 00 00 00 00 00   x.6561..........
+5B01:0010   B8 01 5B 8E D8 A1 00 00-BF 02 00 BE 0A 00 BA 00   ..[.............
+5B01:0020   00 F7 F6 83 C2 30 88 15-47 3D 00 00 75 F0 F4 86   .....0..G=..u...
+5B01:0030   C4 AA 86 C4 B1 03 F3 AA-32 C0 AA C3 BE BC 98 BF   ........2.......
+5B01:0040   82 93 B4 60 CD 21 BE 2B-93 BF 82 93 E8 93 E3 C3   ...`.!.+........
+5B01:0050   33 C0 89 3E E6 99 A2 E9-99 A2 EA 99 8A F8 9C 57   3..>...........W
+5B01:0060   33 C9 88 0E 15 98 AC E8-3B E3 75 1D 3C 20 74 F6   3.......;.u.< t.
+5B01:0070   3C 09 74 F2 86 06 EA 99-0A C0 74 EA F6 C7 80 74   <.t.......t....t
+\end{lstlisting}
+\endgroup
+问此程序的执行结果是\gapline[7cm]；
+
+程序的功能是\gapline[10.5cm]。
+\Space{19mm}
+
+\newpage
+\Q{题二}{30 分}
+下面是用冒泡排序法将键盘输入的字符按 ASCII 码大小排序的程序，试完成下列程序。
+\begin{lstlisting}[basicstyle=\footnotesize\ttfamily]
+Crlf    macro
+        ...
+        Endm
+Data    Segment
+  Buffer db 30
+  Buff   db 0
+  Buf    db 30 dup(0)
+Data    ends
+Code    Segment
+        Assume cs:code, ds:data
+Start:  mov ax,data
+        mov ds,ax
+        ________________________________________
+        ________________________________________
+        ________________________________________
+        mov ch,0
+        mov cl,buff
+        dec cx
+outlp:  mov dx,cx
+        mov bx,offset buf
+
+inlp:   ________________________________________
+        ________________________________________
+        ________________________________________
+        ________________________________________
+        ________________________________________
+next:   inc bx
+        dec dx
+        jnz inlp
+        loop outlp
+        crlf
+        mov ch,0
+        mov cl,buff
+        mov si,offset buf
+
+disp:   ________________________________________
+        ________________________________________
+        ________________________________________
+        ________________________________________
+        loop disp
+        mov ah,4ch
+        int 21h
+code    ends
+        end start
+\end{lstlisting}
+
+\newpage
+\Q{题三}{40 分}
+用 8255 并行口 A 控制 LED 发光二极管的亮灭，使 8 个 LED 循环依次点亮。
+
+8255 的端口地址是
+\begin{center}
+\begin{tabular}{cccc}\toprule
+控制口&A 端口&B 端口&C 端口\\\midrule
+73H&70H&71H&72H\\\bottomrule
+\end{tabular}
+\end{center}
+\Space{155mm}
+\end{document}

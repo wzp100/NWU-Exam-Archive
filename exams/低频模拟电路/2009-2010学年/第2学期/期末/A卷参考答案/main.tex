@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}低频模拟电路}
+\fancyhead[R]{\footnotesize 2009–2010学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\bidi}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.21,.38)--(0,.03)--(.21,.38)--cycle;
+ \draw[fill=white](-.21,-.38)--(0,-.03)--(.21,-.38)--cycle;
+ \draw(-.29,.12)--(-.29,0)--(.29,0)--(.29,-.12);
+ \node[left]at(-.36,0){$D_z$};\node[right]at(.36,0){$\pm8\,\mathrm V$};
+\end{scope}}
+\newcommand{\zen}[2]{\DioV{#1}{#2}{90}{D_z}\draw(#1-.32,#2+.12)--(#1-.23,#2+.22)--(#1+.23,#2+.22)--(#1+.32,#2+.32);}
+\newcommand{\gen}[2]{\draw[fill=white](#1,#2)circle(.32);\node at(#1,#2){$\sim$};\node[left]at(#1-.36,#2){$u_s$};\node[left]at(#1-.22,#2+.42){$+$};\node[left]at(#1-.22,#2-.42){$-$};}
+\newcommand{\oRx}[3]{\node[left,align=right]at(#1-.13,#2){$#3$};\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);}
+\newcommand{\biPair}[6]{
+ \opRev{.94}{4.8}{A_1}\Op{.94}{.20}{A_2}
+ \draw(0,5.15)node[port]{}node[left]{$#1$}--(.94,5.15) (0,-.15)node[port]{}node[left]{$#2$}--(.94,-.15)
+ (2.59,4.8)--(4.11,4.8)node[dot]{}node[above]{$A$}--(4.11,3.27)node[dot]{}node[right]{$B$}--(4.11,1.73)node[dot]{}node[right]{$C$}--(4.11,.2)node[dot]{}node[below]{$D$}--(2.59,.2);
+ \draw(.94,4.45)--(.49,4.45)--(.49,3.27)--(4.11,3.27)
+ (.94,.55)--(.49,.55)--(.49,1.73)--(4.11,1.73);
+ \Rvl{4.11}{4.03}{#3}\Rvl{4.11}{2.50}{#4}\Rvl{4.11}{.97}{#5}
+ #6
+}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\Q{一、选择填空}{速查，每空 2 分}
+\begin{center}
+\begin{tabular}{c*{8}{c}}
+\toprule
+题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\midrule
+选项 & a、b & a、b & c、b & a、d & c & a1、a2 & a、c & c1、c2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.55em,itemsep=1.1mm]
+\item \K{单向导电} 正偏超过开启电压时正向电流较大。反偏未击穿时，只有很小的反向电流。
+\item \K{放大区} 发射结正偏才能有效注入载流子，集电结反偏有利于收集载流子。
+\item \K{低频响应} 直接耦合能传递直流和交流分量。阻容耦合的串联电容隔直，只传递通带中的交流量。
+\item \K{差模与共模} $u_{id}=u_1-u_2$，$u_{ic}=(u_1+u_2)/2$。共模项用两端的平均值定义。
+\item \K{效率} $\eta=P_o/P_V$，分母为电源提供的功率。选项 d 仅讨论最大不失真输出这一特殊条件。
+\item \K{整流} 利用二极管的单向导电性将交流变成单向的脉动直流。消除纹波属于后续滤波环节。
+\item \K{取样与混合} 电压源带载能力弱，均应选输入电阻高的串联混合。稳定电压取电压样，稳定电流取电流样。
+\item \K{滤波} 保留直流分量，衰减非零频率的纹波，应采用低通滤波器。实际电路只能减小纹波。
+\end{enumerate}
+
+\Q{二、理想二极管分段限幅}{10 分，电压以伏计}
+$D_1$ 阴极为 $+2$，$D_2$ 阳极为 $-4$。先假设两管截止，$R_1$ 无压降，只有 $-4\le u_I\le 2$ 时满足两管均不正偏。越过两侧阈值分别重算得
+\[
+ u_O=\begin{cases}
+ -4,&u_I<-4,\quad D_2\text{ 导通，} D_1\text{ 截止},\\
+ u_I,&-4\le u_I\le2,\quad\text{两管电流均为零},\\
+ (u_I+2)/2,&u_I>2,\quad D_1\text{ 导通，} D_2\text{ 截止}.
+ \end{cases}
+\]
+下限时 $I_{D2}=(-4-u_I)/R_1>0$。上段由 $R_1=R_2$ 分压，$I_{D1}=(u_I-2)/(R_1+R_2)>0$，故正峰为 $+4$，没有平顶。两处分段函数连续。令 $\alpha=\arcsin(1/3)$、$\gamma=\arcsin(2/3)$，一周期内切换和波形如下。
+\begin{center}
+\begin{tikzpicture}[x=.0323cm,y=.29cm,>=Stealth,font=\footnotesize]
+ \draw[->](0,0)--(385,0)node[right]{$\omega t$};
+ \draw[->](0,-7)--(0,7.8)node[above]{$u/\mathrm V$};
+ \foreach\v in{-6,-4,0,2,4,6}{\node[left]at(0,\v){$\v$};}
+ \draw[dotted](0,4)--(90,4) (0,-4)--(318.19,-4) (0,2)--(160.53,2);
+ \draw[dashed,thick,domain=0:360,samples=160]plot(\x,{6*sin(\x)});
+ \draw[very thick,domain=0:360,samples=320]plot(\x,{max(-4,min(6*sin(\x),1+3*sin(\x)))});
+ \foreach\x/\y/\labelx in{19.47/2/\alpha,160.53/2/\pi-\alpha,221.81/-4/\pi+\gamma,318.19/-4/2\pi-\gamma}{
+ \draw[densely dotted](\x,0)--(\x,\y)node[dot]{};
+ \ifdim\y pt>0pt\node[below] at(\x,0){$\labelx$};\else\node[above]at(\x,0){$\labelx$};\fi}
+ \node[above]at(180,0){$\pi$};\node[below]at(360,0){$2\pi$};
+ \draw[dashed,thick](223,6)--(251,6)node[right]{输入 $u_I$};
+ \draw[very thick](223,3.8)--(251,3.8)node[right]{输出 $u_O$};
+\end{tikzpicture}
+\end{center}
+\newpage
+\Q{三、1．静态工作点}{20 分题，分压器负载效应}
+各电容对直流开路。基极分压器的戴维南等效为
+\[
+ U_T=10\times\frac{15}{20+15}=4.2857\,\mathrm V,\qquad R_B=20\parallel15=8.5714\,\mathrm{k}\Omega .
+\]
+题目没有指定 $U_{BEQ}$，先取硅管常用估值 $0.7\,\mathrm V$。下列代入值用伏、千欧、毫安。
+\[
+\begin{aligned}
+ I_{BQ}&=\frac{U_T-U_{BEQ}}{R_B+(\beta+1)R_e}
+ =\frac{4.2857-0.7}{8.5714+101\times2}=0.0170285\,\mathrm{mA},\\
+ I_{CQ}&=\beta I_{BQ}=\boxed{1.70285\,\mathrm{mA}},\qquad
+ I_{EQ}=(\beta+1)I_{BQ}=1.71988\,\mathrm{mA},\\
+ U_{CEQ}&=V_{CC}-I_{CQ}R_c-I_{EQ}R_e
+ =10-3.40570-3.43976=\boxed{3.15455\,\mathrm V}.
+\end{aligned}
+\]
+核对 $U_C=6.5943>U_B=4.1398>U_E=3.4398$，放大区假设成立。分压器两支路的电流差为 $(10-4.1398)/20-4.1398/15\simeq0.0170\,\mathrm{mA}$，等于基极电流。
+
+\Q{三、2．电压放大倍数}{中频，无外接负载}
+取信号耦合电容交流短路，忽略管子输出电阻，室温下热电压取 $26\,\mathrm{mV}$。基极支路和信号源分压为
+\[
+ \begin{aligned}
+ r_{be}&=r_{bb'}+\frac{26\,\mathrm{mV}}{I_{BQ}}=1.62685\,\mathrm{k}\Omega,\\
+ Z_b&=r_{be}+(\beta+1)R_e=203.62685\,\mathrm{k}\Omega,\\
+ R_i&=R_B\parallel Z_b=8.22520\,\mathrm{k}\Omega,\quad
+ k=\frac{\dot U_b}{\dot U_s}=\frac{R_i}{R_i+R_s}=0.80440.
+ \end{aligned}
+\]
+由 $\dot I_b=k\dot U_s/Z_b$，两侧分别是反相集电极输出、同相发射极输出，
+\[
+ \boxed{A_{v1}=-\frac{\beta R_c}{Z_b}k=-0.79008},\qquad
+ \boxed{A_{v2}=\frac{(\beta+1)R_e}{Z_b}k=0.79798}.
+\]
+由 $R_c=R_e$ 可独立检验 $A_{v2}/A_{v1}=-(\beta+1)/\beta=-1.01$。
+
+\Q{三、3．端口电阻}{输入置零和测试源}
+输入电阻已得 $\boxed{R_i=8.225\,\mathrm{k}\Omega}$。令独立信号源为零，集电极测试电压不改变基极电流，故 $\boxed{R_{o1}=R_c=2\,\mathrm{k}\Omega}$。发射极加测试电压 $u_x$，向管内流的电流等于 $(\beta+1)u_x/[r_{be}+(R_s\parallel R_B)]$。另一支路为 $R_e$，故
+\[
+ \boxed{R_{o2}=R_e\parallel\frac{r_{be}+R_s\parallel R_B}{\beta+1}
+ =2\,\mathrm{k}\Omega\parallel\frac{1.62685+1.62162}{101}\,\mathrm{k}\Omega
+ =31.65\,\Omega}.
+\]
+\newpage
+\Q{三、4．最大不失真输出}{发射极未旁路}
+截止时，集电极向上的电压余量为 $I_{CQ}R_c=3.40570\,\mathrm V$。向下摆动时，集电极电位下降而发射极电位上升，每增加 $\Delta i_C$，管压降减少 $[R_c+(1+1/\beta)R_e]\Delta i_C$。令饱和压降为 $U_{CES}$，则最大正弦输出有效值为
+\[
+ \boxed{U_{o1,\max}=\frac1{\sqrt{2}}\min\left\{I_{CQ}R_c,\;
+ \frac{(U_{CEQ}-U_{CES})R_c}{R_c+(1+1/\beta)R_e}\right\}} .
+\]
+若取 $U_{CES}=0.2\,\mathrm V$，饱和侧先受限，峰值为 $(3.15455-0.2)/2.01=1.4699\,\mathrm V$，得 $\boxed{U_{o1,\max}\simeq1.039\,\mathrm V}$。代回 $3.15455-2.01\times1.4699\simeq0.20$。
+\Hint{若用 $U_{CES}=0.3\,\mathrm V$，结果为 $1.004\,\mathrm V$。理想化取零则为 $1.110\,\mathrm V$。若导通压降取 $0.6\,\mathrm V$，同一组公式给出 $I_{CQ}=1.7503\,\mathrm{mA}$、$U_{CEQ}=2.9636\,\mathrm V$、$A_{v1}=-0.7902$、$A_{v2}=0.7981$、$R_i=8.225\,\mathrm{k}\Omega$、$R_{o2}=31.26\,\Omega$，此时取 $U_{CES}=0.2\,\mathrm V$ 得 $0.972\,\mathrm V$。}
+
+\Q{四、测量放大器}{15 分，级间的差分极性}
+三只运放均在线性区。图中 $B$、$C$ 两点因虚短分别为 $u_1$、$u_2$。输入端无电流，自 $B$ 流向 $C$ 的电流 $i=(u_1-u_2)/R_1$ 也流过上下两只 $R_2$，有
+\[
+ u_A=u_1+iR_2,\quad u_D=u_2-iR_2,\quad
+ u_D-u_A=\left(1+\frac{2R_2}{R_1}\right)(u_2-u_1).
+\]
+末级的同相端电位 $u_+=R_4u_D/(R_3+R_4)$，反相端输入来自 $u_A$。列反相端电流方程可得
+\[
+ u_o=\left(1+\frac{R_4}{R_3}\right)u_+-\frac{R_4}{R_3}u_A
+ =\boxed{\frac{R_4}{R_3}\left(1+\frac{2R_2}{R_1}\right)(u_2-u_1)}.
+\]
+若输入同为 $u$，则首级输出均为 $u$，次级相减得零，符合共模抑制的要求。
+
+\Q{五、1．原电路}{10 分题，电压串联负反馈}
+$T_1$ 基极电压升高，$T_1$ 集电极电位下降，$T_2$ 集电极电位上升，运放输出升高。由 $R_f$、$R_{b2}$ 分压得到的 $T_2$ 基极电压也升高，抵消原差模变化。反馈取输出电压，加到差分对另一输入端，故为\Ans{电压串联负反馈}。
+
+在深度负反馈且基流造成的压降可忽略时，
+\[
+ U_i\simeq U_{B1}\simeq U_{B2}\simeq\frac{R_{b2}}{R_f+R_{b2}}U_o,\qquad
+ \boxed{A_{uvf}\simeq 1+\frac{R_f}{R_{b2}}}.
+\]
+\newpage
+\Q{五、2．改为并联反馈}{反相输入节点}
+把 $R_{b1}$ 的信号源端接地，将 $R_{b2}$ 的接地端改接 $U_i$，$R_f$ 不动。下图把差分对及后接运放合画为一个高增益放大器，两输入端仍分别是 $T_1$、$T_2$ 的基极。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.13cm,y=1.06cm]
+ \Op{4.08}{1.95}{A}
+ \draw(0,2.30)node[port]{}node[left]{$U_i$}--(2.78,2.30)node[dot]{}--(4.08,2.30)node[above left]{$B_2$}
+ (0,1.60)--(4.08,1.60)node[below left]{$B_1$}
+ (2.78,2.30)--(2.78,3.72)--(6.58,3.72)--(6.58,1.95)node[dot]{}
+ (5.73,1.95)--(7.25,1.95)node[port]{}node[right]{$U_o$};
+ \Gr{0}{1.60}\Rh{1.32}{2.30}{R_{b2}}\Rh{4.65}{3.72}{R_f}
+ \draw[fill=white](.87,1.48)rectangle(1.77,1.72);\node[below]at(1.32,1.46){$R_{b1}$};
+\end{tikzpicture}
+\end{center}
+输入电流和反馈电流在 $B_2$ 相加，构成电压并联负反馈。按 $U_{B2}\simeq U_{B1}\simeq0$，
+\[
+ \frac{U_i}{R_{b2}}+\frac{U_o}{R_f}\simeq0,\qquad
+ \boxed{A_{uif}\simeq-\frac{R_f}{R_{b2}}}.
+\]
+若把 $R_{b1}$ 随输入线移至 $B_2$，而以 $R_{b2}$ 接 $B_1$ 至地，分母相应改为 $R_{b1}$。极性检查为正输入使 $T_2$ 集电极电位降低，输出应为负。
+
+\Q{六、阶跃响应}{15 分，跟随器与自举积分}
+理想运放 $A_2$ 的反相端电流为零，从输出返回反相端的电阻上没有压降，故 $u_o=u_C$。它是电压跟随器，隔离电容节点与后级负载，并把电容电压送回 $A_1$ 同相端的分压网络。
+
+令 $k=R_f/R_1=R_2/R'=10^{-3}$。运放 $A_1$ 的两输入端电位均为 $u_o/(1+k)$，由反相端电流关系
+\[
+ u_{o1}=(1+k)\frac{u_o}{1+k}-k u_I=u_o-k u_I.
+\]
+所以 $A_1$ 起差动运算作用，使充电电阻两端电压 $u_{o1}-u_C=-k u_I$ 与已充电压无关。输入阶跃后该压差恒为 $1\,\mathrm{mV}$，有
+\[
+ C\frac{du_o}{dt}=\frac{u_{o1}-u_C}{R}
+ =\frac{10^{-3}}{10^5}\,\mathrm A=10\,\mathrm{nA},
+ \quad \frac{du_o}{dt}=0.010\,\mathrm{V/s}.
+\]
+初值为零，$u_o(t)=0.010t\,\mathrm V$（$t$ 以秒计），故升至 $6\,\mathrm V$ 所需时间
+\[
+ \boxed{t=6/0.010=600\,\mathrm s=10\,\mathrm{min}}.
+\]
+\Hint{以电荷验算，$10\,\mathrm{nA}\times600\,\mathrm s=6\,\mu\mathrm C=1\,\mu\mathrm F\times6\,\mathrm V$。若漏掉 $A_2$ 到 $A_1$ 的回路，将误用普通 RC 指数充电公式。}
+\end{document}

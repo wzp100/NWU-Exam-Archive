@@ -1,0 +1,92 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\oiint}{\mathop{\ooalign{\hfil$\displaystyle\iint$\hfil\cr\hfil$\bigcirc$\hfil\cr}}\nolimits}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数手写疑为 1125　考试日期栏留空\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small\heiti 答题说明：请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
+\Q{一、单项选择题}{每题 4 分，共 20 分}
+\MI{1} 直线 $L_1:\dfrac{x-a_1}2=\dfrac{y-a_2}{-2}=\dfrac{z-a_3}{-1}$ 与
+$L_2:\dfrac{x-b_1}c=\dfrac{y-b_2}5=\dfrac{z-b_3}{-2}$ 相互垂直，则 $c=$\MPick。
+\MRow{$5$}{$3$}{$4$}{$1$}
+\MI{2} 设函数 $f(x,y)=|x|+|y|+b$，$D=\{(x,y)\mid x^2+y^2\le a^2\}$，则 $\displaystyle\lim_{a\to0}\frac1a\iint_D f(x,y)\MD\sigma$ 的值为\MPick。
+\MRow{$b$}{$b/\pi$}{$0$}{$\pi b$}
+\MI{3} $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\sum_{j=1}^n\frac{n}{(n+i)(n^2+j^2)}=$\MPick。
+\MRow{$\dfrac{\pi\ln2}4$}{$\dfrac{\pi^2}{16}$}{$2\ln2$}{不存在}
+\MI{4} 设函数 $f(x)=\begin{cases}x^2-1,&-\pi\le x<0,\\x^2+1,&0\le x<\pi,\end{cases}$ 则其 Fourier 级数在点 $x=\pi$ 处收敛于\MPick。
+\MRow{$\pi^2$}{$\pi$}{$0$}{$2$}
+\MI{5} 设 $y_1(x),y_2(x),y_3(x)$ 是常系数齐次线性微分方程 $y'''+py''+qy'+ry=0$ 的特解，则 $y=C_1y_1(x)+C_2y_2(x)+C_3y_3(x)$（其中 $C_1,C_2,C_3$ 为任意常数）是\MPick。
+\MPair{该方程的通解}{该方程的解}{该方程的特解}{不一定是该方程的解}
+\Q{二、填空题}{每题 4 分，共 20 分}
+\MI{6} 二阶微分方程 $y''+y=\ME^{-x}\cos x$ 的特解可设为\MF[65mm]。
+\MI{7} 曲线 $\begin{cases}y^2=4\sqrt x,\\z^2=2-x^2\end{cases}$ 在点 $(1,-2,1)$ 处的切线方程为\MF[60mm]。
+\MI{8} 函数 $z=\dfrac{x-y}{x^2+y^2}$ 在点 $P(2,2)$ 处的最大变化率为\MF。
+\newpage
+\MI{9} 设 $f(x)=x\displaystyle\int_{\sqrt{\pi/6}}^x\frac{\cos y^2}{y}\MD y$，则 $\displaystyle\int_0^{\sqrt{\pi/6}} f(x)\MD x=$\MF。
+\MI{10} 设 $u=\ln(\ME^x+\ME^y),\ x=z^3,\ y=\ln z$，则 $\dfrac{\MD u}{\MD z}=$\MF[43mm]。
+\Q{三、计算与证明题}{每小题 10 分，共 60 分}
+\MI{11} 求直线 $L:\dfrac x1=\dfrac{y-2}{-1}=\dfrac{z-1}1$ 在平面 $\Pi:x+y-2z+5=0$ 上的投影直线的方程。
+\Space{55mm}
+\MI{12} 求二元函数 $f(x,y)=x^2y^2(4-x-y)$ 在闭区域 $D$ 上的最小值与最大值，其中 $D$ 由 $x$ 轴、$y$ 轴和直线 $x+y=k$ 所围成，$k$ 为非负常数。
+\Space{48mm}
+\MI{13} 求微分方程 $y''+2y'-3y=(-2x+1)\ME^x$ 的通解。
+\newpage
+\MI{14} 计算三重积分
+\[
+ \iiint_V\left[x^{2025}\cos x+y^{2025}\cos y+z^{2025}\right]\MD V ,
+\]
+其中积分区域 $V$ 由 $z=\sqrt{x^2+y^2}$ 的内部及 $x^2+y^2+z^2\le R^2$ 所确定。
+\Space{52mm}
+\MI{15} 计算
+\[
+ I=\oiint_\Sigma\frac{x^2\MD y\MD z+y^2\MD z\MD x}{x^2+y^2+z^2}+z\MD x\MD y,
+\]
+其中 $\Sigma$ 为由柱面 $x^2+y^2=R^2$，平面 $z=R$ 和平面 $z=-R$ 所围立体表面的外侧。
+\Space{55mm}
+\MI{16} 将函数 $f(x)=\dfrac1{x^2-x-12}$ 展开成 $(x+2)$ 的幂级数，并写出其收敛域。
+\end{document}

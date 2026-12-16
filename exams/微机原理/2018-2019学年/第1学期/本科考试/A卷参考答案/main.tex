@@ -1,0 +1,251 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微机原理}
+\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\gapline}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\opt}[4]{\par\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}llll@{}}A．#1&B．#2&C．#3&D．#4\end{tabular*}\par}
+\newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\begingroup\small
+\setlength{\parskip}{2pt}
+\Q{客观题速查}{第 1 题按原字面说明}
+\begin{center}\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{c*{10}{c}}\toprule
+一、题号&1&2&3&4&5&6&7&8&9&10\\\midrule
+选择&B、C&D&D&C&C&B&B&A&B&D\\\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{cl}\toprule
+二、题号&填写内容\\\midrule
+1&$+124$\\
+2&$-127\sim+127$\\
+3&溢出、进位或借位、允许可屏蔽中断\\
+4&总线接口部件、执行部件\\
+5&寄存器间接、寄存器\\
+6&软件中断、装入指针到通用寄存器及 ES\\
+7&随机存取存储器 RAM、只读存储器 ROM\\
+8&除法错、单步、断点、溢出、INT n 软件中断\\
+9&代码段、代码段的段值\\\bottomrule
+\end{tabular}
+\end{center}
+\Q{一、单项选择题}{}
+\begin{enumerate}[itemsep=2pt]
+\item \K{题意不唯一}　同宽度下正数 1 的原码与补码完全相同，故 C 成立。0 若取原码中的正零，则 B 也成立。若要求正负两个原码零都与补码一致，则 B 不成立。以 8 位为例，$-1$ 的原码为 81H、补码为 FFH，所以 A 不成立。
+\item \K{D．封装}　8086 有 40 根引脚，20 是地址位数，16 是数据总线宽度。
+\item \K{D．直接存储器存取}　DMA 由控制器逐次组织外设和内存间传送，CPU 负责初始化与完成处理。
+\item \K{C．刷新}　DRAM 以电荷保存状态，泄漏会使信息丢失，须定期刷新。
+\item \K{C．程序计数器}　保存下一条指令的地址。8086 中 IP 给出段内偏移，CS 给出代码段。B 的“地址”过于宽泛。
+\item \K{B．标志字}　FLAGS 宽 16 位，其中状态和控制标志只占一部分，不按有效标志数计宽度。
+\item \K{B．静态存储}　SRAM 以双稳态电路存位，正常供电时无须周期刷新。
+\item \K{A．中断管理}　8259 管理请求、屏蔽、优先级以及中断响应等。
+\item \K{B．级联}　主片每一路带一片 4 通道从片，最多 $4\times4=16$ 个终端通道。
+\item \K{D．原型 8250}　原型 INS8250 在基址加 0 至 6 共七个偏移实现寄存器，有些由读写方向或 DLAB 复用。预留的译码窗口可为 8 字节，后续型号还可能有偏移 7 的暂存寄存器。型号区别参见 \href{https://courses.cs.umbc.edu/undergraduate/CMPE310/Spring05/cpatel2/data_sheets/16550.pdf}{National Semiconductor 的 UART 对照资料}。
+\end{enumerate}
+
+\endgroup
+\newpage
+\Q{二、填空题}{逐项核对}
+\begin{enumerate}[itemsep=6pt]
+\item \K{正补码}\quad 符号位为 0，$0111\,1100_2=64+32+16+8+4=124$。十六进制为 7CH，可反向验证。
+\item \K{定点原码}\quad 一位符号、七位绝对值，幅度最大为 $2^7-1=127$。正零与负零对应同一真值，不能得到 $-128$。
+\item \K{有符号与无符号}\quad OF 表示有符号结果越界，CF 表示无符号加法进位或减法借位。例如 $7\mathrm{FH}+1=80\mathrm H$，OF 置 1 而 CF 为 0。IF 置 1 允许响应可屏蔽外部中断，但不决定 NMI 是否有效。
+\item \K{两个部件}\quad BIU 负责形成地址、取指、存储器及 I/O 总线访问和指令队列，EU 负责译码与运算执行。二者可以重叠工作。
+\item \K{方括号的作用}\quad $[SI]$ 指向默认段 DS 中偏移为 SI 的内存字，SI 给出有效地址。BX 直接接收该字，故源是寄存器间接，目的是寄存器寻址。
+\item \K{指令分类}\quad \mx{INT n} 触发类型 $n$ 的软件中断。\mx{LES DI,[SI]} 把内存中的远指针低字送 DI，高字送 ES，属于地址传送指令。
+\item \K{读写能力}\quad RAM 能直接随机读写，常分为静态与动态两类。ROM 以只读使用为主，还包括可编程、可擦写等型号。
+\item \K{内部中断分类}\quad 除法错对应类型 0，单步对应 1，断点 INT 3 对应 3，溢出 INTO 在 OF 为 1 时触发类型 4，其余指定类型可用 INT n。注意类型 2 分给外部 NMI，不能把 0 至 4 全写作内部中断。
+\item \K{代码段}\quad CS 存放 16 位代码段段值，左移四位得到段基址，再加 IP 得取指物理地址，按 20 位总线截取。例如 \mx{1234H:0010H} 对应 12350H。
+\end{enumerate}
+\Q{三、1．外设接口编址}{独立与统一}
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{.98\linewidth}{lXX}\toprule
+比较项&独立编址&统一编址\\\midrule
+空间&单独 I/O 地址空间&内存和外设共享地址空间\\
+指令&用 IN、OUT 等专用指令&用普通访存指令及其寻址方式\\
+优点&不占内存地址，读写对象清楚&操作与寻址方式灵活\\
+代价&专用指令和寄存器受限，需区分 I/O 周期&占用部分内存地址，译码与访问属性须正确配置\\\bottomrule
+\end{tabularx}
+\end{center}
+例如独立编址时，内存 0050H 与 I/O 口 0050H 可以是不同对象，取决于总线周期类型。统一编址时同一物理字节地址不能同时选中两个响应器件。
+
+\newpage
+\begingroup\small
+\setlength{\parskip}{2pt}
+\Q{三、2．基本存储器读总线周期}{最小模式，无等待状态}
+\begin{center}
+\begin{tikzpicture}[wire,x=2.84cm,y=.73cm,font=\footnotesize]
+ \foreach \x in{0,1,2,3,4}{\draw[densely dashed,gray](\x,0)--(\x,10.6);}
+ \foreach\k in{0,...,3}{
+  \pgfmathtruncatemacro{\t}{\k+1}
+  \node at(\k+.5,10.41){$T_\t$};
+  \draw(\k,9.70)--(\k,9.05)--(\k+.67,9.05)--(\k+.67,9.70)--(\k+1,9.70);}
+ \foreach\y/\l in{9.38/{CLK},8.06/{M/\overline{IO}},6.74/{ALE},5.44/{AD_{15:0}},4.14/{\overline{RD}},2.84/{DT/\overline R},1.54/{\overline{DEN}},.26/{READY}}{\node[left]at(-.04,\y){$\l$};}
+ \draw(0,8.36)--(4,8.36);
+ \draw(0,6.44)--(.14,6.44)--(.14,7.04)--(.84,7.04)--(.84,6.44)--(4,6.44);
+ \draw(0,5.44)--(.12,5.44)--(.17,5.78)--(.92,5.78)--(.97,5.44)
+       (.12,5.44)--(.17,5.10)--(.92,5.10)--(.97,5.44);
+ \draw[dashed](.97,5.44)--(2.1,5.44) (3.22,5.44)--(4,5.44);
+ \draw(2.1,5.44)--(2.15,5.78)--(3.17,5.78)--(3.22,5.44)
+      (2.1,5.44)--(2.15,5.10)--(3.17,5.10)--(3.22,5.44);
+ \node at(.545,5.44){地址};\node at(1.55,5.75){换向};\node at(2.66,5.44){有效数据};
+ \draw(0,4.44)--(1.05,4.44)--(1.05,3.84)--(3.11,3.84)--(3.11,4.44)--(4,4.44);
+ \draw(0,2.54)--(4,2.54);
+ \draw(0,1.84)--(1.45,1.84)--(1.45,1.24)--(3.5,1.24)--(3.5,1.84)--(4,1.84);
+ \draw(0,.54)--(4,.54);
+ \draw[->](3,6.66)node[above]{采样}--(3,5.84);
+\end{tikzpicture}
+\end{center}
+图示逻辑时序，未按器件的传播延时比例绘制。$T_1$ 输出地址，用 ALE 锁住复用地址。$T_2$ 总线换向，读信号有效，收发器按接收方向使能。$T_3$ 末采样数据，$T_4$ 撤销读选通、释放总线。若 READY 不满足，则需插入等待状态。
+
+\Q{三、3．中断一般过程}{请求、响应、服务和返回}
+中断源发出请求，CPU 在允许的边界判定屏蔽与优先级。对可屏蔽外部中断，响应周期取得类型码。8086 把 FLAGS 压栈并清 IF、TF，再保存 CS、IP，按向量取新 CS、IP。服务程序保存需用寄存器，识别并处理事件，按需清中断源和发 EOI，恢复寄存器。IRET 弹出 IP、CS、FLAGS，恢复原执行流。
+
+\Q{三、4．类型码、向量及向量表}{索引与入口}
+类型码 $n$ 是 8 位编号。向量是服务程序入口的段值与偏移。8086 从物理地址 0 起排列 256 项，每项 4 字节即为向量表。入口 IP 取自物理 $4n$ 处的字，CS 取自 $4n+2$ 处的字。例如 $n=8$，入口指针在 20H 至 23H，并非从 20H 执行服务代码。
+
+\Q{三、5．8237 传送类型}{以存储器为参照}
+读传送用 MEMR 和 IOW，从内存到外设。写传送用 IOR 和 MEMW，从外设到内存。校验传送走地址、计数与握手过程，不产生实际读写选通。通常先提出 DREQ，仲裁后申请总线，获得许可后输出地址和 DACK，按类型传送并更新地址及计数，终结计数或外部结束条件到来后结束。单字节、块、请求、级联属于工作方式。
+
+\Q{三、6．8250 的收发}{并串转换与状态}
+发送时查 THRE 或用中断得知保持寄存器空，写入并行字符。移位器逐帧串行输出起始位、数据位、可选校验位与停止位。接收时检测起始位，按位采样、校验、检查停止位，将并行字符送接收缓冲寄存器并置数据就绪，CPU 查状态、读数据。要区分保持寄存器空与移位器也空，最后一帧完全送完应检查 TEMT。
+
+
+\endgroup
+\newpage
+\Q{四、计算题}{段基址与有效地址}
+五条指令均未用 BP 和段超越，默认段是 DS。物理地址
+\[
+ P=(DS\ll 4)+EA=40000\mathrm H+EA.
+\]
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{clll}\toprule
+题号&源寻址方式&有效地址 $EA$（十六进制）&物理地址\\\midrule
+1&直接&0100&40100H\\
+2&寄存器间接&0100&40100H\\
+3&寄存器相对&$0100+0100=0200$&40200H\\
+4&基址变址&$0100+2000=2100$&42100H\\
+5&相对基址变址&$0350+0100+2000=2450$&42450H\\\bottomrule
+\end{tabular}
+\end{center}
+均读取一个字，表中为低字节物理地址，高字节在下一地址。第 1、2 条同址，第 5 条比第 4 条多 0350H，和两条指令的位移差相符。
+
+\Q{四、编程题 1．冒泡排序}{无符号字，降序}
+五空依次为 \Ans{\mx{99}、\mx{ADD}、\mx{NEXT5}、\mx{NEXT3}、\mx{NEXT0}}，其中 99 为十进制数。
+\begin{lstlisting}
+        LEA     DI,BUFFER
+        MOV     BL,99
+NEXT0:  MOV     SI,DI
+        MOV     CL,BL
+NEXT3:  MOV     AX,[SI]
+        ADD     SI,2
+        CMP     AX,[SI]
+        JNC     NEXT5
+        MOV     DX,[SI]
+        MOV     [SI-2],DX
+        MOV     [SI],AX
+NEXT5:  DEC     CL
+        JNZ     NEXT3
+        DEC     BL
+        JNZ     NEXT0
+        HLT
+\end{lstlisting}
+AX 保存左边的字，指针加 2 指向右边的字。若左值大于或等于右值，则比较不借位，JNC 跳过交换。若左值小，则两数互换，较小者向右移动。每次内循环结束后，未排部分的最小值到达最右端。外循环删去这个已排位置，依次缩短长度。
+\Hint{边界核对。首趟比较 99 对，最后一次读取的字始于 BUFFER+198，不越过 200 字节。末趟只比较一对。一共比较 $99+\cdots+1=4950$ 次。例如序列 3、1、2 经首趟成为 3、2、1，次趟不再交换。}
+
+\newpage
+\Q{四、编程题 2．三态输入与输出寄存器}{奇偶端口与查询}
+\K{（1）接口连接}\quad 按 8086 的 16 位总线实现。用 ALE 锁存地址及高字节使能。输入端口 04E5H 在奇地址，故经高字节通路；输出端口 E504H 在偶地址，故经低字节通路。设 $S_I,S_O$ 为全地址译码后的高有效选择信号，均只在 I/O 周期产生。
+\[
+\begin{aligned}
+ S_I&=[A_{15:0}=\mathtt{04E5H}]\cdot[\overline{BHE}=0]\cdot [\text{I/O 周期}],\\
+ S_O&=[A_{15:0}=\mathtt{E504H}]\cdot[\overline{BHE}=1]\cdot [\text{I/O 周期}].
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[wire,x=.98cm,y=.9cm]
+ \draw(5.2,4.63)rectangle(9.01,7.49) (5.2,.52)rectangle(9.01,3.38);
+ \node at(7.10,7.12){74LS244};\node at(7.10,3.02){74LS374};
+ \draw[->](1.80,6.30)node[left]{外设输入}--(5.2,6.30)node[right]{$A_{7:0}$};
+ \draw[->](9.01,6.30)node[left]{$Y_{7:0}$}--(12.14,6.30)node[right]{$D_{15:8}$};
+ \draw[->](1.80,2.27)node[left]{$D_{7:0}$}--(5.2,2.27)node[right]{$D_{7:0}$};
+ \draw[->](9.01,2.27)node[left]{$Q_{7:0}$}--(12.14,2.27)node[right]{外设输出};
+ \foreach\y/\s/\r in{5.42/I/{IOR},1.25/O/{IOW}}{
+ \LG{2.35}{\y}{\geqslant 1}
+ \draw(.89,\y+.27)node[left]{$\overline S_{\s}$}--(1.82,\y+.27)
+      (.89,\y-.27)node[left]{$\overline{\r}$}--(1.82,\y-.27);}
+ \draw(2.88,5.42)--(4.39,5.42)node[dot]{} (4.39,5.42)|-(5.2,5.69)node[right]{$\overline{1G}$}
+     (4.39,5.42)|-(5.2,5.03)node[right]{$\overline{2G}$};
+ \draw(2.88,1.25)--(5.2,1.25) (5.2,1.06)--(5.50,1.25)--(5.2,1.44);
+ \node[right]at(5.56,1.25){CLK};
+ \draw(9.01,1.25)node[left]{$\overline{OE}$}--(9.89,1.25)--(9.89,.64)
+ (9.63,.64)--(10.15,.64);
+\end{tikzpicture}
+\end{center}
+读取选中端口时，$\overline{S_I}+\overline{IOR}=0$，两组三态门同时导通，其余时刻为高阻。输出寄存器始终使能，$\overline{S_O}+\overline{IOW}$ 在所选写周期结束时上升，锁存该字节。图按字节访问给出，若用 8088，两个外设均接其单一 8 位数据总线且不需 BHE。
+
+\K{（2）查询并连续输出}\quad 以最低位为 bit0，检测掩码 $2^7+2^4+2^3=98\mathrm H$。设 DS 已指向数据段，用 \mx{DATA0} 表示题中的数据首地址 DATA。
+\begin{lstlisting}
+        MOV DX,04E5H
+WAITIN: IN  AL,DX
+        AND AL,98H
+        CMP AL,98H
+        JNE WAITIN
+        MOV SI,OFFSET DATA0
+        MOV CX,10
+        MOV DX,0E504H
+SEND:   MOV AL,[SI]
+        OUT DX,AL
+        INC SI
+        LOOP SEND
+\end{lstlisting}
+校验。98H、FFH 均放行，90H 因 bit3 为零而继续查询。只需首次满足再连续发送，地址为 DATA 至 DATA+9，共十次写入。
+\end{document}

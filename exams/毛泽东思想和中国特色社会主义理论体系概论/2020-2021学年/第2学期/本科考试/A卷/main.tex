@@ -1,0 +1,72 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}毛泽东思想和中国特色社会主义理论体系概论}
+\fancyhead[R]{\footnotesize 2020–2021学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small 姓名\underline{\hspace{18mm}}\quad 年级\underline{\hspace{16mm}}\quad 院系\underline{\hspace{25mm}}\quad 专业\underline{\hspace{22mm}}\quad 学号\underline{\hspace{23mm}}\par}
+{\small 本卷为闭卷，A 卷，印数 2730。注意：此页不可答题，所有答案必须答在答题纸上并标明题号！！！\par}
+\Q{一、名词解释}{16 分（每小题 4 分，共 4 题）}
+\begin{enumerate}
+\item 马克思主义中国化
+\item 社会主义本质论
+\item 新发展理念
+\item “四史”教育
+\end{enumerate}
+\Q{二、辨析题}{12 分（每小题 6 分，共 2 题）}
+\begin{enumerate}
+\item “江山就是人民，人民就是江山”。
+\item “绿水青山就是金山银山”。
+\end{enumerate}
+\Q{三、简答题}{40 分（每小题 10 分，共 4 题）}
+\begin{enumerate}
+\item 党对社会主义建设道路的初步探索有哪些经验教训？
+\item 如何理解新时代我国社会主要矛盾发生的变化？
+\item 如何理解“四个全面”战略布局思想？
+\item 如何理解构建人类命运共同体思想的科学内涵？
+\end{enumerate}
+\Q{四、论述题}{32 分（每小题 16 分，共 2 题）}
+1．“新民主主义革命时期，我们党经过艰辛探索，逐步认识到中国革命必须经过新民主主义这个历史阶段，在此基础上提出了中国革命的任务和战略策略，领导人民取得中国革命胜利。新中国建立之初，我们党深刻认识到，从新民主主义进入社会主义社会需要经历一个过渡阶段，由此形成了党在过渡时期的总路线，顺利完成了社会主义革命任务，进入到了社会主义建设阶段。改革开放以后，我们党深刻总结世界社会主义特别是我国社会主义建设正反两方面经验，作出我国处于社会主义初级阶段的重大判断，并据此提出了党的基本路线，开辟了改革开放和社会主义现代化建设的新局面。党的十八大以来，我们在前人长期奋斗的基础上统筹推进‘五位一体’总体布局、协调推进‘四个全面’战略布局，推动党和国家事业取得历史性成就、发生历史性变革，推动中国特色社会主义进入新时代。”（摘自习近平总书记于 2021 年 1 月 11 日在省部级主要领导干部学习贯彻党的十九届五中全会精神专题研讨班上的讲话）
+
+回顾建党百年中国共产党奋斗历程，谈谈中国共产党做出了哪些重大历史贡献？中国共产党为什么“能”？
+\newpage
+\Q{四、论述题（续）}{第 2 题，16 分}
+2．“党的十八大强调要高举中国特色社会主义伟大旗帜，强调中国特色社会主义是党和人民90多年奋斗、创造、积累的根本成就，必须倍加珍惜、始终坚持、不断发展，号召全党不断探索和把握中国特色社会主义规律，永葆党的生机活力，永葆国家发展动力，奋力开拓中国特色社会主义更为广阔的发展前景。”“中国特色社会主义是改革开放新时期开创的，也是建立在我们党长期奋斗基础上的，是由我们党的几代中央领导集体团结带领全党全国人民历经千辛万苦、付出各种代价、接力探索取得的。”“中国特色社会主义是由道路、理论体系、制度三位一体构成的。党的十八大阐明了中国特色社会主义道路、中国特色社会主义理论体系、中国特色社会主义制度的科学内涵及其相互关系，强调：中国特色社会主义道路是实现途径，中国特色社会主义理论体系是行动指南，中国特色社会主义制度是根本保障，三者统一于中国特色社会主义伟大实践。这是中国特色社会主义的最鲜明特色。”（摘自习近平于 2012 年 11 月 17 日在党的十八届中央政治局第一次集体学习时的讲话）
+
+“中国特色社会主义是改革开放以来党的全部理论和实践的主题，全党必须高举中国特色社会主义伟大旗帜，牢固树立中国特色社会主义道路自信、理论自信、制度自信、文化自信，确保党和国家事业始终沿着正确方向胜利前进。”（摘自习近平总书记 2017 年 7 月 26 日在省部级主要领导干部专题研讨班上的重要讲话）
+
+“今天我们所走的中国特色社会主义道路，是与五千年中华文明分不开的，也是中国人民历经艰难困苦奋斗出来的，是马克思主义基本原理与中国实际和当今时代特征相结合的产物，是历史的必然，是人民的选择。人间正道是沧桑。不管有多少艰难险阻，我们都将沿着这条道路坚定不移地走下去。”（摘自习近平总书记于 2019 年 5 月 14 日同希腊总统帕夫洛普洛斯会谈时的讲话）
+
+回顾七十余年新中国发展史尤其是四十余年改革开放史，谈谈中国特色社会主义理论与实践的发展历程和中国特色社会主义为什么“好”？
+\end{document}

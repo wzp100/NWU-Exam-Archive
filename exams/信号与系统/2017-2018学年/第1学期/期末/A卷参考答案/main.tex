@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}信号与系统}
+\fancyhead[R]{\footnotesize 2017–2018学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、简答题}{频谱与系统特性}
+\Hint{约定 $F(\iu\omega)=\int_{-\infty}^{\infty}f(t)\eu^{-\iu\omega t}\ddt t$，逆变换含 $1/(2\pi)$，$\operatorname{Sa}(x)=\sin x/x$，在 0 处取连续极限 1。}
+\keypt{1　周期频谱}连续周期信号的频谱离散，频率为基波的整数倍，常见分段光滑信号的高次谐波系数趋零。实信号的正、负频率系数共轭。
+\keypt{2　第一零点带宽}中心在零、宽 $\tau$、高 1 的门函数谱为 $\tau\operatorname{Sa}(\omega\tau/2)$。带宽是按指定准则衡量的频谱占用宽度。按单边第一零点，$B_\omega=2\pi/\tau$，即 $B_f=1/\tau$ Hz；脉冲加倍宽时带宽减半。两零点间主瓣全宽为 $2/\tau$ Hz，实际旁瓣仍无限延伸。
+\keypt{3　复频响}写 $H(\iu\omega)=|H(\iu\omega)|\eu^{\iu\varphi(\omega)}$。幅频特性是输出与输入稳态正弦幅度之比，反映对各频率的增强、抑制和选择。相频特性是相位差，反映相移与延迟，非线性相位可能使波形畸变。
+\keypt{4　两种变换}在双边拉氏收敛域包含虚轴时，令 $s=\iu\omega$ 可得傅里叶变换。傅里叶法直接展示频谱、调制和滤波效果；缺少实指数权，普通积分的收敛范围较窄，处理非零初态也不如单边拉氏方便。周期信号可借助广义函数作傅里叶分析。
+\Q{二、填空题}{速查}
+\begin{enumerate}[itemsep=1pt]
+\item 正弦信号的幅度、频率、相位。
+\item $H(s)$ 的收敛域包含虚轴。
+\item 所占频带内为常数。
+\item $\dfrac{s^2-4s+13}{s^2+4s+13}$（取正单位高频增益）。
+\item $\pi/100$ s。
+\item $y'''+5y''+8y'+4y=2f'+8f$；$-1$ 与二重极点 $-2$；$-4$。
+\end{enumerate}
+\keypt{1—3　属性与传输}第 1 题按 $A\cos(\omega t+\phi)$ 的三要素作答，任意波形并无唯一三参数描述。稳定有理因果系统的有限极点都在开左半平面，允许有限直通项。无失真传输要求 $y(t)=Kf(t-t_d)$，所以通带幅度为 $|K|$。
+\keypt{4—6　镜像、尺度和因式}全通零点在 $2\pm3\iu$，分子分母在虚轴互为共轭。$\sin(100t)/t$ 的最高角频率为 100，$T_N=\pi/\omega_m$。第 6 题分母为 $(s+1)(s+2)^2$，分子为 $2(s+4)$；交叉相乘后按微分阶次还原。
+\Q{三、1}{冲激变量尺度}
+由 $\delta(2\tau-1)=\delta(\tau-1/2)/2$，
+\[
+ \int_{-\infty}^{t}\eu^{-2\tau}\delta(2\tau-1)\ddt\tau=\boxed{\tfrac12\eu^{-1}u(t-1/2)} .
+\]
+积分上限未越过 $1/2$ 前为零，越过后为 $\eu^{-1}/2$，恰在跳点时按所取阶跃值处理。
+\newpage
+\Q{三、2}{载波调制}
+$\sin(\pi t)/(\pi t)$ 的谱为 $g_{2\pi}(\omega)$。以复指数展开余弦，得到
+\[
+ F(\iu\omega)=\tfrac12g_{2\pi}(\omega-2000\pi)+\tfrac12g_{2\pi}(\omega+2000\pi).
+\]
+两个矩形均高 $1/2$、宽 $2\pi$，谱面积为 $2\pi$，逆变换在 $t=0$ 为 1，符合原式。
+\Q{三、3}{周期冲激列}
+任取包含一个完整冲激且端点不在冲激上的周期，令 $\omega_0=2\pi/T$。第 $k$ 项傅里叶系数
+\[
+ C_k=\frac1T\int_{-T/2}^{T/2}\delta(t)\eu^{-\iu k\omega_0t}\ddt t=\frac1T .
+\]
+逐项变换得 $\displaystyle\mathcal F[\delta_T(t)]=\frac{2\pi}{T}\sum_{k\in\mathbb Z}\delta(\omega-k\omega_0)$。零频冲激权重除以 $2\pi$ 为 $1/T$，对应平均脉冲密度。
+\Q{三、4}{延时与留数}
+取单边变换或因果原像，先去掉延时，
+\[
+ \frac{2s+8}{s(s+1)(s+5)}=\frac8{5s}-\frac3{2(s+1)}-\frac1{10(s+5)} .
+\]
+分式两边同乘 $s(s+1)(s+5)$，二次项消去，余式 $2s+8$。再延后 2 s，
+\[
+ f(t)=\left[\tfrac85-\tfrac32\eu^{-(t-2)}-\tfrac1{10}\eu^{-5(t-2)}\right]u(t-2).
+\]
+起始值为零，稳态值 $8/5$ 与 $\lim_{s\to0}sF(s)$ 一致。
+\Q{四、1}{抽样与恢复}
+\keypt{（1）采样间隔}由 $f_s\ge2f_m=20$ kHz，得 $0<T_s\le50\,\mu\mathrm s$。恰在截止处有谱线时宜取严格小于。
+\keypt{（2）截止范围}已知 $T_s=0.01$ ms，得 $f_s=100$ kHz。原谱占 $[-10,10]$ kHz，最近正频副本占 $[90,110]$ kHz，故可在 $10$ 至 $90$ kHz 之间选截止频率。边界有能量时取 $10<f_c<90$ kHz，理想冲激采样的重建通带增益取 $T_s$。
+\Q{四、2}{梅森公式}
+两个局部回路增益 $L_1=-3/s,\ L_2=-2/s$，不接触，故 $\Delta=1-L_1-L_2+L_1L_2=(1+3/s)(1+2/s)$。三条前向路径的增益为 $4/s^2,1/s,2/s$，都接触两个回路，各余因子均为 1。因此
+\[
+ H(s)=\frac{4/s^2+1/s+2/s}{\Delta}=\boxed{\frac{3s+4}{(s+3)(s+2)}}.
+\]
+极点 $-3,-2$ 均在左半平面，因果系统稳定。若以首回路输入节点为 $A$，则 $A=F/(1+3/s),\ Y=(4/s+1+2)A/(s+2)$，验得同式。
+\newpage
+\Q{四、3}{零输入与零状态}
+原题 $\varepsilon(t)$ 表示单位阶跃。取 $0^-$ 起的单边变换，$F(s)=1/(s+1)$，$f(0^-)=0$。整理后得到
+\[
+ (s+3)(s+4)Y=(s+7)y(0^-)+y'(0^-)+(2s+3)F(s).
+\]
+\keypt{（1）零输入}保留初态项，
+\[
+ Y_x=\frac{s+6}{(s+3)(s+4)}=\frac3{s+3}-\frac2{s+4},\qquad
+ y_x(t)=3\eu^{-3t}-2\eu^{-4t}\quad(t\ge0).
+\]
+可检验 $y_x(0^+)=1,\ y_x'(0^+)=-1$。
+\keypt{（2）零状态}令初态为零，
+\[
+ Y_f=\frac{2s+3}{(s+1)(s+3)(s+4)}=\frac1{6(s+1)}+\frac3{2(s+3)}-\frac5{3(s+4)},
+\]
+\[
+ y_f(t)=\boxed{\left(\tfrac16\eu^{-t}+\tfrac32\eu^{-3t}-\tfrac53\eu^{-4t}\right)u(t)} .
+\]
+$y_f(0^+)=0$，但 $y_f'(0^+)=2$，符合 $2f'$ 包含 $2\delta(t)$ 带来的导数跳变。
+\Q{四、4}{周期矩形脉冲通过门形滤波器}
+以秒为时间单位，$T=10^{-3}$ s，$\omega_0=2\pi/T=2000\pi$ rad/s。取脉冲中心为原点，周期内仅 $|t|\le T/4$ 为 1，故
+\[
+ C_n=\frac1T\int_{-T/4}^{T/4}\eu^{-\iu n\omega_0t}\ddt t
+ =\begin{cases}
+ 1/2,&n=0,\\
+ \sin(n\pi/2)/(n\pi),&n\ne0.
+ \end{cases}
+\]
+由于输入含离散谱线，输出应逐项乘频响，得到
+\[
+ y(t)=\frac12H(0)+2\sum_{n=1}^{\infty}\frac{\sin(n\pi/2)}{n\pi}H(\iu n\omega_0)\cos(n\omega_0t)
+\]
+（这里 $H$ 为实偶门形函数）。按题图 $H(\iu\omega)=g_{2\pi}(\omega)$，通带 $|\omega|<\pi$，仅保留直流，故 \Ans{$y(t)=1/2$}。输入占空比为 $1/2$，平均值检验相符。
+\Hint{若门宽记作 $2\Omega$，上述求和只保留 $n\omega_0<\Omega$ 的项。若谱线落在门的跳点，需按题设端点增益单独计算。}
+\end{document}

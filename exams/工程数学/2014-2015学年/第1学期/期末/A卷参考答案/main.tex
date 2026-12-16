@@ -1,0 +1,118 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}工程数学}
+\fancyhead[R]{\footnotesize 2014–2015学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题}{答案速查}
+\begin{center}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule (1)&(2)&(3)&(4)&(5)\\\midrule
+$8$&$-4$&$-2$&$0.8$&$5/18$\\\bottomrule
+\end{tabular*}
+\end{center}
+\Hint{本卷有同卷参考答案。以下按原题重新推导，结果与原附解一致，正交特征向量可差一个符号。}
+\MAns{(1)}{逆序对} 逐项数其右侧较小者，得 $4+3+0+1+0=8$。共十对，顺序对只有 $(1,3),(1,2)$。
+\MAns{(2)}{行列式的乘法性} $|2AB^{-1}|=2^3|A|/|B|=8\cdot 2/(-4)=-4$，再乘 $|B|$ 即得 $|2A|=16$。
+\MAns{(3)}{相容性} 交换第二、三行后，系数矩阵的对角元均为 $\lambda$，其余均为 $1$。按行求和或取全一向量和其正交补分解，原行列式为 $-(\lambda+2)(\lambda-1)^2$。$\lambda=1$ 时三式相同，有解。$\lambda=-2$ 时将三式相加得 $0=1-2+4=3$，无解。其他值有唯一解。
+\MAns{(4)}{容斥} $P(AB)=P(A)P(B\mid A)=0.4$，所以 $P(A\cup B)=0.5+0.7-0.4=0.8$，介于 $0.7$ 和 $1$ 之间。
+\MAns{(5)}{有放回抽样} 正次与次正两种次序互斥，合计 $2\cdot(10/12)(2/12)=5/18$。也可用补集 $1-(10/12)^2-(2/12)^2$。
+\Q{二}{代数余子式与行相关}
+将第三行换成 $(1,2,3,2)$，再沿该行展开，恰得所求和。注意原矩阵中
+\[
+ R_1+R_4=(-2,-1,-4,-1)+(5,0,6,2)=(3,-1,2,1)=R_2.
+\]
+这一关系与第三行无关，故行列式为 $\boxed{0}$。事实上删除第三行后，任取三列也保持该关系，四个代数余子式都为零。
+\Q{三}{分块矩阵求逆}
+令 $B$ 为左上角三阶块。沿第一行展开得 $\det B=2-6+6=2$，由代数余子式得
+\[
+ \operatorname{adj}B=
+ \begin{pmatrix}2&6&-4\\-3&-6&5\\2&2&-2\end{pmatrix},\quad
+ A^{-1}=\operatorname{diag}(B^{-1},1/2)
+ =\begin{pmatrix}
+ 1&3&-2&0\\-3/2&-3&5/2&0\\1&1&-1&0\\0&0&0&1/2
+ \end{pmatrix}.
+\]
+验算 $B\operatorname{adj}B=2I_3$，右下角乘积为 $2\cdot(1/2)=1$。
+\newpage
+\Q{四}{自由变量与特解}
+将第一、二式相加可解出 $x_2$，代回第一式求 $x_1$。第三式恒为第一式的 $3/2$ 倍减第二式的 $1/2$ 倍，故增广矩阵可化为
+\[
+ \begin{pmatrix}
+ 1&0&-2&2&-1/2\\0&1&-1&1&-1/2\\0&0&0&0&0
+ \end{pmatrix}.
+\]
+令 $x_3=s,\ x_4=t$。齐次方程组基础解系为
+\[
+ \xi_1=(2,1,1,0)^{\mathsf T},\qquad \xi_2=(-2,-1,0,1)^{\mathsf T}.
+\]
+令 $s=t=0$ 得特解 $\eta=(-1/2,-1/2,0,0)^{\mathsf T}$，于是非齐次通解为
+$\boxed{x=\eta+s\xi_1+t\xi_2}$，其中 $s,t\in\MR$。代入原方程，$\eta$ 对应的左端为 $(0,1,-1/2)^{\mathsf T}$，两个方向均给出零向量。
+\Q{五}{列向量的最大无关组}
+依次记四列为 $\alpha_i$。前三列构成的行列式按第三行减第一行计算，得 $(-2)\cdot2=-4\ne0$。列均在三维空间，故 $\{\alpha_1,\alpha_2,\alpha_3\}$ 是一个最大无关组。直接比较得
+\[
+ \alpha_3-\alpha_1=(2,3,0)^{\mathsf T}-(1,0,1)^{\mathsf T}
+ =(1,3,-1)^{\mathsf T}=\alpha_4 .
+\]
+\Q{六}{实对称矩阵的正交对角化}
+\MAns{(1)}{秩一分解} 令 $u=(-1,-1,1)^{\mathsf T}$，可逐项核查 $A=I-uu^{\mathsf T}$。因 $u^{\mathsf T}u=3$，$Au=-2u$。对任意 $x\perp u$，有 $Ax=x$。两空间维数和为三，故全部特征向量为
+\[
+ \lambda=-2:\quad cu\quad(c\ne0),\qquad
+ \lambda=1:\quad (s,t,s+t)^{\mathsf T}\quad((s,t)\ne(0,0)).
+\]
+\MAns{(2)}{构造正交基} 在 $u^\perp$ 中取 $v=(1,-1,0)^{\mathsf T}$ 和 $w=(1,1,2)^{\mathsf T}$，二者点积为零，故可取
+\[
+ P=\left(\frac{u}{\sqrt3},\frac{v}{\sqrt2},\frac{w}{\sqrt6}\right),\qquad
+ P^{-1}AP=P^{\mathsf T}AP=\operatorname{diag}(-2,1,1).
+\]
+检验 $P^{\mathsf T}P=I$，特征值之和 $0$ 等于 $\operatorname{tr}A$。
+\Q{七}{密度积分与分布函数}
+\MAns{(1)}{归一化} $\int_0^4 kx\MD x=8k=1$，所以 $k=1/8$。
+\MAns{(2)}{累计概率} 在 $[0,4)$ 内积分得 $\int_0^x t/8\MD t=x^2/16$，从而
+\[
+ F(x)=\begin{cases}0,&x<0,\\ x^2/16,&0\le x<4,\\1,&x\ge4.\end{cases}
+\]
+两端连续，区间内部求导还原密度。
+\MAns{(3)}{支撑区间} $P\{2\le\xi<6\}=F(6)-F(2)=1-1/4=\boxed{3/4}$。直接积分 $\int_2^4 x/8\MD x$ 也得此值。
+\end{document}

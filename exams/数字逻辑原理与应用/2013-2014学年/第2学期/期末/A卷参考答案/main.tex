@@ -1,0 +1,327 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字逻辑原理与应用}
+\fancyhead[R]{\footnotesize 2013–2014学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node[above]at(.85,1.29){FF$_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\gt}[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.44,-.45) rectangle (.44,.45);\node at(0,0){$#3$};
+ \ifnum#4=1 \Nout{.53}{0}\else \draw(.44,0)--(.62,0);\fi
+\end{scope}}
+\newcommand{\hi}[2]{\draw (#1,#2)node[port]{}node[above]{1};}
+\newcommand{\MonoInput}[1]{
+ \draw[->](-.30,0)--(7.50,0)node[right]{$t$};
+ \draw[->](0,-.22)--(0,3.05)node[left]{$u_I$};
+ \foreach \y/\l in {.80/2,1.60/4}{\draw[dashed](0,\y)node[left]{\l}--(6.92,\y);}
+ \draw[thick,domain=0:6.75,samples=120,smooth]plot(\x,{1.20-1.20*cos(120*\x)});
+ \draw[->](-.30,-3.02)--(7.50,-3.02)node[right]{$t$};
+ \draw[->](0,-3.24)--(0,-.54)node[left]{$u_O$};
+ \ifnum#1=1
+ \foreach \u in {.91226,3.91226}{
+   \draw[densely dashed](\u,1.60)--(\u,-3.02);
+   \draw[densely dashed](\u+1.50,.8)--(\u+1.50,-3.02);}
+ \node[left]at(0,-1.08){H};\node[left]at(0,-3.02){L};
+ \draw[very thick](0,-1.08)--(.91226,-1.08)--(.91226,-3.02)--(2.41226,-3.02)--(2.41226,-1.08)
+ --(3.91226,-1.08)--(3.91226,-3.02)--(5.41226,-3.02)--(5.41226,-1.08)--(6.75,-1.08);
+ \fi}
+\newcommand{\schmitt}[1]{\begin{center}
+ \begin{tikzpicture}[wire,font=\small,x=.94cm,y=.89cm]
+ \draw(0,-1.23)rectangle(2.62,1.43);
+ \foreach \x/\y/\l in {.85/1.16/8,1.77/1.16/4,.85/-.96/1,1.77/-.96/5,.22/.52/2,.22/-.34/6,2.37/.09/3}
+ \node at(\x,\y){\l};
+ \draw(.85,1.43)--(.85,2.25)--(2.95,2.25)node[right]{6 V} (1.77,1.43)--(1.77,2.25)node[dot]{};
+ \draw(0,.52)--(-.65,.52)--(-.65,-.34)--(0,-.34)
+ (-.65,.09)node[dot]{}--(-1.49,.09)node[port]{}node[left]{$u_I$};
+ \draw(2.62,.09)--(3.47,.09)node[port]{}node[right]{$u_O$};
+ \draw(.85,-1.23)--(.85,-2.70)--(1.77,-2.70)node[dot]{}--(1.77,-2.11) (1.77,-1.23)--(1.77,-1.93);
+ \draw(1.45,-1.93)--(2.09,-1.93) (1.45,-2.11)--(2.09,-2.11)node[right]{$0.01\,\mu\mathrm F$};\Gr{1.77}{-2.70}
+ \begin{scope}[shift={(6.05,0)}]\MonoInput{0}\end{scope}
+ \end{tikzpicture}\FF{#1}
+\end{center}}
+\newcommand{\tabOneSixOne}[1]{
+ \begin{center}\small
+ \textbf{表 #1\quad 74LS161 功能表}\par\smallskip
+ \begin{tabular}{cccccl}\toprule
+ CP & $\overline R_D$ & $\overline{\rm LD}$ & EP$\cdot$ET & $Q_3Q_2Q_1Q_0$ & 工作状态\\\midrule
+ $\times$ & 0 & $\times$ & $\times$ & 0000 & 异步清零\\
+ $\uparrow$ & $\times$ & 0 & $\times$ & $D_3D_2D_1D_0$ & 同步置数\\
+ $\uparrow$ & 1 & 1 & 0 & \multicolumn{2}{c}{保持}\\
+ $\uparrow$ & 1 & 1 & 1 & \multicolumn{2}{c}{计数}\\\bottomrule
+ \end{tabular}
+ \end{center}}
+\newcommand{\cellSixOne}[3]{\begin{scope}[shift={(#1,#2)},font=\footnotesize]
+ \draw(0,0)rectangle(4.28,3.22) (0,.36)--(.21,.52)--(0,.68);
+ \node at(.54,.74){CP};\node at(2.14,1.76){\textbf{74LS161}};
+ \node[left]at(4.19,2.12){CO};\node[right]at(.09,2.12){ET};
+ \node[right]at(.09,1.30){EP};
+ \node at(2.14,1.25){#3};
+ \foreach \x/\y in {.66/3,1.65/2,2.64/1,3.63/0}{\node at(\x,2.98){$Q_\y$};\node at(\x,.24){$D_\y$};}
+ \node at(1.21,.75){$\overline R_D$};\node at(3.15,.75){$\overline{\mathrm{LD}}$};
+ \draw(1.15,.5)--(1.15,0) (3.15,.5)--(3.15,0);
+ \Nout{1.15}{-.09}\Nout{3.15}{-.09}
+\end{scope}}
+\newcommand{\gap}[1][21mm]{\underline{\hspace{#1}}}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\Q{一、填空题}{每空 1 分，速查}
+\begin{center}
+\begin{tabular}{cl}\toprule
+题号&参考填法\\\midrule
+1&$11001,\ 10110,\ 10111$\\
+2&$0100\,0101.0111$，$0111\,1000.1010$\\
+3&$(70.31)_8,\ (38.64)_{16}$\\
+4&与、或、非\\
+5&最小、最大\\
+6&代数法、卡诺图法\\
+7&$2^n$\\
+8&1、1\\
+9&组合、时序\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{1．负数编码}\quad 按四位二进制数值另加符号位。负数原码加前缀 1，反码保留符号位，将数值位逐位取反。反码再加 1 得补码，反算为 $-16+4+2+1=-9$。
+
+\textbf{2．逐位编码}\quad 按 4、5、7 编 8421 码，余 3 码先将每一位分别加 3，得到 7、8、10 的四位二进制数。小数点位置不动，个位加 3 与十分位互不进位。
+
+\textbf{3．按位分组}\quad 八进制按 $111\,000.011\,001$ 分组，十六进制按 $0011\,1000.0110\,0100$ 分组。均等于 $56+25/64$。
+
+\textbf{4、5．规范式}\quad 与、或、非是基本运算。规范与或式由各个使函数为 1 的最小项相或。规范或与式由各个使函数为 0 的最大项相与。
+
+\textbf{6．静态冒险}\quad 一次只改一个输入时，可将其他输入固定后检查两路是否形成 $X+\bar X$ 或 $X\bar X$。还可按两级门的实际实现，在卡诺图找没有同一圈覆盖的相邻 1 格或相邻 0 格。
+
+\textbf{7．完全译码}\quad $n$ 位代码有 $2^n$ 种，各自对应一条输出线。
+
+\textbf{8．异步控制}\quad 横线说明直接复位和置位都是低有效。正常时钟工作要求两者都无效，故均取 1。若填 0、1，将一直处于复位。
+
+\textbf{9．状态}\quad 仅依赖当前输入的为组合逻辑。以内部状态保存历史信息的为时序逻辑。
+
+\Q{二、简答题}{每题 6 分}
+\textbf{1．进位链}\quad 从第 1 位起编号，第 $i$ 位的输入为 $A_i,B_i,C_{i-1}$，输出的进位为 $C_i$。取 $G_i=A_i B_i,\ P_i=A_i\oplus B_i$，则
+\[
+ C_i=G_i+P_i C_{i-1}
+ =G_i+\sum_{j=1}^{i-1}G_j\prod_{k=j+1}^{i}P_k
+      +C_0\prod_{k=1}^{i}P_k .
+\]
+此处求和是逻辑或，连乘是逻辑与。取 $P_i=A_i+B_i$ 也得同一结果，因为两输入同为 1 时已经产生进位。若将 $C_i$ 定义为第 $i$ 位的输入进位，式中进位下标整体加一。
+
+行波进位按递推式逐位等待，结构规则、门数少，最坏延时随位数近似线性增加。先行进位先产生各组 $P,G$，按展开式并行形成进位，速度快，但门的输入数和连线增加，多位时需分组。
+\newpage
+\Q{二、简答题（续）}{每题 6 分}
+\textbf{2．竞争与冒险}\quad 同一输入沿不同延时的路径传到后级，信号到达先后不一，会发生竞争。竞争使输出可能短时出现不应有的跳变，称为冒险。例 $F=AB+\bar AC$，当 $B=C=1$ 时，理想 $F=1$，但 $A$ 变化时两项可能短暂同为 0。加入冗余项 $BC$ 可消除此处的静态 1 冒险。
+
+\textbf{3．时序设计}\quad 明确输入输出、时钟及初始条件，抽象状态，列原始状态图或表。合并等价状态并编码，选择触发器，求次态和输出方程，再由特性表求激励函数并化简。画电路，逐态检查规定转移、输出、自启动和时序约束。
+
+\Q{三、1．反函数}{5 分，德摩根定律}
+逻辑代数中取反函数即逐项求补。第三项中的 $B+D$ 求补后为 $\bar B\bar D$，得到
+\[
+ \boxed{\bar F=(\bar A+\bar B+\bar C)(B+\bar C+D)(C+\bar B\bar D)} .
+\]
+按 $ABCD$ 给输入编号，原式为 0 的位置为 $0,3,6,7,8,11$。代入上式，恰好这些位置取 1。
+
+\Q{三、2．化简}{5 分，卡诺图}
+\begin{center}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$&00&01&11&10\\\hline
+00&0&1&1&0\\
+01&1&1&1&0\\
+11&$-$&$-$&$-$&0\\
+10&0&1&$-$&0
+\end{tabular}
+\qquad
+\begin{tabular}{cc}\toprule
+圈组编号&乘积项\\\midrule
+$1,3,5,7,9,11,13,15$&$D$\\
+$4,5,12,13$&$B\bar C$\\\bottomrule
+\end{tabular}
+\end{center}
+所以 $\boxed{F=D+B\bar C}$。前一组覆盖所有奇数格，后一组除重叠格与无关格外只添所需的 $m_4$，未覆盖任一指定 0 格。
+
+\Q{三、3．八选一实现}{5 分，按地址展开}
+\[
+ F=AB+\overline{AB}\,C=AB+C=\sum m(1,3,5,6,7).
+\]
+设地址 $A_2A_1A_0=ABC$，使能端置有效，取同相输出。数据端按最小项编号从零起顺接 $0,1,0,1,0,1,1,1$。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \draw(0,0)rectangle(4.23,4.98);\node at(2.11,2.42){8 选 1};
+ \foreach\x/\n/\v in{.78/2/A,2.11/1/B,3.44/0/C}{
+ \draw(\x,4.98)node[below]{$A_\n$}--(\x,5.47)node[above]{$\v$};}
+ \foreach\n/\v in{0/0,1/1,2/0,3/1,4/0,5/1,6/1,7/1}{
+ \draw(-.94,4.18-.54*\n)node[left]{\v}--(0,4.18-.54*\n)node[right]{$D_\n$};}
+ \draw(4.23,2.65)node[left]{$Y$}--(5.48,2.65)node[right]{$F$}
+ (4.23,1.02)node[left]{$\overline{\mathrm{EN}}$}--(5.48,1.02)node[right]{0};\Nout{4.32}{1.02}
+\end{tikzpicture}
+\end{center}
+校验时取 $C=1$，所有奇数地址均选 1。$C=0$ 时仅地址 6 的 $AB=11$，偶数端恰好只有 $D_6=1$。
+\newpage
+\Q{四、1．组合电路}{12 分，不一致检测}
+第一级三门自上而下给出 $\bar A,B+C,\overline{BC}$。第二级与非，末级再与非，由双重否定
+\[
+ F=\overline{\ \overline{\bar A(B+C)}\cdot\overline{A\,\overline{BC}}\ }
+ =\bar A(B+C)+A(\bar B+\bar C)=(A\oplus B)+(A\oplus C).
+\]
+\begin{center}
+\begin{tabular}{c|cccccccc}\toprule
+$ABC$&000&001&010&011&100&101&110&111\\\midrule
+$\bar A(B+C)$&0&1&1&1&0&0&0&0\\
+$A\,\overline{BC}$&0&0&0&0&1&1&1&0\\
+$F$&0&1&1&1&1&1&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+输入全相同输出 0，否则输出 1。独立检查可取 $F=\overline{\bar A\bar B\bar C+ABC}$，零点同为 000、111。
+
+\Q{四、2．同步时序电路}{12 分，反馈与余态}
+三只 D 触发器共钟，$Y_i=Q_i$。每一路 D 输入前均有反相器，和前级输出端的小圆圈抵消。中间复合门的两支分别接 $\bar Q_1,Q_0$ 和 $Q_1,\bar Q_0$。于是
+\[
+ \begin{aligned}
+ D_2&=Q_2^+=\bar Q_2Q_1Q_0,\\
+ D_1&=Q_1^+=\bar Q_1Q_0+Q_1\bar Q_0=Q_1\oplus Q_0,\\
+ D_0&=Q_0^+=\bar Q_2\bar Q_0.
+ \end{aligned}
+\]
+\begin{center}
+\begin{tabular}{c|cccccccc}\toprule
+$Y_2Y_1Y_0$&000&001&010&011&100&101&110&111\\\midrule
+$D_2$&0&0&0&1&0&0&0&0\\
+$D_1$&0&1&1&0&0&1&1&0\\
+$D_0$&1&0&1&0&0&0&0&0\\
+次态&001&010&011&100&000&010&010&000\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \foreach\x/\y/\t in{0/1.56/000,2.68/1.56/001,5.36/1.56/010,8.04/1.56/011,10.72/1.56/100,0/0/111,4.32/0/101,6.4/0/110}
+   \node[draw,rectangle,rounded corners=4pt,minimum width=12mm,minimum height=6.5mm](n\t)at(\x,\y){\t};
+ \foreach\a/\b in{000/001,001/010,010/011,011/100,111/000,101/010,110/010}\draw[->](n\a)--(n\b);
+ \draw[->](n100.north)--++(0,.63)-|(n000.north);
+\end{tikzpicture}
+\end{center}
+正常环由 0 递增至 4 后回到 0，是同步五进制加法计数器。三个未用状态最多一拍回到正常序列，可以自启动。
+
+\Q{五、1．BCD 范围判断}{12 分，用无关项化简}
+令 $A,B,C,D$ 为权为 8、4、2、1 的输入位。$F$ 在 4、5、6、7、8 取 1，在 0 至 3 及 9 取 0，若保证合法 BCD，10 至 15 为无关项。卡诺图按 $AB$ 行、$CD$ 列排。
+\begin{center}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$&00&01&11&10\\\hline
+00&0&0&0&0\\
+01&1&1&1&1\\
+11&$-$&$-$&$-$&$-$\\
+10&1&0&$-$&$-$
+\end{tabular}
+\qquad
+\begin{tabular}{cc}\toprule
+圈组&乘积项\\\midrule
+$4,5,6,7,12,13,14,15$&$B$\\
+$8,10,12,14$&$A\bar D$\\\bottomrule
+\end{tabular}
+\end{center}
+得 $\boxed{F=B+A\bar D}$，接线见下页。$B$ 覆盖 4 至 7，$A\bar D$ 在 8、9 中只选 8，两组均不包括 0 至 3。
+\newpage
+\Q{五、1．BCD 范围判断（续）}{接线与输入范围}
+\begin{center}
+\begin{tikzpicture}[wire]
+ \draw(0,0)node[left]{$D$}--(1.03,0);\Inv{1.03}{0}\draw(1.82,0)--(3.45,0)
+ (0,.60)node[left]{$A$}--(3.45,.60);
+ \gt{3.89}{.30}{\&}{0}
+ \draw(4.51,.30)--(6.35,.30) (0,.90)node[left]{$B$}--(6.35,.90);
+ \gt{6.79}{.60}{\ge1}{0}
+ \draw(7.41,.60)--(8.60,.60)node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+\Hint{如果将“否则”理解为还需拒绝所有非法 BCD 码，不能再利用无关项。此时 4 至 7 要求 $A=0,B=1$，8 必须精确为 1000，故改用 $F_{\text{严}}=\bar A B+A\bar B\bar C\bar D$。}
+\begin{center}
+\begin{tikzpicture}[wire]
+ \foreach\x/\u in{0/A,3/B,6/C,9/D}{
+ \draw(\x,3.26)node[left]{$\u$}--++(.50,0);\Inv{\x+.50}{3.26}
+ \draw(\x+1.29,3.26)--++(.48,0)node[right]{$\bar{\u}$};}
+ \gt{4.45}{2.06}{\&}{0}
+ \draw(2.91,2.35)node[left]{$\bar A$}--(4.01,2.35) (2.91,1.77)node[left]{$B$}--(4.01,1.77);
+ \draw(4.01,-.40)rectangle(4.89,1.21);\node at(4.45,.405){\&};
+ \foreach\y/\u in{1.02/A,.61/\bar B,.2/\bar C,-.21/\bar D}{
+ \draw(2.91,\y)node[left]{$\u$}--(4.01,\y);}
+ \draw(5.07,2.06)--(6.08,2.06)--(6.08,1.55)--(7.02,1.55)
+ (4.89,.405)--(6.08,.405)--(6.08,.95)--(7.02,.95);
+ \gt{7.46}{1.25}{\ge1}{0}
+ \draw(8.08,1.25)--(8.86,1.25)node[right]{$F_{\text{严}}$};
+\end{tikzpicture}
+\end{center}
+
+\Q{五、2．一位数码比较器}{12 分，仅用原变量输入}
+\begin{center}
+\begin{tabular}{cc|c|cc}\toprule
+$A$&$B$&比较&$F_1$&$F_2$\\\midrule
+0&0&$=$&1&1\\
+0&1&$<$&0&1\\
+1&0&$>$&1&0\\
+1&1&$=$&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+$F_1$ 的唯一零点为 $01$，$F_2$ 的唯一零点为 $10$，故
+\[
+ \boxed{F_1=\overline{\bar A B}=A+\bar B,\quad
+ F_2=\overline{A\bar B}=\bar A+B}.
+\]
+限制输入为原变量，使用两只同输入与非门产生内部反相量，另两只与非门分别实现上式。图上同名端相连。
+\begin{center}
+\begin{tikzpicture}[wire]
+ \foreach\y/\u/\v/\w in{2.45/A/B/1,.65/B/A/2}{
+ \gt{1.84}{\y}{\&}{1}
+ \draw(0,\y)node[left]{$\u$}--(.71,\y)node[dot]{} (.71,\y+.28)--(.71,\y-.28)
+ (.71,\y+.28)--(1.40,\y+.28) (.71,\y-.28)--(1.40,\y-.28)
+ (2.46,\y)--(4.27,\y)node[midway,above]{$\overline{\u}$}--(4.27,\y+.28)--(5.50,\y+.28)
+ (4.27,\y-.28)node[left]{$\v$}--(5.50,\y-.28);
+ \gt{5.94}{\y}{\&}{1}
+ \draw(6.56,\y)--(7.81,\y)node[right]{$F_\w$};}
+\end{tikzpicture}
+\end{center}
+$A=B$ 时两只末级门均至少有一个输入为 0，故输出 11。$A>B$ 时仅下支输入全 1，输出 10。交换 $A,B$ 两输出随之交换，得到 01。
+\end{document}

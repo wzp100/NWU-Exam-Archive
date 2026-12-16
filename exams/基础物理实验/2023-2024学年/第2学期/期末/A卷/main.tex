@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}基础物理实验}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+\newcommand{\blank}{\underline{\hspace{21mm}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\parskip}{1.5pt}
+\Hint{闭卷，印数 400。所有答案必须写在答题纸上，并写清题号，写在其它位置一律无效。严守考试纪律，凡有任何违纪行为者本科目记零分。务必在答题纸相应位置填写任课老师姓名（选课老师）。}
+\Q{第一部分　误差理论（一）填空题}{20 分中的 12 分}
+第 2、3 小题各 2 分，其余各小题每空 1 分。
+\begin{enumerate}
+\item 被测量的真值是一个理想概念，一般来说真值是不知道的。为了对测量结果的误差进行估算，很多时候用约定真值来代替真值求误差，请列出三种常用的约定真值\blank、\blank、\blank。
+\item 测量铜块的密度 $\rho$ 和不确定度得到的结果是 $\rho=(8.35\pm0.07)\,\mathrm{Kg/m3}$（$p=0.683$），此不确定度表达的含义是\underline{\hspace{61mm}}。
+\item 对一物理量进行多次等精度测量，其目的是\underline{\hspace{55mm}}。
+\item 两个直接测量值分别为 $0.58361\,\mathrm{mm}$ 和 $10.0\,\mathrm{mm}$。它们的和为\blank\,mm，它们的乘积为\blank\,$\mathrm{mm^2}$。数据处理过程中，绝对误差一般保留\blank 位。
+\item 作图法处理数据时，作图应满足\blank、\blank 等规范。
+\end{enumerate}
+\Q{二、单选题}{每题 2 分，共 8 分}
+\begin{enumerate}[start=1]
+\item 在计算数据时，当有效数字位数确定以后，应将多余的数字舍去。设计算结果的有效数字取 4 位，则下列不正确的取舍是（\quad ）\ChoiceRow{$4.32749\to4.328$}{$4.32750\to4.328$}{$4.32751\to4.328$}{$4.32850\to4.328$}
+\item 关于逐差法，下面说法中正确的是（\quad ）\ChoiceLong{对任何测量数据均可用逐差法处理。}{因为逐差具有充分利用数据、减小误差的优点，所以对所有测量数据都应用逐差法处理。}{逐差法适用条件是测量次数据足够多。}{逐差法适用条件是自变量等间距变化，且与因变量之间的函数关系为线性关系。}
+\item 在进行 $n$ 次测量的情况下，任一次测量值的实验标准偏差为（\quad ）\Choice{$\sqrt{\dfrac{\sum (x_i-\bar x)^2}{n-1}}$}{$\sqrt{\dfrac{\sum (x_i-\bar x)^2}{n(n-1)}}$}{$\sqrt{\dfrac{\sum |x_i-\bar x|}{n-1}}$}{$\sqrt{\dfrac{\sum |x_i-\bar x|}{n(n-1)}}$}
+\item 对某物理量进行直接测量，有如下说法，正确的是（\quad ）\Choice{有效数字的位数由所使用的量具确定。}{一有效数字的位数由被测量的大小确定。}{有效数字的位数主要由使用的量具确定。}{有效数字的位数由使用的量具与被测量的大小共同确定。}
+\end{enumerate}
+\Warn{第 2 小题密度单位按原印字保留。单选 2C 的“次数据”和 4B 开头的“一”均见原件。}
+\newpage
+\Q{第二部分　实验操作}{每题 8 分，共 80 分}
+\Q{第一题　伸长法测量杨氏模量实验}{填空 4 分，计算 4 分}
+\K{填空题（每空 2 分）}　本实验中，用千分尺多次测量钢丝直径时，应选择钢丝的不同位置进行测量，这样做的原因是\blank。本实验中将钢丝形状为制作成细长的圆柱，这样做的原因是\blank。
+
+\K{计算题}　在拉伸法测量钢丝的杨氏模量实验中，在钢丝下端依次悬挂不同个数砝码（每个砝码 $1\,\mathrm{Kg}$）时，某同学实验得到钢丝望远镜筒内标尺的读数的平均值如下表所示。另外，测得钢丝直径平均值 $d=0.715\,\mathrm{mm}$，镜面到标尺的距离 $D=1537.0\,\mathrm{mm}$，钢丝长度 $L=1045.0\,\mathrm{mm}$，光杠杆前足到两后足直线的距离 $b=75.76\,\mathrm{mm}$。请利用逐差法计算所测钢丝的杨氏模量。已知杨氏模量可用下式计算
+\[
+ E=\frac{8MgLD}{\pi d^2b\cdot\Delta n}.
+\]
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule
+砝码个数&1&2&3&4&5&6\\\midrule
+标尺的读数平均值 $\bar n_i$（cm）&1.905&1.435&0.910&0.395&$-0.125$&$-0.610$\\\bottomrule
+\end{tabular}\end{center}
+\Space{26mm}
+\Q{第二题　声速测量实验}{填空 4 分，简答 4 分}
+\K{填空题（每空 1 分）}　利用“驻波法”测量声波波长时，随着换能器 $S_1$、$S_2$ 间距增大在示波器上观察到的现象是\blank，通过测量\blank 来确定声波的波长。用相位比较法测量空气声速时，连续两次出现李萨如图形呈一、三象限直线时，换能器的位置变化为 $9.27\,\mathrm{mm}$，若超声频率为 $37.109\,\mathrm{kHz}$，则声速是\blank。若将介质换成水，和空气中相比，测得的声速将\blank（填“增大”或“减小”）。
+
+\K{简答题}　本实验为什么选择超声波为测量对象，测量时超声波的频率为什么调至 40 千赫左右？\Space{24mm}
+\Q{第三题　金属线胀系数的测量实验}{简答 3 分，计算 5 分}
+\K{简答题}　测量金属线胀系数时，测量结果往往会出现较大误差，请简要分析原因。
+\Space{14mm}
+\K{计算题}　下表是在测量金属线胀系数实验中所得到的升温过程中铜管形变量的测量结果。已知在 $25\,^\circ\mathrm C$ 时，铜管的长度是 $40.00\,\mathrm{cm}$，请根据表中数据，利用作图法求出该金属的线胀系数（自己设计坐标）。
+\begin{center}\small\begin{tabular}{lrrrrrrrr}\toprule
+温度（$^\circ\mathrm C$）&25&30&35&40&45&50&55&60\\
+形变量 $\Delta l$（mm）&0.201&0.241&0.280&0.313&0.368&0.401&0.441&0.482\\\bottomrule
+\end{tabular}\end{center}
+\Q{第四题　光电效应实验}{8 分，原件未标各小题分值}
+\K{简答 1}　本实验中选用的是什么光源，选用该光源的原因是什么？\Space{12mm}
+\K{简答 2}　爱因斯坦光电效应方程为 $\dfrac12mv^2=h\nu-h\nu_0$，式中 $h$ 为普朗克常量。说明测量普朗克常数的原理。（不涉及仪器操作，说明相关概念，给出测量公式）\Space{20mm}
+\Q{第五题　单缝夫琅和费衍射实验}{填空 4 分，计算 4 分}
+\K{填空题（每空 1 分）}　单缝衍射实验中，将单缝的宽度逐渐变小，衍射条纹将\blank，本实验所用光源是\blank，若换成白光光源，衍射条纹将\blank。若将单缝换成圆孔，衍射条纹的特点是\blank。
+
+\K{计算题}　某同学在单缝衍射实验中沿光屏上光强分布方向每隔 0.3\,mm 测量一个光强数据，测得的衍射光强分布数据如下表（仅测到正负一级极小附近）。另外测得单缝到光屏的距离为 95.30\,cm，所用光源为半导体激光器，发光波长为 650\,nm。请根据表中数据计算所测得的单缝宽度。要求利用作图法确定暗条纹的位置。若所用单缝的实际宽度为 0.30\,mm，计算本次测量的相对误差。
+\begin{center}\small\begin{tabular}{*{9}{r}}\toprule
+25.6&6.6&34.9&161.8&368.3&679.7&1036.0&1246.5&1251.9\\
+1254.6&1111.3&783.1&456.1&211.1&66.7&7.4&15.2&41.0\\\bottomrule
+\end{tabular}\end{center}
+\Warn{原表首格印作“25.6.”。表格按先上排、后下排连续读数。}
+\Q{第六题　电表改装与校准实验}{简答 4 分，设计 4 分}
+\K{简答}　简述替代法测量电表内阻的原理。要求画出电路图并说明测量过程。
+\Space{24mm}
+\K{设计题}　请将一个额定电流为 1\,mA、内阻为 160 欧姆的毫安表改装成一个量程为 1.0\,V 的电压表。
+\begin{enumerate}[label=（\arabic*）]
+\item 写出改装原理，计算出相关的电阻值，画出电路图。
+\item 某同学对该改装表进行校准和定级，测得的标准表和对应改装表的示数如下表所示。请根据表中数据，确定被改装表的准确度级别，并画出校准曲线。
+\end{enumerate}
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+标准表（V）&0.20&0.40&0.60&0.80&1.00\\
+改装表（V）&0.196&0.401&0.603&0.797&1.006\\\bottomrule
+\end{tabular}\end{center}
+\Q{第七题　等厚干涉及其应用实验}{4 分、2 分、2 分}
+\K{简答题 1}　实验中，测量平凸透镜曲率半径采用了公式 $R=\dfrac{D_m^2-D_n^2}{4(m-n)\lambda}$，而没有直接利用 $R=\dfrac{r_k^2}{k\lambda}$ 的主要原因是什么？\Space{10mm}
+\K{简答 2}　简要描述本实验中所观察到的干涉条纹（颜色、形状、分布等）。\Space{8mm}
+\K{简答 3}　将牛顿环装置换成劈尖装置，若要利用该装置测量薄纸片的厚度，简述测量原理。
+\Space{26mm}
+\Q{第八题　示波器的使用实验}{填空 4 分，单选每题 2 分}
+\K{填空（每空 1 分）}　某同学在示波器上观察利萨如图，发现其为一规则的圆形，则示波器 X 和 Y 通道输入的简谐振动的频率比为\blank、相位差为\blank、振幅比为\blank。若要改变示波器荧光屏上图形水平防线的大小，应旋转\blank 旋钮。
+\Warn{“水平防线”按原件照录，按“水平方向”理解。}
+\begin{enumerate}[start=1]
+\item 利用示波器测量信号振幅，应该读下面哪个旋钮的刻度（\quad ）\ChoiceRow{TIME/DIV}{VOLT/DIV}{LEVEL}{POSITION}
+\item 示波器工作时，$x$ 方向的扫描信号是（\quad ）\ChoiceRow{正弦波信号}{方波信号}{锯齿波信号}{脉冲波信号}
+\end{enumerate}
+\newpage
+\Q{第九题　惠斯通电桥测量电阻}{填空 5 分，设计 3 分}
+\K{填空（每空 1 分）}　自组惠斯通电桥测量电阻时，测量误差来源主要是\blank 和\blank。本实验中主要采取\blank 方法来减小测量误差。若要提高惠斯通电桥灵敏度，可采用的方法是\blank 和\blank。
+
+\K{设计题}　实践中常用到非平衡电桥（即电桥没有调节平衡），现有某种热敏电阻材料（电阻值与温度成线性关系），该材料常被制作成温度传感器。试用非平衡电桥和该热敏电阻材料设计一种温度传感器（温度计已给）。要求简要说明定标过程。\Space{40mm}
+\Q{第十题　伏安法测量电阻实验}{填空 1 每空 1 分，共 6 分，填空 2 为 2 分}
+\K{填空 1}　在伏安法测量电阻实验中，某同学采用电流表内接法、改变电压（电流）进行了多次测量，得到的数据如下表所示（仅给出两组）。表中，$R'_x$ 为由测量数据根据欧姆定律得到的阻值，$R_x$ 为根据电表内阻、对系统误差进行修正后得到的阻值，$\sigma_{R_x}$ 为由电表引起的测量标准偏差。所用电流表最大量程为 10\,mA、内阻为 $8.6\,\Omega$，电压表量程为 1.5\,V、内阻为 $1500\,\Omega$，两表的准确度级别均为 0.5，仪器标准偏差的估算方法为极限误差$/\sqrt3$，误差传递公式为
+\[
+ \sigma_{R_x}=R_x\sqrt{\left(\frac{\sigma_A}{I}\right)^2+\left(\frac{\sigma_V}{U}\right)^2}.
+\]
+请将表格中空白处填写完整。
+\begin{center}\begin{tabular}{crr*{3}{>{\centering\arraybackslash}p{25mm}}}\toprule
+次数&$U$（V）&$I$（mA）&$R'_x$（$\Omega$）&$R_x$（$\Omega$）&$\sigma_{R_x}$（$\Omega$）\\\midrule
+1&0.259&1.63&&&\\
+2&0.509&4.75&&&\\\bottomrule
+\end{tabular}\end{center}
+\K{填空 2}　本实验所用电表刻度盘右下角的“$\sqcap$”符号所代表的含义是\blank。
+\end{document}

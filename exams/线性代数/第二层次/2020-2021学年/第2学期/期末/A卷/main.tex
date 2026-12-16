@@ -1,0 +1,115 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}线性代数（第二层次）}
+\fancyhead[R]{\footnotesize 2020–2021学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数栏留空　考试日期未显示\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\begingroup\small\setlength{\medskipamount}{4pt}
+{\heiti 注意：请将答案写在答题纸上，写在试题纸上的答案无效。}
+\Q{一、填空题}{每小题 4 分，共 16 分}
+\MI{1} 计算行列式 $\begin{vmatrix}2021&2020\\2019&2018\end{vmatrix}=$\MF。
+\MI{2} 设矩阵 $A=\begin{pmatrix}2&1\\-1&2\end{pmatrix}$，矩阵 $B$ 满足 $BA=B+2E$，则 $B=$\MF[45mm]。
+\MI{3} 设 $A,B$ 为满足 $AB=0$ 的任意两个非零矩阵，则必有 $A$ 的\MF[19mm]线性相关，$B$ 的\MF[19mm]线性相关。（填写“行向量”或“列向量”）
+\MI{4} 设矩阵 $A=(a_{ij})_{3\times3}$，满足 $A^*=A^T$，其中 $A^*,A^T$ 分别为 $A$ 的伴随矩阵和转置矩阵。若 $a_{11},a_{12},a_{13}$ 为三个相等的正数，则 $a_{11}=$\MF。
+\Q{二、单项选择题}{每小题 4 分，共 16 分}
+\MI{1} 设 $\lambda_1,\lambda_2$ 是矩阵 $A$ 的两个不同的特征值，对应的特征向量分别为 $\alpha_1,\alpha_2$，则 $\alpha_1,A(\alpha_1+\alpha_2)$ 线性无关的充分必要条件是\MPick。
+\MABCD{$\lambda_1\ne0$}{$\lambda_2\ne0$}{$\lambda_1=0$}{$\lambda_2=0$}
+\MI{2} 设有三张不同的平面，其方程为 $a_{i1}x+a_{i2}y+a_{i3}z=b_i,\ i=1,2,3$，相应的线性方程组的系数矩阵与增广矩阵的秩都为 $2$，则这三张平面的位置关系为\MPick。
+\begin{center}
+\begin{tikzpicture}[x=.168mm,y=-.166mm,line join=round,line cap=round]
+\draw (184,53) rectangle (281,204);
+\draw (203,220)--(203,69)--(261,19)--(261,53) (223,53)--(223,204)--(203,220);
+\draw (166,120)--(184,102)--(203,102) (203,120)--(223,102)--(281,102) (281,86)--(300,86)--(262,120)--(166,120);
+\draw (378,35)--(417,35)--(417,69) (417,136)--(417,187)--(378,187)--(378,35);
+\draw (378,69)--(359,52)--(320,52)--(378,102)--(300,170)--(339,170)--(378,136);
+\draw (378,102)--(436,52)--(475,52)--(417,102)--(495,170)--(456,170)--cycle (378,102)--(417,102);
+\draw (552,18)--(552,52)--(728,203)--(728,170) (552,18)--(688,136)--(688,170);
+\draw (630,86)--(630,120)--(708,52)--(708,18)--(630,86);
+\draw (610,102)--(571,136)--(571,170)--(630,120) (571,170)--(533,203) (537,199)--(537,170);
+\draw (571,136)--(533,136)--(533,170)--(746,170)--(746,136)--(688,136) (610,136)--(650,136);
+\draw (804,18)--(804,50)--(818,62.5) (804,18)--(978,169)--(978,203)--(939,170)--(939,136);
+\draw (842,52)--(842,86)--(916,146) (842,52)--(765,86)--(765,120)--(842,86);
+\draw (842,52)--(920,18)--(920,52)--(869,75);
+\draw (939,136)--(862,169)--(862,203)--(939,170) (939,136)--(1017,102)--(1017,136)--(966,159);
+\foreach \u/\lab in {224/A,397/B,638/C,886/D}\node at (\u,250){(\lab)};
+\end{tikzpicture}
+\end{center}
+\MI{3} 设 $n$ 阶矩阵 $A$ 与 $B$ 等价，则必有\MPick。
+\MABpair{$|A|=a\ (a\ne0)$ 时，$|B|=a$}{$|A|=a\ (a\ne0)$ 时，$|B|=-a$}{当 $|A|\ne0$ 时，$|B|=0$}{当 $|A|=0$ 时，$|B|=0$}
+\MI{4} 设 $A$ 为三阶矩阵。将 $A$ 的第 $2$ 行加到第 $1$ 行得 $B$，再将 $B$ 的第 $1$ 列的 $-1$ 倍加到第 $2$ 列得 $C$，记 $P=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix}$，则\MPick。
+\MABCD{$C=P^{-1}AP$}{$C=P^T AP$}{$C=PAP^{-1}$}{$C=PAP^T$}
+\par\endgroup
+\newpage
+\Q{三、计算证明题}{共 68 分}
+\MI{1}（11 分）计算行列式（$D_n$ 为 $n$ 阶行列式）：
+\[
+ D_n=\begin{vmatrix}
+ 1&n&n&\cdots&n\\n&2&n&\cdots&n\\n&n&3&\cdots&n\\
+ \vdots&\vdots&\vdots&&\vdots\\n&n&n&\cdots&n
+ \end{vmatrix}.
+\]
+\Space{40mm}
+\MI{2}（11 分）已知非齐次线性方程组
+\[
+ \begin{cases}
+ x_1+x_2+x_3+x_4=-1,\\
+ 4x_1+3x_2+5x_3-x_4=-1,\\
+ ax_1+x_2+3x_3+bx_4=1
+ \end{cases}
+\]
+的系数矩阵 $A$ 的秩 $R(A)=2$，求该方程组的通解。
+\Space{47mm}
+\MI{3}（11 分）已知向量组 $a_1=(1,1,1,1)^T,a_2=(0,1,2,3)^T,a_3=(1,2,3,k)^T$ 生成的向量空间的维数是 $2$，求 $k$ 的值。
+\newpage
+\MI{4}（11 分）设 $3$ 阶对称矩阵 $A$ 的特征值为 $\lambda_1=6,\lambda_2=\lambda_3=3$，对应 $\lambda_1$ 的特征向量为 $p_1=(1,1,1)^T$，求 $A$ 及 $A$ 所对应的二次型。（设变量为 $x_1,x_2,x_3$）
+\Space{68mm}
+\MI{5}（12 分）设方阵 $A$ 满足 $A^2-A-2E=0$，请证明 $A+2E$ 可逆。
+\Space{66mm}
+\MI{6}（12 分）设 $n$ 阶方阵 $A$ 满足 $A^2=A$，请证明 $A$ 的特征值只能取 $0$ 或 $1$。
+\end{document}

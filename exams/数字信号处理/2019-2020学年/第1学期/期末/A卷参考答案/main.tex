@@ -1,0 +1,185 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单选题}{答案速查}
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+题号&1&2&3&4&5\\\midrule 答案&D&A&D&D&B\\\bottomrule
+\end{tabular}
+\end{center}
+\keypt{1．周期}解 $4\pi N/3=2\pi k$，即 $2N=3k$。最小正整数解 $N=3$。
+\keypt{2．BIBO 稳定}冲激响应绝对可和与 $H(z)=\sum_nh(n)z^{-n}$ 在单位圆绝对收敛等价，因为 $|z|=1$ 时 $|z^{-n}|=1$。
+\keypt{3．直流分量}$R_5(n)$ 在 $0\le n\le4$ 取 1，其余为 0，故 $X(0)=\sum_{n=0}^7x(n)=5$。
+\keypt{4．滤波器结构}有理 IIR 的分子分母系数、因式分解、部分分式展开分别对应直接型、级联型、并联型。频率采样型在这里属于 FIR 的基本结构。
+\keypt{5．端点约束}对称且偶长度的 II 型在 $\omega=\pi$ 时相邻镜像项符号相反，必有 $H(\eu^{\iu\pi})=0$。反对称且奇长度的 III 型在 $0,\pi$ 均为零。I 型无强制端点零，IV 型只要求直流为零。因此若高通要求在 $\pi$ 处有非零增益，不能用 II、III 型。
+\Q{二、简答题}{系统、变换和滤波器设计}
+\keypt{1．线性与时不变}若 $T[ax_1+bx_2]=aT[x_1]+bT[x_2]$ 且对任意整数 $m$ 有 $T[x(n-m)]=y(n-m)$，则为 LTI 系统。例如 $y(n)=x(n)+2x(n-1)$ 的每一项都是输入的线性组合，移位 $m$ 后得到 $x(n-m)+2x(n-m-1)$，与输出移位完全相同。
+\keypt{2．三种变换}$X(z)=\sum_n x(n)z^{-n}$ 在 ROC 含单位圆时取 $z=\eu^{\iu\omega}$，得到 DTFT。若 $x(n)$ 只在 $0\le n<N$ 可能非零，则 $N$ 点 DFT 是该 DTFT 在 $\omega_k=2\pi k/N$ 处的等距采样。一般序列在频域取这 $N$ 个样值后作 IDFT，得到时域按 $N$ 周期折叠之和。
+\keypt{3．DFT 计算卷积}分别补零至同一长度 $N$，算 $X_N=\operatorname{DFT}_N x$、$H_N=\operatorname{DFT}_N h$，逐项相乘再作 $N$ 点 IDFT。因复指数正交，得到 $y_N(n)=\sum_{r\in\mathbb Z}y(n+rN)$，故要避免不同周期重叠。对于从 0 开始、长度分别为 $L,M$ 的序列，取 $N\ge L+M-1$ 即可，尾端超出长度的零删去。
+\keypt{4．IIR 与 FIR}FIR 的冲激响应有限长，常以非递归抽头实现，系数有限即稳定，对称或反对称时能获得严格的广义线性相位。IIR 的冲激响应无限长，通常靠反馈实现，同样幅频指标下往往阶数较低，但须检查极点及量化后的稳定性，一般只能近似线性相位。递归与否是结构特点，分类依据仍是冲激响应长度。
+\newpage
+\Q{二、简答题（续）}{冲激响应与滤波器设计}
+\keypt{5．脉冲响应不变法}对因果模拟滤波器，若 $H_a(s)=\sum_i A_i/(s-p_i)$，取 $h(n)=T h_a(nT)$，则
+\[
+ H(z)=T\sum_i\frac{A_i}{1-\eu^{p_iT}z^{-1}} .
+\]
+模拟左半平面极点映入单位圆，保留采样时刻的冲激响应形状，主频带频率线性对应 $\omega=\Omega T$。模拟谱以 $2\pi/T$ 为间隔重复叠加，故高频不充分衰减时会混叠，适于带限近似较好的低通或带通。若定义不乘 $T$，仅改变增益。
+\Q{三、1　DTFT 性质}{复共轭与实部}
+\keypt{（1）共轭序列}把共轭移出求和，指数同时反号，得
+\[
+ \sum_n x^*(n)\eu^{-\iu\omega n}
+ =\left[\sum_nx(n)\eu^{\iu\omega n}\right]^*
+ =\boxed{X^*(\eu^{-\iu\omega})}.
+\]
+\keypt{（2）实部序列}用 $\Re x(n)=[x(n)+x^*(n)]/2$，由线性性得
+\[
+ \mathcal F\{\Re x(n)\}
+  =\boxed{\tfrac12[X(\eu^{\iu\omega})+X^*(\eu^{-\iu\omega})]} .
+\]
+所得频谱在 $\omega\to-\omega$ 后变为其共轭，符合实序列频谱对称性。若 $x$ 本就为实数，该式退化成 $X(\eu^{\iu\omega})$。
+\Q{三、2　矩形序列}{4 点与 8 点 DFT}
+设 $W_N=\eu^{-\iu2\pi/N}$。$x(0),\ldots,x(3)$ 均为 1，做 8 点 DFT 时尾部补 4 个零。对于 $k\ne0$，
+\[
+ X_N(k)=\sum_{n=0}^3W_N^{kn}=\frac{1-W_N^{4k}}{1-W_N^k},\qquad X_N(0)=4.
+\]
+\keypt{4 点}对 $k=1,2,3$，分子为零，故 $X_4=\{4,0,0,0\}$。
+\keypt{8 点}分子为 $1-(-1)^k$。非零偶数频点为零，奇数点为 $2/(1-\eu^{-\iu\pi k/4})=1-\iu\cot(\pi k/8)$。令 $a=1+\sqrt2,\ b=\sqrt2-1$，按 $k=0,\ldots,7$ 得
+\[
+ \boxed{X_8=\{4,\ 1-\iu a,\ 0,\ 1-\iu b,\ 0,\ 1+\iu b,\ 0,\ 1+\iu a\}} .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=.56cm,font=\small]
+\draw[axis](-.6,0)--(8,0)node[right]{$k$};
+\draw[axis](-.55,-2.7)--(-.55,4.7)node[above]{数值};
+\foreach \i/\a/\b in {0/4/0,1/1/-2.4142,2/0/0,3/1/-.4142,4/0/0,5/1/.4142,6/0/0,7/1/2.4142}{
+ \draw[sig](\i-.08,0)--(\i-.08,\a)node[dot]{};
+ \draw[dashed,key,thick](\i+.08,0)--(\i+.08,\b)node[circle,draw,fill=white,inner sep=1.3pt]{};
+ \node at(\i,-3.1){\i};
+}
+\node[tealnote]at(3.8,4){实线实部，虚线虚部};
+\foreach \i in {-2,1,2,4}\node[left]at(-.55,\i){\i};
+\end{tikzpicture}
+\end{center}
+核对 $X_8(2k)=X_4(k)$，且 $X_8(8-k)=X_8^*(k)$。频域能量 $16+2(1+a^2)+2(1+b^2)=32$，等于时域能量 4 乘以 8。
+\newpage
+\Q{四、1　对称 FIR}{折叠结构}
+\keypt{（1）冲激响应}由 $H(z)=\sum_nh(n)z^{-n}$ 读系数，
+\[
+ h(n)=\tfrac15\{1,3,5,3,1\},\qquad n=0,1,2,3,4,
+\]
+其余为零。$h(n)=h(4-n)$，群延迟为 2 个采样间隔（频响非零处）。
+\keypt{（2）网络结构}记 $x_i=x(n-i)$。先用 4 级延时取得抽头，再将同名抽头接到下图对应输入，非单位乘法只需两次。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\foreach \idx in {0,...,4}{
+ \node[dot,label=above:{$x_{\idx}$}](x\idx)at(2.6*\idx,0){};
+}
+\foreach \a/\b in {0/1,1/2,2/3,3/4}{
+ \node[box](r)at({1.3+2.6*\a},0){$z^{-1}$};
+ \draw[axis](x\a)--(r);\draw[axis](r)--(x\b);
+}
+\foreach \idx/\j/\g in {0/4/{1/5},1/3/{3/5}}{
+ \node[sum](add)at({1.3+3.6*\idx},-2){$+$};
+ \draw[axis]([xshift=-8mm,yshift=7mm]add.center)node[above]{$x_{\idx}$}--(add);
+ \draw[axis]([xshift=8mm,yshift=7mm]add.center)node[above]{$x_{\j}$}--(add);
+ \draw[axis](add)--node[right]{$\g$}++(0,-1.6);
+}
+\draw[axis](8.5,-1.36)node[above]{$x_2$}--node[right]{$1$}(8.5,-3.6);
+\foreach \xx in {1.3,4.9,8.5} \node[dot]at(\xx,-3.6){};
+\draw[axis](1.3,-3.6)--(4.9,-3.6);\draw[axis](4.9,-3.6)--(8.5,-3.6);
+\draw[axis](8.5,-3.6)--(10,-3.6)node[right]{$y(n)$};
+\end{tikzpicture}
+\end{center}
+由图得 $y(n)=(x_0+x_4)/5+3(x_1+x_3)/5+x_2$，代入 $x(n)=\delta(n)$ 恢复前述 5 个系数。频响为 $\eu^{-2\iu\omega}(5+6\cos\omega+2\cos2\omega)/5$，括号为实数。
+\Q{四、2　逆 $z$ 变换}{同一有理式的两种展开}
+令 $q=z^{-1}$，分解为
+\[
+ X(z)=\frac{-3q}{2(1-\tfrac12q)(1-2q)}
+     =\frac1{1-\tfrac12q}-\frac1{1-2q}.
+\]
+对 $1/(1-pq)$，当 $|z|>|p|$ 时展开为右边序列 $p^nu(n)$，当 $|z|<|p|$ 时展开为左边序列 $-p^nu(-n-1)$。
+\keypt{（1）双边}在 $\tfrac12<|z|<2$ 内，首项取右边，第二项取左边并保留外侧负号，故
+\[
+ \boxed{x(n)=2^{-n}u(n)+2^nu(-n-1)=2^{-|n|}} .
+\]
+核验 $x(0)=1$ 且 $X(1)=\sum_n2^{-|n|}=3$，与原有理式相符。
+\keypt{（2）右边}在 $|z|>2$，两项都取右边，故
+\[
+ \boxed{x(n)=(2^{-n}-2^n)u(n)}.
+\]
+此时 $x(0)=0,\ x(1)=-3/2$，与原式在 $z=\infty$ 附近的前两项一致。
+\newpage
+\Q{四、3　双线性变换}{通分符号与约消}
+\keypt{第一步　代换}由于 $T=2$，应取
+\[
+ s=\frac2T\frac{1-z^{-1}}{1+z^{-1}}=\frac{z-1}{z+1}.
+\]
+所以
+\[
+\begin{aligned}
+ H(z)
+ &=\frac{z+1}{(1-a)z-(1+a)}+\frac{z+1}{(1-b)z-(1+b)}\\
+ &=\boxed{\frac{(z+1)[(2-a-b)z-(2+a+b)]}
+ {[(1-a)z-(1+a)][(1-b)z-(1+b)]}} .
+\end{aligned}
+\]
+\Warn{合订件第 13 页中间一步有 $2s+(a+b)$ 的写法。由原题 $(s-b)+(s-a)$ 可核定分子为 $2s-(a+b)$。后续因式和最终根须以减号计算。}
+\keypt{第二步　零极点}若 $a\ne b$，不存在公因子，直接读出
+\[
+\begin{array}{ll}
+ \text{零点}&-1,\quad (2+a+b)/(2-a-b),\\[2pt]
+ \text{极点}&(1+a)/(1-a),\quad(1+b)/(1-b).
+\end{array}
+\]
+其中 $a,b<0$，故 $|1+a|<|1-a|,\ |1+b|<|1-b|$，两极点均在单位圆内。若 $a$ 或 $b$ 等于 $-1$，相应极点就在原点。
+\keypt{第三步　相同参数}题面未明写 $a\ne b$。若 $a=b$，原传递函数化为 $2/(s-a)$，约去公因子后
+\[
+ H(z)=\frac{2(z+1)}{(1-a)z-(1+a)}.
+\]
+此时只有零点 $-1$ 和极点 $(1+a)/(1-a)$。
+\Hint{直流检验取 $z=1$ 对应 $s=0$，两式都给出 $-1/a-1/b$。$z\to-1$ 对应 $|s|\to\infty$，原模拟响应趋零，恰好验证 $z=-1$ 为零点。}
+\end{document}

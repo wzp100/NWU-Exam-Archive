@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数学软件与实验 I（2024 级）}
+\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题}{速查与说明}
+\begin{tabularx}{\linewidth}{@{}r l X@{}}
+\toprule 题号&填空&依据\\\midrule
+1&\texttt{ones}，\texttt{eye}&前者每个元素都为 1，后者主对角线为 1，其他为 0。\\
+2&工作区（Workspace）&变量和中间计算结果由当前工作区管理。\\
+3&脚本文件、函数文件&两类文件均可采用 \texttt{.m} 扩展名。\\
+4&\texttt{break}，\texttt{continue}&分别退出本层循环、结束本次迭代而进入下一次。\\
+5&\texttt{format short}&通常显示四位小数。显示格式不改变内部精度。\\
+6&\texttt{linspace}&例如 \texttt{linspace(1,5,5)} 给出行向量 $[1,2,3,4,5]$。\\
+7&\texttt{reshape(A,m,n)}&需 $mn=\operatorname{numel}(A)$，元素按列顺序重排。\\
+8&关系运算、逻辑运算&分别完成大小或相等性比较、逻辑组合。\\
+9&\texttt{[3 4]}，\texttt{4}&分别是各维长度、最大维长度。\\
+10&\texttt{.\textquotesingle}，\texttt{\textquotesingle}&普通转置 $A^{\mathsf T}$ 只交换下标，共轭转置 $A^*$ 还要取共轭。\\\bottomrule
+\end{tabularx}
+\Q{二、编写命令}{第 2 题按小题要求给出结果，其他数值供自检}
+\K{1．角度与复数模}\quad \texttt{cosd} 按度数计算，\texttt{abs} 给出复数的模。用 \texttt{2i} 避免工作区变量 \texttt{i} 的干扰。
+\begin{Code}
+x = sqrt(7-2i);  y = exp(pi/2);
+z = (5 + cosd(47)) / (1 + abs(x-y));
+disp(z)
+\end{Code}
+复平方根取主值，代入得 $z\approx1.79192539$。余弦也可写成 \texttt{cos(47*pi/180)}。
+
+\K{2．按列展开}\quad \texttt{A=[22 54;36 78];  v=A(:)}，输出 $v=(22,36,54,78)^{\mathsf T}$。先读完第 1 列，再读第 2 列。
+
+\K{3．幻方平移}\quad \texttt{M=magic(5)+100;}。原幻方中有 $1$ 至 $25$ 各一次，每行、列、两条主对角线的和都是 $5(25+1)/2=65$。每个元素加 100 后，目标和为 $65+5\times100=565$。
+
+\K{4．逆时针旋转}\quad 原最右列从上往下成为新矩阵首行从左往右。
+\begin{Code}
+A = [57 19 38; -2 31 8; 0 84 5];
+R = rot90(A);
+\end{Code}
+于是 $R=\begin{bmatrix}38&8&5\\19&31&84\\57&-2&0\end{bmatrix}$。
+
+\K{5．逆矩阵法}\quad 题目指定求逆，可用
+\begin{Code}
+D = [1 2 3; 1 4 9; 1 8 27];  b = [5;-2;6];
+u = inv(D)*b
+\end{Code}
+$\det D=12\ne0$，故逆存在，且
+\[
+ D^{-1}=\frac1{12}\begin{bmatrix}36&-30&6\\-18&24&-6\\4&-6&2\end{bmatrix},\qquad
+ u=(23,-29/2,11/3)^{\mathsf T}.
+\]
+代回分别得 $23-29+11=5$、$23-58+33=-2$、$23-116+99=6$。
+\Q{三、命令输出}{区分逐元素、逐列与矩阵运算}
+\K{1．两种乘法}\quad \texttt{.*} 逐位置相乘，\texttt{*} 用左行和右列做内积。
+\[
+ A_1=\begin{bmatrix}2&15&63&9\\12&-4&-24&-30\\0&7&16&60\\2&12&35&72\end{bmatrix},\qquad
+ A_2=\begin{bmatrix}75&36&56&99\\46&33&65&71\\88&34&44&103\\55&34&57&88\end{bmatrix}.
+\]
+核查首项，$1\cdot2=2$，而 $1\cdot2+5\cdot4+7\cdot5+9\cdot2=75$。
+
+\K{2．行列式、迹与排序}\quad 按首行展开
+$A_1=2(45+48)-2(36+42)+3(32-35)=21$。
+$A_2=2+5+9=16$。
+默认各列分别升序，故 $A_3=\begin{bmatrix}2&2&-6\\4&5&3\\7&8&9\end{bmatrix}$。
+
+\K{3．按列迭代}\quad \texttt{for k=a} 依次取两列。第一次得到 $s=(12,15,18)^{\mathsf T}$，第二次加上 $(13,16,19)^{\mathsf T}$，显示为三行 $25,31,37$，即列向量 $(25,31,37)^{\mathsf T}$。
+
+\K{4．拼接与索引}\quad 分号按行拼接，圆括号内先选行，再选列。原矩阵首行确为 $1,3,5$。
+\[
+ A_1=\begin{bmatrix}1&3&5\\4&5&6\\7&8&9\\10&11&12\end{bmatrix},\qquad
+ A_2=\begin{bmatrix}3&5\\5&6\\8&9\end{bmatrix},\qquad A_3=\begin{bmatrix}4&5\end{bmatrix}.
+\]
+
+\K{5．复数比较}\quad \texttt{real} 取实部。\texttt{max(b)} 逐列，\texttt{min(a,b)} 在对应位置比较。对本题复数按模比较，模相等时再比较辐角。先写模的平方
+\[
+ |a_{ij}|^2:\begin{bmatrix}5&13\\34&20\end{bmatrix},\qquad
+ |b_{ij}|^2:\begin{bmatrix}13&40\\65&80\end{bmatrix}.
+\]
+第二个矩阵的每列下方数值较大，各位置又都大于第一个矩阵的对应值。所以
+\[
+ A=\begin{bmatrix}1&2\\5&4\end{bmatrix},\quad
+ B=\begin{bmatrix}7+4\mathrm i&8-4\mathrm i\end{bmatrix},\quad
+ C=\begin{bmatrix}1+2\mathrm i&2+3\mathrm i\\5+3\mathrm i&4-2\mathrm i\end{bmatrix}.
+\]
+原题给 \texttt{b} 赋值后没有分号，逐行运行还会先显示 \texttt{b} 本身。比较规则可查\href{https://www.mathworks.com/help/matlab/ref/double.min.html}{\K{MathWorks 的 min 文档}}。
+
+\Q{四、简答题}{控制结构、文件组织、稀疏存储与范数}
+\K{1．三种分支}\quad 单分支只在条件成立时执行；双分支处理两个互斥结果；多分支按书写顺序选中首个成立的分支，无一成立时进入可选的 \texttt{else}。以判断标量 $x$ 为例。
+\begin{Code}
+if x<0, x=-x; end
+if x>=0, y=1; else, y=-1; end
+if x>0, y=1; elseif x==0, y=0; else, y=-1; end
+\end{Code}
+三行是三个单独示例。第一行取绝对值，第二行区分非负和负，第三行区分正、零、负。
+
+\K{2．工作区与输入输出}\quad 脚本在调用它的工作区运行，通过变量共享数据，适合按步骤组织实验。函数以函数声明定义接口，可以有形式参数、返回值和独立的局部工作区，适合反复调用。脚本也可以带局部函数。
+
+\K{3．稀疏矩阵}\quad 大部分元素为零的矩阵称为稀疏矩阵。MATLAB 可用压缩列存储，记录非零值、对应行号和各列起始位置。令 $k$ 为非零元个数，$m\times n$ 矩阵的存储量由稠密的 $O(mn)$ 变为 $O(k+n)$。当 $k\ll mn$ 时既节省内存，又能在合适的运算中跳过大量零元。非零元较多时索引也有开销。
+
+\K{4．向量和诱导矩阵范数}\quad 对题给向量、矩阵，三种常用范数分别为
+\begin{align*}
+\|V\|_1&=\sum_i|V_i|,&\|A\|_1&=\max_j\sum_i |a_{ij}|\quad\text{（最大列绝对值和）},\\
+\|V\|_2&=\sqrt{\sum_i|V_i|^2},&\|A\|_2&=\sqrt{\lambda_{\max}(A^*A)}\quad\text{（最大奇异值）},\\
+\|V\|_\infty&=\max_i|V_i|,&\|A\|_\infty&=\max_i\sum_j|a_{ij}|\quad\text{（最大行绝对值和）}.
+\end{align*}
+这里用的是 $\|A\|_p=\sup_{v\ne0}\|Av\|_p/\|v\|_p$。实矩阵可把 $A^*$ 换为 $A^{\mathsf T}$。另有常用的 Frobenius 范数 $\|A\|_F=(\sum_{i,j}|a_{ij}|^2)^{1/2}$，一般不同于矩阵的 $2$ 范数。以单位阵 $I_3$ 验证，$\|I_3\|_2=1$，$\|I_3\|_F=\sqrt3$。
+\end{document}

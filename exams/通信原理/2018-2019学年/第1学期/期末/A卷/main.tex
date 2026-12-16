@@ -1,0 +1,102 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}通信原理}
+\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\begingroup\setlength{\parskip}{0pt}\sname
+{\small 闭卷\quad 印数栏空白\quad 本卷共四部分}
+\Q{一、选择题}{每题 2 分，共 20 分}
+\begin{enumerate}[itemsep=1pt]
+\item 二进制数字通信系统的最佳接收，最常用的度量准则是\pick。
+\two{最小均方误差}{最高频带利用率}{最小误码率}{最大输入信噪比}
+\item 国际标准规定的 PCM 语音话路速率为\pick。
+\four{8 Kbit/s}{64 Kbit/s}{1544 Kbit/s}{2048 Kbit/s}
+\item 下列不属于变参信道传输媒质特点的是\pick。
+\two{对信号的衰耗随时间的变化而变化}{传输时延随时间也发生变化}{等效于一个非时变的线性网络}{具有多径传播}
+\item 以下方法中，\pick 是不能作为增大视距传播距离的方法。
+\four{中继通信}{卫星通信}{平流层通信}{地波通信}
+\item 语音信号的编码属于\pick。
+\four{非线性编码}{线性编码}{差错控制编码}{CMI 码}
+\item 对于各种二进制数字调制系统，在相同输入信噪比条件下，\pick 系统的抗噪声性能最好，\pick 系统噪声性能最差，\pick 系统的频带利用率最低。
+\four{2DPSK}{2PSK}{2FSK}{2ASK}
+\item 均匀量化器的量化噪声功率与信号大小\pick 关，非均匀量化可以改善\pick 信号的量化信噪比。
+\four{无}{有}{大}{小}
+\end{enumerate}
+\Q{二、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}[itemsep=1pt]
+\item 消息中的信息量与消息发生的概率有关，不可能发生事件的信息量为\gap。
+\item 部分响应系统的原理和目的是\gap[9cm]。
+\item 2DPSK 调制解调系统是为了解决 2PSK 系统的\gap[3cm]现象而提出来的。
+\item 双极性基带信号，当满足\gap[4cm]条件时，其功率谱无离散谱分量。
+\item 按信号复用方式分类，通信系统可分为\gap[7.5cm]。
+\item 同步是数字通信的一个重要环节。通信系统中的同步有\gap[5cm]，其中\gap 同步可以解决相干解调问题，利用\gap 同步可以确定各个码元的抽样判决时刻。
+\item 已知信息代码为 $1101000010110000000011$，CMI 码\gap[7cm]和 HDB$_3$ 码\gap[8cm]。
+\end{enumerate}
+\endgroup\newpage
+\Q{三、简答计算题}{每小题 7 分，共 35 分}
+\begin{enumerate}
+\item 多径传播是一种什么现象？它对信号可能会造成哪些影响？
+\Space{12mm}
+\item 已知某八进制数字传输系统的信息速率为 3600 b/s，接收端在 1 小时内共收到 432 个错误码元。试计算：（1）半小时内传送的码元总数；（2）该系统的误码率。
+\Space{15mm}
+\item 什么是白噪声？其频谱和自相关函数有什么特点？白噪声通过理想低通或者理想带通滤波器后的情况如何？
+\Space{16mm}
+\item 何谓奈奎斯特速率和奈奎斯特带宽？此时系统的频带利用率有多大？
+\Space{13mm}
+\item 什么是匹配滤波器？其传输函数和信号频谱有何关系？
+\Space{12mm}
+\end{enumerate}
+\Q{四、综合题}{共 25 分}
+1、采用 24 路复用方式传输信号，每路话音信号动态范围为 12 V，抽样速率为 8 KHz，进行二进制 PCM 编码，每帧加 1 bit 作为帧同步信号。系统采用 2DPSK 方式传输。
+\begin{enumerate}[label=（\arabic*）]
+\item 给出采样值为 $+8.25\,\mathrm V$ 时编码器的输出码组和量化误差。
+\item 计算系统的码元传输速率。
+\item 设码元传输速率与载频相等，初相位为 0，画出 2DPSK 的波形。
+\item 计算 2DPSK 信号的第一个零点带宽。
+\item 若采用相干解调，试画出整个系统的组成框图。
+\end{enumerate}
+\Space{17mm}
+\Warn{原卷第一部分按印刷题号有 7 题、10 个选择空。综合题的量化律、位数和动态范围的定义未列出，请在解答中注明所用约定。}
+\end{document}

@@ -1,0 +1,113 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}离散数学}
+\fancyhead[R]{\footnotesize 2005–2006学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数及考试日期未显示\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\heiti 卷面成绩满分 70 分，平时成绩满分 30 分。}
+\Q{一、完成下列各题}{共 20 分，每小题 5 分}
+\MI{1} 证明
+\[
+ (\forall x)(C(x)\to(W(x)\land R(x))),\quad
+ (\exists x)\,C(x)\land Q(x)
+ \ \Rightarrow\ (\exists x)\,Q(x)\land(\exists x)\,R(x).
+\]
+\Warn{第二前提中量词后的合取式未加括号。解答说明两种辖域的读法。}
+\Space{13mm}
+\MI{2} 求 $\neg(P\to Q)\land(R\to P)$ 的析取范式和合取范式。
+\Space{14mm}
+\MI{3} 设 $R$ 是定义在集合 $X=\{1,2,3,4\}$ 上的二元关系，
+\[
+ R=\{\langle1,1\rangle,\langle1,2\rangle,\langle1,4\rangle\},
+\]
+试求 $R$ 的自反闭包、对称闭包和传递闭包。
+\Space{14mm}
+\MI{4} 设树 $T$ 有 3 个度为 3 的顶点，2 个度为 2 的顶点，其余顶点均为树叶，问 $T$ 有几片树叶？为什么？
+\Space{14mm}
+\Q{二、符号化下列命题，并证明结论的有效性}{10 分}
+如果我去图书馆，我就去查资料；如果我去查资料，我就不去实验室；我去图书馆，或者我去上课。结论：如果我去实验室，则我去上课。
+\newpage
+\Q{三、偏序关系}{10 分}
+\noindent\begin{minipage}[c]{.71\linewidth}
+设集合 $X=\{a,b,c,d,e,f,g\}$，$R$ 是 $X$ 上的偏序关系，其哈斯图见图 1。
+\MI{1} 写出 $R$ 中的所有元素，$X$ 是否存在子集 $Q$，$Q$ 有最大下界和最小上界。
+\MI{2} 是否可给 $R$ 去掉一个有序对，使 $Q$ 有上界，但没有最小上界？为什么？
+\end{minipage}\hfill
+\begin{minipage}[c]{.27\linewidth}
+\centering
+\begin{tikzpicture}[scale=.88,every node/.style={font=\small},pt/.style={circle,draw,minimum size=4pt,inner sep=0pt,fill=white}]
+\node[pt,label=below:$a$] (a) at (0,0) {};
+\node[pt,label=left:$b$] (b) at (-1,1.1) {};
+\node[pt,label=right:$c$] (c) at (1,1.1) {};
+\node[pt,label=left:$d$] (d) at (-1,2.5) {};
+\node[pt,label=right:$e$] (e) at (1,2.5) {};
+\node[pt,label=right:$f$] (f) at (0,3.6) {};
+\node[pt,label=right:$g$] (g) at (0,4.6) {};
+\draw (a)--(b)--(d)--(f)--(e)--(c)--(a) (f)--(g);
+\end{tikzpicture}\\图 1
+\end{minipage}
+\Space{26mm}
+\Q{四、群及自同态}{10 分}
+设 $G=\{2^m\cdot3^n\mid m,n\in Q\}$（$Q$ 是有理数集合），“$\cdot$”是数的乘法。
+\MI{1} 证明 $\langle G,\cdot\rangle$ 是群。
+\MI{2} 设映射 $f\colon G\to G,\ f(2^m\cdot3^n)=2^m$，证明 $f$ 是群 $\langle G,\cdot\rangle$ 上的自同态映射。
+\Space{30mm}
+\Q{五、证明或反证}{8 分}
+一个代数系统中两个同余关系的合成关系是同余关系。
+\newpage
+\Q{六、图论}{共 12 分，每小题 6 分}
+\MI{1} 分别构造满足下列条件的图：
+\begin{enumerate}[label=（\arabic*）,leftmargin=3.5em]
+\item 是欧拉图，但不是哈密顿图；
+\item 是哈密顿图，但不是欧拉图；
+\item 既不是欧拉图也不是哈密顿图。
+\end{enumerate}
+\Space{86mm}
+\MI{2} 设简单连通平面图 $G$ 有 $n$ 个顶点、$m$ 条边和 $k$ 个面，试给出它们之间的关系式，并给出证明。
+\end{document}
