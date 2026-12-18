@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微波技术与天线}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\sname
+{\small\heiti 注意事项：试卷总分 100 分，答题时间 120 分钟。所有题目均在答题纸上完成。}
+\Q{一、填空题}{每空 1 分，共 10 分}
+\begin{enumerate}[itemsep=7pt]
+\item 某同轴线填充介质相对介电常数为 4.4，内径为 3 mm，外径为 9 mm，该同轴线特性阻抗为\gap。
+\item 传输线特性阻抗为 50 欧姆，终端接负载为 $\iu100$ 时，频率 3 GHz，可以用长度为\gap 的短路线或长度为\gap 的开路线等效。
+\item 矩形波导中的简并模为\gap 和\gap。
+\item 当对耦合微带线进行偶模激励时，对称面上磁场的切向分量为\gap。
+\item 若一两端口微波网络互易时，则网络参数 $[Z]$ 的特征为\gap；网络参数 $[S]$ 的特征为\gap。
+\item 衰减元件的散射矩阵为\gap[47mm]。
+\item 电基本振子的远区场是一个沿着\gap 向外传播横电磁波，故远区场又称为辐射场。
+\end{enumerate}
+\Q{二、名词解释题}{每题 2.5 分，共 10 分}
+\begin{enumerate}[itemsep=6pt]
+\item 微波传输线
+\item 截止模
+\item 奇模激励
+\item 天线效率
+\end{enumerate}
+\Q{三、简答分析题}{共 20 分}
+\begin{enumerate}[itemsep=7pt]
+\item 试证明无耗传输线上任意相距四分之一波长的两点处的阻抗的乘积等于传输线特性阻抗的平方。（5 分）
+\item 为什么说带状线和微带线传输模式不同？（5 分）
+\item 简述二端口网络散射矩阵中各参量定义。（5 分）
+\item 简述微带环形电桥工作原理。（5 分）
+\end{enumerate}
+\newpage
+\Q{四}{10 分}
+在特性阻抗为 $600\,\Omega$ 的均匀无耗传输线上测得 $U_{\max}=200$ V，$U_{\min}=40$ V，第一个电压波节点距负载的位置为 $l_{\min}=0.15\lambda$，求负载 $Z_L$。
+\Space{32mm}
+\Q{五}{15 分}
+有一个三端口元件，测得其 $[S]$ 矩阵为
+\[
+ [S]=\begin{pmatrix}0&0.995&0.1\\0.995&0&0\\0.1&0&0\end{pmatrix}.
+\]
+请分析该元件具有哪些性质，它是一个什么样的微波元件？
+\Space{21mm}
+\Q{六}{15 分}
+当波的工作频率接近矩形波导的截止频率时将出现极大的衰减，故通常取工作频率的下限等于截止频率的 1.25 倍。设工作频率范围是 4 GHz 至 5 GHz，需在矩形波导中实现单模传输，试求：
+\begin{enumerate}[label=（\arabic*）]
+\item 矩形波导的尺寸（设 $a=2b$）；
+\item $\lambda=5$ cm 的波在此波导中传输时的相位常数 $\beta$、波导波长 $\lambda_g$ 和相速 $v_p$。
+\end{enumerate}
+\Space{22mm}
+\Q{七、综合题}{20 分}
+请设计一款 3 dB 定向耦合器（耦合度 3 dB，阻抗变换比 $k=1$），绘制其结构示意图，说明其工作原理，计算各个线段特性阻抗。
+\Space{36mm}
+
+\end{document}

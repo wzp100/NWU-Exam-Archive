@@ -1,0 +1,132 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微波技术与天线}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题}{速查}
+\begin{enumerate}[itemsep=1pt]
+\item 约 $31.42\,\Omega$。
+\item $0.1762\lambda_g$；$0.4262\lambda_g$（均取最短正长度）。
+\item $\mathrm{TE}_{mn}$ 和 $\mathrm{TM}_{mn}$（$m,n\ge1$）。
+\item 0。
+\item $Z_{12}=Z_{21}$；$S_{12}=S_{21}$（采用功率归一化的实参考阻抗）。
+\item 理想匹配互易衰减器 $S=\begin{pmatrix}0&t\\t&0\end{pmatrix}$，$t=\eu^{-(\alpha+\iu\beta)l}$。
+\item 径向。
+\end{enumerate}
+\keypt{1、2　特性阻抗和等效线段}非磁性均匀介质同轴线取内外导体相对表面的直径之比，
+\[
+ Z_0\simeq\frac{60}{\sqrt{4.4}}\ln\frac93=31.42\,\Omega .
+\]
+短路输入 $\iu50\tan(\beta l_s)=\iu100$，故 $\beta l_s=\arctan2\pmod\pi$。开路输入 $-\iu50\cot(\beta l_o)=\iu100$，故 $l_o=l_s+\lambda_g/4\pmod{\lambda_g/2}$。若相速为 $c$，3 GHz 下 $\lambda_g=100$ mm，两长度为 $17.62$ mm、$42.62$ mm。原题未给介质，不能一概采用真空波长。
+\keypt{3、4　模式}矩形波导的 TE、TM 同下标模式有相同截止波数，TM 下标均不能为零。耦合线偶模等幅同相，对称面为磁壁，$H_t=0$。
+\keypt{5—7　互易与能量}互易表示正反向转移相同。理想衰减器两端匹配，故对角为零，单向功率比为 $|t|^2=\eu^{-2\alpha l}$。电基本振子远区的 $E_\theta$、$H_\phi$ 互相正交，坡印廷矢量沿 $\hat{\boldsymbol r}$ 指向外。
+\Q{二、名词解释题}{每题 2.5 分}
+\keypt{1　微波传输线}引导微波沿指定路径传播的结构，如同轴线、微带线和金属波导。长度与波长可比时须考虑沿线幅相和分布效应。
+\keypt{2　截止模}工作频率低于该模式截止频率时，纵向场随传播距离指数衰减，理想均匀波导中单独的衰减模不输送平均轴向功率。恰在截止点时 $\beta=0$。
+\keypt{3　奇模激励}对称的两传输线相对地电压等幅反相，对称平面电势为零，等效电壁。
+\keypt{4　天线效率}辐射效率为辐射功率除以天线接受的输入功率，即 $\eta=P_{\rm rad}/(P_{\rm rad}+P_{\rm loss})$。若分母改用入射功率，总效率还要乘 $1-|\Gamma|^2$。
+\newpage
+\Q{三、简答分析题}{每题 5 分}
+\keypt{1　阻抗反演}以第二点为第一点负载，设其阻抗 $Z_2$，则相距 $l$ 的第一点有
+\[
+ Z_1=Z_0\frac{Z_2\cos\beta l+\iu Z_0\sin\beta l}{Z_0\cos\beta l+\iu Z_2\sin\beta l}.
+\]
+取 $l=\lambda_g/4$ 使 $\cos\beta l=0$，故 $Z_1=Z_0^2/Z_2$，即 $Z_1Z_2=Z_0^2$。零与无穷大按短路、开路互换的极限理解。
+\keypt{2　介质分布}带状线置于同质介质和两接地面之间，允许严格 TEM。微带位于基片与空气界面，电场同时分布在两种介质，不能用单一波速满足纯横场条件，通常为准 TEM，频率升高时有色散。
+\keypt{3　散射参数}记 $a_i,b_i$ 为端口 $i$ 入射、出射功率波，$\boldsymbol b=S\boldsymbol a$。令 $a_2=0$（端口 2 匹配），得 $S_{11}=b_1/a_1$ 为输入反射，$S_{21}=b_2/a_1$ 为正向传输。令 $a_1=0$，得 $S_{22}=b_2/a_2$ 为输出反射，$S_{12}=b_1/a_2$ 为反向传输。
+\keypt{4　环形电桥}典型环周长 $3\lambda_g/2$，由三段 $\lambda_g/4$ 和一段 $3\lambda_g/4$ 构成。信号沿环的两条路径传播，到达隔离口相差 $\pi$ 而抵消。和端口激励使两工作端等幅同相，差端口激励使两端等幅反相。等阻抗匹配时常取环线阻抗 $\sqrt2Z_0$。
+\Q{四}{由波节反求负载}
+取从负载向信源的距离为 $l$，$\Gamma(l)=\Gamma_L\eu^{-\iu2\beta l}$。由 $\rho=200/40=5$ 得 $|\Gamma_L|=(\rho-1)/(\rho+1)=2/3$。在波节处 $\Gamma(l)$ 取负实值，故
+\[
+ \arg\Gamma_L=\pi+2\beta(0.15\lambda)\equiv-0.4\pi\pmod{2\pi},
+ \qquad\boxed{Z_L=600\frac{1+\Gamma_L}{1-\Gamma_L}\simeq(322.87-\iu736.95)\,\Omega}.
+\]
+将 $Z_L$ 代回距离 $0.15\lambda$ 的阻抗公式得 $120\,\Omega=600/5$，正是波节最小阻抗。
+\Q{五}{三端口散射矩阵}
+矩阵对称，故互易；对角元为零，故三端口均匹配。$S_{23}=S_{32}=0$ 表示 2、3 端口隔离。从端口 1 入射，两路同相，功率比约 $0.995^2:0.1^2=99.0025:1$，因此是\Ans{不等分功率分配器}，也可反向用作合路器。
+\par 三端口整体非无耗。第二、三列内积为 $0.0995\ne0$，不满足酉矩阵条件。第一列平方和 $1.000025$ 略大于 1，若视为被动器件，需按测量精度将 $0.995$ 理解为 $\sqrt{0.99}$ 的近似。若所有数值都精确，则不能声称严格无源。
+\newpage
+\Q{六}{波导尺寸与色散}
+\keypt{（1）以下限定尺寸}取空气填充、主模 $\mathrm{TE}_{10}$。题设 $4=1.25 f_{c,10}$（GHz），故 $f_{c,10}=3.2$ GHz，从而
+\[
+ a=\frac{c}{2f_{c,10}}=46.875\ \mathrm{mm},\qquad b=\frac a2=23.4375\ \mathrm{mm}.
+\]
+$\mathrm{TE}_{20}$ 和 $\mathrm{TE}_{01}$ 都在 $6.4$ GHz 截止，确实高于 5 GHz。
+\keypt{（2）相位常数}自由空间波长 5 cm 对应 $f=6$ GHz，超出指定工作带，但仍在理论单模区。令 $\lambda_c=2a=9.375$ cm，则
+\[
+ \beta=\frac{2\pi}\lambda\sqrt{1-(\lambda/\lambda_c)^2}
+ =106.30\ \mathrm{rad/m},\qquad
+ \lambda_g=\frac{2\pi}{\beta}=5.911\ \mathrm{cm},
+\]
+\[
+ v_p=f\lambda_g=3.5465\times10^8\ \mathrm{m/s}.
+\]
+有 $\lambda_g>\lambda$，相速高于 $c$，而群速度 $v_g=c^2/v_p<c$，符合空心波导色散。
+\Q{七、综合题}{四分之一波长分支线定向耦合器}
+选分支线型 3 dB 正交电桥。$k=1$ 表示输入输出参考阻抗相同，记为 $Z_0$。每条臂在设计频率的电长度均为 $90^\circ$。
+\begin{center}
+\begin{tikzpicture}[font=\small,semithick]
+\draw(-1.5,0)node[left]{1　输入}--(7.6,0)node[right]{2　直通}
+(-1.5,-2.2)node[left]{4　隔离}--(7.6,-2.2)node[right]{3　耦合};
+\foreach \x in {0,6}{\draw(\x,0)--node[right]{$Z_v$}(\x,-2.2);\node[dot]at(\x,0){};\node[dot]at(\x,-2.2){};}
+\node[above]at(3,0){$Z_h$};\node[below]at(3,-2.2){$Z_h$};\node at(3,-1.1){各臂 $\lambda_g/4$};
+\end{tikzpicture}
+\end{center}
+\keypt{设计推导}设归一化导纳 $a=Z_0/Z_h,\ b=Z_0/Z_v$。四分之一波线的节点自导纳为 0，互导纳为 $\iu/Z_{\rm arm}$，故归一化导纳矩阵为
+\[
+ Y=\iu\begin{pmatrix}
+ 0&a&0&b\\a&0&b&0\\0&b&0&a\\b&0&a&0
+ \end{pmatrix}.
+\]
+取输入入射波为 1，令反射和 4 口出射为零，2、3 口出射分别设为 $-\iu u,-v$，$u,v>0$。由 $I=YV$，端口电压为 $V=(1,-\iu u,-v,0)^{\mathsf T}$，电流为 $I=(1,\iu u,v,0)^{\mathsf T}$。逐行得到 $au=1,\ u=a-bv,\ v=bu,\ b=av$。
+等功率要求 $u=v=1/\sqrt2$，因此
+\[
+ \boxed{Z_h=Z_0/\sqrt2,\qquad Z_v=Z_0}.
+\]
+若取常见 $Z_0=50\,\Omega$，两水平臂各 $35.36\,\Omega$，竖臂各 $50\,\Omega$。两路输出相差 $90^\circ$ 且功率各半，隔离口两路径相消。
+\end{document}

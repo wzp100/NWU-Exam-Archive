@@ -23,6 +23,14 @@ class VariantTest(unittest.TestCase):
         self.assertEqual(catalog.count('（卷别未显示）'), 2)
         self.assertNotIn('卷别未显示 卷', catalog)
 
+        row['variant'] = '未列卷别'
+        self.assertEqual(heading(row), '2024–2025 学年 第2学期 期中考试')
+        self.assertIn(heading(row), title(row, 'paper', Path(row['paper'])))
+        self.assertEqual(table([row]).count('期中考试'), 2)
+        self.assertNotIn('（未列卷别）', table([row]))
+        row['variant'] = 'B'
+        self.assertTrue(heading(row).endswith('期中 B 卷'))
+
     def test_readme_three_per_row_and_catalog_page(self):
         base = dict(term=1, exam='期末', variant='A', dept='数学学院', author='教师组',
                     date='2024-12-01', topics='极限', note='闭卷。', answer=None)

@@ -1,0 +1,303 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}计算机组成原理}
+\fancyhead[R]{\footnotesize 2025–2026学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\newcommand{\nnum}[1]{\textcircled{\scriptsize#1}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+
+\begingroup\small
+\textbf{请将所有答案标清题号写在答题纸上，写在试卷上的答案一律无效！}
+
+试卷和答题纸上都必须写清楚姓名和学号，考试结束后将试卷和答题纸交回（试卷和答题纸分开交），不允许将试卷带出考场。
+\Q{一、判断题}{正确的打 $\surd$，错误的打 $\times$，每题 1 分，共 5 分}
+\begin{enumerate}[itemsep=2pt]
+\item 将十进制数 $-37$ 表示为 8 位二进制补码后配合奇校验码传输，对应校验位为 1。\pick
+\item 高速缓存 cache 的基本原理是程序运行具有时间和空间的局部性。\pick
+\item 静态 RAM 的地址需要分时传送而非一次传送。\pick
+\item 存储器 IDT7133 读写冲突时，若某端口 $\overline{\mathrm{BUSY}}$ 线由 1 变 0，则该端口具有优先读写权。\pick
+\item 已知 $R_1$ 是某 CPU 中的一个通用寄存器，在机器指令 \texttt{MOV R1,4000H} 中，目的操作数的寻址方式是立即寻址。\pick
+\end{enumerate}
+\Q{二、单项选择题}{每题只有 1 个正确选项，每题 2 分，共 10 分}
+\begin{enumerate}[itemsep=3pt]
+\item 世界上第一个 CPU 是 Intel4004，此 CPU 对应补码所能表示的最小定点整数是\gap[13mm]。
+\four{$-7$}{$-8$}{$-15$}{$-16$}
+\item 用若干 $16\mathrm K\times8$ 位芯片去组成 $64\mathrm K\times8$ 位存储器。设给存储器第一个存储单元分配的地址是 0000H，则没和地址 4321H 在同一芯片的存储单元地址是
+\four{5432H}{6543H}{7654H}{8765H}
+\item 有以下八种说法，有的说法正确，有的说法错误。
+\begin{enumerate}[label=\nnum{\arabic*},nosep]
+\item 堆栈的基本特征是先进先出。
+\item 全相联映射中比较器结构复杂，因此适用于大容量 cache。
+\item 要擦除 UVEPROM 的数据，需要给其外加脉冲高电压。
+\item 良好的指令系统应具备完备性、有效性、规整性和兼容性等几大重要特征。
+\item SS 型指令是二地址指令中执行速度最快的。
+\item 相比于微程序控制器，硬布线控制器的速度更快，但不易扩展和修改。
+\item 虚存机制的地址映射问题和调度问题都在操作系统控制下完成。
+\item SRAM 一个读周期里，数据线先有效。
+\end{enumerate}
+下列选项中，包含且仅包含两个正确说法对应序号的选项是
+\four{\nnum1\nnum3\nnum4\nnum7}{\nnum2\nnum3\nnum5\nnum8}{\nnum1\nnum5\nnum6\nnum8}{\nnum2\nnum4\nnum6\nnum7}
+\item 在使用微程序控制器的 CPU 中，存放实现全部指令系统的微程序的部件是\gap[13mm]。
+\two{存放指令的 cache}{微指令寄存器}{控制存储器}{转换后援缓冲器}
+\item 以下选项中，不是 RISC 的特征的是
+\two{仅有两种指令访存}{指令字长不固定}{配备有大量的通用寄存器}{必须实现指令流水线}
+\end{enumerate}
+\par\endgroup
+\newpage
+\Q{三、填空题}{每空 2 分，共 10 分}
+\begin{enumerate}[itemsep=5pt]
+\item 某 4 路组相连映射的 cache 大小 1 KB，存储器每个字长为 32 位。当某次 cache 不命中时，cache 中会有 8 个连续字被替换的记录，则此 cache 分为\gap 组。
+\item 十进制数 $\left(-\dfrac{195}{256}\right)_{10}$ 转为 IEEE754 的 32 位浮点数格式，用十六进制表示为\gap。
+\item 某存储器按字编址，若使用顺序存储模式，传输 $n$ 个字所需时间是 $t_1$；若使用交叉存储模式，传输 $n$ 个字所需时间是 $t_2$，此时设置的模块数量至少是\gap（使用含有 $n,t_1,t_2$ 的代数式表示）。
+\item \begin{minipage}[t]{.72\linewidth}
+现有以下机器指令 \texttt{LAD R1,(R2)(R3+6)}，其中 $R_1,R_2,R_3$ 为三个 16 位寄存器。指令执行前 $(R_2)=0040\mathrm H,\ (R_3)=0007\mathrm H$。设右图中箭头所指的位置是地址为 0050H 的存储单元，地址从上往下连续无间断依次递增。那么指令执行以后 $(R_1)=$\gap。
+\par\medskip
+\textbf{5.}\quad 已知 C 语言里 short 型变量是 16 位定点数据，现有如下语句
+\begin{verbatim}
+short x = -4;
+unsigned short y = (unsigned short)x;
+printf("%u\n", y);
+\end{verbatim}
+执行完以上语句后，屏幕输出的内容是\gap。\\
+（提示，$2^{16}=65536$）
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.245\linewidth}\centering\vspace{-3mm}
+\begin{tikzpicture}[y=.51cm,font=\small]
+\foreach \i/\v in {0/0000,1/1111,2/2222,3/3333,4/4444,5/5555,6/6666,7/7777,8/8888,9/9999}{
+\draw(0,-\i)rectangle(2,-\i-1);
+\node at(1,-\i-.5){\texttt{\v H}};}
+\node at(1,.45){$\cdots$};\node at(1,-10.55){$\cdots$};
+\draw[axis](-.79,-6.5)--(-.03,-6.5);
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\Q{四、简答题}{共 10 分}
+\begin{enumerate}
+\item 为了提高 CPU 和主存之间的数据交换速率，可以采用哪几种技术策略？请对其详细说明。（6 分）
+\Space{18mm}
+\item 已知某微程序控制器中的微指令寄存器字长较长，要求执行一条机器指令时需迅速，且只能用简单的几条微指令构成微程序。请问此时需要选用哪种微指令格式？为什么？（4 分）
+\Space{16mm}
+\end{enumerate}
+\newpage
+\Q{五、综合题}{10+10+15+30=65 分}
+\textbf{1．}浮点数有两种规格化存储方式，分别是无隐含位和有隐含位的存储方式。无隐含位的浮点数 $x$ 可以表示为 $x=\pm0.M\times2^e$，$M$ 的首位必须是 1，表示为补码时符号位和最高有效位须不同。有隐含位的浮点数 $x$ 可以表示为 $x=\pm1.M\times2^e$，含有隐含位 1，IEEE754 格式浮点数（即 32 位机器的 float 类型）即采用此种方式存储。
+
+有两个数 $a$ 和 $b$，两者在 32 位机器上以 float 型存储，对应存储的十六进制编码分别是 $(\mathtt{42DC0000})_{16}$ 和 $(\mathtt{42480000})_{16}$。现在让浮点数 $a$ 和 $b$ 在另一台机器上以无隐含位方式表示（尾数 8 位，阶码 4 位，两者均包含 1 位符号位），请写出计算 $a+b$ 的过程（舍入采用简单截尾策略），并说明 $a+b$ 是否会产生溢出及其原因。（10 分）
+\Space{28mm}
+\textbf{2．}以下 C 语言程序段实现了一个等差数列求和的功能。
+\begin{verbatim}
+int s[8], i;
+s[0]=0;
+for(i=1;i<=7;i++)
+    s[i]=s[i-1]+i;
+\end{verbatim}
+已知 int 型为 32 位定点数，存放数组 \texttt{s} 的 cache 每行有 16 B，按字连续编址，初始状态下 cache 为空。现已知 cache 存取周期是 $t_c=50\,\mathrm{ns}$，主存存取周期是 $t_m=250\,\mathrm{ns}$。若采用直接映射方式，求从赋值语句开始到 for 循环结束时存放数组 \texttt{s} 的 cache 的命中率 $h$ 以及 cache-主存系统的平均访问时间 $t$ 和效率 $e$（结果保留 4 位小数）。（10 分）
+\Space{22mm}
+\Warn{原件未写数组相对块边界的位置、写失配处理策略及缓存与主存查询是否并行。}
+\newpage
+\Q{五、3．存储器扩展}{15 分}
+\begin{minipage}{.68\linewidth}
+利用若干 $8\mathrm K\times8$ 位的 DRAM 芯片和 74LS138 集成译码器（如右图）以及适当的逻辑门设计 $32\mathrm K\times16$ 位的存储器（控制线仅含片选线 $\overline{\mathrm{CS}}$ 和读写线 $R/\overline W$）。译码器的使能端在 $G_1,\overline G_{2A},\overline G_{2B}=100$ 时正常工作，$C,B,A$ 是三个由高到低的输入端。系统提供地址线 $A_{27}\sim A_0$，提供数据线 $D_{15}\sim D_0$。给所设计存储器分配的起始地址是 \texttt{8E2000H}。
+\end{minipage}\hfill
+\begin{minipage}{.285\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize,y=.58cm]
+\draw(0,0)rectangle(2.5,9);\node at(1.25,8.42){74LS138};
+\foreach \k/\v in {7.2/G_1,6.18/{\overline G_{2A}},5.16/{\overline G_{2B}},3.65/C,2.58/B,1.51/A}{
+\node[right]at(.02,\k){$\v$};\draw(-.47,\k)--(0,\k);}
+\foreach \k in {6.18,5.16}\filldraw[fill=white](-.06,\k)circle(1.7pt);
+\foreach \i in {0,...,7}{
+\node[left]at(2.44,7.36-\i*.95){$\overline Y_{\i}$};
+\draw(2.5,7.36-\i*.95)--(3.01,7.36-\i*.95);
+\filldraw[fill=white](2.56,7.36-\i*.95)circle(1.7pt);}
+\end{tikzpicture}
+\end{minipage}
+\Warn{原图地址线最高位的下标字形较小，暂读 27。地址为六位十六进制，高位不足时前补 0。}
+\begin{enumerate}[label=（\arabic*）]
+\item 求出所需 DRAM 数量，并画出系统总线和存储器的连接图。（10 分）
+\Space{53mm}
+\item 设该 DRAM 芯片结构是 128 行 $\times64$ 列 $\times8$ 位，刷新周期是 $8\,\mathrm{ms}$。设刷新 1 行需 $0.25\,\mathrm{\mu s}$，读写 1 行需 $0.2\,\mathrm{\mu s}$。如果采用集中式刷新，则在一个刷新周期里 DRAM 一共进行了多少次连续的读写？如果采用异步刷新，相邻两次刷新间隔期间最多可以进行多少次连续的存取操作？（写出解题过程，结果均保留整数）。（5 分）
+\Space{25mm}
+\end{enumerate}
+\newpage
+\Q{五、4．CPU 基本结构}{30 分}
+某 CPU 主频为 $520\,\mathrm{MHz}$，平均每分钟能执行约 30 亿条指令，基本结构如下。
+\begin{center}
+\begin{tikzpicture}[x=.925cm,y=.81cm,font=\footnotesize,block/.style={draw=ink,minimum width=19mm,minimum height=6mm,align=center},wire/.style={draw=ink,thick},terminal/.style={draw=ink,fill=white}]
+\draw[wire](3.1,5.75)--(7.9,5.75)node[midway,above]{DBUS};
+\draw[wire](5.68,5.75)node[dot]{}--(5.68,-1.97)--(15.86,-1.97);
+\draw[wire](5.68,-1.97)node[dot]{}--(3.1,-1.97);
+\draw[ink,fill=ink!4](1.56,3.02)--(2.19,4.7)--(4.04,4.7)--(4.67,3.02)--(3.87,3.02)--(3.6,3.73)--(2.6,3.73)--(2.33,3.02)--cycle;
+\node at(3.11,4.22){ALU};
+\draw[axis](3.1,4.7)--(3.1,5.75)node[dot]{};
+\draw[terminal](2.9,5.01)--(3.3,5.01)--(3.1,5.36)--cycle;
+\node[right]at(3.35,5.16){$C_1$};
+\draw[axis](4.87,4.2)node[right]{$+$}--(4.24,4.2);
+\draw[axis](4.87,3.8)node[right]{$-$}--(4.42,3.8);
+\node[box](ps)at(.52,3.99){PSW};
+\draw[axis](1.92,3.99)--(ps);
+\draw[axis](.52,4.91)node[above]{SPSW}--(ps);
+\foreach \k in {0,...,3}{
+\draw[ink](1.97,{2.45-.53*\k})rectangle(4.23,{1.92-.53*\k});
+\node at(3.1,{2.185-.53*\k}){$R_\k$};
+\draw[axis](1.28,{2.185-.53*\k})node[left]{$\mathrm{SR}_{\k}$}--(1.97,{2.185-.53*\k});
+\draw[axis](4.68,{2.185-.53*\k})node[right]{$\mathrm{LR}_{\k}$}--(4.23,{2.185-.53*\k});}
+\draw[axis](2,2.45)--(2,3.02);
+\draw[axis](4.2,2.45)--(4.2,3.02);
+\draw[axis](4.2,2.74)node[dot]{}--(5.68,2.74)node[dot]{};
+\draw[terminal](4.99,2.53)--(4.99,2.95)--(5.33,2.74)--cycle;\node[above]at(5.12,2.98){$C_2$};
+\node[block](dr)at(3.1,-.48){DR};
+\draw[axis](dr)--(3.1,.33);\draw[axis](3.1,-1.97)--(dr);
+\draw[axis](1.36,-.48)node[left]{SDR}--(dr);
+\node[block,minimum width=16mm,minimum height=11mm](dc)at(7.9,4.15){D-cache\\数存};
+\node[block](ar)at(7.9,1.84){AR};
+\draw[<->,thick](7.9,5.75)--(dc);
+\draw[axis](ar)--(dc);
+\draw[axis](7.9,-1.97)node[dot]{}--(ar);
+\draw[axis](7.12,.53)node[below]{SAR}--(7.12,1.47);
+\draw[axis](6.36,4.15)node[above,font=\scriptsize]{$R_D/\overline W_D$}--(dc);
+\node[block,minimum width=16mm,minimum height=11mm](ic)at(10.97,4.15){I-cache\\指存};
+\node[block](pc)at(10.97,1.84){PC};
+\draw[axis](pc)--(ic);
+\draw[axis](10.97,-1.97)node[dot]{}--(pc);
+\draw[axis](10.23,.53)node[below]{SPC}--(10.23,1.47);
+\draw[axis](11.66,.53)node[below]{$+1$}--(11.66,1.47);
+\draw[axis](9.43,4.15)node[above,font=\scriptsize]{$R_I/\overline W_I$}--(ic);
+\draw[ink](13.56,3.86)rectangle(16.17,4.52);
+\draw[ink](14.5,3.86)--(14.5,4.52);
+\node at(14.04,4.19){OP};\node at(15.34,4.19){地址码};\node[above]at(15.94,4.57){IR};
+\draw[axis,thick](ic.north)--(10.97,5.75)--node[above]{IBUS}(14.87,5.75)--(14.87,4.52);
+\draw[axis](12.78,4.19)node[left]{SIR}--(13.56,4.19);
+\node[block](ctrl)at(14.04,2.02){操作控制器};
+\draw[axis](14.04,3.86)--(ctrl);
+\foreach \x/\name in {13.32/C_1,14.04/C_2,14.76/\cdots}\draw[axis](\x,1.64)--(\x,.62)node[below]{$\name$};
+\draw[axis](15.86,3.86)--(15.86,-1.97);
+\draw[terminal](15.66,-.08)--(16.06,-.08)--(15.86,-.43)--cycle;
+\node[left]at(15.62,-.26){$C_3$};
+\end{tikzpicture}
+\end{center}
+已知 $R_0\sim R_3$ 是 4 个通用寄存器，其中 L 开头的信号代表寄存器数据离开允许信号，S 开头的信号代表寄存器数据打入允许信号（包括 PC+1）。$C_1,C_2,C_3$ 是三个单向数据开关。该机器的指令系统包含 MOV、STO、LAD、ADD、SUB 和 JMP 等指令。某标准程序 P 里只含以上六类指令（其中 STO 指令约有 28 万条）。统计信息列为下表，但有 4 处数据缺失（用 $a,b,x,y$ 表示）。
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule 机器指令 & 在标准程序 P 中的占比 & \multicolumn{2}{c}{平均每条指令所占 CPU 周期数}\\
+\cmidrule(l){3-4} && 取指令 & 执行指令\\ \midrule
+MOV & $35\%$ & 1&1\\
+STO & $x$&$a$&2\\
+LAD & $10\%$ &1&2\\
+ADD & $15\%$ &1&2\\
+SUB & $15\%$ &$b$&2\\
+JMP & $y$ &1&1\\ \bottomrule
+\end{tabular}
+\end{center}
+每条指令中的一个机器周期包含 4 个时钟周期 $T_1\sim T_4$。设一个指令周期仅包含有两个子过程，取指令（含译码）和执行指令。设 CPU 中计算加减法的 ALU 电路基本结构如下页图，图中 FA 代表一位全加器，$\mathrm{FA}_7$ 对应最高位，$\mathrm{FA}_0$ 对应最低位。$A_i$ 和 $B_i$ 是 $\mathrm{FA}_i$ 的两个输入，$S_i$ 是对应输出求和结果，$C_{i+1}$ 是 $\mathrm{FA}_i$ 的进位输出（其中 $i=0,1,\ldots,7$）。OF 是状态寄存器 PSW 中的某一位，当 $\mathrm{OF}=1$ 时程序中断并报错。
+\newpage
+\Q{五、4（续）}{8 位加减运算电路}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=.98cm,y=.93cm]
+\foreach \i/\u in {7/1.8,6/5.3,1/10.1,0/13.45}{
+\node[box,minimum width=20mm](a\i)at(\u,2.1){$\mathrm{FA}_\i$};
+\draw[axis](a\i)--(\u,3.48)node[above]{$S_\i$};
+\node[sum](b\i)at(\u-.49,.93){$\oplus$};
+\draw[axis](\u-.49,-.95)node[below]{$B_\i$}--(b\i);
+\draw[axis](b\i.north)--(\u-.49,1.72);
+\draw[axis](\u+.53,-.95)node[below]{$A_\i$}--(\u+.53,1.72);
+\draw[axis](\u+.05,-.33)node[dot]{}|-(b\i);
+}
+\draw[ink](1.85,-.33)
+--(2.23,-.33)arc[start angle=180,end angle=0,radius=.10]
+--(4.71,-.33)arc[start angle=180,end angle=0,radius=.10]
+--(5.73,-.33)arc[start angle=180,end angle=0,radius=.10]
+--(9.51,-.33)arc[start angle=180,end angle=0,radius=.10]
+--(10.53,-.33)arc[start angle=180,end angle=0,radius=.10]
+--(12.86,-.33)arc[start angle=180,end angle=0,radius=.10]
+--(13.88,-.33)arc[start angle=180,end angle=0,radius=.10]
+--(15.3,-.33)node[right]{$M$};
+\draw[axis](15.05,-.33)node[dot]{}|-(a0);
+\draw[axis](a0)--node[above]{$C_1$}(a1);
+\draw[axis](a1)--(8.23,2.1)node[above]{$C_2$};
+\node at(7.64,2.1){$\cdots$};
+\draw[axis](7.13,2.1)node[above]{$C_6$}--(a6);
+\draw[axis](a6)--node[below]{$C_7$}(a7);
+\node[sum](of)at(.04,3.03){$\oplus$};
+\draw[axis](a7.west)--(.04,2.1)node[left]{$C_8$}--(of);
+\draw[axis](3.54,2.1)node[dot]{}--(3.54,2.75)--(2.0,2.75)arc[start angle=0,end angle=180,radius=.2]--(.5,2.75)|-(of.east);
+\draw[axis](of)--(.04,3.67)node[above]{OF};
+\end{tikzpicture}
+\end{center}
+\begin{minipage}{.75\linewidth}
+初始状态下 $(R_0)=00\mathrm H,\ (R_1)=01\mathrm H,\ (R_2)=02\mathrm H,\ (R_3)=03\mathrm H$。右图为数存，其中各个有符号定点整数以补码的形式存储在单元内，按字节编址并将补码写成十六进制的形式。箭头所指的存储单元地址为 00H，地址自上而下依次顺序增大。现有由如下几条按照顺序执行的二地址机器指令构成的汇编语言程序段
+\begin{enumerate}[label=\nnum{\arabic*},nosep]
+\item \texttt{LAD R0,(R2)}
+\item \texttt{LAD R1,(R3)}
+\item \texttt{ADD R0,R1}
+\item \texttt{ADD R0,R1}
+\item \texttt{STO (R2),R0}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.2\linewidth}
+\begin{tikzpicture}[y=.64cm]
+\foreach \i/\v in {0/5C,1/6C,2/95,3/F1,4/41,5/B3}{
+\draw(0,-\i)rectangle(1.8,-\i-1);
+\node at(.9,-\i-.5){\texttt{\v H}};}
+\draw[axis](-.82,-.5)--(-.05,-.5);
+\node at(.9,-6.5){$\cdots$};
+\end{tikzpicture}
+\end{minipage}
+\par\smallskip 请根据以上内容答题。
+\begin{enumerate}[label=（\arabic*）,itemsep=2pt]
+\item 该机器中，指令和数据分别放到两个不同的存储器中，这是什么结构？（1 分）
+\item CPU 结构图中，IR 是什么寄存器？它的功能是什么？（3 分）
+\item ALU 的中文名称是什么？（1 分）
+\item 请写出 $S_i$ 和 $C_{i+1}$ 的布尔代数逻辑表达式。（2 分）
+\item 请通过分析与计算补全缺失的 4 处数据，并计算运行标准程序 P 的时间（写出解题过程，无过程不得分）。（7 分）
+\item 写出运算电路里 OF 的布尔代数表达式，并说明 OF 在 PSW 中代表的含义。（2 分）
+\item ALU 中 M 的作用是什么？在执行指令\nnum3 和\nnum4 时，M 逻辑值是多少？（2 分）
+\item 画出指令\nnum2 对应的指令方框图，并在框外写出微操作控制信号，其中寄存器打入信号需要注明时钟周期。（6 分）
+\item 该程序段会在哪条指令处因为 $\mathrm{OF}=1$ 而中断报错？请结合具体数据，模拟运算器的计算过程，分析报错原因。（6 分）
+\end{enumerate}
+\begin{center}--- 考试题终 ---\end{center}
+\end{document}

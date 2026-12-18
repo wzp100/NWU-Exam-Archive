@@ -1,0 +1,118 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small 本科考试\qquad 闭卷\qquad 印数 164\hfill 总分\gap}
+\par\textbf{答题说明}\quad 所有试题答案需在答题纸上作答，否则无效。试卷及答题纸上均需正确清晰填写姓名、学号和班级专业等信息。重修同学请在试卷左上角注明重修。
+\Q{一、填空题}{共 8 空，每空 2 分，共 16 分}
+\begin{enumerate}[itemsep=7pt]
+\item 已知序列 $x(n)=\cos(3n\pi/4+\pi/6)$，则该序列的周期为\gap。
+\item 序列 $x(n)$ 的 $z$ 变换为 $X(z)=\dfrac{1}{1-0.5z^{-1}}$，收敛域为 $|z|>0.5$，则 $x(n)=$\gap[3cm]。
+\item 已知信号 $x_a(t)$ 的模拟角频率 $\Omega_0=30\,\mathrm{rad/s}$，对该信号的采样周期 $T=0.001\,\mathrm{s}$，则采样后对应的数字角频率 $\omega_0=$\gap rad。
+\item 对序列 $R_{1024}(n)$ 最少计算\gap 点的 FFT 才能保证信息不损失。用该点数计算 FFT 时，所需复数乘法共\gap 次，复数加法共\gap 次。
+\item 在脉冲响应不变法和双线性变换法中，模拟角频率 $\Omega$ 和数字角频率 $\omega$ 的转换关系分别是\gap[3cm]、\gap[3.6cm]（假设 $T$ 为采样周期）。
+\item 用单位脉冲响应 $h(n)$ 判断 FIR 滤波器具有线性相位的条件是\gap[4.4cm]。
+\end{enumerate}
+
+\Q{二、简答题}{共 4 题，每题 5 分，共 20 分}
+\begin{enumerate}[itemsep=6pt]
+\item 简述利用定义、单位脉冲响应和系统函数收敛域，判定系统因果性和稳定性的方法。
+\item 以 $N=4$ 点的基 2 时域抽取法的快速傅里叶变换为例，说明抽取计算过程并画蝶形运算图。
+\item 以矩形窗函数设计 FIR 数字滤波器为例，简述窗函数设计法中的吉布斯（Gibbs）现象。
+\item 简述 IIR 数字滤波器和 FIR 数字滤波器的区别。
+\end{enumerate}
+\Q{三、计算题}{共 3 题，每题 10 分，共 30 分}
+\textbf{1．}判断下列系统是否为线性时不变系统，并说明理由。（假定 $x(n)$ 为实序列）
+\[
+ (1)\ y(n)=x(2n);\qquad (2)\ y(n)=nx(n)+5 .
+\]
+\newpage
+\Q{三、计算题（续）}{每题 10 分}
+\textbf{2．}已知某系统由两个子系统并联组成，其信号流图如下所示，写出该系统的差分方程和系统函数。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,]
+\coordinate(i)at(-4,0);\coordinate(a)at(-2.3,0);\coordinate(b)at(0,0);\coordinate(c)at(2.3,0);\coordinate(o)at(4,0);
+\coordinate(d)at(-2.3,-1);\coordinate(e)at(0,-1);\coordinate(f)at(2.3,-1);
+\coordinate(g)at(-2.3,-2);\coordinate(h)at(0,-2);\coordinate(l)at(2.3,-2);
+\foreach \so/\ta in {i/a,a/b,c/o,g/d,d/a,f/c} \draw[axis](\so)--(\ta);
+\foreach \so/\ta in {b/e,e/h} \draw[axis](\so)--node[right]{$z^{-1}$}(\ta);
+\draw[axis](b)--node[above]{$3$}(c);
+\draw[axis](e)--node[above]{$-3$}(f);
+\draw[axis](e)--node[above]{$5$}(d);
+\draw[axis](h)--node[above]{$-2$}(g);
+\draw[axis](h)--node[above]{$-1$}(l);\draw[axis](l)--(f);
+\draw[axis](a)--++(0,1)--node[midway,above]{$8$}++(4.6,0)--(c);
+\foreach \so in {i,a,b,c,d,e,h,o} \node[dot]at(\so){};
+\node[left]at(i){$x(n)$};\node[right]at(o){$y(n)$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{3．}已知序列
+\[
+ x(n)=5\delta(n+2)+4\delta(n+1)-2\delta(n)+3\delta(n-1)+2\delta(n-2),
+\]
+求该序列的共轭对称序列 $x_e(n)$、共轭反对称序列 $x_o(n)$，并分别计算 $x_e(n)$ 和 $x_o(n)$ 的离散时间傅里叶变换（DTFT）。
+\Q{四、综合题}{共 3 题，共 34 分}
+\textbf{1．}（10 分）已知 $x(n)=R_4(n)$，$h(n)=\{1,2,3,4;\ n=0,1,2,3\}$。试利用圆周（循环）卷积方法求线性卷积 $x(n)*h(n)$。
+\par\medskip
+\textbf{2．}（12 分）已知某线性时不变系统
+\[
+ y(n)-2y(n-1)+0.75y(n-2)=x(n)+2x(n-1).
+\]
+\begin{enumerate}
+\item 求系统的系统函数 $H(z)$。
+\item 画出 $H(z)$ 的零极点图。
+\item 画出该系统的并联型网络结构图。
+\end{enumerate}
+\textbf{3．}（12 分）已知某系统的传输函数为 $H_a(s)=\dfrac1{6s^2+5s+1}$，设 $T=1\,\mathrm{s}$。
+\begin{enumerate}
+\item 用脉冲响应不变法将 $H_a(s)$ 转换为数字滤波器系统函数 $H(z)$。
+\item 判断该数字滤波器是否因果稳定，说明原因。
+\item 双线性变换法转换与脉冲响应不变法设计数字滤波器各自优点与缺点有哪些？
+\end{enumerate}
+{\small 参考数值\quad $\eu^{1/2}\approx1.649,\ \eu^{1/3}\approx1.396,\ \eu^{-1/2}\approx0.607,\ \eu^{-1/3}\approx0.717,\ \eu^{-1}\approx0.368,\ \eu\approx2.718$。}
+
+\end{document}

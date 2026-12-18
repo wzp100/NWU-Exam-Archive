@@ -1,0 +1,268 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}低频模拟电路}
+\fancyhead[R]{\footnotesize 2009–2010学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\bidi}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.21,.38)--(0,.03)--(.21,.38)--cycle;
+ \draw[fill=white](-.21,-.38)--(0,-.03)--(.21,-.38)--cycle;
+ \draw(-.29,.12)--(-.29,0)--(.29,0)--(.29,-.12);
+ \node[left]at(-.36,0){$D_z$};\node[right]at(.36,0){$\pm8\,\mathrm V$};
+\end{scope}}
+\newcommand{\zen}[2]{\DioV{#1}{#2}{90}{D_z}\draw(#1-.32,#2+.12)--(#1-.23,#2+.22)--(#1+.23,#2+.22)--(#1+.32,#2+.32);}
+\newcommand{\gen}[2]{\draw[fill=white](#1,#2)circle(.32);\node at(#1,#2){$\sim$};\node[left]at(#1-.36,#2){$u_s$};\node[left]at(#1-.22,#2+.42){$+$};\node[left]at(#1-.22,#2-.42){$-$};}
+\newcommand{\oRx}[3]{\node[left,align=right]at(#1-.13,#2){$#3$};\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);}
+\newcommand{\biPair}[6]{
+ \opRev{.94}{4.8}{A_1}\Op{.94}{.20}{A_2}
+ \draw(0,5.15)node[port]{}node[left]{$#1$}--(.94,5.15) (0,-.15)node[port]{}node[left]{$#2$}--(.94,-.15)
+ (2.59,4.8)--(4.11,4.8)node[dot]{}node[above]{$A$}--(4.11,3.27)node[dot]{}node[right]{$B$}--(4.11,1.73)node[dot]{}node[right]{$C$}--(4.11,.2)node[dot]{}node[below]{$D$}--(2.59,.2);
+ \draw(.94,4.45)--(.49,4.45)--(.49,3.27)--(4.11,3.27)
+ (.94,.55)--(.49,.55)--(.49,1.73)--(4.11,1.73);
+ \Rvl{4.11}{4.03}{#3}\Rvl{4.11}{2.50}{#4}\Rvl{4.11}{.97}{#5}
+ #6
+}
+
+\newcommand{\powerSt}[1]{
+ \Op{3.72}{3.46}{A}
+ \tNPN{9.27}{5.25}{1}\Nrev{9.27}{1.67}
+ \draw(5.37,3.46)--(6.64,3.46)node[dot]{}
+ (6.64,0)--(6.64,1.67)node[dot]{}--(6.64,5.25)node[dot]{}--(6.64,6.92)--(9.27,6.92)node[dot]{}--(10.62,6.92)node[port]{}node[right]{$+V_{CC}$}
+ (6.64,0)--(9.27,0)node[dot]{}--(10.62,0)node[port]{}node[right]{$-V_{CC}$};
+ \draw(9.27,6.92)--(9.27,6.07) (6.64,5.25)--(8.27,5.25)
+ (9.27,4.43)--(9.27,3.46)node[dot]{}--(9.27,2.49)
+ (6.64,1.67)--(8.27,1.67) (9.27,.85)--(9.27,0)
+ (9.27,3.46)--(11.79,3.46)--(11.79,1.16);
+ \node[right]at(9.52,5.25){$T_1$};\node[right]at(9.52,1.67){$T_2$};
+ \Rvl{6.64}{6.10}{R_2}\Rvl{6.64}{.82}{R_3}
+ \DioV{6.64}{4.36}{-90}{D_1}\DioV{6.64}{2.56}{-90}{D_2}
+ \Rvl{11.79}{2.31}{R_L}\Gr{11.79}{1.16}
+ \node[right]at(11.98,3.46){$+$};\node[right]at(11.98,2.31){$u_o$};\node[right]at(11.98,1.16){$-$};
+ \draw(.60,3.81)node[port]{}--(3.72,3.81) (.60,3.11)node[port]{}--(3.72,3.11);
+ \Rh{1.83}{3.81}{R_1}
+ \draw[fill=white](1.38,2.99)rectangle(2.28,3.23);\node[below]at(1.83,2.96){$R_1$};
+ #1
+}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数及考试日期未显示\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、选择填空}{每空 2 分，共 30 分}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.55em,itemsep=3mm]
+\item 稳压二极管是利用二极管的\gap[15mm]特性进行稳压。
+
+a. 正向导通\qquad b. 反向截止\qquad c. 反向击穿
+
+\item 双极性 NPN 晶体管工作在放大状态时，三电极电位满足\gap[14mm]。
+
+a. $V_C>V_B>V_E$\qquad b. $V_B<V_C<V_E$
+
+c. $V_B>V_E>V_C$\qquad d. $V_C<V_B<V_E$
+
+\item 放大电路的静态工作点 $Q$ 为最佳工作点时，可以在输出端得到最大\gap[14mm]，当 $Q$ 设置偏高，增大输入信号的幅度，输出会出现\gap[14mm]失真，若 $Q$ 设置偏低时，增大输入信号的幅度，输出会出现\gap[14mm]失真。
+
+a. 电流\quad b. 电压\quad c. 不失真输出电压\quad d. 饱和\quad e. 截止
+
+\item 因为阻容耦合电路\gap[14mm]，所以这类电路\gap[14mm]，但是\gap[14mm]。
+
+a1. 各级静态工作点 $Q$ 相互独立\quad b1. $Q$ 点互相影响
+
+c1. 各级放大倍数 $A_u$ 互不影响\quad d1. $A_u$ 互相影响
+
+a2. 温漂小\quad b2. 能放大直流信号\quad c2. 放大倍数稳定
+
+a3. 温漂大\quad b3. 不能放大直流信号\quad c3. 放大倍数不稳定
+
+\item 理想运放的开环电压放大倍数 $A_{ud}=$\gap[13mm]，输入电阻 $r_{id}=$\gap[13mm]。
+
+a. $\infty$\qquad b. $0$
+
+\item 负反馈放大电路，\gap[16mm]能够稳定输出电压，\gap[16mm]能够稳定输出电流。
+
+a. 电压串联负反馈\quad b. 电压并联负反馈
+
+c. 电流串联负反馈\quad d. 电流并联负反馈
+
+\item 将正弦波变换成矩形波，应选用\gap[14mm]，将矩形波电压转换成三角波电压，应选用\gap[14mm]。将三角波转换成矩形波，应选用\gap[14mm]。
+
+a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电路
+\end{enumerate}
+
+\newpage
+\Q{二、稳压管稳压电路}{10 分}
+稳压管稳压电路如图 1 所示。其中稳压管的稳压值为 $6\,\mathrm V$，允许耗散功率为 $240\,\mathrm{mW}$，最小稳定电流为 $5\,\mathrm{mA}$，$r_z<15\,\Omega$。
+
+（1）当 $U_I$ 在 $20$ 至 $24\,\mathrm V$ 内变化，$R_L$ 在 $200$ 至 $600\,\Omega$ 变化时，限流电阻 $R$ 的可选范围？
+
+（2）若 $R$ 为上述值，当 $R_L$ 开路时，电路是否能正常工作？
+\begin{center}
+\begin{tikzpicture}[wire,x=1.22cm,y=1.24cm]
+ \draw(0,3)node[port]{}--(3.24,3)node[dot]{}--(5.64,3)--(5.64,0)--(3.24,0)node[dot]{}--(0,0)node[port]{}
+ (3.24,3)--(3.24,0);
+ \Rh{1.34}{3}{R}\zen{3.24}{1.4}\Rvl{5.64}{1.49}{R_L}
+ \draw[->](5.29,.87)--(5.98,2.11);
+ \draw[->](1.97,3)--(2.88,3)node[midway,above]{$I$};
+ \draw[->](3.24,2.80)--(3.24,2.03)node[midway,left]{$I_z$};
+ \draw[->](5.64,.89)--(5.64,.18)node[midway,left]{$I_o$};
+ \foreach\x/\y/\v in{0/2.66/+,0/.35/-,0/1.5/U_I,6.23/2.66/+,6.23/.35/-,6.23/1.5/U_O}{\node at(\x,\y){$\v$};}
+\end{tikzpicture}\FF{1}
+\end{center}
+\Space{16mm}
+
+\Q{三、共射放大电路}{20 分}
+电路如图 2 所示，晶体管的 $\beta=80$，$r_{be}=1\,\mathrm{k}\Omega$，导通电压 $U_{BE}=0.7\,\mathrm V$。
+
+（1）求电路的静态工作点。
+
+（2）求电路的放大倍数 $A_u=U_o/U_i$、$A_{us}=U_o/U_s$，输入输出电阻 $R_i$ 和 $R_o$。
+
+（3）求出电路的最大不失真输出电压值。
+
+（4）该电路是否引入反馈？是正反馈还是负反馈，交流反馈还是直流反馈，说明反馈在电路中所起作用。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.16cm,y=.94cm]
+ \tNPN{5.87}{3.59}{1}
+ \draw(0,0)--(1.22,0)node[port]{}--(5.87,0)node[dot]{}--(7.56,0)node[dot]{}--(9.82,0)node[port]{}--(9.82,4.69)node[port]{}
+ (0,0)--(0,3.59)--(1.22,3.59)node[port]{}--(3.52,3.59)node[dot]{}--(4.87,3.59)
+ (3.52,3.59)--(3.52,6.82)--(5.87,6.82)node[dot]{}--(8.0,6.82)node[port]{}node[right]{$V_{CC}\ (12\,\mathrm V)$}
+ (5.87,6.82)--(5.87,4.69)node[dot]{}--(5.87,4.41) (5.87,4.69)--(9.82,4.69)
+ (5.87,2.77)--(5.87,2.35)node[dot]{}--(5.87,0)
+ (5.87,2.35)--(7.56,2.35)--(7.56,0);
+ \Gr{5.87}{0}\gen{0}{.96}
+ \Rvl{0}{2.58}{\substack{R_s\\2\,\mathrm{k}\Omega}}
+ \Rvl{3.52}{5.18}{\substack{R_b\\300\,\mathrm{k}\Omega}}
+ \Rvl{5.87}{5.74}{\substack{R_c\\3\,\mathrm{k}\Omega}}
+ \Rvl{5.87}{1.21}{\substack{R_e\\1\,\mathrm{k}\Omega}}
+ \Rvl{9.82}{2.64}{\substack{R_L\\3\,\mathrm{k}\Omega}}
+ \Ch{2.34}{3.59}{C_1}\Ch{7.76}{4.69}{C_2}\Cv{7.56}{1.21}{C_e}
+ \foreach\x/\y/\v in{1.22/3.19/+,1.22/1.83/u_i,1.22/.35/-,10.33/4.69/+,10.33/2.45/u_o,10.33/.10/-}{\node at(\x,\y){$\v$};}
+\end{tikzpicture}\FF{2}
+\end{center}
+\Space{8mm}
+\newpage
+\Q{四、加法器}{10 分}
+图 3 电路为一加法器电路，试分析推导该电路输出电压 $u_o$ 的表达式。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.10cm,y=1.06cm]
+ \Op{3.38}{3.25}{A}\Op{9.14}{1.56}{A}
+ \draw(0,3.60)node[port]{}node[left]{$u_{i1}$}--(2.63,3.6)node[dot]{}--(3.38,3.60)
+ (3.38,2.90)--(2.63,2.90) (2.63,3.60)--(2.63,4.85)--(5.57,4.85)--(5.57,3.25)node[dot]{}node[below]{$u_{o1}$};
+ \draw(5.03,3.25)--(8.36,3.25)node[dot]{}--(11.42,3.25)--(11.42,1.56)node[dot]{}
+ (8.36,3.25)--(8.36,1.91)node[left]{$E$}--(9.14,1.91)
+ (5.03,1.21)node[port]{}node[left]{$u_{i2}$}--(9.14,1.21)
+ (10.79,1.56)--(12.06,1.56)node[port]{}node[right]{$u_o$};
+ \Rh{1.47}{3.60}{R_1}\Rh{4.10}{4.85}{R_2}
+ \Rh{6.99}{3.25}{R_3}\Rh{6.99}{1.21}{R_4}\Rh{9.85}{3.25}{R_5}
+ \Gr{2.63}{2.90}
+\end{tikzpicture}\FF{3}
+\end{center}
+\Space{15mm}
+\Q{五、互补输出级与反馈}{12 分}
+在图 4 电路中，已知 $V_{CC}=15\,\mathrm V$，$T_1$ 管和 $T_2$ 管的饱和管压降 $U_{CES}=1\,\mathrm V$，集成运放的最大输出电压幅值为 $\pm13\,\mathrm V$，二极管的导通电压为 $0.7\,\mathrm V$。
+
+（1）若输入电压幅值足够大，则电路的最大输出功率为多少？
+
+（2）为了提高输入电阻，稳定输出电压，且减小非线性失真，应引入哪种组态的交流负反馈？画出图来。
+
+（3）若 $U_i=0.1\,\mathrm V$ 时，$U_o=5\,\mathrm V$，则反馈网络中电阻的取值约为多少？
+\begin{center}
+\begin{tikzpicture}[wire,x=1.00cm,y=.94cm]
+ \powerSt{\draw(-.37,3.81)node[port]{}node[left]{$+$}--(-.37,1.86)node[port]{}node[left]{$-$};
+ \draw[fill=white](-.37,2.835)circle(.32);\node[left]at(-.77,2.835){$u_i$};}
+\end{tikzpicture}\FF{4}
+\end{center}
+\Warn{图 4 负载旁有手写的 $8\,\Omega$，印刷部分只见 $R_L$。两只 $R_1$ 左端与信号源按原图保留为待接端。}
+\Space{14mm}
+\newpage
+\Q{六、积分与差动运算}{18 分}
+图 5 电路中，已知 $u_{I1}=4\,\mathrm V$，$u_{I2}=1\,\mathrm V$，回答下列问题。
+
+（1）当开关 $S$ 闭合时，分别求解 $A$、$B$、$C$、$D$ 点和 $u_o$ 的电位。
+
+（2）设 $t=0$ 时 $S$ 打开，问经过多长时间 $u_o=0$？
+\begin{center}
+\begin{tikzpicture}[wire,x=.98cm,y=1.02cm]
+ \biPair{u_{I1}}{u_{I2}}{R}{R}{R}{}
+ \Op{7.47}{4.45}{A_3}\Op{11.24}{.55}{A_4}
+ \draw(4.11,4.8)--(6.51,4.8)node[dot]{}--(7.47,4.8)
+ (6.51,4.8)--(6.51,6.04)node[dot]{}--(9.68,6.04)node[dot]{}--(9.68,4.45)node[dot]{}
+ (7.47,4.10)--(6.51,4.10)--(6.51,2.01)
+ (9.12,4.45)--(9.68,4.45)node[right]{$u_{o1}$}--(9.68,2.28)node[dot]{}--(9.68,.90)--(11.24,.90)
+ (4.11,.20)--(11.24,.20)
+ (9.68,2.28)--(13.52,2.28)--(13.52,.55)node[dot]{}
+ (12.89,.55)--(14.05,.55)node[port]{}node[right]{$u_o$};
+ \draw(6.51,6.04)--(6.51,7.51)--(7.64,7.51)node[port]{}--(8.49,7.92)node[midway,above]{$S$}
+ (8.60,7.51)node[port]{}--(9.68,7.51)--(9.68,6.04);
+ \Rh{5.34}{4.80}{R_1}\node[below]at(5.34,4.68){$50\,\mathrm{k}\Omega$};
+ \Ch{8.10}{6.04}{1\,\mu\mathrm F}\node[below]at(8.10,5.79){$C$};
+ \Rv{6.51}{3.13}{R_2}\Gr{6.51}{2.01}
+ \Rh{7.65}{.20}{R/2}\Rv{9.68}{3.36}{R}\Rh{11.63}{2.28}{R}
+\end{tikzpicture}\FF{5}
+\end{center}
+\Space{71mm}
+\end{document}

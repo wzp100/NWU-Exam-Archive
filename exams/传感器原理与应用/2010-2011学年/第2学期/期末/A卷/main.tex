@@ -1,0 +1,215 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}传感器原理与应用}
+\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\allowbreak\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+
+\setlength{\emergencystretch}{5em}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　满分 100 分　原印出题日期与卷头学年不符\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、简答}{49 分}
+\Q{1．}{9 分}
+何谓传感器？给出它的静态输入输出特性关系式和三个静态特性参数。
+\Space{18mm}
+
+\Q{2．}{8 分}
+何谓 PTC？写出突变型 PTC 的表达式，并求出其温度系数。
+\Space{19mm}
+
+\Q{3．}{10 分}
+绘出光电倍增管的基本结构、简述其原理，说明光强与阴极光电流的关系。
+\Space{22mm}
+
+\Q{4．}{10 分}
+何谓物理磁阻效应和几何磁阻效应？并给出输出与磁场的关系。
+\Space{21mm}
+
+\Q{5．}{12 分}
+什么是压电效应？给出 X、Y、Z 三个轴向极化强度与应力的关系，绘出其等效电路。设选择一个陶瓷压电片，施加沿 Z 轴方向的力 $F$ 为频率为 $\omega$ 的交变力，$F=F_m\sin(\omega t)$，给出放大电路的输入电压与力的关系。
+\Space{23mm}
+
+\newpage
+\Q{二、电路原理分析与设计}{51 分}
+\Q{1．}{20 分}
+图一中 BG$_1$、BG$_2$ 是晶体管温度传感器。
+\begin{enumerate}[label=（\arabic*）,nosep]
+\item 设计电路各参数，使得输出电压与温度成正比。（10 分）
+\item 若此电路是一个集成芯片，用它设计一个恒温箱温度控制电路，并说明控制原理。（10 分）
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,scale=.89,transform shape]
+ \draw(0,5.30)--(6.33,5.30)node[port]{}node[right]{$V_{CC}$};
+ \begin{scope}[xscale=-1]\Nrev{0}{4.25}\end{scope}
+ \Nrev{2.95}{4.25}\Nrev{5.23}{4.25}
+ \draw(0,5.30)--(0,5.07) (2.95,5.30)node[dot]{}--(2.95,5.07) (5.23,5.30)node[dot]{}--(5.23,5.07);
+ \draw(1,4.25)--(1.95,4.25) (2.37,4.25)--(4.23,4.25);
+ \draw(0,3.43)--(0,2.78) (0,3.12)node[dot]{}node[left]{$I_1$}--(1.35,3.12)--(1.35,4.25)node[dot]{};
+ \tNPN{0}{1.96}{-1}\tNPN{2.95}{1.96}{1}
+ \draw(2.95,3.43)--(2.95,2.78) (2.95,2.89)node[dot]{}node[right]{$I_2$}--(1.62,2.89)--(1.62,1.96)node[dot]{}
+ (1,1.96)--(1.95,1.96);
+ \draw(0,1.14)--(0,0)--(5.23,0)--(5.23,3.43)
+ (2.95,1.14)--(2.95,0)node[dot]{};
+ \draw(5.23,2.88)node[dot]{}--(6.33,2.88)node[port]{}node[right]{$V_o$};
+ \Rvl{0}{.58}{R_1}\Rv{5.23}{1.45}{R_2}\Gr{5.23}{0}
+ \node[left]at(-.15,4.25){BG$_3$};\node[left]at(-.15,1.96){BG$_1$};
+ \node[right]at(3.08,4.66){BG$_4$};\node[right]at(3.08,1.96){BG$_2$};
+ \node[right]at(5.35,4.25){BG$_5$};
+\end{tikzpicture}
+\FF{一}
+\end{center}
+\Space{22mm}
+
+\Q{2．}{12 分}
+图二为一个差动式压力传感器。其中膜片是 $75\,\mu\mathrm m$ 厚硅片。
+\begin{enumerate}[label=（\arabic*）,nosep]
+\item 简述测试原理。
+\item 设计一个双 T 型输出电路，并说明原理。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,scale=.89,transform shape]
+ \draw[pattern=north west lines](-3.95,-.35)--(-3.95,-1.11)--(-2.63,-1.11)--(-2.63,-2.53)--(-2.33,-2.83)--(2.33,-2.83)--(2.63,-2.53)--(2.63,-1.11)--(3.95,-1.11)--(3.95,1.11)--(2.63,1.11)--(2.63,2.53)--(2.33,2.83)--(-2.33,2.83)--(-2.63,2.53)--(-2.63,1.11)--(-3.95,1.11)--cycle;
+ \draw[fill=white](-3.95,.31)rectangle(3.95,-.31);
+ \draw[fill=white](-1.61,-2.29)rectangle(1.61,2.29);
+ \foreach\x in{-1,1}{
+ \begin{scope}[xscale=\x]
+ \draw[fill=white](1.61,-.78)rectangle(2.21,.78);
+ \draw[pattern=north east lines,pattern color=gray](0,2.14)--(1.43,2.14)--(1.43,.31)--(.94,.31)..controls(.89,1.02)and(.50,1.20)..(0,1.40)--cycle;
+ \draw[pattern=north east lines,pattern color=gray](0,-2.14)--(1.43,-2.14)--(1.43,-.31)--(.94,-.31)..controls(.89,-1.02)and(.50,-1.20)..(0,-1.40)--cycle;
+ \draw(0,1.40)..controls(1.28,.98)and(1.28,-.98)..(0,-1.40);
+ \draw[line width=1.4pt](.80,.31)..controls(.75,.71)and(.55,1.04)..(.26,1.15);
+ \draw[line width=1.4pt](.80,-.31)..controls(.75,-.71)and(.55,-1.04)..(.26,-1.15);
+ \draw[->](5.02,0)--(3.96,0);
+ \end{scope}
+ }
+ \node[above]at(-4.52,0){$P_1$};\node[above]at(4.52,0){$P_2$};
+ \draw[dashed](-3.95,0)--(3.95,0);
+ \draw[thick](0,2.14)--(0,-2.14);
+ \draw(2.46,2.39)--(3.32,2.94)node[right]{外壳};
+ \draw(1.95,-.29)--(3.49,-1.80)node[right]{过滤器};
+ \draw(0,-1.56)--(1.83,-3.12)node[right]{膜片};
+ \draw(-1.11,-1.78)--(-1.95,-3.12)node[left]{凹型玻璃};
+ \draw(-.66,-.63)--(-3.18,-1.79)node[left]{金属镀层};
+\end{tikzpicture}
+\FF{二}
+\end{center}
+\Space{26mm}
+
+\newpage
+\Q{3．}{19 分}
+图三中 H 为霍尔效应传感器，$T_7$ 为 pnp 管，其它三极管皆为 npn 管。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.6em]
+\item 如电路电源是太阳能电池组，单个 PN 结在晴天可提供 400 mV 电压、30 mA 光电流，设计出功耗为 0.5 W 的电源。
+\item 给出 $U_H$ 与磁场的变化关系式。
+\item 若 H 是 n 型半导体，在磁场方向为 $\bullet$ 时，判断霍尔电场的方向。
+\item 分析磁场逐渐增加、又逐渐减小时 2、3 端的输出电平。
+\item 用此霍尔集成电路设计一个转速测量电路，并在转速超过 50000 转/分时发出控制报警信号。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.86,transform shape]
+ \draw(0,0)--(0,10.48)--(14.70,10.48)node[port]{}node[right,align=left]{$V_{CC}$\\5 V};
+ \DioV{0}{8.95}{-90}{D_1}\DioV{0}{7.40}{-90}{D_2}
+ \draw[fill=white](-.39,3.58)rectangle(.39,4.82);\node at(0,4.2){H};
+ \tNPN{1.75}{4.20}{1}\tNPN{3.27}{4.20}{-1}
+ \draw(.39,4.20)--(.75,4.20) (1.75,3.38)--(3.27,3.38) (2.51,3.38)node[dot]{}--(2.51,0)node[dot]{};
+ \Rv{2.51}{1.39}{R_4}
+ \draw(-.39,4.20)--(-1.02,4.20)--(-1.02,2.82)--(-.18,2.82)to[jump](.18,2.82)--(2.33,2.82)to[jump](2.69,2.82)--(4.55,2.82)--(4.55,4.20)--(4.27,4.20);
+ \draw(2.51,10.48)node[dot]{}--(2.51,8.40)node[dot]{} (1.75,5.02)--(1.75,8.40)--(3.27,8.40)--(3.27,5.02);
+ \Rv{2.51}{9.45}{R_1}\Rvl{1.75}{7.48}{R_2}\Rv{3.27}{7.48}{R_3}
+ \node[left]at(1.07,3.62){$T_1$};\node[right]at(3.94,3.62){$T_2$};
+ \tNPN{5.24}{5.25}{1}\tNPN{6.67}{5.25}{-1}
+ \node[left]at(4.55,4.78){$T_3$};\node[right]at(7.38,4.76){$T_4$};
+ \draw(5.24,4.43)--(6.67,4.43) (5.95,4.43)node[dot]{}--(5.95,0)node[dot]{};
+ \Rv{5.95}{2.14}{R_6}
+ \draw(1.75,5.25)node[dot]{}--(3.09,5.25)to[jump](3.45,5.25)--(4.24,5.25);
+ \draw(6.67,6.07)--(6.67,10.48)node[dot]{};
+ \Rvl{6.67}{9.38}{R_5}
+ \draw(3.27,6.56)node[dot]{}--(5.24,6.56)node[dot]{}--(5.24,6.07)
+ (5.24,6.56)--(6.49,6.56)to[jump](6.85,6.56)--(7.92,6.56)--(7.92,5.25)--(7.67,5.25);
+ \tNPN{8.94}{8.21}{1}\tNPN{10.71}{7.26}{1}
+ \node[right]at(9.05,8.31){$T_5$};\node[right]at(10.85,7.37){$T_6$};
+ \draw(6.67,8.21)node[dot]{}--(7.94,8.21) (8.94,10.48)node[dot]{}--(8.94,9.03) (10.71,10.48)node[dot]{}--(10.71,8.08);
+ \draw(8.94,7.39)--(8.94,.13) (8.94,7.26)node[dot]{}--(9.71,7.26)
+ (10.71,6.44)--(10.71,0)node[dot]{};
+ \Rv{8.94}{5.56}{R_7}\Rv{8.94}{1.04}{R_8}\Rv{10.71}{3.52}{R_9}
+ \Nrev{13.62}{4.80}\tNPN{12.23}{2.10}{1}
+ \node[right]at(13.78,4.74){$T_7$};\node[right]at(12.37,1.98){$T_8$};
+ \draw(13.62,10.48)node[dot]{}--(13.62,5.62) (13.62,3.98)--(13.62,3.81);\Gr{13.62}{3.81}
+ \draw(12.23,10.48)node[dot]{}--(12.23,2.92) (12.23,1.28)--(12.23,0)--(0,0);\Gr{12.23}{0}
+ \Rv{12.23}{8.98}{R_{10}}\Rv{13.62}{7.26}{R_{11}}
+ \draw(10.71,4.80)node[dot]{}--(12.05,4.80)to[jump](12.41,4.80)--(12.62,4.80)
+ (8.94,2.10)node[dot]{}--(10.53,2.10)to[jump](10.89,2.10)--(11.23,2.10);
+ \draw(13.62,5.96)node[dot]{}--(14.59,5.96)node[port]{}node[right]{3} (12.23,3.24)node[dot]{}--(14.05,3.24)node[port]{}node[right]{2};
+\end{tikzpicture}
+\FF{三}
+\end{center}
+\Warn{跨线弧处不接通。$R_8$ 下端在原图与地线之间留有一小段空隙，照录。}
+\Space{43mm}
+\end{document}

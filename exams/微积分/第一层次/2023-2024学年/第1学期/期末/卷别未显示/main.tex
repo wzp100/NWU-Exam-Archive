@@ -1,0 +1,104 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small\heiti 答题说明：请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与解答题答案填在题下的空白处。}
+\Q{一、单项选择题}{每题 3 分，共 15 分}
+\MI{1} 函数 $y=x^3$ 在点 $x=2$ 处的微分为\MPick。
+\MRow{$2\MD x$}{$6\MD x$}{$8\MD x$}{$12\MD x$}
+\MI{2} 下列曲线中没有垂直渐近线的是\MPick。
+\MRow{$y=\dfrac{2x-1}{(x-1)^2}$}{$y=\ME^{-1/x}$}{$x+\dfrac{\ln x}{x}$}{$y=\dfrac{1}{1+\ME^{-x}}$}
+\MI{3} 设 $f(x)=\displaystyle\int_0^{\sin x}\sin t^2\MD t,\ g(x)=x^3+x^4$，则当 $x\to0$ 时，$f(x)$ 是 $g(x)$ 的\MPick。
+\MPair{等价无穷小}{同阶但非等价的无穷小}{高阶无穷小}{低阶无穷小}
+\MI{4} 设 $f(0)=0$，且 $f'(0)$ 存在，则 $\displaystyle\lim_{x\to0}\frac{f(x)}x=$\MPick。
+\MRow{$f'(x)$}{$f(0)$}{$f'(0)$}{$\frac12 f(0)$}
+\MI{5} 下列估计中不正确的是\MPick。
+\MPair{$6\le\displaystyle\int_1^4(x^2+1)\MD x\le51$}{$1\le\displaystyle\int_0^1\ME^{x^2}\MD x\le\ME$}{$-2\le\displaystyle\int_1^2\frac{x}{1+x^2}\MD x\le-\frac12$}{$\frac{\pi}9\le\displaystyle\int_{1/\sqrt3}^{\sqrt3}x\arctan x\MD x\le\frac23\pi$}
+\Q{二、填空题}{每题 3 分，共 15 分}
+\MI{6} $\displaystyle\int\sqrt{x\sqrt{x\sqrt x}}\MD x=$\MF[48mm]。
+\MI{7} 等边双曲线 $xy=1$ 在点 $(1,1)$ 处的曲率为\MF。
+\MI{8} 曲线 $\begin{cases}x=\cos^3t,\\y=\sin^3t\end{cases}$ 在 $t=\dfrac{\pi}4$ 处的法线方程为\MF。
+\MI{9} 由两条抛物线 $y=x^2,\ y^2=x$ 所围成的图形的面积是\MF。
+\MI{10} 设 $f(x)$ 有一个原函数为 $\ME^{x^2}$，则 $\displaystyle\int_0^1x^3 f'(x^2)\MD x=$\MF。
+\newpage
+\Q{三、计算题}{每题 10 分，共 30 分}
+\MI{11} 求极限
+\[
+ (1)\ \lim_{x\to\infty}\left(\frac{x-a}{x+a}\right)^x;\qquad\qquad
+ (2)\ \lim_{x\to0^+}\left(\frac1x\right)^{\tan x}.
+\]
+\Space{46mm}
+\MI{12} 求导数
+\[
+ (1)\ y=\sqrt{x}+(x+1)\arccos\sqrt{\frac{x}{1+x}},\ \text{求 } y';\qquad
+ (2)\ y=\frac{4x+3}{2x-1},\ \text{求 } y^{(n)}.
+\]
+\Space{46mm}
+\MI{13} 求积分
+\[
+ (1)\ \int_0^1x^2\arctan x\MD x;\qquad\qquad
+ (2)\ \int_{3/4}^1\frac1{\sqrt{1-x}-1}\MD x .
+\]
+\Space{40mm}
+\newpage
+\Q{四、解答和证明题}{请写出详细过程，每题 10 分，共 40 分}
+\MI{14} 求函数 $f(x)=x+\sqrt{1-x}$ 在 $[-5,1]$ 上的最大值和最小值。
+\Space{43mm}
+\MI{15} 设函数 $y=y(x)$ 由方程 $y\ln y-x+y=0$ 确定，试判断曲线 $y=y(x)$ 在点 $(1,1)$ 附近的凹凸性。
+\Space{42mm}
+\MI{16} 设 $f(x)$ 在 $[a,b]$ 上连续且 $f(x)>0$，
+\[
+ F(x)=\int_a^x f(t)\MD t+\int_b^x\frac{1}{f(t)}\MD t.
+\]
+请证明：方程 $F(x)=0$ 在 $(a,b)$ 内有且仅有一根。
+\Space{39mm}
+\MI{17} 设 $f(x)$ 在 $[0,1]$ 上具有二阶导数，且满足条件 $|f(x)|\le a,\ |f''(x)|\le b$，其中 $a,b$ 都是非负常数，$c$ 是 $(0,1)$ 内任意一点，请证明：
+\[
+ |f'(c)|<2a+\frac b2.
+\]
+\end{document}

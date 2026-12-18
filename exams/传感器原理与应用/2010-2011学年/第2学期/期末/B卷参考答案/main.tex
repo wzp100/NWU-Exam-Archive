@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}传感器原理与应用}
+\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\allowbreak\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+
+\setlength{\emergencystretch}{5em}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\linespread{.96}\selectfont
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\Q{一、1．热敏电阻}{10 分}
+主要有正温度系数 PTC、负温度系数 NTC 与临界温度型 CTR。$T$ 用绝对温标，令 $\alpha_R=\mathrm d\ln R/\mathrm dT$，则
+\[
+\begin{array}{lll}
+\text{NTC}&R=R_0e^{B(1/T-1/T_0)},\quad B>0&\alpha_R=-B/T^2,\\
+\text{突变型 PTC 的上升区}&R=R_c e^{b(T-T_c)},\quad b>0&\alpha_R=b,\\
+\text{缓变型 PTC 的近线性区}&R=a+cT,\quad c>0&\alpha_R=c/(a+cT).
+\end{array}
+\]
+CTR 在临界点附近突变，常见负突变型可用 $T<T_c$ 时 $R_H$、$T>T_c$ 时 $R_L\ll R_H$ 的分段模型描述。突变处不宜假定有限常温度系数。
+
+\Q{一、2．石英正压电效应}{10 分}
+石英晶体不具反演中心。沿适当方向施力，使正负电荷中心相对位移，撤力时极化恢复，受力反向时压电电荷反号。材料受力后极化改变，表面产生电荷。取应力列向量 $\bm\sigma=(\sigma_{xx},\sigma_{yy},\sigma_{zz},\tau_{yz},\tau_{zx},\tau_{xy})^{\mathsf T}$，忽略外加场，三轴关系为
+\[
+ \Delta P_x=\sum_{j=1}^6 d_{1j}\sigma_j,\quad
+ \Delta P_y=\sum_{j=1}^6 d_{2j}\sigma_j,\quad
+ \Delta P_z=\sum_{j=1}^6 d_{3j}\sigma_j .
+\]
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.83,transform shape]
+ \draw(.4,0)--(.4,2.11)--(11.35,2.11)node[port]{} (.4,0)--(11.35,0)node[port]{};
+ \draw[fill=white](.4,1.05)circle(.37);\draw[->](.4,.78)--(.4,1.32);\node[left]at(0,1.05){$\dot Q$};
+ \foreach\x in{1.95,3.90,5.80,7.74,9.57}{\draw(\x,2.11)node[dot]{}--(\x,0)node[dot]{};}
+ \Cv{1.95}{1.05}{C_p}\Rv{3.90}{1.05}{R_p}\Cv{5.80}{1.05}{C_c}\Cv{7.74}{1.05}{C_i}\Rv{9.57}{1.05}{R_i}
+ \draw[->](11.35,1.91)--(11.35,.20)node[midway,right]{$u_i$};
+\end{tikzpicture}
+\end{center}
+图中 $\dot Q$ 为压电等效电流源，$C_p,R_p$ 分别为晶片电容和漏电阻。$C_c$ 代表电缆电容，$C_i,R_i$ 是放大器输入负载。若有效压电常数为 $d$，则 $Q=dF$。理想开路、忽略漏电与附加电容时 $U=Q/C_p$。晶轴方向不同，$d$ 可变号或为零。
+
+\Q{一、3．光电导}{8 分}
+入射光被吸收使材料内产生额外自由载流子，电导改变。设无光时 $G_d$ 为暗电导，照明时 $G_l$ 为亮电导，则光电导是增量 $\Delta G=G_l-G_d$。在均匀体材料、迁移率近似不变时
+\[
+ \Delta G=\frac{S}{L}\,q(\mu_n\Delta n+\mu_p\Delta p).
+\]
+同一外加电压 $U$ 下光电流增量为 $U\Delta G$，遮光并等待载流子复合后应趋向零。
+
+\Q{一、4．AD590}{12 分}
+AD590 是两端电流型集成温度传感器。两只同温双极管在固定电流密度比 $r>1$ 下，结电压差 $\Delta V_{BE}=(kT/q)\ln r$ 正比于绝对温度。经电阻转换、镜像及校准，使整个器件的端电流 $I_T\simeq T\cdot1\,\mu\mathrm A/\mathrm K$。图示功能原理与典型接法，参见\href{https://www.analog.com/media/en/technical-documentation/data-sheets/AD590.pdf}{ADI 的 AD590 数据手册}。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \node[box](p)at(0,1.71){不同电流密度\\同温双极管};
+ \node[box](r)at(3.12,1.71){$\Delta V_{BE}/R$\\电流镜求和};
+ \node[box](i)at(6.24,1.71){两端电流\\$1\,\mu\mathrm A/\mathrm K$};
+ \draw[->](p)--(r);\draw[->](r)--(i);
+ \draw(9.53,3.21)node[port]{}node[above]{$+12$ V}--(9.53,0);\Gr{9.53}{0}
+ \node[box,fill=white]at(9.53,2.36){AD590};
+ \Rvl{9.53}{.69}{10\,\mathrm{k}\Omega}
+ \draw(9.53,1.43)node[dot]{}--(11.1,1.43)node[port]{}node[right]{$U_o$};
+ \draw[->](11,2.88)--(11,1.98)node[midway,right]{$I_T$};
+\end{tikzpicture}
+\end{center}
+负载电阻 $R_L=10\,\mathrm{k}\Omega$，则 $U_o=0.010(t+273.15)$ V。25 ℃ 时电流约 $298.15\,\mu\mathrm A$，输出约 2.9815 V，芯片两端仍有约 9 V。
+
+\newpage
+\Q{一、5．三个 MOS 电容与电荷转移}{10 分}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.95,transform shape]
+ \draw(0,0)rectangle(6.03,2.31) (0,2.03)--(6.03,2.03);
+ \foreach\x/\n in{1.005/1,3.015/2,5.025/3}{
+ \draw[fill=gray!22](\x-.95,2.31)rectangle(\x+.95,2.54);
+ \draw(\x,2.54)--(\x,2.96)node[above]{$G_\n,\ \phi_\n$};
+ }
+ \draw[dashed](.16,2.03)--(.16,1.18)..controls(.25,.69)and(1.76,.69)..(1.85,1.18)--(1.85,2.03);
+ \foreach\x in{.55,1.0,1.45}{\node at(\x,1.22){$-$};}
+ \draw[->](1.94,1.32)--(3.33,1.32);\draw[->](3.71,1.32)--(5.10,1.32);
+ \node at(3.02,.35){P 型硅衬底};
+ \draw[->](-.98,2.16)node[left]{氧化层}--(0,2.16);
+ \node at(9.28,3.12){电子势能（向下为深）};
+ \foreach\y/\row/\t in{2.72/{0,-.57,-.57,0,0,0,0}/1,1.75/{0,-.57,-.57,-.57,-.57,0,0}/2,.78/{0,0,0,-.57,-.57,0,0}/3}{
+ \begin{scope}[shift={(7.56,\y)}]
+ \node[left]at(-.05,-.26){$t_{\t}$};
+ \ifnum\t=1 \draw(0,0)--(0,-.57)--(1.16,-.57)--(1.16,0)--(3.48,0);\fi
+ \ifnum\t=2 \draw(0,0)--(0,-.57)--(2.32,-.57)--(2.32,0)--(3.48,0);\fi
+ \ifnum\t=3 \draw(0,0)--(1.16,0)--(1.16,-.57)--(2.32,-.57)--(2.32,0)--(3.48,0);\fi
+ \node at(.58*\t,-.33){$-$};
+ \end{scope}}
+ \foreach\x/\n in{8.14/1,9.30/2,10.46/3}{\node at(\x,-.09){$G_\n$};}
+\end{tikzpicture}
+\end{center}
+以 P 型硅为例，通过氧化层绝缘的栅极加正压，排斥空穴，表面形成耗尽层。栅压越正，电子势能越低，势阱越深。邻栅处低电压形成势垒，防止信号电荷过早流走。$t_1$ 时 $G_1$ 高，光生电子收集在其下。$t_2$ 保持 $G_1$，先升高转移电极 $G_2$，使两阱相通。$t_3$ 降低 $G_1$，电子集中到 $G_2$ 下，再按同样顺序转至 $G_3$。每步先接通后撤去源阱，避免电荷损失。图右为示意势能，时序不表示具体电压。
+
+\Q{一、6．霍尔效应}{12 分}
+载流子在垂直磁场中受洛伦兹力横向偏转，横向积累电荷形成电场。稳态下 $q_s(\boldsymbol E_H+\boldsymbol v\times\boldsymbol B)=0$。若电流沿 $x$、磁场沿 $z$，有
+\[
+ E_y=R_H J_x B_z,\quad R_H=\frac{1}{nq_s},\quad
+ U_H=V(-y)-V(+y)=\frac{R_H I B\cos\theta}{d}.
+\]
+这里 $d$ 是片厚，$\theta$ 是场与法线的夹角，$q_s$ 是含符号电荷，$n$ 为载流子浓度。反转电流或磁场一次，电压反号。电流灵敏系数 $K_H=R_H/d$，减薄或选用低载流子浓度材料可提高其绝对值。应兼顾输入电阻、温漂和自热。增大偏置电流虽增大幅值，并不改变理想 $K_H$。实际输出还受几何形状、接触尺寸、温度和零场失调影响。
+
+\Q{二、1．电阻变化率与 CD 端压差}{应变、恒压全桥与串联电阻}
+\K{先算应变系数}　由 $R=\rho l/S$，轴向伸长 $\varepsilon$ 时 $S$ 相对减小 $2\nu\varepsilon$。压阻效应给出 $\Delta\rho/\rho=\pi_lY\varepsilon$，故沿题设一阶模型，
+\[
+ K=1+2\nu+\pi_l Y=1+0.4+80\times10^{-11}\times1.67\times10^{11}=135,
+ \quad x=K(3000\times10^{-6})=\boxed{0.405}.
+\]
+$R_2=R_4=2.810\,\mathrm{k}\Omega$，$R_1=R_3=1.190\,\mathrm{k}\Omega$。两条支路各为 $4\,\mathrm{k}\Omega$，故桥输入电阻为 $2\,\mathrm{k}\Omega$。严格只计材料的压阻项则 $x=0.4008$，会漏掉题中泊松比对应的几何项。
+
+\K{再算桥压}　图一中串联电阻 $R$ 位于稳压节点和 A 之间，不能把 6.85 V 直接加在 AB 间。先按稳压管能正常稳压、12 V 电源另有限流内阻理解。于是
+\[
+ U_{AB}=6.85\frac{2}{2+2}=3.425\ \mathrm V,\quad
+ V_C=U_{AB}\frac{1+x}{2},\quad V_D=U_{AB}\frac{1-x}{2},
+\]
+\[
+ U_{CD}=V_C-V_D=3.425\times0.405
+ =\boxed{1.387125\ \mathrm V}.
+\]
+检验 $V_C+V_D=3.425$ V，C 电位较高。若按原图把理想 12 V 源与理想 6.85 V 稳压管直接并联，条件矛盾。若移除稳压支路只取 12 V 理想源，则 $U_{AB}=6$ V、$U_{CD}=2.430$ V。若原意是把限流电阻移到稳压管之前，使桥直接稳压，$U_{CD}=2.77425$ V，这属于改接后的结果。
+
+\newpage
+\Q{二、2．电压型集成温度传感器}{电流密度比与恒温控制}
+\K{（1）图二中的结电压差}　两管基极相连，BG$_1$ 发射极接参考端，BG$_2$ 发射极在 $R_1$ 上端。两管同工艺、同温，忽略基极电流，设发射结面积 $A_1,A_2$。由 $V_{BEi}=U_T\ln[I_i/(J_s A_i)]$，
+\[
+ \Delta V_{be}=V_{BE1}-V_{BE2}
+ =\frac{kT}{q}\ln\frac{I_1 A_2}{I_2 A_1}
+ =\frac{kT}{q}\ln r,\qquad r=\frac{I_1 A_2}{I_2 A_1}>1 .
+\]
+保持 $r$ 固定即可使压差正比于绝对温度。若 $r=1$，压差为零，电阻上不能产生所需的非零电流。
+
+\K{（2）修改为电压输出}　令 $I_1=I_2$、$A_2/A_1=8$。在两端加高输入阻抗同相放大器，负反馈使反相端电压等于输入量。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \node[box](x)at(0,1.87){图二\\$R_1$ 上端};
+ \draw(x.east)--(3.21,1.87)node[midway,above]{$\Delta V_{be}$};
+ \opRev{3.21}{1.52}{}
+ \draw(3.21,1.17)--(2.74,1.17)--(2.74,.22)node[dot]{}--(5.57,.22)--(5.57,1.52)node[dot]{};
+ \draw(2.74,.22)--(.48,.22);\Gr{.48}{.22}
+ \Rh{1.54}{.22}{R_g}\Rh{4.08}{.22}{R_f}
+ \draw(4.86,1.52)--(6.57,1.52)node[port]{}node[right]{$V_o$};
+ \node[align=left,anchor=west]at(8,1.20){$R_g=1.000\,\mathrm{k}\Omega$\\$R_f\simeq54.806\,\mathrm{k}\Omega$\\$G\simeq55.806$};
+\end{tikzpicture}
+\end{center}
+最终 $V_o=(1+R_f/R_g)(kT/q)\ln r\simeq0.010T$ V。检验 $T=300$ K，压差约 $53.76$ mV，放大后为 $3.00$ V。若 $R_1=1$ k$\Omega$，则对应 $I_2\simeq53.76\,\mu$A。
+
+\K{（3）温度控制}　令 $t_s$ 为设定摄氏温度，取 $U_r=0.010(t_s+273.15)$ V。传感器接反相端，设定接同相端。低温时 $V_o<U_r$，比较器给出高电平，晶体管导通，K 吸合，常开触点闭合允许加热。高温时 K 释放，停止加热。D 为线圈续流管，实际可加少量回差与独立超温保护。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.96,transform shape]
+ \node[box,anchor=east](tmp)at(.15,2.68){温度芯片};
+ \draw(tmp.east)--(1.82,2.68)node[midway,above]{$V_o$};
+ \Op{1.82}{2.33}{}
+ \draw(1.82,1.98)--(1.12,1.98)--(1.12,1.1)node[port]{}node[below]{$U_r$};
+ \draw(3.47,2.33)--(5.32,2.33);\Rh{4.4}{2.33}{R_B}
+ \tNPN{6.32}{2.33}{1}
+ \draw(6.32,1.51)--(6.32,1.14);\Gr{6.32}{1.14}
+ \draw(6.32,3.15)--(6.32,4.82)node[port]{}node[above]{$+V$};
+ \draw[fill=white](6.04,3.54)rectangle(6.60,4.27);\node at(6.32,3.91){K};
+ \draw(6.32,3.27)node[dot]{}--(7.37,3.27)--(7.37,4.62)--(6.32,4.62)node[dot]{};
+ \DioV{7.37}{3.91}{90}{D}
+ \draw(10.31,4.82)node[port]{}node[above]{允许}--(10.31,4.01)node[port]{};
+ \draw(10.31,3.26)node[port]{}--(10.77,3.93)node[right]{K};
+ \draw[->](10.31,3.26)--(10.31,2.55);
+ \node[box,anchor=north]at(10.31,2.55){隔离加热模块};
+\end{tikzpicture}
+\end{center}
+例如设 $t_s=50\,^\circ\mathrm C$，$U_r=3.2315$ V。49 ℃ 时 $V_o=3.2215$ V，51 ℃ 时 $V_o=3.2415$ V，动作方向符合负反馈要求。
+
+\Q{二、3．太阳能楼道照明}{昼夜门控、人员触发、延时关灯}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \node[box](pv)at(0,3.86){光伏板};
+ \node[box](ch)at(3.13,3.86){防反流\\充电保护};
+ \node[box](bat)at(6.26,3.86){蓄电池\\低压稳压};
+ \node[box](lamp)at(12.52,3.86){恒流 LED 灯};
+ \node[box](ir)at(0,1.89){人体检测};
+ \node[box](timer)at(6.26,1.89){可重触发\\定时器 $M$};
+ \node[box](ldr)at(0,0){光敏分压};
+ \node[box](cmp)at(3.13,0){回差比较\\夜间 $D=1$};
+ \node[box](and)at(9.39,1.89){与门\\$Y=D M$};
+ \node[box](sw)at(12.52,1.89){开关管驱动};
+ \foreach\a/\b in{pv/ch,ch/bat,bat/lamp,ir/timer,timer/and,and/sw,sw/lamp,ldr/cmp}{\draw[->](\a)--(\b);}
+ \draw[->](cmp.east)--(9.39,0)--(and.south);
+ \draw[->](6.26,0)node[dot]{}--node[right]{低复位}(timer.south);
+\end{tikzpicture}
+\end{center}
+白天光敏电阻较小，光敏上臂与固定下臂构成的分压较高，接比较器反相端，故 $D=0$，清定时器并封锁驱动。夜间 $D=1$，无人时 $M=0$，灯灭。有人经过时传感器给出触发沿，令 $M=1$，点灯。每次新触发都重新装入延时值，例如 1 Hz 每次装入 30，30 s 无新触发则 $M=0$。亮灯期间转为白天立即复位。将光敏元件避开灯光直射，防止自激。白天充电、夜间蓄电池供灯和检测电路。
+\end{document}

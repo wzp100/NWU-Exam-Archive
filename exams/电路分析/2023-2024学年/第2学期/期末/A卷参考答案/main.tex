@@ -1,0 +1,239 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}电路分析}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\fl}[1]{\par\smallskip\textbf{#1、}}
+\newcommand{\bl}{\underline{\hspace{1.6cm}}}
+\newcommand{\judge}[2]{\fl{#1}#2\hfill（\hspace{1.3cm}）}
+\newcommand{\Vsource}[3]{\draw(#1,#2)circle(.31);\node[left]at(#1-.35,#2){$#3$};\node at(#1+.40,#2+.40){$+$};\node at(#1+.40,#2-.40){$-$};}
+\newcommand{\upp}[2]{\draw[->](#1,#2)--++(0,.53);}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空}{23 空速查}
+\begin{center}\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{.98\linewidth}{cXcX}\toprule
+题号&按各空顺序&题号&按各空顺序\\\midrule
+1&电荷，能量&2&吸收，发出\\
+3&短路，开路&4&$n-1$，$b-n+1$\\
+5&电压源，串联，电流源，并联&6&开路，短路\\
+7&电容电压，电感电流&8&滞后，超前\\
+9&电压，电流&10&$M/\sqrt{L_1L_2}$\\
+11&$\sqrt3$，超前（正序）& &\\\bottomrule
+\end{tabularx}\end{center}
+\fl{1}\K{守恒律}\quad 集总模型中，流入结点的净电荷不能积累，得 $\sum i=0$。单位正电荷沿闭合路径一周取得和交出的净能量为零，得 $\sum u=0$。
+\fl{2}\K{参考方向}\quad 电流从电压正端流入时，$ui$ 是吸收功率。反向定义电流时，$ui$ 是发出功率。计算结果为负表示实际功率流向与约定相反。
+\fl{3}\K{理想源约束}\quad 非零电压源短路会同时要求端电压为零和非零。非零电流源开路会同时要求支路电流为零和非零。这里按理想独立源理解。
+\fl{4}\K{独立方程}\quad 连通图所有结点的 KCL 相加恒为零，因此有 $n-1$ 条独立式。取一棵树，每条余支引出一个基本回路，给出 $b-(n-1)$ 条 KVL。二者之和恰为 $b$。
+\fl{5}\K{端口等效}\quad 对线性含源一端口，取流出电流 $i$，端口关系 $u=U_{\rm oc}-Ri$ 与 $i=I_{\rm sc}-u/R$ 对应两种等效形式。当 $0<R<\infty$ 时，$I_{\rm sc}=U_{\rm oc}/R$。
+\fl{6}\K{直流稳态}\quad $i_C=C\,du_C/dt$，恒压时 $i_C=0$。$u_L=L\,di_L/dt$，恒流时 $u_L=0$。
+\fl{7}\K{换路定律}\quad 在换路时刻前后积分，有 $\Delta u_C=C^{-1}\int i_C\,dt$ 和 $\Delta i_L=L^{-1}\int u_L\,dt$。被积量有界，时间间隔趋于零时两个增量均趋于零。
+\fl{8}\K{相量关系}\quad 关联方向下 $\dot U_C=\dot I_C/(\mathrm j\omega C)$，$\dot U_L=\mathrm j\omega L\dot I_L$。两阻抗相角分别为 $-90^\circ$ 和 $90^\circ$。
+
+\newpage
+\Q{一、填空（续）}{第 9 至 11 题}
+\fl{9}\K{谐振}\quad 串联时 $L,C$ 两端电压相消，电压幅值可大于总电压。并联时两支路电流相消，电流幅值可大于总电流。
+\fl{10}\K{互感}\quad 两线圈完全耦合时互感幅值为 $\sqrt{L_1L_2}$。按 $M\ge 0$ 约定，$0\le k\le1$。若用有符号互感，耦合强度写成 $|M|/\sqrt{L_1L_2}$。
+\fl{11}\K{对称正序}\quad 令 $\dot U_{AN}=U_p\angle0^\circ$，$\dot U_{BN}=U_p\angle{-120^\circ}$。两相相减，$\dot U_{AB}=U_p(3/2+\mathrm j\sqrt3/2)=\sqrt3U_p\angle30^\circ$。若采用负序，角度相反。
+
+\Q{二、判断}{按理想元件和通常的正弦稳态条件判定}
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}c*{10}{c}@{}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\\midrule
+答案&T&F&F&F&T&F&T&T&T&F\\\bottomrule
+\end{tabular*}
+\end{center}
+\fl{1}\K{理想电压源}\quad 给定 $u_s(t)$ 后，负载只改变源的输出电流。有内阻的实际电源端电压会随负载改变。
+\fl{2}\K{源变换}\quad 独立理想电压源固定端电压，独立理想电流源固定端电流，两条端口特性不同。常规源变换还需非零有限内阻。
+\fl{3}\K{支路与回路}\quad 支路电流是可以测量的物理量。回路电流是辅助变量，可由多个回路电流的代数和表示一条支路的电流。
+\fl{4}\K{非线性功率}\quad 电阻上 $R(i_1+i_2)^2$ 含交叉项 $2Ri_1i_2$。应先叠加电流或电压，再求功率。
+\fl{5}\K{记忆}\quad 电容电压和电感电流包含初值及此前对电流、电压的积分。
+\fl{6}\K{零输入与零状态}\quad 零输入撤去外部激励，仍可由初始储能激发自然响应。初始储能为零才是零状态的条件。
+\fl{7}\K{欠阻尼}\quad 当 $0<\alpha<\omega_0$，特征根为 $-\alpha\pm\mathrm j\sqrt{\omega_0^2-\alpha^2}$。非零自然响应带指数衰减的振荡项。
+\fl{8}\K{串联谐振}\quad 给定电压有效值和恒定 $R>0$，电流 $U/\sqrt{R^2+(\omega L-1/(\omega C))^2}$ 在电抗相消时最大。
+\fl{9}\K{理想储能元件}\quad 周期稳态下平均有功功率为一周期储能增量除以周期，即零。若不限定理想元件和周期稳态，在暂态中可以有净能量交换。
+\fl{10}\K{三角形连接}\quad 平衡时线电流是两个相电流的相量差，大小为相电流的 $\sqrt3$ 倍。
+
+\newpage
+\Q{三、简单计算}{五空速查}
+\begin{center}\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{cl}\toprule
+题号&结果\\\midrule
+1&$3\,\Omega$\\
+2&$\varepsilon(t)+2\varepsilon(t-1)-3\varepsilon(t-3)$\\
+3&$180^\circ$（相差奇数倍 $\pi$）\\
+4&$0.1\angle0^\circ\,\mathrm A$，$6$\\\bottomrule
+\end{tabular}\end{center}
+\Q{1．图 1 的端口等效电阻}{平衡电桥}
+上下两个顶点之间的左右两路各由两个 $1\,\Omega$ 电阻串联构成。交换左右支路不改变激励，故两侧中点等电位。中间的 $1\,\Omega$ 电阻电流为零。
+\[
+ R_{\rm ab}=(1+1)\parallel(1+1)+2=1+2=\boxed{3\,\Omega}.
+\]
+若注入 $1\,\mathrm A$，两侧各流 $0.5\,\mathrm A$，上下顶点压降为 $1\,\mathrm V$。再串入 $2\,\Omega$ 支路的 $2\,\mathrm V$，合计 $3\,\mathrm V$。
+\Q{2．图 2 的分段信号}{各跳变时刻的增量}
+令 $\varepsilon(t)$ 为单位阶跃，按右连续约定。$t=0,1,3$ 处的跳变量依次为 $1-0,3-1,0-3$，故
+\[
+ \boxed{f(t)=\varepsilon(t)+2\varepsilon(t-1)-3\varepsilon(t-3)}.
+\]
+逐段代回得到 $0,1,3,0$，与图一致。若阶跃在原点取 $1/2$，只影响三处跳变点的瞬时取值。
+\Q{3．同频电流相位差}{有效值相量相加}
+令两电流相差 $\varphi$。将合成相量与其共轭相乘得
+\[
+ 20^2=30^2+10^2+2\times30\times10\cos\varphi,
+ \qquad\cos\varphi=-1.
+\]
+故夹角为 $\boxed{180^\circ}$。两电流反相时，合成有效值恰为 $30-10=20\,\mathrm A$，达到可取最小值。
+\Q{4．图 3 理想变压器}{折算阻抗、功率匹配}
+图示两电流均指向同名端，$\dot I_2=-n\dot I_1$。副边负载折算至原边为 $n^2R_L$。取 $n=2$，
+\[
+ \dot I_1=\frac{4\angle0^\circ}{36+2^2\times1}
+ =\boxed{0.1\angle0^\circ\,\mathrm A}.
+\]
+理想变压器无损耗。要使负载功率最大，须有 $n^2R_L=36\,\Omega$，即 $\boxed{n=6}$。代入得 $P_L=4^2/(4\times36)=1/9\,\mathrm W$，比 $n=2$ 时的 $0.04\,\mathrm W$ 大。
+
+\newpage
+\Q{四、1．图 4 的结点电压}{10 分\quad 电源极性与电流方向}
+令图示右下参考点的电位为零，结点 1、2、3 的电位为 $V_1,V_2,V_3$。以下数值采用伏、安和欧姆。独立电压源直接给出
+\[
+ V_1=100,\qquad V_2=110.
+\]
+左侧 $20\,\mathrm V$ 电压源下正上负，故左侧电阻下端电位为 $V_2-20=90$。按向下为正，
+\[
+ I=\frac{100-90}{1}=\boxed{10\,\mathrm A}.
+\]
+中间支路的电流源向结点 3 注入 $20\,\mathrm A$。由 KCL，
+\[
+ \frac{V_3-110}{2}+\frac{V_3}{2}=20,\qquad V_3=75.
+\]
+中间 $1\,\Omega$ 电阻的压降为 $20\,\mathrm V$。电流源上端电位 $100-20=80$，下端为 $75$，故 $\boxed{U=5\,\mathrm V}$。
+\Hint{验算。由结点 2 向结点 3 流入 $17.5\,\mathrm A$，再加 $20\,\mathrm A$，恰等于右侧支路流出的 $75/2=37.5\,\mathrm A$。}
+
+\Q{四、2．图 5 的负载最大功率}{12 分\quad 保留受控源求端口特性}
+以上端为正记负载电压为 $v$，流入负载的电流为 $i_L$。取下方导线为零电位，$8\,\Omega$ 上端电位为 $x$，控制电流 $I=x/8$。令横向 $2\,\Omega$ 电阻中的电流 $j$ 向右。用伏、安、欧姆为单位，
+\[
+ \frac{x-12}{2}+\frac{x}{8}+j=0,\qquad
+ v=x-2j+2I,\qquad j=\frac{v}{4}+i_L .
+\]
+受控源左负右正，从左向右是电压上升。第一式给出 $x=9.6-1.6j$，代入第二式得
+\[
+ v=1.25x-2j=12-4j,\quad v=12-4(v/4+i_L)\quad\Longrightarrow\quad v=6-2i_L
+\]
+等效开路电压为 $6\,\mathrm V$，等效内阻为 $2\,\Omega$。负载电阻非负时，
+\[
+ P_L=\frac{36R_L}{(R_L+2)^2}\le\frac{36}{8}\,\mathrm W,
+ \qquad \boxed{R_L=2\,\Omega,\quad P_{\rm Lmax}=4.5\,\mathrm W}.
+\]
+\Hint{验算。短路使 $v=0$，从 $12-4j=0$ 得短路电流 $3\,\mathrm A$，符合 $6/2=3$。匹配时 $v=3\,\mathrm V$、$i_L=1.5\,\mathrm A$，$j=2.25\,\mathrm A$、$x=6\,\mathrm V$，回代 $6-4.5+2\times0.75=3$。}
+
+\newpage
+\Q{四、3．图 6 的换路电流}{12 分\quad 电容电压连续与三要素}
+以电容上端为正，下方导线为参考点。右端 $3\,\mathrm V$ 电源左正右负，故图示向上电流为
+\[
+ i(t)=\frac{3-u_c(t)}{50}\,\mathrm A
+\]
+（式中 $u_c$ 数值以伏计）。先求电容电压的初值、终值和时间常数。
+\begin{enumerate}
+ \item 开关接 $a$ 已久，直流稳态电容开路，左方 $25\,\Omega$ 和中间 $50\,\Omega$ 分压，故 $u_c(0^+)=u_c(0^-)=3\times50/(25+50)=2\,\mathrm V$，$i(0^+)=20\,\mathrm{mA}$。
+ \item 接 $b$ 后直流稳态电容再次开路，两个 $50\,\Omega$ 等分 $3\,\mathrm V$，故 $u_c(\infty)=1.5\,\mathrm V$，$i(\infty)=30\,\mathrm{mA}$。
+ \item 将右边独立电压源短路，电容看到 $R_{\rm eq}=50\parallel50=25\,\Omega$，因此 $\tau=25\times0.02=0.50\,\mathrm s$。
+\end{enumerate}
+代入三要素式，以秒为时间单位，
+\[
+ u_c(t)=(1.5+0.5\mathrm e^{-2t})\,\mathrm V,\qquad
+ \boxed{i(t)=(30-10\mathrm e^{-2t})\,\mathrm{mA}\quad(t\ge0^+)}.
+\]
+\begin{center}
+\begin{tikzpicture}[wire,x=4.37cm,y=.27cm]
+ \draw[->](-.12,18)--(2.52,18)node[right]{$t/\mathrm{s}$};
+ \draw[->](0,17)--(0,32.3)node[above]{$i/\mathrm{mA}$};
+ \draw[densely dashed](0,30)node[left]{30}--(2.44,30);
+ \node[left]at(0,20){20};
+ \foreach \x in {.5,1,1.5,2}{\draw(\x,18.2)--(\x,17.8)node[below]{$\x$};}
+ \draw[very thick,ink,domain=0:2.38,samples=85]plot(\x,{30-10*exp(-2*\x)});
+ \draw[densely dotted](.5,18)--(.5,{30-10/exp(1)})--(0,{30-10/exp(1)})node[left]{26.32};
+ \fill(.5,{30-10/exp(1)})circle(1.8pt);
+\end{tikzpicture}
+\end{center}
+\Hint{独立验算。结点电流应满足 $i=u_c/50+C\,du_c/dt$。代入得到 $30+10\mathrm e^{-2t}-20\mathrm e^{-2t}$ 毫安，与上式相同。连续量是电容电压，开关切换前右侧支路电流为零。}
+
+\newpage
+\Q{四、4．图 7 的支路相量}{10 分\quad 并联导纳与相量守恒}
+取电感、电容支路电压上正下负，支路电流都向下。按题给电抗
+\[
+ Z_L=\mathrm j\,\Omega,\quad Z_C=-2\mathrm j\,\Omega,\quad
+ Y_{LC}=\frac1{Z_L}+\frac1{Z_C}=-\frac{\mathrm j}2\,\mathrm S,\quad
+ Z_{LC}=2\mathrm j\,\Omega .
+\]
+总阻抗为 $(2+2\mathrm j)\,\Omega$，故
+\[
+ \dot I=\frac{4\sqrt2\angle45^\circ}{2+2\mathrm j}=2\angle0^\circ\,\mathrm A,\qquad
+ \boxed{\dot U_C=\dot U_L=\dot I Z_{LC}=\mathrm j4\,\mathrm V}.
+\]
+并联两支路各按欧姆定律计算，
+\[
+ \boxed{\dot I_C=\frac{\mathrm j4}{-2\mathrm j}=-2\,\mathrm A},
+ \qquad\boxed{\dot I_L=\frac{\mathrm j4}{\mathrm j}=4\,\mathrm A}.
+\]
+\Hint{核对。$-2+4=2$ 满足 KCL。电阻压降为实部 $4\,\mathrm V$，加上并联电压的虚部 $\mathrm j4\,\mathrm V$，恢复题给电源相量。}
+
+\Q{四、5．图 8 网络 N 的三种功率}{8 分\quad 复功率守恒}
+图示电压包括网络 N 和回流支路的 $0.5\,\Omega$ 电阻。电流从总端口正端流入，按有效值相量计算吸收复功率，
+\[
+ \underline S_{\rm in}=\dot U\dot I^*
+ =4\sqrt2\angle(30^\circ+15^\circ)
+ =(4+\mathrm j4)\,\mathrm{VA}.
+\]
+外串电阻消耗 $P_R=|\dot I|^2R=2\times0.5=1\,\mathrm W$，其无功功率为零。因此
+\[
+ \underline S_N=\underline S_{\rm in}-P_R=(3+\mathrm j4)\,\mathrm{VA},
+ \quad\boxed{P_N=3\,\mathrm W,\quad Q_N=4\,\mathrm{var},\quad S_N=5\,\mathrm{VA}} .
+\]
+\Hint{验算。两端总阻抗为 $(4/\sqrt2)\angle45^\circ=2+\mathrm j2$ 欧姆，扣去 $0.5\,\Omega$ 后，$Z_N=(1.5+\mathrm j2)\,\Omega$。由 $|\dot I|^2 Z_N$ 仍得 $3+\mathrm j4$ 伏安。视在功率应取模，不能把视在功率的标量直接相减。}
+\end{document}

@@ -1,0 +1,246 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}传感器原理与应用}
+\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\allowbreak\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+
+\setlength{\emergencystretch}{5em}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\linespread{.96}\selectfont
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\Q{一、1．传感器静特性}{9 分}
+传感器感受被测量，并按一定规律把它转换成可用信号。稳态下 $y=f(x)$，常在工作点附近写成 $y=a_0+a_1x+a_2x^2+\cdots$。可列三个静态参数。灵敏度 $S=\mathrm dy/\mathrm dx$，表示单位输入变化引起的输出变化。非线性误差为相对基准直线的最大偏差除以满量程输出。迟滞误差为同一输入正反行程读数最大差除以满量程输出。理想线性无回差元件有 $S=a_1$，后两项均为零。
+
+\Q{一、2．突变型 PTC}{8 分}
+PTC 是具有正电阻温度系数的热敏电阻。转折区内可用 $R=R_c e^{b(T-T_c)}$，$b>0$。故 $\mathrm dR/\mathrm dT=bR$，$\alpha_R=R^{-1}\mathrm dR/\mathrm dT=b$，单位 $\mathrm K^{-1}$。升温 1 K 相对增长 $e^b-1\simeq b$（按 $b$ 的每开尔文数值），并非全温区都满足同一指数式。
+
+\Q{一、3．光电倍增管}{10 分}
+光子打到光阴极 K，外光电效应产生光电子。聚焦场将电子送向第一倍增极，撞击后释放多个二次电子。各倍增极电位逐级升高，电子反复加速、撞击、倍增，最后由阳极 A 收集。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,scale=.79,transform shape]
+ \draw[rounded corners=9pt](0,0)rectangle(13.2,3.75);
+ \draw[line width=1.4pt](.64,.93)--(.64,2.81);
+ \node[below]at(.64,.89){K};
+ \foreach \k in{0,1,2}{\draw[->](-.72,1.45+.4*\k)--(.53,1.45+.4*\k);}
+ \node[above]at(-.41,2.34){$h\nu$};
+ \foreach\x/\y/\t/\sg in{3/.71/1/-1,5.64/3.00/2/1,8.29/.71/3/-1,10.73/3.00/m/1}{
+ \draw[ultra thick](\x-.60,\y-.28*\sg)parabola bend(\x,\y)(\x+.60,\y-.28*\sg);
+ \node at(\x,\y+.39*\sg){$D_\t$};}
+ \draw[->](.7,1.90)to[out=5,in=130](3,.80);
+ \foreach\k in{-.14,.14}{\draw[->](3+\k,.91)to[out=50,in=226](5.64+\k,2.89);}
+ \foreach\k in{-.24,0,.24}{\draw[->](5.64+\k,2.83)to[out=-56,in=134](8.29+\k,.88);}
+ \draw[->,dashed](8.29,.83)--(10.73,2.85);
+ \node[above left]at(9.55,1.96){$\cdots$};
+ \draw[line width=1.4pt](12.57,.67)--(12.57,3.03);\node[below]at(12.57,.62){A};
+ \foreach\k in{0,...,4}{\draw[->](10.48+.13*\k,2.80)to[out=-56,in=170](12.48,.91+.37*\k);}
+\end{tikzpicture}
+\par\small 光电子运动方向沿实线箭头，虚线省略中间级。
+\end{center}
+
+
+光谱固定、工作在线性区时，阴极光电流 $I_K=S_K\Phi$ 与光通量成正比。设第 $j$ 级平均二次发射系数为 $\delta_j$，总收集效率为 $\eta$，则阳极输出 $I_A=\eta I_K\prod_j\delta_j$。没有倍增级且全收集时，$I_A=I_K$。
+
+\Q{一、4．磁阻效应}{10 分}
+物理磁阻来自载流子输运本身随磁场变化，例如不同速度或不同种类载流子的横向磁力不能都被同一霍尔场抵消。几何磁阻由电极与试样的形状限制电势分布，使霍尔场被部分短接，电流线偏转而使端电阻改变。横置金属短路条可提高几何磁阻。无磁性且结构对称时，纵向电阻通常为场的偶函数。弱场下
+\[
+ R(B)\simeq R_0(1+aB^2),\qquad\Delta U=I\Delta R\simeq IR_0aB^2 .
+\]
+$a$ 取决于材料、迁移率和几何形状。在理想单载流子、横向电场充分短接时，$a\simeq\mu^2$。反转磁场纵向输出不反号，可与霍尔信号区分。
+
+\Q{一、5．压电效应与输入电压}{12 分}
+材料受力后极化改变，表面产生电荷。取应力列向量 $\bm\sigma=(\sigma_{xx},\sigma_{yy},\sigma_{zz},\tau_{yz},\tau_{zx},\tau_{xy})^{\mathsf T}$，忽略外加场，三轴关系为
+\[
+ \Delta P_x=\sum_{j=1}^6 d_{1j}\sigma_j,\quad
+ \Delta P_y=\sum_{j=1}^6 d_{2j}\sigma_j,\quad
+ \Delta P_z=\sum_{j=1}^6 d_{3j}\sigma_j .
+\]
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.83,transform shape]
+ \draw(.4,0)--(.4,2.11)--(11.35,2.11)node[port]{} (.4,0)--(11.35,0)node[port]{};
+ \draw[fill=white](.4,1.05)circle(.37);\draw[->](.4,.78)--(.4,1.32);\node[left]at(0,1.05){$\dot Q$};
+ \foreach\x in{1.95,3.90,5.80,7.74,9.57}{\draw(\x,2.11)node[dot]{}--(\x,0)node[dot]{};}
+ \Cv{1.95}{1.05}{C_p}\Rv{3.90}{1.05}{R_p}\Cv{5.80}{1.05}{C_c}\Cv{7.74}{1.05}{C_i}\Rv{9.57}{1.05}{R_i}
+ \draw[->](11.35,1.91)--(11.35,.20)node[midway,right]{$u_i$};
+\end{tikzpicture}
+\end{center}
+沿 $Z$ 均匀受力时 $Q=d_{33}F$。图中 $p,c,i$ 分别表示压电片、电缆和放大器输入。令 $C=C_p+C_c+C_i$、$R=R_p\parallel R_i$。由 $C\dot u_i+u_i/R=d_{33}\dot F$，
+\[
+ \frac{\underline U_i}{\underline F}=\frac{j\omega R d_{33}}{1+j\omega RC},\quad
+ u_i=\frac{d_{33}F_m}{C}\frac{x^2\sin\omega t+x\cos\omega t}{1+x^2},\quad x=\omega RC .
+\]
+当 $x\gg1$，$u_i\simeq d_{33}F/C$。当 $\omega\to0$，电荷经漏电阻逐渐流失，输入电压趋零。
+
+\newpage
+\Q{二、1．晶体管温度传感器与恒温箱}{20 分}
+\K{（1）参数选择}　取 BG$_3$、BG$_4$、BG$_5$ 为匹配等面积 PNP 镜像管，忽略基极电流与厄利效应，故 $I_1\simeq I_2\simeq I_o=I$。BG$_1$ 与 BG$_2$ 同温、同工艺，发射结面积之比为 $r=A_1/A_2>1$。基极相连，BG$_1$ 发射极高出地 $IR_1$，所以
+\[
+ IR_1=V_{BE2}-V_{BE1}
+ =\frac{kT}{q}\ln\frac{I_2/A_2}{I_1/A_1}
+ =\frac{kT}{q}\ln r,\quad
+ \boxed{V_o=\frac{R_2}{R_1}\frac{kT}{q}\ln r}.
+\]
+$T$ 是绝对温度。用 $k/q\simeq86.1733\,\mu\mathrm{V/K}$，例如取 $r=8$，$R_1=1.000\,\mathrm{k}\Omega$、$R_2\simeq55.806\,\mathrm{k}\Omega$，得到约 $10\,\mathrm{mV/K}$，300 K 时 $I\simeq53.76\,\mu\mathrm A$，$V_o\simeq3.000$ V。应保证镜像管工作在放大区，保持电阻比稳定。实际还需启动支路避免自偏置停在零电流解。
+
+\K{（2）控温}　令 $t_s$ 为设定摄氏温度，取 $U_r=0.010(t_s+273.15)$ V。传感器接反相端，设定接同相端。低温时 $V_o<U_r$，比较器给出高电平，晶体管导通，K 吸合，常开触点闭合允许加热。高温时 K 释放，停止加热。D 为线圈续流管，实际可加少量回差与独立超温保护。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.96,transform shape]
+ \node[box,anchor=east](tmp)at(.15,2.68){温度芯片};
+ \draw(tmp.east)--(1.82,2.68)node[midway,above]{$V_o$};
+ \Op{1.82}{2.33}{}
+ \draw(1.82,1.98)--(1.12,1.98)--(1.12,1.1)node[port]{}node[below]{$U_r$};
+ \draw(3.47,2.33)--(5.32,2.33);\Rh{4.4}{2.33}{R_B}
+ \tNPN{6.32}{2.33}{1}
+ \draw(6.32,1.51)--(6.32,1.14);\Gr{6.32}{1.14}
+ \draw(6.32,3.15)--(6.32,4.82)node[port]{}node[above]{$+V$};
+ \draw[fill=white](6.04,3.54)rectangle(6.60,4.27);\node at(6.32,3.91){K};
+ \draw(6.32,3.27)node[dot]{}--(7.37,3.27)--(7.37,4.62)--(6.32,4.62)node[dot]{};
+ \DioV{7.37}{3.91}{90}{D}
+ \draw(10.31,4.82)node[port]{}node[above]{允许}--(10.31,4.01)node[port]{};
+ \draw(10.31,3.26)node[port]{}--(10.77,3.93)node[right]{K};
+ \draw[->](10.31,3.26)--(10.31,2.55);
+ \node[box,anchor=north]at(10.31,2.55){隔离加热模块};
+\end{tikzpicture}
+\end{center}
+例如设 $t_s=50\,^\circ\mathrm C$，$U_r=3.2315$ V。49 ℃ 时 $V_o=3.2215$ V，51 ℃ 时 $V_o=3.2415$ V，动作方向符合负反馈要求。
+
+\Q{二、2．差动压力与双 T 电路}{12 分}
+令差压 $\Delta P=P_2-P_1$，正差压使中间硅膜向左偏。硅膜和两侧玻璃内面的金属层构成一对电容。近似用等效平均位移 $x$ 表示弯曲，在线性弹性范围 $x\simeq k_p\Delta P$。设间距 $d$、初始电容 $C_0$，则
+\[
+ C_1=\frac{C_0}{1-x/d},\qquad C_2=\frac{C_0}{1+x/d},
+ \quad C_1-C_2\simeq 2C_0x/d,\quad
+ \frac{C_1-C_2}{C_1+C_2}=\frac{x}{d}.
+\]
+对于实际弯曲膜片，前述平板式是等效模型。仅凭 75 微米厚度不能确定弹性灵敏度。
+\begin{center}
+\begin{tikzpicture}[wire,x=1cm,y=1.04cm,font=\footnotesize]
+ \draw(0,.84)--(0,0)--(6.42,0)--(6.42,3.45)--(0,3.45)--(0,1.90);
+ \draw(0,1.37)circle(.53);
+ \draw(-.45,1.20)--(-.35,1.20)--(-.35,1.55)--(-.12,1.55)--(-.12,1.20)--(.12,1.20)--(.12,1.55)--(.35,1.55)--(.35,1.20)--(.45,1.20);
+ \node[left]at(-.53,1.37){$e$};
+ \draw(0,2.45)node[dot]{}--(3.25,2.45)to[jump](3.60,2.45)--(6.42,2.45)node[dot]{};
+ \Dio{1.26}{3.45}{180}{\mathrm{VD}_2}
+ \Dio{1.26}{2.45}{0}{\mathrm{VD}_1}
+ \Rh{5}{3.45}{R_2}\Rh{5}{2.45}{R_1}\Rv{6.42}{1.20}{R_L}
+ \foreach\x/\y/\k in{2.03/2.45/1,3.43/3.45/2}{
+ \draw(\x,\y)node[dot]{}--(\x,0)node[dot]{};
+ \Cv{\x}{1.18}{C_\k}
+ \draw[->](\x-.28,.75)--(\x+.27,1.63);}
+\end{tikzpicture}
+
+\end{center}
+用峰值 $U_p$、频率 $f$ 的对称双极性方波，$R_1=R_2=R$，负载上端为正。正半周 VD$_1$ 导通，$C_1$ 被钳位于 $+U_p$，$C_2$ 从 $-U_p$ 通过电阻网络向正方向变化。负半周两支路互换，$C_1$ 由 $+U_p$ 向负方向变化。
+令 $R_e=R+(R\parallel R_L)$、$U_*=U_pR_L/(R+R_L)$。据负载节点 $u_o=R_L(v_1+v_2)/(R+2R_L)$，取各半周起点为 $t=0$，得
+\[
+ u_{o+}=U_*(1-e^{-t/(R_e C_2)}),\qquad
+ u_{o-}=-U_*(1-e^{-t/(R_e C_1)}).
+\]
+半周期远大于两时间常数时，正负面积相加再除周期，低通后得到 $\overline u_o\simeq fU_*R_e(C_1-C_2)$。$P_2>P_1$ 时 $C_1>C_2$，负半周幅值建立较慢，平均值为正。等压时恰为零，压差反向则反号。
+
+\newpage
+\Q{二、3．太阳能电源、霍尔开关与转速报警}{19 分}
+\K{（1）5 V 电源}　满载电流 $I_L=0.5/5=0.10$ A。先把 $0.4$ V、$30$ mA 当作同时可达到的工作点。忽略损耗，串数至少 $\lceil5/0.4\rceil=13$，并数至少 $\lceil100/30\rceil=4$。选 15 串 4 并，有 6 V、120 mA、0.72 W。经防反流、储能及 5 V 稳压变换，若总效率 $80\%$，仍有 $0.576$ W。若为开路电压和短路电流，则不能直接相乘，需按最大功率点重新选型。无光运行时长未给，储能容量另定。
+
+\K{（2）至（4）霍尔响应与电平}　规定向右、向上、向纸外分别为 $+x,+y,+z$，$\bullet$ 表示出纸面为正。H 的偏置电流经 $D_1,D_2$ 自上而下，n 型中的电子速度向上。$\boldsymbol v\times\boldsymbol B$ 向右，电子带负电，因此受力向左。左边积负电，右边电势高，\Ans{霍尔电场由右向左}。
+
+右端接 $T_1$ 基极，左端接 $T_2$ 基极。令 $U_H=V_{\text{右}}-V_{\text{左}}$，片厚 $d$，载流子浓度 $n$、偏置电流 $I_H$ 近似不变，忽略几何修正，
+\[
+ U_H=\frac{I_H B}{nqd}=K_HI_H B,\qquad U_{be1}-U_{be2}=U_H .
+\]
+若 $U_m=(U_{be1}+U_{be2})/2$，则 $U_{be1}=U_m+U_H/2$，$U_{be2}=U_m-U_H/2$。小信号下可取 $U_m\simeq U_{BE0}$。不能假设大磁场下公共发射极电位恒定。
+
+\K{输出极性}　以足以使开关翻转的偏置和阻值为前提，$R_8$ 下端先按接地处理。
+\begin{center}
+\begin{tabular}{ccccccc}\toprule
+状态&$T_1$ 相对 $T_2$&$T_3$&$T_4$&$T_5,T_6$&2 端&3 端\\\midrule
+小场侧&弱&强&弱&导通&低&高\\
+大场侧&强&弱&强&截止&高&低\\\bottomrule
+\end{tabular}
+\end{center}
+正场增大时，$T_1$ 分流增多、$T_2$ 减少。$T_1$ 集电极下降使 $T_3$ 电流减小，$T_3$ 集电极与 $T_2$ 集电极共点上升，$T_4$ 导通增强，$R_5$ 下端被拉低。于是 $T_5,T_6$ 关断，$T_8$ 截止，2 端由 $R_{10}$ 上拉。$T_7$ 是 PNP 管，其基极被 $R_9$ 拉低，经发射极输出使 3 端变低，低电平可约为一个正向结压降。反向变化时 $T_5,T_6$ 导通，$T_8$ 开启、$T_7$ 基极升高，2 端低、3 端高。
+
+$T_3$ 的集电极与 $T_4$ 的基极同点，有再生作用。通常增场达 $B_{\rm op}$ 才动作，减场至 $B_{\rm rp}$ 才复位，$B_{\rm rp}<B_{\rm op}$，其间保持原状态。原题没有给失调量和电阻数值，不能定量给阈值，也不能保证退至零就复位。若 $R_8$ 确实开路，则 $T_8$ 基极缺少该泄放支路，低场和翻转可靠性须重新核实。
+
+\K{（5）转速与控制报警}　每转布置一个磁标志，保证通过时超过动作场、离开后低于释放场，只对 2 端上升沿计时。1 MHz 的自由计数器相邻时间戳之差为 $N$，取 32 位并检测超时。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \node[box](h)at(0,1.57){霍尔 2 端\\整形};
+ \node[box](t)at(3.10,1.57){上升沿捕获\\1 MHz 时基};
+ \node[box](d)at(6.20,1.57){相邻差 $N$\\有效判定};
+ \node[box](c)at(9.30,1.57){$0<N<1200$\\比较};
+ \node[box](y)at(12.40,1.57){隔离控制\\声光报警};
+ \node[box](disp)at(6.20,-.18){换算、显示};
+ \foreach\a/\b in{h/t,t/d,d/c,c/y,d/disp}{\draw[->](\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+转速 $n=60\cdot10^6/N$ 转/分，故 $n>50000$ 等价于 $0<N<1200$。第一次捕获只存时间，超时清有效位，避免停转时沿用旧值。检验 $N=1500,1200,1000$ 依次为 40000、50000、60000 转/分，仅第三种报警。若每转有 $p$ 个等距脉冲，应再将转速式除以 $p$。
+\end{document}

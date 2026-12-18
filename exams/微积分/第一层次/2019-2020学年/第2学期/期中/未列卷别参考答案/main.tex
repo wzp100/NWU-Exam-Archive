@@ -1,0 +1,117 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{1}{法向量与距离函数}
+\MAns{（1）}{切点定位} 令 $F=x^2/2+y^2+z^2/4$。切点处 $\nabla F=(x,2y,z/2)$ 必与 $(2,2,1)$ 平行，故 $(x,y,z)=(2t,t,2t)$。代回得 $4t^2=1$，切点为 $\pm(1,1/2,1)$，对应切平面
+\[
+ \boxed{2x+2y+z=\pm4}.
+\]
+\MAns{（2）}{线性函数的范围} 在椭球上 $(x/\sqrt2,y,z/2)$ 模长为 $1$，与 $(2\sqrt2,2,2)$ 点乘得 $2x+2y+z$。由柯西不等式及上一步切点可知其最小值、最大值为 $-4,4$。分子 $2x+2y+z+5$ 恒正，故点面距离的最长值与最短值分别为
+$\boxed{(5+4)/3=3,\quad(5-4)/3=1/3}$。
+\Q{2}{可微性的余项判据}
+\Warn{原卷第二支印作 $x^2+y^2+0$。按第一支的补集和所问点，将条件理解为 $x^2+y^2=0$。}
+依校正后的第二支，$f(0,0)=0$。记 $r=\sqrt{x^2+y^2}$。当 $r>0$ 时
+\[
+ \frac{|f(x,y)-f(0,0)-0x-0y|}{r}=r|\sin(1/r)|\le r\to0 .
+\]
+故 $f$ 在原点可微，$\MD f(0,0)=0$。检验：两坐标轴的差商均为 $h\sin(1/|h|)\to0$，与线性主部相符。
+\Q{3}{复合函数的二阶导数}
+在 $yz\ne0$ 时令 $s=x/y,\ t=y/z$，以下各偏导在 $(s,t)$ 处取值。由 $\MD u=f_s\MD s+f_t\MD t$，
+\[
+ \boxed{\MD u=\frac{f_s}y\MD x+
+ \left(-\frac{x}{y^2}f_s+\frac1z f_t\right)\MD y
+ -\frac{y}{z^2}f_t\MD z}.
+\]
+对 $\MD y$ 的系数关于 $z$ 求偏导，利用 $s_z=0,\ t_z=-y/z^2$，得到
+\[
+ \boxed{u_{yz}=\frac{x}{yz^2}f_{st}-\frac1{z^2}f_t-\frac{y}{z^3}f_{tt}}.
+\]
+若从 $u_z=-yf_t/z^2$ 开始再求 $y$ 偏导，得到相同表达式，因为二阶偏导连续保证 $f_{ts}=f_{st}$。
+\Q{4}{驻点与分类}
+$f_x=-(1+\ME^y)\sin x,\ f_y=\ME^y(\cos x-1-y)$。驻点满足 $x=k\pi,\ y=(-1)^k-1$。在驻点有 $f_{xy}=0,\ f_{xx}=-(1+\ME^y)\cos x,\ f_{yy}=-\ME^y$。
+\par 当 $k$ 为偶数时两纯二阶导均负，故 $\boxed{(2m\pi,0)\text{ 为极大点，极大值 }2}$，$m\in\mathbb Z$。当 $k$ 为奇数时一正一负，故 $((2m+1)\pi,-2)$ 为鞍点。无极小值。
+\par 复核：$f\le1+(1-y)\ME^y$，右端导数为 $-y\ME^y$，最大值在 $y=0$ 取得，故上述极大值也是全局最大值。
+\newpage
+\Q{5}{二重积分}
+\MAns{（1）}{摆线与对称} 写 $Y(t)=1-\cos t$，$x'=Y(t)\ge0$，故摆线可作上边界。先积 $y$，得
+\[
+ I=\int_0^{2\pi}(xY+Y^2)\MD x
+ =\int_0^{2\pi}[(t-\sin t)Y^2+Y^3]\MD t .
+\]
+以 $2\pi-t$ 换元，$Y$ 不变且横坐标之和为 $2\pi$，故第一项为 $\pi\int_0^{2\pi}Y^2\MD t$。一周期中余弦奇次幂积分为零，平方积分为 $\pi$，于是
+\[
+ I=\pi(2\pi+\pi)+(2\pi+3\pi)=\boxed{3\pi^2+5\pi}.
+\]
+检验：一拱面积为 $3\pi$，横向重心为 $\pi$，与 $x$ 项一致。
+\MAns{（2）}{圆盘对称} 展开后 $2xy,2x,2y$ 三项均积为零。故
+$\displaystyle I=2\pi\int_0^1(r^2+1)r\MD r=\boxed{3\pi/2}$，即圆盘面积加极惯性矩。
+\Q{6}{三重积分}
+\MAns{（1）}{投影取限} $z=xy$ 与 $z=0$ 的交线投影为坐标轴，有界部分满足 $0\le y\le x\le1$，$0\le z\le xy$。故
+\[
+ \int_0^1\MD x\int_0^x\MD y\int_0^{xy}xy^2z^3\MD z
+ =\frac14\int_0^1x^5\MD x\int_0^x y^6\MD y
+ =\frac1{28}\int_0^1x^{12}\MD x=\boxed{1/364}.
+\]
+\MAns{（2）}{柱坐标与分域} 由 $r^2+r^4=2$ 得交圈 $r=z=1$。关于 $x$ 对称使奇次项消失。按球内抛物面上方部分，
+\begin{align*}
+ I&=2\pi\int_0^1r^3(\sqrt{2-r^2}-r^2)\MD r\\
+ &=2\pi\left[\frac12\int_1^2(2-u)\sqrt u\MD u-\frac16\right]
+ =\boxed{\frac{\pi}{15}(16\sqrt2-19)}.
+\end{align*}
+若取球内抛物面下方的另一部分，全体球内的积分为 $\tfrac23\cdot4\pi\int_0^{\sqrt2}\rho^4\MD\rho=32\sqrt2\pi/15$，减去上式得 $\boxed{\pi(16\sqrt2+19)/15}$。
+\Q{7}{微分方程}
+\MAns{（1）}{积分因子} 整理得 $xy'+(1+2x^2)y=0$，乘 $\ME^{x^2}$ 即 $(x\ME^{x^2}y)'=0$。故在 $x\ne0$ 的区间 $\boxed{y=C\ME^{-x^2}/x}$。若区间含 $0$，由原式 $y(0)=0$ 及连续性只能有零解。
+\MAns{（2）}{特征多项式} 令 $P(r)=r^2+\alpha r+\beta$。代入特解得到
+\[
+ P(2)\ME^{2x}+[(x+1)P(1)+P'(1)]\ME^x=\gamma\ME^x.
+\]
+比较得 $P(2)=P(1)=0$，故 $P=(r-1)(r-2)$，$\boxed{\alpha=-3,\ \beta=2,\ \gamma=P'(1)=-1}$。通解为 $\boxed{y=C_1\ME^x+C_2\ME^{2x}+x\ME^x}$。令 $C_1=C_2=1$ 可恢复已知特解。
+\end{document}

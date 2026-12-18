@@ -1,0 +1,164 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}传感器原理与应用}
+\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\allowbreak\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+
+\setlength{\emergencystretch}{5em}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　满分 100 分　原印出题日期与卷头学年不符\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、简答}{62 分}
+\Q{1．}{10 分}
+热敏电阻有哪几类？给出其随温度的变化关系，并计算出其中两种的温度系数。
+\Space{15mm}
+
+\Q{2．}{10 分}
+何谓石英材料的压电效应？给出其压电效应的一般表达式，绘出压电片的等效电路。
+\Space{18mm}
+
+\Q{3．}{8 分}
+何谓光电导效应？说明暗电导、亮电导和光电导的差异。
+\Space{14mm}
+
+\Q{4．}{12 分}
+何谓 AD590？给出其电路，并简述其原理。
+\Space{19mm}
+
+\Q{5．}{10 分}
+绘出三个并排 MOS 电容的基本结构，加形成势阱电极和转移电极，简述势垒形成、电荷积累和转移原理。
+\Space{19mm}
+
+\Q{6．}{12 分}
+什么是霍尔效应？写出输出霍尔电压的表达式，指出提高灵敏系数的办法，并说明其影响因素。
+\Space{16mm}
+
+\newpage
+\Q{二、计算与设计}{38 分，未分列小题分值}
+\Q{1．}{}
+图一电路中电源电压为 12 V，稳压管 D 的输出电压为 6.85 V，$R_1$、$R_2$、$R_3$ 和 $R_4$ 在受到应变后电阻的变化率相同，$R_2$、$R_4$ 增加，$R_1$、$R_3$ 减小。设四个电阻由相同半导体组成，泊松比为 0.2，压阻系数为 $80\times10^{-11}\,\mathrm{m^2/N}$，弹性模量为 $1.67\times10^{11}\,\mathrm{N/m^2}$，所受应变为 $3000\mu$，计算出电阻的变化率。若在受应变前四个电阻与 $R$ 相同皆为 $2\,\mathrm{k}\Omega$，计算受到上述应变后 CD 两端的电位差。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,scale=.86,transform shape]
+ \draw(0,0)--(0,4.50)--(7.50,4.50)node[dot]{}node[above]{A}--(9.75,2.25)node[dot]{}node[right]{D}--(7.50,0)node[dot]{}node[below right]{B}--cycle;
+ \draw(7.50,0)--(5.25,2.25)node[dot]{}node[left]{C}--(7.50,4.50);
+ \Gr{7.5}{0}
+ \CellV{0}{2.25}{}
+ \draw(2.36,0)node[dot]{}--(2.36,4.50)node[dot]{};
+ \DioV{2.36}{2.25}{90}{}\draw(2.13,2.47)--(2.13,2.31) (2.59,2.47)--(2.59,2.63);
+ \Rh{4.41}{4.50}{R}
+ \foreach\x/\y/\ang/\lab/\dx/\dy in{6.375/3.375/45/1/-.48/.35,6.375/1.125/-45/2/-.48/-.35,8.625/1.125/45/3/.48/-.35,8.625/3.375/-45/4/.48/.35}{
+ \begin{scope}[shift={(\x,\y)},rotate=\ang]\Rh{0}{0}{}\end{scope}
+ \node at(\x+\dx,\y+\dy){$R_\lab$};
+ }
+\end{tikzpicture}
+\FF{一}
+\end{center}
+\Space{8mm}
+
+\Q{2．}{}
+\begin{minipage}[c]{.54\linewidth}
+图二为一个集成温度传感器的原理电路图。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.6em]
+\item 推导出 $\Delta V_{be}$ 与温度的关系表达式。
+\item 若以电压形式输出并放大一定倍数，将电路作以修改，并写出最后输出表达式。
+\item 用电压型集成温度传感器设计一控制温度的电路，并说明电路原理。
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,scale=.77,transform shape]
+ \draw(0,2.95)--(0,5.61)--(4.44,5.61)--(4.44,2.95) (2.22,5.61)node[dot]{}--(2.22,5.99)node[port]{}node[above]{$V_+$};
+ \foreach\x/\n in{0/1,4.44/2}{
+ \draw[fill=white](\x,4.56)circle(.39);\draw[fill=white](\x,4.16)circle(.39);
+ \draw(\x,4.56)circle(.39);
+ \draw[->](\x-.91,4.88)--(\x-.91,3.84)node[midway,left]{$I_{\n}$};
+ }
+ \tNPN{0}{2.13}{-1}\tNPN{4.44}{2.13}{1}
+ \node[left]at(-.14,2.49){BG$_1$};\node[right]at(4.54,2.49){BG$_2$};
+ \draw(0,3.37)node[dot]{}--(1.61,3.37)--(1.61,2.13)node[dot]{} (1,2.13)--(3.44,2.13);
+ \draw(0,1.31)--(0,0)--(4.44,0)--(4.44,1.31);
+ \Rvl{4.44}{.62}{R_1}
+ \draw(4.44,1.23)node[dot]{}--(5.97,1.23)node[port]{} (4.44,0)node[dot]{}--(5.97,0)node[port]{};
+ \draw[<->](5.6,.02)--(5.6,1.21)node[midway,right]{$\Delta V_{be}$};
+\end{tikzpicture}
+\FF{二}
+\end{center}
+\end{minipage}
+\Space{12mm}
+
+\Q{3．}{}
+设计一个楼道的路灯控制电路。
+\begin{enumerate}[label=（\arabic*）,nosep]
+\item 满足电源用太阳能电池供电要求。
+\item 白天无论多少人走过都路灯不亮。
+\item 晚上无人通过时灯不亮，一旦有人通过路灯亮，并延迟一定的时间。
+\end{enumerate}
+\Space{10mm}
+\end{document}

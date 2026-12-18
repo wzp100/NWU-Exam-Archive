@@ -1,0 +1,170 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}操作系统}
+\fancyhead[R]{\footnotesize 2025–2026学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{I 至 III．客观题速查}{英文填词，中文说明}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rXrcrcc@{}}
+\toprule 题 & 填空 & 题 & 选择 & 题 & 判断 & 原填\\ \midrule
+1 & Blocked (Waiting) & 6 & D & 11 & T & T\\
+2 & processor (CPU) & 7 & D & 12 & T & T\\
+3 & hardware & 8 & D$^*$ & 13 & F & F\\
+4 & mutual exclusion & 9 & D & 14 & F & F\\
+5 & hold and wait & 10 & D & 15 & T$^*$ & F\\ \bottomrule
+\end{tabularx}
+\end{center}
+原整理件 6 至 10 均填 D。第 8 题的 D 有条件，第 15 题按生产者消费者的理论模型修订。
+\keypt{1、2｜进程与 I/O}等待外部事件而不能执行是阻塞，事件到达后转就绪。中断驱动 I/O 避免反复轮询，但仍由 CPU 在设备接口与存储器间传送数据。DMA 才把成批数据传送交给控制器。
+\keypt{3、4、5｜抽象与同步}操作系统屏蔽硬件细节。争用临界资源的进程须体现互斥。持有已分配的资源又要求更多资源，是占有并等待条件。
+\keypt{6、7｜操作系统和执行模式}文件、设备管理是具体服务，D 概括面更全。普通应用指令在用户态执行，受保护的操作通过内核服务完成。
+\keypt{8｜共享内容取决于标志}原题 D 对应共享地址空间的克隆方式，即设置 \texttt{CLONE\_VM}。若未设置，两个任务可以具有独立虚拟地址空间，即使暂时共享写时复制的物理页。新任务有自己的任务描述符和线程标识，文件描述符表也有单独的共享选项。题干没有给出标志，不能对所有克隆方式断言 D 必然成立。
+\keypt{9、10｜互斥与预防}互斥要求同一临界资源对应的临界区至多有一个执行者。直接预防死锁通常通过给资源统一排序并按序申请，破坏循环等待。其余三项对应间接预防的分类。
+\keypt{11、12｜取指和执行}基本模型中 CPU 从主存所表示的程序空间取指，指令进入 IR 后译码执行。实际机器可经缓存和流水线完成。
+\keypt{13、14｜同步原因和死锁}线程同步保护共享可变状态、协调执行次序。即使不直接操作进程控制块，竞争同一变量仍需要同步。死锁要求一组参与者互等而无法自行推进，原句的 periodic（周期性）不能替代 permanent（永久性）。
+\keypt{15｜原填 F 的适用性}经典模型既有有界环形缓冲区，也有抽象无界缓冲区。前者满时生产者等待，后者只保留空时消费者等待和互斥要求。按算法模型应判 T。若特指物理存储器可实际提供无限容量，则不能实现这种字面意义的无限缓冲区。
+\newpage
+\Q{IV．名词解释}{每项 3 分}
+\keypt{16｜Mutex}互斥锁。同一时刻至多一个执行者持有，其他申请者须等待。通常由取得锁的线程释放。
+\keypt{17｜Process}进程。执行中的程序连同其地址空间、执行上下文、资源和控制信息。相同程序可产生多个进程。
+\keypt{18｜Concurrency}并发。多个执行流在同一时间段内都有进展，可以在单核上交错推进，也可由多核并行推进。
+\keypt{19｜Deadlock}死锁。一组进程各自等候只能由本组其他进程触发的事件，而这些进程也在等待，致使该组不能自行继续执行。
+\keypt{20｜Interrupt}中断。处理器响应事件，保存必要状态并转入相应处理例程。处理完毕后可恢复此前的执行流或转入被调度的执行流。
+\Q{V．简答题}{每题 5 分}
+\keypt{21｜Four necessary conditions}互斥（mutual exclusion），占有并等待（hold and wait），不可抢占（no preemption），循环等待（circular wait）。死锁必然具备这些必要条件；有多份资源实例时，只从资源图有环不能断定已经死锁。
+\keypt{22｜Semaphore}首先初始化可用许可数。随后只可通过原子等待操作 \texttt{semwait} 和原子释放操作 \texttt{semsignal} 操作。等待时有许可就取得一个，无许可则阻塞。释放时有等待者就唤醒一个并交付许可，否则增加可用数。
+\keypt{23｜线程切换的代价}按同一进程内的上下文切换理解。线程共享地址空间、页表和许多进程级资源，通常可保留地址映射，减少地址转换缓存和数据缓存失效，主要保存和恢复寄存器、栈指针、程序计数器等。用户级线程库还可能避免进入内核。严格说，特权级切换（mode switch）与调度切换（context switch）是两个概念。
+\keypt{24｜Requirements for mutual exclusion}
+\begin{enumerate}[nosep]
+\item 任一时刻至多一个执行者处于同一资源的临界区。
+\item 在非临界区停止的进程不能阻止其他进程进入。
+\item 保证进展，避免死锁和无限期饥饿。
+\item 空闲且有人申请时，不能无故拖延入区决定。
+\item 不依赖进程相对速度或处理器数目的假设。
+\item 每个执行者只在临界区停留有限时间。
+\end{enumerate}
+\keypt{25｜Objectives}便利性（convenience）指向用户和程序提供统一易用的抽象。效率（efficiency）指合理分配 CPU、存储和设备。可演进性（ability to evolve）指能在保持已有服务的基础上加入新设备、新功能并修正实现。
+\newpage
+\Q{VI．应用题 26}{银行家算法，9 分}
+\keypt{（a）剩余需求}按 A、B、C、D 次序，以最大声明减去当前占用，逐元素相减得到
+\[
+\mathit{Need}=\mathit{Claim}-\mathit{Allocation}
+=\begin{bmatrix}
+0&0&0&0\\
+6&6&2&2\\
+2&0&0&2\\
+0&3&2&0\\
+0&7&5&0
+\end{bmatrix}.
+\]
+这代表每个进程最多还可能请求的资源。题干明确当前没有尚未满足的请求，不能把全部剩余需求当成已经发出的请求。
+\keypt{（b）原状态安全}以 $\mathit{Work}=(2,1,0,0)$ 开始，每步找 $\mathit{Need}_i\le \mathit{Work}$ 的进程，模拟其完成，将原已占用的资源归还。当前临时借出的剩余需求在完成时也归还，净变化仅为原来的分配量。
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule 完成者 & 完成前可用量 & 归还占用量 & 完成后可用量\\ \midrule
+P1 & $(2,1,0,0)$ & $(0,0,1,2)$ & $(2,1,1,2)$\\
+P3 & $(2,1,1,2)$ & $(2,3,5,4)$ & $(4,4,6,6)$\\
+P4 & $(4,4,6,6)$ & $(0,3,3,2)$ & $(4,7,9,8)$\\
+P5 & $(4,7,9,8)$ & $(2,0,0,0)$ & $(6,7,9,8)$\\
+P2 & $(6,7,9,8)$ & $(0,0,3,4)$ & $(6,7,12,12)$\\ \bottomrule
+\end{tabular}
+\end{center}
+故安全序列为 \Ans{P1、P3、P4、P5、P2}。末行等于初始可用量加五行已分配量，资源守恒。
+\keypt{（c）试分配}P2 的请求 $(0,1,0,0)$ 同时不超过剩余需求和当前可用量。若先试分配，则
+\[
+\begin{aligned}
+\mathit{Available}'&=(2,0,0,0),\\
+\mathit{Allocation}'_2&=(0,1,3,4),\\
+\mathit{Need}'_2&=(6,5,2,2).
+\end{aligned}
+\]
+安全检查只能继续如下三步。
+\[
+(2,0,0,0)\xrightarrow{\rm P1}(2,0,1,2)
+\xrightarrow{\rm P3}(4,3,6,6)
+\xrightarrow{\rm P4}(4,6,9,8).
+\]
+此时 P2 最多还要 6 个 A，只剩 4 个。P5 最多还要 7 个 B，只剩 6 个。P5 手里恰有 2 个 A，而 P2 新占 1 个 B。若双方随后都申请到声明上限且不提前释放，就可能互相等待。
+\Hint{不能立即批准。分配将造成不安全状态，可能死锁的进程是 P2 和 P5。并非此时就已经发生死锁。穷举 $5!=120$ 种次序，原状态仅有上述完整序列，试分配后最长可完成前缀为 P1、P3、P4。}
+\newpage
+\Q{27．两级生产消费}{8 分}
+\keypt{信号量初始化}设两池均为空且 $N,M>0$。用 $e_i,f_i,m_i$ 表示第 $i$ 池的空位数、产品数和互斥信号量。初值为
+\[
+(e_1,f_1,m_1)=(N,0,1),\qquad(e_2,f_2,m_2)=(M,0,1).
+\]
+每个进程循环执行下面各列的步骤，$B$ 先取出并释放第一池，再申请第二池。每列单独从上到下执行，横行不表示同步。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}XXX@{}}
+\toprule A & B & C\\ \midrule
+生产 $x$ & $\mathrm{semwait}(f_1)$ & $\mathrm{semwait}(f_2)$\\
+$\mathrm{semwait}(e_1)$ & $\mathrm{semwait}(m_1)$ & $\mathrm{semwait}(m_2)$\\
+$\mathrm{semwait}(m_1)$ & 从池 1 取 $x$ & 从池 2 取 $y$\\
+将 $x$ 放入池 1 & $\mathrm{semsignal}(m_1)$ & $\mathrm{semsignal}(m_2)$\\
+$\mathrm{semsignal}(m_1)$ & $\mathrm{semsignal}(e_1)$ & $\mathrm{semsignal}(e_2)$\\
+$\mathrm{semsignal}(f_1)$ & 将 $x$ 加工成 $y$ & 消费 $y$\\
+ & $\mathrm{semwait}(e_2)$ &\\
+ & $\mathrm{semwait}(m_2)$ &\\
+ & 将 $y$ 放入池 2 &\\
+ & $\mathrm{semsignal}(m_2)$ &\\
+ & $\mathrm{semsignal}(f_2)$ &\\ \bottomrule
+\end{tabularx}
+\end{center}
+池空时相应消费者阻塞在 $f_i$，池满时生产者阻塞在 $e_i$。二者均在取得互斥量之前等待计数许可。B 在等待下游空位时没有持有第一池的锁，因而不会把上游的互斥区一并占住。
+\Q{28．并发交错}{8 分}
+\keypt{初值和执行粒度}以题面伪代码的每条语句为原子操作，按顺序一致的交错模型。先由 p 单独运行两轮，每轮 $k\leftarrow 2k+1$，故 $5\to11\to23$。
+记 D 为乘 2，I 为自增，P 为打印，Z 为清零。须保持 D 在 I 前、P 在 Z 前。下一轮恰有 $\binom42=6$ 种交错。
+\begin{center}\small
+\begin{tabular}{@{}crrcrr@{}}
+\toprule 顺序 & 打印 & 轮末 $k$ & 顺序 & 打印 & 轮末 $k$\\ \midrule
+DIPZ&47&0&PDIZ&23&0\\
+DPIZ&46&0&PDZI&23&1\\
+DPZI&46&1&PZDI&23&1\\ \bottomrule
+\end{tabular}
+\end{center}
+所以可能打印 \Ans{23、46、47}。打印取决于 q 首条语句执行前 p 完成了几步；轮末值则还取决于清零的位置。若改用具体编程语言并允许非原子读改写，需另给内存模型，不能直接套用六行交错表。
+\end{document}

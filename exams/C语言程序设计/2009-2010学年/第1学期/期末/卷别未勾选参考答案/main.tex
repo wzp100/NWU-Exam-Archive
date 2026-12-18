@@ -1,0 +1,187 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}C语言程序设计}
+\fancyhead[R]{\footnotesize 2009–2010学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单项选择题}{星号表示需要说明条件}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&D&B&B&无&C*&D&D*&C&D*&A、D\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．标识符}\quad isw 由字母组成且不是关键词。b-b 含减号，float 为关键词，尖括号不能成为该标识符的一部分。
+
+\K{2．函数嵌套}\quad 标准 C 的函数定义位于文件作用域，调用则可嵌套，例如 \texttt{f(g(x))}。
+
+\K{3．跳转}\quad switch 中可按需要使用 break。省略后程序可继续执行下一标号下的语句。break 也能跳出循环。
+
+\K{4．数组边界}\quad p 从第二行第二个元素起。下标 0 对应 5，下标 2 跨到该行的尾后位置，不能解引用。按连续存储直观推演会选 C，但标准 C 没有规定这种越界访问的结果。若显式访问 \texttt{x[1][1]} 和 \texttt{x[2][0]} 才可保证取到 5、3。
+
+\K{5．数组不可自增}\quad 按 l 为数字 1 的排印混淆理解，A、B 指向第二个元素。D 在各选项独立计算时使 p 指向第二个元素。数组名不能自增。若 l 确实是可变下标，D 也不能通用，原题不具备唯一选项。
+
+\K{6．行宽}\quad 二维数组只有最外层的长度可由初始化项个数推断。D 没有指明每行多少元素。
+
+\K{7．同号判断}\quad 在乘积不溢出且无浮点下溢时，同正或同负等价于乘积为正。可直接写 \texttt{(a>0 \&\& b>0) || (a<0 \&\& b<0)} 避免乘法。
+
+\K{8．字符串长度}\quad 5 个普通字符加一个终止空字符，共 6 个字节。
+
+\K{9．指针声明}\quad 声明中的星号说明声明符是指针形式，表达式中的一元星号才作间接访问。若逐字按类型区分，B 也不严谨，int 指针和 int 是不同类型。
+
+\K{10．取地址}\quad x 是 int 对象，\texttt{\&x} 是 int 指针。整个数组 y 也是可取址对象，\texttt{\&y} 的类型为 \texttt{int (*)[10]}。算术结果和整型常量不是可作此取址运算的左值。单选题原文有两个可行项。
+
+\Hint{第 4 题可核对 \href{https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf}{\K{WG14 草案 N1570}} 第 6.5.6 节及附录 J.2。第 10 题中 \texttt{y} 与 \texttt{\&y} 虽通常从同一地址开始，指针步长不同。}
+\newpage
+\Q{二、判断题}{按普通教学环境作答}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+判断&对*&错&对&对*&对&对&错&错&错&错\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．可执行文件}\quad 按当时常用的 Windows 控制台程序构建方式，常用 .EXE 后缀。若问所有平台的 C 程序，标准未要求后缀，绝对命题应判错。
+
+\K{2．基本结构}\quad 应为顺序、选择、循环。函数是组织程序的手段。
+
+\K{3．大小写}\quad 英文字母大小写有别，两个名字不同。
+
+\K{4．入口}\quad 按普通宿主环境的教材约定，从 main 开始解释用户编写的程序。若按“总是”的字面范围，独立环境的入口由实现定义，且宿主环境也有启动和初始化工作。
+
+\K{5．复合赋值}\quad 对普通变量 a 两者相同。一般的复合赋值只求一次左操作数的位置。
+
+\K{6．作为实参}\quad 数组名作普通实参会转换为指向首元素的指针。
+
+\K{7．元素类型}\quad 同一数组的元素类型一致。元素本身可以是包含多种成员的结构体。
+
+\K{8．数据类型}\quad 还有字符型、双精度类型、指针、数组等。
+
+\K{9．返回类型}\quad 由函数声明或定义中的返回类型指定。返回表达式的值按规则转换。
+
+\K{10．地址与内容}\quad 指针变量 p 保存字符串字面量首字符的地址，并不直接保存整串，原命题还额外加了两个空格。
+
+\Q{三、填空题}{每题 2 分}
+\K{1．比较顺序}\quad \Ans{0}。先算 $5>6$，再用所得的 0 与 7 比较，仍为假。
+
+\K{2．字符输出}\quad \Ans{向标准输出写一个字符}。参数按无符号字符转换后写出，失败时返回 EOF。
+
+\K{3．指针定义}\quad \Ans{声明 p 为指向 int 的指针}。仅作声明不代表 p 已指向有效对象。
+
+\K{4．终止符}\quad \Ans{\texttt{'\textbackslash{}0'}}。下标 0、1、2 依次是 A、B、C，下标 3 存数值 0，区别于数字字符 \texttt{'0'}。
+
+\K{5．作用域}\quad \Ans{局部变量}。名字的可见范围限于所在块。静态局部变量虽能保留值，名字仍受局部作用域限制。
+\newpage
+\Q{四、读程序写结果}{每题 5 分}
+\begin{center}\begin{tabular}{cl}\toprule
+题号&主要输出\\\midrule
+1&\texttt{1,2}\\
+2&\texttt{34}\\
+3&\texttt{1\enspace 3\enspace 5}\\
+4&\texttt{5\enspace 8}\\
+5&\texttt{0\quad -2\quad -3}\\
+6&\texttt{55}\\\bottomrule
+\end{tabular}\end{center}
+
+\K{1．值传递}\quad change 只交换形参副本，调用结束后 main 中的 x、y 仍为 1、2。
+
+\K{2．先判断后打印}\quad 将原稿分开的 \texttt{= =} 合为 \texttt{==}。n 依次为 3、4 时输出，遇到 5 时先执行 break。格式没有分隔符，因此两个数字直接相连。若原样保留两个分开的等号，不能编译。
+
+\K{3．指针偏移}\quad 从下标 0 起依次取下标 0、2、4，对应 $1,3,5$，格式串末尾还有空格。
+
+\K{4．静态局部量}\quad 把旧式 \texttt{static y=1;} 的类型写全为 int。第一次调用中 y 从 1 增到 2，$k=3+2=5$。第二次调用 y 保留先前的值再增到 3，计算 $f(k)=5+3=8$。
+
+\K{5．累计最小值}\quad s 只在进入最外层循环之前初始化。第一行结束为 0，第二行遇到 $-2$，第三行遇到 $-3$。每次打印后带一个制表符和一个空格。若按每行重置最小值来理解，会误读程序的一般功能。
+
+\K{6．十项累加}\quad 函数访问下标 0 至 9，对应 $1,\ldots,10$，故返回 $10(1+10)/2=55$。
+
+\Hint{按现代 C 编译时为 main 和 change 补写返回类型，使用标准输入输出头文件，另作第 2、4 题注明的语法补正。}
+\newpage
+\Q{五、编程题}{每题 10 分}
+\K{1．主对角线}\quad 按行读取 9 个整数，第 $i$ 行读完后取下标为 $i$ 的元素。这样正好选中三个满足行列下标相等的元素。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    int a[3][3];
+    long long sum=0;
+    for (int i=0;i<3;++i) {
+        for (int j=0;j<3;++j)
+            if (scanf("%d",&a[i][j])!=1) return 1;
+        sum+=a[i][i];
+    }
+    printf("%lld\n",sum);
+    return 0;
+}
+\end{Code}
+
+用 1 至 9 依次填入，答案为 $1+5+9=15$。采用较宽整数累加，所用矩阵大小固定。
+
+\K{2．计票并保持编号配对}\quad 将候选人编号和得票数作为同一条记录。投票阶段按编号直接定位，下标从 0 开始，故选票 $k$ 对应 $k-1$。计票结束后作稳定的降序插入排序，同票按编号升序。
+\begin{Code}
+#include <stdio.h>
+typedef struct { int id, votes; } Candidate;
+
+int main(void) {
+    Candidate a[10];
+    for (int i=0;i<10;++i) {
+        a[i].id=i+1;
+        a[i].votes=0;
+    }
+    for (int i=0;i<900;++i) {
+        int id;
+        if (scanf("%d",&id)!=1 || id<1 || id>10) return 1;
+        ++a[id-1].votes;
+    }
+    for (int i=1;i<10;++i) {
+        Candidate x=a[i];
+        int j=i;
+        while (j>0 && a[j-1].votes<x.votes) {
+            a[j]=a[j-1];
+            --j;
+        }
+        a[j]=x;
+    }
+    for (int i=0;i<10;++i)
+        printf("%d %d\n",a[i].id,a[i].votes);
+    return 0;
+}
+\end{Code}
+
+若编号 1、2、3 分别得 300、400、200 票，则前 3 行为 \texttt{2 400}、\texttt{1 300}、\texttt{3 200}。余下七人票数为 0。10 项得票数之和为 900，排序前后不变。
+\end{document}

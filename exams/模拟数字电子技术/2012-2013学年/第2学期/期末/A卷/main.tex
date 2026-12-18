@@ -1,0 +1,353 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}模拟数字电子技术}
+\fancyhead[R]{\footnotesize 2012–2013学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\gap}[1][22mm]{\underline{\hspace{#1}}}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node[above]at(.85,1.29){FF$_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\gt}[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.44,-.45) rectangle (.44,.45);\node at(0,0){$#3$};
+ \ifnum#4=1 \Nout{.53}{0}\else \draw(.44,0)--(.62,0);\fi
+\end{scope}}
+
+\newcommand{\opt}[4]{\par\begin{tabular*}{.975\linewidth}{@{\extracolsep{\fill}}llll@{}}A．#1&B．#2&C．#3&D．#4\end{tabular*}\par}
+\newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+\newcommand{\optt}[3]{\par\begin{tabular*}{.825\linewidth}{@{\extracolsep{\fill}}lll@{}}A．#1&B．#2&C．#3\end{tabular*}\par}
+\newcommand{\biasedBJT}{\begin{center}
+\begin{tikzpicture}[wire,x=1.05cm,y=.90cm]
+ \draw(3.13,0)node[dot]{}--(3.13,7.14)--(6.52,7.14)node[dot]{}--(7.67,7.14)node[port]{}node[right]{$+V_{CC}\ (12\,\mathrm V)$}
+ (6.52,7.14)--(6.52,5.48)node[dot]{}--(6.52,4.96);
+ \draw(0,4.14)node[port]{}--(3.13,4.14)node[dot]{}--(5.52,4.14);
+ \Ch{1.36}{4.14}{C_1}\node[above right]at(1.51,4.17){$+$};
+ \tNPN{6.52}{4.14}{1}
+ \draw(6.52,3.32)--(6.52,1.66)node[dot]{}--(6.52,0)node[dot]{};
+ \draw(0,0)node[port]{}--(10.39,0)node[port]{}--(10.39,5.48)node[port]{}--(6.52,5.48);
+ \draw(6.52,1.66)--(8.25,1.66)--(8.25,0)node[dot]{};
+ \Ch{8.25}{5.48}{C_2}\node[above left]at(8.11,5.51){$+$};
+ \Cv{8.25}{.83}{C_e}\node[above left]at(8.09,.97){$+$};
+ \foreach\x/\y/\name/\val in{3.13/5.64/R_{b2}/25\,\mathrm{k}\Omega,3.13/2.07/R_{b1}/5\,\mathrm{k}\Omega,6.52/6.32/R_c/5\,\mathrm{k}\Omega,6.52/2.46/R_f/300\,\Omega,6.52/.83/R_e/1\,\mathrm{k}\Omega,10.39/2.78/R_L/5\,\mathrm{k}\Omega}{
+ \draw[fill=white](\x-.12,\y-.44)rectangle(\x+.12,\y+.44);
+ \node[left,align=right]at(\x-.13,\y){$\name$\\$\val$};}
+ \Gr{6.52}{0}
+ \node[below]at(0,4.06){$+$};\node[above]at(0,.08){$-$};\node at(0,2.07){$u_i$};
+ \node[right]at(10.65,5.48){$+$};\node[right]at(10.65,0){$-$};\node[right]at(10.65,2.78){$u_o$};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\dualJK}{\begin{center}
+\begin{tikzpicture}[wire]
+ \foreach\x in{0,5.35}{
+ \draw(\x,0)rectangle(\x+2.04,2.42) (\x,1.02)--(\x+.24,1.21)--(\x,1.40);
+ \node at(\x+.44,1.88){J};\node at(\x+.44,.54){K};
+ \node at(\x+1.60,1.88){$Q$};\node at(\x+1.60,.54){$\bar Q$};\Nout{\x-.09}{1.21}}
+ \draw(-1.79,1.88)node[left]{“1”}--(-.67,1.88)node[dot]{}--(0,1.88)
+ (-.67,1.88)--(-.67,1.35)to[vjump](-.67,1.07)--(-.67,.54)--(0,.54)
+ (-.67,1.88)--(-.67,2.95)--(3.09,2.95)--(3.09,2.36)--(3.47,2.36);
+ \draw(-1.79,1.21)node[left]{CP}--(-1.35,1.21)node[dot]{}--(-.18,1.21)
+ (-1.35,1.21)--(-1.35,-.51)--(4.54,-.51)--(4.54,1.21)--(5.17,1.21);
+ \gt{3.91}{2.12}{\&}{0}
+ \draw(2.04,1.88)--(3.47,1.88)node[midway,below]{$Q_0$}
+ (4.53,2.12)--(4.83,2.12)--(4.83,1.88)node[dot]{}--(5.35,1.88)
+ (4.83,1.88)--(4.83,1.35)to[vjump](4.83,1.07)--(4.83,.54)--(5.35,.54)
+ (7.39,1.88)--(8.35,1.88)node[right]{$Q_1$};
+\end{tikzpicture}
+\end{center}}
+\newcommand{\waveJK}[1]{\begin{center}
+\begin{tikzpicture}[wire,x=1.43cm,y=.87cm]
+ \node[left]at(-.03,3.22){CP};\node[left]at(-.03,1.82){$Q_0$};\node[left]at(-.03,.42){$Q_1$};
+ \draw(0,2.8)--(.88,2.8);
+ \foreach\n in{1,...,7}{
+ \draw(\n-.12,2.8)--(\n-.12,3.64)--(\n+.38,3.64)--(\n+.38,2.8)--(\n+.88,2.8);
+ \ifnum#1=1 \draw[densely dashed,thin](\n+.38,2.80)--(\n+.38,0);\node[above]at(\n+.38,3.64){\footnotesize\n};\fi}
+ \ifnum#1=1
+ \draw(0,1.4)--(1.38,1.4)--(1.38,2.24)--(2.38,2.24)--(2.38,1.4)--(3.38,1.4)--(3.38,2.24)--(4.38,2.24)--(4.38,1.4)--(5.38,1.4)--(5.38,2.24)--(6.38,2.24)--(6.38,1.4)--(7.38,1.4)--(7.38,2.24)--(7.88,2.24);
+ \draw(0,0)--(2.38,0)--(2.38,.84)--(4.38,.84)--(4.38,0)--(6.38,0)--(6.38,.84)--(7.88,.84);
+ \else\draw[thin](0,0)--(7.88,0) (0,1.4)--(7.88,1.4);\fi
+\end{tikzpicture}
+\end{center}}
+\newcommand{\ctMux}[1]{\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \draw(0,0)rectangle(8.75,2.82);
+ \node at(4.43,2.33){MUX};\node at(4.43,1.39){CT74LS151};
+ \foreach\y/\pin/\v in{2.37/A_2/A,1.78/A_1/B,1.19/A_0/C,.60/\mathrm{EN}/{}}{
+ \draw(-.91,\y)--(0,\y)node[right]{$\pin$};}
+ \Nout{-.09}{.60}
+ \draw(4.43,2.82)--(4.43,3.37)node[above]{$Y$};
+ \foreach\n/\u in{0/D,1/0,2/D,3/1,4/D,5/D,6/1,7/\bar D}{
+ \draw(1.42+.96*\n,0)node[above]{$D_\n$}--(1.42+.96*\n,-.51);
+ \ifnum#1=1\node[below]at(1.42+.96*\n,-.51){$\u$};\fi}
+ \ifnum#1=1\foreach\y/\v in{2.37/A,1.78/B,1.19/C,.60/0}{\node[left]at(-.91,\y){$\v$};}\fi
+\end{tikzpicture}
+\end{center}}
+\newcommand{\ctTable}{\begin{center}\small
+ \textbf{表 1\quad 74LS161 功能表}\par\medskip
+ \begin{tabular}{cccccc}\toprule
+ CP&$\bar C_r$&$\overline{\mathrm{LD}}$&$P\cdot T$&$Q_DQ_CQ_BQ_A$&工作状态\\\midrule
+ $\times$&0&$\times$&$\times$&0000&清零\\
+ $\uparrow$&$\times$&0&$\times$&DCBA&置数\\
+ $\times$&1&1&0&\multicolumn{2}{c}{保持}\\
+ $\uparrow$&1&1&1&\multicolumn{2}{c}{计数}\\\bottomrule
+ \end{tabular}
+\end{center}}
+\newcommand{\ctTen}[1]{
+\begin{tikzpicture}[wire,font=\footnotesize,x=1.02cm]
+ \draw(0,0)rectangle(4.55,3.09) (0,.53)--(.21,.71)--(0,.89);
+ \node at(2.275,1.61){74LS161};\node at(.56,.71){CP};
+ \draw(-.47,.71)node[left]{CP}--(0,.71);
+ \foreach\y/\u in{2.04/P,1.42/T}{\draw(-.47,\y)node[left]{1}--(0,\y)node[right]{$\u$};}
+ \foreach\x/\u in{.77/D,1.80/C,2.83/B,3.86/A}{
+ \draw(\x,0)node[above]{$\u$}--(\x,-.42)node[below]{0}
+ (\x,3.09)node[below]{$Q_{\u}$}--(\x,3.55)node[above]{$Q_{\u}$};}
+ \foreach\y/\u in{2.07/\bar C_r,1.06/\overline{\mathrm{LD}}}{
+ \node[left]at(4.55,\y){$\u$};\Nout{4.64}{\y}}
+ \gt{2.01}{4.91}{\&}{1}
+ \draw(.93,5.18)node[left]{$Q_D$}--(1.57,5.18);
+ \ifnum#1=0
+ \draw(.93,4.64)node[left]{$Q_B$}--(1.57,4.64)
+ (2.63,4.91)--(5.13,4.91)--(5.13,2.07)--(4.73,2.07)
+ (4.73,1.06)--(5.13,1.06)node[right]{1};
+ \node at(2.27,-1.16){异步清零};
+ \else
+ \draw(.93,4.64)node[left]{$Q_A$}--(1.57,4.64)
+ (2.63,4.91)--(5.60,4.91)--(5.60,1.06)--(4.73,1.06)
+ (4.73,2.07)--(4.95,2.07)node[right]{1};
+ \node at(2.27,-1.16){同步置数};
+ \fi
+\end{tikzpicture}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　印数 230　满分 100 分\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\Q{一、选择题}{每小题 2 分，共 30 分}
+\begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=4pt]
+\item 温度升高时，二极管的反向饱和电流将（\quad）。
+\opt{增大}{减小}{不变}{不能确定}
+\item 三种基本放大电路中，输出电阻最小的放大电路是（\quad）。
+\optt{共发射极放大电路}{共集电极放大电路}{共基极放大电路}
+\item 集成运放制造工艺使得同类半导体管的（\quad）。
+\optt{指标参数准确}{参数不受温度影响}{参数一致性好}
+\item 欲减小电路从信号源索取的电流，增加输出电流的稳定性，应在放大电路中引入（\quad）。
+\optx{电压串联负反馈}{电压并联负反馈}{电流串联负反馈}{电流并联负反馈}
+\item 放大电路引入直流负反馈后将（\quad）。
+\optx{改变输入、输出电阻}{展宽频带}{减小放大倍数}{稳定静态工作点}
+\item 有两个放大器，空载时的输出电压均为 $3\,\mathrm V$，当它们接入相同的负载时，甲放大器的输出电压为 $2\,\mathrm V$，乙放大器的输出电压为 $1\,\mathrm V$，则说明甲比乙的（\quad）。
+\opt{输入电阻大}{输入电阻小}{输出电阻大}{输出电阻小}
+\item 某放大电路，要求信号源为恒流源，负载电阻的阻值大，应选用（\quad）。
+\optx{电压串联负反馈}{电压并联负反馈}{电流串联负反馈}{电流并联负反馈}
+\item 差分放大电路的长尾电阻的主要功能是（\quad），而提高共模抑制比。
+\optx{抑制共模信号}{抑制差模信号}{放大共模信号}{既抑制共模信号又抑制差模信号}
+\item 下列几种 TTL 电路中，输出端可以直接相接实现线与功能的电路是（\quad）。
+\opt{与非门}{或非门}{OC 门}{异或门}
+\item 设下图中所有触发器的初始状态皆为 0，找出图中触发器在时钟信号作用下，输出电压波形恒为 0 的是（\quad）图。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.86cm,y=.81cm]
+ \foreach\x/\j/\k/\t in{0/J/K/A,4.41/{}/D/B,8.82/J/K/C,13.23/J/K/D}{
+ \draw(\x,0)rectangle(\x+1.60,2.12);
+ \node at(\x+.37,1.67){$\j$};\node at(\x+.37,.45){$\k$};\node at(\x+1.23,1.67){$Q$};\node at(\x+1.23,.45){$\bar Q$};
+ \Nout{\x+1.69}{.45}
+ \draw(\x+1.60,1.67)--(\x+2.22,1.67)node[right]{$Q$};
+ \node at(\x+.80,-.98){\t};}
+ \foreach\x in{0,8.82,13.23}{
+ \draw(\x,.87)--(\x+.22,1.06)--(\x,1.25)
+ (\x-1.12,1.06)node[left]{CP}--(\x,1.06);}
+ \draw(4.41,1.48)--(4.63,1.67)--(4.41,1.86) (3.50,1.67)node[left]{CP}--(4.41,1.67);
+ \draw(-.60,1.67)node[above]{1}node[dot]{}--(0,1.67)
+ (-.60,1.67)--(-.60,1.20)to[vjump](-.60,.92)--(-.60,.45)--(0,.45);
+ \draw(6.19,.45)--(6.58,.45)--(6.58,-.46)--(3.80,-.46)--(3.80,.45)--(4.41,.45);
+ \draw(8.82,1.67)--(8.28,1.67)--(8.28,2.62)--(10.86,2.62)--(10.86,1.67)node[dot]{}
+ (10.60,.45)--(10.97,.45)--(10.97,-.46)--(8.28,-.46)--(8.28,.45)--(8.82,.45);
+ \draw(13.23,1.67)--(12.69,1.67)node[left]{1}
+ (13.23,.45)--(12.69,.45)--(12.69,-.46)--(15.43,-.46)--(15.43,1.67)node[dot]{};
+\end{tikzpicture}
+\end{center}
+\newpage
+\Q{一、选择题（续）}{每小题 2 分}
+\begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=4pt,start=11]
+\item 8 线--3 线优先编码器的输入为 $I_0$ 至 $I_7$，当优先级别最高的 $I_7$ 有效时，其输出 $\bar Y_2\cdot\bar Y_1\cdot\bar Y_0$ 的值是（\quad）。
+\opt{000}{010}{111}{101}
+\item 触发器有两个稳态，存储 8 位二进制信息要（\quad）个触发器。
+\opt{2}{8}{16}{32}
+\item 有一个左移移位寄存器，当预先置入 1011 后，其串行输入固定接 0，在 4 个移位脉冲 CP 作用下，四位数据的移位过程是（\quad）。
+
+A．$1011\to0110\to1100\to1000\to0000$ \qquad B．$1011\to0101\to0010\to0001\to0000$
+
+C．A 和 B 都不对
+\item 集成运放的输入级采用差分放大电路是因为可以（\quad）。
+\optt{减小温漂}{增大放大倍数}{提高输入电阻}
+\item 由 $N$ 级触发器构成的计数器，其最大计数模是（\quad）。
+\opt{$n$}{$2n$}{$n^2$}{$2^n$}
+\end{enumerate}
+
+\Q{二、填空题}{每空 1 分，共 20 分}
+\begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=3pt]
+\item PN 结正偏导通，反偏截止，称为 PN 结的\gap 性能。PN 结加正向电压时，空间电荷区将\gap。PN 结反向偏置时，PN 结的内电场将\gap。
+\item 为了使三极管能有效地起放大作用，要求三极管的发射区掺杂浓度\gap，基区宽度\gap，集电结结面积比发射结结面积大。
+\item 放大器级间耦合方式有三种，\gap 耦合、\gap 耦合、\gap 耦合，在集成电路中通常采用的耦合是\gap。
+\item 差分放大电路的差模信号是两个输入端信号的\gap，共模信号是两个输入端信号的\gap[18mm]。
+\item 简单电压比较器与滞回电压比较器相比，前者的抗干扰能力比后者的抗干扰能力\gap。
+\item 在数字电路中，三极管通常工作在\gap 和\gap 状态。
+\item $(65)_{10}=(\gap[30mm])_{\rm 8421BCD}$。
+\item 写出下列门电路的输出表达式。（a）\gap[37mm] \quad （b）\gap[37mm]
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,y=.84cm,x=.90cm]
+ \foreach\x/\sym/\no in{0/{=1}/a,5/{\&}/b}{
+ \draw(\x,0)rectangle(\x+1.53,1.74);
+ \node at(\x+.70,1.37){$\sym$};
+ \draw(\x-.90,1.20)node[left]{$A$}--(\x,1.20)
+ (\x-.90,.54)node[left]{$B$}--(\x,.54)
+ (\x+1.53,.87)--(\x+2.49,.87)node[right]{$Y$};
+ \node at(\x+.76,-1.02){(\no)};}
+ \Nout{6.62}{.87}\Nout{5.76}{-.09}
+ \draw(5.76,-.18)--(5.76,-.53)--(4.15,-.53)node[left]{$\overline{\mathrm{EN}}$};
+ \draw(5.95,1.08)--(6.30,1.08)--(6.125,.66)--cycle;
+ \draw[very thick](9.55,.52)..controls (10.07,1.55)and (10.31,1.79)..(10.55,1.79)
+ ..controls(10.92,1.79)and(11.40,.14)..(11.79,-.19)
+ ..controls(11.93,-.30)and(12.48,-.30)..(12.62,-.19)
+ ..controls(12.86,.03)and(12.95,.28)..(13.08,.52);
+ \node at(11.39,-1.02){图 1};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=4pt,start=9]
+\item 已知逻辑函数 $Y=AB+\bar AC+\bar BC$，则最简与或式为\gap，最简与非式为\gap[26mm]。
+\item 在由 NPN 型管组成的共射电路中，输出电压波形如图 1 所示，则电路产生了\gap 失真。
+\end{enumerate}
+\newpage
+\normalsize
+\Q{三、计算题}{第 1 题 12 分，第 2 题 8 分，共 20 分}
+1、电路如图 2 所示。晶体管的 $\beta=100$，$r_{bb'}=100\,\Omega$。
+\begin{enumerate}[leftmargin=2.35em,label=（\arabic*）]
+\item 求电路的 $Q$ 点。
+\item 求 $\dot A_u$、$R_i$ 和 $R_o$。
+\item 若电容 $C_e$ 开路，则将引起电路的哪些动态参数发生变化？
+\end{enumerate}
+\begin{center}图 2\end{center}
+\biasedBJT
+\Space{28mm}
+2、已知图 3（a）所示电路中的集成运放均为理想运放，求此电路输出电压与输入电压的运算关系式。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.17cm,y=1.20cm]
+ \Op{3.10}{2.11}{A_1}\Op{8.04}{1.76}{A_2}
+ \draw(0,3.59)node[port]{}node[left]{$u_{I1}$}--(2.54,3.59)node[dot]{}--(5.26,3.59)--(5.26,2.11)node[dot]{}node[below]{$u_{O1}$};
+ \draw(0,2.46)node[port]{}node[left]{$u_{I2}$}--(2.54,2.46)node[dot]{}--(3.10,2.46) (2.54,3.59)--(2.54,2.46)
+ (0,1.76)node[port]{}node[left]{$u_{I3}$}--(2.54,1.76)node[dot]{}--(3.10,1.76)
+ (2.54,1.76)--(2.54,.38);
+ \draw(4.75,2.11)--(7.50,2.11)node[dot]{}--(8.04,2.11)
+ (7.50,2.11)--(7.50,3.23)--(10.25,3.23)--(10.25,1.76)node[dot]{}
+ (9.69,1.76)--(11.10,1.76)node[port]{}node[right]{$u_O$}
+ (8.04,1.41)--(7.50,1.41)--(7.50,.03);
+ \Rh{1.23}{3.59}{R_1}\Rh{1.23}{2.46}{R_2}\Rh{1.23}{1.76}{R_3}\Rh{3.89}{3.59}{R_f}
+ \Rh{6.40}{2.11}{R}\Ch{8.88}{3.23}{C}
+ \foreach\x/\y/\v in{2.54/1.07/R_4,7.50/.72/R}{
+ \draw[fill=white](\x-.12,\y-.44)rectangle(\x+.12,\y+.44);\node[left]at(\x-.12,\y){$\v$};}
+ \Gr{2.54}{.38}\Gr{7.50}{.03}
+\end{tikzpicture}\FF{3（a）}
+\end{center}
+\Space{21mm}
+\newpage
+\Q{四、分析题}{共 14 分，每题 7 分}
+1、写出如图 4 所示电路的真值表及最简逻辑表达式，并说明电路功能。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.2cm,y=.97cm]
+ \gt{2.93}{2.11}{\&}{1}\gt{5.94}{3.74}{\&}{0}\gt{5.94}{2.11}{\&}{0}\gt{5.94}{.48}{\&}{0}\gt{8.22}{2.11}{\ge1}{1}
+ \draw(0,4.00)node[left]{$A$}--(.72,4.00)node[dot]{}--(5.50,4.00)
+ (.72,4.00)--(.72,2.44)--(2.49,2.44);
+ \draw(0,2.11)node[left]{$B$}--(1.47,2.11)node[dot]{}--(2.49,2.11)
+ (1.47,2.11)--(1.47,1.85)--(1.47,1.33)--(4.37,1.33)to[jump](4.65,1.33)--(5.02,1.33)--(5.02,1.84)--(5.50,1.84);
+ \draw(0,.22)node[left]{$C$}--(.72,.22)node[dot]{}--(5.50,.22)
+ (.72,.22)--(.72,1.78)--(1.33,1.78)to[jump](1.61,1.78)--(2.49,1.78);
+ \draw(3.55,2.11)--(4.51,2.11)node[dot]{} (5.50,3.48)--(4.51,3.48)--(4.51,.74)--(5.50,.74)
+ (4.51,2.11)--(4.90,2.11)--(4.90,2.38)--(5.50,2.38);
+ \draw(6.56,3.74)--(7.14,3.74)--(7.14,2.44)--(7.78,2.44)
+ (6.56,2.11)--(7.78,2.11)
+ (6.56,.48)--(7.14,.48)--(7.14,1.78)--(7.78,1.78)
+ (8.84,2.11)--(9.60,2.11)node[right]{$Y$};
+\end{tikzpicture}\FF{4}
+\end{center}
+\Space{27mm}
+2、TTL 触发器电路如图 5 所示，分析电路功能。并在 CP 信号的计数周期内，画出各输出端的波形。
+\dualJK
+\begin{center}图 5\end{center}
+\waveJK{0}
+
+\newpage
+\Q{五、设计题}{共 16 分，第 1 题 6 分，第 2 题 10 分}
+1、用如图 6 所示的 8 选 1 数据选择器 CT74LS151 实现下列函数。
+\[
+ Y(A,B,C,D)=\sum m(1,5,6,7,9,11,12,13,14).
+\]
+\ctMux{0}
+\begin{center}图 6\end{center}
+\Space{24mm}
+2、用 74LS161（功能表见表 1）来构成一个十进制计数器。要求按自然态序进行计数，请分别用清零端和置数端来完成这个设计，写出设计过程，画出逻辑电路。
+\ctTable
+\Space{60mm}
+\end{document}

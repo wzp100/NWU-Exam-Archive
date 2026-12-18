@@ -1,0 +1,135 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2020–2021学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\providecommand{\oiint}{\mathop{\vcenter{\hbox{\ooalign{\hfil$\displaystyle\iint$\hfil\cr\hfil$\bigcirc$\hfil\cr}}}}\nolimits}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、二题速查}{第 4 空令 $F(r,\theta)=f(r\cos\theta,r\sin\theta)$}
+\MTable{cccccc}{题号&1&2&3&4&5}{选择&B&C&C&B&C\\\midrule 填空&$\dfrac{x^3}3+C$&$-6$&$\pi-3$&$\displaystyle\int_0^{2\pi}\!\MD\theta\int_0^a Fr\MD r$&$2x+2y+z+1=0$}
+\Q{一、单项选择题}{}
+\MAns{1}{待定系数} 特征多项式 $p(r)=(r-2)(r-4)$。$1$ 非根，$2$ 为单根，故第二项乘 $x$。验算 $A=1/p(1)=1/3$，$B=1/p'(2)=-1/2$。
+\MAns{2}{莱布尼茨判别} 对任意 $\alpha>0$，$1/\ln(n+\alpha)$ 正且递减到零，交错级数收敛。因 $\ln(n+\alpha)/n\to0$，绝对值最终大于 $1/n$，故只条件收敛。
+\MAns{3}{两条路径} 沿 $y=0$ 趋于 $2$，沿 $x=0$ 趋于 $1$，极限不存在。原点有定义。
+\MAns{4}{第一类曲线积分} 约定半径 $a>0$。令 $x=a\cos t,y=a\sin t$，得 $a^3\int_{\pi/2}^{3\pi/2}\cos^2t\MD t=\pi a^3/2$，亦为整圆上相应积分的一半。
+\MAns{5}{水平截线} 固定 $y$，下边界给出 $x\le y-1$，上边界在 $y>1$ 时要求 $x\le-\sqrt{y^2-1}$。由于 $-1\le x\le0$，$y$ 最大为 $\sqrt2$，在 $y=1$ 处分段。两段右端点在此都等于 $0$。
+\Q{二、填空题}{}
+\MAns{1}{斜率} 由 $y'=x^2$ 积分得 $y=x^3/3+C$，求导即验。
+\MAns{2}{内积} $\vec a\cdot\vec b=\lambda-6-2\lambda=0$，所以 $\lambda=-6$，代入即 $-6-6+12=0$。
+\MAns{3}{周期延拓} $\pi-4\in(-1,0)$ 为连续点，故 $S(\pi)=f(\pi-4)=1+\pi-4$。
+\MAns{4}{极坐标} 原域为半径 $a>0$ 的圆盘，$0\le r\le a$，$0\le\theta\le2\pi$，面积元为 $r\MD r\MD\theta$。取 $f=1$ 验得 $\pi a^2$。
+\MAns{5}{法向量} $(2x,4,-2z)$ 应平行于 $(2,2,1)$，比较第二分量知比例为 $2$。代入曲面得切点 $(2,-2,-1)$，于是 $2(x-2)+2(y+2)+(z+1)=0$。
+\newpage
+\Q{三、计算与证明题}{}
+\MAns{1}{路径无关与原函数} 因系数函数有连续偏导，路径无关要求
+\[
+ \frac{\partial}{\partial y}\{[3\varphi'-2\varphi]y\}
+ =\frac{\partial}{\partial x}\varphi',\qquad
+ \varphi''-3\varphi'+2\varphi=0.
+\]
+特征方程 $(r-1)(r-2)=0$，从而
+\[
+ \boxed{\varphi(x)=C_1\ME^x+C_2\ME^{2x}},\qquad C_1,C_2\in\MR .
+\]
+反过来，代入得原微分式正是 $\MD(y\varphi'(x))$，故所得全部函数均满足条件。
+\MAns{2}{隐函数与二阶链式法则} 记 $d=2y-x$，在 $d\ne0$ 时两次求导得
+\[
+ 2x-y+dy'=0,\qquad 2-2y'+2(y')^2+dy''=0.
+\]
+于是 $y'=(y-2x)/d$，而
+\[
+ y''=-\frac{2[d^2-d(y-2x)+(y-2x)^2]}{d^3}
+ =-\frac{6(x^2-xy+y^2)}{d^3}=-\frac6{d^3}.
+\]
+利用 $z=1+xy$，结果为
+\[
+ \boxed{z'=\frac{2(y^2-x^2)}d,\qquad z''=\frac{2(y-2x)}d-\frac{6x}{d^3}} .
+\]
+验算：$y=(x\pm\sqrt{4-3x^2})/2$，故 $d=\pm\sqrt{4-3x^2}$，直接两次求导亦得 $y''=-6/d^3$。在 $d=0$ 处为竖直切线。
+\MAns{3}{三角形区域上的最值} 对每个固定的 $x$，$z$ 关于 $y$ 是仿射函数，最值均可在 $y=1$ 或 $y=-x$ 取到。两边函数及其值域如下：
+\[
+ \begin{array}{rcll}
+ y=1  &\colon& z=(x-1)^2-\tfrac12 &\in[-\tfrac12,\tfrac72],\\
+ y=-x &\colon& z=2(x-\tfrac38)^2-\tfrac9{32} &\in[-\tfrac9{32},\tfrac72].
+ \end{array}
+\]
+因此 \Ans{最大值 $7/2$ 在 $(-1,1)$ 取到，最小值 $-1/2$ 在 $(1,1)$ 取到}。另外检查 $x=1/2$ 上 $z\equiv-1/4$，包括内点驻点 $(1/2,0)$，不会产生遗漏。
+\newpage
+\MAns{4}{两次逐项积分与端点} 系数比给出 $R=1$。在 $[-1,1]$ 上各项绝对值不超过 $1/[(n+1)(n+2)]$，后者可裂项求和，故原级数绝对且一致收敛；$|x|>1$ 时通项不趋于零。对 $|x|<1$，
+\[
+ S''(x)=\sum_{n=1}^\infty x^n=\frac{x}{1-x},\quad S(0)=S'(0)=0,\quad
+ S'(x)=-x-\ln(1-x).
+\]
+再积分，由一致收敛保证端点连续，得到
+\[
+ \boxed{S(x)=\begin{cases}
+ x-\tfrac{x^2}2+(1-x)\ln(1-x),&-1\le x<1,\\
+ 1/2,&x=1 .
+ \end{cases}}
+\]
+验算 $S(1)=\sum_{n\ge1}(1/(n+1)-1/(n+2))=1/2$，且 $S(-1)=2\ln2-3/2$。所求数项级数恰为 $\boxed{S(1/2)=3/8-(\ln2)/2}$。
+\MAns{5}{平行平面} 两平面共用非零法向量 $(3,0,-4)$ 而常数项不同，故平行。在两平面之间令 $s=3x-4z$，则 $-10<s<15$。两距离相等即
+\[
+ (s+10)/5=(15-s)/5,\qquad s=5/2 .
+\]
+所以中间平面是 $\boxed{6x-8z-5=0}$。验证两距离均为 $5/2$，之和为平面间距 $5$。
+\MAns{6}{高斯公式与内侧} 按配套手写解的投影记号，$\MD x\MD z$ 表示按 $y$ 方向定号的投影面积元。取 $\bm F=(xy^2,xy,0)$，则散度为 $y^2+x$。内侧取负号，所以
+\[
+ I=-\iiint_{\Omega}(x+y^2)\MD V,\qquad
+ \Omega=\{0\le x\le1,\ y,z\ge0,\ y^2+z^2\le x\}.
+\]
+对固定的 $x$，截面面积为 $\pi x/4$，截面上 $y^2$ 的积分为
+$\int_0^{\pi/2}\cos^2\theta\MD\theta\int_0^{\sqrt x} r^3\MD r=\pi x^2/16$。故
+\[
+ I=-\int_0^1\left(\frac{\pi x^2}{4}+\frac{\pi x^2}{16}\right)\MD x
+ =\boxed{-5\pi/48}.
+\]
+\Hint{换序校验：先对 $x$ 从 $r^2$ 积到 $1$，两项积分依次为 $\pi/12,\pi/48$。若将原式读为外微分形式，则 $\MD x\wedge\MD z=-\MD z\wedge\MD x$，对应第二分量为 $-xy$。此约定下内向积分为 $\pi/12-\pi/48=\pi/16$。}
+\end{document}

@@ -1,0 +1,167 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}人工智能简史}
+\fancyhead[R]{\footnotesize 2024–2025学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newenvironment{Essay}{\par\begingroup\small\setlength{\parindent}{2em}\setlength{\parskip}{3pt}\setlength{\baselineskip}{15.35pt}}{\par\endgroup}
+\newcommand{\T}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent{\heiti\color{ink}#1}\par\nobreak}
+\newcommand{\R}[1]{\textsuperscript{\textcolor{key}{[#1]}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、知识图谱怎样走到今天}{选题二　知识图谱}
+\Hint{以下为两篇独立的非官方示范作答，以 2024 年秋可用的研究为时间边界。第二题示范学科为计算机科学与技术。方括号标注对应卷末参考资料。}
+\begin{Essay}
+如果问图书管理员“有没有这位老师出过的关于傅里叶变换的题”，他很可能先问我，找哪一年的哪门课，教师署名有没有异体字，是否也接受学生回忆的版本。对于一个人，这些都是很自然的追问。对于计算机，回答却要经过几次转换。首先得知道两种写法是否指同一人，其次要看人和试题的关系是命题、审批还是编写题解，最后还要判断哪些题目真正涉及傅里叶变换。知识图谱的发展史，可以沿着这几个看似平常的问题来理解。
+
+\T{从词语联想到有含义的关系}
+二十世纪六十年代，人工智能和认知研究者已在探索如何用网络组织概念。以奎利安的语义记忆研究为例，一个概念可以同其他概念联系起来，检索过程可以沿联系寻找相关内容。如果把金丝雀连到鸟，再把鸟连到动物，很多信息就有机会在较一般的层次保存，个别对象可以通过联系取得相应知识。这里面包含一个后来很重要的想法，信息之间的联系本身值得成为计算机处理的对象。\R{1,2}
+
+然而，一条线可以有多种含义。金丝雀属于鸟类，鸟有翅膀，一只鸟生活在某个地方，这三种关系显然不能用同一条规则去推。分类关系中适用的逐级推断，移到居住地或所有关系上就可能出错。即使说鸟通常会飞，也不能把这句话无条件地用到每个物种上。图画出来之后，研究者还必须说明节点代表什么，连接表达什么含义，什么条件下允许推理。这些要求促使后来的知识表示研究更重视形式语义、类别、属性和约束。
+
+\T{知识工程带来的经验}
+二十世纪七八十年代，围绕专业任务建立知识库的工作不断增加。为了使系统能够解释结论，工程人员要把专家使用的概念、经验和判断条件整理出来。一个领域的规则可以写得很精细，但换一批专家，术语和判断依据可能不同。即使在同一部门，旧制度下可用的规则也可能因业务改变而需要更新。知识的采集、组织和维护由此成为很重的工作。\R{2}
+
+框架、逻辑语言、语义网络等研究传统从不同方向处理这一困难。框架让同类对象共享一组常用属性，逻辑语言强调推断的条件，网络表示便于沿关系寻找关联。这些技术在不同阶段并行发展，后来的系统仍然会同时采用其中几种。直到今天，给一份档案确定唯一编号、把出题人与审批人分为两个字段、记录信息来源，实际上仍在回答早期知识工程提出的问题。
+
+\T{互联网把交换问题摆到了前面}
+在一个机构内部，借助统一的编号表就能避免很多歧义。进入跨机构环境，情况完全不同。两家图书馆可以把同一本书编为不同号码，也可能恰好用同一个号码标记完全不同的书。解决问题既需要全球范围内可以引用的标识，也需要交换一条事实时双方都能够读懂的结构。
+
+万维网联盟在一九九九年公布资源描述框架的推荐规范。按后来完善的抽象语法，一项陈述可以表示成主语、谓语、宾语构成的三元组。例如某个版本有某位编者，某位编者属于某个机构。共享标识使来自不同文档的陈述可以接到一起。二十一世纪初的语义网研究还推进了本体语言和查询语言的发展。借助本体，人们可以约定两类事物之间的包含关系。借助图查询，可以寻找同时满足几项关系条件的对象。\R{3,4}
+
+\newpage
+\T{从规范到公共知识资源}
+二〇〇六年，伯纳斯·李在关联数据的设计说明中提出给事物命名、使这些名称可以在网络上查询，并在数据之间建立可追随的联系。二〇〇七年启动的 DBpedia 项目提供了一个很直观的例子。百科条目的信息框里已经有城市、人物、作品等资料。将其中具有相近结构的内容提取出来，再提供可引用的标识，其他数据库就能围绕这些对象建立联系。\R{5,6}
+
+这种提取也带来了新问题。两个信息框里都写着“日期”，一个可能指作品写成的时间，另一个可能指它的出版时间。若把两者直接并到同一个属性里，数据量虽然增加，答案却可能变得更差。协作式知识库 Freebase 尝试把多种来源的数据组织在共同的图结构中，并支持用户参与维护。后来，维基数据允许给陈述增加限定条件和参考来源。一个城市人口的多次统计可以同时保留，读者能根据年份、统计范围和来源选择合适的一条。这样一来，分歧也可以成为可查询的信息。\R{7}
+
+\T{搜索产品改变了公众对图谱的认识}
+二〇一二年，谷歌在搜索中介绍知识图谱，把识别现实对象和理解对象关系放到用户面前。输入一个名称时，系统须先消除歧义。比如同一个地名可能也是一所学校名称的一部分，同一个人的笔名与本名又可能对应两种写法。识别出用户所指之后，系统才适合组织简介、相关人物与相邻主题。这次产品发布扩大了知识图谱一词的影响。早期关于语义网络、知识库与互联网数据交换的工作，已经为这种应用积累了方法与资料。\R{2,8}
+
+\T{学习关系和检查关系}
+面对大量对象，人手很难逐条发现漏掉的关系。二〇一三年的 TransE 工作把实体和关系映射到向量空间。它希望在一条合理关系中，起点向量经过关系向量的平移后接近终点向量。这给缺失关系的候选排序提供了办法。例如两种译名有很接近的作者、作品和时间联系，系统可以把它们排在人工核对名单的前面。但有多部著作的作者同每部书之间都有创作关系，一个简单的平移难以同时恰好落在所有不同终点。这也说明模型的表达能力有边界。\R{9}
+
+与此互补的是数据质量检查。二〇一七年成为推荐规范的形状约束语言可以对图中某些节点规定条件，例如检查一项记录有没有来源、年份的数据类型是否合适。符合条件只表明通过了相应检查。某人是否真的命过那份试题，仍须回到原件。来源记录可以把一次判断连到具体文档、处理活动和责任主体，让后续校订有迹可查。\R{10}
+
+\T{与语言模型结合之后}
+二〇二〇年的检索增强生成研究把外部文档检索与文本生成结合起来。到二〇二四年，已有研究探索先从文档抽取实体关系，按图中的联系组织主题群，再利用分层摘要回答需要综合大量文档的问题。若只查一份试卷的出题日期，直接找卷头就很有效。若要比较一个专业多年课程之间的联系，沿图查找课程、试题和考点，再回到题目核对，就可能更有帮助。不同问题要求不同的证据范围。\R{11,12}
+
+回到开头的图书馆。最有用的答案，会告诉我哪些试题确有这位老师的印刷署名，哪些只有同学回忆，还会给出能看清公式的版本。知识图谱的历史中，概念表示、数据交换、协作维护和机器学习各解决了一部分困难。让机器知道怎样沿关系寻找资料，也让人能检查每一步所依据的资料，才有可能把更多联系转化为更可靠的知识。
+\end{Essay}\newpage
+\Q{二、把一叠照片整理成可复核的试卷}{计算机科学与技术专业示例}
+\begin{Essay}
+一张试卷被手机拍了两次。第一张照片平整，题干里的求和上限却被顶端阴影遮住。第二张照片略有倾斜，正好看得清那个数字。有同学又发来一份标题相同的电子文档，里面的末题换成了另一张电路图。面对这三份资料，哪一份应当保留，哪些内容可以合并，怎样才能让下次复习的人确认自己看到的是原题？这是一个同时涉及计算机视觉、自然语言处理、信息检索和软件工程的问题。
+
+在计算机科学与技术专业中，人工智能的一项重要应用就是让分散的文档可以检索、比对和重新利用。我想讨论的是从图像到可编辑试卷的全过程。其中最需要谨慎的决定，往往发生在看起来最相似的两个对象之间。程序若漏掉一张重复照片，只会让人多看一页。若误把两份不同的试卷合为一份，后续再准确的文字识别也无法找回被舍弃的题目。错误造成的代价不同，决定了系统应在什么地方主动提出建议，什么地方必须保留原始证据。
+
+\T{先定义对象，才知道怎样判断重复}
+一个可用的文档系统至少要分清四层对象。第一层是收到的原始文件，第二层是其中能够阅读的一页，第三层是具有明确范围的整套试卷，第四层是后来形成的文字稿和解析。一个压缩包里可能放了多年的试卷，一张长图也可能把几个年度的回忆拼在一起。另一方面，一套题又可能散在多个相册里。因此，存储目录和真实试卷之间常常是多对多的关系。
+
+对字节完全相同的文件，可先用内容摘要缩小候选范围，必要时逐字节比较，保留一份内容和多个来源记录。这个步骤不需要机器学习，成本也低。问题在于，手机转发一次就可能改变图片尺寸和压缩方式，原文相同的文件就此有了不同的字节。此时可以先创建适于比对的工作副本，统一方向和大致尺度，计算反映整体外观的短特征，再让经过训练的视觉模型为图像生成向量。向量相近的页面进入候选列表，原件仍以只读方式保留。
+
+选择比对所用的分辨率也有讲究。缩略图里能看出一页有几栏、几幅图，却容易丢掉电阻值里很小的一个小数点。我会先用缩略图找一批可能重复的页面，只在这些候选之间调用高分辨率的图块进行第二次比对。如果两图的大部分区域都能重叠，偏偏有一行公式在两张照片中差异很大，就将这一行单列出来，作为判断版本是否相同的关键证据。
+
+\T{从相似图片中辨出相同页面}
+常见试卷的卷首、分数表和页脚高度相似。如果直接比较整页，模型很容易把共同模板当成主要依据。我会分别计算卷头、题干区域和题图的相似程度，让中部正文占更高权重，再把页码、课程名和题号作为独立证据。遇到同一张纸在不同角度拍摄的情况，可以在正文附近寻找具有辨识度的局部特征，利用相互对应的点估计两张纸面之间的几何变换，检查对应位置是否一致。\R{13}
+
+局部匹配也有失败情形。一行选择题的四个括号外观相同，错误配对可能排成一条很整齐的直线。只靠一条直线附近的点，很难可靠地确定整页的透视关系。因此我会要求支持匹配的点分散在页面不同位置，比较变换后的残差，并检查是否出现大面积内容无法对应。纸张若弯曲或折叠明显，就改为分块比对，避免把一张弯曲的纸硬套成一个平面。这一步的目标是把需要复核的位置清楚地交给人。
+\newpage
+\T{恢复阅读顺序，识别容易被忽略的符号}
+一个布局简单的印刷段落，先找到文字行，再识别字符，往往已经足够。考试材料却常有双栏、表格、公式、图例和跨页的问题。有的试题在左栏底部开始，右栏顶部继续。若系统从页面最上方逐行向下读，就会把两个题目交错拼成一段。版面分析需要识别文字区域的边界和类别，再根据栏位、编号、缩进和相邻关系恢复阅读次序。
+
+传统的光学字符识别系统积累了版面切分和字形识别的经验。近年的文档模型引入了图像和文字的联合表示。例如，带有注意力机制的文字识别模型能根据一行图像逐步产生字符序列，版面模型则进一步利用文字、位置和页面视觉信息。对于表格，“总分”附近的数字应当归到哪一个单元格，既与文字含义有关，也与位置有关。把两者一起建模，能为结构恢复提供更多线索。\R{14,15,16}
+
+公式的困难在于二维关系。把平方写在右上角，把序号写在右下角，在图像中也许只有几个像素的差别。转换为线性文本时，二者会成为不同的标记。分数线的长度决定分子与分母的范围，根号横线要覆盖被开方的全部内容。图像到排版标记的研究提供了一条途径，让模型从公式图像预测一段可渲染的源码。获得源码后，还要重新排出公式，单独检查上下标、括号、负号和边界，再与原区域比较。\R{17}
+
+\T{用一道具体的数学题检查识别结果}
+设照片中的题目是求从一到五的整数平方和。有一个候选稿把上限识别为六，另一个把平方误成下标。前一个版本排出来依旧是语法完全合法的公式。后一个版本甚至可能在别处碰巧有相同名称的变量。仅凭编译是否通过，系统找不到这两处语义错误。
+
+我会把上限所在的小区域在两张原图中并列显示。如果一张能够明确支持五，另一张只是有阴影，就以清楚版本为证据，保留两图的定位信息。接着用逐项相加和平方和公式各算一遍。前五项相加得五十五，若加到六则会多出三十六。这个差异说明上限值得重点核对。若两张图都看不清，算出两个漂亮的整数并不能帮助我们选择其中一个。这时应给出两种读法和各自结论，等待新的图像。
+
+对于电路图或图论题，我会让系统同时保留图像和结构化记录。图论题可以把顶点、边、权重与方向逐项列出，在重绘后检查每个顶点的相邻关系及边数。若两条线仅在画面中相交，不能仅凭有交点就增设一个顶点。遇到箭头细小、交叉位置模糊或题图含手写答案的情况，需要把相关区域交给复核者。系统可以提示某个位置存在冲突，不能替原作者补上照片中缺失的连线。
+
+\T{从检索候选到组织答案}
+题面确定以后，下一步是把它同答案准确配对。一道题会在不同课程以近似句子出现，同一课程的不同卷也可能只换了几个数字。按关键词检索可以保留少见的术语、卷别和变量，按语义向量检索则有机会找到意思相同而写法不同的题。两路结果合并后，优先检查课程、时间、题号、已知条件和图形结构，任何影响计算的差异都要明确标出。\R{18}
+\newpage
+检索增强生成可以让语言模型在阅读相关题面和可用的原解后组织说明。系统应明确区分原解实际写了什么、后来补充了哪一步、两者是否冲突。假设一个分式在化简过程中约掉了一个因子，答案必须检查这个因子是否可能为零。若原解漏掉定义域，整理者应保留原来的结果和产生问题的位置，再把补充限制写进自己的推导。读者可以据此判断改动是否合理。\R{11}
+
+\T{评价系统时把错误代价算进去}
+考虑一个为说明评价方法而构造的小样本。共有二百对页面，其中一百二十对经人工标记为同页，八十对为不同页。宽松规则找出一百一十六对真正的同页，却也把二十四对不同页判成同页。于是被它接受的一百四十对里，正确的比例约为百分之八十二点九。全部同页中被找出的比例约为百分之九十六点七。前者叫精确率，后者叫召回率。
+
+若加入题号、卷别和几何一致性检查，假设真正找出的同页降为一百零八对，错误接受的不同页降到两对。精确率就升到约百分之九十八点二，召回率为百分之九十。严格规则多漏了八对重复页，却少误合并二十二对不同页。假设误合并一次的代价是多留一份重复件的十倍，原规则的总代价是二百四十四个单位，新规则为三十二个单位。这个例子说明，先说明应用里最怕发生什么，再决定怎样设置阈值，比只公布一个准确率更有用。这里的样本和代价是为了演算设定的，不能作为真实系统的测评成绩。
+
+正式测试还要防止同一张照片的缩略图和原图分别进入训练集与测试集。可以按整套试卷分组，留出部分未见的课程、年份和拍摄环境，再分别统计正文错误率、公式结构错误率、缺页率以及每份材料所需的人工复核时间。若总体文字错误很少，负号和小数点仍经常丢失，就应把这些符号单独列为错误类别。否则长段文字中的大量正确汉字会掩盖少数决定答案的错误。
+
+\T{把可更正性设计进系统}
+档案里可能出现姓名、学号、个人评语和联系方式。进入工作流程时应限定可使用的资料和处理范围，公开展示之前另作检查，保留必要的题目信息，去除与题目无关的个人内容。编写识别程序时也要让原始输入与可执行的排版命令分开，避免把识别出的普通文字误当成命令运行。对不完整的信息，系统应记录谁在什么依据下作过哪一次更正，并能找到相应的原始位置。\R{10,19}
+
+回到开头的三份材料，我会保留两张相互补足的照片，把那个上限与清晰区域关联起来。电子文档由于末题不同，单独建立版本，待卷头或更多页面提供证据后再确定关系。通过这个例子可以看到，人工智能适合在大量候选中寻找相似之处、恢复复杂版面和整理表达。计算机专业还需要提供明确的对象模型、可靠的计算验证、谨慎的权限边界和可追溯的改动记录。下一位读者能够指出一个错误，并且找到足够的信息来修正它，才说明这份档案真正有用。
+\end{Essay}
+\newpage
+\Q{参考资料}{按正文首次出现顺序列示}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.6em,itemsep=4pt,parsep=0pt]
+\item \K{语义网络}　\href{https://cse.buffalo.edu/faculty/shapiro/Papers/sha79d.pdf\#page=1}{Shapiro，SNePS 语义网络处理系统（1979），引言}。
+\item \K{发展脉络}　\href{https://www.diag.uniroma1.it/navigli/pubs/Corr2020_Hoganetal.pdf\#page=106}{Hogan 等，Knowledge Graphs，历史背景与知识表示}。
+\item \K{资源描述框架}　\href{https://www.w3.org/standards/history/REC-rdf-syntax/}{W3C，RDF 初版规范沿革}，\href{https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/}{RDF 1.1 抽象语法}。
+\item \K{本体语言与查询}　\href{https://www.w3.org/TR/owl-overview/}{W3C，OWL 2 概述}，\href{https://www.w3.org/standards/history/sparql11-query/}{SPARQL 1.1 查询规范}。
+\item \K{关联数据}　\href{https://www.w3.org/DesignIssues/LinkedData}{Berners-Lee，Linked Data 设计说明（2006）}。
+\item \K{百科资料提取}　\href{https://www.dbpedia.org/about/}{DBpedia 项目与历史}。
+\item \K{协作知识库}　\href{https://research.google/pubs/freebase-a-collaboratively-created-graph-database-for-structuring-human-knowledge/}{Bollacker 等，Freebase（2008）}，\href{https://www.wikidata.org/wiki/Help\%3AStatements}{维基数据的陈述、限定符与来源}。
+\item \K{搜索中的图谱}　\href{https://blog.google/products-and-platforms/products/search/introducing-knowledge-graph-things-not/}{Google，知识图谱发布说明（2012）}。
+\item \K{关系向量}　\href{https://proceedings.neurips.cc/paper_files/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html}{Bordes 等，Translating Embeddings（2013）}。
+\item \K{约束与来源}　\href{https://www.w3.org/news/2017/shapes-constraint-language-shacl-is-now-a-w3c-recommendation/}{W3C，SHACL 数据约束（2017）}，\href{https://www.w3.org/TR/prov-o/}{PROV-O 来源本体（2013）}。
+\item \K{检索增强生成}　\href{https://papers.nips.cc/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf}{Lewis 等，Retrieval-Augmented Generation（2020）}。
+\item \K{图检索}　\href{https://arxiv.org/abs/2404.16130}{Edge 等，From Local to Global，2024 年 4 月初稿}。
+\item \K{局部特征与配准}　\href{https://www.cs.cornell.edu/courses/cs6670/2018fa/SIFT.pdf\#page=1}{Lowe，SIFT（2004）}，\href{https://www.microsoft.com/en-us/research/publication/image-alignment-and-stitching-a-tutorial/}{Szeliski，图像对齐与拼接导论（2004）}。
+\item \K{文字识别}　\href{https://research.google/pubs/an-overview-of-the-tesseract-ocr-engine/}{Smith，Tesseract 识别引擎概述（2007）}。
+\item \K{序列识别}　\href{https://www.microsoft.com/en-us/research/publication/trocr-transformer-based-optical-character-recognition-with-pre-trained-models/}{Li 等，TrOCR 预训练光学字符识别}。
+\item \K{版面分析}　\href{https://www.microsoft.com/en-us/research/publication/layoutlmv3-pre-training-for-document-ai-with-unified-text-and-image-masking/}{Huang 等，LayoutLMv3 文档图文联合预训练}。
+\item \K{公式识别}　\href{https://proceedings.mlr.press/v70/deng17a.html}{Deng 等，Image-to-Markup Generation（2017）}。
+\item \K{段落检索}　\href{https://aclanthology.org/2020.emnlp-main.550/}{Karpukhin 等，Dense Passage Retrieval（2020）}。
+\item \K{风险管理}　\href{https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf\#page=25}{NIST，人工智能风险管理框架 1.0（2023）}。
+\end{enumerate}}
+\Q{算例复核}{下表为示范数据}
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+规则 & 正确合并 & 误合并 & 漏合并 & 正确分开 & 精确率 & 召回率 & 代价\\
+\midrule
+宽松 & 116 & 24 & 4 & 56 & 82.9\% & 96.7\% & 244\\
+严格 & 108 & 2 & 12 & 78 & 98.2\% & 90.0\% & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small 每行共 200 对，代价为 $10\times\text{误合并数}+\text{漏合并数}$。平方和用
+$\sum_{k=1}^{n} k^2=n(n+1)(2n+1)/6$ 验算，$n=5,6$ 时分别为 $55,91$。\par}
+\Hint{仅统计正文中基本汉字区的汉字，略去小标题与文献标记。第一题 2169 字，第二题 3098 字。}
+\end{document}

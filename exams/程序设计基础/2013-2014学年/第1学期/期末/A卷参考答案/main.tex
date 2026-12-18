@@ -1,0 +1,254 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}程序设计基础}
+\fancyhead[R]{\footnotesize 2013–2014学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、单项选择题}{每题 2 分}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&D&D&D*&D*&D&A&B&D&B*&D*\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．字符范围}\quad 按通常 ASCII 环境且未引用替代记号宏，需同时满足两个边界。A 先得 0 或 1 再与字符码比较，B 几乎没有筛选作用。若显式包含 \texttt{<iso646.h>}，C 的 and 也可作逻辑与。
+
+\K{2．真假判定}\quad 在条件位置，零为假，非零为真。无需限定为 1。
+
+\K{3．声明与取值}\quad 声明 \texttt{int *p;} 中的星号声明指针，表达式 \texttt{*p} 才进行间接访问。B 若照字面也有问题，p 的类型是 int 指针，所指对象才是 int。原附答 D 按教材把“指针的类型”简写成所指类型来理解。
+
+\K{4．内容比较}\quad 只有 D 使用了字符串比较函数。相等时 \texttt{strcmp(s1,s2)} 返回 0，因此 D 原文的 if 在不等时进入。若要求在相等时执行，应写 \texttt{if (strcmp(s1,s2)==0)}，选项无完全正确的肯定式。A 比较地址，B 赋值，C 复制。
+
+\K{5．结束条件}\quad 读到换行符时 D 正常退出。输入若提前结束还应另判 EOF。A、C 缺少结束条件，B 条件恒真且原文的分号放错位置，应写 \texttt{while(1)\{x++;\}}。这里按考查循环条件的用意答。
+
+\K{6．数组转换}\quad 一般函数调用中，数组表达式转换为指向首元素的指针，传递该指针值，数组大小没有一并传入。
+
+\K{7．左结合}\quad \texttt{0x13} 即 19。先算 13.5 大于 19 得 0，再比较 0 大于 2.5，仍为 0。
+
+\K{8．指针运算}\quad \texttt{*(a+2)} 为 30，\texttt{a[1]} 为 12，两数之和为 42。
+
+\K{9．返回个数}\quad 若包括 void 函数，\texttt{return;} 不返回值，非 void 函数的 \texttt{return expr;} 返回一个值，故一般选 B。原附答 C 只适用于问一次带表达式的 return 有几个结果。结构体整体也只算一个值。
+
+\K{10．标量条件}\quad 教材常说任意表达式，精确限制是标量类型。整型变量、算术结果或指针本身都可以作条件，结构体值和 void 表达式不行。原附答 C 排除了 \texttt{if (n)} 等合法形式。
+
+\Hint{星号标出原文存在歧义、选项不严谨或附答需限定的地方。原附答依次为 D、D、D、D、D、A、B、D、C、C。C 语言依据可核对 \href{https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf}{\K{WG14 草案 N1570}} 第 6.5.6、6.8.4.1、6.8.6.4 及 7.24.4.2 节。}
+\newpage
+\Q{二、填空题}{每空 2 分}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+题&填法\\\midrule
+1&顺序结构、选择结构、循环结构\\
+2&编译\\
+3&57\\
+4&\texttt{a\%2 != 0 \&\& a\%3 == 0}\\
+5&1（按声明中的 ch 理解）\\
+6&取变量地址\\
+7&函数\\
+8&\texttt{10.0,22.0,33.0} 后接文件结束，或再输入逗号\\\bottomrule
+\end{tabularx}
+
+\K{1．控制结构}\quad 顺序执行、依条件分支和重复执行是结构化程序的三种基本控制结构。
+
+\K{2．翻译过程}\quad 由高级语言源程序产生目标代码是编译。把目标模块和库组合为可执行程序是链接。
+
+\K{3．字符编码}\quad 数字字符连续，$48+9=57$。
+
+\K{4．负奇数}\quad 附答使用 \texttt{a\%2==1}。当 $a=-3$，余数为 $-1$，虽是奇数却会漏判，故应检查余数非零。
+
+\K{5．八进制转义}\quad \texttt{'\textbackslash{}72'} 表示一个字符，数值为 $7\times8+2=58$，在 ASCII 中是冒号。若坚持按变量名 c，题干未给它的声明。
+
+\K{6．取址}\quad 右侧 \texttt{\&a} 取得整数对象 a 的地址，类型为 \texttt{int *}，赋给 p。
+
+\K{7．源程序组织}\quad 入门教材以函数为功能组织单位。一个翻译单元还可含文件作用域声明等内容。
+
+\K{8．格式尾部空白}\quad 两个逗号要和输入中对应分隔符匹配。附答为 \texttt{10.0,22.0,33.0,}。最后一个逗号可使格式串末尾的空白指令停止等待，并留在输入流中。若只在交互终端回车，末尾空白仍可能继续等待非空白字符。更简洁的实用格式可删去最后那个空格。
+
+\newpage
+\Q{三、填程序题}{每空 2 分}
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+（1）&（2）&（3）&（4）&（5）\\\midrule
+\texttt{*t}&\texttt{t++}&\texttt{p=j}&\texttt{x[i][p]}&\texttt{LineMax(anMatrix)}\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．追加字符串}\quad 假设两字符串不重叠且目标缓冲区有足够空间。跳过 s 原有字符后，每轮把 t 所指字符写入当前空位，再将两指针各前移一位，最后补终止符。比如将 \texttt{"U"} 追加到 \texttt{"NW"}，原数组变为 \texttt{"NWU"}。
+
+\Warn{原函数末句是 \texttt{return s;}，此时 s 已指向终止符，若按返回值输出字符串，看到的是空串。若约定返回完整拼接结果的首地址，应把该句改为 \texttt{return p;}。这项改动在题设两空之外。}
+
+\K{2．逐行求最大}\quad 每行从第 0 列开始记录最大元素位置，遇到更大值更新下标。三行的最大值下标分别为 2、1、0，故输出如下。
+\begin{Code}
+The max value in line 0 is 7
+The max value in line 1 is 6
+The max value in line 2 is 8
+\end{Code}
+
+\Q{四、读程序，写结果}{每题 3 分}
+\K{1．输入模拟}\quad 采用原附答的一组输入 \texttt{1+2 2-1 2+4}，输出为
+\begin{Code}
+1+2=3
+2-1=1
+2+4=6
+\end{Code}
+
+第二、三次读整数会跳过前导空白，但 \texttt{\%c} 不跳过空格，所以数字和运算符要紧挨。只输入加减号，其他符号会使本轮结果未初始化。
+
+\K{2．短路求值}\quad 第一个赋值令 $m=(1>2)=0$。逻辑与的右操作数不再执行，$n$ 保留 1，表达式整体结果为 0。
+\begin{Code}
+m=0,n=1,The result is: 0
+\end{Code}
+
+
+\newpage
+\K{3．传值调用}\quad 输出 \Ans{\texttt{1,2}}。形参 x、y 只是两个局部副本，函数内的交换没有写回调用者。原附答 \texttt{2,1} 有误。若要交换调用者变量，应传入地址再交换所指值。
+
+\K{4．二维数组边界}\quad \Ans{标准 C 没有规定整个程序的输出。} 指针 p 起于第二行第二列，第一次访问 \texttt{p[0]} 对应 5。第二次求值 \texttt{p[2]} 试图解引用第二行尾后的指针，虽直观上对应下一行首元素，实际已越过子数组边界。原附答的 5、3 只代表按连续排布推测的输出。
+
+\Hint{要可移植地取得原附答中的两个数，可直接读取 \texttt{x[1][1]} 和 \texttt{x[2][0]}。N1570 的附录 J.2 也列出二维数组跨行使用超界下标的情形。}
+
+\K{5．数组求和}\quad 输出 \Ans{55}。$i$ 取 0 至 9，十项均被计入，$1+2+\cdots+10=10\times11/2$。
+
+\Warn{读程序题保留早期写法并按预期入口说明逻辑。实际编译需补齐头文件、显式返回类型，程序入口写作 \texttt{int main(void)}，不返回值的交换函数声明为 \texttt{void}。}
+
+\Q{五、写程序题}{各段 C 程序分别编译}
+\K{1．平行四边形（7 分）}\quad 设字符在输入首位，随后是正的行数、列数。按附答将顶边置于右侧，第 $i$ 行先打印行数减 $i$ 个空格，再打印固定列数个字符。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    char ch;
+    int rows, cols;
+    if (scanf("%c%d%d", &ch, &rows, &cols) != 3
+        || rows <= 0 || cols <= 0) return 1;
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < rows-i; ++j) putchar(' ');
+        for (int j = 0; j < cols; ++j) putchar(ch);
+        putchar('\n');
+    }
+    return 0;
+}
+\end{Code}
+
+输入 \texttt{\# 3 4} 时三行分别缩进 3、2、1 格，每行均含四个井号。若希望末行靠左边界，用 \texttt{rows-1-i} 个前导空格。
+
+\newpage
+\K{2．正数累加与零计数（10 分）}\quad 约定先读个数，再读各数。每次只处理当前值，累加器和计数器分别对应已读前缀内的正数和与零的个数。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    int n, zeros = 0;
+    double sum = 0, x;
+    if (scanf("%d", &n) != 1 || n < 0) return 1;
+    for (int i = 0; i < n; ++i) {
+        if (scanf("%lf", &x) != 1) return 1;
+        if (x > 0) sum += x;
+        else if (x == 0) ++zeros;
+    }
+    printf("%.12g %d\n", sum, zeros);
+    return 0;
+}
+\end{Code}
+
+样例 \texttt{6 -4 -0 2.5 0 1.5 0} 输出 \texttt{4 3}。原附答只算了给定 20 个整数，代入本程序同样得到正数和 624、零 4 个。这里可输入任意题设个数的实数。
+
+\K{3．排序与有序查找（10 分）}\quad 输入 $n$、$n$ 个整数、目标值。先作插入排序，再二分查找第一个不小于目标值的位置，与目标相等才返回该下标。从 0 开始计数。原附答的冒泡循环在首轮读到越界的 \texttt{a[10]}，此处改用插入排序。
+\begin{Code}
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+void sort(int a[], int n) {
+    for (int i = 1; i < n; ++i) {
+        int key = a[i], j = i;
+        while (j && a[j-1] > key) {
+            a[j] = a[j-1];
+            --j;
+        }
+        a[j] = key;
+    }
+}
+int find(const int a[], int n, int key) {
+    int l = 0, r = n;
+    while (l < r) {
+        int mid = l + (r-l)/2;
+        if (a[mid] < key) l = mid+1;
+        else r = mid;
+    }
+    return l < n && a[l] == key ? l : -1;
+}
+\end{Code}
+
+\newpage
+\K{3．主函数（续）}\quad 和上一页的两个函数放在同一源文件中。
+\begin{Code}
+int main(void) {
+    int n, key;
+    if (scanf("%d",&n)!=1 || n<0 ||
+        (size_t)n > SIZE_MAX/sizeof(int)) return 1;
+    int *a = n ? malloc((size_t)n * sizeof *a) : NULL;
+    if (n && !a) return 1;
+    for (int i = 0; i < n; ++i)
+        if (scanf("%d",&a[i])!=1) { free(a); return 1; }
+    if (scanf("%d",&key)!=1) { free(a); return 1; }
+    sort(a,n);
+    printf("%d\n", find(a,n,key));
+    free(a);
+    return 0;
+}
+\end{Code}
+
+输入 \texttt{5 3 9 -7 9 1 9}，排序得 $[-7,1,3,9,9]$，第一个 9 的下标为 3。空数组或查找失败均返回 $-1$。排序最坏时间 $O(n^2)$，查找时间 $O(\log n)$。
+
+\K{4．从指定位置报数（8 分）}\quad 原附答此处未写完。先把第 $m$ 个人看作下标 0，此人报 1。设 $k$ 人时幸存者的相对下标为 $f(k)$。只有 1 人时 $f(1)=0$。报到 3 的人退出后从其下一位重新开始，回到原编号时需向前平移 3 个位置并按人数取模。因此
+\[
+ f(k)=(f(k-1)+3)\bmod k,\qquad
+ \text{原编号}=1+((f(n)+m-1)\bmod n).
+\]
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    int n, m;
+    if (scanf("%d%d",&n,&m)!=2 || n<1 || m<1 || m>n) return 1;
+    long long pos = 0;
+    for (long long size = 2; size <= n; ++size)
+        pos = (pos + 3) % size;
+    printf("%lld\n", (pos + m - 1) % n + 1);
+    return 0;
+}
+\end{Code}
+
+$n=5,m=2$ 时依次退出 4、2、1、3，剩余 5。循环只保存一个相对下标，时间 $O(n)$，额外空间 $O(1)$。
+\end{document}

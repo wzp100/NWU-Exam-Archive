@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{一、二题速查}{第 2 题两项同文}
+\MTable{ccccc}{1&2&3&4&5}{C&A、B&B&D&B}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+6 & $2\bm a\times\bm b$\\
+7 & $x^{yz}\!\left[(yz/x)\MD x+z\ln x\MD y+y\ln x\MD z\right]$\\
+8 & $1-\sin1$\\
+9 & $x=y/2+1/4+C\ME^{2y}$，取 $2x-y\ne0$ 的分支\\
+10 & $0$
+\end{tabularx}
+\Q{一、单项选择题}{}
+\MAns{1}{伯努利方程} 视 $x$ 为未知函数，$x'-x/y=yx^2$。非零解令 $v=1/x$ 得 $v'+v/y=-y$，验证为指数 $2$ 的伯努利方程。
+\MAns{2}{连续性与偏导数} 记 $r=\sqrt{x^2+y^2}$。由 $2|xy|\le r^2$，有 $0\le f\le r/4$，故连续。两轴上恒为零，原点两偏导数均为零。A 和 B 的印刷文字均符合。
+\MAns{3}{重特征根} $-1$ 为二重根，$1$ 为单根，$(r+1)^2(r-1)=r^3+r^2-r-1$。
+\MAns{4}{比较与反例} A、C 由逐项不大于 $a_n$ 成立。若 $\sum a_n/(1+a_n)$ 收敛，则 $a_n\to0$ 且最终 $a_n/(1+a_n)\ge a_n/2$，故 B 成立。令 $n=2^k$ 时 $a_n=1$，其余 $a_n=n^{-2}$。原级数发散；D 中新级数在 $2^k$ 处各项不超过 $2^{-k}$，余项不超过 $n^{-2}$，因而收敛。
+\MAns{5}{跳跃点} 两侧极限依次为 $-1,1$，依傅立叶收敛定理取算术平均得 $0$。
+\Q{二、填空题}{}
+\MAns{6}{反对称性} 前两项合为 $\bm a\times(\bm b+\bm c)$，最后一项为 $\bm a\times(\bm b-\bm c)$，相加即得。
+\MAns{7}{对数微分} 在 $x>0$ 时对 $\ln w=yz\ln x$ 求全微分并乘以 $w$。固定 $y,z$ 即回到普通幂函数求导。
+\MAns{8}{换序} 域为 $0\le y\le1,y^2\le x\le y$。故得 $\int_0^1(1-y)\sin y\MD y=[(y-1)\cos y-\sin y]_0^1$。
+\MAns{9}{反函数} $x'-2x=-y$（以 $y$ 为自变量），特解 $y/2+1/4$，齐次解 $C\ME^{2y}$。反求导得 $\MD x/\MD y=2x-y$。
+\MAns{10}{奇偶性} 正切函数在原点邻域光滑且为奇函数，偶阶导数仍为奇函数，原点值为零。
+\newpage
+\Q{三、计算题}{}
+\MAns{11}{过直线的切平面} 直线上一点为 $P=(6,3,1/2)$，方向为 $(2,1,-1)$。所求平面法向量可写成 $(a,b,2a+b)$，代入 $P$ 得平面方程
+\[
+ ax+by+(2a+b)z=\tfrac72(2a+b).
+\]
+将椭球上点改写为 $(x,\sqrt2 y,\sqrt3 z)$，由柯西不等式及等号条件，平面相切当且仅当
+\[
+ \tfrac{49}4(2a+b)^2=21\bigl(a^2+\tfrac{b^2}2+\tfrac{(2a+b)^2}3\bigr),
+ \qquad b(4a-b)=0.
+\]
+两种情况都需 $a\ne0$，归一化为 $a=1$ 后得
+\[
+ \boxed{x+2z=7},\qquad \boxed{x+4y+6z=21}.
+\]
+验算：切点依次为 $(3,0,2),(1,2,2)$，都在椭球上，所对应的梯度分别为法向量的 $6$ 倍、$2$ 倍；代入 $P+t(2,1,-1)$ 可核两平面都含整条直线。
+\MAns{12}{正定二次型与凸性} 令 $X=x+1,Y=y-1$，原式为
+\[
+ u=X^2+XY+Y^2=(X+Y/2)^2+3Y^2/4.
+\]
+等号点 $(-1,1)$ 恰在线段 $y=x+2$ 上，故 \Ans{最小值为 $0$}。此二次型严格凸，三角形内任一点都是三个顶点的凸组合，函数值不超过三顶点值的最大者。代入 $(-2,0),(0,2),(0,0)$ 分别得 $3,3,1$，故 \Ans{最大值为 $3$}，前两点取到。另验斜边上 $u=3(x+1)^2$，范围正好是 $[0,3]$。
+\MAns{13}{抛物面的面积元} 投影为 $x^2+y^2\le1$。置 $x=r\cos\theta,\ y=r\sin\theta$，则 $z=r^2$，
+$\MD S=\sqrt{1+4r^2}\,r\MD r\MD\theta$。四象限等值，$\int_0^{2\pi}|\cos\theta\sin\theta|\MD\theta=2$。再令 $s=1+4r^2$，得
+\[
+ \begin{aligned}
+ I&=2\int_0^1r^5\sqrt{1+4r^2}\MD r
+ =\frac1{64}\int_1^5 (s-1)^2\sqrt s\MD s\\
+ &=\frac1{64}\left[\frac{2s^{7/2}}7-\frac{4s^{5/2}}5+\frac{2s^{3/2}}3\right]_1^5
+ =\boxed{\frac{125\sqrt5-1}{420}}.
+ \end{aligned}
+\]
+验算：以 $1$ 和 $\sqrt5$ 夹住根号因子，积分在 $1/3$ 与 $\sqrt5/3$ 之间，结果约为 $0.663$，符合估计。
+\newpage
+\MAns{14}{共振项} 齐次特征根为 $1,2$。令 $y=\ME^x v$，约去指数因子得 $v''-v'=x$。取 $v_p=-x^2/2-x$，有 $v_p''-v_p'=-1+x+1=x$，故
+\[
+ \boxed{y=C_1\ME^x+C_2\ME^{2x}-(x^2/2+x)\ME^x}.
+\]
+两个齐次解线性无关，且上述代回验证了特解。
+\MAns{15}{全微分与分部积分} 记 $r=\sqrt{x^2+y^2}$。曲线上 $x>0$，故下式处处可微：
+\[
+ F(x,y)=\tfrac12\{xr+y^2\ln(x+r)\}-\tfrac14y^2 .
+\]
+直接求偏导并用 $y^2=(r-x)(r+x)$ 化简可得 $F_x=r,\ F_y=y\ln(x+r)$。原积分就是
+\[
+ \begin{aligned}
+ I&=F(2\pi,0)-F(\pi,0)+\int_L xy^2\MD y\\
+ &=\tfrac32\pi^2+\left[\tfrac13xy^3\right]_{(\pi,0)}^{(2\pi,0)}
+ -\tfrac13\int_\pi^{2\pi}\sin^3x\MD x
+ =\boxed{\tfrac32\pi^2+\tfrac49}.
+ \end{aligned}
+\]
+验算：沿 $x$ 轴从终点补回起点构成正向闭路，旋度为 $y^2$。区域积分 $\int_\pi^{2\pi}\MD x\int_{\sin x}^0 y^2\MD y=4/9$，补线积分为 $-3\pi^2/2$。
+\MAns{16}{反正切展开} 比值极限为 $x^2$。两端 $x=\pm1$ 均按交错级数条件收敛，收敛域为 $[-1,1]$。在 $|x|<1$ 上逐项求导，
+\[
+ S'(x)=\sum_{n=1}^\infty(-1)^nx^{2n-2}=-\frac1{1+x^2}.
+\]
+由 $S(0)=0$ 和端点的阿贝尔定理，$\boxed{S(x)=-\arctan x\quad(-1\le x\le1)}$。
+取 $t=\sqrt3/2$，所求数项和为
+\[
+ \sum_{n=1}^\infty\frac{(-1)^n}{2n-1}t^{2n}
+ =t S(t)=\boxed{-\frac{\sqrt3}2\arctan\frac{\sqrt3}2}.
+\]
+\Hint{检查：$t$ 不是 $\tan(\pi/3)$。结果约为 $-0.618$，在前两部分和 $-0.75$ 和 $-0.5625$ 之间。}
+\end{document}

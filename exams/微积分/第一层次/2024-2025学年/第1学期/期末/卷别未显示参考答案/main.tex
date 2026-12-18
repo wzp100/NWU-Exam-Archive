@@ -1,0 +1,96 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2024–2025学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{1&2&3&4&5}{A&D&A&C&D\\\midrule 6&7&8&9&10\\\midrule $6$&$\dfrac{y}{y-x}\MD x$&$t/2$&$(-1/\sqrt3,1/\sqrt3)$&$14/3$}
+\Q{一、单项选择题}{}
+\MAns{1}{收敛数列必有界} 无界必发散，反之不成立。例如 $(-1)^n$ 有界而奇偶子列极限不同。
+\MAns{2}{定义域与可去间断} 分母为 $(x-1)(x-2)$。$x=0$ 时对数无定义，$x\ln|x|\to0$；$x=1$ 时由 $\ln x\sim x-1$ 得极限为 $-1$；$x=2$ 时分子不为零，极限发散。共三处，前两处可去。
+\MAns{3}{比值判别} 令 $u=\sqrt x\to0^+$，四项与 $u$ 的比值依次趋于 $1,-1,1/2,-1$。第三项有理化后比值为 $1/(\sqrt{1+u}+1)$。
+\MAns{4}{导数零点} $f'=4x^3-10x=2x(2x^2-5)$，得 $0,\pm\sqrt{5/2}$ 三个实根，分别位于原函数四个零点的相邻区间内。
+\MAns{5}{对数换元} 令 $u=\ln x$，$\MD u=\MD x/x$。四项依次化为从 $\ln2$ 到 $+\infty$ 的 $u,u^{-1/2},u^{-1},u^{-2}$ 的积分，仅最后一项收敛，值为 $1/\ln2$。
+\Q{二、填空题}{}
+\MAns{6}{标准极限} $\sin kx=kx+O(x^3)$，故极限为 $k/2=3$，解得 $k=6$。
+\MAns{7}{全微分} $2y\MD y-2x\MD y-2y\MD x=0$，所以 $\MD y=y\MD x/(y-x)$。在 $y=x$ 处原式给出 $x=\pm3$，相应曲线切线竖直，不能写为有限的 $y'$。
+\MAns{8}{参数消去} 当 $t\ne0$，$x'=2t/(1+t^2)$，$y'=t^2/(1+t^2)$，相除得 $t/2$。$t=0$ 时不能直接相除，因 $x\sim t^2,\ y\sim t^3/3$，两支在原点的右侧斜率均为 $0$。
+\MAns{9}{上凸的约定} 按附解的约定，上凸指曲线在切线下方。
+$f''(x)=2(3x^2-1)/(1+x^2)^3<0$ 当且仅当 $|x|<1/\sqrt3$，两端变号。
+\newpage
+\MAns{10}{弧长} $f'(x)=\sqrt x$，所以 $s=\int_0^3\sqrt{1+x}\MD x=\frac23(8-1)=14/3$。被积函数在 $[1,2]$ 内，故 $3<s<6$。
+\Q{三、计算题与证明}{}
+\MAns{11}{积分定义与变上限} (1) 被积函数在 $[0,1]$ 上连续，取等分区间的右端点，原极限为
+\[
+ \int_0^1\sqrt{1+x}\MD x=\frac23[(1+x)^{3/2}]_0^1
+ =\boxed{\frac23(2\sqrt2-1)}\in(1,\sqrt2).
+\]
+(2) 由 $t\sin t=t^2+O(t^4)$，分子为 $x^6/3+O(x^{10})$，故极限为 $\boxed{1/3}$。用洛必达法则核对，导数之比为 $2x^3\sin(x^2)/(6x^5)\to1/3$。
+\MAns{12}{导数符号与渐近线} $x\ne1$ 时，$y'=-2(x+1)/(x-1)^3$，判号如下。
+\MTable{cccc}{区间&$(-\infty,-1)$&$(-1,1)$&$(1,+\infty)$}{$y'$&$-$&$+$&$-$\\单调性&递减&递增&递减}
+因此 $(-1,-1/2)$ 是极小值点，无极大值点。又 $x\to1^\pm$ 时 $y\to+\infty$，$x\to\pm\infty$ 时 $y\to0$，故有垂直渐近线 $x=1$ 和水平渐近线 $y=0$。注意 $x=1$ 不在定义域内。
+\MAns{13}{去绝对值与奇偶性} (1) 令 $G=x^2\ln x-x^2/2$，有 $G'=2x\ln x$。在 $x=1$ 处分段，
+\[
+ I_1=G(1/\ME)+G(\ME)-2G(1)=\boxed{1+\frac{\ME^2}2-\frac{3}{2\ME^2}}.
+\]
+(2) 奇函数项积分为零。令 $x=\sin t$，则
+\[
+ I_2=2\int_0^{\pi/2}\sin^2 t\cos^2 t\MD t
+ =\frac14\int_0^{\pi/2}(1-\cos4t)\MD t=\boxed{\frac\pi8}.
+\]
+\MAns{14}{切线法线与旋转体} 切线斜率为 $2$，故法线为 $y=2-x/2$，与 $x$ 轴交于 $(4,0)$。抛物线与轴相切于 $(1,0)$，在 $(2,1)$ 处换上边界。因此
+\[
+ \begin{aligned}
+ S&=\int_1^2(x-1)^2\MD x+\int_2^4(2-x/2)\MD x=1/3+1=\boxed{4/3},\\
+ V&=\pi\left[\int_1^2(x-1)^4\MD x+\int_2^4(2-x/2)^2\MD x\right]
+ =\pi(1/5+2/3)=\boxed{13\pi/15}.
+ \end{aligned}
+\]
+水平切片核查，$0\le y\le1$ 时宽度为 $w(y)=(4-2y)-(1+\sqrt y)$，分别积分 $w(y)$ 和 $2\pi yw(y)$ 得相同结果。
+\MAns{15}{作差积分} 令 $g=x-x^2/2+x^3/3-\ln(1+x)$，则 $g(0)=0$，$g'=x^3/(1+x)$。故当 $x>0$ 时，$g(x)=\int_0^x t^3/(1+t)\MD t>0$，即证。
+\MAns{16}{零点定理与罗尔定理} 由端点异号和连续性，存在 $c\in(0,1)$ 使 $f(c)=0$。令 $F(x)=(\ME^x-1)f(x)$，则 $F$ 在 $[0,c]$ 连续、$(0,c)$ 可导，且 $F(0)=F(c)=0$。由罗尔定理，存在 $\xi\in(0,c)\subset(0,1)$ 使 $0=F'(\xi)=\ME^\xi f(\xi)+(\ME^\xi-1)f'(\xi)$。
+\end{document}

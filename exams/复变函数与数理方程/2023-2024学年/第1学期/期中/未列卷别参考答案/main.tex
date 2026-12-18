@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}复变函数与数理方程}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\Q{1}{柯西--黎曼条件}
+写 $z=x+\mathrm iy,\ f=u+\mathrm iv$。若 $f$ 在一点复可导，沿实轴和虚轴分别取差商，所得极限必须相同，故
+\[
+ f'=u_x+\mathrm iv_x=\frac{u_y+\mathrm iv_y}{\mathrm i}
+ =v_y-\mathrm iu_y,\qquad\boxed{u_x=v_y,\quad u_y=-v_x}.
+\]
+反之，若 $u,v$ 在该点实可微（例如邻域内一阶偏导连续），且满足上述两式，则
+\[
+ \Delta f=(u_x+\mathrm iv_x)\Delta x+(u_y+\mathrm iv_y)\Delta y+o(|\Delta z|)
+ =(u_x+\mathrm iv_x)\Delta z+o(|\Delta z|).
+\]
+除以 $\Delta z$ 取极限即得复导数。仅有一点处的偏导及等式，一般不足以推出复可导。
+\Q{2}{柯西积分定理}
+若 $f$ 在单连通域 $D$ 内解析，$\gamma$ 为 $D$ 内分段光滑的闭曲线，则 $\oint_\gamma f(z)\MD z=0$。
+\par \K{先证三角形。} 取闭三角形 $T\subset D$，沿正向边界的积分记为 $I(T)$。连三边中点分成四个小三角形，内边积分两两相消。选取积分模最大的一个，重复二分，得到套缩三角形 $T_k$，其周长、直径分别为 $L/2^k,d/2^k$，且 $|I(T)|\le4^k|I(T_k)|$。交点为 $z_0$。由可导性，
+\[
+ f(z)=f(z_0)+f'(z_0)(z-z_0)+r(z),\quad |r(z)|\le\varepsilon|z-z_0|
+\]
+在充分小的邻域成立。常数项与一次项有原函数，环积分均为零，故 $k$ 足够大时
+$|I(T)|\le 4^k\varepsilon(d/2^k)(L/2^k)=\varepsilon dL$。令 $\varepsilon\to0$ 即得。
+\par \K{推广到闭路。} 任一内含小圆盘上，从固定点沿线段到 $z$ 的积分由三角形结论给出原函数，因而盘内积分只依赖端点。在 $D$ 内把 $\gamma$ 连续收缩至一点。由紧性与一致连续性，把同伦参数方格细分到每小格的像都落在这样的一个圆盘内。用直线段连接相邻像顶点，各格的环积分为零，公共边相消；边界上的曲线段也可按端点改成线段。于是原闭路积分等于常值曲线积分，即零。
+\Q{3}{泰勒展开定理}
+若 $f$ 在 $|z-z_0|<R$ 解析，则对该圆盘内任意 $z$，
+\[
+ \boxed{f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n}.
+\]
+取 $|z-z_0|<r<R$。在 $|\zeta-z_0|=r$ 上，因 $|z-z_0|/r<1$，有一致收敛展开
+\[
+ \frac1{\zeta-z}=\sum_{n=0}^\infty\frac{(z-z_0)^n}{(\zeta-z_0)^{n+1}}.
+\]
+代入柯西积分公式并逐项积分，系数由高阶导数公式为 $f^{(n)}(z_0)/n!$。$r$ 可任意趋近 $R$，故结论在整个开圆盘内成立。
+\newpage
+\Q{4}{名词解释}
+\MAns{（1）}{原文“领域”} 若指“邻域”，通常为 $|z-z_0|<r$ 的开圆盘（或含此圆盘的集合），$r>0$。若指“区域”，则是非空、开且连通的点集。
+\MAns{（2）}{共轭调和函数} 若实调和函数 $u,v$ 在同一区域满足柯西--黎曼方程，即 $u+\mathrm iv$ 解析，则称 $v$ 为 $u$ 的共轭调和函数。它允许相差实常数。
+\MAns{（3）}{非孤立奇点} 奇点 $z_0$ 没有使函数处处解析的去心邻域，即任意小的去心邻域内仍有奇点。
+\MAns{（4）}{留数} 在孤立奇点 $z_0$ 的洛朗展开中，$(z-z_0)^{-1}$ 项的系数称为留数，也等于小正向圆周积分除以 $2\pi\mathrm i$。
+\Q{5}{指数的模}
+写 $z=x+\mathrm iy$，则 $\ME^{-\mathrm i-2z}=\ME^{-2x}\ME^{-\mathrm i(1+2y)}$，后一因子模长为 $1$，故答案为 $\boxed{\ME^{-2x}}$。
+\Q{6}{四次根}
+$-a^4=a^4\ME^{\mathrm i(\pi+2k\pi)}$，故 $\boxed{z_k=a\ME^{\mathrm i(\pi/4+k\pi/2)},\ k=0,1,2,3}$。四根辐角相差 $\pi/2$，互不相同，四次方均为 $-a^4$。
+\Q{7}{柯西积分公式与排印疑点}
+将分子记为 $P(\delta)$。因 $|1+\mathrm i|=\sqrt2<\sqrt3$，按正向圆周，内点处有 $f(z)=2\pi\mathrm iP(z)$。
+\par 若原式 $3\delta 2$ 是 $3\delta^2$ 的上标漏排，则
+\[
+ f'(1+\mathrm i)=2\pi\mathrm i[6(1+\mathrm i)+7]=\boxed{-12\pi+26\pi\mathrm i}.
+\]
+若按同高数字相乘，则 $P(\delta)=13\delta+1$，答案为 $\boxed{26\pi\mathrm i}$。反向积分时上述结果均取相反数。
+\Q{8}{几何级数}
+令 $w=z+1$，则 $1-z=2-w$。内圆取小量为公比，外圆先提取最高次项：
+\begin{align*}
+ \text{（1） }|z|<1:&\quad \frac1{1-z}=\sum_{n=0}^\infty z^n,
+ &\text{（2） }|z|>1:&\quad \frac1{1-z}=-\sum_{n=0}^\infty z^{-n-1},\\
+ \text{（3） }|w|<2:&\quad \frac1{2-w}=\sum_{n=0}^\infty\frac{w^n}{2^{n+1}},
+ &\text{（4） }|w|>2:&\quad \frac1{2-w}=-\sum_{n=0}^\infty\frac{2^n}{w^{n+1}} .
+\end{align*}
+四式公比分别为 $z,1/z,w/2,2/w$，均在所列域内模小于 $1$。乘回分母后均首尾抵消为 $1$。
+\newpage
+\Q{9}{孤立奇点的留数}
+\MAns{（1）}{一阶与二阶极点} 记 $F(z)=z/[(z-1)(z+1)^2]$。在 $1$ 处去掉一阶因式，在 $-1$ 处去掉二阶因式后求一次导数：
+\[
+ \operatorname{Res}_{z=1} F=\left.\frac z{(z+1)^2}\right|_{z=1}=\boxed{\tfrac14},
+ \qquad
+ \operatorname{Res}_{z=-1} F=\left.\left(\frac z{z-1}\right)'\right|_{z=-1}
+ =\boxed{-\tfrac14}.
+\]
+检验：$F(z)=O(z^{-2})$，大圆积分趋于零，两留数之和也为零。
+\MAns{（2）}{分母单零点} $\sin(n\pi)=0,\ \cos(n\pi)=(-1)^n\ne0$，所以
+\[
+ \operatorname{Res}_{z=n\pi}\frac1{\sin z}=\frac1{\cos(n\pi)}=\boxed{(-1)^n}.
+\]
+依 $n=0,\pm1,\pm2$ 分组为 $1,-1,1$，与 $\sin(n\pi+w)=(-1)^n\sin w$ 一致。
+\Q{10}{圆周积分与实积分}
+\MAns{（1）}{双极点} 单位圆内仅有 $z=0$ 一个极点。因
+\[
+ \frac1{z\sin z}=\frac1{z^2}\left(1+\frac{z^2}{6}+O(z^4)\right),
+\]
+不含 $z^{-1}$ 项，留数为零，故所求积分 $\boxed{0}$。亦可直接由被积函数为偶函数、上下半圆反点配对相消核验。
+\MAns{（2）}{周期与换元} 按所列区间理解为普通实积分。按每段 $\pi/2$ 划分，四段积分相等，取 $t=\tan\theta$，
+\[
+ I=4\int_0^{\pi/2}\frac{\MD\theta}{1+\cos^2\theta}
+ =4\int_0^\infty\frac{\MD t}{t^2+2}
+ =2\sqrt2\left[\arctan\frac t{\sqrt2}\right]_0^\infty
+ =\boxed{\sqrt2\pi}.
+\]
+被积函数介于 $1/2$ 和 $1$，结果确在 $\pi$ 与 $2\pi$ 之间。
+\MAns{（3）}{留数与偶对称} 按 $[0,+\infty)$ 上的反常积分理解。令 $F(z)=z^2/[(z^2+1)(z^2+4)]$，沿上半圆闭合。因 $F=O(z^{-2})$，大圆弧贡献趋于零。两上半平面极点的留数为
+\[
+ \operatorname{Res}_{z=\mathrm i} F=-\frac1{6\mathrm i},\qquad
+ \operatorname{Res}_{z=2\mathrm i} F=\frac1{3\mathrm i}.
+\]
+由偶性，所求为全实轴积分的一半，即 $\boxed{\pi/6}$。另用部分分式复算，
+\[
+ \frac13\int_0^\infty\left(\frac4{x^2+4}-\frac1{x^2+1}\right)\MD x
+ =\frac13\left(\pi-\frac\pi2\right)=\frac\pi6 .
+\]
+\end{document}

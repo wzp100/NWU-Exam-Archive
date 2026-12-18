@@ -1,0 +1,170 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}高频电子线路实验}
+\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、简答题}{制作、测量与调谐}
+\keypt{单层空心电感}以绝缘圆柱为骨架，按线圈平均直径 $D$、绕组轴向长度 $\ell$、匝数 $N$ 估算。漆包线绕成单层，均匀排布，预留引线，去除两端漆层后固定并用电感表复核。按随卷给出的近似式，
+\[
+ L(\mu\mathrm H)\simeq\frac{0.01\,D N^2}{\ell/D+0.44},\qquad
+ N\simeq\sqrt{\frac{L(\mu\mathrm H)(\ell/D+0.44)}{0.01D}} .
+\]
+$D$ 和 $\ell$ 都以 cm 代入。近似式忽略引线及寄生参数，拉开绕组通常会减小电感量，压紧通常会增大。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[ink](-1.3,0)--(0,0);
+\foreach \n in {0,...,11}\draw[tealnote,semithick](.38*\n,0)ellipse(.26 and .95);
+\draw[ink](4.18,0)--(5.47,0);
+\draw[<->](0,-1.35)--node[below]{$\ell$}(4.18,-1.35);
+\draw[<->](-.79,-.95)--node[left]{$D$}(-.79,.95);
+\node at(2.1,1.31){单层绕组，$N$ 匝};
+\end{tikzpicture}
+\end{center}
+举例：取 $D=\ell=1$ cm，$N=26$，得 $L\simeq 0.01\times26^2/1.44=4.69\,\mu\mathrm H$。前式中的单位不能直接混用 mm 和 cm。
+\keypt{变容管与极性}符号为 \begin{tikzpicture}[baseline=-.5ex,scale=.85,semithick]
+\draw(-1,0)node[left]{阳极}--(-.35,0)(-.35,-.36)--(.15,0)--(-.35,.36)--cycle
+(.15,-.38)--(.15,.38)(.29,-.38)--(.29,.38)(.29,0)--(.91,0)node[right]{阴极};
+\end{tikzpicture}。断电后隔离器件，数字万用表置二极管档，交换表笔各测一次。通常硅管正向显示有限压降，反向显示超量程；正向读数时红表笔所接者为阳极，黑表笔所接者为阴极。
+\par 作为可变电容使用时使 PN 结反偏。反偏升高使耗尽区变宽，结电容减小。在谐振网络中 $f_0=1/(2\pi\sqrt{LC_{\rm eq}})$，故可通过电压调谐选频回路、振荡器或实现调频。
+\Hint{电感近似式采用随卷手写答案的口径。变容二极管在电调谐电路中反向偏置，数字表正向档只用于判别极性。}
+\Q{二、1　读数说明}{载频与调制度的分支}
+对载波峰峰值 $U_{\rm pp}$、调制度 $m$ 的单音 AM，正包络的峰谷为 $U_{\rm pp}(1\pm m)/2$，两个单边谱线峰值均为 $mU_{\rm pp}/4$，位置为 $f_c\pm f_m$。故载频末位即使改读，包络及谱线相对高度不变，只需平移频率坐标并重算载波周期。
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+载频读法 & 下边频 / kHz & 上边频 / kHz & 载波周期 / $\mu$s\\\midrule
+450 kHz &449.2&450.8&2.222\\
+455 kHz &454.2&455.8&2.198\\
+456 kHz &455.2&456.8&2.193\\\bottomrule
+\end{tabular}
+\end{center}
+若调制度实为 $90\%$，则正包络峰谷为 $4.75$ V、$0.25$ V，边频峰值为 $1.125$ V。下页按 $80\%$ 计算。
+\newpage
+\Q{二、1　操作和图形}{暂按载频 456 kHz、调制度 80\%}
+\Hint{按理想波形及电路模型给出预期结果。未提供实验原始读数，图线为理论示意，测量栏供实际操作时填写。}
+\keypt{（1）时域读数}选正弦载波、内调幅，载波 $456$ kHz、$5$ V 峰峰值，调制波为 $800$ Hz 正弦波，深度 80\%。确认发生器负载设定和实际端接相符。按负载上的电压，取峰值归一化的调制波 $q(t)$，令 $t=0$ 对应正峰，
+\[
+ u(t)=2.5[1+0.8q(t)]\cos(2\pi\cdot456000t)\ \mathrm V,\qquad T_m=1.25\ \mathrm{ms}.
+\]
+示波器补偿探头后，以调制同步信号触发。显示两三个包络周期，缩短时基核对 $T_c=2.193\,\mu\mathrm s$。包络上边界的最大、最小值分别为 $2.5(1\pm0.8)$，即 $4.5$ V、$0.5$ V。对应的局部峰峰值为 $9$ V、$1$ V。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=5.6cm,y=.395cm]
+\draw[axis](-.07,0)--(2.16,0)node[right]{$t/\mathrm{ms}$};\draw[axis](0,-5.4)--(0,5.83)node[above]{$u/\mathrm V$};
+\draw[tealnote!68!black,thin,domain=0:2,samples=561]plot(\x,{2.5*(1+0.8*cos(360*\x))*cos(5400*\x)});
+\foreach \v in {-1,1}\draw[ink,dashed,domain=0:2,samples=145]plot(\x,{\v*2.5*(1+0.8*cos(360*\x))});
+\foreach \xx/\lbl in {0.5/0.625,1/1.25,1.5/1.875,2/2.5}\node[below]at(\xx,-5.05){$\lbl$};
+\foreach \yy in {-4.5,0,4.5}\node[left]at(0,\yy){$\yy$};
+\draw[ink,<-](.5,0.5)--(.5,3.52)node[above]{$0.5$};
+\end{tikzpicture}
+\par{\small 虚线为包络，实线仅示载波形态，载波周期数已压缩。}
+\end{center}
+反算调制度 $(9-1)/(9+1)=0.8$。每个调制周期对应 $570$ 个载波周期。
+\keypt{（2）频域读数}用合适的衰减和匹配接入频谱分析仪，中心频率置 456 kHz，分辨率带宽取明显小于 800 Hz。标记载波和边线，补偿外接衰减后按单边峰值作图。
+单音调制有 $q(t)=\cos(2\pi\cdot800t)$，积化和差得 $455.2$ 和 $456.8$ kHz 两条边线，单边峰值 $2.5\times0.8/2=1$ V，均为 $20\lg(0.8/2)=-7.96$ dBc。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.92cm]
+\draw[axis](-6.2,0)--(6.17,0)node[right]{$f/\mathrm{kHz}$};
+\draw[axis](-5.98,-.19)--(-5.98,2.9)node[above]{$U_{\rm p}/\mathrm V$};
+\foreach \xx/\lbl/\val in {-3.2/455.2/1,0/456/2.5,3.2/456.8/1}{
+\draw[sig](\xx,0)node[below]{\scriptsize $\lbl$}--(\xx,\val)node[above]{\scriptsize $\val$};\fill[tealnote](\xx,\val)circle(1pt);}
+\end{tikzpicture}
+\end{center}
+载波峰值仍为 2.5 V。量得边载比应为调制度的一半，双边带宽为 1.6 kHz。
+\newpage
+\Q{二、2}{单管双调谐放大器}
+按随卷手绘图，集电极接 $L_1$ 抽头，输出取自 $L_2$ 抽头。两谐振支路的下端通过 $C_k$ 耦合，上端同接 $V_{CC}$，$C_c$ 隔直输出。
+\begin{center}
+\begin{tikzpicture}[font=\small,semithick,x=1.13cm,y=1.04cm]
+\draw(0,0)--(5.2,0) (2,0)--(2,.61) (1.85,.61)rectangle(2.15,1.38)
+(2,1.38)--(2,3.43)(1.85,3.43)rectangle(2.15,4.17)(2,4.17)--(2,5.4)--(10.27,5.4)node[right]{$V_{CC}$};
+\draw(0,2.45)node[left]{$u_i$}--(.86,2.45)(.86,2.16)--(.86,2.74)(1.03,2.16)--(1.03,2.74)(1.03,2.45)--(3.16,2.45);
+\draw[line width=1.55pt](3.16,1.91)--(3.16,2.99);
+\draw(3.16,2.68)--(4.04,3.24);
+\draw[->](3.16,2.24)--(4.04,1.68);\draw(4.04,1.68)--(4.04,1.3)
+(3.88,.46)rectangle(4.2,1.3) (4.04,.46)--(4.04,0)
+(4.04,1.49)--(5.2,1.49)--(5.2,.94)(4.91,.94)--(5.49,.94)
+(4.91,.77)--(5.49,.77)(5.2,.77)--(5.2,0);
+\draw(3,0)--(3,-.23)(2.69,-.23)--(3.31,-.23)(2.78,-.35)--(3.22,-.35)(2.87,-.47)--(3.13,-.47);
+\node[left]at(1.83,3.8){$R_{b1}$};\node[left]at(1.83,1){$R_{b2}$};\node[above]at(.94,2.76){$C_b$};
+\node[left]at(3.8,.86){$R_e$};\node[right]at(5.54,.86){$C_e$};\node at(4.13,2.43){NPN};
+\foreach \x/\y in {2/2.45,4.04/1.49,2/5.4,4.04/0,3/0}\node[dot]at(\x,\y){};
+\draw(4.04,3.24)--(4.04,4.44)--(4.72,4.44)
+(4.72,5.4)--(4.72,5.16) arc(90:-90:.18)arc(90:-90:.18)arc(90:-90:.18)arc(90:-90:.18)--(4.72,3.39)--(6.03,3.39)--(6.03,4.38)
+(5.75,4.38)--(6.31,4.38)(5.75,4.56)--(6.31,4.56)(6.03,4.56)--(6.03,5.4)
+(5.03,3.39)--(5.03,2.09)--(6.78,2.09)(6.78,1.82)--(6.78,2.36)(6.96,1.82)--(6.96,2.36)
+(6.96,2.09)--(8.17,2.09)--(8.17,3.39)
+(7.45,5.4)--(7.45,4.56)(7.17,4.56)--(7.73,4.56)(7.17,4.38)--(7.73,4.38)
+(7.45,4.38)--(7.45,3.39)--(8.84,3.39)--(8.84,3.72)
+arc(-90:90:.18)arc(-90:90:.18)arc(-90:90:.18)arc(-90:90:.18)--(8.84,5.4)
+(9.02,4.26)--(9.94,4.26)(9.94,4)--(9.94,4.52)(10.12,4)--(10.12,4.52)
+(10.12,4.26)--(10.69,4.26)node[right]{$u_o$};
+\foreach \x/\y in {4.72/5.4,6.03/5.4,7.45/5.4,8.84/5.4,5.03/3.39,8.17/3.39,4.72/4.44,9.02/4.26}\node[dot]at(\x,\y){};
+\node at(4.08,4.9){$L_1$};\node at(5.48,4.77){$C_1$};\node at(6.87,1.46){$C_k$};\node at(7.97,4.76){$C_2$};
+\node at(8.43,4.73){$L_2$};\node at(10.02,4.86){$C_c$};
+\end{tikzpicture}
+\end{center}
+\keypt{测试流程}对放大器加小信号正弦激励，监测实际输入幅度，保持工作点不变，按从低到高的顺序扫过谐振区。若用跟踪源，先将连接线直通归一化，然后再串入被测电路。加入必要的隔直和衰减，避免输出削顶或仪器过载。在峰值、两侧半功率点和衰减到峰值 $0.1$ 的频点分别做标记。
+\[
+ A(f)=\frac{U_o}{U_i},\quad B_{0.7}=f_H-f_L,\quad K_{0.1}=\frac{B_{0.1}}{B_{0.7}}.
+\]
+半功率点取相对电压 $1/\sqrt2$（约 $-3$ dB），$0.1$ 幅度点对应 $-20$ dB。
+\keypt{调谐与耦合}先分别调两回路到相同中心频率，再改变耦合并保持输入与偏置不变，依次记录两峰、中心、两侧半功率点。弱耦合时以单峰为主，临界耦合附近顶部较平，过耦合出现双峰。若中间低于半功率点，须分别注明两个通带。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.58cm,y=2.5cm]
+\draw[axis](-3.13,0)--(3.45,0)node[right]{归一化失谐 $x$};
+\draw[axis](-3,0)--(-3,1.27)node[right]{$A/A_{\max}$};
+\draw[dotted](-3,.707)node[left]{$0.707$}--(3,.707);
+\draw[sig,domain=-2.97:2.97,samples=131]plot(\x,{1/sqrt(1+abs(\x)^4)});
+\draw[ink,dashed,domain=-2.97:2.97,samples=131]plot(\x,{1/sqrt(1+abs(\x)^2)});
+\foreach \k in {-1,0,1}\draw[dotted](\k,0)node[below]{$\k$}--(\k,{1/sqrt(1+abs(\k)^2)});
+\draw[ink,dashed](1.27,1.19)--(1.79,1.19)node[right]{单调谐};
+\draw[sig](1.27,.98)--(1.79,.98)node[right]{双调谐};
+\end{tikzpicture}
+\end{center}
+示意曲线按相同半功率带宽归一，单调谐取 $1/\sqrt{1+x^2}$，临界耦合双调谐取 $1/\sqrt{1+x^4}$。在 $|x|=1$ 两者同为 $1/\sqrt2$，可核对标线。
+\Hint{理想归一化曲线中，单调谐和临界耦合双调谐的矩形系数分别为 $\sqrt{99}$ 和 $99^{1/4}$，后者过渡更陡。实际带宽、峰值及矩形系数要按测量数据计算。}
+\end{document}

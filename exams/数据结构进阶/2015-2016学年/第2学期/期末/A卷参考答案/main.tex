@@ -1,0 +1,229 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数据结构进阶}
+\fancyhead[R]{\footnotesize 2015–2016学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+
+\tikzset{
+  ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  leaf/.style={rectangle,rounded corners=1pt,draw=ink,fill=tealnote!5,inner sep=1pt,minimum size=6.4mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt},
+  arc/.style={-{Stealth[length=2.1mm]},line width=.58pt},
+  thread/.style={-{Stealth[length=1.8mm]},dashed,color=tealnote},
+  edgeval/.style={font=\scriptsize,fill=white,inner sep=1pt}
+}
+\newcommand{\widegap}{\underline{\hspace{52mm}}}
+\newcommand{\ttt}[1]{\texttt{\detokenize{#1}}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、简答题}{每题 5 分}
+\K{1．空指针}\quad $n$ 个结点有 $2n$ 个孩子指针域。非空二叉树除根外每个结点恰有一条入边，共用掉 $n-1$ 个域，故剩 $2n-(n-1)=$\Ans{$n+1$} 个空链域。单结点时两个都为空。
+
+\K{2．访问标记}\quad 初始均为假，首次发现顶点时置真。递归前或入队前检查，防止因回路反复遍历，也能据未标记顶点找到其他连通分量。
+
+\K{3．折半查找}\quad 关键字按同一比较准则有序，可按下标在常数时间取到中间记录。通常要求顺序存储。前者保证每步可排除半区，后者保证总时间为 $O(\log n)$。
+
+\K{4．选小的十项}\quad 可维护容量 10 的大根堆，初始装前 10 项，余项中凡小于根者替换堆顶并向下调整。处理任意前缀后，堆始终保存该前缀最小的 10 项，根是当前取舍门槛。时间 $O(n\log 10)$，空间 $O(10)$，不需要全排序。若允许原地修改，也可线性建小根堆再取 10 次堆顶。只给题面无法判定具体实现的绝对耗时。
+
+\Q{二、单项选择题}{每题 1 分，星号见说明}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&A&C&A&B&C&B&D&A&D&A*\\\bottomrule
+\end{tabular}
+\end{center}
+\K{1．端点操作}\quad 栈在同一端进出，队列从队尾入、队头出，二者均限制操作位置。
+
+\K{2．地址步长}\quad 对角方向走两步共增加 $676-644=32$，故一步增加 16，再走一步为 $676+16=692$。按行存储列数为 15。
+
+\K{3．最坏界}\quad 常用堆排序先线性建堆，再逐次调整堆顶，最坏也有 $O(n\log n)$ 界。快速排序和冒泡排序可达平方级，希尔排序还依赖增量序列。
+
+\K{4．最少结点}\quad 前 $k-1$ 层全满，第 $k$ 层只有一个，$(2^{k-1}-1)+1=2^{k-1}$。
+
+\K{5．边数守恒}\quad $N_1+2N_2=N_0+N_1+N_2-1$，移项得 $N_0=N_2+1$。
+
+\K{6．除留余数}\quad 97 是不超过 100 的最大素数。其余候选可被 3 或 7 整除。
+
+\K{7．先接后继}\quad 先保存 $p$ 原来的后继到 $s$，再令 $p$ 指向 $s$，可避免丢失后半链。
+
+\K{8．孩子兄弟}\quad 根的左子树表示第一棵树除根外的全部结点，其余各树由右链连接。
+
+\K{9．相邻交换}\quad 每一趟把一个极值通过相邻逆序交换移向端点，符合冒泡排序。
+
+\K{10．连通条件}\quad 若问六个顶点的连通图最少有几条边，生成树有 5 条。若按字面要求“无论怎样连边都保证连通”，则五点完全图加一孤点仍可有 10 条边，须至少 11 条，选项中无对应项。
+
+\newpage
+\Q{三、填空题}{每空 2 分}
+\K{1．翻倍循环}\quad \Ans{$\Theta(\log n)$}。第 $t$ 次后 $i=2^t$，$n\ge1$ 时首次大于 $n$ 需 $\lfloor\log_2 n\rfloor+1$ 次，按数学整数处理。
+
+\K{2．线索标志}\quad \Ans{\ttt{p->LTag==1 && p->RTag==1}}。约定 1 表示线索，0 表示孩子。$p$ 非空，左右都没有真实孩子才是叶结点。
+
+\K{3．握手定理}\quad 填 \Ans{$d/2$}，一条无向边对度数和贡献 2，自环也计两次。
+
+\K{4．对向栈}\quad \Ans{\ttt{top1+1==top2}}。可用槽数为 $\text{top2}-\text{top1}-1$，降到零即满。
+
+\K{5．广义表}\quad \Ans{9、3、3}。根 A 的孩子为 C、D、H，下一层是 E、F、G、I、J，共 $1+3+5$ 个结点。A、D 各有三个孩子，达到最大度。
+
+\K{6．拓扑排序}\quad \Ans{$1,4,2,3$}。每次删除入度为零的顶点。因含链 $1\to4\to2\to3$，其余弧均同向，顺序唯一。
+
+\K{7．稳定性}\quad \Ans{归并}。合并时相等元素先取左子表，归纳可知相对次序保留。
+
+\K{8．建堆}\quad \Ans{$\lfloor n/2\rfloor$}。下标从 1 开始，有左孩子当且仅当 $2i\le n$，因此从最后一个非叶结点向前逐个下筛。
+
+\Q{四、构造题}{1．孩子兄弟表示与遍历　8 分}
+按边给出的顺序从左到右，左指针指向第一个孩子，右指针指向下一个兄弟。下表的横线表示空指针，右图为相应二叉树。
+\begin{center}
+\begin{minipage}{.40\linewidth}\centering
+\begin{tabular}{ccc}\toprule
+结点&左&右\\\midrule
+A&B&--\\B&E&C\\C&F&D\\D&--&--\\E&--&--\\F&--&G\\G&--&--\\\bottomrule
+\end{tabular}
+\end{minipage}
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\node[ds] (nA) at (2,0) {A};
+\node[ds] (nB) at (1,-1) {B};
+\node[ds] (nC) at (2,-2) {C};
+\node[ds] (nD) at (3,-3) {D};
+\node[ds] (nE) at (0,-2) {E};
+\node[ds] (nF) at (1,-3) {F};
+\node[ds] (nG) at (2,-4) {G};
+\draw (nA) -- (nB);
+\draw (nB) -- (nE);
+\draw (nB) -- (nC);
+\draw (nC) -- (nF);
+\draw (nC) -- (nD);
+\draw (nF) -- (nG);
+
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+原树先序为 \Ans{A B E C F G D}，后序为 \Ans{E B F G C D A}。核对时分别等于右图二叉树的先序和中序。若“该树”指转换后的二叉树，其后序则为 E G F D C B A。
+
+\newpage
+\Q{四、构造题（续）}{}
+\K{2．线性探查　8 分}\quad 初址依次为 $1,1,5,0,1$。冲突后每次向后试一格，末端回绕。探查路径依次为 $1$、$1\to2$、$5$、$0$、$1\to2\to3$。
+\begin{center}
+\begin{tabular}{|*{7}{c|}}\hline
+\makebox[9mm]{0}&\makebox[9mm]{1}&\makebox[9mm]{2}&\makebox[9mm]{3}&\makebox[9mm]{4}&\makebox[9mm]{5}&\makebox[9mm]{6}\\\hline
+\rule{0pt}{5mm}63&36&15&22&--&40&--\\\hline
+\end{tabular}
+\end{center}
+用相同规则从初址查回各关键字，比较次数为 $1,2,1,1,3$，等概率下
+\[
+ \mathrm{ASL}_{\rm succ}=\frac{1+2+1+1+3}{5}=\boxed{1.6}.
+\]
+
+\K{3．快速排序　8 分}\quad 每次选区间首项为枢轴，先从右端找小于枢轴者补左空位，再从左端找大于枢轴者补右空位，相遇时写回枢轴。先递归左段，再递归右段。按每完成一次非平凡划分记一趟，方框为本趟归位项。
+\begin{center}
+\begin{tabular}{ccc|*{10}{c}}\toprule
+趟&区间&枢轴&1&2&3&4&5&6&7&8&9&10\\\midrule
+1&$[1,10]$&10&8&9&4&3&6&1&\fbox{10}&12&18&18\\
+2&$[1,6]$&8&1&6&4&3&\fbox{8}&9&10&12&18&18\\
+3&$[1,4]$&1&\fbox{1}&6&4&3&8&9&10&12&18&18\\
+4&$[2,4]$&6&1&3&4&\fbox{6}&8&9&10&12&18&18\\
+5&$[2,3]$&3&1&\fbox{3}&4&6&8&9&10&12&18&18\\
+6&$[8,10]$&12&1&3&4&6&8&9&10&\fbox{12}&18&18\\
+7&$[9,10]$&18&1&3&4&6&8&9&10&12&\fbox{18}&18\\\bottomrule
+\end{tabular}
+\end{center}
+首趟用 8、18、9、12、1 依次填空，10 在位置 7 归位。检验每次划分后枢轴左侧均不大于它、右侧均不小于它。若教材按递归层数记趟，依次合并第 1 行、第 2 与 6 行、第 3 与 7 行、第 4 行、第 5 行的操作。
+
+\K{4．二叉排序树　6 分}
+\begin{center}
+\begin{minipage}{.45\linewidth}\centering
+\begin{tikzpicture}[x=1.18cm,y=1.18cm]
+\node[ds] (n45) at (2.1,0) {45};
+\node[ds] (n40) at (1,-1) {40};
+\node[ds] (n22) at (0,-2) {22};
+\node[ds] (n80) at (3.2,-1) {80};
+\node[ds] (n48) at (2.25,-2) {48};
+\node[ds] (n78) at (3.2,-3) {78};
+\draw (n45) -- (n40);
+\draw (n45) -- (n80);
+\draw (n40) -- (n22);
+\draw (n80) -- (n48);
+\draw (n48) -- (n78);
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.50\linewidth}
+先置根 45。80 接其右，48 接 80 左，40 接 45 左，22 接 40 左，78 接 48 右。按插入顺序成功比较次数为 $1,2,3,2,3,4$。
+\[
+ \mathrm{ASL}=\frac{15}{6}=\boxed{2.5}.
+\]
+中序为 $22,40,45,48,78,80$，严格递增。
+\end{minipage}
+\end{center}
+\newpage
+\Q{五、算法设计题}{每小题 10 分，C++17}
+\K{1．递增单链表}\quad 传入第一个数据结点。如果外层有哨兵头结点，应传入头结点的后继。以严格递增为准，逐对比较相邻项，发现逆序或相等立即返回假。
+\begin{Code}
+struct Link { int data; const Link *next; };
+bool increasing(const Link *first) {
+    for (auto p = first; p && p->next; p = p->next)
+        if (p->data >= p->next->data) return false;
+    return true;
+}
+\end{Code}
+循环到达 $p$ 时，已检查的前缀严格递增。若 $p$ 的值小于下一项，则该性质继续成立。遍历结束后每一对相邻元素都通过，由传递性得整表严格递增。空表、单元素表直接返回真。最坏时间 $O(n)$，额外空间 $O(1)$。
+\Hint{若课程把“递增”作非递减理解，将失败条件改为 \ttt{p->data > p->next->data}。例如 $1,2,2$ 在两种口径下分别是假和真。}
+
+\K{2．层次遍历}\quad 用先进先出队列保存已发现但尚未访问的结点。访问队首后，按左、右顺序追加非空孩子。用参数 visit 表示题目未限定的访问动作。
+\begin{Code}
+#include <queue>
+struct Node { const Node *LChild; int data; const Node *RChild; };
+template<class Visit>
+void level(const Node *root, Visit visit) {
+    if (!root) return;
+    std::queue<const Node*> q;
+    q.push(root);
+    while (!q.empty()) {
+        auto p = q.front();
+        q.pop();
+        visit(p->data);
+        if (p->LChild) q.push(p->LChild);
+        if (p->RChild) q.push(p->RChild);
+    }
+}
+\end{Code}
+队列按层号非递减排列，同层按父结点次序从左到右排列。根入队时成立，每次出队并追加孩子保持该性质。每个非根结点只有一个父结点，故只入队一次，空树无输出。若 visit 为常数时间，共耗时 $O(n)$，队列空间为 $O(w)$，$w$ 为最大层宽。
+
+\K{检验}\quad 对第四题第 4 小题的树，层序应为 $45,40,80,22,48,78$。按完全二叉树的层序编号测试，输出应依次为 $1,2,\ldots,n$。
+\end{document}

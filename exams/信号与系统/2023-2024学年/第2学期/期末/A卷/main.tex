@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}信号与系统}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+{\footnotesize\color{archivegreen}闭卷　手写印数疑为 225　满分 100 分\par}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\sname
+{\small\heiti 答题说明：所有试题答案需在答题纸上作答，否则无效。试卷满分 100 分。试卷及答题纸上均需正确填写姓名、学号和班级专业等个人信息。}
+\Q{一、填空题}{20 分，每空 1 分，共 20 空}
+\begin{enumerate}[itemsep=6pt]
+\item 信号的三个属性分别为\gap，\gap，\gap。
+\item 零状态响应是指\gap，零输入响应是指\gap，自由响应是指\gap，强迫响应是指\gap。
+\item 信号 $f(t)=\cos(2\pi t)+\cos(3\pi t)+\cos(5\pi t)$ 的基波角频率 $\omega=$\gap，三次谐波分量为\gap。
+\item $\displaystyle\int_{-\infty}^{\infty}\delta(t-2)\sin(t)\ddt t=$\gap，$\delta(t-2)\sin(t)=$\gap[35mm]。
+\item 理想低通滤波器系统的幅度特性为\gap，相位特性为\gap。
+\item 某连续系统微分方程为 $y''(t)+5y'(t)+6y(t)=f'(t)+f(t)$，则该系统的系统函数为\\\gap[36mm]，极点为\gap[15mm] 和\gap[15mm]，零点为\gap[15mm]。
+\item 全通系统的零极点分布满足\gap[47mm]，\\最小相移系统的零极点分布满足\gap[35mm]。
+\item 已知系统函数 $H(s)$ 的极点为 $s_{1,2}=-2\pm 3\iu$，则该系统 $h(t)$ 的时域特性具备\gap[30mm] 特点。
+\end{enumerate}
+\Q{二、单项选择题}{12 分，每题 2 分，共 6 题}
+\begin{enumerate}[itemsep=4pt]
+\item 某带限信号 $f(t)$ 的最高频率为 50 Hz，则对信号 $f(t)f(t)$ 进行时域采样的奈奎斯特频率为\pick。
+\four{100 Hz}{200 Hz}{400 Hz}{800 Hz}
+\item 已知信号 $f(t)$ 的傅里叶变换 $F(\iu\omega)=\delta(\omega-\omega_0)$，则 $f(t)$ 为\pick。
+\four{$\frac{1}{2\pi}\eu^{\iu\omega_0t}$}{$\frac{1}{2\pi}\eu^{-\iu\omega_0t}$}{$\eu^{\iu\omega_0t}$}{$\eu^{-\iu\omega_0t}$}
+\item 已知系统的频率响应 $H(\iu\omega)=\frac1{\iu\omega+2}$，若输入 $f(t)$ 经过系统的输出为 $Y(\iu\omega)=\frac1{(\iu\omega+2)(\iu\omega+3)}$，则该输入 $f(t)$ 为\pick。
+\four{$-\eu^{-3t}u(t)$}{$\eu^{3t}u(t)$}{$-\eu^{3t}u(t)$}{$\eu^{-3t}u(t)$}
+\item $f(t)=\eu^{2t}u(t)$ 的拉普拉斯变换及收敛域为\pick。
+\two{$\frac1{s+2},\ \Re s>-2$}{$\frac1{s+2},\ \Re s<-2$}{$\frac1{s-2},\ \Re s>2$}{$\frac1{s-2},\ \Re s<2$}
+\item 单边拉普拉斯变换 $F(s)=1+s$ 的原函数 $f(t)=$\pick。
+\four{$\eu^{-t}u(t)$}{$(1+\eu^{-t})u(t)$}{$\delta(t)+\delta(t-1)$}{$\delta(t)+\delta'(t)$}
+\item 如某因果线性时不变系统的系统函数为 $H(s)$，其所有极点的实部都小于零，则\pick。
+\two{系统为非稳定系统}{$|h(t)|<\infty$}{系统为稳定系统}{$\int_{-\infty}^{\infty}|h(t)|\ddt t>\infty$}
+\end{enumerate}
+\Q{三、计算题}{24 分，每题 8 分，共 3 题}
+\begin{enumerate}
+\item 已知信号 $f(t)$ 如图 3-1 所示，试画出以下运算的图形：（1）$f(2-2t)$；（2）$f'(t)$。
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=1.25cm,font=\small]
+\draw[axis](-1.7,0)--(2,0)node[right]{$t$};\draw[axis](0,-.36)--(0,1.65)node[right]{$f(t)$};
+\draw[sig](-1.53,0)--(-1,0)node[below]{$-1$}--(-1,1)--(0,1)node[above right]{$1$}--(1,0)node[below]{$1$}--(1.65,0);
+\end{tikzpicture}\\图 3-1
+\end{center}
+\item 已知信号 $f(t)=\begin{cases}1+\cos t,&|t|\le\pi,\\0,&|t|>\pi,\end{cases}$ 求该信号的傅里叶变换 $F(\iu\omega)$。
+\Space{13mm}
+\item 已知某连续系统的信号流图如图 3-2 所示，求该系统的系统函数 $H(s)$。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.95cm,y=1cm]
+\foreach \idx in {0,...,5} \node[dot](u\idx)at(\idx,0){};
+\node[left]at(u0){$F(s)$};\node[right]at(u5){$Y(s)$};
+\draw[sflow](u0)--node[above]{$1$}(u1);
+\draw[sflow](u1)--node[above]{$s^{-1}$}(u2);
+\draw[sflow](u2)--node[above]{$s^{-1}$}(u3);
+\draw[sflow](u3)--node[above]{$s^{-1}$}(u4);
+\draw[sflow](u4)--node[above]{$-1$}(u5);
+\draw[sflow](u2)..controls +(-0.47,-0.9) and +(0.47,-0.9)..node[pos=0.52,below]{$-4$}(u1);
+\draw[sflow](u3)..controls +(-0.47,-1.8) and +(0.47,-1.8)..node[pos=0.52,below]{$-5$}(u1);
+\draw[sflow](u4)..controls +(-0.47,-2.7) and +(0.47,-2.7)..node[pos=0.52,below]{$-6$}(u1);
+\draw[sflow](u2)..controls +(0.47,1.45) and +(-0.47,1.45)..node[pos=0.52,above]{$2$}(u5);
+\end{tikzpicture}\\图 3-2
+\end{center}
+\end{enumerate}
+\newpage
+\Q{四、综合题}{44 分，共 4 题}
+\begin{enumerate}
+\item [1.]（10 分）已知某带限信号 $f(t)$ 的最高频率为 10 kHz，对其进行时域采样，要使采样信号通过一个理想低通滤波器后能完全恢复，则（1）求其奈奎斯特采样间隔 $T_s$；（2）若 $T_s=0.01\,\mathrm{ms}$，则理想低通滤波器的截止频率 $f_c$ 应满足什么条件？
+\Space{10mm}
+\item [2.]（10 分）求 $f(t)=\frac{\sin(2\pi t)}{2\pi t}$ 的信号通过图 4-1(a) 所示系统后的输出 $y(t)$。其中系统中的理想带通滤波器的幅度特性如图 4-1(b) 所示，其相位特性 $\varphi(\iu\omega)=0$。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[sum](x)at(0,0){$\times$};\node[box](g)at(2.6,0){理想带通滤波器};
+\draw[axis](-1.05,0)node[above]{$f(t)$}--(x);\draw[axis](0,-1.1)node[right]{$\cos(1000t)$}--(x);\draw[axis](x)--(g);\draw[axis](g)--(5,0)node[above]{$y(t)$};
+\node at(2,-1.65){图 4-1(a)};
+\begin{scope}[shift={(9,-.8)},x=1cm]
+\draw[axis](-3.75,0)--(3.7,0)node[right]{$\omega$};\draw[axis](0,-.35)--(0,2)node[above]{$H(\iu\omega)$};
+\draw[sig](-3,0)--(-3,1.25)--(-1,1.25)--(-1,0) (1,0)--(1,1.25)--(3,1.25)--(3,0);
+\foreach \x/\xx in {-3/-1001,-1/-999,1/999,3/1001}\node[below]at(\x,0){$\xx$};
+\foreach \x/\xx in {-2/-1000,2/1000}\draw(\x,0)--++(0,.14)node[above]{$\xx$};
+\node[right]at(0,1.25){$1$};\node at(0,-.85){图 4-1(b)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item [3.]（12 分）某 LTI 系统的微分方程为 $y''(t)+7y'(t)+12y(t)=2f'(t)+3f(t)$，若输入 $f(t)=\eu^{-t}u(t)$，系统初始状态为 $y(0_-)=1,\ y'(0_-)=-1$，试用拉普拉斯方法计算下列问题：（1）求该系统的零输入响应 $y_x(t)$；（2）求该系统的零状态响应 $y_f(t)$。
+\Space{10mm}
+\item [4.]（12 分）已知某反馈系统如图 4-2 所示，其中 $G(s)=\frac1{s(s+2)},\ L(s)=\frac1{s+3}$，$K$ 为待定参数。试求（1）该系统的系统函数 $H(s)$；（2）如果要使该系统稳定，则 $K$ 的取值范围是多少？
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[sum](x)at(0,0){$+$};\node[box](k)at(1.8,0){$K$};\node[box](g)at(3.8,0){$G(s)$};\node[box](l)at(2.8,-1.15){$L(s)$};\node[dot](y)at(5,0){};
+\draw[axis](-1.35,0)node[left]{$F(s)$}--node[near end,above]{$+$}(x);\draw[axis](x)--(k);\draw[axis](k)--(g);\draw[axis](g)--(6,0)node[right]{$Y(s)$};
+\draw[axis](y)|-(l);\draw[axis](l)-|node[pos=.86,left]{$-$}(x);
+\end{tikzpicture}\quad 图 4-2
+\end{center}
+\end{enumerate}
+\Warn{图像右缘裁到四、3 输入的 $u($，末尾按常规补为 $u(t)$。}
+\end{document}

@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}锁相技术与频率合成}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空速查}{采用正弦鉴相器，角频率单边范围}
+设 $K$ 是折合到角频率的最大控制频移，$\Delta\omega_0$ 为固有频差，$A$ 为角频率阶跃幅度。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rXrX@{}}
+\toprule 题 & 填入内容 & 题 & 填入内容\\ \midrule
+1&比较相位、相差转电压 & 9&窄带（载波）\\
+2&相位负反馈自动 &10&二阶，I 型\\
+3&$0$，$\arcsin(\Delta\omega_0/K)$ &11&相位裕度为正，是\\
+4&跳周，失锁 &12&$=$，$-$\\
+5&$<$（通常远小于） &13&$K/4$（单边，Hz）\\
+6&$A/5$，单位阶跃为 $1/5$ &14&低通，高通\\
+7&$K$，$K$ &15&62，38\\
+8&无限，$\omega_n^2$ & & \\ \bottomrule
+\end{tabularx}
+\end{center}
+\keypt{1、2｜反馈变量}鉴相器用相差形成误差电压，控制振荡器改变频率。频率经积分给出输出相位，按负反馈把相差压小。
+\keypt{3、7、12｜一阶环}令 $\phi=\theta_i-\theta_o$，控制频差为 $K\sin\phi$，则
+\[
+\dot\phi=\Delta\omega_0-K\sin\phi .
+\]
+锁定要求 $\dot\phi=0$，稳定分支取 $\cos\phi>0$。只要 $|\Delta\omega_0|<K$ 就有稳定平衡点，一阶环没有额外的滤波器状态，所以捕获、同步单边界限同为 $K$，双边全宽均为 $2K$。频差为零不意味着相差也为零。
+\keypt{4、5｜噪声}强噪声会使相差越过相邻周期的界限，严重时无法保持同步。为改善输入信噪比，通常设计 $B_L\ll B_i$，这是窄带应用的带宽选择。
+\keypt{6｜终值}输入相位阶跃的导数与频率阶跃不同。这里 $\Theta_i=A/s^2$，$1/(1+H_o)=s(s+1)/(s^2+2s+5)$。两极点实部均为 $-1$，故 $\lim_{s\to0}s\Theta_i/(1+H_o)=A/5$。
+\keypt{8｜理想二阶 II 型环}积分器可积累任意恒定控制电压，理想模型中同步带无限。恒定角加速度 $\alpha$ 需要 $\omega_n^2\sin\phi_s=\alpha$，极限的大小为 $\omega_n^2$，取严格小于才有稳定裕量。
+\keypt{9｜窄带条件}调制角频率为 $10^3=10\omega_n$。按通常带宽判断，环路主要跟踪载波，不随调制瞬时相位快速摆动。此分类不保证一定锁定，调相指数达 10，实际还受阻尼和初态影响。
+\newpage
+\keypt{10、11｜环路稳定}分母二次，原点一个极点，故为二阶 I 型。通常单交越、无开环右半平面极点时，$|H_o(\iu\omega_c)|=1$ 处需 $180^\circ+\arg H_o(\iu\omega_c)>0$。常规正参数二阶环忽略寄生相移且阻尼为正时稳定。本题闭环分母为 $s^2+2s+10$，两根为 $-1\pm3\iu$。
+\keypt{13、14｜单边噪声积分}RC 滤波器为 $1/(1+s\tau)$，故
+\[
+H(s)=\frac{K}{\tau s^2+s+K},\qquad H_e(s)=1-H(s).
+\]
+在 $\omega=0$ 二者分别为 1、0，高频时分别趋于 0、1。令 $x=\omega\sqrt{\tau/K}$，则
+\[
+B_L=\int_0^\infty |H(\iu2\pi f)|^2\ddt f
+=\frac{\sqrt{K/\tau}}{2\pi}\int_0^\infty
+\frac{\ddt x}{x^4+(1/(K\tau)-2)x^2+1}=\frac K4.
+\]
+积分可先以 $x\mapsto1/x$ 得等值积分，两式相加后令 $y=x-1/x$ 化为反正切。双边积分为 $K/2$。
+\keypt{15｜平均模数}设有 $m$ 次除 58，则 $57(100-m)+58m=5738$，得 $m=38$，余 62 次。
+\Q{二、简答题}{非线性相位模型与小信号模型}
+\keypt{1｜相位模型}各相位相对于自由振荡相位计，$K_v$ 用 $\mathrm{rad/(s\cdot V)}$ 表示。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[sum](s) at (1,0){$\Sigma$};
+\node[box](d) at (4,0){鉴相器\\$U_d g(\phi)$};
+\node[box](f) at (7,0){滤波器\\$F(s)$};
+\node[box](v) at (10,0){压控振荡器\\$K_v/s$};
+\draw[axis](-.5,0) node[left]{$\theta_i$}--node[above,pos=.62]{$+$}(s);
+\draw[axis](s)--node[above]{$\phi$}(d);
+\draw[axis](d)--(f);\draw[axis](f)--(v);
+\draw[axis](v)--(12.65,0)node[right]{$\theta_o$};
+\draw[axis](11.65,0)node[dot]{}--(11.65,-1.02)-|(s)node[below left,pos=.91]{$-$};
+\end{tikzpicture}
+\end{center}
+令 $p=\ddt/\ddt t$，则 $\dot\phi=\dot\theta_i-K_v U_d F(p)g(\phi)$。正弦鉴相时 $g(\phi)=\sin\phi$，有分频时需按反馈分频比折算。
+\keypt{2｜传递函数}在稳定工作点线性化，$K_d=U_d g'(\phi_s)$。单位负反馈下
+\[
+H_o(s)=K_dK_vF(s)/s,\qquad H(s)=\frac{H_o}{1+H_o},\qquad
+H_e(s)=\frac1{1+H_o}.
+\]
+故 $H+H_e=1,\ H_o=H/H_e$。把 $\Theta_o=H_o(\Theta_i-\Theta_o)$ 展开即可复核。
+\keypt{3｜频率牵引}失锁时鉴相输出有拍频分量。控制作用使相差在一个周期内转动不均匀，产生使平均频差变小的直流分量，压控振荡频率逐渐靠近输入频率。
+\keypt{4｜跳周}展开的相差由一个稳定区越到相邻区，净增或净减约 $2\pi$，相当于多计或少计一个周期。跳周后仍可能重新锁定。
+\keypt{5｜捕获}初始差频在捕获带内时，先经历可能伴有多次跳周的频率牵引。差频足够小时转入相位快捕，最后由阻尼衰减过渡到稳态。同步带内并不必然能从任意初态自行捕获。
+\newpage
+\Q{三、计算题}{各频带先报正向边界，负向对称}
+\keypt{1｜一阶环的频率平衡}以 Hz 计，最大控制频移为 $K_f=1.5\times2=3\,\mathrm{kHz}$。瞬时频差为 $f-f_o-3\sin\phi$（kHz），$f_o=10\,\mathrm{kHz}$。
+\begin{enumerate}[label=（\arabic*）]
+\item $12.5-10=2.5<3$，可以保持锁定。稳定相差为 $\arcsin(5/6)\approx56.44^\circ$。
+\item $15-10=5>3$，不能锁定。即便控制电压达峰值，振荡频率也只有 $13\,\mathrm{kHz}$。
+\item 接上问，最小瞬时频差为 $5-3=2\,\mathrm{kHz}$，最大为 $5+3=8\,\mathrm{kHz}$。两极值中点为固有频差 $5\,\mathrm{kHz}$，全程频差同号。
+\item 例如把自由振荡频率调到 $14\,\mathrm{kHz}$，剩余差频为 $1\,\mathrm{kHz}$。若保持 $f_o$，则须把 $U_dK_o$ 提高至严格大于 $5\,\mathrm{kHz}$，如 $U_d=1.5\,\mathrm V$、$K_o=4\,\mathrm{kHz/V}$。
+\end{enumerate}
+\keypt{2（1）｜无源超前滞后网络}按 $R_1$ 串入、$R_2$ 与 $C$ 串联后对地、从后者两端取样，分压得
+\[
+F(s)=\frac{1+sR_2C}{1+s(R_1+R_2)C}
+=\frac{1+s\tau_2}{1+sT},\quad
+\tau_1=R_1C=1\,\mathrm s,\quad \tau_2=R_2C=0.5\,\mathrm s .
+\]
+$T=\tau_1+\tau_2=1.5\,\mathrm s$。若教材用 $\tau_1$ 直接表示分母时间常数，则应填 $1.5\,\mathrm s$ 和 $0.5\,\mathrm s$，传递函数相同。直流增益为 1，高频增益 $a=\tau_2/T=1/3$。
+\keypt{2（2）｜常用近似}记 $K_\omega=2\pi\times10=20\pi\,\mathrm{rad/s}$。用正弦鉴相、滤波器慢变量近似。直流控制极限给 $\Delta\omega_H=K_\omega$。快捕时冻结慢变量，瞬态通道增益为 $a$，故 $\Delta\omega_L\simeq aK_\omega$。
+\[
+\begin{array}{c|ccc}
+ &\Delta\omega_H&\Delta\omega_P&\Delta\omega_L\\ \hline
+\text{角频率 }(\mathrm{rad/s}) &62.832&46.832&20.944\\
+\text{频率 }(\mathrm{Hz}) &10&7.454&3.333
+\end{array}
+\]
+\keypt{捕获带的求法}写 $F=a+(1-a)/(1+sT)$，记慢分量为 $q$，归一化频偏为 $d=\Delta\omega_0/K_\omega$，则 $\dot\phi/K_\omega=d-(1-a)q-a\sin\phi$，$T\dot q=\sin\phi-q$。失锁转动一周中近似视 $q$ 为定值。令 $v=d-(1-a)q>a$，一周平均有
+\[
+q\simeq\frac{\int_0^{2\pi}\sin\phi/(v-a\sin\phi)\ddt\phi}
+{\int_0^{2\pi}1/(v-a\sin\phi)\ddt\phi}
+=\frac{v-\sqrt{v^2-a^2}}a.
+\]
+解出 $d=(1-a/2)q+a/(2q)$，其最小值为 $\sqrt{a(2-a)}=\sqrt5/3$。故捕获边界约为 $K_\omega\sqrt5/3$，确有 $\Delta\omega_L<\Delta\omega_P<\Delta\omega_H$。
+\newpage
+\Q{第三题的模型核验}{近似带宽和指定初态下的临界值}
+\Hint{原题没有注明快捕的初态和判据。前页是快慢分量估算，以下数值专指所列非线性模型和判据。}
+\keypt{单位核对}若将 $10\,\mathrm{Hz}$ 直接当成 $K_\omega=10\,\mathrm{rad/s}$，估算依次得 $10,\ 7.454,\ 3.333\,\mathrm{rad/s}$。不能同时使用两种单位。
+\keypt{数值复核}在相差单调转动时，以相差作自变量，建立一圈后的映射 $P(q_0)=q(2\pi)$。
+\[
+\frac{\ddt q}{\ddt\phi}=\frac{\sin\phi-q}{K_\omega T[d-a\sin\phi-(1-a)q]} .
+\]
+用四阶龙格库塔法找转动解的折叠边界 $P(q_0)=q_0,\ P'(q_0)=1$。按 $20\pi$ 取值，分别用每周 480、960 步，均得 $q_0\approx0.419851$、$d\approx0.745532$，即 $46.843\,\mathrm{rad/s}$，与前页慢变量结果相差约 $0.011\,\mathrm{rad/s}$。
+若规定从 $\phi=q=0$ 突加频差，首次相差峰值不得越过 $\pi-\arcsin d$，对时间积分并二分频差，得临界约 $28.083\,\mathrm{rad/s}$。这项检验保留了快捕过程中慢支路的变化，故比冻结慢支路的估值大。
+\Q{四、综合题}{双模预分频与吞脉冲计数}
+\keypt{（1）原理框图}设主计数器计满 $B$ 次，吞脉冲计数器计满 $A$ 次。每轮先用 101 模，计满 $A$ 后切至 100 模，主计数器满时重装两者。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[box](p) at (2.5,0){鉴相器};
+\node[box](f) at (6,0){环路滤波器};
+\node[box](v) at (9.5,0){VCO};
+\node[box](d) at (9.5,-1.5){$100/101$ 预分频};
+\node[box](b) at (4.5,-1.5){主计数 $B$};
+\node[box](a) at (4.5,-2.85){吞脉冲 $A$};
+\draw[axis](.15,0)node[left]{$f_r$} --(p);\draw[axis](p)--(f);\draw[axis](f)--(v);
+\draw[axis](v)--(13,0)node[right]{$f_o$};
+\draw[axis](11.9,0)node[dot]{}|-(d);
+\draw[axis](d)--(b);\draw[axis](b)-|(p);
+\draw[axis](6.35,-1.5)node[dot]{}|-(a);
+\draw[axis](a.west)--(2.15,-2.85)--(2.15,-3.72) -| node[pos=.24,below]{模数控制}(d.south);
+\draw[axis,dashed](b.south)--node[left]{重装}(a.north);
+\end{tikzpicture}
+\end{center}
+\keypt{（2）步进}每轮输入脉冲数 $N=101A+100(B-A)=100B+A$。相邻频道 $N$ 差 1，故 $f_r=1\,\mathrm{kHz}$。由 $f_o=Nf_r$ 得 $850350\le N\le1000650$。
+\keypt{（3）范围}令 $B=\lfloor N/100\rfloor,\ A=N\bmod100$。故 $8503\le B\le10006$，$0\le A\le99$，首档 $B=8503$ 只用 $50\sim99$，末档 $B=10006$ 只用 $0\sim50$。若另设 100 模计数器，则计 $B-A$ 次，范围 $8404\sim10006$。始终 $B>A$，枚举可达 $150301$ 个连续频道，含两端点。
+\end{document}

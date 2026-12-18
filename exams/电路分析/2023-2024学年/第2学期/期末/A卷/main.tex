@@ -1,0 +1,236 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}电路分析}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\fl}[1]{\par\smallskip\textbf{#1、}}
+\newcommand{\bl}{\underline{\hspace{1.6cm}}}
+\newcommand{\judge}[2]{\fl{#1}#2\hfill（\hspace{1.3cm}）}
+\newcommand{\Vsource}[3]{\draw(#1,#2)circle(.31);\node[left]at(#1-.35,#2){$#3$};\node at(#1+.40,#2+.40){$+$};\node at(#1+.40,#2-.40){$-$};}
+\newcommand{\upp}[2]{\draw[->](#1,#2)--++(0,.53);}
+
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\textbf{请将答案写在答题纸上！！！\quad 写到试卷上不给分。}\par
+闭卷\quad 学科平台课程\quad 教学课时数 45\quad 各题分数 23、10、15、52\quad 满分 100 分
+
+\Q{一、填空}{每空 1 分，共 23 分}
+\fl{1}KCL 反映了\bl 守恒，KVL 反映了\bl 守恒。
+\fl{2}某个元件的电流和电压满足关联参考方向时，元件功率的含义为\bl（填吸收或发出）；若电流和电压为非关联参考方向时，元件功率的含义为\bl（填吸收或发出）。
+\fl{3}电压源对外不可以\bl（填开路或短路）；电流源对外不可以\bl（填开路或短路）。
+\fl{4}结点个数为 $n$，支路个数为 $b$ 的电路图中，KCL 的独立方程个数为\bl；KVL 的独立方程个数为\bl。
+\fl{5}戴维宁定理是将一个含源一端口网络等效为一个\bl（填电压源或电流源）和一个电阻的\bl（填串联或并联）；诺顿定理是将一个含源一端口网络等效为一个\bl（填电压源或电流源）和一个电阻的\bl（填串联或并联）。
+\fl{6}当电容元件的电压为常数时，电容元件相当于\bl（填开路或短路）；当电感元件的电流为常数时，电感元件相当于\bl（填开路或短路）。
+\fl{7}电容电流有限条件下，换路前后瞬间\bl 不能跃变，电感电压有限条件下，换路前后瞬间\bl 不能跃变。
+\fl{8}正弦稳态电路中，关联参考方向下电容元件的电压\bl 电流 $90^\circ$（填超前或滞后）；关联参考方向下电感元件的电压\bl 电流 $90^\circ$（填超前或滞后）。
+\fl{9}串联谐振也称为\bl 谐振（填电压或电流）；并联谐振也称为\bl 谐振（填电压或电流）。
+\fl{10}两个耦合电感的自感系数分别为 $L_1$ 和 $L_2$，互感系数为 $M$，则耦合因数 $k=$\bl。
+\fl{11}Y 型对称三相电源中，线电压是相电压的\bl 倍，线电压\bl（填超前或滞后）相电压 $30^\circ$。
+\newpage
+
+\Q{二、判断下列说法是否正确}{对的填 T，错的填 F，每题 1 分，共 10 分}
+\judge{1}{电压源的输出电压仅是时间的函数，不随负载变化。}
+\judge{2}{理想电压源和理想电流源之间可以相互转换。}
+\judge{3}{支路电流和回路电流都是假想的电流。}
+\judge{4}{叠加定理可以用来求电路中的功率。}
+\judge{5}{电容元件和电感元件具有记忆功能。}
+\judge{6}{零输入响应电路中，动态元件没有初始能量。}
+\judge{7}{零输入的二阶动态电路中，欠阻尼指的是振荡放电过程。}
+\judge{8}{RLC 串联电路发生谐振时，电路中的电流值达到最大。}
+\judge{9}{动态元件只产生无功功率，不产生有功功率。}
+\judge{10}{对称三相电源的三角形连接中，线电流等于相电流。}
+
+\Q{三、简单计算}{只填结果，每空 3 分，共 15 分}
+\fl{1}图 1 中 $R_{\rm ab}=$\bl$\Omega$。
+\fl{2}用阶跃函数表示图 2 中的 $f(t)$，则 $f(t)=$\underline{\hspace{4cm}}。
+
+\begin{center}
+\begin{minipage}[c]{.50\linewidth}\centering
+\begin{tikzpicture}[wire,scale=.97]
+ \draw (-1.35,2)node[port]{}node[left]{$a$}--(2.30,2)node[dot]{}--(.30,0)node[dot]{}--(2.30,-2)node[dot]{}--(4.3,0)node[dot]{}--(2.30,2) (.30,0)--(4.3,0) (-1.35,-2)node[port]{}node[left]{$b$}--(2.30,-2);
+ \foreach \x/\y/\a in {1.30/1/45,3.30/1/-45,1.30/-1/-45,3.30/-1/45}{
+  \begin{scope}[shift={(\x,\y)},rotate=\a]\draw[fill=white](-.47,-.12)rectangle(.47,.12);\end{scope}}
+ \foreach \x/\y in {.82/1.29,3.79/1.29,.82/-1.29,3.79/-1.29}{\node at(\x,\y){$1\,\Omega$};}
+ \Rh{2.30}{0}{1\,\Omega}\Rh{.49}{-2}{2\,\Omega}
+ \draw[->](-1.75,-.77)--(-1.75,0)--(-.70,0)node[midway,above]{$R_{\rm ab}$};
+\end{tikzpicture}\FF{1}
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}[wire,x=1.1cm,y=1.08cm]
+ \draw[->](-.65,0)--(4.30,0)node[right]{$t$};
+ \draw[->](0,-.60)--(0,3.80)node[right]{$f(t)$};
+ \draw[very thick](0,0)--(0,1)--(1,1)--(1,3)--(3,3)--(3,0);
+ \draw[densely dashed](0,3)--(1,3) (1,0)--(1,1);
+ \node[below left]at(0,0){0};
+ \foreach \p in{1,3}{\node[left]at(0,\p){$\p$};\node[below]at(\p,0){$\p$};}
+\end{tikzpicture}\FF{2}
+\end{minipage}
+\end{center}
+\fl{3}两个同频率正弦交流电流 $i_1$、$i_2$ 的有效值各为 $30\,\mathrm A$ 和 $10\,\mathrm A$。当 $i_1+i_2$ 的有效值为 $20\,\mathrm A$ 时，$i_1$ 与 $i_2$ 的相位差是\bl。
+\Space{18mm}
+\newpage
+
+\Q{三、简单计算（续）}{每空 3 分}
+\fl{4}理想变压器如图 3 所示，原副线圈匝数比 $n=2$ 时，电流 $\dot I_1=$\bl$\mathrm A$；若要 $R_L$ 上获得最大功率，则应使线圈匝数比 $n=$\bl。
+\begin{center}
+\begin{tikzpicture}[wire]
+ \draw(0,0)--(0,2.5)--(3.2,2.5)--(3.2,1.96) (0,0)--(3.2,0)--(3.2,.54)
+ (3.96,1.96)--(3.96,2.5)--(6,2.5)--(6,0)--(3.96,0)--(3.96,.54);
+ \Vsource{0}{1.25}{\dot U=4\angle 0^\circ\,\mathrm V}
+ \Rh{1.88}{2.5}{36\,\Omega}
+ \draw[->](.3,2.5)--(1.0,2.5)node[midway,above]{$\dot I_1$};
+ \draw[->](5.65,2.5)--(4.95,2.5)node[midway,above]{$\dot I_2$};
+ \foreach \v in{0,1,2,3}{
+  \draw(3.2,1.96-.355*\v)arc(90:-90:.1775);
+  \draw(3.96,1.96-.355*\v)arc(90:270:.1775);}
+ \fill(3.03,1.99)circle(1.7pt) (4.13,1.99)circle(1.7pt);
+ \node at(3.58,2.76){$n:1$};
+ \Rv{6}{1.25}{1\,\Omega}\node[left] at(5.86,1.25){$R_L$};
+\end{tikzpicture}\FF{3}
+\end{center}
+
+\Q{四、综合计算}{共 52 分}
+\fl{1}（10 分）图 4 所示电路中，参考结点已标出，用结点电压法计算电压 $U$ 和电流 $I$。
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.13]
+ \draw(0,0)--(0,5)--(5.4,5)--(5.4,0)--cycle (0,1.28)--(5.4,1.28) (2.70,5)--(2.70,1.28);
+ \foreach \x/\y/\l in{2.7/5/1,0/1.28/2,2.7/1.28/3}{\node[dot]at(\x,\y){};}
+ \node[draw,circle,inner sep=1pt]at(2.7,5.28){1};
+ \node[draw,circle,inner sep=1pt]at(-.34,1.28){2};
+ \node[draw,circle,inner sep=1pt]at(2.7,.97){3};
+ \draw(5.4,1.28)node[dot]{}--(5.83,1.28) (5.83,1.03)--(5.83,1.53);
+ \Rv{0}{4.08}{1\,\Omega}\Rv{2.7}{4.08}{1\,\Omega}
+ \draw[->](0,5)--(0,4.57)node[left]{$I$};
+ \draw(0,2.60)circle(.31) (5.4,3.52)circle(.31) (2.7,0)circle(.31);
+ \node[left]at(-.36,2.6){$20\,\mathrm V$};\node at(-.4,2.96){$-$};\node at(-.4,2.24){$+$};
+ \node[right]at(5.78,3.52){$100\,\mathrm V$};\node at(5.87,3.89){$+$};\node at(5.87,3.15){$-$};
+ \draw[fill=white](2.7,2.60)circle(.31);\draw(2.39,2.6)--(3.01,2.6);
+ \draw[->](2.7,2.28)--(2.7,1.65)node[left,midway]{$20\,\mathrm A$};
+ \node at(3.13,2.98){$+$};\node at(3.35,2.6){$U$};\node at(3.13,2.22){$-$};
+ \Rh{1.35}{1.28}{2\,\Omega}\Rh{4.05}{1.28}{2\,\Omega}
+ \node at(2.14,-.22){$+$};\node at(3.26,-.22){$-$};\node[below] at(2.70,-.35){$110\,\mathrm V$};
+\end{tikzpicture}\FF{4}
+\end{center}
+\Space{23mm}
+\newpage
+
+\Q{四、综合计算（续）}{第 2、3 题}
+\fl{2}（12 分）如图 5 所示，负载电阻 $R_L$ 可任意改变，问 $R_L$ 为何值时其上可获得最大功率，并求出该最大功率值 $P_{\rm Lmax}$。
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.13]
+ \draw(0,0)--(0,3.6)--(7.5,3.6)--(7.5,0)--cycle (1.85,3.6)node[dot]{}--(1.85,0)node[dot]{}
+ (5.92,3.6)node[dot]{}--(5.92,0)node[dot]{};
+ \Vsource{0}{2.46}{12\,\mathrm V}
+ \draw[->](1.85,3.12)--(1.85,2.28)node[midway,left]{$I$};
+ \Rv{0}{.83}{2\,\Omega}\Rv{1.85}{1.45}{8\,\Omega}\Rh{3.22}{3.60}{2\,\Omega}
+ \draw(4.00,3.6)--(4.57,4.01)--(5.14,3.6)--(4.57,3.19)--cycle;
+ \node at(4.57,4.23){$2I$};\node at(3.89,3.94){$-$};\node at(5.28,3.94){$+$};
+ \Rv{5.92}{1.45}{4\,\Omega}\Rv{7.5}{1.45}{R_L}
+ \draw[->](7.09,.83)--(7.92,2.09);
+\end{tikzpicture}\FF{5}
+\end{center}
+\Space{35mm}
+\fl{3}（12 分）图 6 中电路开关在位置 $a$ 已久。$t=0$ 时开关由 $a$ 打到 $b$，用三要素法求 $t\ge 0_+$ 时的电流 $i(t)$。
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.16]
+ \draw (0,0)--(0,3.73)--(3.22,3.73)node[port]{}node[above]{$a$}
+ (4.06,3.73)node[port]{}node[above]{$b$}--(6.65,3.73)--(6.65,0)--(0,0)
+ (3.64,2.94)node[port]{}node[right]{$S$}--(3.29,3.61)
+ (3.64,2.87)--(3.64,2.41)node[dot]{} (2.75,0)node[dot]{}--(2.75,2.41)--(4.53,2.41)--(4.53,0)node[dot]{};
+ \draw[->](3.25,3.28) to[bend left=44](3.80,3.74);
+ \Vsource{0}{1.80}{3\,\mathrm V}
+ \Rh{1.40}{3.73}{25\,\Omega}
+ \draw[fill=white](2.63,.77)rectangle(2.87,1.65);
+ \node[left]at(2.6,1.21){$50\,\Omega$};
+ \draw[fill=white,draw=none](4.20,1.13)rectangle(4.86,1.29);
+ \draw(4.20,1.13)--(4.86,1.13) (4.20,1.29)--(4.86,1.29);
+ \node[right]at(4.86,1.21){$0.02\,\mathrm F$};\node at(3.76,1.21){$u_c(t)$};
+ \node at(4.10,1.68){$+$};\node at(4.10,.74){$-$};
+ \draw(5.36,3.73)circle(.31);\node at(5.36,4.29){$3\,\mathrm V$};
+ \node at(4.88,3.47){$+$};\node at(5.85,3.47){$-$};
+ \Rv{6.65}{2.36}{50\,\Omega}
+ \draw[->](6.65,.61)--(6.65,1.55)node[right,midway]{$i(t)$};
+\end{tikzpicture}\FF{6}
+\end{center}
+\Space{28mm}
+\newpage
+\Q{四、综合计算（续）}{第 4、5 题}
+\fl{4}（10 分）图 7 中正弦稳态电路中，$R=2\,\Omega$，$\omega L=1\,\Omega$，$\dfrac{1}{\omega C}=2\,\Omega$，$\dot U_s=4\sqrt 2\angle45^\circ\,\mathrm V$，求 $\dot U_C$、$\dot U_L$、$\dot I_C$ 和 $\dot I_L$。
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.15]
+ \draw(0,0)--(0,3.84)--(5.38,3.84)--(5.38,2.64) (5.38,1.20)--(5.38,0)--(0,0)
+ (2.99,3.84)node[dot]{}--(2.99,2.01) (2.99,1.83)--(2.99,0)node[dot]{};
+ \Vsource{0}{1.92}{\dot U_s}
+ \draw[->](.08,3.84)--(.87,3.84)node[above,midway]{$\dot I$};
+ \Rh{1.58}{3.84}{R}
+ \draw(2.62,2.01)--(3.36,2.01) (2.62,1.83)--(3.36,1.83);
+ \node[left]at(2.52,1.92){$\dfrac1{\mathrm j\omega C}$};
+ \foreach \n in{0,...,3}{\draw(5.38,2.64-.36*\n)arc(90:270:.18);}
+ \node[left]at(5.11,1.92){$\mathrm j\omega L$};
+ \foreach \x/\lab in{2.99/C,5.38/L}{
+  \draw[->](\x,3.62)--(\x,2.84)node[midway,left]{$\dot I_{\lab}$};
+  \node at(\x+.53,2.61){$+$};\node at(\x+.53,1.92){$\dot U_{\lab}$};\node at(\x+.53,1.23){$-$};}
+\end{tikzpicture}\FF{7}
+\end{center}
+\Space{40mm}
+\fl{5}（8 分）图 8 的网络 N 中含有电阻、电容和电感三种元件，根据图中给出的电压和电流，求网络 N 的有功功率 $P_N$、无功功率 $Q_N$ 和视在功率 $S_N$。
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.15]
+ \draw(0,0)node[port]{}--(3.93,0) (0,2.80)node[port]{}--(3.93,2.80)
+ (3.93,-.41)rectangle(5.94,3.21);
+ \node at(4.93,1.40){N};
+ \draw[->](.48,2.80)--(1.65,2.80);
+ \node[above]at(2.04,2.85){$\dot I=\sqrt 2\angle{-15^\circ}\,\mathrm A$};
+ \Rh{1.8}{0}{0.5\,\Omega}\node[below]at(1.8,-.14){$R$};
+ \node at(-.43,2.80){$+$};\node at(-.43,0){$-$};
+ \node at(-.46,1.4){$\dot U=4\angle30^\circ\,\mathrm V$};
+\end{tikzpicture}\FF{8}
+\end{center}
+\Space{27mm}
+\end{document}

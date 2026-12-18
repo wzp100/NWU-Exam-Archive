@@ -1,0 +1,93 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}抽象代数 I}
+\fancyhead[R]{\footnotesize 2025–2026学年\quad 第1学期\quad 试题}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{1. 名词解释}{20 分}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+（1）等价关系 &（2）群中元素共轭\\
+（3）换位子群 &（4）群的中心
+\end{tabularx}
+\Space{29mm}
+\Q{2}{10 分}
+设 $G$ 是有限群。证明：$|G|$ 是偶数当且仅当 $G$ 中至少有一个 $2$-阶元。
+\Space{34mm}
+\Q{3}{10 分}
+设 $G$ 是有限群，$A\subseteq G$，且 $|A|>\tfrac12|G|$。证明：对任意的 $g\in G$，存在 $a,b\in A$，使得 $g=ab$。
+\Space{34mm}
+\Q{4}{10 分}
+设
+\[
+ \sigma=\begin{pmatrix}1&2&3&4&5&6&7&8\\2&3&1&5&4&8&7&6\end{pmatrix},\quad
+ \tau=\begin{pmatrix}1&2&3&4&5&6&7&8\\3&1&4&6&8&7&5&2\end{pmatrix}.
+\]
+判断 $\sigma\tau$ 的奇偶性，并将 $\tau\sigma$ 写成不相交轮换的乘积。
+\newpage
+\Q{5}{10 分}
+证明：素数阶群只能是循环群。
+\Space{31mm}
+\Q{6}{10 分}
+证明：
+$\phi:(GL_n(\MR),\times)\to(\MR^*=\MR\setminus\{0\},\times),\ A\mapsto\phi(A)=|A|$
+是一个满的群同态，且
+\[
+ GL_n(\MR)\cong\ker\phi\oplus\MR^*.
+\]
+\Space{42mm}
+\Q{7}{15 分}
+证明：$n>1$ 时，$S_n$ 只有一个指数为 $2$ 的子群。
+\Space{40mm}
+\Q{8}{15 分}
+设 $G=GL_n(\MR),\ S=\{A\in M_n(\MR)\mid A=A^T\}$。定义
+\[
+ f:G\times S\longrightarrow S,\qquad (A,X)\longmapsto f(A,X)=A^TXA.
+\]
+证明：$f$ 是一群作用。
+\par 当 $n=3$ 时，在该作用下，$S$ 有多少个不同的轨道，并写出每个轨道的一个代表元。
+\end{document}

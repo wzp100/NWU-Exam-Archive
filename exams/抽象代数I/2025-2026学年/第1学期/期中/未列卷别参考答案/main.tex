@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}抽象代数 I}
+\fancyhead[R]{\footnotesize 2025–2026学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+\newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
+\newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{3pt}
+\Q{1}{群论术语}
+\MAns{（1）}{等价关系} 集合上的关系 $\sim$ 同时满足自反性 $x\sim x$、对称性 $x\sim y\Rightarrow y\sim x$、传递性 $x\sim y,\ y\sim z\Rightarrow x\sim z$。
+\MAns{（2）}{共轭} 若存在 $g\in G$ 使 $y=gxg^{-1}$，称 $x,y$ 在 $G$ 中共轭。
+\MAns{（3）}{换位子群} 由所有换位子 $xyx^{-1}y^{-1}$ 生成的子群 $[G,G]$，又称导群。取 $x^{-1}y^{-1}xy$ 的约定也生成同一子群。它是使商群成为交换群的最小正规子群。
+\MAns{（4）}{中心} $Z(G)=\{z\in G\mid zg=gz,\ \forall g\in G\}$。等价地，中心元素的共轭类只含它自己。
+\Q{2}{逆元配对}
+若 $|G|$ 为偶数，去掉单位元 $e$ 后余下奇数个元素。将 $x\ne x^{-1}$ 的元素两两配对，至少剩一个非单位元 $x=x^{-1}$。于是 $x^2=e$ 且 $x\ne e$，故其阶为 $2$。反之，若有二阶元，它生成的子群有两个元素，由拉格朗日定理 $2\mid |G|$。
+\Q{3}{大于半数的两个子集}
+固定 $g\in G$。映射 $b\mapsto gb^{-1}$ 为双射，故 $|gA^{-1}|=|A|$。容斥给出
+\[
+ |A\cap gA^{-1}|\ge 2|A|-|G|>0.
+\]
+取 $a$ 属于该交集，则有 $b\in A$ 使 $a=gb^{-1}$，右乘 $b$ 得 $ab=g$。无需假定交换性。
+\Q{4}{轮换与逆序数}
+按从右到左复合，
+\[
+ \sigma=(1\,2\,3)(4\,5)(6\,8),\qquad
+ \tau=(1\,3\,4\,6\,7\,5\,8\,2).
+\]
+$\sigma$ 为偶置换而 $\tau$ 为奇置换，故 $\boxed{\sigma\tau\text{ 为奇置换}}$。先用 $\sigma$ 再用 $\tau$，得
+\[
+ \begin{array}{c|rrrrrrrr}
+ i&1&2&3&4&5&6&7&8\\\hline
+ \sigma\tau(i)&1&2&5&8&6&7&4&3\\
+ \tau\sigma(i)&1&4&3&8&6&2&5&7
+ \end{array}
+ \quad\Rightarrow\quad
+ \boxed{\tau\sigma=(2\,4\,8\,7\,5\,6)}.
+\]
+核验：两行逆序数分别为 $11,9$，均为奇数。若采用从左到右相乘的教材约定，第二问应读第一行，为 $(3\,5\,6\,7\,4\,8)$。
+\Q{5}{非单位元生成全群}
+设 $|G|=p$ 为素数。任取 $x\ne e$，则 $|\langle x\rangle|>1$ 且整除 $p$，只能是 $p$。因此 $\langle x\rangle=G$，且每个非单位元都是生成元。
+\newpage
+\Q{6}{行列式同态与分裂}
+由 $|AB|=|A||B|$ 可知 $\phi$ 是同态；对任意 $t\in\MR^*$，令 $D(t)=\operatorname{diag}(t,1,\ldots,1)$，则 $\phi(D(t))=t$，故满射，核为 $SL_n(\MR)$。
+\Warn{若 $\oplus$ 按通常的群直积解释，原题末式仅对奇数 $n$ 成立。任意 $n$ 的结论应使用半直积，或写成商群同构。}
+\par \K{任意维数。} 每个 $A$ 唯一表示为 $A=BD(t)$，其中 $t=\det A,\ B=AD(t)^{-1}\in SL_n(\MR)$。由
+\[
+ BD(t)CD(s)=B[D(t)CD(t)^{-1}]D(ts)
+\]
+可知 $GL_n(\MR)\cong SL_n(\MR)\rtimes\MR^*$，作用由 $D(t)$ 的共轭给出。第一同构定理另给出 $GL_n(\MR)/SL_n(\MR)\cong\MR^*$。
+\par \K{奇数维。} 实 $n$ 次根在 $\MR^*$ 上为乘法同态，且 $\sqrt[n]t I$ 属于中心。故
+$(B,t)\mapsto\sqrt[n]t\,B$ 是直积到一般线性群的同构，逆映射为
+$A\mapsto((\sqrt[n]{\det A})^{-1}A,\det A)$。
+\par \K{偶数维反证。} $GL_n(\MR)$ 的中心只有非零标量矩阵：与全部可逆对角矩阵可交换迫使非对角元为零，与全部置换矩阵可交换迫使对角元相等。故中心内只有一个二阶元 $-I$。而偶数维时 $-I\in SL_n(\MR)$，直积的中心至少含 $(-I,1),(I,-1),(-I,-1)$ 三个二阶元，违反同构不变性。
+\Q{7}{指数二子群的唯一性}
+符号同态 $S_n\to\{1,-1\}$ 因存在换位而满，核 $A_n$ 指数为 $2$。反之，若 $H$ 指数为 $2$，其非平凡左、右陪集均为 $S_n\setminus H$，故 $H$ 正规。商映射 $S_n\to S_n/H\cong\{1,-1\}$ 将所有换位映到同一元素，因为它们共轭而商群交换。换位生成 $S_n$，所以像不能全是 $1$，只能全是 $-1$。该映射在生成元上与符号同态相同，故 $H=A_n$。此论证也涵盖 $n=2$。
+\Q{8}{合同作用与惯性指数}
+若 $X=X^T$，则 $(A^TXA)^T=A^TXA$。记 $X\cdot A=f(A,X)$，则
+\[
+ X\cdot I=X,\qquad (X\cdot A)\cdot B=B^TA^TXAB=X\cdot(AB),
+\]
+故为\Ans{右作用}。若将题中的 $G\times S$ 按左作用读，则应满足 $f(A,f(B,X))=f(AB,X)$，一般不成立。例如 $X=I_2$、$A=\operatorname{diag}(2,1)$、$B$ 交换两坐标，左、右端依次是 $\operatorname{diag}(4,1)$ 和 $\operatorname{diag}(1,4)$。改作 $f(A^{-1},X)$ 即为左作用，轨道相同。
+\par 由实二次型惯性定理，合同轨道由正、负、零惯性指数 $(p,q,r)$ 唯一确定，$p+q+r=3$，故共 $\boxed{\binom52=10}$ 个。各取对角矩阵，依秩分组列其对角元：
+\[
+\begin{array}{c|l}
+0&(0,0,0)\\
+1&(1,0,0),\,(-1,0,0)\\
+2&(1,1,0),\,(1,-1,0),\,(-1,-1,0)\\
+3&(1,1,1),\,(1,1,-1),\,(1,-1,-1),\,(-1,-1,-1)
+\end{array}
+\]
+按秩计数得 $1+2+3+4=10$，与组合计数一致。
+\end{document}

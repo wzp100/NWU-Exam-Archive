@@ -1,0 +1,104 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}微积分（第一层次）}
+\fancyhead[R]{\footnotesize 2023–2024学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\MD}{\mathop{}\!\mathrm{d}}
+\newcommand{\ME}{\mathrm{e}}
+\newcommand{\MR}{\mathbb{R}}
+\newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
+\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+\newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\MPick}{（\hspace{9mm}）}
+\newcommand{\MSS}[1]{\vspace*{#1}\par}
+\newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
+\newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、二}{客观题速查}
+\MTable{ccccc}{1&2&3&4&5}{D&D&B&C&C\\\midrule 6&7&8&9&10\\\midrule $\frac8{15}x^{15/8}+C$&$\frac{\sqrt2}2$&$y=x$&$1/3$&$(\ME+1)/2$}
+\Q{一、单项选择题}{}
+\MAns{1}{微分} $\MD y=3x^2\MD x$，取 $x=2$ 得 $12\MD x$，即 $(2+h)^3$ 的一次改变量为 $12h$。
+\MAns{2}{垂直渐近线} A 在 $x=1$ 处发散，B 在 $x\to0^-$ 时趋于 $+\infty$，C 在 $x\to0^+$ 时趋于 $-\infty$。D 始终在 $(0,1)$ 内。
+\MAns{3}{同阶无穷小} $\sin(t^2)=t^2+O(t^6)$，故 $f(x)\sim\sin^3x/3\sim x^3/3$。比值 $f/g\to1/3$，非零且不等于 $1$。
+\MAns{4}{导数定义} $f(x)/x=[f(x)-f(0)]/(x-0)$，取极限即 $f'(0)$。
+\MAns{5}{积分估值} C 的被积函数为正，积分实为 $\tfrac12\ln(5/2)>0$。A 的函数值在 $[2,17]$，B 在 $[1,\ME]$，D 的被积函数单调递增，端点值分别为 $\pi/(6\sqrt3),\sqrt3\pi/3$，乘区间长 $2/\sqrt3$ 即所给界。
+\Q{二、填空题}{}
+\MAns{6}{幂次} 三层根式逐层对应 $x^{1/2},x^{3/4},x^{7/8}$，积分得 $\frac8{15}x^{15/8}+C$，求导即可还原。
+\MAns{7}{曲率} $y=1/x$，在 $x=1$ 处 $y'=-1,\ y''=2$，故 $\kappa=|y''|/(1+y'^2)^{3/2}=1/\sqrt2$。
+\MAns{8}{参数曲线} 切线斜率 $y'_t/x'_t=-\tan t=-1$，法线斜率为 $1$，切点两坐标相等，故法线为 $y=x$。
+\MAns{9}{面积} 交点为 $(0,0),(1,1)$。在 $[0,1]$ 上 $\sqrt x\ge x^2$，故面积为 $\int_0^1(\sqrt x-x^2)\MD x=2/3-1/3=1/3$。
+\MAns{10}{辨清原函数与导函数} $f(u)=2u\ME^{u^2}$。令 $u=x^2$，得
+\[
+ I=\tfrac12\int_0^1u f'(u)\MD u=\tfrac12\left([uf(u)]_0^1-[\ME^{u^2}]_0^1\right)
+ =\frac{2\ME-(\ME-1)}2=\frac{\ME+1}2 .
+\]
+\newpage
+\Q{三、计算题}{}
+\MAns{11}{幂指型极限} (1) 取对数，$x[\ln(1-a/x)-\ln(1+a/x)]\to-2a$，故原极限为 $\boxed{\ME^{-2a}}$，当 $a=0$ 时也成立。
+\par (2) $\tan x\ln(1/x)=(\tan x/x)x\ln(1/x)\to1\cdot0=0$，故原极限为 $\boxed{1}$。
+\MAns{12}{链式法则与高阶导数} (1) 在 $x>0$ 时，记 $\theta=\arccos\sqrt{x/(1+x)}=\pi/2-\arctan\sqrt x$，则
+\[
+ y'=\frac1{2\sqrt x}+\theta-(x+1)\frac1{2\sqrt x(1+x)}
+ =\boxed{\arccos\sqrt{\frac{x}{1+x}}}.
+\]
+由连续性和中值定理，$x=0$ 处右导数为 $\pi/2$。
+\par (2) $y=2+5(2x-1)^{-1}$。每次求导，分母幂数增加 $1$，分子乘以 $-2$ 和原幂数，故
+\[
+ \boxed{y^{(n)}=\frac{5(-2)^nn!}{(2x-1)^{n+1}}}\qquad(n\ge1,\ x\ne1/2).
+\]
+$n=1$ 得 $-10/(2x-1)^2$，与商法则一致。
+\MAns{13}{分部积分与根式换元} (1) 取 $u=\arctan x,\ \MD v=x^2\MD x$，得
+\[
+ I_1=\frac{\pi}{12}-\frac13\int_0^1\left(x-\frac{x}{1+x^2}\right)\MD x
+ =\boxed{\frac{\pi}{12}-\frac16+\frac{\ln2}6}.
+\]
+(2) 令 $t=\sqrt{1-x}$，有 $\MD x=-2t\MD t$，
+\[
+ I_2=\int_0^{1/2}\frac{2t}{t-1}\MD t=[2t+2\ln(1-t)]_0^{1/2}
+ =\boxed{1-2\ln2}.
+\]
+原式被积函数在 $[-2,-1]$ 内，故 $-1/2\le I_2\le-1/4$，符号与大小相符。
+\Q{四、解答和证明题}{}
+\MAns{14}{闭区间最值} 令 $t=\sqrt{1-x}\in[0,\sqrt6]$，则 $f=1-t^2+t=5/4-(t-1/2)^2$。故在 $x=3/4$ 时最大值为 $5/4$，在 $x=-5$ 时最小值为 $-5+\sqrt6$。另一端 $f(1)=1$ 介于两者之间。
+\MAns{15}{隐函数二阶导} 在 $(1,1)$，左端对 $y$ 的偏导为 $2$，故附近存在光滑隐函数。由 $(2+\ln y)y'=1$ 得 $y''=-1/[y(2+\ln y)^3]$，于该点为 $-1/8$，且在邻域内为负。故曲线向下弯、位于切线下方（按高数常用术语为凸弧）。
+\MAns{16}{零点存在与唯一} $f,1/f$ 连续且为正，故 $F$ 连续，$F(a)=-\int_a^b1/f(t)\MD t<0$，$F(b)=\int_a^b f(t)\MD t>0$。零点定理保证内点有根。又 $F'=f+1/f\ge2$，故严格递增，根唯一。
+\MAns{17}{泰勒公式与边界反例} 在 $c$ 处对两端点作一阶泰勒展开后相减，其中 $\xi_0\in(0,c),\ \xi_1\in(c,1)$，得
+\[
+ f'(c)=f(1)-f(0)-\frac12\bigl[f''(\xi_1)(1-c)^2-f''(\xi_0)c^2\bigr].
+\]
+故 $|f'(c)|\le2a+\tfrac b2[(1-c)^2+c^2]\le2a+b/2$。若 $b>0$，由 $(1-c)^2+c^2<1$，末步严格。
+\Hint{原手写解在最后一步漏掉 $b=0$。取 $a=1,\ b=0,\ f(x)=2x-1$ 即满足原条件而 $|f'(c)|=2=2a+b/2$。原命题应将小于改为小于等于，或补充 $b>0$。}
+\end{document}

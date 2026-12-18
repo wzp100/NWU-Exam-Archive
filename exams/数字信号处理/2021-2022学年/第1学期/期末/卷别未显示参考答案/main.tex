@@ -1,0 +1,204 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}数字信号处理}
+\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
+\newcommand{\pick}{（\hspace{1.2em}）}
+\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\Q{一、填空题}{速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&8\\
+2&$(0.5)^nu(n)$\\
+3&$0.03$ rad\\
+4&1024，5120，10240（按常规基 2 计数）\\
+5&$\omega=\Omega T\pmod{2\pi}$，$\Omega=(2/T)\tan(\omega/2)$\\
+6&$h(n)=\pm h(N-1-n)$，实系数、长度 $N$、以广义线性相位计\\\bottomrule
+\end{tabularx}
+\keypt{1．周期}要求 $3\pi N/4=2\pi k$，即 $3N=8k$。互素给出最小正整数 $N=8$，初相不影响结果。
+\keypt{2．收敛域}外侧展开 $X(z)=\sum_{n=0}^\infty(0.5)^nz^{-n}$。$z\to\infty$ 时 $X(z)\to1=x(0)$。
+\keypt{3．频率归一化}采样 $t=nT$，数字角频率为每个采样间隔的相位变化 $30\times0.001=0.03$ rad。
+\keypt{4．基 2 计数}为避免时域折叠，$N\ge1024$。最小取 $2^{10}$，共 10 级，每级 512 个蝶形，每个蝶形计 1 次复乘和 2 次复加。若专门省去乘 $1$ 等平凡操作，实际运算量可更少。
+\keypt{5．频率对应}脉冲采样使 $\eu^{\iu\Omega nT}$ 对 $\Omega$ 以 $2\pi/T$ 重复。双线性变换中把 $z=\eu^{\iu\omega}$ 代入 $s=(2/T)(1-z^{-1})/(1+z^{-1})$ 得 $s=\iu(2/T)\tan(\omega/2)$。
+\keypt{6．镜像抽头}成对合并关于 $(N-1)/2$ 的抽头，提出公共延时 $\eu^{-\iu\omega(N-1)/2}$ 后，对称项剩实余弦，反对称项剩纯虚正弦，附加常相位分别为 0 和 $\pi/2$（允许变号时跳 $\pi$）。
+\Q{二、1　因果性与稳定性}{定义、冲激响应、收敛域}
+\keypt{定义}在任意 $n_0$ 前及当时完全相同的两组输入，若在 $n_0$ 处输出也必相同，则系统因果。即 $y(n)$ 只依赖现在与过去的输入。
+\keypt{冲激响应与收敛域}对零状态 LTI 系统，$y(n)=\sum_k h(k)x(n-k)$，故因果当且仅当 $h(k)=0$（$k<0$）。有理系统函数约去公因子后，ROC 须是最外极点之外并包含无穷远点，排除正次 $z$ 项引入超前。
+\keypt{稳定性}BIBO 稳定要求任一有界输入都产生有界输出。对 LTI 系统等价于 $\sum_k|h(k)|<\infty$，即 ROC 含整个单位圆。充分性由 $|y(n)|\le\|x\|_\infty\sum_k|h(k)|$ 得到，必要性可取输入逐项抵消 $h(k)$ 的相位。因果有理系统因而要求化简后极点都严格位于单位圆内。
+\newpage
+\Q{二、2　四点时域抽取 FFT}{先偶奇分组，再合并}
+设 $W_N=\eu^{-\iu2\pi/N}$。将 $n=2r,2r+1$ 分组，得
+\[
+ X(k)=E(k)+W_4^k O(k),\qquad X(k+2)=E(k)-W_4^kO(k),\quad k=0,1.
+\]
+其中 $E_0=x(0)+x(2),\ E_1=x(0)-x(2)$，$O_0=x(1)+x(3),\ O_1=x(1)-x(3)$，$W_4^0=1,\ W_4^1=-\iu$。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \k/\i/\lbl in {0/0/E_0,1/2/E_1,2/1/O_0,3/3/O_1}{
+ \node[dot,label=left:{$x(\i)$}](i\k) at(0,-\k){};
+ \node[dot](a\k) at(2.4,-\k){};
+ \node[dot](b\k) at(5.4,-\k){};
+ \node[dot,label=right:{$X(\k)$}](o\k) at(8.1,-\k){};
+ \draw[axis](i\k)--(a\k);\draw[axis](b\k)--(o\k);
+ \draw[axis](a\k)--node[above]{$\lbl$}(b\k);
+}
+\foreach \i/\j in {0/1,2/3}{
+ \draw[axis](i\i)--(a\j);\draw[axis](i\j)--(a\i);
+ \node[below]at(1.7,-\j){$-1$};
+}
+\foreach \i/\j in {0/2,1/3}{\draw[axis](b\i)--(o\j);\draw[axis](b\j)--(o\i);}
+\node[below]at(4.58,-3){$\times(-\iu)$};
+\foreach \k in {2,3}\node[below,fill=white,inner sep=1pt]at(7.6,-\k){$-1$};
+\end{tikzpicture}
+\end{center}
+图中未标权值均为 1。第一层为两组 2 点 DFT，第二层将 $O_1$ 乘 $-\iu$ 再分别作和、差。核对 $X(1)=x(0)-\iu x(1)-x(2)+\iu x(3)$，与定义相同。
+\Q{二、3　吉布斯现象}{矩形窗与不连续点}
+理想频率响应在截止点跳变，理想冲激响应无限长。乘矩形窗即以窗谱对频响作周期卷积，较高的旁瓣在跳变两侧形成振铃。增大窗长主要缩窄过渡带，峰值过冲不随之消失，极限约为跳变量的 $8.95\%$，跳变点收敛到左右极限的平均。改用旁瓣较低的窗能减小波纹，代价是同长度下主瓣变宽。
+\Q{二、4　两类数字滤波器}{冲激响应、结构与相位}
+FIR 的冲激响应有限长，常以非递归抽头实现，系数有限即稳定，对称或反对称时能获得严格的广义线性相位。IIR 的冲激响应无限长，通常靠反馈实现，同样幅频指标下往往阶数较低，但须检查极点及量化后的稳定性，一般只能近似线性相位。递归与否是结构特点，分类依据仍是冲激响应长度。
+\Q{三、1　系统性质}{叠加与时移分别检验}
+\keypt{（1）抽取}$T[ax_1+bx_2]=ax_1(2n)+bx_2(2n)$，故线性。先将输入右移一位得到 $x(2n-1)$，先过系统再右移则得到 $x(2n-2)$。例如 $x(n)=\delta(n)$ 时前者恒为零，后者在 $n=1$ 为 1，因此是线性时变系统。
+\keypt{（2）斜坡增益和偏置}零输入输出 5，故非线性。移位输入产生 $nx(n-1)+5$，移位输出为 $(n-1)x(n-1)+5$，取常数输入 1 即可见差 1，因此也是时变的。两系统均非 LTI。
+\newpage
+\Q{三、2　信号流图}{先辨取样节点，再消去内部变量}
+记图中左上黑点为 $w(n)$，$q=z^{-1}$。按图，两个延时支路反馈到该点，故
+\[
+ w(n)=x(n)+5w(n-1)-2w(n-2),\qquad
+ W(z)=\frac{X(z)}{1-5q+2q^2}.
+\]
+\keypt{按画出的连线}上方增益 8 与中间的 3 都取 $w(n)$，输出为 $11w(n)-3w(n-1)-w(n-2)$。故零状态下
+\[
+ H(z)=\boxed{\frac{11-3q-q^2}{1-5q+2q^2}},
+ \qquad y(n)-5y(n-1)+2y(n-2)=11x(n)-3x(n-1)-x(n-2).
+\]
+\keypt{按两子系统独立并联}若上方支路应从反馈之前的输入点引出，则
+\[
+ H(z)=8+\frac{3-3q-q^2}{1-5q+2q^2}=\frac{11-43q+15q^2}{1-5q+2q^2}.
+\]
+此时差分方程左边不变，右边为 $11x(n)-43x(n-1)+15x(n-2)$。取单位冲激，$w(0)=1,w(1)=5$，两种连线均得 $y(0)=11$，而 $y(1)$ 分别为 52 和 12，不能混用。
+\Q{三、3　序列分解}{共轭反折及 DTFT}
+由于 $x(n)$ 为实序列，$x_e(n)=[x(n)+x(-n)]/2$，$x_o(n)=[x(n)-x(-n)]/2$。
+\[
+\begin{array}{c|rrrrr}
+ n&-2&-1&0&1&2\\\hline
+ x(n)&5&4&-2&3&2\\
+ x_e(n)&7/2&7/2&-2&7/2&7/2\\
+ x_o(n)&3/2&1/2&0&-1/2&-3/2
+\end{array}
+\]
+代入 $\sum_n x(n)\eu^{-\iu\omega n}$，分别把 $\pm1,\pm2$ 的指数配对得
+\[
+ X_e=-2+7\cos\omega+7\cos2\omega,\qquad
+ X_o=\iu(\sin\omega+3\sin2\omega).
+\]
+检验 $X_e(0)=12=\sum x(n)$，$X_o(0)=0$。二者相加恢复原序列的 DTFT。
+\Q{四、1　循环卷积求线性卷积}{补零至 7 点}
+两序列各长 4，取 $N=7$，用 0 补齐尾部。每项 $y(n)=\sum_{k=0}^3h((n-k)\bmod7)$，即每次相加 4 个连续样值。依次得
+\[
+ y=\{1,\ 1+2,\ 1+2+3,\ 1+2+3+4,\ 2+3+4,\ 3+4,\ 4\}
+   =\boxed{\{1,3,6,10,9,7,4\}} .
+\]
+下标从 0 至 6，和为 $40=4\times10$。长度足够所以没有周期折叠。
+\newpage
+\Q{四、2　系统函数与并联结构}{零极点和部分分式}
+\keypt{（1）系统函数}初始静止，$q=z^{-1}$，对差分方程两端作 $z$ 变换得
+\[
+ H(z)=\frac{1+2q}{1-2q+0.75q^2}
+ =\frac{z(z+2)}{(z-0.5)(z-1.5)}.
+\]
+\keypt{（2）零极点}两个零点为 $0,-2$，两个极点为 $1/2,3/2$。题中未指定收敛域，按因果实现时 ROC 为 $|z|>1.5$，因而不稳定。若要求稳定则应取 $0.5<|z|<1.5$，对应双边冲激响应。
+\begin{center}
+\begin{tikzpicture}[scale=1.95,font=\small]
+\draw[axis](-2.45,0)--(2.3,0)node[below]{$\Re z$};
+\draw[axis](0,-1.2)--(0,1.26)node[right]{$\Im z$};
+\draw[densely dashed,ink](0,0)circle(1) node[below right,xshift=1.7mm,yshift=-1.95cm]{$|z|=1$};
+\node[key,inner sep=0pt]at(0.5,0){$\boldsymbol{\times}$};\node[above]at(0.5,0){$1/2$};
+\node[key,inner sep=0pt]at(1.5,0){$\boldsymbol{\times}$};\node[above]at(1.5,0){$3/2$};
+\node[draw=tealnote,fill=white,thick,circle,inner sep=2.25pt]at(-2,0){};\node[below right]at(-2,0){$-2$};
+\node[draw=tealnote,fill=white,thick,circle,inner sep=2.25pt]at(0,0){};\node[below right]at(0,0){$0$};
+\node[anchor=west]at(1.2,1){$\times$ 极点};
+\node[anchor=west]at(1.2,.68){$\circ$ 零点};
+
+\end{tikzpicture}
+\end{center}
+\keypt{（3）分式并联}令 $H=A/(1-0.5q)+B/(1-1.5q)$。比较分子得 $A+B=1,\ 1.5A+0.5B=-2$，故 $A=-2.5,\ B=3.5$。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\node[dot,label=left:{$x(n)$}](i)at(0,0){};
+\node[sum](add)at(8.2,0){$+$};
+\foreach \pos/\den/\gain in {1/{0.5}/{-2.5},-1/{1.5}/{3.5}}{
+ \node[box,minimum width=3cm](p)at(3,1.03*\pos){$\dfrac1{1-\den z^{-1}}$};
+ \node[box](g)at(6.15,1.03*\pos){$\gain$};
+ \draw[axis](i)|-(p);\draw[axis](p)--(g);\draw[axis](g)-|(add);
+}
+\draw[axis](add)--++(1,0)node[right]{$y(n)$};
+\end{tikzpicture}
+\end{center}
+各一阶块的实现为 $v_i(n)=x(n)+p_iv_i(n-1)$，输出 $y=-2.5v_1+3.5v_2$。在零初态单位冲激下，$y(0)=1$，$y(1)=-2.5(0.5)+3.5(1.5)=4$，原方程同样给出 $y(1)=2+2=4$。
+\newpage
+\Q{四、3　模拟原型转换}{极点映射、稳定性与混叠}
+\keypt{（1）分解与采样}按因果模拟系统，先写为
+\[
+ H_a(s)=\frac1{6(s+1/3)(s+1/2)}=\frac1{s+1/3}-\frac1{s+1/2}.
+\]
+故 $h_a(t)=(\eu^{-t/3}-\eu^{-t/2})u(t)$。$T=1$ 时两种采样增益约定相同，令 $a=\eu^{-1/3},b=\eu^{-1/2}$，有
+\[
+\begin{aligned}
+ h(n)&=(a^n-b^n)u(n),\\
+ H(z)&=\frac1{1-az^{-1}}-\frac1{1-bz^{-1}}
+      =\boxed{\frac{(a-b)z^{-1}}{1-(a+b)z^{-1}+abz^{-2}}}\\
+ &\approx\frac{0.110001z^{-1}}{1-1.323062z^{-1}+0.434598z^{-2}} .
+\end{aligned}
+\]
+分子无常数项，$h(0)=0$。展开首项 $h(1)=a-b$，与直接取样一致。另有 $ab=\eu^{-5/6}$，可据此核对分母末项。
+\keypt{（2）因果稳定性}取样所得 $h(n)$ 在 $n<0$ 为 0，两个极点为 $a\approx0.71653,b\approx0.60653$。因果 ROC 为 $|z|>a$，包含单位圆，且
+\[
+ \sum_{n=0}^{\infty}|h(n)|=\frac1{1-a}-\frac1{1-b}<\infty.
+\]
+故系统因果且 BIBO 稳定。
+\keypt{（3）脉冲响应不变法}对因果模拟滤波器，若 $H_a(s)=\sum_i A_i/(s-p_i)$，取 $h(n)=T h_a(nT)$，则
+\[
+ H(z)=T\sum_i\frac{A_i}{1-\eu^{p_iT}z^{-1}} .
+\]
+模拟左半平面极点映入单位圆，保留采样时刻的冲激响应形状，主频带频率线性对应 $\omega=\Omega T$。模拟谱以 $2\pi/T$ 为间隔重复叠加，故高频不充分衰减时会混叠，适于带限近似较好的低通或带通。若定义不乘 $T$，仅改变增益。
+\keypt{双线性变换法}双线性变换 $s=(2/T)(1-z^{-1})/(1+z^{-1})$ 保持稳定性，在主值频带内一一映射，无频率混叠，适用低通、高通等多种滤波器。代价是 $\Omega=(2/T)\tan(\omega/2)$ 非线性，须在指定边缘预畸变，且一般不保持采样冲激响应。
+\end{document}

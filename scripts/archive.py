@@ -64,8 +64,15 @@ def variant_label(variant):
     return f'{variant} 卷' if re.fullmatch('[A-Z]', variant) else f'（{variant}）'
 
 
+def assessment(row):
+    """期中原卷没有卷别栏时省略占位，保留卷别未拍到等来源说明。"""
+    if row['exam'] == '期中' and row['variant'] == '未列卷别':
+        return '期中考试'
+    return f"{row['exam']} {variant_label(row['variant'])}"
+
+
 def heading(row):
-    return f"{row['year']} 学年 第{row['term']}学期 {row['exam']} {variant_label(row['variant'])}"
+    return f"{row['year']} 学年 第{row['term']}学期 {assessment(row)}"
 
 
 def title(row, kind, folder):
@@ -181,13 +188,13 @@ def table(rows):
                 d = Path(r[k])
                 links.append(f"[阅读]({SITE}#{r['id']}/{k}) · [PDF]({pdf(d).as_posix()}) · [源码]({r[k]}/main.tex)")
             lines.append(
-                f"| {r['year']} · 第{r['term']}学期 | {r['exam']} {variant_label(r['variant'])} | "
+                f"| {r['year']} · 第{r['term']}学期 | {assessment(r)} | "
                 f"{r['dept']} | {r['author']} | {r['date']} | {' | '.join(links)} |"
             )
         lines.append('')
         for r in items:
             lines.append(
-                f"- **{r['year']} 第{r['term']}学期 {r['exam']} {variant_label(r['variant'])}**"
+                f"- **{r['year']} 第{r['term']}学期 {assessment(r)}**"
                 f"　{r['topics']}。{r['note']}"
             )
     return '\n'.join(lines)

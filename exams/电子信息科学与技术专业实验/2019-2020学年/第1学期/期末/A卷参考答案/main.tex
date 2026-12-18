@@ -1,0 +1,260 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
+\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{archiveink}{HTML}{183951}
+\definecolor{archivegreen}{HTML}{006459}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}电子信息科学与技术专业实验}
+\fancyhead[R]{\footnotesize 2019–2020学年\quad 第1学期\quad 参考答案}
+\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
+\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\usepackage{listings}
+\lstset{language=Verilog,basicstyle=\small\ttfamily,keywordstyle=\color{ink}\bfseries,commentstyle=\color{tealnote},numberstyle=\scriptsize\color{gray},tabsize=2,showstringspaces=false,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+
+\newcommand{\gap}[1]{\underline{\hspace{8pt}（#1）\hspace{8pt}}}
+\newcommand{\pinsource}{见 \href{https://www.terasic.com.tw/wiki/images/f/f2/DE2_115_manual.pdf}{Terasic DE2-115 手册}表 4-1、4-3。LED 为高电平点亮，红灯所在 I/O 标准为 2.5 V。滑动开关的 I/O 标准按 JP7 实际设置。约束前应核对随板工程的引脚表。}
+\newcommand{\pinsteps}{在 Quartus II 建立对应开发板器件的工程，编译分析顶层端口。在 Pin Planner 中按上表设置 Location 和 I/O Standard。完成全编译，检查无引脚冲突，用 USB-Blaster 经 JTAG 下载生成的 \texttt{.sof}。逐一拨动开关，稳定后检查输出。}
+
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\begingroup\small
+\Q{一、填空速查}{20 空，每空 1 分}
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{.99\linewidth}{cXcX}\toprule
+空号&答案&空号&答案\\\midrule
+1&Pin Planner（引脚规划器）&11&正交函数集（正交基）\\
+2&Assignment Editor（分配编辑器）&12&基波\\
+3&编写或导入 QSF 约束&13&高次谐波\\
+4&空间冗余&14&IIR\\
+5&时间冗余&15&FIR\\
+6&结构冗余&16&反向传播\\
+7&运动矢量&17&权值\\
+8&预测误差（残差）&18&阈值（或偏置）\\
+9&峰值信噪比（PSNR）&19&归一化\\
+10&小&20&模拟输出\\\bottomrule
+\end{tabularx}
+\end{center}
+\Q{一、逐题说明}{}
+\begin{enumerate}[itemsep=3pt]
+\item \K{约束入口}　图形界面外也可在 QSF 写入 \texttt{set\_location\_assignment PIN\_AB28 -to Cin}。同一顶层端口只需要一组相容约束。参见 \href{https://cdrdv2-public.intel.com/653805/quartusii_handbook_9_1.pdf}{Quartus II 手册}的引脚设置章节。
+\item \K{相关性}　相邻像素相似产生空间冗余，相邻帧相似产生时间冗余，重复纹理产生结构冗余。按教材分类，结构冗余也可细分；参看\href{https://www.tup.tsinghua.edu.cn/upload/books/yz/075552-01.pdf}{《数据统计与数据预处理》第二章}。
+\item \K{运动补偿}　设解码端有相同的参考帧 $R$，运动矢量 $\boldsymbol v$ 给出预测位置。当前块 $B(\boldsymbol p)=R(\boldsymbol p+\boldsymbol v)+e(\boldsymbol p)$。残差 $e$ 也须无损保存才可完全恢复；对残差量化则只能近似恢复。
+\item \K{质量评价}　同一峰值 $L$ 下，$\mathrm{PSNR}=10\log_{10}(L^2/\mathrm{MSE})$。均方误差减半时约提高 3.01 dB。压缩比越大不保证失真越小，所以这里不能填压缩比。
+\item \K{展开条件}　正交保证各系数可由投影得到。完备保证所有容许信号都能在均方意义下被该系统逼近，不会漏掉与整个集合正交的非零分量。
+\item \K{周期与频率}　$f_0=1/T=0.5\,\mathrm{Hz}$，其余列出的为 3、5、7 等奇数倍谐波。
+\item \K{数字滤波}　IIR 借助极点通常所需阶数较低。实系数 FIR 若关于中点对称或反对称，可得到严格广义线性相位。原题“够实现”按“能够实现”理解。
+\item \K{前向与反向}　前向计算预测，反向经链式法则从输出层求至隐层的梯度。
+\item \K{梯度更新}　参数 $\theta\in\{W,b\}$ 按 $\theta\gets\theta-\eta\,\partial L/\partial\theta$ 更新，使用阈值形式时 $b=-\theta_{\rm th}$。
+\item \K{幅度缩放}　各特征列分别减去训练最小值、除以训练极差。测试集沿用同一变换，不能据测试结果重算训练尺度。
+\item \K{采集板}　模拟输出用数模转换将数字指令还原为电压或电流，与模拟输入的模数转换形成互补。
+\end{enumerate}
+\endgroup
+
+\newpage
+\begingroup\small
+\Q{二、1．基于 FPGA 的设计流程}{6 分}
+确定功能、接口和时钟指标，选择器件；划分模块，用 HDL 或原理图输入；编写测试激励作功能仿真；综合并分配器件引脚、I/O 标准和时序约束；布局布线，作静态时序分析，必要时作时序仿真；生成配置文件、下载、实测。不满足要求时，按功能错误、约束错误或时序违例返回对应步骤。
+
+\Q{二、2．一位全加器上板}{6 分}
+\begin{center}
+\begin{tabular}{cll}\toprule
+顶层端口&板上资源&封装位置（加前缀 \texttt{PIN\_}）\\\midrule
+Ain、Bin、Cin&SW[2]、SW[1]、SW[0]&AC27、AC28、AB28\\
+Co、Sum&LEDR[1]、LEDR[0]&F19、G19\\\bottomrule
+\end{tabular}
+\end{center}
+\pinsource
+
+\pinsteps
+\begin{center}
+\begin{tabular}{c*{8}{c}}\toprule
+Ain Bin Cin&000&001&010&011&100&101&110&111\\
+Co Sum&00&01&01&10&01&10&10&11\\\bottomrule
+\end{tabular}
+\end{center}
+按数值复核 $2\mathrm{Co}+\mathrm{Sum}=\mathrm{Ain}+\mathrm{Bin}+\mathrm{Cin}$。例如 011 的数值和为 2，只有进位灯亮。
+
+\Q{二、3．啸叫抑制}{6 分}
+扬声器到话筒再到放大器构成正反馈环路。某频率上环路相位接近 $2k\pi$ 且幅值增益达到或超过 1 时，微小扰动可能维持或增长。
+\begin{itemize}[itemsep=2pt]
+\item 降低增益、调整话筒与扬声器的间距或指向，直接降低声反馈增益。
+\item 检出啸叫频率后放置窄带陷波器，使该频率处环路增益降到 1 以下，保留其余频带。
+\item 用扬声器驱动信号作参考，自适应估计声反馈通道，从话筒信号中减去估计的反馈分量。
+\item 也可小幅移频，使每次循环不在同一频率相干叠加，但可能影响音色。
+\end{itemize}
+
+\Q{二、4．啸叫检测}{6 分}
+典型啸叫在短时谱上呈突出的窄带峰，峰频跨帧较稳定，起振阶段幅度持续上升。分帧加窗作 FFT，找高于噪声底的局部极大。设峰值功率为 $P_k$，去掉主瓣后邻域平均功率为 $\bar P$，计算 $10\log_{10}(P_k/\bar P)$。同时检查峰值占帧总能量的比例及连续若干帧的频率偏差。满足幅度、持续性和频率稳定条件才报警，用较低退出阈值防止反复开关。还应检查谐波结构，避免把单帧乐音峰误判为啸叫。
+
+\Q{二、5．车牌识别模块}{6 分}
+\begin{enumerate}[itemsep=2pt]
+\item \K{采集和预处理}　获得车辆图像，校正照明，按需灰度化、降噪和增强对比度。
+\item \K{定位}　利用牌照颜色、密集竖直边缘和连通区域的长宽比筛选候选框，裁出车牌。
+\item \K{校正与分割}　校正倾斜和透视，二值化后清除外框和孤立噪点。利用垂直投影的谷值或连通域边界分成单字符。
+\item \K{识别}　字符对齐，缩放至统一网格。对图像 $X$ 与同尺寸模板 $T_j$ 计算 $d_j=\sum_{u,v}(X_{uv}-T_{j,uv})^2$，选距离最小的类别。完全重合时 $d_j=0$。
+\item \K{组合与复核}　按字符位置的合法类别及车牌格式校验。若首选和次选得分过近，保留候选或提示复核，避免强行判读。
+\end{enumerate}
+\endgroup
+
+\newpage
+\Q{三、1．4-16 译码器}{10 分}
+约定无使能端、高电平有效，输入为 4 位无符号整数 $i$，输出从 0 开始编号，只有第 $i$ 位为 1。
+\begin{lstlisting}
+module decoder4x16 (
+    input  wire [3:0]  din,
+    output wire [15:0] dout
+);
+    assign dout = 16'h0001 << din;
+endmodule
+\end{lstlisting}
+左操作数明确为 16 位，不会在左移至最高位时截掉。若硬件低有效，对整个结果取反即可。
+\begin{center}
+\begin{tabular}{ccccccccc}\toprule
+输入十六进制&0&1&2&3&4&5&6&7\\
+输出十六进制&0001&0002&0004&0008&0010&0020&0040&0080\\\midrule
+输入十六进制&8&9&A&B&C&D&E&F\\
+输出十六进制&0100&0200&0400&0800&1000&2000&4000&8000\\\bottomrule
+\end{tabular}
+\end{center}
+校验非零且 $\mathrm{dout}\mathbin{\&}(\mathrm{dout}-1)=0$，并检查唯一高位等于输入编号。
+
+\Q{三、2．音乐分类的 BP 网络}{12 分，先划分再归一化}
+按题意给出一组可行的参数。输入 24 个特征，隐层 16 个双曲正切单元，输出 4 个 softmax 概率。先按类别各取 400 个训练、100 个测试。标签只生成目标值，严禁把第 1 列当作预测特征。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,font=\small]
+\foreach \x/\xlab/\n/\d in {0/输入/24/1,5/隐层/16/2,10/输出/4/3}{
+ \node[draw,align=center,minimum width=30mm,minimum height=11mm](a\d)at(\x,0){\xlab\\$\n$ 维};}
+\draw[->](a1)--node[above]{$W_1,b_1$}node[below]{$\tanh$}(a2);
+\draw[->](a2)--node[above]{$W_2,b_2$}node[below]{softmax}(a3);
+\draw[->,dashed](a3.south)--++(0,-.75)-|node[below,pos=.25]{损失梯度反传}(a1.south);
+\end{tikzpicture}
+\end{center}
+列向量为样本，训练输入 $X\in\mathbb R^{24\times1600}$，目标 $T\in\mathbb R^{4\times1600}$ 每列只有一项为 1。偏置按列广播。令
+\[
+ H=\tanh(W_1X+b_1),\quad Z=W_2H+b_2,\quad
+ P_{ij}=\frac{e^{Z_{ij}}}{\sum_{k=1}^4 e^{Z_{kj}}}.
+\]
+以平均交叉熵 $L=-\tfrac1{1600}\sum_{i,j} T_{ij}\ln P_{ij}$ 为损失，反向传播为
+\[
+ D_2=(P-T)/1600,\qquad D_1=(W_2^{\mathsf T}D_2)\odot(1-H\odot H),
+\]
+\[
+ \nabla_{W_2}L=D_2H^{\mathsf T},\quad \nabla_{W_1}L=D_1X^{\mathsf T}.
+\]
+偏置梯度分别是对应 $D$ 的各列之和。计算 $D_1$ 时必须用更新前的 $W_2$。
+
+\newpage
+\Q{三、2．续}{MATLAB 脚本，使用支持隐式扩展的矩阵运算}
+\begingroup\small
+约定每个 MAT 文件中含唯一的数值矩阵，形状为 $500\times25$ 或其转置。程序用行末断言核标签、样本数和测试集覆盖情况，矩阵方向不符合时先转置。
+\begin{lstlisting}[language=Matlab,basicstyle=\footnotesize\ttfamily]
+rng(19,'twister'); A = zeros(2000,25); tr = []; te = [];
+for k = 1:4
+    S = load(sprintf('data%d.mat',k));
+    names = fieldnames(S); assert(numel(names)==1);
+    B = double(S.(names{1}));
+    if isequal(size(B),[25 500]), B = B.'; end
+    assert(isequal(size(B),[500 25]) && all(B(:,1)==k));
+    assert(all(isfinite(B(:))));
+    ix = (k-1)*500 + (1:500);
+    A(ix,:) = B;
+    idx = ix(randperm(500));
+    tr = [tr idx(1:400)];
+    te = [te idx(401:500)];
+end
+assert(numel(tr)==1600 && numel(te)==400 && isempty(intersect(tr,te)));
+X = A(tr,2:25).'; U = A(te,2:25).';
+y = A(tr,1).'; actual = A(te,1).';
+lo = min(X,[],2); span = max(X,[],2)-lo;
+fixed = span==0; span(fixed) = 1;
+X = (X-lo)./span; U = (U-lo)./span;
+X(fixed,:) = 0; U(fixed,:) = 0;
+I = eye(4); T = I(:,y);
+W1 = randn(16,24)/sqrt(24); b1 = zeros(16,1);
+W2 = randn(4,16)/4; b2 = zeros(4,1);
+eta = 0.1;
+for epoch = 1:500
+    H = tanh(W1*X+b1); Z = W2*H+b2;
+    E = exp(Z-max(Z,[],1)); P = E./sum(E,1);
+    D2 = (P-T)/size(X,2);
+    D1 = (W2.'*D2).*(1-H.^2);
+    W2 = W2-eta*(D2*H.'); b2 = b2-eta*sum(D2,2);
+    W1 = W1-eta*(D1*X.'); b1 = b1-eta*sum(D1,2);
+end
+scores = W2*tanh(W1*U+b1)+b2;
+[~,pred] = max(scores,[],1);
+C = accumarray([actual(:),pred(:)],1,[4,4]);
+assert(all(sum(C,2)==100));
+disp(C);
+fprintf('Accuracy = %.2f%%\n',100*mean(pred==actual));
+\end{lstlisting}
+测试时 softmax 不改变最大分量的下标，直接对分数取最大值即可。混淆矩阵按行是真实类别、按列是预测类别，四行各 100 个样本。总准确率等于 $\mathrm{tr}(C)/400$。未附 MAT 文件，无法给出实测值。
+\endgroup
+
+\newpage
+\begingroup\small
+\Q{四、1．可变模计数器}{12 分}
+\K{状态与控制}　用 6 个触发器覆盖 $0\sim63$，约定 \texttt{sel64}=0 时模 16，为 1 时模 64，\texttt{rst} 为同步高有效清零。模值选择用一个条件运算符完成，终值取模数减 1。
+\begin{lstlisting}
+module mod_counter (
+    input wire clk,
+    input wire rst,
+    input wire sel64,
+    output reg [5:0] q
+);
+    wire [5:0] last;
+    assign last = sel64 ? 6'd63 : 6'd15;
+
+    always @(posedge clk) begin
+        if (rst || (q >= last))
+            q <= 6'd0;
+        else
+            q <= q + 6'd1;
+    end
+endmodule
+\end{lstlisting}
+\K{周期校验}　复位后模 16 的序列为 $0,1,\ldots,15,0$，模 64 为 $0,1,\ldots,63,0$，分别经历 16 和 64 次上升沿回到零。终值也占一拍，若把终值设为 16，实际会多计一拍。
+
+\K{切换边界}　使用“大于等于”可处理从模 64 缩到模 16 时计数已越界的情况。如当前为 37，切小后下一拍归零；当前为 14 则下一拍到 15，再归零。反向切换时，若当前为 15 且已选模 64，下拍到 16。约定选择信号在采样沿前已稳定，板上异步开关应先同步。
+
+\Q{四、2．电影的存储空间}{16 分，先按原印每分钟 25 帧}
+设 RGB 每通道 8 位，每像素 3 B，不含音频、封装及文件系统开销。每行 $1920\times3=5760$ B，恰为 4 的倍数，所以 BMP 行末不需填充。每帧像素占
+\[
+ F=1920\times1080\times3=6\,220\,800\ {\rm B}.
+\]
+\begin{itemize}[itemsep=2pt]
+\item 按题面每分钟 25 帧，帧数为 $120\times25=3000$。仅像素占
+$3000 F=\boxed{18\,662\,400\,000\ {\rm B}}$，约 $17.381$ GiB。若每帧为无调色板的常见 24 位 BMP，另计 14 B 文件头和 40 B 信息头，得 $3000(F+54)=18\,662\,562\,000$ B。
+\item 若原意为每秒 25 帧，帧数 $120\times60\times25=180000$，仅像素为 $1\,119\,744\,000\,000$ B，约 $1042.843$ GiB。各帧均带上述头部时为 $1\,119\,753\,720\,000$ B。两种结果均相差 60 倍，恰好对应分钟和秒的换算。
+\end{itemize}
+
+\K{压缩方案}　RGB 转换为亮度、色度分量，按需进行色度降采样，利用人眼对色度细节相对不敏感的特点。按组插入帧内编码帧，利用空间预测降低帧内冗余；其余帧通过块匹配估计运动，用已重建的参考帧作运动补偿，只编码预测残差和运动信息。对残差作变换、量化和熵编码以利用能量集中与统计冗余。场景切换时可重新插入帧内帧，避免继续使用失配的参考图像。
+
+\K{质量检查}　比较压缩前后码率和重建图像的 PSNR，并检查快速运动处的块效应。若必须无损恢复，则不降采样、不作有损量化，改用可逆预测和残差的无损编码。
+\endgroup
+\end{document}
