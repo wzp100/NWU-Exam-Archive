@@ -1,44 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}人工智能简史}
-\fancyhead[R]{\footnotesize 2024–2025学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newenvironment{Essay}{\par\begingroup\small\setlength{\parindent}{2em}\setlength{\parskip}{3pt}\setlength{\baselineskip}{15.35pt}}{\par\endgroup}
 \newcommand{\T}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent{\heiti\color{ink}#1}\par\nobreak}
 \newcommand{\R}[1]{\textsuperscript{\textcolor{key}{[#1]}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、知识图谱怎样走到今天}{选题二　知识图谱}
+\NWPart{一、知识图谱怎样走到今天}{选题二　知识图谱}
 \Hint{以下为两篇独立的非官方示范作答，以 2024 年秋可用的研究为时间边界。第二题示范学科为计算机科学与技术。方括号标注对应卷末参考资料。}
 \begin{Essay}
 如果问图书管理员“有没有这位老师出过的关于傅里叶变换的题”，他很可能先问我，找哪一年的哪门课，教师署名有没有异体字，是否也接受学生回忆的版本。对于一个人，这些都是很自然的追问。对于计算机，回答却要经过几次转换。首先得知道两种写法是否指同一人，其次要看人和试题的关系是命题、审批还是编写题解，最后还要判断哪些题目真正涉及傅里叶变换。知识图谱的发展史，可以沿着这几个看似平常的问题来理解。
@@ -77,7 +49,7 @@
 
 回到开头的图书馆。最有用的答案，会告诉我哪些试题确有这位老师的印刷署名，哪些只有同学回忆，还会给出能看清公式的版本。知识图谱的历史中，概念表示、数据交换、协作维护和机器学习各解决了一部分困难。让机器知道怎样沿关系寻找资料，也让人能检查每一步所依据的资料，才有可能把更多联系转化为更可靠的知识。
 \end{Essay}\newpage
-\Q{二、把一叠照片整理成可复核的试卷}{计算机科学与技术专业示例}
+\NWPart{二、把一叠照片整理成可复核的试卷}{计算机科学与技术专业示例}
 \begin{Essay}
 一张试卷被手机拍了两次。第一张照片平整，题干里的求和上限却被顶端阴影遮住。第二张照片略有倾斜，正好看得清那个数字。有同学又发来一份标题相同的电子文档，里面的末题换成了另一张电路图。面对这三份资料，哪一份应当保留，哪些内容可以合并，怎样才能让下次复习的人确认自己看到的是原题？这是一个同时涉及计算机视觉、自然语言处理、信息检索和软件工程的问题。
 
@@ -127,7 +99,7 @@
 回到开头的三份材料，我会保留两张相互补足的照片，把那个上限与清晰区域关联起来。电子文档由于末题不同，单独建立版本，待卷头或更多页面提供证据后再确定关系。通过这个例子可以看到，人工智能适合在大量候选中寻找相似之处、恢复复杂版面和整理表达。计算机专业还需要提供明确的对象模型、可靠的计算验证、谨慎的权限边界和可追溯的改动记录。下一位读者能够指出一个错误，并且找到足够的信息来修正它，才说明这份档案真正有用。
 \end{Essay}
 \newpage
-\Q{参考资料}{按正文首次出现顺序列示}
+\NWPart{参考资料}{按正文首次出现顺序列示}
 {\small
 \begin{enumerate}[label={[\arabic*]},leftmargin=2.6em,itemsep=4pt,parsep=0pt]
 \item \K{语义网络}　\href{https://cse.buffalo.edu/faculty/shapiro/Papers/sha79d.pdf\#page=1}{Shapiro，SNePS 语义网络处理系统（1979），引言}。
@@ -150,7 +122,7 @@
 \item \K{段落检索}　\href{https://aclanthology.org/2020.emnlp-main.550/}{Karpukhin 等，Dense Passage Retrieval（2020）}。
 \item \K{风险管理}　\href{https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf\#page=25}{NIST，人工智能风险管理框架 1.0（2023）}。
 \end{enumerate}}
-\Q{算例复核}{下表为示范数据}
+\NWPart{算例复核}{下表为示范数据}
 \begin{center}\small
 \begin{tabular}{lrrrrrrr}
 \toprule

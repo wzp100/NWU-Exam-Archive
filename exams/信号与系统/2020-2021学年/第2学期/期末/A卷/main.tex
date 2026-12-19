@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2020–2021学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,25 +11,25 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数 245　满分 100 分\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\sname
-\Q{一、简答题}{共 3 题，每题 4 分，共 12 分}
+\NWStudents
+\NWPart{一、简答题}{共 3 题，每题 4 分，共 12 分}
 \begin{enumerate}
 \item 什么是信号？信号具有哪些属性？
 \item 什么是系统？系统可分为哪些类型（至少 3 种）？
 \item 比较说明傅里叶变换和拉普拉斯变换的优缺点。
 \end{enumerate}
-\Q{二、单选题}{共 8 题，每题 2 分，共 16 分}
+\NWPart{二、单选题}{共 8 题，每题 2 分，共 16 分}
 \begin{enumerate}[itemsep=4pt]
 \item 下列关于线性时不变系统的说法，正确的是\pick。
 \begin{enumerate}[label=\Alph*.,itemsep=0pt,topsep=2pt]
@@ -80,9 +53,9 @@
 \item 某频谱受限信号 $f(t)$ 的最高频率为 200 Hz，则由采样定理知，对信号 $f(t)\ast f(t)$ 进行时域采样的最小采样频率是\pick。
 \four{200 Hz}{100 Hz}{800 Hz}{400 Hz}
 \end{enumerate}
-\Warn{二、8 两函数之间有一枚带尖角的粗点，按星号转写。原图像素有限，运算含义在解答中分列。}
+\NWNote{二、8 两函数之间有一枚带尖角的粗点，按星号转写。原图像素有限，运算含义在解答中分列。}
 \newpage
-\Q{三、填空题}{每空 1 分，共 22 分}
+\NWPart{三、填空题}{每空 1 分，共 22 分}
 \begin{enumerate}[itemsep=7pt]
 \item 自由响应是指\gap[17mm]，强迫响应是指\gap[17mm]，自由响应和强迫响应组合构成\gap[17mm]。\\零状态响应是\gap[32mm] 时系统的响应，它和系统的激励 $f(t)$ 和冲激响应 $h(t)$ 之间的关系为\gap[32mm]。
 \item 卷积运算图解法的步骤是\gap[16mm]、\gap[16mm]、\gap[16mm]、\gap[16mm]、\gap[16mm]。
@@ -93,7 +66,7 @@
 \item 信号 $\frac{\sin100t}{t}$ 的奈奎斯特采样间隔为\gap[26mm]。
 \item 门函数 $g_\tau(t)$ 频谱函数的第一个零点为\gap，带宽为\gap，带宽与其脉冲宽度的关系为\gap[35mm]。
 \end{enumerate}
-\Q{四、综合题}{共 5 题，每题 10 分，共 50 分}
+\NWPart{四、综合题}{共 5 题，每题 10 分，共 50 分}
 \begin{enumerate}
 \item 已知周期信号波形如图 1(b) 所示，请给出其指数形式的傅里叶级数展开式。
 \item 已知某系统的频率响应函数 $H(\iu\omega)$ 如图 1(a) 所示，试求激励 $f(t)$（如图 1(b)）经过该系统的响应。
@@ -114,9 +87,9 @@
 \end{scope}
 \end{tikzpicture}\\图 1
 \end{center}
-\Space{17mm}
+\NWSpace{17mm}
 \newpage
-\Q{四、综合题（续）}{每题 10 分}
+\NWPart{四、综合题（续）}{每题 10 分}
 \begin{enumerate}[start=3]
 \item 已知系统微分方程为
 \[
@@ -128,7 +101,7 @@
 \item 求系统的零输入响应 $y_x(t)$。
 \item 求系统的零状态响应 $y_f(t)$。
 \end{enumerate}
-\Space{32mm}
+\NWSpace{32mm}
 \item 已知图 2 所示反馈系统，其子系统的系统函数为 $G(s)=\frac1{(s-1)(s+2)}$，求（1）子系统 $G(s)$ 是否稳定？（2）判定当常数 $k$ 满足什么条件时，该反馈系统是稳定的？
 \begin{center}
 \begin{tikzpicture}[font=\small]
@@ -137,9 +110,9 @@
 \draw[axis](y)|-(2.3,-1.05)node[above]{$k$};\draw[axis](2.3,-1.05)-|node[pos=.85,left]{$-$}(x);
 \end{tikzpicture}\\图 2
 \end{center}
-\Space{26mm}
+\NWSpace{26mm}
 \item 已知系统的系统函数为 $H(s)=\frac{s^2+4s}{s^3+6s^2+11s+6}$，请用三个一阶节级联的形式画出该系统的框图，并将其转化为时域框图。
-\Space{28mm}
+\NWSpace{28mm}
 \end{enumerate}
-\Warn{四、3 左端和初值处导数符号浅，按二阶方程转写。四、4 和四、5 右边缘少量缺字，据可辨问句补接。}
+\NWNote{四、3 左端和初值处导数符号浅，按二阶方程转写。四、4 和四、5 右边缘少量缺字，据可辨问句补接。}
 \end{document}

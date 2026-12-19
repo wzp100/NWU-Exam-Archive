@@ -1,44 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}程序设计基础}
-\fancyhead[R]{\footnotesize 2014–2015学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、阅读程序}{每题 4 分}
+\NWPart{一、阅读程序}{每题 4 分}
 \begin{center}
 \begin{tabular}{cl}\toprule 题号&主要输出内容\\\midrule
 1&\texttt{6}\\
@@ -64,7 +36,7 @@ i=6 j=144
 
 \Hint{上述五段程序沿用旧式题面。校验时加入标准输入输出头文件，并将省略返回类型的入口补写为 \texttt{int main(void)}，其余计算逻辑不变。}
 \newpage
-\Q{二、补充程序}{按空位出现的顺序给出}
+\NWPart{二、补充程序}{按空位出现的顺序给出}
 \K{1．每行的最大值}\quad 依次填 \texttt{p=j}、\texttt{x[i][p]}、\texttt{LineMax(x)}。每轮外循环都重新令 $p=0$，比较至当前列时 p 指向已经检查过的最大值。三行依次得到 7、6、8，输出行号为 0、1、2。
 
 \K{2．两条对角线}\quad 依次填 \texttt{j==k || j+k==4}、\texttt{a[j][k]=1}、\texttt{else a[j][k]=0}。副对角线的行列下标和为 $5-1=4$。中心位置只置一次 1，共有 $5+5-1=9$ 个 1。
@@ -90,9 +62,9 @@ int isprime(int x) {
 
 \K{5．最长字符串}\quad 填 \texttt{str[0]}、\texttt{sp=str[i]}、\texttt{sp}、\texttt{(int)strlen(sp)}。最后一空强转是为了与原格式 \texttt{\%d} 匹配，长度上限 80。比较使用严格小于号，并列时保留最先出现者。原题中的 \texttt{chanr} 应为 \texttt{char}，循环上界 \texttt{n} 应为 \texttt{N}。
 
-\Warn{原稿用 \texttt{gets}，无法限定长度。实际程序可用 \texttt{fgets} 按容量读入并处理换行、读入失败和超长行，再调用 \texttt{strlen}。}
+\NWNote{原稿用 \texttt{gets}，无法限定长度。实际程序可用 \texttt{fgets} 按容量读入并处理换行、读入失败和超长行，再调用 \texttt{strlen}。}
 \newpage
-\Q{四、编程题}{每题 10 分，按原卷编号}
+\NWPart{四、编程题}{每题 10 分，按原卷编号}
 \K{1．按奇偶选择倒数和}\quad 输入正整数，分母步长是 2。用 1.0 避免整数除法使大多数项变为零。
 \begin{Code}
 #include <stdio.h>

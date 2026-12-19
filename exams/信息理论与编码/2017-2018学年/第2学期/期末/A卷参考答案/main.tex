@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信息理论与编码}
-\fancyhead[R]{\footnotesize 2017–2018学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,14 +11,15 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题}{速查\quad 除非另注，对数底为 2}
+\NWPart{一、填空题}{速查\quad 除非另注，对数底为 2}
 \begin{tabularx}{\linewidth}{@{}rX@{}}
 \toprule 1&均匀，$\log_2 10\approx3.32193$，0.90309，0.09691\\
 3&4，1，5\\
@@ -56,34 +30,35 @@
 8&1，$\log_2(6)/5\approx0.51699$，01101（交叉概率小于 $1/2$）\\
 9&$2/3$，$W$，$2/3$，$W$，其中 $W=\bigl[\begin{smallmatrix}0&1\\0&1\\0&1\end{smallmatrix}\bigr]$\\\bottomrule
 \end{tabularx}
-\keypt{1．最大熵}10 个符号等概时单符号熵达到最大值。若讨论极限熵，还须各时刻独立。相对率 $r=H_\infty/H_{\max}=3/\log_2 10$，剩余度 $1-r$，两者之和为 1。
-\keypt{3．链式法则}原卷 $H(X/Y)$ 指 $H(X\mid Y)$。有 $H(Y\mid X)=7-3=4$，$I(X;Y)=3-2=1$，$H(Y)=7-2=5$。复核 $H(Y)-H(Y\mid X)=1$。
-\keypt{4．对称信道}记 $h(p)=-p\log_2p-(1-p)\log_2(1-p)$。条件熵恒为 $h(0.3)$，等概输入使输出熵为 1，容量 $C=1-h(0.3)$。
+\NWSolution{1.}{最大熵}10 个符号等概时单符号熵达到最大值。若讨论极限熵，还须各时刻独立。相对率 $r=H_\infty/H_{\max}=3/\log_2 10$，剩余度 $1-r$，两者之和为 1。
+\NWSolution{3.}{链式法则}原卷 $H(X/Y)$ 指 $H(X\mid Y)$。有 $H(Y\mid X)=7-3=4$，$I(X;Y)=3-2=1$，$H(Y)=7-2=5$。复核 $H(Y)-H(Y\mid X)=1$。
+\NWSolution{4.}{对称信道}记 $h(p)=-p\log_2p-(1-p)\log_2(1-p)$。条件熵恒为 $h(0.3)$，等概输入使输出熵为 1，容量 $C=1-h(0.3)$。
 \keypt{5、6．抽样与编码}按带限模型，实信号采样率取 $2f_m$，5 秒内自由度约为 $2\times10^6\times5=10^7$，每个样值仍连续。信源编码减少重复表示，信道编码有意增加校验信息以检错、纠错。
-\keypt{7．等长码}三元码要求 $3^\ell\ge100$，而 $3^4=81<100\le243=3^5$。
-\keypt{8．距离与速率}码字 10110 与 10010 仅一位不同，故最小距离为 1。每个码字提供 $\log_2 6$ bit，占 5 个二元符号。收到 01100 时，按原顺序与六个码字的距离为 $4,3,1,2,4,4$。交叉概率 $p<1/2$ 时似然 $p^d(1-p)^{5-d}$ 随距离减小而增大，故译为 01101。若 $p=1/2$ 则并列。
-\keypt{9．率失真边界}各行最小值为 1、0、1，均来自第 2 列，故 $D_{\min}=2/3$。零码率时固定重构符号，列平均失真为 2 与 $2/3$，取较小者就是 $D_{\max}$。两端都恒选第 2 列，因而 $R(D)$ 在所有可达失真上均为零。这里 $D_{\max}$ 指零码率起点。
+\NWSolution{7.}{等长码}三元码要求 $3^\ell\ge100$，而 $3^4=81<100\le243=3^5$。
+\NWSolution{8.}{距离与速率}码字 10110 与 10010 仅一位不同，故最小距离为 1。每个码字提供 $\log_2 6$ bit，占 5 个二元符号。收到 01100 时，按原顺序与六个码字的距离为 $4,3,1,2,4,4$。交叉概率 $p<1/2$ 时似然 $p^d(1-p)^{5-d}$ 随距离减小而增大，故译为 01101。若 $p=1/2$ 则并列。
+\NWSolution{9.}{率失真边界}各行最小值为 1、0、1，均来自第 2 列，故 $D_{\min}=2/3$。零码率时固定重构符号，列平均失真为 2 与 $2/3$，取较小者就是 $D_{\max}$。两端都恒选第 2 列，因而 $R(D)$ 在所有可达失真上均为零。这里 $D_{\max}$ 指零码率起点。
 \newpage
-\Q{二、判断题}{速查\quad 1．错\quad 2．对\quad 3．对\quad 4．错\quad 5．对}
-\keypt{1．记忆性}固定一维分布时符号熵不因相关性而增加。若各位是同一个等概比特的复制，单符号熵仍为 1，整串熵仅为 1，熵率趋于 0，剩余度趋于 1。
-\keypt{2．互信息}$I(X;Y)=D_{\rm KL}(p_{XY}\Vert p_Xp_Y)\ge0$，等号当且仅当独立。单次观测的点互信息则可以为负。
-\keypt{3．信道编码逆定理}设 $M$ 个消息等概、块长 $n$，由 Fano 不等式及 $I\le nC$ 有 $(1-P_e)\log_2M\le nC+1$。固定 $R>C$ 时，$P_e$ 不可能趋于零。
-\keypt{4．处理与随机性}数据处理不等式保证的是关于原信号的互信息不增加。随机处理可能增熵，例如对恒为 0 的输入异或独立公平比特，熵由 0 变 1。若限于离散确定映射 $Y=f(X)$ 才有 $H(Y)\le H(X)$。
-\keypt{5．率失真函数}平均失真不超过 $D$，允许长序列编码时，$R(D)$ 表示每个源符号所需平均比特数的下确界。有限长的码不一定精确达到。
-\Q{三、名词解释}{极限熵、差熵和两类编码准则}
-\keypt{1．极限熵}平稳离散信源的单位时间平均信息量为
+\NWPart{二、判断题}{答案速查}
+\NWQuick{5}{1&2&3&4&5}{错&对&对&错&对}
+\NWSolution{1.}{记忆性}固定一维分布时符号熵不因相关性而增加。若各位是同一个等概比特的复制，单符号熵仍为 1，整串熵仅为 1，熵率趋于 0，剩余度趋于 1。
+\NWSolution{2.}{互信息}$I(X;Y)=D_{\rm KL}(p_{XY}\Vert p_Xp_Y)\ge0$，等号当且仅当独立。单次观测的点互信息则可以为负。
+\NWSolution{3.}{信道编码逆定理}设 $M$ 个消息等概、块长 $n$，由 Fano 不等式及 $I\le nC$ 有 $(1-P_e)\log_2M\le nC+1$。固定 $R>C$ 时，$P_e$ 不可能趋于零。
+\NWSolution{4.}{处理与随机性}数据处理不等式保证的是关于原信号的互信息不增加。随机处理可能增熵，例如对恒为 0 的输入异或独立公平比特，熵由 0 变 1。若限于离散确定映射 $Y=f(X)$ 才有 $H(Y)\le H(X)$。
+\NWSolution{5.}{率失真函数}平均失真不超过 $D$，允许长序列编码时，$R(D)$ 表示每个源符号所需平均比特数的下确界。有限长的码不一定精确达到。
+\NWPart{三、名词解释}{极限熵、差熵和两类编码准则}
+\NWSolution{1.}{极限熵}平稳离散信源的单位时间平均信息量为
 \[
  H_\infty=\lim_{n\to\infty}\frac{H(X_1,\ldots,X_n)}n
  =\lim_{n\to\infty}H(X_n\mid X_1,\ldots,X_{n-1}).
 \]
 等式来自熵的链式分解和条件熵序列收敛。
-\keypt{2．差熵}连续随机变量密度为 $f(x)$ 时，差熵（微分熵）为 $h(X)=-\int f(x)\log_2 f(x)\ddt x$。它可为负，且随坐标尺度改变。
-\keypt{3．香农公式}带宽为 $B$ 的加性白高斯噪声信道，信号功率 $S$、带内噪声功率 $N$ 时，$C=B\log_2(1+S/N)$，单位为 bit/s。
-\keypt{4．Kraft 不等式}存在码长为 $\ell_i$ 的 $q$ 进制前缀码，当且仅当 $\sum_i q^{-\ell_i}\le1$。条件保证存在这种码长的前缀码，不能据此判定一组已给码字本身是否前缀无歧义。
-\keypt{5．最大似然译码}给定接收序列 $y$，选 $\hat x\in\arg\max_{x\in\mathcal C}P(y\mid x)$。等先验、等差错代价时，它同时使平均差错概率最小。
+\NWSolution{2.}{差熵}连续随机变量密度为 $f(x)$ 时，差熵（微分熵）为 $h(X)=-\int f(x)\log_2 f(x)\ddt x$。它可为负，且随坐标尺度改变。
+\NWSolution{3.}{香农公式}带宽为 $B$ 的加性白高斯噪声信道，信号功率 $S$、带内噪声功率 $N$ 时，$C=B\log_2(1+S/N)$，单位为 bit/s。
+\NWSolution{4.}{Kraft 不等式}存在码长为 $\ell_i$ 的 $q$ 进制前缀码，当且仅当 $\sum_i q^{-\ell_i}\le1$。条件保证存在这种码长的前缀码，不能据此判定一组已给码字本身是否前缀无歧义。
+\NWSolution{5.}{最大似然译码}给定接收序列 $y$，选 $\hat x\in\arg\max_{x\in\mathcal C}P(y\mid x)$。等先验、等差错代价时，它同时使平均差错概率最小。
 \newpage
-\Q{四、简答题}{信息流、编码极限、纠错与对偶}
-\keypt{1．系统模型}
+\NWPart{四、简答题}{信息流、编码极限、纠错与对偶}
+\NWSolution{1.}{系统模型}
 \begin{center}
 \begin{tikzpicture}[font=\small]
 \foreach \i/\x/\t/\v in {0/0/信源/信宿,1/2.75/信源编码/信源译码,2/5.6/信道编码/信道译码,3/8.4/调制/解调}{
@@ -95,14 +70,14 @@
 \end{tikzpicture}
 \end{center}
 信源产生消息，信源编码消除统计冗余，信道编码添加可校验的冗余，调制把码元映成适于信道传输的波形。信道引入噪声和失真。解调器恢复符号观测，信道译码检纠错，信源译码重建原消息，信宿接收。
-\keypt{2．信源编码定理}对离散无记忆信源，取 $n$ 次扩展并用 $q$ 进制唯一可译码，平均码长 $\bar L_n$ 满足 $\bar L_n\ge nH(X)/\log_2q$。存在前缀码使
+\NWSolution{2.}{信源编码定理}对离散无记忆信源，取 $n$ 次扩展并用 $q$ 进制唯一可译码，平均码长 $\bar L_n$ 满足 $\bar L_n\ge nH(X)/\log_2q$。存在前缀码使
 \[
  \frac{H(X)}{\log_2 q}\le\frac{\bar L_n}{n}
  <\frac{H(X)}{\log_2 q}+\frac1n.
 \]
 取码长 $\lceil-\log_q p(x^n)\rceil$ 即满足 Kraft 不等式和上界。增加分组长度可把每符号码长压至熵限附近。一般平稳有记忆源的渐近指标相应换成熵率。
-\keypt{3．最小距离}线性码 $d_{\min}$ 等于非零码字的最小重量。纠正任意 $t$ 位错需要不同码字的半径 $t$ 汉明球不相交，故 $d_{\min}\ge 2t+1$，即 $t_{\max}=\lfloor(d_{\min}-1)/2\rfloor$。只检错可保证检测 $d_{\min}-1$ 位错误。距离 3 的汉明码能纠一位，符合该式。
-\keypt{4．对偶关系}\par\smallskip
+\NWSolution{3.}{最小距离}线性码 $d_{\min}$ 等于非零码字的最小重量。纠正任意 $t$ 位错需要不同码字的半径 $t$ 汉明球不相交，故 $d_{\min}\ge 2t+1$，即 $t_{\max}=\lfloor(d_{\min}-1)/2\rfloor$。只检错可保证检测 $d_{\min}-1$ 位错误。距离 3 的汉明码能纠一位，符合该式。
+\NWSolution{4.}{对偶关系}\par\smallskip
 \begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
 方面&信道容量 $C$&率失真函数 $R(D)$\\\midrule
 定义&给定真实信道，$\max_{p(x)}I(X;Y)$&给定源分布，在 $\mathrm E d\le D$ 下最小化 $I(X;\hat X)$\\
@@ -111,7 +86,7 @@
 \end{tabularx}\par\smallskip
 若每个信源符号允许用 $\kappa$ 次信道，分离编码下需比较 $R(D)$ 与 $\kappa C$。严格小于时可渐近实现，大于时不可实现。
 \newpage
-\Q{五、1　黑白气象传真}{无记忆源与一阶马尔可夫源}
+\NWPart{五、1　黑白气象传真}{无记忆源与一阶马尔可夫源}
 \keypt{（1）独立时}概率空间写为 $\bigl[\begin{smallmatrix}\text{黑}&\text{白}\\0.3&0.7\end{smallmatrix}\bigr]$。每符号熵为
 \[
  H(X)=h(0.3)=-0.3\log_2 0.3-0.7\log_2 0.7\approx0.881291\ \mathrm{bit}.
@@ -120,14 +95,14 @@
 \[
  H_2(X)=H(X_2\mid X_1)=0.3h(0.2)+0.7h(0.1)=0.544875\ \mathrm{bit}.
 \]
-\Warn{原题给出的边缘概率和转移概率不满足平稳条件。$(0.3,0.7)P=(0.31,0.69)$。若求长期熵率，应先求平稳分布。}
+\NWNote{原题给出的边缘概率和转移概率不满足平稳条件。$(0.3,0.7)P=(0.31,0.69)$。若求长期熵率，应先求平稳分布。}
 由 $\pi_{\text{黑}}\cdot0.2=\pi_{\text{白}}\cdot0.1$ 和概率和为 1，得 $(1/3,2/3)$。稳态熵率
 \[
  H_\infty=\frac13h(0.2)+\frac23h(0.1)\approx0.553306\ \mathrm{bit}.
 \]
 若教材 $H_2$ 表示二元组平均每符号熵，需取 $[H(X_1)+H(X_2\mid X_1)]/2$，沿用初始分布时得 $0.713083$ bit。
 \keypt{（3）比较}二元源最大熵为 1。独立时剩余度为 $0.118709$，以上一时刻加权的条件熵计为 $0.455125$，按稳态熵率计为 $0.446694$。相关源可利用上一符号预测，剩余度更大，压缩空间更多。
-\Q{五、2　离散无记忆信道}{转移矩阵与全部最优输入}
+\NWPart{五、2　离散无记忆信道}{转移矩阵与全部最优输入}
 \keypt{（1）转移矩阵}输入、输出均从上到下编号，每个输入有两条概率 $1/2$ 的出边，最后一行绕回第一个输出。
 \[
  W=\frac12\begin{bmatrix}1&1&0&0\\0&1&1&0\\0&0&1&1\\1&0&0&1\end{bmatrix}.
@@ -138,7 +113,7 @@
 \]
 取 $u=0$ 时只发第二、四个符号，它们的可能输出集合互不相交，可无误传 1 bit，独立核实容量。
 \newpage
-\Q{五、3　二元信源}{霍夫曼编码与平均码长}
+\NWPart{五、3　二元信源}{霍夫曼编码与平均码长}
 \keypt{（1）熵与剩余度}$H=h(0.1)=0.468996$ bit/符号，剩余度 $1-H/\log_22=0.531004$。
 \keypt{（2）三次扩展}各序列概率是三位概率之积。以千分之一为单位，反复取最小两项，依次合并为
 \[
@@ -159,7 +134,7 @@
 \end{center}
 $\bar L_3=0.729+3(0.081)\times3+0.028\times5=1.598$ bit/组，即 $0.532667$ bit/源符号。效率 $3H/\bar L_3=88.05\%$。检验 $2^{-1}+3\cdot2^{-3}+4\cdot2^{-5}=1$，各次合并权重之和也为 1.598。
 \keypt{（3）极限}由 $NH\le\bar L_N<NH+1$，按源符号的平均码长 $\bar L_N/N\to H=0.468996$。若按每个扩展块计，码长随 $N$ 线性增长，不收敛到有限值。
-\Q{五、4　汉明码}{系统码约定、综合与附加奇校验}
+\NWPart{五、4　汉明码}{系统码约定、综合与附加奇校验}
 \keypt{（1）方程}题目未指定列序。规定 $c_6$ 到 $c_0$ 对应校验矩阵各列为 $111,110,101,011,100,010,001$，每行偶校验。令 $Hc^\mathsf T=0$，得
 \[
  c_2=c_6\oplus c_5\oplus c_4,\quad c_1=c_6\oplus c_5\oplus c_3,\quad

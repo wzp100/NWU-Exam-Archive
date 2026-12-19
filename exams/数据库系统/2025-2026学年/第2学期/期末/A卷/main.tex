@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据库系统}
-\fancyhead[R]{\footnotesize 2025–2026学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -41,13 +14,13 @@
  att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
  num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Hint{闭卷，印数 110。试卷共六大题，满分 100 分。}
-\Q{一、选择题}{每题 1 分，共 15 分}
+
+\NWPart{一、选择题}{每题 1 分，共 15 分}
 \begin{enumerate}[start=1]
 \item 数据库（DB）、数据库管理系统（DBMS）和数据库系统（DBS）三者之间的关系是（\quad ）\Choice{DB 包含 DBMS 和 DBS}{DBS 包含 DB 和 DBMS}{DBMS 包含 DB 和 DBS}{DBS 就是 DBMS}
 \item 数据独立性是指（\quad ）\Choice{数据之间相互独立}{应用程序与数据库的数据结构相互独立}{数据存储与数据逻辑相互独立}{数据与操作系统相互独立}
@@ -68,7 +41,7 @@
 \item 解决并发操作带来的数据不一致问题，普遍采用（\quad ）\ChoiceRow{封锁机制}{存取控制}{日志文件}{备份恢复}
 \item 在关系代数优化中，下列策略不正确的是（\quad ）\ChoiceLong{尽可能早地执行选择运算}{尽可能早地执行投影运算}{把选择与笛卡尔积结合转换为等值连接}{先做笛卡尔积，再做选择运算}
 \end{enumerate}
-\Q{二、填空题}{每空 2 分，10 空，共 20 分}
+\NWPart{二、填空题}{每空 2 分，10 空，共 20 分}
 \begin{enumerate}
 \item 建立冗余数据的方式有\blank 和\blank。
 \item 数据转储的方法有\blank 和\blank。
@@ -76,14 +49,14 @@
 \item 游标是系统为用户开设的一个\blank，用来存放 SQL 语句的\blank。
 \item 数据库工作单元与源程序工作单元之间的通信方式有\blank、\blank 和游标。
 \end{enumerate}
-\Q{三、简答题}{每题 5 分，共 15 分}
+\NWPart{三、简答题}{每题 5 分，共 15 分}
 \begin{enumerate}
-\item 将 1NF 的函数关系逐步分解为 BCNF，说明每一步消除了什么类型的函数依赖。\Space{20mm}
-\item 解释共享锁和排他锁的含义，并给出其相容矩阵。\Space{20mm}
-\item 简述数据库故障的主要分类及各类故障的成因与恢复方式。\Space{18mm}
+\item 将 1NF 的函数关系逐步分解为 BCNF，说明每一步消除了什么类型的函数依赖。\NWSpace{20mm}
+\item 解释共享锁和排他锁的含义，并给出其相容矩阵。\NWSpace{20mm}
+\item 简述数据库故障的主要分类及各类故障的成因与恢复方式。\NWSpace{18mm}
 \end{enumerate}
 \newpage
-\Q{四、关系代数及 SQL 语句}{每题 4 分，共 20 分}
+\NWPart{四、关系代数及 SQL 语句}{每题 4 分，共 20 分}
 有如下三个关系。
 \begin{itemize}
 \item 供应商表 Supplier（供应商编号 Sno，供应商名称 Sname，所在城市 City）
@@ -92,16 +65,16 @@
 \end{itemize}
 写出下列两个问题的关系代数表达式。
 \begin{enumerate}
-\item 查询所有位于“西安”的供应商名称和供应商编号。\Space{9mm}
-\item 查询供应了 P1 零件的供应商名称、所在城市及供应数量。\Space{9mm}
+\item 查询所有位于“西安”的供应商名称和供应商编号。\NWSpace{9mm}
+\item 查询供应了 P1 零件的供应商名称、所在城市及供应数量。\NWSpace{9mm}
 \end{enumerate}
 用 SQL 语句回答下列三个问题。
 \begin{enumerate}[start=3]
-\item 查询供应商 S1 供应的零件总数（统计字段命名为 \texttt{Total\_Qty}）。\Space{10mm}
-\item 查询供应数量大于 100 的 P2 零件的供应商名称、零件规格及供应数量。\Space{10mm}
-\item 查询没有供应零件 P3 的供应商信息。\Space{10mm}
+\item 查询供应商 S1 供应的零件总数（统计字段命名为 \texttt{Total\_Qty}）。\NWSpace{10mm}
+\item 查询供应数量大于 100 的 P2 零件的供应商名称、零件规格及供应数量。\NWSpace{10mm}
+\item 查询没有供应零件 P3 的供应商信息。\NWSpace{10mm}
 \end{enumerate}
-\Q{五、数据库设计}{共 20 分}
+\NWPart{五、数据库设计}{共 20 分}
 某高校拟开发教学管理信息系统，用于管理学生、专业、课程、教师、学院等核心业务对象，系统需满足以下业务需求。
 \begin{itemize}
 \item 学生与专业。每个学生主修一个专业，一个专业可招收多名学生，学生需选修多门课程，每门课可被多名学生选修，需记录学生每门课程的选修成绩。
@@ -116,10 +89,10 @@
 \item 指出上述关系模式分别为第几范式，为什么？（7 分）
 \end{enumerate}
 \newpage
-\Q{第五题答题区}{可用于 E-R 图、关系模式和范式说明}
+\NWPart{第五题答题区}{可用于 E-R 图、关系模式和范式说明}
 \begin{center}\begin{tikzpicture}\draw[ink!30] (0,0) rectangle (15.9,8.9);\end{tikzpicture}\end{center}
-\Space{29mm}
-\Q{六、SQL 编程}{共 10 分}
+\NWSpace{29mm}
+\NWPart{六、SQL 编程}{共 10 分}
 假设存在一个员工信息表 Employees (\texttt{emp\_id}, \texttt{emp\_name}, \texttt{dept\_id}, \texttt{salary})，请编写一个 SQL 存储过程，要求如下。
 \begin{itemize}
 \item 存储过程名称 \texttt{proc\_get\_employee\_name}。

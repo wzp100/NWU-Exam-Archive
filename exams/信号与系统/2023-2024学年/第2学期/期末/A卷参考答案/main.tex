@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,18 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题}{速查与推导}
+\NWPart{一、填空题}{速查与推导}
 \begin{enumerate}[itemsep=2pt]
 \item 单频描述下为幅度、频率、相位（题意见下）。
 \item 初始状态为零时的响应；输入为零时的响应；齐次解分量；由输入决定的特解分量。
@@ -63,14 +37,14 @@
 \keypt{3、4　公因数与抽样}整数 $2,3,5$ 的最大公因数为 1，故周期为 $2$ s，第三项频率序号为 5，三次谐波对应第二项。$\delta(t-2)$ 将光滑系数固定在 $t=2$，积分后其单位面积只留下系数。
 \keypt{5、6　幅频与极点}理想滤波器在通带内形如 $C\eu^{-\iu\omega t_d}$，带外相位无定义。零初态下 $(s^2+5s+6)Y=(s+1)F$，因式分解无约消。
 \keypt{7、8　连续时间有理系统}实系数稳定因果全通因子 $(s-a)/(s+a)$（$a>0$）在虚轴模为 1，复数极点 $p$ 对应零点 $-p^*$。最小相移系统取无额外纯延时的稳定最小相位形式。共轭极点给出 $\eu^{-2t}[A\cos(3t)+B\sin(3t)]u(t)$，衰减率 2，角频率 3。
-\Q{二、单项选择题}{1—6　B、A、D、C、D、C}
+\NWPart{二、单项选择题}{1—6　B、A、D、C、D、C}
 \Hint{约定 $F(\iu\omega)=\int_{-\infty}^{\infty}f(t)\eu^{-\iu\omega t}\ddt t$，逆变换含 $1/(2\pi)$，$\operatorname{Sa}(x)=\sin x/x$，在 0 处取连续极限 1。}
 \keypt{1　乘积带宽}两个 $f(t)$ 相乘使频谱卷积，端点 $50+50=100$ Hz，临界采样率为 $2\times100=200$ Hz。以 $\cos^2(100\pi t)$ 检查，确有 100 Hz 项。
 \keypt{2、3　反变换}逆变换抽取 $\omega_0$ 处的正指数并除以 $2\pi$。第 3 题 $F=Y/H=1/(\iu\omega+3)$，对 $\eu^{-3t}u(t)$ 直接积分得同式。
 \keypt{4、5　拉氏变换}积分 $\int_0^\infty\eu^{-(s-2)t}\ddt t=1/(s-2)$ 当且仅当 $\Re s>2$。单边变换从 $0^-$ 起计，$\delta,\delta'$ 分别变为 $1,s$。
 \keypt{6　稳定性}按课程常用的分子次数不高于分母次数的有理系统，因果收敛域包含虚轴，各自然模态可绝对积分，允许有限直通增益。若另允纯微分项，单凭有限极点不足；若限严格真有理，B 也成立，C 是稳定判据本身。
 \newpage
-\Q{三、计算题}{波形、傅里叶变换和信号流图}
+\NWPart{三、计算题}{波形、傅里叶变换和信号流图}
 \keypt{1　折叠与冲激}令 $v=2-2t$，折点 $v=1,0,-1$ 映成 $t=1/2,1,3/2$。任意分段光滑函数 $p(t)$ 在 $t_0$ 有跳变时，其广义导数除分段导数外，还要加 $[p(t_0^+)-p(t_0^-)]\delta(t-t_0)$。
 \[
  f(2-2t)=\begin{cases}2t-1,&1/2\le t<1,\\1,&1\le t<3/2,\\0,&\text{其他},\end{cases}
@@ -107,10 +81,10 @@
  \frac{2s^2-1}{s^3+4s^2+5s+6}}.
 \]
 验算：取 $s=1$ 时 $X_1=X_2=X_3=F/16$，得 $Y/F=1/16$。高频主项 $2/s$ 也符合最短路径。
-\Q{四、综合题}{1　采样与重建}
+\NWPart{四、综合题}{1　采样与重建}
 奈奎斯特间隔为 $1/(2f_{\max})=1/(20\times10^3)=50\,\mu\mathrm{s}$。若 $T_s=10\,\mu\mathrm{s}$，则采样率 $100$ kHz，第一正频谱副本占 $90$ 至 $110$ kHz。通带须覆盖至 $10$ kHz 且不让副本通过，即理想边界为 $10\le f_c\le90$ kHz；若频带端点可有离散谱线，宜取 $10<f_c<90$ kHz。冲激采样的重建通带增益应取 $T_s$。
 \newpage
-\Q{四、综合题（续）}{2　调制与理想带通}
+\NWPart{四、综合题（续）}{2　调制与理想带通}
 原谱幅度由逆变换归一化确定，
 \[
  F(\iu\omega)=\tfrac12\mathbf1_{\{|\omega|<2\pi\}},\qquad
@@ -132,7 +106,7 @@
  =\boxed{\frac{\sin t}{2\pi t}\cos(1000t)} .
 \]
 在 $t=0$，频谱总面积为 $2\times2\times1/4=1$，故 $y(0)=1/(2\pi)$，与极限相同。
-\Q{四、3}{单边拉普拉斯变换}
+\NWPart{四、3}{单边拉普拉斯变换}
 从 $0^-$ 起算，$F(s)=1/(s+1)$，$f(0^-)=0$。将初始量代入，
 \[
  (s^2+7s+12)Y(s)=(s+7)y(0^-)+y'(0^-)+(2s+3)F(s).
@@ -144,7 +118,7 @@
  =\frac{1/6}{s+1}+\frac{3/2}{s+3}-\frac{5/3}{s+4}.
 \]
 故 $y_f(t)=(\tfrac16\eu^{-t}+\tfrac32\eu^{-3t}-\tfrac53\eu^{-4t})u(t)$。$y_f(0^+)=0$，而 $y_f'(0^+)=2$，恰由 $2f'$ 中的 $2\delta(t)$ 引起。总响应的右导数为 $1$。
-\Q{四、4}{负反馈与劳斯判据}
+\NWPart{四、4}{负反馈与劳斯判据}
 由 $Y=KG(F-LY)$，得
 \[
  H=\frac{KG}{1+KGL}=\frac{K(s+3)}{s^3+5s^2+6s+K}.

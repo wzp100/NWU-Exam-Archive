@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据库系统}
-\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -42,12 +15,11 @@
  num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
 \newcommand{\ChoiceCC}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&C．#4\end{tabularx}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单选题}{每题 1 分，共 20 分}
+\NWPart{一、单选题}{每题 1 分，共 20 分}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\
@@ -95,7 +67,7 @@
 \K{19．并发异常}\quad 两个事务按同一旧值分别改写同一数据，后写覆盖先写，会丢失一次更新。
 
 \K{20．数据控制}\quad 安全性、完整性、并发控制属于数据库的数据控制功能。可移植性是系统质量属性。
-\Q{二、填空题}{共 8 空}
+\NWPart{二、填空题}{共 8 空}
 \K{1 至 3．体系结构与管理}\quad 客户机／服务器（Client/Server）；授权（用户权限管理）；事务日志（及其备份）。客户机承担交互，服务器管理数据；把权限成组授给角色，能减少逐一授权的工作；完整恢复的目标点依赖备份和连续的日志记录。
 
 \K{4．完整性约束}\quad 字段在相应的表中声明。第 2 空的公司号若不允许缺失，除了外键还需在该列加 \texttt{NOT NULL}。下列 CHECK 假定性别、年龄也声明为非空，以免未知值绕过检查。
@@ -114,7 +86,7 @@ CHECK (性别 <> '女' OR 年龄 BETWEEN 18 AND 50)
  (\text{职工}\bowtie\text{工作}\bowtie\text{公司})\bigr).
 \]
 
-\Q{三、简答题}{14 分}
+\NWPart{三、简答题}{14 分}
 \K{1．DBMS 功能}\quad 数据定义，建立和修改模式及约束。数据操纵，查询、插入、修改、删除记录。存储管理，组织文件、索引、缓冲区及访问路径。运行控制，检查安全性与完整性，提供事务管理、并发控制和故障恢复。另提供数据库建立、备份、维护和数据字典管理等工具。
 
 \K{2．死锁及预防}\quad 两个事务各持排他锁，互等对方已经锁定的对象，且锁不能强行收回，会形成环路。互斥、持有并等待、不可剥夺和循环等待是典型必要条件。可采用以下三种预防策略。
@@ -127,7 +99,7 @@ CHECK (性别 <> '女' OR 年龄 BETWEEN 18 AND 50)
 
 \K{3．事务与 ACID}\quad 事务是由一系列数据库操作构成的逻辑工作单元。原子性要求全部生效或全部回滚；一致性要求从一个满足约束的状态迁移到另一个满足约束的状态；隔离性控制并发事务间中间状态的可见性和相互干扰；持久性要求成功提交的效果在故障恢复后仍保留。以转账为例，扣款和入账应同时完成，金额守恒，其他事务不应观察到不合规定的中间状态，提交后不能无故消失。
 
-\Q{四、设计题 1}{医院病房管理，12 分}
+\NWPart{四、设计题 1}{医院病房管理，12 分}
 \K{实体、属性和联系}\quad 方框内上行为实体、下方为属性，下划线为主码。按一名病人当前住一间病房建模，病房号全院唯一，床位号只在本病房内唯一。
 \begin{center}
 \begin{tikzpicture}[e/.style={entity,font=\footnotesize,minimum height=11mm}]
@@ -157,7 +129,7 @@ CHECK (性别 <> '女' OR 年龄 BETWEEN 18 AND 50)
 \end{itemize}
 若要求记录具体床位，病人表增加床位号，用组合外键引用床位，并在当前占用记录上保证一床至多一人。题面只要求病房号，不能据此补出某人的床位。
 
-\Q{四、设计题 2}{部件和项目，12 分}
+\NWPart{四、设计题 2}{部件和项目，12 分}
 \K{1．依赖与候选码}\quad 记部件号为 $P$，项目代号为 $J$。假定每个项目只有一位负责人，每个部件在每个项目上有一个累计供应量。按业务语义而非样表巧合得
 \begin{align*}
  P&\to\text{部件名，现有数量},\\
@@ -170,7 +142,7 @@ CHECK (性别 <> '女' OR 年龄 BETWEEN 18 AND 50)
 
 \K{3．分解}\quad 部件（\underline{部件号}，部件名，现有数量），项目（\underline{项目代号}，项目内容，项目负责人），供给（\underline{部件号，项目代号}，已提供数量）。前两表各自的码成为供给表的外键。按两标识回连，公共列分别决定相应维表且原依赖各自保留，因而无损并保持依赖。各表在所列依赖下均达 BCNF。
 
-\Q{四、设计题 3}{图书入库，10 分}
+\NWPart{四、设计题 3}{图书入库，10 分}
 \K{SQL Server 示例}\quad 假设 \texttt{dbo.BOOK} 的 \texttt{BID} 为主键，\texttt{QTY} 非空，\texttt{BNAME} 可空。以下用整数书号示例，实际参数类型应与表相同。先在事务内尝试更新，使用范围保护避免两个入库者对同一新书同时插入。先保存更新后的数量再提交。锁提示语义参见\href{https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table}{\K{SQL Server 表提示说明}}。
 \begin{Code}
 CREATE PROCEDURE dbo.StockIn @bid int, @s int AS
@@ -203,7 +175,7 @@ EXEC dbo.StockIn @bid=91001, @s=5;
 SELECT BID,BNAME,QTY FROM dbo.BOOK WHERE BID=91001;
 ROLLBACK;
 \end{Code}
-\Q{四、设计题 4}{每问 2 分}
+\NWPart{四、设计题 4}{每问 2 分}
 \Hint{数量按实际供应的件数求和。表中红色若编码为“红色”，须同步替换筛选常量。第 8 问以样例库中已定义级联删除为前提，见下文。}
 \Needspace{4\baselineskip}\K{（1）按主码定位}
 \begin{Code}

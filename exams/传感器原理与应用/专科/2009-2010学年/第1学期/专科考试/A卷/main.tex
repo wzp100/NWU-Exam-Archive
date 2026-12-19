@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用（专科）}
-\fancyhead[R]{\footnotesize 2009–2010学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,13 +42,11 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}专科闭卷　满分 100 分\par}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空}{42 分}
+\NWPart{一、填空}{42 分}
 \begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=1.5em]
 \item 传感器的定义是\gap[107mm]，它能检测的信息有\gap、\gap、\gap、\gap 和湿度等等。传感器的基本特性参数有\gap、\gap、\gap、\gap 和稳定性等等。
 \item 用半导体陶瓷材料制备的 PTC 温度传感器有两种类型，分别是\gap[31mm]和\gap[31mm]。它们的阻值随温度的变化关系分别为 $R_T=$\gap[31mm]、$R_T=$\gap[31mm]，其温度系数分别为\gap[32mm]、\gap[32mm]。实际测量温度时为了保证测量精度，选用\gap[25mm]的电桥，其中\gap 电阻对 PTC 两端的连线电阻随温度的变化起到\gap 的作用。
@@ -84,26 +55,26 @@
 \item 若给一块长是宽的 2 倍的 N 型半导体电阻通上沿 $+X$ 方向的电流 $I$，再放在一个垂直的磁场 $B$（沿 $+Z$ 方向）中，在垂直于电流和磁场的方向上可以检测到\gap[25mm]，其方向是\gap $Y$ 方向，其大小等于\gap[32mm]。再测量其输入电阻发现阻值\gap，此变化的原理是\gap，为了提高阻值随磁场的变化灵敏度，给电阻上增加\gap[30mm]。
 \end{enumerate}
 \newpage
-\Q{二、简答题}{30 分}
-\Q{1．}{8 分}
+\NWPart{二、简答题}{30 分}
+\NWPart{1．}{8 分}
 给出一个 N 型 SnO$_2$ 半导体气敏电阻的基本结构，简述遇到 O$_2$ 和 H$_2$ 时电阻变化的原理。
-\Space{24mm}
-\Q{2．}{10 分}
+\NWSpace{24mm}
+\NWPart{2．}{10 分}
 绘出一个热电偶的构成，简述其产生电压输出的原理，并给出应用时的电路及简单原理。如果已知在某特定条件下材料 A 与铂热电偶的热电势为 13.459 mV，B 与铂热电偶的热电势为 7.648 mV，求出在此条件下材料 A 与 B 形成热电偶的热电势？
-\Space{26mm}
-\Q{3．}{12 分}
+\NWSpace{26mm}
+\NWPart{3．}{12 分}
 简述光电池产生电压和光电流的原理，并给出两个与光强的关系式。若其光电池在光照时断开测得两端的开路电压为 500 mV，形成的光电流为 15 mA，绘出一个 3 V、45 mA 灯的光电池供电电路。
-\Space{25mm}
+\NWSpace{25mm}
 
-\Q{三、设计题}{28 分}
-\Q{1．}{12 分}
+\NWPart{三、设计题}{28 分}
+\NWPart{1．}{12 分}
 给出一个磁敏二极管的结构，简述在正负磁场作用下载流子的运动方向和电流密度的变化，用四个磁敏二极管设计一个高斯计电路，简述其原理。
-\Space{25mm}
-\Q{2．}{16 分}
+\NWSpace{25mm}
+\NWPart{2．}{16 分}
 设计一个电扇自动控制电路，要求
 \begin{enumerate}[label=（\arabic*）,nosep]
 \item 房间温度超过 20 度时能自动转动。
 \item 带遥控控制电路。
 \end{enumerate}
-\Space{24mm}
+\NWSpace{24mm}
 \end{document}

@@ -1,13 +1,14 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\examheader{2019--2020 学年第 2 学期本科考试}{离散数学\quad A 卷}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
-\brief{本科考试出题专用纸\quad 闭卷\quad 印数栏留空\quad 考试日期未列\hfill 总分\blank[1.6cm]}
+\hfill 总分\blank[1.6cm]\par
 \textbf{注意}\quad 请将所有答案写在答题纸上。
-\parttitle{一、判断下列命题的真假}{每小题 2 分，共 20 分\qquad (1-1)}
+\NWPart{一、判断下列命题的真假}{每小题 2 分，共 20 分\qquad (1-1)}
 \qt{1} 语句“$x+y=4$”是个命题。\hfill\pick\ $L_1$
 \qt{2} $(\forall x)(P(x)\to Q)\Leftrightarrow(\exists x)P(x)\to Q$。\hfill\pick\ $L_2$
 \qt{3} 对每个集合 $A$，均有 $A\in\mathcal P(A)$。\hfill\pick\ $L_2$
@@ -18,17 +19,17 @@
 \qt{8} 若有向图 $D$ 是欧拉图，则 $D$ 必为强连通图。\hfill\pick\ $L_2$
 \qt{9} 一定存在顶点度分别为 $6,\ 4,\ 5,\ 3,\ 2,\ 2,\ 1$ 的无向图。\hfill\pick\ $L_1$
 \qt{10} 连通且无基本循环的简单无向图即为一棵无向树。\hfill\pick\ $L_1$
-\parttitle{二、}{10 分\quad $L_2(2\text{-}1)$}
+\NWPart{二、}{10 分\quad $L_2(2\text{-}1)$}
 求命题公式 $\neg P\to(Q\lor(\neg Q\to R))$ 的主合取范式与主析取范式。
 \writing
-\parttitle{三、推理证明下面结论的有效性}{每小题 5 分，共 10 分\quad $L_3(2\text{-}1)$}
+\NWPart{三、推理证明下面结论的有效性}{每小题 5 分，共 10 分\quad $L_3(2\text{-}1)$}
 \qt{1} $P\to(Q\to S),\ \neg R\lor(P\land Q)\ \Rightarrow\ R\to S$
 \writing
 \qt{2} $(\forall x)(P(x)\to Q(x))\ \Rightarrow\ (\forall x)P(x)\to(\forall(x)Q(x)$
 \brief{原卷左栏第三题第 2 小题末项括号如上，按原图保留。}
 \writing
 \newpage
-\parttitle{四、}{10 分}
+\NWPart{四、}{10 分}
 设 $R$ 是集合 $X$ 上的自反、传递的二元关系，$S$ 也是 $X$ 上的二元关系，且满足
 \[
  \langle x,y\rangle\in S\ \Leftrightarrow\
@@ -36,7 +37,7 @@
 \]
 试证明 $S$ 是 $X$ 上的等价关系。
 \writing
-\parttitle{五、}{10 分\quad $L_2$（2-1）}
+\NWPart{五、}{10 分\quad $L_2$（2-1）}
 给定集合 $X=\{a,b,c,d\}$ 且 $X$ 中有二元关系
 \[
  \begin{aligned}
@@ -46,14 +47,14 @@
 \]
 请分别计算\quad 1. $R_1\circ R_2$，\quad 2. $R_1^2$，\quad 3. $r(R_1)$，\quad 4. $s(R_1)$，\quad 5. $t(R_1)$。
 \writing
-\parttitle{六、}{10 分}
+\NWPart{六、}{10 分}
 设 $\langle G,*\rangle$ 是群，$S$ 是 $G$ 的非空子集，则 $\langle S,*\rangle$ 是子群的充要条件为，对其中任意元素 $a$ 和 $b$，有 $a*b^{-1}\in S$。
 \writing
-\parttitle{七、}{10 分\quad $L_2$（2-1）}
+\NWPart{七、}{10 分\quad $L_2$（2-1）}
 在同构的观点下，画出含 5 个元素的格的哈斯图。并指出哪个是模格，哪个是有补格。
 \writing
 \newpage
-\parttitle{八、}{10 分\quad $L_2(2\text{-}1)$}
+\NWPart{八、}{10 分\quad $L_2(2\text{-}1)$}
 下列图中哪些是欧拉图？哪些是哈密尔顿图？哪些是二分图？哪些是平面图？哪些是可平面图？
 \begin{figcenter}
 \begin{tikzpicture}[line width=.66pt,vertex/.style={draw,circle,inner sep=0pt,minimum size=5.3pt,fill=white},font=\small]
@@ -107,7 +108,7 @@
 \end{tikzpicture}
 \end{figcenter}
 \writing
-\parttitle{九、}{10 分\quad $L_3(2\text{-}1)$}
+\NWPart{九、}{10 分\quad $L_3(2\text{-}1)$}
 下图的权值表示 7 个城市间通信线路造价，试给出一个设计方案，使得各城市之间能够通信且造价最小，并求出最小造价。
 \begin{figcenter}
 \begin{tikzpicture}[font=\small,line width=.68pt,

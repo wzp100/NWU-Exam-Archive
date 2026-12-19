@@ -1,16 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../../common/exam-layout.tex}
-\examheader{2022--2023 学年第 2 学期本科考试}{数字逻辑电路（第一层次）\quad A 卷}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-notation.tex}
 \newcommand{\edgeup}{\tikz[baseline=-.25em,x=.5cm,y=.4cm,>=Stealth]{
  \draw(0,0)--(.32,0)--(.32,1)--(1.08,1)--(1.08,0)--(1.4,0);
  \draw[->](.32,.05)--(.32,.96);}}
+
 \begin{document}
 \input{archive.tex}
-\brief{原卷抬头为本科考试出题专用纸，未列期中或期末及考试日期。卷脚印“闭（开）卷”，勾选未辨。第 1 面印数手写 270，第 2 面该栏留空。}
+\NWNote{卷脚“闭（开）卷”勾选未辨。第 2 面印数栏留空。}
 姓名\blank[2.2cm]\quad 学号\blank[3.4cm]\quad 院系\blank[2.5cm]\quad 总分\blank[1.3cm]
-\parttitle{一、完成以下小题}{每小题 5 分，$5\times5=25$ 分}
+\NWPart{一、完成以下小题}{每小题 5 分，$5\times5=25$ 分}
 \qt{1} 化简逻辑函数 $F$ 为最简与或式。
 \[
  F(A,B,C,D)=A\bar B D+\overline{ABC}D+\bar B CD+(A\bar B+C)\overline{(B+D)}
@@ -85,7 +85,7 @@
 \qt{5} 简述常用 A/D 转换器的类型，并比较各类型 A/D 转换器在电路复杂性及转换速度上的优缺点。
 \writing
 \newpage
-\parttitle{二、}{15 分}
+\NWPart{二、}{15 分}
 写出图 2 电路的输出逻辑函数式，列出电路真值表，总结该电路完成什么逻辑功能。说明输入信号 $A$、$B$，$S_3S_2S_1S_0$ 的作用是什么？
 \begin{figcenter}
 \begin{tikzpicture}[x=1.03cm,y=.96cm,thick,font=\small]
@@ -108,7 +108,7 @@
 \par 图 2
 \end{figcenter}
 \writing
-\parttitle{三、}{18 分}
+\NWPart{三、}{18 分}
 利用 8 选 1 数据选择器设计一个四变量奇偶检验电路，当四变量中 1 的个数为奇数时，输出为 1，为偶数时，输出为 0。8 选 1 数据选择器逻辑图如图 3 所示，其输出逻辑表达式为
 \[
  \begin{aligned}
@@ -129,7 +129,7 @@
 \end{figcenter}
 \writing
 \newpage
-\parttitle{四、}{22 分}
+\NWPart{四、}{22 分}
 利用集成计数器的级联法、清零法和置数法可以设计任意模 $N$ 计数器。74LS161 是四位二进制同步计数器，其功能表如表 1 所示。试利用两片 74LS161，采用两种方法设计一个模 24 计数器，画出实现逻辑电路图及状态转换图，并说明电路是否具有自启动和自校正能力。
 \begin{figcenter}
 表 1\quad 74LS161 功能表\par\medskip
@@ -144,7 +144,7 @@ $\times$&0&$\times$&$\times$&$0000$&异步清零\\\hline
 \end{figcenter}
 \writing
 \newpage
-\parttitle{五、}{20 分}
+\NWPart{五、}{20 分}
 试分析图 4 电路的逻辑功能，画出在 $CLK$ 作用下电路的状态转换图，说明电路实现的逻辑功能，并分析电路是否具有自启动与自校正能力？若没有，试设计修改电路。
 \begin{figcenter}
 \begin{tikzpicture}[x=1.04cm,y=1cm,thick,font=\small]

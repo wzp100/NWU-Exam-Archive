@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,67 +16,66 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{1}{分段复合的定义域}
+\NWPart{1}{分段复合的定义域}
 $\varphi$ 要求 $x>0$，外层 $f$ 在全实轴有定义。由 $\ln x$ 的符号可得
 \[
  \boxed{f[\varphi(x)]=
  \begin{cases}-(\ln x)^2,&x\ge1,\\-x,&0<x<1.\end{cases}}
 \]
 定义域为 $(0,+\infty)$。检验接点：$x=1$ 时 $\ln1=0$，必须用首支，函数值为 $0$。反向复合要求 $f(x)>0$，但每一支均非正，故不存在有非空实定义域的 $\varphi[f(x)]$。
-\Q{2}{单调有界}
+\NWPart{2}{单调有界}
 写成 $x_n=\sum_{j=n+1}^{2n}1/j$。相邻两项相减，
 \[
  x_{n+1}-x_n=\frac1{2n+1}+\frac1{2n+2}-\frac1{n+1}
  =\frac1{2n+1}-\frac1{2n+2}>0 .
 \]
 另一方面 $x_n\le n/(n+1)<1$，故数列递增有界，必收敛。检验：$x_n=\tfrac1n\sum_{k=1}^n(1+k/n)^{-1}$ 是黎曼和，极限为 $\int_0^1(1+t)^{-1}\MD t=\ln2$。
-\Q{3}{极限结果速查}
+\NWPart{3}{极限结果速查}
 \MTable{cccc}{（1）&（2）&（3）&（4）}{$1$&$n/m$&$3$&$\prod_{j=1}^n a_j$}
-\MAns{（1）}{夹逼} 根号内介于 $1$ 与 $n$ 之间，而 $n^{1/n}=\ME^{(\ln n)/n}\to1$，开 $n$ 次方根后夹逼即得。
-\MAns{（2）}{基本极限} 在 $x=0$ 附近，$\sqrt[m]{(1+x)^n}=(1+x)^{n/m}=1+(n/m)x+o(x)$，故极限为 $n/m$。取 $m=n$ 时商恒为 $1$，相符。
-\MAns{（3）}{乘积的二阶主项} 由于 $\cos(kx)=1-k^2x^2/2+o(x^2)$，
+\NWSolution{（1）}{夹逼} 根号内介于 $1$ 与 $n$ 之间，而 $n^{1/n}=\ME^{(\ln n)/n}\to1$，开 $n$ 次方根后夹逼即得。
+\NWSolution{（2）}{基本极限} 在 $x=0$ 附近，$\sqrt[m]{(1+x)^n}=(1+x)^{n/m}=1+(n/m)x+o(x)$，故极限为 $n/m$。取 $m=n$ 时商恒为 $1$，相符。
+\NWSolution{（3）}{乘积的二阶主项} 由于 $\cos(kx)=1-k^2x^2/2+o(x^2)$，
 \[
  \cos x=1-\tfrac12x^2+o(x^2),\quad
  \sqrt{\cos2x}=1-x^2+o(x^2),\quad
  \sqrt[3]{\cos3x}=1-\tfrac32x^2+o(x^2).
 \]
 交叉项为 $o(x^2)$，故乘积为 $1-3x^2+o(x^2)$，所求为 $3$。
-\MAns{（4）}{固定项数再取对数} 各 $a_j>0$，有 $a_j^{1/x}=1+(\ln a_j)/x+o(1/x)$。给定的 $n$ 固定，括号内为
+\NWSolution{（4）}{固定项数再取对数} 各 $a_j>0$，有 $a_j^{1/x}=1+(\ln a_j)/x+o(1/x)$。给定的 $n$ 固定，括号内为
 $1+\sum_j\ln a_j/(nx)+o(1/x)$。取对数并乘 $nx$ 后趋于 $\sum_j\ln a_j$，故原式极限为 $\prod_j a_j$。若 $a_j$ 全为 $a$，原式恰为 $a^n$。
 \newpage
-\Q{4}{单侧极限与间断类型}
+\NWPart{4}{单侧极限与间断类型}
 将分母写成 $(x-1)(x-2)$。除 $0,1,2$ 外函数处处连续。
 \begin{itemize}[leftmargin=2em,itemsep=1pt]
 \item $x\to0$ 时 $\ln|x|\to-\infty$，分母趋于 $2$，故为无穷间断点。
 \item $x\to1$ 时 $\ln x/(x-1)\to1$，故函数极限为 $-1$，是可去间断点。
 \item $x\to2$ 时分子趋于正数 $\ln2$，分母为一阶零点，左、右极限分别为 $-\infty,+\infty$，故为无穷间断点。
 \end{itemize}
-\Q{5}{构造连续差函数}
+\NWPart{5}{构造连续差函数}
 为保证两个自变量均在原区间，取 $g(t)=f(t)-f(t+1/2)$，$t\in[0,1/2]$。则 $g$ 连续，且
 \[
  g(1/2)=f(1/2)-f(1)=-g(0).
 \]
 若 $g(0)=0$，取 $\xi=0$ 即可；否则两端异号，零点定理保证有 $\xi\in(0,1/2)$ 满足 $g(\xi)=0$。两种情形均得结论。
-\Q{6}{微分、隐函数与参数导数}
-\MAns{（1）}{对数拆分} 在 $x+a>0$ 时，首项为 $\ln(x+a)-\tfrac12\ln(x^2+a^2)$。又因 $\arctan x\in(-\pi/2,\pi/2)$，反正弦项为 $\arctan x$。故
+\NWPart{6}{微分、隐函数与参数导数}
+\NWSolution{（1）}{对数拆分} 在 $x+a>0$ 时，首项为 $\ln(x+a)-\tfrac12\ln(x^2+a^2)$。又因 $\arctan x\in(-\pi/2,\pi/2)$，反正弦项为 $\arctan x$。故
 \[
  \boxed{\MD y=\left(\frac1{x+a}-\frac{x}{x^2+a^2}+\frac1{1+x^2}\right)\MD x}.
 \]
-\MAns{（2）}{两侧求导} 在 $x\ne0$ 处，约去相同分母 $x^2+y^2$ 后为 $xy'-y=x+yy'$，故 $\boxed{y'=(x+y)/(x-y)}$。若 $x=y\ne0$，所得式要求 $0=2x$，不存在有限斜率。
-\MAns{（3）}{部分分式} $y=1/(x-2)-1/(x-1)$。因 $[(x-c)^{-1}]^{(k)}=(-1)^kk!/(x-c)^{k+1}$ 且 $2021$ 为奇数，故
+\NWSolution{（2）}{两侧求导} 在 $x\ne0$ 处，约去相同分母 $x^2+y^2$ 后为 $xy'-y=x+yy'$，故 $\boxed{y'=(x+y)/(x-y)}$。若 $x=y\ne0$，所得式要求 $0=2x$，不存在有限斜率。
+\NWSolution{（3）}{部分分式} $y=1/(x-2)-1/(x-1)$。因 $[(x-c)^{-1}]^{(k)}=(-1)^kk!/(x-c)^{k+1}$ 且 $2021$ 为奇数，故
 $\displaystyle\boxed{y^{(2021)}=2021!\left[\frac1{(x-1)^{2022}}-\frac1{(x-2)^{2022}}\right]}$。
-\MAns{（4）}{参数与隐函数} 记 $p=\MD y/\MD t,\ q=\MD^2y/\MD t^2$。连续两次对 $\ME^y\sin t-y+1=0$ 求导，在 $1-\ME^y\sin t\ne0$ 时
+\NWSolution{（4）}{参数与隐函数} 记 $p=\MD y/\MD t,\ q=\MD^2y/\MD t^2$。连续两次对 $\ME^y\sin t-y+1=0$ 求导，在 $1-\ME^y\sin t\ne0$ 时
 \[
  p=\frac{\ME^y\cos t}{1-\ME^y\sin t},\quad
  q=\frac{\ME^y[(p^2-1)\sin t+2p\cos t]}{1-\ME^y\sin t}.
 \]
 用 $x'=6t+2\ne0,\ x''=6$ 得
 $\boxed{\MD^2y/\MD x^2=[(6t+2)q-6p]/(6t+2)^3}$。检验：$t=0$ 时 $y=1,\ p=\ME,\ q=2\ME^2$，二阶导为 $(2\ME^2-3\ME)/4$。
-\Q{7}{接点和端点}
+\NWPart{7}{接点和端点}
 各分支内部光滑。$x=0$ 时左右极限均为 $0=f(0)$，左右导数均为 $1$，故连续可导。$x=\ln3$ 处左极限为 $2$，右极限及函数值为 $2(\ln3)^2>2$，故跳跃间断且不可导。左端点 $-\pi/2$ 右连续，右导数为 $0$；按双侧定义此处不谈普通导数。右端点 $3$ 不在定义域。
 \end{document}

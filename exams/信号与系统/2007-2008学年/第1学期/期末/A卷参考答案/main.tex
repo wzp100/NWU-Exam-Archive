@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2007–2008学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,17 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、选择题}{速查　1—5　A、B、D、C、B　　6—10　B、B、B、A、A}
+\NWPart{一、选择题}{速查　1—5　A、B、D、C、B　　6—10　B、B、B、A、A}
 \Hint{约定 $F(\iu\omega)=\int_{-\infty}^{\infty}f(t)\eu^{-\iu\omega t}\ddt t$，逆变换含 $1/(2\pi)$，$\operatorname{Sa}(x)=\sin x/x$，在 0 处取连续极限 1。}
 \keypt{1、2　尺度与平均功率}横轴压缩 2 倍，平移不改带宽，故为 $2\Delta\omega$。按单位电阻求功率，正交谐波间交叉项在一周期积分为零，$P_T=1^2+2(2\sqrt2)^2/2=9$ W。
 \keypt{3　冲激与斜坡}单位冲激位于 $t=-1$，应取 $\delta(t+1)$；斜坡从 $t=0$ 的 1 起，斜率为 1，故为 $(t+1)\varepsilon(t)$。
@@ -56,7 +29,7 @@
 \keypt{5　初值项}按选项中的 $0^-$ 使用单边变换，分部积分得 $sF(s)-f(0^-)$。若另指定双边变换且边界项为零，则 A 成立。
 \keypt{6、7　叠加与时移}$f(3t)$ 对输入线性，但推迟输入得到 $f(3t-t_0)$，推迟输出为 $f(3t-3t_0)$，通常不同。第 7 题令 $v=2t-4$ 得 $t=v/2+2$，变换为 $\eu^{-\iu2\omega}F(\iu\omega/2)/2$。
 \keypt{8—10　时间压缩与对称性}$x(2t)$ 的播放速度加倍。矩形脉冲第一零点带宽为 $1/\tau$ Hz，故随脉宽变窄而变宽。题 10 关于原点奇对称，一周期平均值及余弦系数均为零。
-\Q{二、填空题}{速查}
+\NWPart{二、填空题}{速查}
 \begin{enumerate}[itemsep=1pt]
 \item 信号频带内 $H(\iu\omega)=K\eu^{-\iu\omega t_d}$。
 \item 幅频；偶；相频；奇。
@@ -69,12 +42,12 @@
 \keypt{3、4　系统函数}零初态下 $(s^2+2s+2)Y=(s+3)F$。因果真有理系统稳定需全部极点实部为负。若允许非因果系统，收敛域包含虚轴即可，如第 5 题所示。
 \keypt{5、6　双边收敛域与全通}负时间积分为 $1/(2-s)$，正时间为 $1/(s+2)$，取收敛域交集，$X(0)=1$ 与信号面积一致。全通另一个极点为 $-1-\iu$，镜像零点 $1\pm\iu$，虚轴上分子和分母互为共轭。
 \newpage
-\Q{三、简答题}{每题 5 分}
+\NWPart{三、简答题}{每题 5 分}
 \keypt{1　周期谱}连续时间周期信号的谱线是离散的，频率为基频整数倍，常见分段光滑函数的高次谐波系数趋零。实信号还有共轭对称性。
 \keypt{2　理想低通}单位通带、零相位理想低通的冲激响应为 $\sin(\omega_ct)/(\pi t)$，负时间不恒为零，任何有限延时均不能使其因果，且冲激响应不绝对可积。
 \keypt{3　吉布斯现象}用截断傅里叶级数逼近有跳变的函数，跳点附近有振荡。增加谐波后振荡区变窄，最大超调相对跳变量趋于约 $8.95\%$，在跳点本身级数收敛到左右极限的平均值。
 \keypt{4　傅立叶变换}可把卷积变为乘积，直观分析频率成分、带宽及滤波效果。普通积分有收敛条件，周期信号或不衰减信号常需广义变换。全局频谱也不直接指出成分出现的时间，处理非零初值不及单边拉氏变换方便。
-\Q{四、1}{频谱相乘}
+\NWPart{四、1}{频谱相乘}
 对 $\alpha,\omega_c>0$，$x(t)$ 的频谱是 $|\omega|<\alpha$ 内高为 1 的矩形。与低通频响相乘后保留 $|\omega|<\min(\omega_c,\alpha)$，因此
 \[
  y(t)=\begin{cases}
@@ -83,7 +56,7 @@
  \end{cases}
 \]
 在 $t=0$ 取 $\min(\alpha,\omega_c)/\pi$，恰为输出谱面积除以 $2\pi$。
-\Q{四、2}{复数下变频与采样}
+\NWPart{四、2}{复数下变频与采样}
 \keypt{（1）平移方向}乘 $\eu^{-\iu\omega_0t}$ 使谱左移，$X_1(\iu\omega)=X[\iu(\omega+\omega_0)]$。原正频段恰落入 $[-\omega_c,\omega_c]$，原负频段被滤除。取单位零相位通带，
 \[
  X_2(\iu\omega)=\begin{cases}
@@ -100,7 +73,7 @@
 \end{center}
 \keypt{（2）不混叠}脉冲采样后谱副本间隔 $2\pi/T$ 须至少为 $2\omega_c$，故 \Ans{$T_{\max}=\pi/\omega_c=2\pi/(\omega_2-\omega_1)$}。按普通连续谱忽略接点单点值。恢复 $x_2$ 后，实信号负频带由共轭确定，所以 $x(t)=2\Re[x_2(t)\eu^{\iu\omega_0t}]$。原正频三角形与基带三角形面积相同。
 \newpage
-\Q{四、3}{多环反馈系统}
+\NWPart{四、3}{多环反馈系统}
 记第一、二、三个积分器的输出分别为 $A,B,C$。左侧减去 $Y$，中间还有增益 $-K$ 的回授，第三积分器输出以 $-1$ 回授至第二积分器输出端，因此
 \[
  sA=F-Y,\quad B=(F-Y+A-KY)/s-C,\quad sC=B,\quad Y=10C .
@@ -111,7 +84,7 @@
 \]
 三阶劳斯表首列为 $1,1,10K,10$，故严格稳定条件为 \Ans{$K>0$}。直流增益 1 符合外环积分负反馈。
 在 $K=0$ 时分母为 $(s+1)(s^2+10)$，约去 $s+1$ 后仍有一对虚轴极点，不能计入稳定区间。
-\Q{四、4}{RLC 电路的初态与换路响应}
+\NWPart{四、4}{RLC 电路的初态与换路响应}
 \keypt{初始储能}取 $i_L$ 从左向右，电容电压上正下负。闭合前直流稳态，电感短路、电容开路，$i_L(0^-)=6/(3+2+1)=1$ A，$u_C(0^-)=1\times(2+1)=3$ V。闭合后 $R_2$ 被短接，$y(0^+)=3$ V，但原输出 $y(0^-)=1$ V。
 \keypt{$s$ 域模型}电感初态用串联电压源，电容初态用并联电流源，图中阻抗和源值已代入。电感电压沿电流为 $sI-1$，电容向下电流为 $sY-3$。
 \begin{center}

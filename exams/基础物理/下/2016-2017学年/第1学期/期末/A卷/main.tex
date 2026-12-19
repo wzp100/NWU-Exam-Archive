@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}基础物理（下）}
-\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -37,14 +10,13 @@
 \tikzset{flow/.style={postaction={decorate},decoration={markings,mark=at position .62 with {\arrow{Stealth}}}}}
 \newcommand{\varoiint}{\mathop{\vcenter{\hbox{\ooalign{\hfil$\scriptstyle\bigcirc$\hfil\cr$\displaystyle\iint$\cr}}}}\nolimits}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Hint{闭卷，印数手写 600。请把所有的答案写在答题纸上。原卷科目印作“基础物理下”。}
-\Warn{两页出题日期不同。第 1 页为 2016 年 12 月 22 日，第 2 页为 2016 年 12 月 20 日。}
-\Q{一、选择题}{每小题 3 分，共 30 分}
+\NWInstruction{请把所有的答案写在答题纸上。}
+
+\NWPart{一、选择题}{每小题 3 分，共 30 分}
 \begin{enumerate}
 \item 在静电场中，高斯定理告诉我们（\quad ）
 \ChoiceLong{高斯面内不包围电荷，则高斯面上各点 $\vec E$ 的量值处处相等}{高斯面上各点 $\vec E$ 只与面内电荷有关，与面外电荷无关}{穿过高斯面的电通量与面内电荷有关，但与面内电荷分布无关}{穿过高斯面的电通量为零，则高斯面上各点的 $\vec E$ 必为零}
@@ -107,7 +79,7 @@
 \ChoiceRow{$\dfrac14I_0$}{$\dfrac{\sqrt2}2 I_0$}{$\dfrac18 I_0$}{$\dfrac38 I_0$}
 \end{enumerate}
 \newpage
-\Q{二、填空题}{每小题 4 分，共 20 分}
+\NWPart{二、填空题}{每小题 4 分，共 20 分}
 \begin{enumerate}
 \item 一无限长的均匀带电直线（电荷的线密度为 $\lambda$）沿 $Z$ 轴放置，线外区域的场强的两个分量为 $E_x=$\blank，$E_y=$\blank。
 \item 如图所示，长直载流导线电流右侧有 $S_1$、$S_2$ 两个矩形回路平行放置，紧密相接，并与直导线共面，且有一边与长直导线平行。则通过 $S_1$、$S_2$ 磁通量的大小之比 $\Phi_1:\Phi_2=$\blank。
@@ -133,9 +105,9 @@
 \item 在折射率为 $n_A$ 的玻璃 $A$ 上，涂一折射率为 $n_B$ 的透明薄膜 $B$（$n_A>n_B>1$）。如欲使波长为 $\lambda$ 的单色光从空气中垂直入射到薄膜 $B$ 时反射得到加强，则薄膜 $B$ 的厚度至少应为\blank。
 \item 已知钠的逸出功为 2.49\,eV，用波长为 $\lambda=400\,\mathrm{nm}$ 的紫光照射时，钠放出的光电子的最大初动能是\blank。（$1\,\mathrm{eV}=1.60\times10^{-19}$ 焦耳，普朗克常数 $h=6.63\times10^{-34}$ 焦耳$\cdot$秒）
 \end{enumerate}
-\Warn{第 5 题原图第二页左栏字小，波长首位按笔画及“紫光”释读为 4。}
+\NWNote{第 5 题原图第二页左栏字小，波长首位按笔画及“紫光”释读为 4。}
 \newpage
-\Q{计算题}{40 分}
+\NWPart{计算题}{40 分}
 \begin{enumerate}
 \item 一平行板电容器两极板的面积均为 $S$，相距为 $d$，其间有一厚度为 $t$、面积也是 $S$ 的平行放置着的金属板，如图所示。不计边缘效应。（1）求平行板电容器电容 $C$（6 分）。（2）讨论金属板离两极板的远近对电容 $C$ 有无影响？（2 分）
 \begin{center}\begin{tikzpicture}[>=Stealth,scale=.81]
@@ -146,7 +118,7 @@
 \draw[->] (5.14,2.39)--(5.14,1.75);\draw[->] (5.14,.83)--(5.14,1.53);
 \node[right] at (6.23,1.64){$t$};
 \end{tikzpicture}\end{center}
-\Space{13mm}
+\NWSpace{13mm}
 \item 一长直空心柱形导体的横截面如图所示，内、外半径分别为 $r$ 和 $R$，载有轴向电流 $I$。设电流在其横截面上均匀分布，$P$ 为空间任意一点，并且到轴线的距离为 $d$。请分别计算（1）$d<r$，（2）$r<d<R$，（3）$d>R$ 处的磁感应强度 $B$ 的大小。（共 12 分）
 \begin{center}\begin{tikzpicture}[>=Stealth,scale=.85]
 \fill[even odd rule,black!10] (0,0) circle(1.54) (0,0) circle(.82);
@@ -154,7 +126,7 @@
 \draw[->] (0,0) node[left]{$O$} --node[above left]{$r$}(45:.82);
 \draw[->] (0,0)--node[below left]{$R$}(-45:1.54);
 \end{tikzpicture}\end{center}
-\Space{15mm}
+\NWSpace{15mm}
 \item 如图所示，无限长直导线中载有交变电流 $I=I_0\sin\omega t$，与其共面的长方形线圈 $ABCD$ 长为 $l$，宽为 $(b-a)$。试求（1）穿过 $ABCD$ 面的磁通量 $\Phi$（4 分）。（2）回路 $ABCD$ 中的感应电动势 $\mathcal E$（4 分）。
 \begin{center}\begin{tikzpicture}[>=Stealth,scale=.85]
 \draw[very thick] (0,-.25)--(0,3.57);\draw[very thick,->] (0,1.36)node[left]{$I$}--(0,2.73);
@@ -164,7 +136,7 @@
 \draw (3.4,2.76)--(3.4,3.22);
 \draw[<->] (2.48,0)--node[fill=white]{$l$}(2.48,2.55);
 \end{tikzpicture}\end{center}
-\Space{23mm}
+\NWSpace{23mm}
 \newpage
 \item 波长为 600\,nm 的单色平行光垂直照射到一光栅上，第 2、第 3 级亮纹分别出现在 $\sin\phi_2=0.20$、$\sin\phi_3=0.30$ 处，第 4 级缺级。试求
 \begin{enumerate}
@@ -172,9 +144,9 @@
 \item 光栅缝宽 $a$ 可能的最小宽度（4 分）。
 \item 按上述选定的 $a$、$b$ 值，求出光屏上实际呈现的全部级数。（4 分）
 \end{enumerate}
-\Space{22mm}
+\NWSpace{22mm}
 \end{enumerate}
-\Q{证明题}{10 分}
+\NWPart{证明题}{10 分}
 如图所示，假如某一区域内的电场线的形状是以 $O$ 点为中心的圆的圆弧。试证明，该区域内各点的电场强度都与该点到 $O$ 点的距离成反比，即有 $E_1:E_2=r_2:r_1$。
 \begin{center}\begin{tikzpicture}[scale=1.04,>=Stealth,font=\small]
 \draw (0,0)node[below]{$O$}--(68:3.75) (0,0)--(112:3.75);

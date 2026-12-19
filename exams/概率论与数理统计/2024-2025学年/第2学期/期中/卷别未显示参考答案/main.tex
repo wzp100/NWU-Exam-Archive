@@ -1,11 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\examheader{2024--2025 学年第 2 学期期中}{概率论与数理统计\quad 参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
 \brief{本卷均为解答题，按原题号推导。原图未显示校名。第 7 题在末页列出两种记号约定。}
+\pdfbookmark[1]{第 1 题}{question.1}
 \q{1．三种补事件（10 分）}{德摩根律、容斥公式}
 整条横线表示对交集取补，分开的两条横线表示两个补集的交集。分解得
 \[
@@ -15,6 +17,7 @@
 \]
 核对互斥的四块 $AB,A\bar B,\bar A B,\bar A\bar B$，概率之和为
 $r+(p-r)+(q-r)+(1-p-q+r)=1$。
+\pdfbookmark[1]{第 2 题}{question.2}
 \q{2．从同一箱中不放回抽取（10 分）}{全概率、贝叶斯公式}
 记 $H_i$ 为选中第 $i$ 箱，$A,B$ 分别为第一、二次取出一等品。按“任意挑选一箱”理解为两箱等可能，即 $P(H_1)=P(H_2)=1/2$。
 \stp{（1）先取出一等品}
@@ -27,6 +30,7 @@ $r+(p-r)+(q-r)+(1-p-q+r)=1$。
  P(B\mid A)=\frac14\frac{9}{49}+\frac34\frac{17}{29}=\boxed{\frac{690}{1421}}.
 \]
 也可把 $(10/50)(9/49)$ 和 $(18/30)(17/29)$ 等权平均得到 $P(AB)$，再除以 $P(A)$，结果相同。
+\pdfbookmark[1]{第 3 题}{question.3}
 \q{3．三个球中的极值（10 分）}{等可能组合、联合与边缘分布}
 共有 $\binom53=10$ 种等可能的三元组。若最小值为 $i$、最大值为 $j$，中间球只能从 $i+1,\ldots,j-1$ 选取，故在 $1\le i<j\le5$ 且 $j-i\ge2$ 时，
 $P(X=i,Y=j)=(j-i-1)/10$，其余为零。
@@ -42,6 +46,7 @@ $P(Y=j)$&$1/10$&$3/10$&$6/10$&1\\\bottomrule
 \end{figcenter}
 行末和列底即两边缘分布。另按 $\binom{5-i}2/10$ 与 $\binom{j-1}2/10$ 计数可核实。
 \newpage
+\pdfbookmark[1]{第 4 题}{question.4}
 \q{4．三条串联支路的并联系统（20 分）}{指数寿命、极小值与极大值}
 \stp{（1）单个元件}
 均值为 $1/\alpha$，故速率为 $\alpha$，密度为 $\alpha\ee^{-\alpha x}$（$x>0$）。从 $0$ 积至 $x$ 得
@@ -69,6 +74,7 @@ $P(Y=j)$&$1/10$&$3/10$&$6/10$&1\\\bottomrule
  \boxed{F_T(t)=\begin{cases}0,&t<0,\\(1-\ee^{-2\alpha t})^3,&t\ge0.\end{cases}}
 \]
 检验 $F_T(0)=0,\ F_T(+\infty)=1$，且 $F_T(t)\le F_{S_i}(t)$，符合并联增加可靠性的直觉。
+\pdfbookmark[1]{第 5 题}{question.5}
 \q{5．三角形区域上的密度（20 分）}{归一化、积分限、独立性}
 \begin{figcenter}
 \begin{minipage}{.36\linewidth}\centering
@@ -102,6 +108,7 @@ $1=\int_0^1\int_0^x kx\dd y\dd x=k/3$，得 $\boxed{k=3}$。
 \stp{（3）判断独立性}
 取事件 $X<1/2$ 与 $Y>1/2$，两者概率分别为 $1/8$ 与 $5/16$，而因 $Y<X$，交事件概率为零。因此 $X$ 与 $Y$ \textbf{不独立}。
 \newpage
+\pdfbookmark[1]{第 6 题}{question.6}
 \q{6．用切比雪夫不等式估计区间概率（10 分）}{阶乘积分、方差、对称区间}
 反复分部积分可得 $I_n=\int_0^\infty x^n\ee^{-x}\dd x=nI_{n-1}=n!$，其中 $I_0=1$。因此 $\tfrac12I_2=1$，且
 \[
@@ -114,6 +121,7 @@ $1=\int_0^1\int_0^x kx\dd y\dd x=k/3$，得 $\boxed{k=3}$。
  \ge1-\frac{D(X)}{3^2}=\boxed{\frac23}.
 \]
 直接积分核对，精确值为 $1-(1+6+6^2/2)\ee^{-6}=1-25\ee^{-6}\approx0.9380$，确实高于下界。
+\pdfbookmark[1]{第 7 题}{question.7}
 \q{7．二维正态变量的线性组合（20 分）}{方差记号、协方差、相关系数}
 先按 $N(\mu_X,\mu_Y,\sigma_X^2,\sigma_Y^2,\rho)$ 的约定。记共同方差为 $s^2$，则 $s^2=2$，$\operatorname{Cov}(X,Y)=\rho s^2=s^2/4=1/2$。
 \stp{（1）数学期望}

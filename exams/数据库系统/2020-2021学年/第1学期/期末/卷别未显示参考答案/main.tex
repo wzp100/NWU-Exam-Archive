@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据库系统}
-\fancyhead[R]{\footnotesize 2020–2021学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -41,12 +14,12 @@
  att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
  num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题}{每题 2 分，按空序列出}
+\NWPart{一、填空题}{每题 2 分，按空序列出}
 \begin{tabularx}{\linewidth}{@{}r X r X@{}}
 \toprule 题号&答案要点&题号&答案要点\\\midrule
 1&冗余结点分解法，虚拟结点分解法&6&$4^N,\ 3^N,\ 4^N-3^N$\\
@@ -75,7 +48,7 @@
 
 \K{10．最小性}\quad 只要求能决定全体属性就称超码，再要求不存在仍能决定全部属性的真子集才称候选码。
 
-\Q{二、选择题}{每题 2 分}
+\NWPart{二、选择题}{每题 2 分}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\
@@ -102,7 +75,7 @@
 
 \K{10．标量子查询}\quad 先查 WANG 的年龄，再比较所有学生。假定姓名唯一且年龄已知，运行时把原卷弯引号改为 SQL 单引号。若存在多个同名学生，需进一步指定与谁相比或使用 ALL 等口径。
 
-\Q{三、简答题}{每题 4 分}
+\NWPart{三、简答题}{每题 4 分}
 \K{1．索引原理}\quad 用较小的查找结构保存键和行定位信息。以 B$^+$ 树为例，内部结点按键范围导航，叶层定位数据或行地址。高扇出使查找只需访问少量页。范围查询可以顺着叶结点读取相邻项。索引会占空间并增加写入代价，命中表中大多数记录时全表扫描有时更省。
 
 \K{2．需求调查}\quad 可走访和访谈业务人员、发放问卷、跟班观察流程、开讨论会、查阅现有表格报表与制度、分析旧系统的数据和事务，再用样例、原型和确认会议检查是否遗漏约束或例外。
@@ -113,7 +86,7 @@
 
 \K{5．意向锁}\quad 多粒度树中若某事务锁定一行，其他事务申请整表锁时，逐一检查所有行代价很高。先在祖先结点登记意向，能从表级检测到下层的锁需求。例，事务甲在表上取得 IX，再对一行持 X。乙申请表级 S 与 IX 冲突，须等待。另一事务可兼容地申请表级 IX，再对另一行加 X。IS 预告后代的共享锁需求，IX 预告后代的排他锁需求，SIX 表示本结点共享并预告下层排他需求。
 
-\Q{四、综合题 1}{挂号与诊疗，12 分}
+\NWPart{四、综合题 1}{挂号与诊疗，12 分}
 \K{实体与联系}\quad 保留原题拼写。一个科室包含多名医生，每名医生隶属一个科室。病人与医生之间的挂号就诊为多对多。按只关心是否有挂号关系的模型作图。
 \begin{center}
 \begin{tikzpicture}[e/.style={entity,font=\footnotesize}]
@@ -129,7 +102,7 @@
 
 \K{BCNF}\quad 假定编号唯一，除题给依赖外没有其他非平凡依赖，科室、病人、医生表均由编号决定其他列。Visit 仅含组合码，无非平凡依赖。四表均为 BCNF，不必继续分解。若需区分同一病人找同一医生的多次挂号，可采用 Visit（\underline{挂号号}，Pno，Dno，时间），科室仍由医生关联取得。
 
-\Q{四、综合题 2}{每问 4 分}
+\NWPart{四、综合题 2}{每问 4 分}
 令 $T=D\bowtie DC\bowtie C$，两次自然连接的同名列依次是 Dno 和 Cno。\par
 记输出列 $L=(\mathrm{Dname,Cno,Cname,Grade})$。车手编号、车赛编号按字符类型处理，以保留前导零。假定同一车手在同一车赛只有一条记录。
 
@@ -200,7 +173,8 @@ WHERE d.Dno='001' AND EXISTS
 \end{Code}
 例如 001 有 1001 分和 1000 分两次成绩。第一种只列 1001 分，第二种两条都列。
 
-\Q{四、综合题 3}{语法树，4 分}
+\newpage
+\NWPart{四、综合题 3}{语法树，4 分}
 \K{原始树}\quad 以下按第六问的第一种读法。设 $F_D$ 表示 $D.\mathrm{Dno}=\text{‘001’}$，$F_G$ 表示 $DC.\mathrm{Grade}>1000$。连接条件 $J_1$ 为 $D.\mathrm{Dno}=DC.\mathrm{Dno}$，$J_2$ 为 $DC.\mathrm{Cno}=C.\mathrm{Cno}$。
 \begin{center}
 \begin{tikzpicture}[>=Stealth,every node/.style={font=\small,inner sep=3pt}]

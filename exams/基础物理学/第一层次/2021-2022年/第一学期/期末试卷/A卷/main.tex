@@ -1,6 +1,6 @@
 % !TeX program = xelatex
-\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
 \usepackage{amsmath, amssymb, bm}
 \usepackage{enumitem}
 \usepackage{tikz}
@@ -9,14 +9,6 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage} % 计算总页数
 
-% --- 页面设置 ---
-\geometry{left=2.0cm, right=2.0cm, top=2.5cm, bottom=2.5cm}
-\pagestyle{fancy}
-\fancyhf{}
-\cfoot{第 \thepage 页 / 共 \pageref{LastPage} 页}
-\renewcommand{\headrulewidth}{0pt}
-
-% --- 自定义命令 ---
 \newcommand{\fourchoices}[4]{%
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l l l@{}}
         A. #1 & B. #2 & C. #3 & D. #4
@@ -31,11 +23,11 @@
 \setlist[enumerate,1]{itemsep=6pt,parsep=0pt}
 \setlist[enumerate,2]{nosep}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 % ====== 第一部分：选择题 ======
-\section*{一、选择题（45 分）（每小题 3 分，共 15 小题）}
+\NWPart{一、选择题}{45 分，每小题 3 分，共 15 小题}
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
 
@@ -270,7 +262,7 @@
 \end{enumerate}
 
 % ====== 第二部分：判断题 ======
-\section*{二、判断题（5 分）（每小题 1 分，共 5 小题）}
+\NWPart{二、判断题}{5 分，每小题 1 分，共 5 小题}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
     \item 将初速度为零的电子放入静电场中，仅在电场力的作用下，该电子将从电势能高的地方向电势能低的地方运动。（ \hspace{1cm} ）
     \item 若闭合曲线内没有包围传导电流，则曲线上各点的磁场强度必为零。（ \hspace{1cm} ）
@@ -281,7 +273,7 @@
 
 \newpage
 % ====== 第三部分：证明题 ======
-\section*{三、证明题（10 分）}
+\NWPart{三、证明题}{10 分}
 \noindent
 \begin{minipage}[c]{0.7\linewidth}
     1. 如图所示，在电荷体密度为 $\rho$ 的均匀带电球体中，存在一个球形空腔。如将带电球球心 $O$ 指向球形空腔中心 $O'$ 的矢量用 $\vec{a}$ 表示，试证明球形空腔内任意点的电场强度为 $\vec{E} = \frac{\rho}{3\varepsilon_0}\vec{a}$。
@@ -298,7 +290,7 @@
 \end{minipage}
 
 % ====== 第四部分：计算题 ======
-\section*{四、计算题（40 分）（每小题 10 分，共 4 小题）}
+\NWPart{四、计算题}{40 分，每小题 10 分，共 4 小题}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
     \item
     \begin{minipage}[t]{0.65\linewidth}
@@ -378,7 +370,4 @@
 \vfill
 \noindent\hrulefill\par
 {\small 校注：原卷计算第 2 题末段印为 $r>R_4$，依图改为 $r>R_3$。第 4 题后两问原均标作 (3)，已依次编号。}
-\begin{center}\footnotesize
-闭卷 A 卷\quad 印数 710\quad 出题院系：物理学院\quad 出题人：韩璐\quad 出题日期：2021 年 12 月 20 日
-\end{center}
 \end{document}

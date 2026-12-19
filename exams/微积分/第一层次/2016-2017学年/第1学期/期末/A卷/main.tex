@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,43 +16,41 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数 1350　考试日期 2017-01-05\par}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 {\small\heiti 答题说明：请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
-\Q{一、单项选择题}{每题 4 分，共 20 分}
-\MI{1} 当 $x\to0$ 时，下列 4 个无穷小量中比其它三个无穷小量更高阶的无穷小量是\MPick。
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\NWItem{1.} 当 $x\to0$ 时，下列 4 个无穷小量中比其它三个无穷小量更高阶的无穷小量是\MPick。
 \MABCD{$\ME^x-1$}{$\ln(1+x)$}{$1-\cos x$}{$\arcsin x$}
-\MI{2} $x=0$ 是函数 $f(x)=\dfrac{x}{\sin x}$ 的\MPick。
+\NWItem{2.} $x=0$ 是函数 $f(x)=\dfrac{x}{\sin x}$ 的\MPick。
 \MABCD{震荡间断点}{跳跃间断点}{可去间断点}{无穷间断点}
-\MI{3} 函数 $f(x)=|x(x-1)(x-2)|\sin x$ 的不可导点的个数有\MPick。
+\NWItem{3.} 函数 $f(x)=|x(x-1)(x-2)|\sin x$ 的不可导点的个数有\MPick。
 \MABCD{0 个}{1 个}{2 个}{3 个}
-\MI{4} $\displaystyle\lim_{n\to\infty}\ln\sqrt[n]{\left(1+\frac1n\right)^2\left(1+\frac2n\right)^2\cdots\left(1+\frac nn\right)^2}=$\MPick。
+\NWItem{4.} $\displaystyle\lim_{n\to\infty}\ln\sqrt[n]{\left(1+\frac1n\right)^2\left(1+\frac2n\right)^2\cdots\left(1+\frac nn\right)^2}=$\MPick。
 \MABpair{$\displaystyle\int_1^2\ln^2x\MD x$}{$\displaystyle2\int_1^2\ln x\MD x$}{$\displaystyle2\int_1^2\ln(1+x)\MD x$}{$\displaystyle\int_1^2\ln^2(1+x)\MD x$}
-\MI{5} 设 $I_k=\displaystyle\int_{\ME}^k\ME^{x^2}\sin x\MD x\ (k=1,2,3)$，则有\MPick。
+\NWItem{5.} 设 $I_k=\displaystyle\int_{\ME}^k\ME^{x^2}\sin x\MD x\ (k=1,2,3)$，则有\MPick。
 \MABCD{$I_3<I_2<I_1$}{$I_2<I_1<I_3$}{$I_1<I_2<I_3$}{$I_2<I_3<I_1$}
-\Q{二、填空题}{每题 4 分，共 20 分}
-\MI{6} $\displaystyle\lim_{n\to\infty}\sqrt[n]{4^n+\ME^n+\pi^n}=$\MF。
-\MI{7} 曲线 $y=\dfrac{1+\ME^{-x^2}}{1-\ME^{-x^2}}$ 的水平渐近线为\MF。
-\MI{8} 函数 $f(x)$ 在 $x_0$ 点的泰勒公式的拉格朗日余项为\MF[62mm]。
-\MI{9} $\displaystyle\frac{\MD}{\MD x}\int_0^{\cos3x}f(t)\MD t=$\MF[48mm]。
-\MI{10} 曲线 $y=2(x-1)^2$ 在 $(1,0)$ 点处的曲率为\MF。
+\NWPart{二、填空题}{每题 4 分，共 20 分}
+\NWItem{6.} $\displaystyle\lim_{n\to\infty}\sqrt[n]{4^n+\ME^n+\pi^n}=$\MF。
+\NWItem{7.} 曲线 $y=\dfrac{1+\ME^{-x^2}}{1-\ME^{-x^2}}$ 的水平渐近线为\MF。
+\NWItem{8.} 函数 $f(x)$ 在 $x_0$ 点的泰勒公式的拉格朗日余项为\MF[62mm]。
+\NWItem{9.} $\displaystyle\frac{\MD}{\MD x}\int_0^{\cos3x}f(t)\MD t=$\MF[48mm]。
+\NWItem{10.} 曲线 $y=2(x-1)^2$ 在 $(1,0)$ 点处的曲率为\MF。
 \newpage
-\Q{三、计算与证明题}{每小题 10 分}
-\MI{11} 求极限 $\displaystyle\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{1/(1-\cos x)}$。
-\Space{53mm}
-\MI{12} 设 $\begin{cases}x=t\ME^t,\\\ME^t+\ME^y=2\ME,\end{cases}$ 求 $\dfrac{\MD y}{\MD x}$。
-\Space{53mm}
-\MI{13} 讨论函数 $y=(x-1)\sqrt[3]{x^2}$ 的单调性和凹凸性，并求其极值点和拐点。
+\NWPart{三、计算与证明题}{每小题 10 分}
+\NWItem{11.} 求极限 $\displaystyle\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{1/(1-\cos x)}$。
+\NWSpace{53mm}
+\NWItem{12.} 设 $\begin{cases}x=t\ME^t,\\\ME^t+\ME^y=2\ME,\end{cases}$ 求 $\dfrac{\MD y}{\MD x}$。
+\NWSpace{53mm}
+\NWItem{13.} 讨论函数 $y=(x-1)\sqrt[3]{x^2}$ 的单调性和凹凸性，并求其极值点和拐点。
 \newpage
-\MI{14} 求曲线 $r=3\cos\theta$ 及 $r=1+\cos\theta$ 所围图形公共部分的面积。
-\Space{63mm}
-\MI{15} 设函数 $f(x)$ 在 $[0,2]$ 上有二阶导数，且 $f(0)=0,\ f(1)=1,\ f(2)=4$。证明：存在 $\xi\in(0,2)$，使得 $f''(\xi)=2$。
-\Space{57mm}
-\MI{16} 设函数 $f(x)$ 在 $[a,b]$ 上连续且单调递增，证明：
+\NWItem{14.} 求曲线 $r=3\cos\theta$ 及 $r=1+\cos\theta$ 所围图形公共部分的面积。
+\NWSpace{63mm}
+\NWItem{15.} 设函数 $f(x)$ 在 $[0,2]$ 上有二阶导数，且 $f(0)=0,\ f(1)=1,\ f(2)=4$。证明：存在 $\xi\in(0,2)$，使得 $f''(\xi)=2$。
+\NWSpace{57mm}
+\NWItem{16.} 设函数 $f(x)$ 在 $[a,b]$ 上连续且单调递增，证明：
 \[
  (a+b)\int_a^b f(x)\MD x\le2\int_a^b xf(x)\MD x .
 \]

@@ -1,25 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
 \usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
 \usepackage{xcolor}
-\definecolor{ink}{HTML}{183951}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small 西北大学\quad 2023--2024 学年第一学期期末考试}
-\fancyhead[R]{\small\heiti 数字信号处理\quad A 卷参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+
 \setlength{\parindent}{0pt}
 \setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
-\newcommand{\parttitle}[2]{\par\medskip
-  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{key}{HTML}{86511C}
+
 \newcommand{\q}[2]{\par\medskip
   {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
 \newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
@@ -31,14 +22,14 @@
 \newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
 \setlength{\parskip}{2pt}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
 \setlength{\topsep}{3pt}
 \renewenvironment{center}{\par\smallskip\begingroup\centering}{\par\endgroup\smallskip}
-\parttitle{一、单选题}{第 1--3 题解析}
+\NWPart{一、单选题}{第 1--3 题解析}
 \begin{center}
   \renewcommand{\arraystretch}{1.15}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
@@ -110,7 +101,8 @@ $\sum_{m=-\infty}^{\infty}x(m)\delta(n-m+2)=\boxed{x(n+2)}$。
 \node[ink] at (3.7,1.17){公比 $0.3$};
 \end{tikzpicture}
 \end{minipage}
-\nextpart{一、单选题\quad 第 4--7 题解析}
+\newpage
+\NWPart{一、单选题}{第 4--7 题解析}
 \q{4．D\quad 双边序列}{收敛域、环形区域}
 \begin{minipage}[c]{.74\linewidth}
 右边无限长序列要求 $|z|$ 足够大，左边无限长序列要求 $|z|$ 足够小。这里同时要求
@@ -179,7 +171,8 @@ $y(n-n_0)=x(n-n_0)+5$。两者对任意 $n_0$ 相等，故系统时不变。
 \node[key] at (5.32,-.95){棕色箭头回绕};
 \end{tikzpicture}
 \end{center}
-\nextpart{一、单选题\quad 第 8--10 题解析}
+\newpage
+\NWPart{一、单选题}{第 8--10 题解析}
 \q{8．D\quad DFT 的两个离散自变量}{时间索引、频率索引}
 由 $X(k)=\sum_{n=0}^{N-1}x(n)\ee^{-\jj 2\pi kn/N}$ 可见，$n$ 与 $k$ 都只取整数
 $0,1,\ldots,N-1$。前者是时间样点，后者对应 $\omega_k=2\pi k/N$，故时域、频域均离散。
@@ -241,7 +234,8 @@ IV & 奇对称 & 偶 & $0$ & 可\\\bottomrule
 \end{center}
 \tip{端点速记}{I 型无强制端点零点。II 型在 $\pi$ 为零。III 型在 $0,\pi$ 都为零。IV 型只在 $0$ 强制为零。}
 
-\nextpart{二、简答题\quad 信号与变换}
+\newpage
+\NWPart{二、简答题}{信号与变换}
 \q{1．三类信号如何区分}{采样、量化、编码}
 先看时间能否连续取值，再看幅度是否只能取有限个量化等级。
 \begin{center}
@@ -323,7 +317,8 @@ $X(\ee^{\jj\omega})=\sum_n x(n)\ee^{-\jj\omega n}$，这就是 DTFT。
 \tip{适用条件}{对无限长序列截取 $N$ 点做 DFT，得到的是截取后序列的 DTFT 样值。截断通常会改变原序列的频谱。}
 
 \vfill
-\nextpart{二、简答题\quad 第 3 题}
+\newpage
+\NWPart{二、简答题}{第 3 题}
 \q{3．基 2 时间抽取与频率抽取}{DIT、DIF、蝶形、倒位序}
 设 $N=2^m$，$W_N=\ee^{-\jj 2\pi/N}$。两种算法都把一个 $N$ 点 DFT 递归分成两个
 $N/2$ 点 DFT，共 $m$ 级，每级 $N/2$ 个蝶形，运算量均为 $O(N\log_2N)$。
@@ -401,7 +396,8 @@ $W_N^r$ 后送入下支路。两支路分别做 $N/2$ 点 DFT，得到 $X(2k)$ �
 \vfill
 \tip{常见原位实现}{DIT 用倒位序输入、自然序输出，DIF 用自然序输入、倒位序输出。例如 $N=8$ 时，索引 $3=(011)_2$ 的倒位序是 $(110)_2=6$。}
 
-\nextpart{二、简答题\quad 数字滤波器}
+\newpage
+\NWPart{二、简答题}{数字滤波器}
 \q{4．双线性变换法的原理及优缺点}{稳定性、频率畸变、预畸变}
 \step{原理。}
 先设计模拟滤波器 $H_a(s)$。对采样周期 $T>0$，用下式将模拟传递函数转成数字系统函数：
@@ -450,7 +446,8 @@ $\omega=2\arctan(\Omega T/2)$。当 $\Omega$ 从 $-\infty$ 增至 $+\infty$，$\
 $1,0.5,0.25,\ldots$，即 $h(n)=0.5^nu(n)$，是稳定的 IIR。
 \tip{判别依据}{以约分后的系统函数或实际冲激响应为准。某些递归结构会发生极零相消，仍可实现 FIR。}
 
-\nextpart{三、计算题\quad 第 1 题}
+\newpage
+\NWPart{三、计算题}{第 1 题}
 \begingroup
 % 给不同 TeX Live 版本留出分页余量，使频点表和推导保持在同一页。
 \setlength{\abovedisplayskip}{6pt}
@@ -518,7 +515,8 @@ $k$ & $X_8(k)$ & $k$ & $X_8(k)$ \\ \midrule
 \tip{验算}{直流项等于样点之和 $16$，奈奎斯特频点等于交替和 $1-3+5-7=-4$。补零使频率采样更密，原来的频点数值保持不变。}
 \endgroup
 
-\nextpart{三、计算题\quad 第 2 题}
+\newpage
+\NWPart{三、计算题}{第 2 题}
 \q{用循环卷积计算线性卷积}{零填充、模运算、时域混叠}
 原题给出 $x(n)$ 和 $h(n)$，提问处写成了 $x(n)$ 和 $y(n)$，且没有另给 $y(n)$ 的定义。
 以下按两个已知序列求解，用 $y(n)$ 表示卷积结果。
@@ -589,7 +587,8 @@ $n$ & $h_7(n)$ & $2h_7([n-1]_7)$ & $3h_7([n-2]_7)$ & $4h_7([n-3]_7)$ & $y_7(n)$\
 其余位置 $y(n)=0$。
 \tip{验算}{首尾两项分别是 $1\times1=1$、$4\times(-1)=-4$。再看总和，$\sum_n y(n)=(\sum_n x(n))(\sum_n h(n))=10\times0=0$，与 $1+1+2+2-3+1-4=0$ 一致。}
 
-\nextpart{四、综合题\quad 第 1 题}
+\newpage
+\NWPart{四、综合题}{第 1 题}
 \q{采样上限与 2048 点频谱分析}{奈奎斯特频率、复乘、复加、蝶形}
 已知观测时间为 $1\,\mathrm{s}$，样点数 $N=2048=2^{11}$，采样频率 $f_s=2048\,\mathrm{Hz}$。
 下文按标准复数运算计数，包括乘以 $1$ 等可简化的乘法，不另计旋转因子的生成开销。
@@ -665,7 +664,8 @@ $n$ & $h_7(n)$ & $2h_7([n-1]_7)$ & $3h_7([n-2]_7)$ & $4h_7([n-3]_7)$ & $y_7(n)$\
 \end{center}
 \tip{三个频率量}{采样频率 $f_s=2048\,\mathrm{Hz}$，奈奎斯特频率 $f_s/2=1024\,\mathrm{Hz}$，DFT 的频点间隔 $\Delta f=f_s/N=1\,\mathrm{Hz}$。三者分别描述采样速率、频带上限和频率网格。}
 
-\nextpart{四、综合题\quad 第 2 题}
+\newpage
+\NWPart{四、综合题}{第 2 题}
 \q{差分方程与双边冲激响应}{移位性质、部分分式、收敛域}
 \step{（1）由系统函数求差分方程。}
 零初始条件下 $H(z)=Y(z)/X(z)$。代入题给的有理式并交叉相乘，
@@ -734,7 +734,8 @@ $h_2(n)=-3\cdot2^n u(-n-1)$。
 \tip{边界验算}{取 $x(n)=\delta(n)$。在 $n=0$，左边为 $-2-3(-3/2)+2(-3/4)=1$。在 $n=1$，左边为 $-2-3(-2)+2(-3/2)=1$。两处恰好对应右边的两个单位抽样。}
 \tip{易错点}{左边序列从 $n=-1$ 向左延伸，因此要用 $u(-n-1)$。若误用 $u(-n)$，会在 $n=0$ 多出一项 $-3$。}
 
-\nextpart{四、综合题\quad 第 3 题}
+\newpage
+\NWPart{四、综合题}{第 3 题}
 \q{脉冲响应不变法与直接 II 型结构}{模拟极点、指数映射、共用延时}
 \step{（1）分解模拟系统函数。}
 将分母因式分解，并将两项通分核对分子：

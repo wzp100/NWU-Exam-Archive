@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2007–2008学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,19 +11,19 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数及考试日期未显示\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\sname
-\Q{一、选择题}{10 小题，每题 2 分，共 20 分}
+\NWStudents
+\NWPart{一、选择题}{10 小题，每题 2 分，共 20 分}
 \begin{enumerate}[itemsep=6pt]
 \item 信号 $f(t)$ 的带宽为 $\Delta\omega$，则信号 $f(2t-1)$ 的带宽为\pick。
 \four{$2\Delta\omega$}{$\Delta\omega-1$}{$\Delta\omega/2$}{$(\Delta\omega-1)/2$}
@@ -104,7 +77,7 @@ A.\ 只有正弦项\par B.\ 只有余弦项\par C.\ 既有正弦项，又有直�
 \end{tikzpicture}\\题 10 图
 \end{minipage}
 \end{enumerate}
-\Q{二、填空题}{10 空，每空 2 分，共 20 分}
+\NWPart{二、填空题}{10 空，每空 2 分，共 20 分}
 \begin{enumerate}[itemsep=5pt]
 \item 无失真传输系统的频域条件为\gap[47mm]。
 \item 某系统的系统函数为 $H(\iu\omega)=|H(\iu\omega)|\eu^{\iu\varphi(\omega)}$，则 $|H(\iu\omega)|$ 称为系统的\gap[17mm] 特性，是 $\omega$ 的\gap[14mm] 函数，$\varphi(\omega)$ 称为系统的\gap[17mm] 特性，是 $\omega$ 的\gap[14mm] 函数。
@@ -113,14 +86,14 @@ A.\ 只有正弦项\par B.\ 只有余弦项\par C.\ 既有正弦项，又有直�
 \item 信号 $x(t)=\eu^{-2|t|}$ 的双边拉普拉斯变换 $X(s)=$\gap[28mm]，收敛域为\gap[30mm]。
 \item 以 $-1+\iu$ 为极点的二阶全通系统的系统函数为\gap[49mm]。
 \end{enumerate}
-\Q{三、简答题}{4 小题，每题 5 分，共 20 分}
+\NWPart{三、简答题}{4 小题，每题 5 分，共 20 分}
 \begin{enumerate}[itemsep=8pt]
 \item 简述周期信号频谱的特点。
 \item 简述理想低通滤波器不可实现的原因。
 \item 简述吉布斯现象。
 \item 简述傅立叶变换在信号分析中的优缺点。
 \end{enumerate}
-\Q{四、综合题}{4 小题，每题 10 分，共 40 分}
+\NWPart{四、综合题}{4 小题，每题 10 分，共 40 分}
 \begin{enumerate}
 \item 已知理想低通滤波器的频率特性 $H(\iu\omega)=\begin{cases}1,&|\omega|<\omega_c,\\0,&|\omega|>\omega_c,\end{cases}$ 输入信号为 $x(t)=\dfrac{\sin\alpha t}{\pi t}$。
 \begin{enumerate}[label=\arabic*)]

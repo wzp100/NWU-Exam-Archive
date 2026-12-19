@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}离散数学}
-\fancyhead[R]{\footnotesize 2005–2006学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -81,37 +53,35 @@
 \node[DIS] at (0,0) {};
 \end{tikzpicture}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数及考试日期未显示\par}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 {\heiti 卷面成绩满分 70 分，平时成绩满分 30 分。}
-\Q{一、完成下列各题}{共 20 分，每小题 4 分}
-\MI{1} 求公式 $(P\to Q)\to(P\lor R)$ 的主析取范式及主合取范式。
-\Space{14mm}
-\MI{2} 设集合 $X=\{a,b,c\}$，$X$ 上有多少种不同的二元关系？其中有多少种是等价关系？为什么？
-\Space{14mm}
-\MI{3} 试用哈斯图构造偏序集 $L$，使 $L$ 有子集 $Q$ \underline{同时}满足：有最大元和最小上界、有极小元但没有最小元、有下界但没有最大下界，并解释原因。
-\Space{15mm}
-\MI{4} 求出图 1 的关联矩阵、邻接矩阵和可达矩阵。
+\NWPart{一、完成下列各题}{共 20 分，每小题 4 分}
+\NWItem{1.} 求公式 $(P\to Q)\to(P\lor R)$ 的主析取范式及主合取范式。
+\NWSpace{14mm}
+\NWItem{2.} 设集合 $X=\{a,b,c\}$，$X$ 上有多少种不同的二元关系？其中有多少种是等价关系？为什么？
+\NWSpace{14mm}
+\NWItem{3.} 试用哈斯图构造偏序集 $L$，使 $L$ 有子集 $Q$ \underline{同时}满足：有最大元和最小上界、有极小元但没有最小元、有下界但没有最大下界，并解释原因。
+\NWSpace{15mm}
+\NWItem{4.} 求出图 1 的关联矩阵、邻接矩阵和可达矩阵。
 \begin{center}
 \DGraphA\\图 1
 \end{center}
-\Space{13mm}
-\MI{5} 设 $U=\langle X,*\rangle$ 是代数系统，若 $O$ 是 $U$ 中的零元，试证明 $O$ 是 $U$ 中唯一的零元。
+\NWSpace{13mm}
+\NWItem{5.} 设 $U=\langle X,*\rangle$ 是代数系统，若 $O$ 是 $U$ 中的零元，试证明 $O$ 是 $U$ 中唯一的零元。
 \newpage
-\Q{二、符号化下列命题，并证明结论的有效性}{10 分}
+\NWPart{二、符号化下列命题，并证明结论的有效性}{10 分}
 每一个正整数不是奇数就是偶数，一个正整数当且仅当不能被 2 整除时才是奇数，7 是正整数且不能被 2 整除。所以，7 不是偶数。
-\Space{40mm}
-\Q{三、二元关系}{10 分}
+\NWSpace{40mm}
+\NWPart{三、二元关系}{10 分}
 设 $R$ 是集合 $X$ 上的自反、传递的二元关系，$S$ 也是 $X$ 上的二元关系，且满足：$\langle x,y\rangle\in S\iff\langle x,y\rangle\in R$ 且 $\langle y,x\rangle\in R$。证明 $S$ 是 $X$ 上的等价关系。
-\Space{43mm}
-\Q{四、证明或反证}{10 分}
+\NWSpace{43mm}
+\NWPart{四、证明或反证}{10 分}
 设 $\langle X,+,*\rangle$ 是一个代数系统，其中 $X=\{3x\mid x\text{ 属于整数集合}\}$，$+$ 和 $*$ 是一般数的加法和乘法。证明或反证：$\langle X,+,*\rangle$ 是整环。
-\Space{40mm}
-\Q{五、无向连通赋权图}{5 分}
+\NWSpace{40mm}
+\NWPart{五、无向连通赋权图}{5 分}
 \noindent\begin{minipage}[c]{.53\linewidth}
 求无向连通赋权图（图 2）的一棵最优树，并求最优树的权。
 \end{minipage}\hfill
@@ -119,13 +89,13 @@
 \centering\DGraphB\\图 2
 \end{minipage}
 \newpage
-\Q{六、平面嵌入}{10 分}
+\NWPart{六、平面嵌入}{10 分}
 求图 3 的一个平面嵌入并求出对偶图。图 3 是否是极大可平面图？为什么？
 \begin{center}
 \DGraphC\\图 3
 \end{center}
-\Warn{按原图可辨认的圆点标顶点，未标点的相交处是边的交叉。原图外框底边略有偏移，按连接外框两下角重绘。}
-\Space{64mm}
-\Q{七、同态}{5 分}
+\NWNote{按原图可辨认的圆点标顶点，未标点的相交处是边的交叉。原图外框底边略有偏移，按连接外框两下角重绘。}
+\NWSpace{64mm}
+\NWPart{七、同态}{5 分}
 设 $f_1$ 和 $f_2$ 是从代数系统 $\langle A,*\rangle$ 到代数系统 $\langle B,+\rangle$ 的同态。设 $g$ 是从 $A$ 到 $B$ 的一个映射，使得对任意 $a\in A$，都有 $g(a)=f_1(a)+f_2(a)$。证明：如果 $\langle B,+\rangle$ 是一个可交换半群，则 $g$ 是一个从 $\langle A,*\rangle$ 到 $\langle B,+\rangle$ 的同态。
 \end{document}

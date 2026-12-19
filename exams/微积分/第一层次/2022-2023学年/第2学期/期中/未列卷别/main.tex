@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2022–2023学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,42 +16,41 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{1. 求下列常微分方程的通解}{30 分}
-\MI{（1）} $xy^2\MD x+\sqrt{x^2+1}\MD y=0$
-\Space{24mm}
-\MI{（2）} $\dfrac{\MD y}{\MD x}=\dfrac{x+y+1}{x-y-5}$
-\Space{24mm}
-\MI{（3）} $2x\MD y-y\MD x=2y^2\MD y$
-\Space{24mm}
-\MI{（4）} $1+(y')^2=2yy''$
-\Space{24mm}
-\MI{（5）} $y''-y'-2y=(1+x+x^2)\ME^x$
-\Space{24mm}
-\MI{（6）} $y''-3y'+2y=\ME^{-x}\sin x$
+\NWPart{1. 求下列常微分方程的通解}{30 分}
+\NWItem[3em]{（1）} $xy^2\MD x+\sqrt{x^2+1}\MD y=0$
+\NWSpace{24mm}
+\NWItem[3em]{（2）} $\dfrac{\MD y}{\MD x}=\dfrac{x+y+1}{x-y-5}$
+\NWSpace{24mm}
+\NWItem[3em]{（3）} $2x\MD y-y\MD x=2y^2\MD y$
+\NWSpace{24mm}
+\NWItem[3em]{（4）} $1+(y')^2=2yy''$
+\NWSpace{24mm}
+\NWItem[3em]{（5）} $y''-y'-2y=(1+x+x^2)\ME^x$
+\NWSpace{24mm}
+\NWItem[3em]{（6）} $y''-3y'+2y=\ME^{-x}\sin x$
 \newpage
-\Q{2}{10 分}
+\NWPart{2}{10 分}
 已知三个向量的混合积 $(\bm a,\bm b,\bm c)=2$，计算 $[(\bm a+\bm b)\times(\bm b+\bm c)]\cdot(\bm a+\bm c)$。
-\Space{39mm}
-\Q{3}{10 分}
+\NWSpace{39mm}
+\NWPart{3}{10 分}
 求过点 $A(2,-3,1)$ 与直线 $\dfrac{x-1}2=\dfrac{y+1}{-1}=\dfrac{z-3}3$ 垂直相交的直线方程。
-\Space{44mm}
-\Q{4}{10 分}
+\NWSpace{44mm}
+\NWPart{4}{10 分}
 在平面 $\pi:x+y+z+1=0$ 内求一直线 $l$，使其通过已知直线 $m:\begin{cases}y+z+1=0,\\x+2z=0\end{cases}$ 与平面 $\pi$ 的交点，且垂直于已知直线 $m$。
-\Space{46mm}
-\Q{5}{10 分}
+\NWSpace{46mm}
+\NWPart{5}{10 分}
 求过原点并包含直线 $L:x=3-t,\ y=1+2t,\ z=t$ 的平面方程。
 \newpage
-\Q{6}{10 分}
+\NWPart{6}{10 分}
 设 $f(x,y)=\begin{cases}\dfrac{x^2y^2}{\sqrt{(x^2+y^2)^3}},&x^2+y^2\ne0,\\[5pt]0,&x^2+y^2=0,\end{cases}$ 证明：$f(x,y)$ 在 $(0,0)$ 点处连续、偏导存在，但不可微。
-\Space{65mm}
-\Q{7}{10 分}
+\NWSpace{65mm}
+\NWPart{7}{10 分}
 设 $z=u^2\ln v,\ u=\dfrac xy,\ v=3x-2y$，求 $\dfrac{\partial z}{\partial x},\ \dfrac{\partial z}{\partial y}$。
-\Space{63mm}
-\Q{8}{10 分}
+\NWSpace{63mm}
+\NWPart{8}{10 分}
 设函数 $z=z(x,y)$ 由方程 $x+2y+z-2\sqrt{xyz}=0$ 确定，求 $\dfrac{\partial z}{\partial x},\ \dfrac{\partial z}{\partial y}$ 及 $\MD z$。
 \end{document}

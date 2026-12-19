@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}锁相技术与频率合成}
-\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,18 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空}{共 30 分，每小题 2 分}
+\NWPart{一、填空}{共 30 分，每小题 2 分}
 \begin{enumerate}[itemsep=6pt]
 \item 在锁相环中，鉴相器是一个具有\gap 功能的装置。
 \item 锁相环路是一个\gap[35mm]控制系统。
@@ -69,17 +43,17 @@ $u_i(t)=U_i\sin[10^6t+10\sin(10^3t+\theta_i)]$，则环路处于\gap 跟踪状�
 \end{enumerate}
 
 \newpage
-\Q{二、简答题}{共 35 分，每小题 7 分}
+\NWPart{二、简答题}{共 35 分，每小题 7 分}
 \begin{enumerate}
-\item 画出锁相环路的相位模型，并写出动态方程的一般形式。\Space{27mm}
-\item 分别写出锁相环的开环、闭环以及误差传递函数，并写出三者的相互关系。\Space{26mm}
-\item 简述锁相环频率牵引现象。\Space{25mm}
-\item 解释环路跳周的概念。\Space{25mm}
-\item 简述二阶环的捕获过程。\Space{25mm}
+\item 画出锁相环路的相位模型，并写出动态方程的一般形式。\NWSpace{27mm}
+\item 分别写出锁相环的开环、闭环以及误差传递函数，并写出三者的相互关系。\NWSpace{26mm}
+\item 简述锁相环频率牵引现象。\NWSpace{25mm}
+\item 解释环路跳周的概念。\NWSpace{25mm}
+\item 简述二阶环的捕获过程。\NWSpace{25mm}
 \end{enumerate}
 
 \newpage
-\Q{三、计算题}{共 20 分}
+\NWPart{三、计算题}{共 20 分}
 \textbf{1.}（10 分）已知一阶环中，$U_d=1.5\,\mathrm V$，$K_o=2\,\mathrm{kHz/V}$，$f_o=1.0\times10^4\,\mathrm{Hz}$，试问
 \begin{enumerate}[label=（\arabic*）]
 \item 当环路锁定后，$f_o$ 不变，输入信号频率增大到 $f=12.5\,\mathrm{kHz}$ 时，环路能否保持锁定？
@@ -87,19 +61,19 @@ $u_i(t)=U_i\sin[10^6t+10\sin(10^3t+\theta_i)]$，则环路处于\gap 跟踪状�
 \item 此时环路的最小和最大瞬时频差分别是多少？
 \item 为使环路锁定，可采取什么措施？
 \end{enumerate}
-\Space{27mm}
+\NWSpace{27mm}
 \textbf{2.}（10 分）若采用无源比例积分滤波器的二阶锁相环路，$R_1=20\,\mathrm k\Omega$，$R_2=10\,\mathrm k\Omega$，$C=50\,\mathrm{\mu F}$，环路增益 $K=10\,\mathrm{Hz}$。
 \begin{enumerate}[label=（\arabic*）]
 \item 计算 $\tau_1$ 和 $\tau_2$。
 \item 环路的同步带 $\Delta\omega_H$、捕获带 $\Delta\omega_P$、快捕带 $\Delta\omega_L$。
 \end{enumerate}
-\Space{28mm}
-\Q{四、综合题}{15 分}
+\NWSpace{28mm}
+\NWPart{四、综合题}{15 分}
 设计一变模锁相频率合成器，要求输出频率范围 $850.350\sim1000.650\,\mathrm{MHz}$，指定变量分频器模数为 $100/101$，频道间隔 $1\,\mathrm{kHz}$。
 \begin{enumerate}[label=（\arabic*）]
 \item 给出变模分频合成器的原理框图。
 \item 鉴相器输入参考频率是多少？总分频比范围是多少？
 \item 请确定所用的各可编程分频器的范围。
 \end{enumerate}
-\Space{19mm}
+\NWSpace{19mm}
 \end{document}

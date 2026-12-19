@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}程序设计基础}
-\fancyhead[R]{\footnotesize 2013–2014学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
@@ -36,14 +9,14 @@
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\quad A 卷\quad 考试日期、印数未列出\quad 以下五部分共 100 分。
-\Warn{两份同题稿卷首均为 2013--2014 学年，第二张印作 2012--2013 学年。两页出题日期相同，题号和分值相接。依卷首页归档。还原空位，代码引号及全角标点按 C 字符排印，保留题中原有写法。}
-\Q{一、单项选择题}{每小题 2 分，共 20 分}
+
+\NWNote{两份同题稿卷首均为 2013--2014 学年，第二张印作 2012--2013 学年。两页出题日期相同，题号和分值相接。依卷首页归档。还原空位，代码引号及全角标点按 C 字符排印，保留题中原有写法。}
+\NWPart{一、单项选择题}{每小题 2 分，共 20 分}
 \par\noindent\textbf{1．}若变量 c 为 char 类型，能正确判断出 c 为小写字母的表达式是（\quad ）。
 \Choice{\texttt{'a'<=c<='z'}}{\texttt{(c>='a') || (c<='z')}}{\texttt{('a'<=c) and ('z'>=c)}}{\texttt{(c>='a') \&\& (c<='z')}}
 \medskip
@@ -76,7 +49,7 @@
 \Choice{只能是逻辑表达式}{只能是关系表达式}{只能是逻辑表达式或关系表达式}{可以是任意表达式}
 \medskip
 
-\Q{二、填空题}{每空 2 分，共 20 分}
+\NWPart{二、填空题}{每空 2 分，共 20 分}
 \begin{enumerate}[itemsep=9pt]
 \item 程序的基本结构为 \blank 、\blank 和 \blank 。
 \item 把高级语言编写的源程序转换成的目标程序的过程称为 \blank 。
@@ -88,7 +61,7 @@
 \item 若变量已声明为 float 类型，要通过语句 \texttt{scanf("\%f, \%f, \%f ",\&a,\&b,\&c);} 给 a 赋予 10.0，b 赋予 22.0，c 赋予 33.0，正确的输入形式是 \underline{\hspace{49mm}}。
 \end{enumerate}
 \newpage
-\Q{三、填程序题}{每空 2 分，共 10 分}
+\NWPart{三、填程序题}{每空 2 分，共 10 分}
 \K{1．}下面函数的功能是将两个字符串 s 和 t 连接起来。
 \begin{Code}
 char *conj(char *s, char *t)
@@ -130,7 +103,7 @@ main()
 
 （4）\underline{\hspace{35mm}}\qquad（5）\underline{\hspace{48mm}}
 \newpage
-\Q{四、读程序，写结果}{每小题 3 分，共 15 分}
+\NWPart{四、读程序，写结果}{每小题 3 分，共 15 分}
 \K{1．}模拟用户输入，写出程序输出的结果。
 \begin{Code}
 void main()
@@ -150,7 +123,7 @@ void main()
 \end{Code}
 
 输入 \underline{\hspace{43mm}}\qquad 输出 \underline{\hspace{60mm}}
-\Space{8mm}
+\NWSpace{8mm}
 \K{2．}
 \begin{Code}
 #include "stdio.h"
@@ -212,15 +185,15 @@ main()
 \end{Code}
 
 程序输出为 \underline{\hspace{66mm}}。
-\Q{五、写程序题}{共 35 分}
+\NWPart{五、写程序题}{共 35 分}
 \K{1．}写一个程序，输入一个字符及行列的个数，输出一个右斜的实心平行四边形图案。（7 分）
-\Space{39mm}
+\NWSpace{39mm}
 
 \newpage
 \K{2．}有 $n$ 个实数，有正有负有零，输出所有的正数的和及零的个数。（10 分）
-\Space{45mm}
+\NWSpace{45mm}
 \K{3．}写两个函数，一个可以按照任意方法进行整数数组的排序。另一个针对排好序的数组，给定一个数，返回该数在数组中的下标，如果该数在数组中不存在，则返回 $-1$。再用主程序调用这两个函数。（10 分）
-\Space{66mm}
+\NWSpace{66mm}
 \K{4．}编写程序完成如下功能。$n$ 个人围成圈，顺序排号，从第 $m$ 个人开始报数（1，2，3），凡报到 3 的退出，求最后剩的那个人的号码。（8 分）
-\Space{52mm}
+\NWSpace{52mm}
 \end{document}

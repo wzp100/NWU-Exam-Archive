@@ -1,45 +1,17 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}基础物理实验}
-\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 \newcommand{\blank}{\underline{\hspace{21mm}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{第一部分　误差理论}{速查与解释}
+\NWPart{第一部分　误差理论}{速查与解释}
 \begin{center}\begin{tabularx}{\linewidth}{cX}\toprule
 填空 1 & 被测量与选定的同类标准量比较，确定其数值与单位\\
 填空 2 & 例如对称性、抵偿性\\
@@ -53,7 +25,7 @@
 \K{选择 2　覆盖与相对量}　$0.05/35.78=0.1397\%$ 是相对不确定度，$0.683$ 才是覆盖概率。区间为 $[35.73,35.83]\,\Omega$，两个端点并非仅有的候选值。
 
 \K{选择 3　修约口径}　按常用的一位有效数字就近修约，首位 7，后位 2 舍去，选 B。若课程把不确定度当作必须保守进位的上限，则应进位为 0.8，选 A。若统一留两位则为 C。原卷未另附本课程的修约规则。
-\Q{第二部分　实验操作}{客观题速查}
+\NWPart{第二部分　实验操作}{客观题速查}
 \begin{center}\small\begin{tabular}{ll}\toprule
 刚体转动惯量 & D，$240.14\,\mathrm{mm}$，$3.36\times10^{-3}\,\mathrm{kg\,m^2}$\\
 电表改装 & 1．A\qquad 2．C\\
@@ -62,7 +34,7 @@
 惠斯通电桥 & C\\\bottomrule\end{tabular}\end{center}
 \Hint{按原卷要求，刚体转动惯量与金属比热容两题选答其一。这里分别给出两题的解答。}
 \newpage
-\Q{伸长法测量杨氏模量}{三组逐差}
+\NWPart{伸长法测量杨氏模量}{三组逐差}
 取读数减小的量为正。将 cm 换为 mm，再把跨 3 只砝码的差除以 3，得
 \[
  y_1=\frac{19.05-3.95}{3}=5.0333,\quad y_2=\frac{14.35+1.25}{3}=5.2000,\quad
@@ -73,14 +45,14 @@
  u_A=\sqrt{\frac{\sum_{i=1}^3(y_i-\bar y)^2}{3(3-1)}}=0.05092\,\mathrm{mm}.
 \]
 若把 $\Delta_{\text{仪}}$ 当成题目直接给出的每码增量误差限，按矩形分布 $u_B=0.5/\sqrt3=0.2887\,\mathrm{mm}$，$u_c=\sqrt{u_A^2+u_B^2}=0.2931\,\mathrm{mm}$，可报 $\boxed{(5.10\pm0.29)\,\mathrm{mm}}$，保留一位时为 $(5.1\pm0.3)\,\mathrm{mm}$。
-\Warn{若 $0.5\,\mathrm{mm}$ 指每次原始标尺读数的独立误差限，则 $\bar y$ 中六个系数的绝对值均为 $1/9$，所以 $u_B=(\sqrt6/9)(0.5/\sqrt3)=0.07857\,\mathrm{mm}$，$u_c=0.09362\,\mathrm{mm}$。若仅有一个共同零偏则在作差时消去。用“后减前”的有符号增量时中心值取负，不确定度不变。}
-\Q{声速的测量}{驻波与相位比较}
+\NWNote{若 $0.5\,\mathrm{mm}$ 指每次原始标尺读数的独立误差限，则 $\bar y$ 中六个系数的绝对值均为 $1/9$，所以 $u_B=(\sqrt6/9)(0.5/\sqrt3)=0.07857\,\mathrm{mm}$，$u_c=0.09362\,\mathrm{mm}$。若仅有一个共同零偏则在作差时消去。用“后减前”的有符号增量时中心值取负，不确定度不变。}
+\NWPart{声速的测量}{驻波与相位比较}
 \K{介质}　在均匀且近似无色散的介质中，固定温度等条件下，声速由介质的弹性和惯性决定。$v=f\lambda$，改变频率时波长反向变化。单有空间均匀性不排除色散。
 
 \K{声源}　用约 40\,kHz 的超声，接近换能器共振，方向性强、波长短、接收信号明显。
 
 \K{两种办法}　驻波法平移接收端，跨 $N$ 个相邻极大间隔读出距离 $L$，则 $v=2fL/N$。相位法用 X--Y 模式比较两信号，相同斜率的直线每隔一波长重现，跨 $N$ 次重现有 $v=fL/N$。
-\Q{刚体转动惯量}{圆盘与游标}
+\NWPart{刚体转动惯量}{圆盘与游标}
 \K{单选 D}　恒力矩法测角加速度，三线摆和扭摆测周期。理想单摆把摆球看成质点，不能据其周期分离待测刚体的自身惯量。
 
 \K{读数}　主尺示数 24\,cm，游标数字 1 代表第 5 格，其后第二格是第 7 格，读数 $D=240+7(0.02)=240.14\,\mathrm{mm}$。代入
@@ -89,7 +61,7 @@
    =\boxed{3.36\times10^{-3}\,\mathrm{kg\,m^2}}.
 \]
 按科学记数法保留尾数两位小数。直接以 $\mathrm{kg\,m^2}$ 保留两位会写成 0.00 而丢失信息。若按实心以外的厚圆环理解，还需内径。
-\Q{金属比热容}{相同温区的冷却时间}
+\NWPart{金属比热容}{相同温区的冷却时间}
 \K{模型}　同样表面积、表面状态和环境下，假定在相同温区具有相同的散热规律，由 $mc\,\mathrm dT/\mathrm dt=-P(T)$ 积分知 $t$ 正比于 $mc$。两种样品平均时间为 16.492 与 18.068\,s，故
 \[
  c_{\rm Fe}=393\frac{12.609}{10.897}\frac{18.068}{16.492}
@@ -102,7 +74,7 @@
 \]
 可报 $\boxed{(498\pm9)\,\mathrm{J/(kg\cdot K)}}$。若计时仪量化限按半格估计，以上修约结果不变。
 \Hint{铁的 16.89\,s 与其余四次相差较大。作为敏感性检查，若经独立核实该次失效而去掉它，则平均时间为 18.3625\,s，得到 $(506.3\pm4.2)\,\mathrm{J/(kg\cdot K)}$。仅凭结果不合预期不可径自删去。}
-\Q{金属线胀系数}{作图与复核}
+\NWPart{金属线胀系数}{作图与复核}
 　以 $T$ 为横轴，读数 $\Delta l$ 为纵轴。初读数含常量偏置，不强制拟合直线过原点。
 \begin{center}\begin{tikzpicture}[>=Stealth,font=\footnotesize]
 \draw[black!13] (0.51282,0) -- ++(0,3.2);\draw (0.51282,0) -- ++(0,-.08) node[below]{25};
@@ -129,11 +101,11 @@
 \]
 直接用两端实测值复核，$(0.482-0.201)/(400.0\times35)=2.007\times10^{-5}\,\mathrm{K^{-1}}$。
 
-\Q{等厚干涉}{牛顿环}
+\NWPart{等厚干涉}{牛顿环}
 \K{1．单环法的限制}　理想接触、已知圆心和绝对级次才可直接用式。实际有微尘、接触形变和中心位移。反射暗环满足 $D_k^2=4R(k\lambda-2t_0)$，将两组直径平方相减得 $R=(D_m^2-D_n^2)/[4(m-n)\lambda]$，可消除中心间隙，仅需准确数出级次差。
 
 \K{2．应用}　用已知波长按上述关系测透镜曲率。也可把待检光学面与标准样板叠合，根据干涉条纹偏离规则形状的位置和数量检查局部形貌，空气层厚度改变半波长就移动一个同类条纹间隔。
-\Q{单缝夫琅和费衍射}{对称暗纹}
+\NWPart{单缝夫琅和费衍射}{对称暗纹}
 缝越窄条纹越宽。取左右对称的第三级暗纹，可免测中心，半间距
 \[
  x_3=\frac{|21.000-1.500|}2=9.750\,\mathrm{mm},\qquad
@@ -141,7 +113,7 @@
  =\boxed{0.1153\,\mathrm{mm}}.
 \]
 从零级到三级的距离约为一级的三倍，相同读尺误差引起的相对误差较小。再高的级次亮度低，暗纹定位反而困难。用 $3\lambda/a$ 回算得 $0.01691$，与 $x_3/l$ 一致，小角近似合理。
-\Q{电表改装与校准}{分流与分压}
+\NWPart{电表改装与校准}{分流与分压}
 \K{选择 1 A}　总电流固定时，表头电流为 $I_g=IR_s/(R_s+R_g)$。分流电阻 $R_s$ 偏大，分流太少，表头偏转过大。\K{选择 2 C}　基本误差限按量程算，$10\,\mathrm{mA}\times0.5\%=0.05\,\mathrm{mA}$，不按 8\,mA 算。
 
 \K{设计}　串联分压，$R_s=3/(1\times10^{-3})-150=2850\,\Omega$。表头满偏时电压为 0.15\,V，外加电阻分去 2.85\,V，两者之和恰为 3\,V。
@@ -150,7 +122,7 @@
 (4.7,0) circle(.4) node{mA} (5.1,0)--(6.1,0) circle(.05) node[right]{$-$};
 \node at (2.2,0){$2850\,\Omega$};\node at (4.7,-.7){$150\,\Omega$};
 \end{tikzpicture}\end{center}
-\Q{示波器}{X--Y 模式}
+\NWPart{示波器}{X--Y 模式}
 \K{单选 C}　按 CH1 驱动水平轴，纵向输入为零，光点作水平往返运动。若设备把 CH1 接到 Y 轴，则对应 B，需以通道标记为准。
 
 \K{作图}　左、中图为 $x=\sin(2t+\phi),\,y=\sin t$，相位参数分别为 $0,\pi/4$。右图交换两路输入。
@@ -164,7 +136,7 @@
 \end{scope}}
 \end{tikzpicture}\end{center}
 设 $N_v$ 为一侧竖直切线上的切点数，$N_h$ 为一侧水平切线上的切点数。非退化时 $f_x:f_y=N_v:N_h$，因为 X 达到正峰就与右边界相切，Y 达到正峰就与上边界相切。左图为 $2:1$，右图为 $1:2$。相位使切点重合时，应改相位后再数。
-\Q{伏安法测量电阻}{双量程表盘}
+\NWPart{伏安法测量电阻}{双量程表盘}
 \K{单选 A}　电流表分压或电压表分流会引入确定方向的偏差。内接时电压表测量 $R_x$ 与电流表内阻的总电压，所给 $R_V$ 不需要代入。
 
 \K{读表}　两表各 30 小格。电压表用 3\,V 档，第 25 格，$U=2.50\,\mathrm V$。电流表用 3\,mA 档，第 16 格，$I=1.60\,\mathrm{mA}$。
@@ -177,12 +149,12 @@
  =24.02\,\Omega .
 \]
 若按上下限直接代入，最大偏差约 24.25\,$\Omega$。若题意指独立均匀分布的标准不确定度，应用平方和开方再除 $\sqrt3$，得 $10.04\,\Omega$。未扣表阻导致的系统偏差另为 $+10\,\Omega$。
-\Q{光电效应}{光电流与遏止电压}
+\NWPart{光电效应}{光电流与遏止电压}
 \K{简答 1}　入射频率高于阴极红限时，光子使阴极逸出电子。阳极电势较高时收集光电子，电流表出现相对暗电流的增量。调滑端改变极间电压，正向足够大时光电流趋于饱和。换向后，越来越多的电子被反向电场阻回，直至最快电子也不能到达阳极。
 
 \K{简答 2}　扣除暗电流等本底后，光电流刚降为零的反向电压大小称为 $U_s$。由爱因斯坦方程 $eU_s=K_{\max}=h\nu-W$，其中 $W=h\nu_0$ 为逸出功。取多条已知谱线拟合 $U_s$ 对频率的直线，$\boxed{h=e\,\mathrm dU_s/\mathrm d\nu}$。若取两点就是 $e(U_{s2}-U_{s1})/(\nu_2-\nu_1)$，固定电势差抵消。
 \newpage
-\Q{惠斯通电桥测量电阻}{灵敏度与交换法}
+\NWPart{惠斯通电桥测量电阻}{灵敏度与交换法}
 \K{单选 C}　平衡点附近其余条件相同时，$|\Delta n|\propto E|\Delta R_0|$，保持 5 格则 $|\Delta R_0|\propto 1/E$。三次改变的大小比约为 $6:3:2$。
 
 \K{设计 1}　滑线变阻器的滑片分出 $R_1,R_2$ 两段，检流计接两中点。限定桥流，滑片留在某个固定位置，调电阻箱至检流计无偏转，记 $R_0=R_a$。

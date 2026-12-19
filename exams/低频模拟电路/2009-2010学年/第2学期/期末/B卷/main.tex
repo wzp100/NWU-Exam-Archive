@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}低频模拟电路}
-\fancyhead[R]{\footnotesize 2009–2010学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -106,13 +79,12 @@
  #1
 }
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数及考试日期未显示\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、选择填空}{每空 2 分，共 30 分}
+\NWPart{一、选择填空}{每空 2 分，共 30 分}
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.55em,itemsep=3mm]
 \item 稳压二极管是利用二极管的\gap[15mm]特性进行稳压。
 
@@ -154,7 +126,7 @@ a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电�
 \end{enumerate}
 
 \newpage
-\Q{二、稳压管稳压电路}{10 分}
+\NWPart{二、稳压管稳压电路}{10 分}
 稳压管稳压电路如图 1 所示。其中稳压管的稳压值为 $6\,\mathrm V$，允许耗散功率为 $240\,\mathrm{mW}$，最小稳定电流为 $5\,\mathrm{mA}$，$r_z<15\,\Omega$。
 
 （1）当 $U_I$ 在 $20$ 至 $24\,\mathrm V$ 内变化，$R_L$ 在 $200$ 至 $600\,\Omega$ 变化时，限流电阻 $R$ 的可选范围？
@@ -172,9 +144,9 @@ a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电�
  \foreach\x/\y/\v in{0/2.66/+,0/.35/-,0/1.5/U_I,6.23/2.66/+,6.23/.35/-,6.23/1.5/U_O}{\node at(\x,\y){$\v$};}
 \end{tikzpicture}\FF{1}
 \end{center}
-\Space{16mm}
+\NWSpace{16mm}
 
-\Q{三、共射放大电路}{20 分}
+\NWPart{三、共射放大电路}{20 分}
 电路如图 2 所示，晶体管的 $\beta=80$，$r_{be}=1\,\mathrm{k}\Omega$，导通电压 $U_{BE}=0.7\,\mathrm V$。
 
 （1）求电路的静态工作点。
@@ -203,9 +175,9 @@ a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电�
  \foreach\x/\y/\v in{1.22/3.19/+,1.22/1.83/u_i,1.22/.35/-,10.33/4.69/+,10.33/2.45/u_o,10.33/.10/-}{\node at(\x,\y){$\v$};}
 \end{tikzpicture}\FF{2}
 \end{center}
-\Space{8mm}
+\NWSpace{8mm}
 \newpage
-\Q{四、加法器}{10 分}
+\NWPart{四、加法器}{10 分}
 图 3 电路为一加法器电路，试分析推导该电路输出电压 $u_o$ 的表达式。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.10cm,y=1.06cm]
@@ -221,8 +193,8 @@ a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电�
  \Gr{2.63}{2.90}
 \end{tikzpicture}\FF{3}
 \end{center}
-\Space{15mm}
-\Q{五、互补输出级与反馈}{12 分}
+\NWSpace{15mm}
+\NWPart{五、互补输出级与反馈}{12 分}
 在图 4 电路中，已知 $V_{CC}=15\,\mathrm V$，$T_1$ 管和 $T_2$ 管的饱和管压降 $U_{CES}=1\,\mathrm V$，集成运放的最大输出电压幅值为 $\pm13\,\mathrm V$，二极管的导通电压为 $0.7\,\mathrm V$。
 
 （1）若输入电压幅值足够大，则电路的最大输出功率为多少？
@@ -236,10 +208,10 @@ a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电�
  \draw[fill=white](-.37,2.835)circle(.32);\node[left]at(-.77,2.835){$u_i$};}
 \end{tikzpicture}\FF{4}
 \end{center}
-\Warn{图 4 负载旁有手写的 $8\,\Omega$，印刷部分只见 $R_L$。两只 $R_1$ 左端与信号源按原图保留为待接端。}
-\Space{14mm}
+\NWNote{图 4 负载旁有手写的 $8\,\Omega$，印刷部分只见 $R_L$。两只 $R_1$ 左端与信号源按原图保留为待接端。}
+\NWSpace{14mm}
 \newpage
-\Q{六、积分与差动运算}{18 分}
+\NWPart{六、积分与差动运算}{18 分}
 图 5 电路中，已知 $u_{I1}=4\,\mathrm V$，$u_{I2}=1\,\mathrm V$，回答下列问题。
 
 （1）当开关 $S$ 闭合时，分别求解 $A$、$B$、$C$、$D$ 点和 $u_o$ 的电位。
@@ -264,5 +236,5 @@ a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电�
  \Rh{7.65}{.20}{R/2}\Rv{9.68}{3.36}{R}\Rh{11.63}{2.28}{R}
 \end{tikzpicture}\FF{5}
 \end{center}
-\Space{71mm}
+\NWSpace{71mm}
 \end{document}

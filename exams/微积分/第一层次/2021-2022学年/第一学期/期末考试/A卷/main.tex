@@ -1,12 +1,11 @@
 % !TeX program = xelatex
-\documentclass[11pt, a4paper,fontset=fandol]{ctexart}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
 \usepackage{amsmath, amssymb, amsthm}
-\usepackage{geometry}
-% 调整页边距，让书写空间更宽敞
-\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
 \usepackage{enumitem}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 \begin{center}
@@ -15,12 +14,12 @@
 分数\rule[-4pt]{0pt}{17pt}&&&&&\\ \hline
 \end{tabular}
 \end{center}
-\noindent 姓名\underline{\hspace{2.6cm}}\quad 专业\underline{\hspace{3cm}}\quad 学号\underline{\hspace{3cm}}\hfill 印数 2430
+\noindent 姓名\underline{\hspace{2.6cm}}\quad 专业\underline{\hspace{3cm}}\quad 学号\underline{\hspace{3cm}}
 \par\smallskip
 \noindent\textbf{答题说明}\quad 请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。
 \setlist[enumerate,2]{nosep,topsep=1pt}
 
-\section*{一、单项选择题（每题 4 分，共 20 分）}
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
 \begin{enumerate}[itemsep=4pt,parsep=0pt] % 增加选项之间的间距
     \item 下列叙述不正确的是 ( \quad ).
     \begin{enumerate}[label=\Alph*.]
@@ -58,7 +57,7 @@
 \end{enumerate}
 
 \newpage
-\section*{二、填空题（每空 4 分，共 20 分）}
+\NWPart{二、填空题}{每空 4 分，共 20 分}
 \begin{enumerate}[resume, itemsep=1em] % 增加填空题行间距
     \item 广义积分 $\displaystyle \int_{0}^{+\infty} x e^{-x^2} \mathrm{d}x =$ \underline{\hspace{4cm}}.
 
@@ -73,7 +72,7 @@
 
 
 
-\section*{三、计算题（每题 10 分，共 30 分）}
+\NWPart{三、计算题}{每题 10 分，共 30 分}
 % 设置题目编号接续上一节
 \begin{enumerate}[resume]
     \item 求极限
@@ -95,7 +94,7 @@
 
 \clearpage % 强制分页，开始证明题
 
-\section*{四、证明题（每题 10 分，共 30 分）}
+\NWPart{四、证明题}{每题 10 分，共 30 分}
 
 \begin{enumerate}[resume]
     \item 证明：当 $0 < y < x$ 时，$\displaystyle \frac{x-y}{x} < \ln \frac{x}{y} < \frac{x-y}{y}$ 成立。

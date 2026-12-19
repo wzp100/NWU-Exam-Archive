@@ -1,15 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\examheader{2019--2020 学年第 2 学期本科考试}{离散数学\quad A 卷参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
 \begingroup
 \setlength{\parskip}{1pt}
 \setlength{\medskipamount}{3pt}
 \setlength{\smallskipamount}{1.5pt}
-\parttitle{一、判断题}{每小题 2 分，共 20 分}
+\NWPart{一、判断题}{每小题 2 分，共 20 分}
 \begin{figcenter}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
@@ -45,7 +46,7 @@ $\mathcal P(A)$ 的元素恰是 $A$ 的所有子集。总有 $A\subseteq A$，�
 若两点之间有两条不同的简单路径，便能取出一个基本循环。连通无圈正是树的定义。
 \endgroup
 \newpage
-\parttitle{二、主合取范式与主析取范式}{10 分}
+\NWPart{二、主合取范式与主析取范式}{10 分}
 \q{化简并按真值展开}{蕴含等值式、极大项、极小项}
 $\neg Q\to R\equiv Q\lor R$，故
 \[
@@ -71,20 +72,20 @@ $F$ &0&1&1&1&1&1&1&1\\\bottomrule
        =\bigvee_{i=1}^7m_i .
  \end{aligned}
 \]
-\parttitle{三、推理证明}{每小题 5 分，共 10 分}
+\NWPart{三、推理证明}{每小题 5 分，共 10 分}
 \q{1．推出 $R\to S$}{附加前提、析取三段论、分离规则}
 暂设 $R$ 为真。由第二前提 $\neg R\lor(P\land Q)$ 排除 $\neg R$，得 $P\land Q$。简化得 $P$ 和 $Q$。由第一前提 $P\to(Q\to S)$ 和 $P$ 得 $Q\to S$，再用 $Q$ 得 $S$。撤销附加前提，得到 $R\to S$。若 $R$ 为假，该蕴含自然成立。
 \q{2．全称量词下的推理}{全称实例化、全称推广}
 \tip{原文与读法}{原卷左栏第三大题第 2 小题末项印作 $(\forall(x)Q(x)$，括号不配对。按全称量词 $(\forall x)Q(x)$ 理解。}
 以 $\forall x(P(x)\to Q(x))$ 为前提，暂设 $\forall xP(x)$。任取论域中对象 $c$，对两式分别实例化得到 $P(c)\to Q(c)$ 和 $P(c)$，所以 $Q(c)$。因 $c$ 任意且未在前提中被特别指定，可推广得 $\forall xQ(x)$。撤销附加假设，得 $(\forall xP(x))\to(\forall xQ(x))$。
-\parttitle{四、证明 $S$ 是等价关系}{10 分}
+\NWPart{四、证明 \texorpdfstring{$S$}{S} 是等价关系}{10 分}
 \q{由双向可达定义关系}{自反性、对称性、传递性}
 按定义 $xSy$ 当且仅当 $xRy$ 且 $yRx$，即 $S=R\cap R^{-1}$。
 \stp{自反性} 任取 $x\in X$，由 $R$ 自反知 $xRx$，所以 $xSx$。
 \stp{对称性} 若 $xSy$，交换定义中两条件的次序即得 $ySx$，无需假设 $R$ 对称。
 \stp{传递性} 若 $xSy,\ ySz$，则 $xRy,\ yRz$ 推出 $xRz$，同时 $zRy,\ yRx$ 推出 $zRx$。两次使用 $R$ 的传递性得到 $xSz$。三条均成立，故 $S$ 是等价关系。
 \newpage
-\parttitle{五、二元关系的运算}{10 分}
+\NWPart{五、二元关系的运算}{10 分}
 \brief{下文为节省篇幅，记 $uv=\langle u,v\rangle$。题给 $R_1=\{aa,ab,bd\}$，$R_2=\{ad,bc,bd,cd\}$。}
 \q{1．$R_1\circ R_2$}{两步路径、合成次序}
 若约定从左到右先沿 $R_1$ 再沿 $R_2$，中间点必须同时是 $R_1$ 的终点和 $R_2$ 的起点。可行路径有
@@ -114,7 +115,7 @@ $\boxed{s(R_1)=\{aa,ab,bd,ba,db\}}$。
  \draw[tealnote,dashed,thick,->](a)to[bend right=26]node[below,font=\small]{新增的 $ad$}(d);
 \end{tikzpicture}
 \end{figcenter}
-\parttitle{六、子群判别法}{10 分}
+\NWPart{六、子群判别法}{10 分}
 \q{双向证明}{非空条件、单位元、逆元、封闭性}
 \stp{必要性} 若 $S$ 是子群，任取 $a,b\in S$，由逆元和运算的封闭性，$b^{-1}\in S$ 且 $a*b^{-1}\in S$。
 \stp{充分性} 假设任取 $a,b\in S$ 均有 $a*b^{-1}\in S$。
@@ -125,7 +126,7 @@ $\boxed{s(R_1)=\{aa,ab,bd,ba,db\}}$。
 \end{enumerate}
 结合律从 $G$ 继承，故 $S$ 是子群。若漏掉非空条件，空集会使全称条件空真，却没有单位元。
 \newpage
-\parttitle{七、五元格的哈斯图}{10 分}
+\NWPart{七、五元格的哈斯图}{10 分}
 \q{按同构分类}{覆盖关系、模律、补元}
 有限非空格有最小元 $0$ 和最大元 $1$，分别为全体元素的交与并。去掉这两个端点后只剩三个元素 $a,b,c$。从下往上表示偏序，线段仅表示覆盖关系。
 \begin{figcenter}
@@ -175,7 +176,7 @@ $\boxed{s(R_1)=\{aa,ab,bd,ba,db\}}$。
 \stp{（3）验证补元}
 $0,1$ 互补。(4) 中任意两个不同的中间元素互补，(5) 中 $a,b$ 都与 $c$ 互补。(1) 的中间元素没有补元。(2) 中 $a$ 与任何非零元素的交都不为零，(3) 中 $c$ 与任何非顶元的并都不是顶元，因此这两格也没有给每个元素配齐补元。
 \newpage
-\parttitle{八、六幅无向图的分类}{10 分}
+\NWPart{八、六幅无向图的分类}{10 分}
 \brief{交叉处无空心圆时不设顶点。“平面图”按给出的画法没有交叉理解，“可平面图”指可重新布局使边只在公共端点相交。}
 \begin{figcenter}
 \renewcommand{\arraystretch}{1.22}
@@ -222,7 +223,7 @@ $0,1$ 互补。(4) 中任意两个不同的中间元素互补，(5) 中 $a,b$ �
 \end{tikzpicture}
 \end{figcenter}
 \newpage
-\parttitle{九、七座城市的通信线路}{10 分}
+\NWPart{九、七座城市的通信线路}{10 分}
 \q{最小造价与设计方案}{最小生成树、Kruskal 算法、割性质}
 每座城市为一个顶点，每条可建线路是带权无向边。所有造价均为正，若选出的连通图有圈，删去圈上任一条边仍然连通且造价降低。所以最优方案是有 $7-1=6$ 条边的生成树。
 \stp{（1）按造价递增选择线路}

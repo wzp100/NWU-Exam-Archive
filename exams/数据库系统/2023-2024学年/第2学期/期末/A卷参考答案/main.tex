@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据库系统}
-\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -41,13 +14,12 @@
  att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
  num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \Hint{同卷整理资料的 15 个选择答案均与下表一致。其余各题依扫描原卷作答。SQL 示例只使用教学表名，连接参数已省去。}
-\Q{一、选择题}{每题 1 分}
+\NWPart{一、选择题}{每题 1 分}
 \begin{center}
 \begin{tabular}{r*{15}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
@@ -84,7 +56,7 @@
 
 \K{15．不一致}\quad 在多份冗余副本中只修改部分副本会产生矛盾。题目按冗余引起更新异常的常见语境选 D。
 
-\Q{二、填空题}{10 空}
+\NWPart{二、填空题}{10 空}
 \K{1．系统区别}\quad 数据的整体结构化（及由此实现的共享与统一管理）。文件系统主要在单个文件内部组织记录。
 
 \K{2．键}\quad 预期填外键，也称外码。严格地说，只有当 $R.A$ 参照 $S.A$ 且满足相应的参照约束时才成立。单靠同名不能推出外键。由原题给定的 $R$ 的主键则一定能判断 $A$ 是主属性。
@@ -95,7 +67,7 @@
 
 \K{5．约束}\quad 实体完整性、参照完整性、用户定义的完整性。分别关注主键、引用是否合法以及具体业务条件。
 
-\Q{三、简答题}{每题 5 分}
+\NWPart{三、简答题}{每题 5 分}
 \K{1．使用数据库系统的好处}\quad 统一组织数据和描述联系，便于多个应用共享。减少不必要的冗余和副本不一致。借助模式映射提高独立性。由系统集中实施访问控制、完整性检查、事务调度、日志记录和恢复，减轻应用的重复工作。
 
 \K{2．视图优点}\quad 封装多表连接和计算，简化常用查询。为不同用户提供不同的逻辑表示。只暴露获准的数据列和行。底层结构调整后可修改视图定义以兼顾原有应用。普通视图不复制整份结果，查询复杂时仍要考虑执行代价。
@@ -104,7 +76,7 @@
 
 \K{4．完整性与安全性}\quad 完整性检查数据值和数据库状态是否符合约束，如成绩不能超过规定上限。安全性检查主体是否有权执行指定动作，如只有获授权的教师才能改分。一次写入必须同时经得起两类检查。
 
-\Q{四、SQL 语句}{20 分}
+\NWPart{四、SQL 语句}{20 分}
 \K{1．新增可空列}\quad 对既有行可暂时保留空值。
 \begin{Code}
 ALTER TABLE Student ADD Email VARCHAR(30);
@@ -140,7 +112,7 @@ FROM Student AS s LEFT JOIN SC AS x ON s.Sno=x.Sno
 GROUP BY s.Sno;
 \end{Code}
 
-\Q{五、数据库设计}{借阅关系，20 分}
+\NWPart{五、数据库设计}{借阅关系，20 分}
 \K{1．E-R 图}\quad 为保留同一读者对同一本书的多次借阅，把借阅事件建成联系实体。每次借阅属于一名读者和一本书，记录借阅、还书日期，其中借阅日期参与标识。
 \begin{center}
 \begin{tikzpicture}
@@ -165,7 +137,7 @@ GROUP BY s.Sno;
 \K{4．分解}\quad 单位（\underline{单位编号}，单位名称），读者（\underline{读者编号}，姓名，单位编号），图书（\underline{图书号}，书名），借阅（\underline{读者编号，图书号，借阅日期}，还书日期）。下划线为主码，读者的单位编号和借阅中的两个编号分别引用对应实体。三次连接的公共编号都能决定相应实体行，分解无损且保留上述依赖，各表均达 3NF。
 
 \newpage
-\Q{六、嵌入式 SQL 填空}{按原程序的五个空填写}
+\NWPart{六、嵌入式 SQL 填空}{按原程序的五个空填写}
 \begin{Code}
 (1) EXEC SQL INCLUDE SQLCA
 (2) EXEC SQL DECLARE SX CURSOR FOR

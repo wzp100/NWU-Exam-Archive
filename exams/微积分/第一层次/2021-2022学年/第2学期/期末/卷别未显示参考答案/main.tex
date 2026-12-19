@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2021–2022学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,34 +16,34 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \setlength{\medskipamount}{4pt}
-\Q{一、二}{客观题速查}
+\NWPart{一、二}{客观题速查}
 \MTable{ccccc}{1&2&3&4&5}{D&B&C&D&A\\\midrule6&7&8&9&10\\\midrule
 $y=\tfrac12(x-1)^2+\tfrac12$&$12$&$-\pi/2$&$(1,-1,2)/3$&$-\ln\cos1$}
-\Q{一、单项选择题}{}
-\MAns{1}{线性算子} 记 $L[y]=y''+py'+qy$。因 $L[y_1]=L[y_2]=f$，相减得 $L[y_1-y_2]=0$，相加则得 $2f$。故不论 $f$ 如何，D 都成立。C 中的 $y$ 按原印保留。
-\MAns{2}{可微与连续} 可微时增量等于线性主部加高阶无穷小，因而连续。反例 $f(x,y)=\sqrt{x^2+y^2}$ 在原点连续却不可微。故可微充分而不必要。
-\MAns{3}{逐点比较} 令 $t=x+y\in[1/2,1]$，则 $(\ln t)^3\le0<\sin^3t<t^3$。在正面积区域上积分得 $I_1<I_3<I_2$。
-\MAns{4}{构造数列} $u_n=1/n$ 时平方和收敛，所给级数交错收敛。$u_n=(-1)^{n-1}/n$ 时平方和不变，所给级数变成发散的调和级数。即使要求 $u_n$ 非负，取奇数项 $1/n$、偶数项 $1/n^2$ 也会发散。
-\MAns{5}{恰当微分} 路径无关，沿矩形边界积分为零，故 $\partial_y(yf(x))=\partial_x(2xf(x)-x^2)$，即 $2xf'+f=2x$。乘以 $1/(2\sqrt x)$ 得
+\NWPart{一、单项选择题}{}
+\NWSolution{1.}{线性算子} 记 $L[y]=y''+py'+qy$。因 $L[y_1]=L[y_2]=f$，相减得 $L[y_1-y_2]=0$，相加则得 $2f$。故不论 $f$ 如何，D 都成立。C 中的 $y$ 按原印保留。
+\NWSolution{2.}{可微与连续} 可微时增量等于线性主部加高阶无穷小，因而连续。反例 $f(x,y)=\sqrt{x^2+y^2}$ 在原点连续却不可微。故可微充分而不必要。
+\NWSolution{3.}{逐点比较} 令 $t=x+y\in[1/2,1]$，则 $(\ln t)^3\le0<\sin^3t<t^3$。在正面积区域上积分得 $I_1<I_3<I_2$。
+\NWSolution{4.}{构造数列} $u_n=1/n$ 时平方和收敛，所给级数交错收敛。$u_n=(-1)^{n-1}/n$ 时平方和不变，所给级数变成发散的调和级数。即使要求 $u_n$ 非负，取奇数项 $1/n$、偶数项 $1/n^2$ 也会发散。
+\NWSolution{5.}{恰当微分} 路径无关，沿矩形边界积分为零，故 $\partial_y(yf(x))=\partial_x(2xf(x)-x^2)$，即 $2xf'+f=2x$。乘以 $1/(2\sqrt x)$ 得
 \[
  (\sqrt x f(x))'=\sqrt x,\qquad f(x)=\frac23x+\frac C{\sqrt x}.
 \]
 由 $f(1)=1$ 得 $C=1/3$。代回可验原微分式为 $\MD[y(2xf(x)-x^2)]$。
-\Q{二、填空题}{}
-\MAns{6}{降阶} 令 $v=y'$，则 $(x-1)v'=v$。在含 $2$ 的正则区间 $x>1$ 上，$[v/(x-1)]'=0$，由初值得 $v=x-1$。再积分得 $y=((x-1)^2+1)/2$，代回 $y'+y''=x=xy''$，该式也能延拓到全实轴。
-\MAns{7}{叉积双线性} 展开得 $(-20+24)\vec a\times\vec b$。原向量叉积为 $\sqrt3(-1,1,1)$，模为 $3$，所以所求为 $12$。
-\MAns{8}{周期延拓} $3\pi/2$ 与 $-\pi/2$ 同余，后者是连续点，所以 $S(3\pi/2)=-\pi/2$。
-\MAns{9}{梯度} $\nabla f=2(x,y,z)/(x^2+y^2+z^2)$，代入得 $(1,-1,2)/3$。验算它与原位置向量点乘为 $2$。
-\MAns{10}{换序} 积分域为 $0\le y\le x\le1$。先对 $y$ 积分消去分母，得 $\int_0^1\tan x\MD x=-\ln\cos1$，其中 $\tan x/x$ 在零点可连续补值。
+\NWPart{二、填空题}{}
+\NWSolution{6.}{降阶} 令 $v=y'$，则 $(x-1)v'=v$。在含 $2$ 的正则区间 $x>1$ 上，$[v/(x-1)]'=0$，由初值得 $v=x-1$。再积分得 $y=((x-1)^2+1)/2$，代回 $y'+y''=x=xy''$，该式也能延拓到全实轴。
+\NWSolution{7.}{叉积双线性} 展开得 $(-20+24)\vec a\times\vec b$。原向量叉积为 $\sqrt3(-1,1,1)$，模为 $3$，所以所求为 $12$。
+\NWSolution{8.}{周期延拓} $3\pi/2$ 与 $-\pi/2$ 同余，后者是连续点，所以 $S(3\pi/2)=-\pi/2$。
+\NWSolution{9.}{梯度} $\nabla f=2(x,y,z)/(x^2+y^2+z^2)$，代入得 $(1,-1,2)/3$。验算它与原位置向量点乘为 $2$。
+\NWSolution{10.}{换序} 积分域为 $0\le y\le x\le1$。先对 $y$ 积分消去分母，得 $\int_0^1\tan x\MD x=-\ln\cos1$，其中 $\tan x/x$ 在零点可连续补值。
 \newpage
-\Q{三、计算与证明题}{}
-\MAns{11}{正投影平面} 两方程相加得 $x=0$，继而 $z=y+1$，故原直线过 $(0,0,1)$，方向为 $\bm d=(0,1,1)$。过原直线且包含投影方向 $\bm n=(1,2,-1)$ 的平面法向量可取 $\bm n\times\bm d=(3,-1,1)$。与 $\Pi$ 联立，正投影为
+\NWPart{三、计算与证明题}{}
+\NWSolution{11.}{正投影平面} 两方程相加得 $x=0$，继而 $z=y+1$，故原直线过 $(0,0,1)$，方向为 $\bm d=(0,1,1)$。过原直线且包含投影方向 $\bm n=(1,2,-1)$ 的平面法向量可取 $\bm n\times\bm d=(3,-1,1)$。与 $\Pi$ 联立，正投影为
 \[
  \boxed{\begin{cases}
  3x-y+z-1=0,\\
@@ -79,13 +51,13 @@ $y=\tfrac12(x-1)^2+\tfrac12$&$12$&$-\pi/2$&$(1,-1,2)/3$&$-\ln\cos1$}
  \end{cases}}
 \]
 复核：原直线上的 $(0,0,1)$ 正投影为 $(0,0,1)+\bm n/6=(1/6,1/3,5/6)$，满足上述两式。投影方向 $\bm d-\bm n/6$ 同时垂直于这两个平面的法向量。
-\MAns{12}{曲面面积元} 令 $r^2=x^2+y^2=4z$。球内要求 $z^2+4z\le12$，结合 $z\ge0$ 得 $0\le z\le2$，故投影为 $r\le2\sqrt2$。由 $z_x=x/2,z_y=y/2$，
+\NWSolution{12.}{曲面面积元} 令 $r^2=x^2+y^2=4z$。球内要求 $z^2+4z\le12$，结合 $z\ge0$ 得 $0\le z\le2$，故投影为 $r\le2\sqrt2$。由 $z_x=x/2,z_y=y/2$，
 \[
  S=2\pi\int_0^{2\sqrt2} r\sqrt{1+r^2/4}\MD r
  =\boxed{\frac{8\pi}3(3\sqrt3-1)}.
 \]
 因为面积元系数在 $1$ 与 $\sqrt3$ 之间，结果也介于 $8\pi$ 与 $8\sqrt3\pi$ 之间。
-\MAns{13}{隐函数与比值} 在 $y\ne0$ 且函数可微处，记 $t=z/y$。对原式分别求偏导，
+\NWSolution{13.}{隐函数与比值} 在 $y\ne0$ 且函数可微处，记 $t=z/y$。对原式分别求偏导，
 \[
  (2z-f'(t))z_x=-2x,\qquad
  (2z-f'(t))z_y=f(t)-tf'(t)-2y.
@@ -99,13 +71,13 @@ $y=\tfrac12(x-1)^2+\tfrac12$&$12$&$-\pi/2$&$(1,-1,2)/3$&$-\ln\cos1$}
  \end{aligned}
 \]
 末步代入 $yf(t)=x^2+y^2+z^2$。若 $2z=f'(t)$，则第一式推出 $x=0$，第二式右端成为 $-(y^2+z^2)/y\ne0$，矛盾。故能约去同因子，得到所证等式。
-\MAns{14}{下侧通量} 在 $z=2$ 补上朝上的单位圆盘，原下侧为封闭曲面的外侧。向量场散度为 $2z^2+(z^2+1)-3z^2=1$，顶面通量为 $(9-8)\pi=\pi$。高斯公式给出
+\NWSolution{14.}{下侧通量} 在 $z=2$ 补上朝上的单位圆盘，原下侧为封闭曲面的外侧。向量场散度为 $2z^2+(z^2+1)-3z^2=1$，顶面通量为 $(9-8)\pi=\pi$。高斯公式给出
 \[
  I+\pi=\int_1^2\pi(z-1)\MD z=\frac\pi2,\qquad \boxed{I=-\frac\pi2}.
 \]
 用圆柱坐标计算体积 $2\pi\int_0^1r(1-r^2)\MD r=\pi/2$，同样得到该值。
 \newpage
-\MAns{15}{分解对数与收敛端点} 由 $1+x+x^2+x^3=(1+x)(1+x^2)$，当 $|x|<1$ 时
+\NWSolution{15.}{分解对数与收敛端点} 由 $1+x+x^2+x^3=(1+x)(1+x^2)$，当 $|x|<1$ 时
 \[
  \begin{aligned}
  f(x)&=\ln(1+x)+\ln(1+x^2)\\
@@ -120,7 +92,7 @@ $y=\tfrac12(x-1)^2+\tfrac12$&$12$&$-\pi/2$&$(1,-1,2)/3$&$-\ln\cos1$}
 \]
 核对：$\ln(1-x^4)-\ln(1-x)=\sum_{n\ge1}(x^n-x^{4n})/n$，故第 4 次项是 $-3x^4/4$。在 $x=1$ 处，第一种方法中的两个交错级数各收敛至 $\ln2$，取同次幂部分和也得 $\ln4$。在 $x=-1$ 处第一项级数发散，第二项收敛。故收敛域为 $(-1,1]$。
 \Hint{印刷附解将两个对数相加误成相减，且第二串的幂应为 $2n$。第二种方法在 $|x|<1$ 才能直接拆成两个无穷和，不能代入 $x=1$ 作两个发散级数相减。}
-\MAns{16}{先求轴向长方体} 按半轴 $a,b,c>0$。取底面中心在原点、棱平行于坐标轴的长方体，第一卦限上顶点为 $(x,y,z)$。由三数的算术平均数与几何平均数不等式，
+\NWSolution{16.}{先求轴向长方体} 按半轴 $a,b,c>0$。取底面中心在原点、棱平行于坐标轴的长方体，第一卦限上顶点为 $(x,y,z)$。由三数的算术平均数与几何平均数不等式，
 \[
  V=4xyz\le4abc\left[\frac13\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\right)\right]^{3/2}
  \le\frac{4abc}{3\sqrt3}.

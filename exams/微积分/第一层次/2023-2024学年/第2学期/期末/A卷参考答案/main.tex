@@ -1,13 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../../common/exam-layout.tex}
-\examheader{2023--2024 学年第 2 学期期末}{微积分（第一层次）\quad A 卷参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-notation.tex}
 \usepackage{esint}
+
 \begin{document}
 \input{archive.tex}
 \brief{按原卷第 1 至 16 题顺序作答。以下为独立推导的非官方参考解答。}
-\parttitle{一、单项选择题}{答案速查}
+\NWPart{一、单项选择题}{答案速查}
 \answers{1&2&3&4&5}{D&C&B&D&B}
 \q{1．D\quad 从特解构造通解}{叠加原理、线性无关}
 设左端的线性算子为 $T$。由 $Ty_i=f$，两差 $y_1-y_3,\ y_2-y_3$ 都是齐次解。若其线性组合为零，则
@@ -29,7 +29,7 @@
 \q{5．B\quad 跳跃点的收敛值}{狄利克雷条件、单侧极限}
 分段光滑函数的 Fourier 级数在间断点收敛到左右极限平均值。这里 $f(0-)=-1$，$f(0+)=1$，故和为 $(-1+1)/2=0$。单点取值 $f(0)=1$ 不改变 Fourier 系数。
 \newpage
-\parttitle{二、填空题}{答案速查}
+\NWPart{二、填空题}{答案速查}
 \answers{6&7&8&9&10}{$(2,0,-2)$&$64$&$\dfrac{4\sqrt3}3$&$\dd x$&$\dfrac{\cos1-1}4$}
 \q{6．梯度}{偏导数、方向导数}
 $\nabla f=(2x,2y,-2z)$，在 $(1,0,1)$ 处取值为 $\boxed{(2,0,-2)}$。例如沿 $z$ 轴正向移动 $h$ 时，增量为 $-2h-h^2$，核实了第三分量的负号。
@@ -62,7 +62,7 @@ $\sin(t^2)/t\sim t$，故在 $0$ 处可连续补值。先交换上下限，再�
 \]
 原函数在 $(0,1)$ 为负，结果符号相符。
 \newpage
-\parttitle{三、计算与证明题}{第 11 至 13 题}
+\NWPart{三、计算与证明题}{第 11 至 13 题}
 \q{11．空间直线的正投影}{交点、法向分量}
 原直线参数式为 $(1+t,t,1-t)$。代入平面方程得 $2-2t=0$，即 $t=1$，交点 $P=(2,1,0)$ 的投影仍是自身。取
 \[
@@ -99,7 +99,7 @@ $\sin(t^2)/t\sim t$，故在 $0$ 处可连续补值。先交换上下限，再�
 \]
 令 $R(x)=f(x)-\ee^{3x}+\int_0^x(x-t)f(t)\dd t$。代回得 $R''=0$，且 $R(0)=R'(0)=0$，所以原积分方程成立。
 \newpage
-\parttitle{三、计算与证明题（续）}{第 14 至 15 题}
+\NWPart{三、计算与证明题（续）}{第 14 至 15 题}
 \q{14．沿两段圆弧积分}{补线、格林公式、方向}
 \begin{figcenter}
 \begin{minipage}{.43\linewidth}\centering
@@ -161,7 +161,7 @@ $\sin(t^2)/t\sim t$，故在 $0$ 处可连续补值。先交换上下限，再�
 \end{minipage}
 \end{figcenter}
 \newpage
-\parttitle{三、计算与证明题（续）}{第 16 题}
+\NWPart{三、计算与证明题（续）}{第 16 题}
 \q{16．带线性系数的幂级数}{比值判别、逐项求导、首项}
 \stp{（1）收敛域}
 设 $a_n(x)=(n+1)x^n/(n!\,2^n)$。当 $x\ne0$ 时，

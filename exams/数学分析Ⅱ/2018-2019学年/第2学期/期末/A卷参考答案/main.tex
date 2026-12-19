@@ -1,13 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\xeCJKDeclareCharClass{CJK}{"2161}
-\examheader{2018--2019 学年第 2 学期期末}{数学分析Ⅱ\quad A 卷参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
 \brief{按单页双栏原卷自左向右作答。第三大题第 1 题先按原式计算，另列首项改作 $x$ 时的结果。}
-\parttitle{一、选择题}{每小题 4 分，共 20 分}
+\NWPart{一、选择题}{每小题 4 分，共 20 分}
 \answers{1&2&3&4&5}{C&D&C&C&B}
 \q{1．C\quad 判断级数收敛性}{极限比较、交错级数}
 A 中 $\sin(\pi/n)\sim\pi/n$，B 中 $n^4/(n^5+1)\sim 1/n$，两者都与调和级数比较而发散。C 中正数 $1/(n+1)$ 单调趋于零，由莱布尼茨判别法知级数收敛，取绝对值则发散。D 的相邻项之比为 $2[n/(n+1)]^3\to2$，通项不能趋于零。
@@ -42,7 +42,7 @@ A 中 $\sin(\pi/n)\sim\pi/n$，B 中 $n^4/(n^5+1)\sim 1/n$，两者都与调和�
 \q{5．B\quad 幂级数的收敛半径}{根值法、端点检查}
 系数 $c_n=n^2/3^n$ 满足 $\sqrt[n]{|c_n|}=n^{2/n}/3\to1/3$，从而 $R=3$。代入 $x=\pm3$，通项绝对值为 $n^2$，两端均发散，与收敛区间 $(-3,3)$ 相符。
 \newpage
-\parttitle{二、填空题}{每小题 4 分，共 20 分}
+\NWPart{二、填空题}{每小题 4 分，共 20 分}
 \answers{1&2&3&4&5}{$\dfrac12$&$8\dd x-\dd y$&$1$&$\dfrac43$&$\displaystyle\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}$}
 \q{1．二重极限}{有理化、定义域}
 在原式有定义的点 $xy\ne0$，分子分母同乘 $\sqrt{1+xy}+1$ 得
@@ -81,7 +81,7 @@ $\ee^x$ 与 $\ee^{-x}$ 的级数在全实轴绝对收敛，逐项取平均时奇
 \]
 验算时，和函数满足 $y''=y$ 且 $y(0)=1,\ y'(0)=0$，与原函数一致。
 \newpage
-\parttitle{三、计算与证明题}{每小题 10 分，共 60 分}
+\NWPart{三、计算与证明题}{每小题 10 分，共 60 分}
 \q{1．抛物面上满足法线条件的点}{梯度、直线与平面垂直}
 \tip{原图校注}{原卷右栏第三大题第 1 题中，首项与第三项的 $z$ 都有上下横和中间斜笔，与同一行 $x^2$ 中的交叉笔形不同。按 $z+2y+z+9=0$ 求解。若题意原拟用 $x$，另列其解供比较。}
 取 $F(x,y,z)=z-x^2-y^2$。曲面上任一点 $P=(u,v,u^2+v^2)$ 处的法线方向为
@@ -120,7 +120,7 @@ $|f(x,y)-f(0,0)|\le r/2\to0$，故 $f$ 在原点连续。
 \]
 故平均值 $\frac1{b-a}\int_a^b f(x)\dd x$ 落在 $[m,M]$ 内。连续函数在最值点之间取遍该区间，故有 $\xi\in[a,b]$ 使平均值等于 $f(\xi)$。两边乘 $b-a$ 即证。若 $m=M$，任一点均可。
 \newpage
-\parttitle{三、计算与证明题（续）}{第 4 至 6 题}
+\NWPart{三、计算与证明题（续）}{第 4 至 6 题}
 \q{4．含参数的正项级数}{比值法、临界值、比较法}
 设 $u_n=a^n n^n/n!$。由 $a>0$，各项为正，且
 \[
@@ -159,7 +159,7 @@ $|f(x,y)-f(0,0)|\le r/2\to0$，故 $f$ 在原点连续。
 \]
 当 $|x|\le1$ 时余项趋于零，故 $\arctan x=\sum_{n=1}^\infty(-1)^{n-1}x^{2n-1}/(2n-1)$。当 $|x|>1$ 时通项不趋于零。取 $x=1$ 就有 $1-1/3+1/5-\cdots=\arctan1=\boxed{\pi/4}$。
 \newpage
-\parttitle{四、附加题}{原卷未标分值}
+\NWPart{四、附加题}{原卷未标分值}
 \q{1．证明正弦级数条件收敛}{有界部分和、狄利克雷判别、平方下界}
 \stp{（1）原级数收敛}
 用等比数列求和公式，对 $\theta\notin2\pi\mathbb Z$ 有

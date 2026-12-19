@@ -21,6 +21,8 @@
 
 ## 提交 LaTeX 的流程
 
+正式目录中的试卷和参考答案统一采用[试卷与参考答案排版规范](templates/README.md)。新卷可从两份起稿模板开始，运行 `python scripts/preview_template.py` 在本地预览完整实例。
+
 1. Fork 后从最新 `main` 建分支。一个 PR 聚焦一套试卷或一组相关修订，附关联 Issue。
 2. 在 `exams/课程名/学年/第1学期/期末/A卷/` 建 `main.tex`，解析放在同级的 `A卷参考答案/`。有课程层次时在课程下再加一层。历史目录沿用原名。
 3. 在 [catalog.json](catalog.json) 增加记录，复制相近学科的抬头结构。在正文开头调用 `\input{archive.tex}`，导言区加载 `graphicx,xcolor,hyperref`。答案暂缺时将 `answer` 设为 `null`。详细字段、排版及验算见 [AGENTS.md](AGENTS.md)。

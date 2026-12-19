@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2020–2021学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,21 +11,23 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、简答题}{每题 4 分}
+\NWPart{一、简答题}{每题 4 分}
 \keypt{1　信号和属性}信号是携带信息的物理量随时间、空间等自变量变化的表现，数学上用函数或序列描述。可从幅值、变化快慢、相位等描述波形，如 $A\cos(\omega t+\phi)$，也可按连续或离散、周期或非周期、确定或随机等区分。
 \keypt{2　系统分类}系统是把输入按一定规律映射成输出的装置或运算。按叠加性分线性与非线性，按延时和运算是否可交换分时不变与时变，按是否依赖未来输入分因果与非因果，还可按稳定性、记忆性和时间变量类型分类。
 \keypt{3　傅里叶变换和拉普拉斯变换}傅里叶变换直接给出各频率成分的幅度和相位，适合讨论频谱、滤波及稳态。但增长信号未必有通常意义的频谱。拉普拉斯变换引入指数权 $\eu^{-\sigma t}$，适用范围更宽，便于求暂态、极点和稳定性。单边形式可带入初值，双边形式要另给收敛域。双边收敛域含虚轴时令 $s=\iu\omega$ 即得傅里叶变换。例如 $\eu^{t}u(t)$ 的双边拉氏变换为 $1/(s-1)$、$\Re s>1$，不能直接令 $s=\iu\omega$ 求频谱。
-\Q{二、单选题}{参考速查　C、B、B、C、A、A、D、D（卷积）或 C（相乘）}
+\NWPart{二、单选题}{答案速查}
+\NWQuick{8}{1&2&3&4&5&6&7&8}{C&B&B&C&A&A&D&D（卷积）或 C（相乘）}
 \Hint{约定 $F(\iu\omega)=\int_{-\infty}^{\infty}f(t)\eu^{-\iu\omega t}\ddt t$，逆变换含 $1/(2\pi)$，$\operatorname{Sa}(x)=\sin x/x$，在 0 处取连续极限 1。}
 \keypt{1　线性常系数模型}按有限阶常微分方程描述的连续 LTI 模型选 C。A 将零输入和齐次分量重复计算。B、D 严格定义需补“零初始状态”；若题意默认零状态，这两项也可成立。并非一切 LTI 算子都有有限阶微分模型。
 \keypt{2　周期信号}连续周期信号的傅里叶系数对应离散的基频整数倍谱线，通常幅值趋零，谱线幅值序列无须周期重复。
@@ -60,7 +35,7 @@
 \keypt{5、6　矩形谱和全通}$g_{2\pi}(\omega)$ 指宽 $2\pi$、高 1、中心在零的门函数，逆变换为 $\sin(\pi t)/(\pi t)$。全通仅改变相位或作等比例缩放，幅频为常数。
 \keypt{7　因果前提}$s^2+5s+4=(s+1)(s+4)$，两极点严格位于左半平面。按因果系统取 D；若未默认因果，双边收敛域还可为 $-4<\Re s<-1$，此时不含虚轴，严谨选 C。
 \keypt{8　两种运算}若星号指时域卷积，则频谱平方 $F^2$ 的支撑仍在 $[-200,200]$ Hz 内，临界采样率 $400$ Hz，选 D。若粗点为相乘，则频谱卷积的带宽至多 $200+200=400$ Hz，临界采样率 $800$ Hz，选 C。临界值按教材约定，端点有独立谱线时应严格超过该值。
-\Q{三、填空题}{速查}
+\NWPart{三、填空题}{速查}
 \begin{enumerate}[itemsep=1pt]
 \item 齐次解分量；特解分量；全响应；初始状态为零；$y_f=f*h$。
 \item 换元；反折；平移；相乘；积分。
@@ -71,12 +46,12 @@
 \item $\pi/100$ s。
 \item $\omega=2\pi/\tau$；$B=1/\tau$ Hz；与脉冲宽度成反比。
 \end{enumerate}
-\Q{三、填空题（续）}{依据与验算}
+\NWPart{三、填空题（续）}{依据与验算}
 \keypt{1、2　叠加与卷积}分解通解得齐次项与特解。初态为零时，对每个延迟冲激的响应是 $h(t-\lambda)$，按激励加权叠加得 $y_f(t)=\int f(\lambda)h(t-\lambda)\ddt\lambda$。从 $h(\lambda)$ 到 $h(-\lambda)$ 再到 $h(t-\lambda)$ 就是反折、平移。
 \keypt{3、4　滤波和稳定}通带 $H(\iu\omega)=C\eu^{-\iu\omega t_d}$，带外为零。卷积满足 $|y_f|\le\|f\|_\infty\|h\|_1$，普通冲激响应的绝对可积性即 BIBO 稳定判据。因果真有理系统等价于所有极点在开左半平面，允许有限直通项时单列其增益。
 \keypt{5、6　根与系数}镜像零点在 $5\pm2\iu$，令 $s=\iu\omega$，分子分母互为共轭，模之比为 1。第 6 题分母为 $(s+1)(s+3)(s+5)$，分子 $2(s+4)$，无公因子；两边交叉相乘，按 $s$ 的幂次还原微分项。
 \keypt{7、8　带宽}$\sin(100t)/t$ 的频谱在 $|\omega|<100$，故 $T_N=\pi/100$。门函数谱为 $\tau\operatorname{Sa}(\omega\tau/2)$，首个正零点满足 $\omega\tau/2=\pi$。这里取单边第一零点带宽，若问主瓣两零点间全宽则为 $2/\tau$ Hz。
-\Q{四、综合题}{1、2　周期信号的复指数展开与滤波}
+\NWPart{四、综合题}{1、2　周期信号的复指数展开与滤波}
 \keypt{1　脉宽与周期}图 1(b) 中 $T=4,\ \omega_0=\pi/2$。单周期在 $[0,2)$ 取 1，其余取 0，故
 \[
  C_0=\frac{2}{4}=\frac12,\qquad
@@ -96,7 +71,7 @@
 \]
 验算：平均值不变，$t=1$ 取最大值，处于正脉冲中心，与无相移低通相符。
 \newpage
-\Q{四、3}{同阶微分方程中的冲激直通项}
+\NWPart{四、3}{同阶微分方程中的冲激直通项}
 \keypt{（1）系统函数}从 $0^-$ 单边变换，零状态下
 \[
  H(s)=\frac{s(s+2)}{(s+3)(s+4)}=1+\frac3{s+3}-\frac8{s+4},
@@ -115,13 +90,13 @@
  y_f(t)=\left(-\tfrac16\eu^{-t}-\tfrac32\eu^{-3t}+\tfrac83\eu^{-4t}\right)u(t).
 \]
 $t=0^+$ 取 1，符合冲激直通；其余两指数的卷积部分在此时为零。
-\Q{四、4}{反馈系统极点}
+\NWPart{四、4}{反馈系统极点}
 子系统的两个极点为 $1,-2$，其中 $1$ 在右半平面，故因果子系统不稳定。由 $X=F-kY,\ Y=GX$ 得
 \[
  H(s)=\frac G{1+kG}=\frac1{s^2+s+k-2}.
 \]
 二阶首一实特征式的另两项系数均正才渐近稳定，故 \Ans{$k>2$}。在 $k=2$ 恰有原点极点，$k<2$ 时两根异号。
-\Q{四、5}{一阶节级联与时域实现}
+\NWPart{四、5}{一阶节级联与时域实现}
 分母分解为 $(s+1)(s+2)(s+3)$，分子为 $s(s+4)$，按图分配零点。
 \begin{center}
 \begin{tikzpicture}[font=\small]

@@ -1,0 +1,39 @@
+% !TeX program = xelatex
+% 复制到正式卷目录，改名 main.tex。catalog.json 的 layout 使用 v2。
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+% 仅在此处加载课程需要的额外宏包和绘图命令。
+\begin{document}
+\input{archive.tex}
+
+% 按原卷决定是否使用 \NWStudents，或用 \NWField{学号}{25mm} 定制。
+% \NWInstruction{在此照录原卷的作答要求。}
+% 分值和序号均以原卷为准，以下内容是待填的格式示例。
+\NWPart{一、选择题}{每小题 … 分，共 … 分}
+\begin{enumerate}
+  \item 题干\NWPick。
+  \NWFour{选项一}{选项二}{选项三}{选项四}
+  \item 题干\NWPick。
+  \NWTwo{长选项一}{长选项二}{长选项三}{长选项四}
+\end{enumerate}
+
+\NWPart{二、填空题}{每空 … 分，共 … 分}
+\begin{enumerate}
+  \item 题干\NWBlank[32mm]。
+\end{enumerate}
+
+\NWPart{三、计算与证明题}{共 … 分}
+\NWItem{1.}按原件录入题设和所求量。\hfill（… 分）
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em]
+  \item 第一问。
+  \NWSpace{24mm}
+  \item 第二问。
+  \NWSpace{36mm}
+\end{enumerate}
+% \NWNote{只说明影响作答的原题疑点，不写答案。}
+\NWItem{2.}按原件写出证明条件和结论。\hfill（… 分）
+\NWSpace{42mm}
+\end{document}

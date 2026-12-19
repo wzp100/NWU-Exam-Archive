@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用（专科）}
-\fancyhead[R]{\footnotesize 2009–2010学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,13 +42,13 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、填空速查}{48 分，按空位顺序}
+\NWPart{一、填空速查}{48 分，按空位顺序}
 \begin{center}
 \renewcommand{\arraystretch}{1.28}
 \begin{tabularx}{\linewidth}{cX}\toprule
@@ -111,7 +84,7 @@
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
-\Q{二、1．正压电效应与电荷放大}{15 分}
+\NWPart{二、1．正压电效应与电荷放大}{15 分}
 非中心对称的压电材料在外力作用下极化改变，表面出现相反符号的束缚电荷。短路时电位移满足 $D_i=\sum_j d_{ij}\sigma_j$。若沿极化方向均匀受力，电极面积 $A$，则 $Q=D_3 A=d_{33}\sigma A=d_{33}F$。铁电陶瓷烧结后各电畴方向杂乱，宏观效应相互抵消，需先强电场极化，保留剩余极化且工作时避免退极化。
 
 \par\smallskip{\centering
@@ -135,7 +108,7 @@
 \]
 若突加 $20$ pC、$C_f=100$ pF，初值为 $-0.20$ V，随后按 $R_fC_f$ 衰减。直流极限趋零。
 
-\Q{二、2．PIN 磁敏二极管}{15 分}
+\NWPart{二、2．PIN 磁敏二极管}{15 分}
 \K{管芯与偏转}　左为 P$^+$ 区，右为 N$^+$ 区，中间为高阻近本征区。上表面做成高复合区，下表面复合率低。正偏时空穴向右、电子向左，因电性相反，二者的磁力 $q\boldsymbol v\times\boldsymbol B$ 同向。约定入纸面为 $B>0$，则二者都偏向上表面，复合增多，I 区过剩载流子浓度降低。在相同正向端电压下，电流密度减小。反向加场则二者向下，复合减弱，电流密度增大。
 
 \par\smallskip{\centering
@@ -185,7 +158,7 @@ $B=0$ 时各管共同的温度漂移抵消，反向磁场使示值反号。若�
 
 \newpage
 \normalsize
-\Q{三、光电池与淋浴器温控}{22 分}
+\NWPart{三、光电池与淋浴器温控}{22 分}
 \K{（1）先算单片光电流}　取理想因子 $n=1$，题给常数按 $\mathrm{eV/K}$ 计。一个电子跨过 3.6 mV 对应 $0.0036$ eV。原题 $73\,^\circ\mathrm C$ 应换算为 $346.15$ K。
 \[
  I_{\rm ph}=I_s\!\left(\exp\!\frac{qU_{\rm oc}}{kT}-1\right)

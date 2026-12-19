@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用}
-\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,40 +42,43 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　满分 100 分　原印出题日期与卷头学年不符\par}
+\input{../../../../../../common/exam-dense.tex}
+\NWNote{页脚出题日期与卷首学年不符，按原印保留。}
+
+
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、简答}{62 分}
-\Q{1．}{10 分}
+\NWPart{一、简答}{62 分}
+\NWItem{1．}（10 分）
 热敏电阻有哪几类？给出其随温度的变化关系，并计算出其中两种的温度系数。
-\Space{15mm}
+\NWSpace{15mm}
 
-\Q{2．}{10 分}
+\NWItem{2．}（10 分）
 何谓石英材料的压电效应？给出其压电效应的一般表达式，绘出压电片的等效电路。
-\Space{18mm}
+\NWSpace{18mm}
 
-\Q{3．}{8 分}
+\NWItem{3．}（8 分）
 何谓光电导效应？说明暗电导、亮电导和光电导的差异。
-\Space{14mm}
+\NWSpace{14mm}
 
-\Q{4．}{12 分}
+\NWItem{4．}（12 分）
 何谓 AD590？给出其电路，并简述其原理。
-\Space{19mm}
+\NWSpace{19mm}
 
-\Q{5．}{10 分}
+\NWItem{5．}（10 分）
 绘出三个并排 MOS 电容的基本结构，加形成势阱电极和转移电极，简述势垒形成、电荷积累和转移原理。
-\Space{19mm}
+\NWSpace{19mm}
 
-\Q{6．}{12 分}
+\NWItem{6．}（12 分）
 什么是霍尔效应？写出输出霍尔电压的表达式，指出提高灵敏系数的办法，并说明其影响因素。
-\Space{16mm}
+\NWSpace{16mm}
+
 
 \newpage
-\Q{二、计算与设计}{38 分，未分列小题分值}
-\Q{1．}{}
+\NWPart{二、计算与设计}{38 分，未分列小题分值}
+\NWPart{1．}{}
 图一电路中电源电压为 12 V，稳压管 D 的输出电压为 6.85 V，$R_1$、$R_2$、$R_3$ 和 $R_4$ 在受到应变后电阻的变化率相同，$R_2$、$R_4$ 增加，$R_1$、$R_3$ 减小。设四个电阻由相同半导体组成，泊松比为 0.2，压阻系数为 $80\times10^{-11}\,\mathrm{m^2/N}$，弹性模量为 $1.67\times10^{11}\,\mathrm{N/m^2}$，所受应变为 $3000\mu$，计算出电阻的变化率。若在受应变前四个电阻与 $R$ 相同皆为 $2\,\mathrm{k}\Omega$，计算受到上述应变后 CD 两端的电位差。
 \begin{center}
 \begin{tikzpicture}[wire,font=\small,scale=.86,transform shape]
@@ -120,9 +96,9 @@
 \end{tikzpicture}
 \FF{一}
 \end{center}
-\Space{8mm}
+\NWSpace{8mm}
 
-\Q{2．}{}
+\NWPart{2．}{}
 \begin{minipage}[c]{.54\linewidth}
 图二为一个集成温度传感器的原理电路图。
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.6em]
@@ -151,14 +127,14 @@
 \FF{二}
 \end{center}
 \end{minipage}
-\Space{12mm}
+\NWSpace{12mm}
 
-\Q{3．}{}
+\NWPart{3．}{}
 设计一个楼道的路灯控制电路。
 \begin{enumerate}[label=（\arabic*）,nosep]
 \item 满足电源用太阳能电池供电要求。
 \item 白天无论多少人走过都路灯不亮。
 \item 晚上无人通过时灯不亮，一旦有人通过路灯亮，并延迟一定的时间。
 \end{enumerate}
-\Space{10mm}
+\NWSpace{10mm}
 \end{document}

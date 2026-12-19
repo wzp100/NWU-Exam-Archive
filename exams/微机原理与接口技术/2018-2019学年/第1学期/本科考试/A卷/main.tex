@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微机原理与接口技术}
-\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{listings}
 \lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
@@ -87,25 +60,24 @@
   \fi
  \end{tikzpicture}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\quad 印数 180 份\quad 原卷共 2 页
 
-\Q{一、填空题}{15 分，每空 1 分，共 15 空}
+
+\NWPart{一、填空题}{15 分，每空 1 分，共 15 空}
 \begin{enumerate}[itemsep=5pt]
 \item 计算机内部，一切信息的存取，处理和传送都是以\gapline 进制形式进行的。
-\item 80486 CPU 使用五个步骤的指令流水线技术，即\gapline、译码 D1、译码 D2、\gapline 和\gapline。
+\item 80486 CPU 使用五个步骤的指令流水线技术，即\gapline[22mm]、译码 D1、译码 D2、\gapline[22mm] 和\gapline[22mm]。
 \item 8086 CPU 地址线为\gapline 条，可寻址内存的最大范围为\gapline B，80486 CPU 可寻址内存的最大范围为\gapline B。
 \item 数据传送的控制方式有\gapline、\gapline、\gapline 和 I/O 处理机方式。
 \item I/O 端口的寻址方式分为\gapline 方式和\gapline 方式。
 \item 80486 CPU 的系统总线按功能分为\gapline 总线、\gapline 总线和\gapline 总线。
 \end{enumerate}
 
-\Q{二、阅读程序填空题}{20 分，第 1、2 小题 6 分，第 3 小题 8 分，共 3 小题}
+\NWPart{二、阅读程序填空题}{20 分，第 1、2 小题 6 分，第 3 小题 8 分，共 3 小题}
 1．已知各标志位（CF，ZF，SF，PF，OF，AF）初始状态均为 0，执行以下程序段。
 \begin{lstlisting}
         MOV AL,33H
@@ -124,7 +96,7 @@ AGAIN:  SHL AX,1
 NEXT:   LOOP AGAIN
 \end{lstlisting}
 \newpage
-\Q{二、阅读程序填空题（续）}{}
+\NWPart{二、阅读程序填空题（续）}{}
 3．DMA 控制器 8237A 用通道 0，由外设输入 32K 字节的一个数据块，传送至内存 8000H 开始的区域（增量传送），采用块连续传送方式，传送完不自动预置，8237A 端口地址为 50H～5FH。试将下列部分初始化程序填写完整。
 \begin{lstlisting}[escapeinside={(*}{*)}]
         MOV AL,________
@@ -136,7 +108,7 @@ NEXT:   LOOP AGAIN
         MOV AL,________
         OUT 5BH,AL        (*\textnormal{；方式寄存器}*)
 \end{lstlisting}
-\Warn{扫描件在第一栏的 \mx{OUT 50H,AL} 与第二栏的 \mx{MOV AL} 之间换栏。以上照排能辨认的各行。}
+\NWNote{扫描件在第一栏的 \mx{OUT 50H,AL} 与第二栏的 \mx{MOV AL} 之间换栏。以上照排能辨认的各行。}
 
 \begin{center}
 \begin{tikzpicture}[wire,x=1.47cm,y=.72cm,font=\small]
@@ -156,7 +128,7 @@ NEXT:   LOOP AGAIN
 {\small 8237A 方式控制字格式}
 \end{center}
 
-\Q{三、简答题}{25 分，每小题 5 分，共 5 小题}
+\NWPart{三、简答题}{25 分，每小题 5 分，共 5 小题}
 \begin{enumerate}[itemsep=6pt]
 \item 简述微型计算机的基本组成及各部分作用。
 \item 指出下列指令中源操作数的寻址方式，假设按 16 位实模式操作，确定下列每条指令访问内存的物理地址。设 DS=2000H，SS=3000H，BX=2000H，SI=4000H，BUF=0200H。
@@ -167,14 +139,14 @@ NEXT:   LOOP AGAIN
 \end{enumerate}
 
 \newpage
-\Q{四、编程题}{30 分，每小题 10 分，共 3 小题}
+\NWPart{四、编程题}{30 分，每小题 10 分，共 3 小题}
 \begin{enumerate}[itemsep=8pt]
 \item 将内存首地址为 BLOCK 开始的 10 个无符号字节数，按由小到大的次序排列。
 \item 某班 30 个学生的汇编语言考试成绩存放在 MARK 开始的单元，编写程序将其最高分和最低分取出，分别送 HIGH1 和 LOW1 单元。
 \item 在内存 BLOCK 单元开始按字节存放了 8 个有符号数（不含 0），试编程统计其中正数的个数，并将统计结果显示输出。
 \end{enumerate}
 
-\Q{五、接口电路设计题}{10 分}
+\NWPart{五、接口电路设计题}{10 分}
 已知 8255A 端口地址由下图电路给出，试写出 8255A 各端口地址并编程实现 B 口所接 8 个发光二极管循环依次点亮。发光二极管为共阴极接法，高电平点亮。
 \begin{center}
 \PortDec{0}\par
@@ -182,5 +154,5 @@ NEXT:   LOOP AGAIN
 \par\bigskip
 \CtrlWord
 \end{center}
-\Space{31mm}
+\NWSpace{31mm}
 \end{document}

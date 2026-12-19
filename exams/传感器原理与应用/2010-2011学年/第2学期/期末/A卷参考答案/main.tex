@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用}
-\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,22 +42,22 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small\linespread{.96}\selectfont
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
-\Q{一、1．传感器静特性}{9 分}
+\NWPart{一、1．传感器静特性}{9 分}
 传感器感受被测量，并按一定规律把它转换成可用信号。稳态下 $y=f(x)$，常在工作点附近写成 $y=a_0+a_1x+a_2x^2+\cdots$。可列三个静态参数。灵敏度 $S=\mathrm dy/\mathrm dx$，表示单位输入变化引起的输出变化。非线性误差为相对基准直线的最大偏差除以满量程输出。迟滞误差为同一输入正反行程读数最大差除以满量程输出。理想线性无回差元件有 $S=a_1$，后两项均为零。
 
-\Q{一、2．突变型 PTC}{8 分}
+\NWPart{一、2．突变型 PTC}{8 分}
 PTC 是具有正电阻温度系数的热敏电阻。转折区内可用 $R=R_c e^{b(T-T_c)}$，$b>0$。故 $\mathrm dR/\mathrm dT=bR$，$\alpha_R=R^{-1}\mathrm dR/\mathrm dT=b$，单位 $\mathrm K^{-1}$。升温 1 K 相对增长 $e^b-1\simeq b$（按 $b$ 的每开尔文数值），并非全温区都满足同一指数式。
 
-\Q{一、3．光电倍增管}{10 分}
+\NWPart{一、3．光电倍增管}{10 分}
 光子打到光阴极 K，外光电效应产生光电子。聚焦场将电子送向第一倍增极，撞击后释放多个二次电子。各倍增极电位逐级升高，电子反复加速、撞击、倍增，最后由阳极 A 收集。
 \begin{center}
 \begin{tikzpicture}[wire,font=\small,scale=.79,transform shape]
@@ -110,14 +83,15 @@ PTC 是具有正电阻温度系数的热敏电阻。转折区内可用 $R=R_c e^
 
 光谱固定、工作在线性区时，阴极光电流 $I_K=S_K\Phi$ 与光通量成正比。设第 $j$ 级平均二次发射系数为 $\delta_j$，总收集效率为 $\eta$，则阳极输出 $I_A=\eta I_K\prod_j\delta_j$。没有倍增级且全收集时，$I_A=I_K$。
 
-\Q{一、4．磁阻效应}{10 分}
+\NWPart{一、4．磁阻效应}{10 分}
 物理磁阻来自载流子输运本身随磁场变化，例如不同速度或不同种类载流子的横向磁力不能都被同一霍尔场抵消。几何磁阻由电极与试样的形状限制电势分布，使霍尔场被部分短接，电流线偏转而使端电阻改变。横置金属短路条可提高几何磁阻。无磁性且结构对称时，纵向电阻通常为场的偶函数。弱场下
 \[
  R(B)\simeq R_0(1+aB^2),\qquad\Delta U=I\Delta R\simeq IR_0aB^2 .
 \]
 $a$ 取决于材料、迁移率和几何形状。在理想单载流子、横向电场充分短接时，$a\simeq\mu^2$。反转磁场纵向输出不反号，可与霍尔信号区分。
 
-\Q{一、5．压电效应与输入电压}{12 分}
+\newpage
+\NWPart{一、5．压电效应与输入电压}{12 分}
 材料受力后极化改变，表面产生电荷。取应力列向量 $\bm\sigma=(\sigma_{xx},\sigma_{yy},\sigma_{zz},\tau_{yz},\tau_{zx},\tau_{xy})^{\mathsf T}$，忽略外加场，三轴关系为
 \[
  \Delta P_x=\sum_{j=1}^6 d_{1j}\sigma_j,\quad
@@ -140,8 +114,7 @@ $a$ 取决于材料、迁移率和几何形状。在理想单载流子、横向�
 \]
 当 $x\gg1$，$u_i\simeq d_{33}F/C$。当 $\omega\to0$，电荷经漏电阻逐渐流失，输入电压趋零。
 
-\newpage
-\Q{二、1．晶体管温度传感器与恒温箱}{20 分}
+\NWPart{二、1．晶体管温度传感器与恒温箱}{20 分}
 \K{（1）参数选择}　取 BG$_3$、BG$_4$、BG$_5$ 为匹配等面积 PNP 镜像管，忽略基极电流与厄利效应，故 $I_1\simeq I_2\simeq I_o=I$。BG$_1$ 与 BG$_2$ 同温、同工艺，发射结面积之比为 $r=A_1/A_2>1$。基极相连，BG$_1$ 发射极高出地 $IR_1$，所以
 \[
  IR_1=V_{BE2}-V_{BE1}
@@ -173,7 +146,8 @@ $T$ 是绝对温度。用 $k/q\simeq86.1733\,\mu\mathrm{V/K}$，例如取 $r=8$�
 \end{center}
 例如设 $t_s=50\,^\circ\mathrm C$，$U_r=3.2315$ V。49 ℃ 时 $V_o=3.2215$ V，51 ℃ 时 $V_o=3.2415$ V，动作方向符合负反馈要求。
 
-\Q{二、2．差动压力与双 T 电路}{12 分}
+\newpage
+\NWPart{二、2．差动压力与双 T 电路}{12 分}
 令差压 $\Delta P=P_2-P_1$，正差压使中间硅膜向左偏。硅膜和两侧玻璃内面的金属层构成一对电容。近似用等效平均位移 $x$ 表示弯曲，在线性弹性范围 $x\simeq k_p\Delta P$。设间距 $d$、初始电容 $C_0$，则
 \[
  C_1=\frac{C_0}{1-x/d},\qquad C_2=\frac{C_0}{1+x/d},
@@ -207,7 +181,7 @@ $T$ 是绝对温度。用 $k/q\simeq86.1733\,\mu\mathrm{V/K}$，例如取 $r=8$�
 半周期远大于两时间常数时，正负面积相加再除周期，低通后得到 $\overline u_o\simeq fU_*R_e(C_1-C_2)$。$P_2>P_1$ 时 $C_1>C_2$，负半周幅值建立较慢，平均值为正。等压时恰为零，压差反向则反号。
 
 \newpage
-\Q{二、3．太阳能电源、霍尔开关与转速报警}{19 分}
+\NWPart{二、3．太阳能电源、霍尔开关与转速报警}{19 分}
 \K{（1）5 V 电源}　满载电流 $I_L=0.5/5=0.10$ A。先把 $0.4$ V、$30$ mA 当作同时可达到的工作点。忽略损耗，串数至少 $\lceil5/0.4\rceil=13$，并数至少 $\lceil100/30\rceil=4$。选 15 串 4 并，有 6 V、120 mA、0.72 W。经防反流、储能及 5 V 稳压变换，若总效率 $80\%$，仍有 $0.576$ W。若为开路电压和短路电流，则不能直接相乘，需按最大功率点重新选型。无光运行时长未给，储能容量另定。
 
 \K{（2）至（4）霍尔响应与电平}　规定向右、向上、向纸外分别为 $+x,+y,+z$，$\bullet$ 表示出纸面为正。H 的偏置电流经 $D_1,D_2$ 自上而下，n 型中的电子速度向上。$\boldsymbol v\times\boldsymbol B$ 向右，电子带负电，因此受力向左。左边积负电，右边电势高，\Ans{霍尔电场由右向左}。

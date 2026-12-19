@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用（专科）}
-\fancyhead[R]{\footnotesize 2009–2010学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,33 +42,32 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}专科闭卷　满分 100 分\par}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题}{48 分}
+\NWPart{一、填空题}{48 分}
 \begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=1.35em]
 \item 用半导体陶瓷材料制备的温度传感器有三类，名称分别是\gap、\gap、\gap。其中阻值增加的那种因为变化的快慢程度不同又可分为两种，\gap、\gap，它们的阻值随温度的变化关系分别为\gap[30mm]、\gap[30mm]，温度系数分别为\gap[34mm]、\gap[34mm]。
 \item 热电偶是由\gap[31mm]和\gap[31mm]组成，用于测量温度的输出公式是\gap[34mm]，这个输出包括\gap、\gap 两部分，应用时连入第三根导线，在\gap[40mm]条件下不影响测试结果。若某温度下 A 材料与铂热电偶的热电势为 14.034 mV，B 材料与铂热电偶的热电势为 7.678 mV，则 A 与 B 材料形成热电偶的热电势为\gap mV。
 \item 光电二极管的检测电路由\gap、\gap、\gap、\gap 和\gap 仪表组成，其吸收光子后逸出电子的最大能量为\gap[33mm]，能检测的光波长必须满足的条件为\gap[26mm]。光电倍增管用于测量微弱的光信号，其原理结构由\gap、\gap、\gap、\gap 和\gap 组成，其输出电流与光强的关系为\gap[39mm]，其倍增因子的表达式为\gap[34mm]。
 \item PN 结二极管受光照时的正向电流与电压的变化关系是\gap[46mm]，它可做为光敏传感器主要是利用其光照时两端产生\gap[27mm]，且光电流随光强的变化关系为\gap，电流型温度传感器的输出电流随温度的变化关系为\gap[25mm]。
 \item N 型 SnO$_2$ 电阻气体传感器由\gap、\gap、\gap、\gap 构成。用于测量 CO 气体时电阻将\gap，用于测量 O$_2$ 时电阻将\gap。
-\item 基于金属的应变计原理为\gap[33mm]，基于半导体应变计的原理为\gap[29mm]。前者随应变的变化关系式为\gap[34mm]，后者随应力的变化关系式为\gap[33mm]。测量时联成最灵敏电桥的要求有，四个桥臂的阻值为\gap、受应变时它们的变化分别为\gap[29mm]、\gap[29mm]，电桥的输出公式为\gap[29mm]。
+\item 基于金属的应变计原理为\gap[33mm]，基于半导体应变计的原理为\gap[28mm]。前者随应变的变化关系式为\gap[33mm]，后者随应力的变化关系式为\gap[33mm]。测量时联成最灵敏电桥的要求有，四个桥臂的阻值为\gap、受应变时它们的变化分别为\gap[28mm]、\gap[28mm]，电桥的输出公式为\gap[28mm]。
 \end{enumerate}
 \newpage
-\Q{二、简答题}{30 分}
-\Q{1．}{15 分}
+\NWPart{二、简答题}{30 分}
+\NWPart{1．}{15 分}
 何谓压电效应？其关系式是什么？何谓压电陶瓷的压电效应？其能发生压电效应的前提条件是什么？绘出测量应力时压电元件的等效电路，并给出电荷放大电路，写出输出结果。
-\Space{39mm}
-\Q{2．}{15 分}
+\NWSpace{39mm}
+\NWPart{2．}{15 分}
 画出一个 PIN 型磁敏二极管的结构图，说明其磁场作用原理，并画出加正向和反向磁场后的 $I$--$V$ 特性曲线。由于此管制造材料是半导体材料，其特性受温度影响很大，实际使用时应进行温度补偿，设计一温度补偿电路，说明补偿原理。
-\Space{39mm}
+\NWSpace{39mm}
 
-\Q{三、设计题}{22 分}
+\NWPart{三、设计题}{22 分}
 若一光电池在光照时为 $73\,^\circ\mathrm C$，此时它的反向饱和电流为 0.05 mA，将其断开测得两端的开路电压为 3.6 mV，求出此时形成的光电流大小。$(K=8.63\times10^{-5}\,\mathrm{eV/k})$。
 
 现将若干个这样的光电池用于淋浴器加热的电源，设计一淋浴器的水温自动控制电路，并说明电路工作原理。要求用 AD590 传感器测量温度，用继电器控制，且温度合适前红灯显示，合适后绿灯显示。
-\Space{46mm}
+\NWSpace{46mm}
 \end{document}

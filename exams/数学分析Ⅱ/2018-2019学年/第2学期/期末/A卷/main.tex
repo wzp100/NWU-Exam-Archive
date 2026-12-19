@@ -1,14 +1,14 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\xeCJKDeclareCharClass{CJK}{"2161}
-\examheader{2018--2019 学年第 2 学期期末}{数学分析Ⅱ\quad A 卷}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
-\brief{闭卷\quad 印数 190（原卷手写）\quad 考试日期原图未显示\hfill 总分\blank[1.8cm]}
+\hfill 总分\blank[1.8cm]\par
 \textbf{\underline{答案全部写在答题纸上！}}
-\parttitle{一、选择题}{每小题 4 分，共 20 分}
+\NWPart{一、选择题}{每小题 4 分，共 20 分}
 \qt{1} 下列收敛的级数是\pick。
 \four{$\displaystyle\sum_{n=1}^{\infty}\sin\frac{\pi}{n}$}
 {$\displaystyle\sum_{n=1}^{\infty}\frac{n^4}{n^5+1}$}
@@ -30,14 +30,14 @@
 {当 $p>1$ 时绝对收敛}{当 $0<p<1$ 时绝对收敛}
 \qt{5} 幂级数 $\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{3^n}x^n$ 的收敛半径为\pick。
 \four{$\dfrac13$}{$3$}{$\dfrac1{\sqrt3}$}{$\sqrt3$}
-\parttitle{二、填空题}{每小题 4 分，共 20 分}
+\NWPart{二、填空题}{每小题 4 分，共 20 分}
 \qt{1} $\displaystyle\lim_{\substack{x\to0\\y\to0}}\frac{\sqrt{xy+1}-1}{xy}=$\blank。
 \qt{2} $f(x,y)=3x^2y-xy^2$ 在 $(1,2)$ 点处的全微分为\blank[4cm]。
 \qt{3} $\displaystyle\int_0^{+\infty}x\ee^{-x}\dd x=$\blank。
 \qt{4} $\displaystyle\int_0^\pi \sin^3x\dd x=$\blank。
 \qt{5} $\dfrac{\ee^x+\ee^{-x}}{2}$ 在 $x=0$ 处的泰勒展开式为\blank[6cm]。
 \newpage
-\parttitle{三、计算与证明题}{每小题 10 分，共 60 分}
+\NWPart{三、计算与证明题}{每小题 10 分，共 60 分}
 \qt{1} 在曲面 $z=x^2+y^2$ 上求一点，使得该曲面在该点处的法线垂直于平面 $z+2y+z+9=0$。
 \tip{原图校注}{右栏第三大题第 1 题中，对照同一行曲面方程里的 $x$、$z$ 和平面方程第三项，平面首项读作 $z$。两项均为 $z$，照原式保留。}
 \writing
@@ -57,7 +57,7 @@
 \]
 \writing
 \newpage
-\parttitle{三、计算与证明题（续）}{每小题 10 分}
+\NWPart{三、计算与证明题（续）}{每小题 10 分}
 \qt{4} 讨论级数 $\displaystyle\sum_{n=1}^{\infty}\frac{a^n\cdot n^n}{n!}\ (a>0)$ 的收敛性。
 \writing
 \qt{5} 设函数列 $S_n(x)=\dfrac{nx}{1+n^2x^2}$，$x\in(0,+\infty)$，$n=1,2,\ldots$。
@@ -72,7 +72,7 @@
 \]
 \writing
 \newpage
-\parttitle{四、附加题}{原卷未标分值}
+\NWPart{四、附加题}{原卷未标分值}
 \qt{1} 证明级数 $\displaystyle\sum_{n=1}^{\infty}\frac{\sin n}{n}$ 条件收敛。
 \writing
 \qt{2} 求 $f(x)=x^2$，$x\in[-\pi,\pi]$ 的傅立叶级数，并证明对任意正整数 $n$，

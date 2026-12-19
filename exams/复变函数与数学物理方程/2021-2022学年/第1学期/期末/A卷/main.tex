@@ -1,85 +1,56 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}复变函数与数学物理方程}
-\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
 \newcommand{\MSS}[1]{\vspace*{#1}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\quad 总分\MF[12mm]\par
+\hfill 总分\MF[12mm]\par
 姓名\MF[16mm]\quad 年级\MF[12mm]\quad 院系\MF[18mm]\quad 专业\MF[16mm]\quad 学号\MF[19mm]
-\Q{一、选择题}{每小题 5 分，共 20 分}
-\MI{1} 下列选项错误的是\MPick
+\NWPart{一、选择题}{每小题 5 分，共 20 分}
+\NWItem{1.} 下列选项错误的是\MPick
 \MPair{$\sin z$ 是解析函数}{$z\ME^{\bar z}$ 不满足柯西-黎曼方程}{$z^2+3$ 在任何圆周上积分为 $0$}{$\dfrac{1}{z^2+1}$ 处处解析}
-\MI{2} 把函数 $f(z)=4\dfrac{\sin^2z}{z^2}$ 在 $z=1$ 处展开成幂级数，则该幂级数的收敛半径是\MPick
+\NWItem{2.} 把函数 $f(z)=4\dfrac{\sin^2z}{z^2}$ 在 $z=1$ 处展开成幂级数，则该幂级数的收敛半径是\MPick
 \MRow{$3$}{$2$}{$4$}{无穷大}
-\MI{3} $z=1$ 是函数 $f(z)=\dfrac{1}{(z-1)(z-3)}$ 的\MPick
+\NWItem{3.} $z=1$ 是函数 $f(z)=\dfrac{1}{(z-1)(z-3)}$ 的\MPick
 \MRow{可去奇点}{一阶极点}{二阶极点}{本性奇点}
-\MI{4} $f(z)=4\dfrac{\sin^2z}{z^2}$ 在 $0$ 点处的留数为\MPick
+\NWItem{4.} $f(z)=4\dfrac{\sin^2z}{z^2}$ 在 $0$ 点处的留数为\MPick
 \MRow{$0$}{$2\pi i$}{$\pi i$}{$-1$}
-\Q{二、填空题}{每小题 5 分，共 20 分}
-\MI{1} 设函数 $f(z)$ 在单位圆盘 $\{z\in\mathbb C:|z|<1\}$ 上解析，$k\in\mathbb N$ 是任意的正整数，则 $f(z)$ 在 $0$ 点的 $k$ 阶导数 $f^{(k)}(0)=$\MF[44mm]。（用积分表示）
-\MI{2} 若解析函数 $f(z)$ 的实部是 $3x+2y$，则 $f(z)=$\MF[36mm]。
-\MI{3} 弦振动方程的混合问题对应的常微分方程边值问题
+\NWPart{二、填空题}{每小题 5 分，共 20 分}
+\NWItem{1.} 设函数 $f(z)$ 在单位圆盘 $\{z\in\mathbb C:|z|<1\}$ 上解析，$k\in\mathbb N$ 是任意的正整数，则 $f(z)$ 在 $0$ 点的 $k$ 阶导数 $f^{(k)}(0)=$\MF[44mm]。（用积分表示）
+\NWItem{2.} 若解析函数 $f(z)$ 的实部是 $3x+2y$，则 $f(z)=$\MF[36mm]。
+\NWItem{3.} 弦振动方程的混合问题对应的常微分方程边值问题
 \[
  \begin{cases}
  X''(x)+\lambda X(x)=0,\\ X(0)=0,\ X(\ell)=0,
  \end{cases}
 \]
 对应的特征值 $\lambda_n=$\MF，相应的特征函数 $X_n(x)=$\MF[40mm]。
-\MI{4} $f(z)=\dfrac{1}{z-1}+\ME^z$ 在无穷远处的留数为\MF。
+\NWItem{4.} $f(z)=\dfrac{1}{z-1}+\ME^z$ 在无穷远处的留数为\MF。
 \newpage
-\Q{三、计算题}{}
-\MI{1} 求函数 $f(z)=(z+1)\ME^{1/z}$ 在 $\{z\in\mathbb C:0<|z|<R\}$ 上的洛朗展开式，并确定 $R$ 的取值范围。（10 分）
-\Space{22mm}
-\MI{2} 求极限 $\displaystyle\lim_{z\to0}\frac{z-z\cos z}{z-\sin z}$。（10 分）
-\Space{22mm}
-\MI{3} 设 $\displaystyle\frac{1}{1-z-z^2}=\sum_{n=0}^\infty c_nz^n$，求证 $c_n=c_{n-1}+c_{n-2}$，$n>1$。（10 分）
-\Space{22mm}
-\MI{4} 计算实积分 $\displaystyle\int_0^{\pi/2}\frac{\MD\theta}{4+2\sin^2\theta}$。（10 分）
-\Space{22mm}
-\MI{5} 今有一弦，其两端被钉子钉紧，作自由振动。它的初始位移为 $u(x,0)=c\sin3x$，其初始速度为 $u_t(x,0)=0$，其中 $0\le x\le2\pi$。试求其傅里叶解，其中 $c$ 是充分小的非零常数。（10 分）
-\Space{18mm}
-\MI{6} 设 $(x,u)$ 平面内的无限长的弦满足如下运动方程及初始条件
+\NWPart{三、计算题}{}
+\NWItem{1.} 求函数 $f(z)=(z+1)\ME^{1/z}$ 在 $\{z\in\mathbb C:0<|z|<R\}$ 上的洛朗展开式，并确定 $R$ 的取值范围。（10 分）
+\NWSpace{22mm}
+\NWItem{2.} 求极限 $\displaystyle\lim_{z\to0}\frac{z-z\cos z}{z-\sin z}$。（10 分）
+\NWSpace{22mm}
+\NWItem{3.} 设 $\displaystyle\frac{1}{1-z-z^2}=\sum_{n=0}^\infty c_nz^n$，求证 $c_n=c_{n-1}+c_{n-2}$，$n>1$。（10 分）
+\NWSpace{22mm}
+\NWItem{4.} 计算实积分 $\displaystyle\int_0^{\pi/2}\frac{\MD\theta}{4+2\sin^2\theta}$。（10 分）
+\NWSpace{22mm}
+\NWItem{5.} 今有一弦，其两端被钉子钉紧，作自由振动。它的初始位移为 $u(x,0)=c\sin3x$，其初始速度为 $u_t(x,0)=0$，其中 $0\le x\le2\pi$。试求其傅里叶解，其中 $c$ 是充分小的非零常数。（10 分）
+\NWSpace{18mm}
+\NWItem{6.} 设 $(x,u)$ 平面内的无限长的弦满足如下运动方程及初始条件
 \[
  \begin{aligned}
  u_{tt}&=9u_{xx},&&-\infty<x<+\infty,\quad0\le t<+\infty,\\

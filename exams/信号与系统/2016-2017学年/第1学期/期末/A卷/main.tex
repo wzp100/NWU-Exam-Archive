@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,33 +11,33 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　满分 100 分　印数及考试日期未显示\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\sname
-\Q{一、填空题}{共 8 空，每空 2 分，共 16 分}
+\NWStudents
+\NWPart{一、填空题}{共 8 空，每空 2 分，共 16 分}
 \begin{enumerate}[itemsep=3pt]
 \item 连续系统模拟框图中常用的理想运算器有\gap，\gap，\gap。
 \item 已知某信号 $f(t)$ 的傅里叶变换为 $F(\iu\omega)$，则由傅里叶变换的尺度性质知 $f(-3t)$ 的傅里叶变换为\gap[36mm]。
 \item $\displaystyle\int_{-\infty}^{\infty}\eu^{-(t-2)}\delta(t-1)\ddt t=$\gap。
 \item 系统函数 $H(s)=\frac{s+1}{s^2+5s+6}$，则 $H(s)$ 的极点为\gap[16mm] 和\gap[16mm]；零点为\gap[16mm]。
 \end{enumerate}
-\Q{二、简答题}{共 4 题，每题 6 分，共 24 分}
+\NWPart{二、简答题}{共 4 题，每题 6 分，共 24 分}
 \begin{enumerate}[itemsep=3pt]
 \item 简述稳定系统的概念，稳定系统的极点分布情况和系统稳定的充要条件。
 \item 以门函数的傅里叶变换为例，简述信号在时域的持续时间和信号频带宽度的关系。
 \item 已知带限信号 $f(t)$ 的最高频率为 30 Hz，则对其进行抽样，要从抽样函数中唯一恢复原信号，则其奈奎斯特频率为多少，奈奎斯特间隔为多少？若信号变换为 $f(2t)$，其奈奎斯特频率变为多少？
 \item 简述无失真传输系统要满足的频域条件。
 \end{enumerate}
-\Q{三、计算题}{共 4 题，每题 5 分，共 20 分}
+\NWPart{三、计算题}{共 4 题，每题 5 分，共 20 分}
 \begin{enumerate}[itemsep=3pt]
 \item 信号 $f_1(t)=\eu^{-2t}u(t),\ f_2(t)=u(t)$，计算 $f_1(t)*f_2(t)$。
 \item 求 $f(t)=t\eu^{-3t}u(t)$ 的象函数，并注明收敛区域。
@@ -86,12 +59,12 @@
 \end{tikzpicture}\\图 1
 \end{center}
 \end{enumerate}
-\Warn{三、4 题文写“题图 2”，其正下方的信号流图印为“图 1”。}
+\NWNote{三、4 题文写“题图 2”，其正下方的信号流图印为“图 1”。}
 \newpage
-\Q{四、综合题}{共 40 分}
+\NWPart{四、综合题}{共 40 分}
 \begin{enumerate}
 \item （20 分）已知某 LTI 系统的微分方程为 $y''(t)+5y'(t)+6y(t)=2f(t)$，$y(0_-)=y'(0_-)=1$，$f(t)=u(t)$，求该系统的零状态响应和零输入响应。
-\Space{39mm}
+\NWSpace{39mm}
 \item （10 分）某 LTI 连续系统的系统框图如图 2 所示，其中 $G(s)=\frac{s}{s^2+4s+4}$，$K$ 为常数。
 \begin{center}
 \begin{tikzpicture}[font=\small]
@@ -104,7 +77,7 @@
 \item 求该系统的系统函数 $H(s)$。
 \item 为使该系统稳定，确定 $K$ 值的取值范围。
 \end{enumerate}
-\Space{21mm}
+\NWSpace{21mm}
 \item （10 分）如图 3 所示的 RC 网络，若激励电压源 $U_s(t)$ 为单位阶跃函数 $u(t)$，试求：
 \begin{enumerate}[label=（\arabic*）]
 \item RC 网络的系统函数 $H(\iu\omega)$；

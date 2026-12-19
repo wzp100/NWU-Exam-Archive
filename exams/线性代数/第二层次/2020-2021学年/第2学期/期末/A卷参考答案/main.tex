@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}线性代数（第二层次）}
-\fancyhead[R]{\footnotesize 2020–2021学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,35 +16,35 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、二题速查}{}
+\NWPart{一、二题速查}{}
 \MTable{ccccc}{题号&1&2&3&4}{填空&$-2$&$\begin{pmatrix}1&-1\\1&1\end{pmatrix}$&列向量，行向量&$\sqrt3/3$\\\midrule 选择&B&B&D&C}
-\Q{一、填空题}{}
-\MAns{1}{二阶行列式} 第一行减第二行后为 $(2,2)$，故得 $2(2018-2019)=-2$。
-\MAns{2}{右乘逆矩阵} $B(A-E)=2E$，而 $|A-E|=2$，故
+\NWPart{一、填空题}{}
+\NWSolution{1.}{二阶行列式} 第一行减第二行后为 $(2,2)$，故得 $2(2018-2019)=-2$。
+\NWSolution{2.}{右乘逆矩阵} $B(A-E)=2E$，而 $|A-E|=2$，故
 \[
  B=2(A-E)^{-1}=\begin{pmatrix}1&-1\\1&1\end{pmatrix},
  \qquad BA=\begin{pmatrix}3&-1\\1&3\end{pmatrix}=B+2E.
 \]
-\MAns{3}{非平凡线性组合} $B$ 至少有一个非零列 $\beta$，$A\beta=0$ 表明 $A$ 的列向量线性相关。同理取 $A$ 的非零行 $\alpha$，则 $\alpha B=0$ 表明 $B$ 的行向量线性相关。一般矩阵不能交换两空：例如 $A=(1,0),B=(0,1)^T$，乘积为零，但 $A$ 的行、$B$ 的列均线性无关。
-\MAns{4}{伴随矩阵与行范数} 记 $d=|A|$。由 $AA^T=AA^*=dE$，观察第一对角元知 $d=3a_{11}^2>0$。取行列式得 $d^2=d^3$，故 $d=1$。结合正号条件得 $a_{11}=1/\sqrt3$，第一行长度确为 $1$。
-\Q{二、单项选择题}{}
-\MAns{1}{不同特征值} $\alpha_1,\alpha_2$ 线性无关，第二个向量 $A(\alpha_1+\alpha_2)=\lambda_1\alpha_1+\lambda_2\alpha_2$。两向量在此基下的坐标行列式为 $\lambda_2$，非零当且仅当选 B。
-\MAns{2}{解集维数} 两秩同为 $2$ 表明有解，且自由变量有 $3-2=1$ 个，故公共部分是一条直线。图 B 的三面共线。图 A 仅共点，图 C 两两交而无公共点，图 D 中两面平行。
-\MAns{3}{等价不变量} 等价即 $B=PAQ$，其中 $P,Q$ 可逆，故 $|B|=|P||Q||A|$。是否为零不变，而非零值可成倍变化，例如 $A=E,B=2E$。
-\MAns{4}{左行右列} 第一次左乘 $P$。第二次应右乘 $E-e_1e_2^T=P^{-1}$，其第 $2$ 列为 $(-1,1,0)^T$，恰得旧第 $2$ 列减旧第 $1$ 列，故 $C=PAP^{-1}$。
+\NWSolution{3.}{非平凡线性组合} $B$ 至少有一个非零列 $\beta$，$A\beta=0$ 表明 $A$ 的列向量线性相关。同理取 $A$ 的非零行 $\alpha$，则 $\alpha B=0$ 表明 $B$ 的行向量线性相关。一般矩阵不能交换两空：例如 $A=(1,0),B=(0,1)^T$，乘积为零，但 $A$ 的行、$B$ 的列均线性无关。
+\NWSolution{4.}{伴随矩阵与行范数} 记 $d=|A|$。由 $AA^T=AA^*=dE$，观察第一对角元知 $d=3a_{11}^2>0$。取行列式得 $d^2=d^3$，故 $d=1$。结合正号条件得 $a_{11}=1/\sqrt3$，第一行长度确为 $1$。
+\NWPart{二、单项选择题}{}
+\NWSolution{1.}{不同特征值} $\alpha_1,\alpha_2$ 线性无关，第二个向量 $A(\alpha_1+\alpha_2)=\lambda_1\alpha_1+\lambda_2\alpha_2$。两向量在此基下的坐标行列式为 $\lambda_2$，非零当且仅当选 B。
+\NWSolution{2.}{解集维数} 两秩同为 $2$ 表明有解，且自由变量有 $3-2=1$ 个，故公共部分是一条直线。图 B 的三面共线。图 A 仅共点，图 C 两两交而无公共点，图 D 中两面平行。
+\NWSolution{3.}{等价不变量} 等价即 $B=PAQ$，其中 $P,Q$ 可逆，故 $|B|=|P||Q||A|$。是否为零不变，而非零值可成倍变化，例如 $A=E,B=2E$。
+\NWSolution{4.}{左行右列} 第一次左乘 $P$。第二次应右乘 $E-e_1e_2^T=P^{-1}$，其第 $2$ 列为 $(-1,1,0)^T$，恰得旧第 $2$ 列减旧第 $1$ 列，故 $C=PAP^{-1}$。
 \newpage
-\Q{三、计算证明题}{}
-\MAns{1}{三角化} 对 $i=1,\dots,n-1$ 作 $R_i\gets R_i-R_n$。第 $i$ 行只有对角元 $i-n$ 非零，最后一行不变，故
+\NWPart{三、计算证明题}{}
+\NWSolution{1.}{三角化} 对 $i=1,\dots,n-1$ 作 $R_i\gets R_i-R_n$。第 $i$ 行只有对角元 $i-n$ 非零，最后一行不变，故
 \[
  D_n=n\prod_{i=1}^{n-1}(i-n)=\boxed{(-1)^{n-1}n!}.
 \]
 代 $n=2$ 直接验得 $1\cdot2-2\cdot2=-2$。
-\MAns{2}{秩与自由未知量} 前两行的前二阶子式为 $-1\ne0$，所以第三个系数行是前两个的线性组合，记为 $\alpha R_1+\beta R_2$。比较第 $2,3$ 列，
+\NWSolution{2.}{秩与自由未知量} 前两行的前二阶子式为 $-1\ne0$，所以第三个系数行是前两个的线性组合，记为 $\alpha R_1+\beta R_2$。比较第 $2,3$ 列，
 \[
  \alpha+3\beta=1,\quad\alpha+5\beta=3
  \quad\Longrightarrow\quad \alpha=-2,\quad\beta=1 .
@@ -87,9 +59,9 @@
  \boxed{x=(2,-3,0,0)^T+s(-2,1,1,0)^T+t(4,-5,0,1)^T},\qquad s,t\in\MR .
 \]
 验算：原系数矩阵乘三个列向量，依次得 $(-1,-1,1)^T,0,0$，且后两向量末两分量构成单位阵。
-\MAns{3}{维数与生成元} $a_1,a_2$ 前两分量构成的二阶子式为 $1$，所以必须有 $a_3=u a_1+v a_2$。前两分量给出 $u=1,u+v=2$，即 $v=1$。第三分量 $1+2=3$ 也满足，第四分量要求 $\boxed{k=4}$。反之此时 $a_3=a_1+a_2$，维数确为 $2$。
+\NWSolution{3.}{维数与生成元} $a_1,a_2$ 前两分量构成的二阶子式为 $1$，所以必须有 $a_3=u a_1+v a_2$。前两分量给出 $u=1,u+v=2$，即 $v=1$。第三分量 $1+2=3$ 也满足，第四分量要求 $\boxed{k=4}$。反之此时 $a_3=a_1+a_2$，维数确为 $2$。
 \newpage
-\MAns{4}{正交投影与二次型} 记 $p=p_1$，则 $P=pp^T/(p^Tp)=pp^T/3$ 是到 $\operatorname{span}\{p\}$ 的正交投影。实对称矩阵可正交对角化，故 $p^\perp$ 就是特征值 $3$ 的二维特征子空间。因此
+\NWSolution{4.}{正交投影与二次型} 记 $p=p_1$，则 $P=pp^T/(p^Tp)=pp^T/3$ 是到 $\operatorname{span}\{p\}$ 的正交投影。实对称矩阵可正交对角化，故 $p^\perp$ 就是特征值 $3$ 的二维特征子空间。因此
 \[
  A=6P+3(E-P)=3E+pp^T
  =\boxed{\begin{pmatrix}4&1&1\\1&4&1\\1&1&4\end{pmatrix}} .
@@ -99,7 +71,7 @@
  \boxed{4x_1^2+4x_2^2+4x_3^2+2x_1x_2+2x_1x_3+2x_2x_3}.
 \]
 验算：三行之和对应 $Ap=6p$；若 $p^Tx=0$ 则 $Ax=3x$。迹为 $12=6+3+3$。
-\MAns{5}{构造逆矩阵} 展开后利用给定恒等式，
+\NWSolution{5.}{构造逆矩阵} 展开后利用给定恒等式，
 \[
  (A+2E)(3E-A)=-A^2+A+6E=4E .
 \]
@@ -108,7 +80,7 @@
  \boxed{(A+2E)^{-1}=\tfrac14(3E-A)}.
 \]
 验算：若 $(A+2E)v=0$，则 $Av=-2v$，代入原式得 $4v=0$，故零空间也确实仅含零向量。
-\MAns{6}{作用在特征向量上} 任取特征值 $\lambda$ 及对应非零特征向量 $v$，有
+\NWSolution{6.}{作用在特征向量上} 任取特征值 $\lambda$ 及对应非零特征向量 $v$，有
 \[
  0=(A^2-A)v=(\lambda^2-\lambda)v .
 \]

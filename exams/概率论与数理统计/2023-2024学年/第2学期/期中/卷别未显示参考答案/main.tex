@@ -1,12 +1,14 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\examheader{2023--2024 学年第 2 学期期中}{概率论与数理统计\quad 参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
 \brief{本卷共 7 题。第 2 学期据同卷合订件文件名，原卷卷头被遮挡。第 2 题说明“单独有效”的读法，第 6 题比较两种参数约定，第 7 题说明独立性假设。}
 
+\pdfbookmark[1]{第 1 题}{question.1}
 \q{1．由事件相等求并事件的概率（10 分）}{互斥事件、补集、德摩根律}
 \stp{读题}把 $AB$ 写成 $A\cap B$。原图中 $A$、$B$ 上各有一条短横线，故等式右侧是 $\bar A\cap\bar B$。令 $C=A\cap B$，$D=\bar A\cap\bar B$。由于 $C\subseteq A$，$D\subseteq\bar A$，必有 $C\cap D=\varnothing$。
 
@@ -20,6 +22,7 @@
 
 \tip{事件与概率}{若只知 $P(AB)=P(\bar A\,\bar B)$，容斥公式只能推出 $P(A)+P(B)=1$。例如令 $A=B$ 且 $P(A)=1/2$，两个交事件的概率都为 $1/2$，此时 $P(A\cup B)=1/2$。原题给出的事件等式排除了这种情形。}
 
+\pdfbookmark[1]{第 2 题}{question.2}
 \q{2．已知一个系统失灵时的条件概率（10 分）}{联合概率、补事件、条件概率}
 \stp{设事件}用 $A,B$ 分别表示两个系统有效。按“单独有效”表示各自的边缘概率来解，$P(A)=\alpha$，$P(B)=\beta$，$P(B\mid\bar A)=\lambda$。两次条件化分别需要 $1-\alpha>0$ 和 $1-\beta>0$，无需假设 $A,B$ 独立。
 
@@ -48,6 +51,7 @@
 \tip{另一种读法}{若把“单独有效”限定为仅该系统有效，则 $\alpha=P(A\bar B)$、$\beta=P(\bar A B)$。设 $w=P(\bar A\,\bar B)$，由 $\lambda=\beta/(\beta+w)$ 知，$\lambda>0$ 时 $w=\beta(1-\lambda)/\lambda$，所求为 $\alpha/(\alpha+w)$，要求分母为正。若 $\lambda=0$，则 $\beta=0$ 且 $w>0$，除 $\alpha=0$ 时所求为零外，一般不能唯一确定。}
 
 \newpage
+\pdfbookmark[1]{第 3 题}{question.3}
 \q{3．六个元件组成的系统寿命（20 分）}{指数分布、串联取小、并联取大}
 \stp{（1）单个元件}指数分布的均值为速率的倒数，所以速率为 $\alpha$。寿命取非负值，$x\ge0$ 时对密度 $\alpha\ee^{-\alpha x}$ 积分得
 \[
@@ -88,6 +92,7 @@
 \]
 \stp{验算}令 $t=(\ln 2)/\alpha$，此时每个元件有一半概率正常。每对元件的四种等可能状态中有三种会使支路失效，系统失效的概率为 $3^3/2^6=27/64$，与 $(1-1/4)^3$ 相符。
 
+\pdfbookmark[1]{第 4 题}{question.4}
 \q{4．三角形区域上的联合密度（20 分）}{归一化、边缘密度、独立性}
 \begin{figcenter}
 \begin{minipage}{.35\linewidth}\centering
@@ -130,6 +135,7 @@
 \stp{验算}两个边缘密度分别在 $(0,1)$ 上积分均为 $1$。还可取 $0<x<y<1$ 的区域，此处联合密度为零，边缘密度之积却恒正，也排除了独立性。
 
 \newpage
+\pdfbookmark[1]{第 5 题}{question.5}
 \q{5．用切比雪夫不等式估计区间概率（10 分）}{矩、方差、对称区间}
 \stp{计算矩}令 $I_n=\int_0^\infty x^n\ee^{-x}\dd x$，其中 $I_0=1$。当 $n\ge1$ 时分部积分，两端的 $x^n\ee^{-x}$ 均趋于零，故 $I_n=nI_{n-1}=n!$。因此
 \[
@@ -143,6 +149,7 @@
 \]
 验算时直接积分得 $P\{0<X<6\}=[-\ee^{-x}(1+x+x^2/2)]_0^6=1-25\ee^{-6}\approx0.9380$，高于所证下界。
 
+\pdfbookmark[1]{第 6 题}{question.6}
 \q{6．二维正态变量的线性组合（20 分）}{参数约定、协方差、相关系数}
 按 $N(\mu_X,\mu_Y,\sigma_X^2,\sigma_Y^2,\rho)$ 记号，两个均值均为 $1$，共同方差 $s^2=2$。由相关系数 $\rho=0.25$ 得协方差 $c=\operatorname{Cov}(X,Y)=\rho s^2=s^2/4$。
 
@@ -163,6 +170,7 @@
 验算 $U+V=2X$ 与 $U-V=4Y$ 的方差，得 $12+8-12=8=4D(X)$，$12+8+12=32=16D(Y)$。
 \tip{另一种记号}{原题未说明第三、四个参数的含义。若它们表示标准差，则 $s=2$，$s^2=4$，从而 $D(U)=24$，$D(V)=16$，$\operatorname{Cov}(U,V)=-12$。两个期望及相关系数不变。}
 
+\pdfbookmark[1]{第 7 题}{question.7}
 \q{7．交替独立试验中甲先成功的概率（10 分）}{首轮分解、几何级数、边界}
 \stp{建模}按各次试验相互独立、甲乙每次成功率分别恒为 $\alpha,\beta$ 计算。以甲、乙依次试验为一轮。整轮均未成功的概率为 $q=(1-\alpha)(1-\beta)$。
 

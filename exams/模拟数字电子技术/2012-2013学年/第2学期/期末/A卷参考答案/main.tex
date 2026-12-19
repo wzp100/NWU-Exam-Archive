@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}模拟数字电子技术}
-\fancyhead[R]{\footnotesize 2012–2013学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -178,13 +151,13 @@
  \fi
 \end{tikzpicture}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、选择题}{每小题 2 分，参考速查}
+\NWPart{一、选择题}{每小题 2 分，参考速查}
 \begin{center}
 \setlength{\tabcolsep}{5.0pt}
 \begin{tabular}{c*{15}{c}}\toprule
@@ -227,7 +200,7 @@
 
 \textbf{15．最大模}\quad $N$ 个触发器共 $2^N$ 种组合，全部纳入循环时达到上限。选项用的小写 $n$ 即题干的 $N$。
 \newpage
-\Q{二、填空题}{每空 1 分，速查}
+\NWPart{二、填空题}{每空 1 分，速查}
 \begin{center}
 \begin{tabular}{cl}\toprule
 题号&参考填法\\\midrule
@@ -267,7 +240,7 @@
 
 \textbf{10．共射失真}\quad 图 1 下半周谷底变平。NPN 共射输出为集电极电压，导通增强时集电极电压降低，进入饱和后无法继续降低，故为饱和失真。截止失真会在上端削顶。
 \newpage
-\Q{三、1．分压偏置共射放大器}{12 分，保留基极负载效应}
+\NWPart{三、1．分压偏置共射放大器}{12 分，保留基极负载效应}
 先说明模型。取硅管 $U_{BE}=0.70\,\mathrm V$，室温热电压 $U_T=26\,\mathrm{mV}$，忽略晶体管输出电阻的有限值。中频交流下各正常电容视为短路。电阻以下用 $\mathrm{k}\Omega$、电流用 $\mathrm{mA}$、电压用 $\mathrm V$ 代入。
 
 \textbf{（1）静态工作点}\quad 直流时三只电容均开路。基极偏置网络的戴维南电压、电阻以及总发射极电阻为
@@ -309,7 +282,7 @@
 可见增益模下降、输入电阻上升，$R_o$ 在所取模型下不变。旁路支路消失也会改变低频响应，题目未给电容值，无法求具体截止频率。
 \Hint{若按课堂常用近似忽略基流和分压器相互影响，$U_B=2\,\mathrm V$，则 $I_E\simeq I_C\simeq1\,\mathrm{mA}$、$U_{CE}\simeq5.70\,\mathrm V$。若取 $U_{BE}=0.60\,\mathrm V$ 并保留基流，得到 $I_C=1.033\,\mathrm{mA}$、$U_{CE}=5.476\,\mathrm V$。}
 \newpage
-\Q{三、2．两级运算电路}{8 分，同相分压与积分}
+\NWPart{三、2．两级运算电路}{8 分，同相分压与积分}
 设两级运放均在线性负反馈区，输入端不取电流。第一级同相端电压为
 \[
  v_p=\frac{R_4}{R_3+R_4}u_{I3}.
@@ -332,7 +305,7 @@
 \]
 若零初始条件，首项为 0。仅第一输入取正直流时，第一级输出负，第二级正向积分，最终斜率为正。对上式求导也回到电容节点方程。
 
-\Q{四、1．组合电路}{7 分，一致检测}
+\NWPart{四、1．组合电路}{7 分，一致检测}
 图 4 第一只三输入与非门的输出为 $P=\overline{ABC}$，中间三只与门分别输出 $AP,BP,CP$，最后一级为或非门。于是
 \[
  Y=\overline{AP+BP+CP}=\overline{P(A+B+C)}
@@ -349,7 +322,7 @@ $Y$&1&0&0&0&0&0&0&1\\\bottomrule
 输出为 1 当且仅当三输入全同。卡诺图中 000 和 111 不相邻且无其他 1 格可合并，两项均不可删。等价的检查法为 $Y=\overline{A\oplus B}\cdot\overline{B\oplus C}$。
 \newpage
 
-\Q{四、2．TTL 触发器}{7 分，同步加法计数}
+\NWPart{四、2．TTL 触发器}{7 分，同步加法计数}
 两个触发器均在 CP 的下降沿采样。按图 $J_0=K_0=1$，与门另一路为恒 1，故 $J_1=K_1=Q_0$。JK 两输入同为 1 时翻转，同为 0 时保持，因而
 \[
  Q_0^+=\bar Q_0,\qquad Q_1^+=Q_1\oplus Q_0 .
@@ -358,7 +331,7 @@ $Y$&1&0&0&0&0&0&0&1\\\bottomrule
 \waveJK{1}
 逐沿复查 $Q_1Q_0$ 依次为 $01,10,11,00,01,10,11$。$Q_0$、$Q_1$ 分别为二分频、四分频。若初态为 $s$，则第 $k$ 个下降沿后状态为 $(s+k)\bmod4$。
 
-\Q{五、1．CT74LS151 数据选择器}{6 分，余变量展开}
+\NWPart{五、1．CT74LS151 数据选择器}{6 分，余变量展开}
 令图 6 的地址端 $A_2A_1A_0=ABC$，第 $j$ 路对应 $D=0,1$ 时的最小项 $2j,2j+1$。使能端接 0，取同相输出 $Y$。
 \begin{center}
 \begin{tabular}{c|cccccccc}\toprule
@@ -372,7 +345,7 @@ $D=1$&1&0&1&1&1&1&1&0\\
 末路反相信号由一只非门获得。$D=0$ 时选通的最小项为 $6,12,14$，$D=1$ 时为 $1,5,7,9,11,13$，并集与题设一致。引脚极性见\href{https://www.ti.com/product/SN74LS151}{74LS151 数据选择器说明}。
 \newpage
 
-\Q{五、2．74LS161 十进制设计}{10 分，异步清零与同步置数}
+\NWPart{五、2．74LS161 十进制设计}{10 分，异步清零与同步置数}
 按自然序列要求稳态依次为 $0000,0001,\ldots,1001$，再回到 0000。两图均接 $P=T=1$，并行输入 $DCBA=0000$，$Q_D$ 为高位，同名端相连。
 
 \textbf{清零法}\quad 固定 $\overline{\mathrm{LD}}=1$，令 $\bar C_r=\overline{Q_DQ_B}$。前十个稳态下 $Q_DQ_B$ 均为 0，计完 9 后短暂出现 1010，立即异步清零。因此 1010 不占一个完整的计数周期。

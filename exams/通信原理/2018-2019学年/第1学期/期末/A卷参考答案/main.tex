@@ -1,77 +1,53 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}通信原理}
-\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
-\newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
-\newcommand{\pick}{（\hspace{1.2em}）}
-\newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
-\newcommand{\two}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XX@{}}A.\ #1&B.\ #2\\C.\ #3&D.\ #4\end{tabularx}\par}
-\newcommand{\keypt}[1]{\par\smallskip\noindent\K{#1}\enspace}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
 \newcommand{\iu}{\mathrm{j}}
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
-\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},
+  box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt}}
 \begin{document}
 \input{archive.tex}
-\setlength{\abovedisplayskip}{5pt plus 2pt}
-\setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、选择题}{速查与判据}
-\begin{center}\begin{tabular}{c*{7}{c}}\toprule
-题号&1&2&3&4&5&6&7\\\midrule
-答案&C&B&C&D&A&B、D、C&A、D\\\bottomrule
-\end{tabular}\end{center}
-\keypt{1．最佳接收}二进制等代价判决将出错概率作为损失，按后验概率较大的一方判决使平均误码率最小。
-\keypt{2．单话路}每秒抽样 $8000$ 次，每次 $8$ bit，故 $R_b=64\,\mathrm{kbit/s}$。其余大数是复接速率。
-\keypt{3．变参信道}多条路径的衰减与时延都可能随时间变动，冲激响应写成 $h(t,\tau)$，一般无法只用时不变网络描述。
-\keypt{4．视距}前三项用中继点、卫星或高空平台扩展可视范围。地波沿地面传播，传播机制不同。
-\keypt{5．话音量化}按电话 PCM 语境取 A 律或 $\mu$ 律压扩，在小幅值段用更细的量化级，属非线性编码。若泛指所有语音编码，线性 PCM 也存在。
-\keypt{6．调制比较}按教材常用的等输入信噪比、相干接收比较，反极性 2PSK 的信号距离大，2ASK 的开关键控抗噪声性能较差。2FSK 要容纳两个频移后的谱带，故带宽较大。比较时须保持能量和接收方式的定义一致。
-\keypt{7．量化噪声}未过载且量化足够细时，均匀量化噪声功率约 $\Delta^2/12$。压扩使小信号段的局部步长减小，故改善其量化信噪比。
-\Q{二、填空题}{按空速查}
-\begin{enumerate}
-\item 正无穷。由 $I(p)=-\log_2p$ 取 $p\to0^+$ 的极限。
-\item 有控制地引入已知的码间干扰，在接收端消除其影响，以改善频谱形状并提高频带利用率。例如相邻码元求和后，结合预编码消除判决歧义。
-\item 载波相位模糊造成的倒相。相干载波差 $\pi$ 使绝对码反转，相邻相位的差却不变。
-\item 等概发送一对反极性波形。平均波形 $[g(t)-g(t)]/2=0$，周期均值项消失。
-\item 常见有频分、时分、码分复用。分别在频率、时间、码序列上区分各路。
-\item 载波同步、位同步、群（帧）同步、网同步；载波；位。相干检测需要相位基准，判决则需要码元时钟。
-\item CMI、HDB$_3$ 的逐位码表见下一页。
-\end{enumerate}
+\NWPart{一、选择题}{共 20 分}
+\setlength{\parskip}{6pt}
+\NWQuick{7}{1&2&3&4&5&6&7}{C&B&C&D&A&B、D、C&A、D}
+\NWSolution{1.}{最佳接收}在判错代价相同的条件下，接收机应选择后验概率较大的符号。若判为 0，条件错误概率为 $P(1\mid r)$，若判为 1，则为 $P(0\mid r)$。逐次选择较小的错误概率即可使平均误码率最小。
+\NWSolution{2.}{单话路}标准话音 PCM 每秒抽样 $8000$ 次，每个样值用 $8$ 位表示。
+\[
+  R_b=8000\times8\,\mathrm{bit/s}=\boxed{64\,\mathrm{kbit/s}}.
+\]
+选项 C 和 D 对应多路复接速率。
+\NWSolution{3.}{变参信道}多条路径的衰减与时延都可能随时间变动，冲激响应写成 $h(t,\tau)$，因此相同波形在不同时刻进入信道，输出不一定仅有时间平移。选项 C 与这一特征矛盾。
+\NWSolution{4.}{视距}前三项用中继点、卫星或高空平台扩展可视范围。地波沿地面传播，能绕过部分地形障碍，但没有延长直达波的可视距离。
+\NWSolution{5.}{话音量化}按电话 PCM 语境取 A 律或 $\mu$ 律压扩，在小幅值段用更细的量化级，属非线性编码。若泛指所有语音编码，线性 PCM 也存在。
+\NWSolution{6.}{调制比较}按教材常用的等输入信噪比、相干接收比较，反极性 2PSK 的信号距离大，2ASK 的开关键控抗噪声性能较差。2FSK 要容纳两个频移后的谱带，故带宽较大。比较时须保持能量和接收方式的定义一致。
+\NWSolution{7.}{量化噪声}未过载且量化足够细时，均匀量化噪声功率约 $\Delta^2/12$，由量化步长决定。压扩使小信号段的局部步长减小，故改善其量化信噪比。
+\NWTip{读表方法}{第 6、7 题均为一题多空。表中各项按空格顺序排列。}
+
 \newpage
-\Q{二、7　线路编码}{极性交替与破坏脉冲}
-令 CMI 的 0 编成 01，1 交替编成 11、00，首个 1 用 11。HDB$_3$ 首个非零脉冲取正。正负极性整体反转也是合法约定。
-\begin{center}
-\renewcommand{\arraystretch}{1.35}
+\setlength{\parskip}{3pt}
+\NWPart{二、填空题}{共 20 分}
+\begin{NWQuickList}
+1 & 正无穷\\
+2 & 引入可控的码间干扰并消除其影响，改善频谱形状，提高频带利用率\\
+3 & 载波相位模糊引起的倒相\\
+4 & 等概发送一对反极性波形\\
+5 & 频分复用、时分复用、码分复用\\
+6 & 载波同步、位同步、群（帧）同步、网同步；载波；位\\
+7 & CMI 和 HDB$_3$ 的逐位结果见表 1\\
+\end{NWQuickList}
+\NWSolution{1.}{自信息量}由 $I(p)=-\log_2p$ 得 $\lim_{p\to0^+}I(p)=+\infty$。
+\NWSolution{2.}{部分响应}发送端使相邻码元以已知方式叠加，接收端据此恢复原序列。例如相邻码元求和可配合预编码，避免逐位判决导致的差错传播。
+\NWSolution{3.}{相位模糊}相干载波相差 $\pi$ 会使绝对码反转，相邻码元的相位差却不变。
+\NWSolution{4.}{离散谱}等概反极性波形的平均值为 $[g(t)-g(t)]/2=0$，周期均值项消失。
+\NWSolution{5.}{复用方式}不同话路分别占据互不重叠的频带、时隙或可分离的码序列。
+\NWSolution{6.}{同步层次}相干检测需要载波相位基准，抽样判决依赖码元时钟。帧同步确定各路位置，网同步协调节点时钟。
+\NWSolution{7.}{线路编码}令 CMI 的 0 编成 01，1 交替编成 11、00，首个 1 用 11。HDB$_3$ 首个非零脉冲取正。正负极性整体反转也是合法约定。
+\begin{NWFigure}{表 1　CMI 与 HDB$_3$ 逐位编码}
+\renewcommand{\arraystretch}{1.32}
 \begin{tabular}{l*{11}{c}}\toprule
 位置&1&2&3&4&5&6&7&8&9&10&11\\
 原码&1&1&0&1&0&0&0&0&1&0&1\\
@@ -82,49 +58,68 @@ HDB$_3$&$+$&$-$&0&$+$&0&0&0&$V^+$&$-$&0&$+$\\\midrule
 CMI&00&01&01&01&01&01&01&01&01&11&00\\
 HDB$_3$&$-$&0&0&0&$V^-$&$B^+$&0&0&$V^+$&$-$&$+$\\\bottomrule
 \end{tabular}
-\end{center}
+\end{NWFigure}
 前两个四连零块之前分别有 3 个普通传号，故用 $000V$。紧接第三块前没有普通传号，故用 $B00V$。三个 $V$ 依次为正、负、正，且最长连零为 3。将三块还原为全零，可恢复 22 位原码。
-\Q{三、简答计算题}{传播、噪声与接收}
-\keypt{1．多径}反射、绕射和散射使同一信号沿不同路径到达。各径以不同增益、相位和时延叠加，可能增强或抵消。时延扩展接近符号周期时有明显码间干扰，宽带信号还可能出现频率选择性衰落。移动时各径多普勒频移不同，可出现随时间起伏的衰落。
-\keypt{2．码元与误码率}等概八进制每码元 $\log_2 8=3$ bit，故 $R_s=3600/3=1200\,\mathrm{Bd}$。半小时有 $1200\times1800=2\,160\,000$ 个码元。统计区间为一小时，
+
+\newpage
+\setlength{\parskip}{6pt}
+\NWPart{三、简答计算题}{每小题 7 分，共 35 分}
+\NWSolution{1.}{多径}反射、绕射和散射使同一信号沿不同路径到达。各径以不同增益、相位和时延叠加，可能增强或抵消。时延扩展接近符号周期时有明显码间干扰，宽带信号还可能出现频率选择性衰落。移动时各径多普勒频移不同，可出现随时间起伏的衰落。
+\NWSolution{2.}{码元与误码率}等概八进制每码元 $\log_2 8=3$ bit，故
+\[
+ R_s=\frac{3600}{3}=1200\,\mathrm{Bd},\qquad
+ N_{0.5\,\mathrm h}=1200\times1800=\boxed{2\,160\,000\ \text{个码元}}.
+\]
+统计区间为一小时，
 \[
  \widehat P_s=\frac{432}{1200\times3600}=\boxed{10^{-4}}.
 \]
-分子为错误码元数，不足以直接确定错误比特数。反算 $4\,320\,000\times10^{-4}=432$。
-\keypt{3．白噪声}取双边功率谱密度 $S_n(f)=N_0/2$，各频率功率密度相同，自相关为 $N_0\delta(\tau)/2$。输出谱为 $S_n(f)|H(f)|^2$。令 $\sincf x=\sin(\pi x)/(\pi x)$，单位增益低通 $|f|\le B$ 时
+分子为错误码元数，不足以直接确定错误比特数。\par\NWStep{验算}$4\,320\,000\times10^{-4}=432$。
+\NWSolution{3.}{白噪声}取双边功率谱密度 $S_n(f)=N_0/2$，各频率功率密度相同，自相关为 $N_0\delta(\tau)/2$。输出谱为 $S_n(f)|H(f)|^2$。令 $\sincf x=\sin(\pi x)/(\pi x)$，单位增益低通 $|f|\le B$ 时
 \[
  R_L(\tau)=N_0B\,\sincf(2B\tau).
 \]
-正频带中心 $f_c$、宽 $B$ 的实带通还有镜像负频带，故 $R_B(\tau)=N_0B\,\sincf(B\tau)\cos(2\pi f_c\tau)$。两者在零延时的功率均为 $N_0B$，只在通带内平坦。
+正频带中心 $f_c$、宽 $B$ 的实带通还有镜像负频带，故
+\[ R_B(\tau)=N_0B\,\sincf(B\tau)\cos(2\pi f_c\tau). \]
+两种情况下，令 $\tau=0$ 均得输出功率 $N_0B$，与对输出功率谱积分的结果一致。滤波后功率谱只在通带内平坦。
+\NWSolution{4.}{奈奎斯特准则}无码间干扰要求归一化脉冲在 $0$ 取 1，在其余整数倍 $T_s$ 处取 0。理想基带单边带宽 $B$ 可承载的最高码元速率为 $2B$，给定 $R_s$ 所需最小带宽 $R_s/2$。对应频带利用率 $2\,\mathrm{Bd/Hz}$，等概 $M$ 进制为 $2\log_2 M\,\mathrm{bit/(s\cdot Hz)}$。
+\NWSolution{5.}{匹配滤波器}使加性白噪声中指定时刻 $t_0$ 的输出信噪比最大。对 $\int S(f)H(f)\eu^{\iu2\pi ft_0}\ddt f$ 应用柯西不等式，等号对应 $H(f)=K S^*(f)\eu^{-\iu2\pi ft_0}$，即
+\[ \boxed{h(t)=K s^*(t_0-t)}. \]
+代回后输出信号峰值为 $K E_s$。
+\NWTip{易错点}{第 2 题给出一小时的错误码元数。误码率的分母须用同一小时的码元总数，不能直接使用第一问的半小时结果。}
 \newpage
-\keypt{4．奈奎斯特准则}无码间干扰要求归一化脉冲在 $0$ 取 1，在其余整数倍 $T_s$ 处取 0。理想基带单边带宽 $B$ 可承载的最高码元速率为 $2B$，给定 $R_s$ 所需最小带宽 $R_s/2$。对应频带利用率 $2\,\mathrm{Bd/Hz}$，等概 $M$ 进制为 $2\log_2 M\,\mathrm{bit/(s\cdot Hz)}$。
-\keypt{5．匹配滤波器}使加性白噪声中指定时刻 $t_0$ 的输出信噪比最大。对 $\int S(f)H(f)\eu^{\iu2\pi ft_0}\ddt f$ 应用柯西不等式，等号对应 $H(f)=K S^*(f)\eu^{-\iu2\pi ft_0}$，即 $h(t)=K s^*(t_0-t)$。代回后输出信号峰值为 $K E_s$。
-\Q{四、综合题}{话音 PCM 与 2DPSK}
-\keypt{（1）编码与量化}按常用 A 律 13 折线、8 位自然段码、正极性为 1、幅值上限 $12\,\mathrm V$ 计算，不作传输线偶数位翻转。最小单位 $\Delta=12/2048\,\mathrm V$，故 $8.25/\Delta=1408$。幅度落在 $[1024,2048)$ 段，段码 111，步长 $64\Delta$，段内序号 $(1408-1024)/64=6$。取左闭右开区间，
+\NWPart{四、综合题}{共 25 分}
+\NWStep{1. 话音 PCM 与 2DPSK}\par
+\NWSolution{（1）}{编码与量化}按常用 A 律 13 折线、8 位自然段码、正极性为 1、幅值上限 $12\,\mathrm V$ 计算，不作传输线偶数位翻转。最小单位 $\Delta=12/2048\,\mathrm V$，故 $8.25/\Delta=1408$。幅度落在 $[1024,2048)$ 段，段码 111，步长 $64\Delta$，段内序号 $(1408-1024)/64=6$。取左闭右开区间，
 \[
  \boxed{1\,111\,0110},\qquad \hat x=(1408+32)\Delta=8.4375\,\mathrm V,\qquad x-\hat x=-0.1875\,\mathrm V.
 \]
-\Hint{若编码端用区间下沿代表量化值，此样值恰在下沿，误差为零。若采用 8 位均匀中升量化，正半轴 128 级，步长 0.09375 V，段内序号改为 88，正号加七位幅值为 11011000，中点误差为 $-0.046875$ V。若把 12 V 当作整个双极跨度，则样值已过载。}
-\keypt{（2）速率}每帧 $24\times8+1=193$ 位，帧频 $8000\,\mathrm{Hz}$。二进制每码元一位，$R_s=193\times8000=\boxed{1.544\,\mathrm{MBd}}$。
-\keypt{（3）差分相位}只画给定话路的 8 位，前一码元相位为 0。信息位 1 使相位翻转，0 保持。$f_c=R_s$，每个码元内正好一个载波周期。
-\begin{center}
-\begin{tikzpicture}[x=1.63cm,y=.63cm,font=\small]
+\NWTip{其他约定}{若编码端用区间下沿代表量化值，此样值恰在下沿，误差为零。若采用 8 位均匀中升量化，正半轴 128 级，步长 0.09375 V，段内序号改为 88，正号加七位幅值为 11011000，中点误差为 $-0.046875$ V。若把 12 V 当作整个双极跨度，则样值已过载。}
+\NWSolution{（2）}{速率}每帧 $24\times8+1=193$ 位，帧频 $8000\,\mathrm{Hz}$。二进制每码元一位，故
+\[
+ R_s=193\times8000\,\mathrm{Bd}=\boxed{1.544\,\mathrm{MBd}}.
+\]
+\NWSolution{（3）}{差分相位}只画给定话路的 8 位，前一码元相位为 0。信息位 1 使相位翻转，0 保持。$f_c=R_s$，每个码元内正好一个载波周期。
+\begin{NWFigure}{图 1　差分调相波形与码元边界}
+\begin{tikzpicture}[x=1.60cm,y=.75cm,font=\small]
 \draw[axis](-.16,0)--(8.45,0) node[right]{$t/T_s$};
 \foreach \i in {0,...,8}{\draw[gray,dashed](\i,-1.05)--(\i,1.16);\node[below] at(\i,-1.07){\i};}
 \foreach \i/\bit/\ph/\pol in {0/1/\pi/-1,1/1/0/1,2/1/\pi/-1,3/1/0/1,4/0/0/1,5/1/\pi/-1,6/1/0/1,7/0/0/1}{
 \draw[sig,domain=0:1,samples=50] plot ({\i+\x},{\pol*cos(360*\x)});
-\node at(\i+.5,2.45){\bit};\node[key] at(\i+.5,1.6){$\ph$};}
-\node[left] at(0,2.45){信息};\node[left] at(0,1.6){相位};
+\node at(\i+.5,3.55){\bit};\node[key] at(\i+.5,2.65){$\ph$};}
+\node[left] at(0,3.55){信息};\node[left] at(0,2.65){相位};
+\draw[axis](0,-1.2)--(0,1.82)node[left]{$s/A$};
+\foreach \yy in {-1,1}{\draw (0,\yy)--(-.06,\yy)node[left]{$\yy$};}
 \end{tikzpicture}
-\end{center}
-\keypt{（4）带宽}矩形码元的首零点在 $f_c\pm R_s$，零点到零点带宽为 $\boxed{2R_s=3.088\,\mathrm{MHz}}$。
-\keypt{（5）相干收发链}线路同步后先判决绝对相位，再对相邻符号作模二加。
-\begin{center}
+\end{NWFigure}
+\NWSolution{（4）}{带宽}矩形码元的首零点在 $f_c\pm R_s$，零点到零点带宽为 $\boxed{2R_s=3.088\,\mathrm{MHz}}$。
+\NWSolution{（5）}{相干收发链}先相干解调并判决绝对相位，再对相邻符号作模二加。
+\begin{NWFigure}{图 2　24 路 PCM 复用与相干接收}
 \begin{tikzpicture}[font=\small,x=3.06cm,y=1cm]
 \foreach \n/\txt in {0/{24 路抽样\\PCM 编码},1/{时分复接\\加帧同步},2/{差分编码},3/{2PSK 调制},4/{信道}}{\node[box](a\n) at(\n,0){\txt};}
 \foreach \n/\txt in {4/{相干乘法\\载波恢复},3/{低通与抽样\\判决、位同步},2/{差分译码},1/{帧同步\\解复接},0/{PCM 译码\\重建低通}}{\node[box](b\n) at(\n,-1.32){\txt};}
 \foreach \a/\b in {0/1,1/2,2/3,3/4}{\draw[->](a\a)--(a\b);\draw[->](b\b)--(b\a);}
 \draw[->](a4)--(b4);
 \end{tikzpicture}
-\end{center}
+\end{NWFigure}
 \end{document}

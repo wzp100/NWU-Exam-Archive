@@ -1,45 +1,17 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}人工智能概述}
-\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 \newcommand{\blank}{\underline{\hspace{21mm}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单项选择题}{速查}
+\NWPart{一、单项选择题}{速查}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule 题号&1&2&3&4&5&6&7&8&9&10\\\midrule
 选项&A&D&D&A&A$^*$&B&B&C&B$^*$&B\\\bottomrule\end{tabular}
@@ -64,14 +36,14 @@
 
 \K{10．零可信度}\quad 按可信度因子模型，数值 0 代表没有支持或反对该命题的有效信息，故 B。完全否定才对应 $-1$。
 
-\Q{二、填空题}{各空与说明}
+\NWPart{二、填空题}{各空与说明}
 \K{1．知识表示}\quad 谓词逻辑、产生式规则、语义网络。三者分别用逻辑公式、条件与结论、节点与关系边表示知识。框架表示也可作为例子。
 
 \K{2．OPEN 表}\quad 栈、队列。深度优先取最近加入的待扩展节点，后进先出；宽度优先取最先加入的节点，先进先出。
 
 \K{3．遗传算法}\quad 一种常见五要素划分为染色体编码、初始种群、适应度函数、遗传操作、控制参数。另有教材按编码、适应度评价、选择、交叉、变异列五项，把初始种群和终止条件单列为运行设置。两种划分中的操作含义一致。
 
-\Q{三、简答题}{结构与训练流程}
+\NWPart{三、简答题}{结构与训练流程}
 \K{1．生成对抗网络}\quad 生成器 $G$ 使噪声样本 $z$ 变成候选样本，判别器 $D$ 对输入来自真实数据的可能性打分。
 \begin{center}
 \begin{tikzpicture}[>=Stealth,b/.style={draw=ink,rounded corners=2pt,align=center,minimum height=7mm,font=\small}]
@@ -126,7 +98,7 @@ $\mathbb E_x\log D(x)+\mathbb E_z\log(1-D(G(z)))$。
 \end{tikzpicture}
 \end{center}
 
-\Q{四、应用题}{归结、模糊关系、卷积运算}
+\NWPart{四、应用题}{归结、模糊关系、卷积运算}
 \K{1．归结求值}\quad 令 $T(t,x)$ 表示“$t$ 是 $x$ 的老师”，$C(x,y)$ 表示“$x,y$ 同班”。以 $W,L,Z$ 依次简记 Wang、Li、Zhang。三个已知条件写成子句
 \[
  T(W,L),\quad C(L,Z),\quad

@@ -1,16 +1,18 @@
 % !TeX program = xelatex
-\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
 \usepackage{tikz}
 \definecolor{guide}{HTML}{006960}
 
 \usepackage{amsmath, amssymb, amsthm}
-\usepackage{geometry}
+
 \usepackage{enumitem}
-\geometry{left=2.15cm, right=2.15cm, top=1.8cm, bottom=2.15cm}
+
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlist{itemsep=3pt,topsep=3pt,parsep=0pt}
 
 
@@ -18,7 +20,7 @@
 
 
 
-\section*{一、单项选择题（每题 4 分，共 20 分）}
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
 
 \begin{enumerate}
     \item \textbf{答案：B}
@@ -68,7 +70,7 @@
 \end{enumerate}
 
 \newpage
-\section*{二、填空题（每空 4 分，共 20 分）}
+\NWPart{二、填空题}{每空 4 分，共 20 分}
 
 6. \textbf{答案：} $\frac{1}{2}$
 
@@ -107,7 +109,7 @@
     y'=\frac{1}{2\ln 2}\cdot\frac{3\cos 3x}{\sin 3x}+e^{x^2\ln 3}\cdot 2x\ln 3.
     \]
 
-\section*{三、计算题（每题 10 分，共 30 分）}
+\NWPart{三、计算题}{每题 10 分，共 30 分}
 
 11. \textbf{解：}
 \begin{enumerate}
@@ -167,7 +169,7 @@ V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{
 \]
 
 \newpage
-\section*{四、证明题（每题 10 分，共 30 分）}
+\NWPart{四、证明题}{每题 10 分，共 30 分}
 
 14. \textbf{证明：}
 要证 $\frac{x-y}{x} < \ln \frac{x}{y} < \frac{x-y}{y}$，即证 $\frac{x-y}{x} < \ln x - \ln y < \frac{x-y}{y}$。

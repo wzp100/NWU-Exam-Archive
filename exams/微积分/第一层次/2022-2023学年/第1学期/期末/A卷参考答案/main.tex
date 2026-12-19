@@ -1,12 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../../common/exam-layout.tex}
-\examheader{2022--2023 学年第 1 学期期末}{微积分（第一层次）\quad A 卷参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
 \brief{以无批注的两面试题为底本，另对照四张手写解答照片。以下推导与图形重新完成。}
-\parttitle{一、单项选择题}{答案速查}
+\NWPart{一、单项选择题}{答案速查}
 \answers{1&2&3&4&5}{C&A&C&A&B}
 \q{1．C\quad 不可能的收敛组合}{数列差、交错数列}
 若其中一列收敛，另一列与它的差趋零，故也收敛到同一极限 $l$，这就排除了 C。由乘积趋于 $1$ 得 $l^2=1$。两列同取 $1$ 即满足 A 和 D，两列同取 $(-1)^n$ 则符合 B。
@@ -33,7 +34,7 @@
 \]
 \tip{符号辨析}{原卷第 5 题 B 写作 $\ln(1+x)^2$，按真数平方理解得 $2\ln(1+x)$。C 写作 $\ln^2(1+x)$，表示对数值的平方。}
 \newpage
-\parttitle{二、填空题}{答案速查}
+\NWPart{二、填空题}{答案速查}
 \answers{6&7&8&9&10}{$\arcsin(\ln x)+C$&$y=\pm\sqrt3\,x$&$\sin(x^2)$&$16/125$&$\pi/4+(\ln2)/2$}
 \q{6．复合根式的原函数}{换元、实数定义域}
 取 $u=\ln x$，有 $\dd u=\dd x/x$。在 $\ee^{-1}<x<\ee$ 时，
@@ -72,7 +73,7 @@ $\arctan x$ 有界，积分收敛。先在 $[1,B]$ 分部积分再取极限，
 \]
 上端的对数之差为 $-\frac12\ln(1+x^{-2})\to0$，不可将两项拆成各自发散的积分。
 \newpage
-\parttitle{三、计算题}{第 11 至 13 题}
+\NWPart{三、计算题}{第 11 至 13 题}
 \q{11．两个极限}{指数型极限、有理化}
 \stp{（1）}令 $h=1/x\to0^+$。由于 $\sin h+\cos h=1+h+O(h^2)>0$，对原式取对数，
 \[
@@ -107,7 +108,7 @@ $\arctan x$ 有界，积分收敛。先在 $[1,B]$ 分部积分再取极限，
 \]
 
 \newpage
-\parttitle{四、解答和证明题}{第 14 至 15 题}
+\NWPart{四、解答和证明题}{第 14 至 15 题}
 \q{14．构造内点的极大值}{闭区间最值、费马定理}
 令 $g(x)=f(x)-x$。由于 $f$ 连续，$g$ 在 $[0,1]$ 上有最大值。三个已知的函数值给出
 \[
@@ -143,7 +144,7 @@ $\arctan x$ 有界，积分收敛。先在 $[1,B]$ 分部积分再取极限，
 \end{tikzpicture}
 \end{figcenter}
 \newpage
-\parttitle{四、解答和证明题（续）}{第 16 至 17 题}
+\NWPart{四、解答和证明题（续）}{第 16 至 17 题}
 \q{16．比较两个加权积分}{对称换元、正权重}
 设 $b=\pi/2$，$w(x)=1/(1+x^2)$。右边减去左边，将积分在 $b/2$ 处分开，在后半段令 $x=b-t$，利用 $\cos(b-t)-\sin(b-t)=-(\cos t-\sin t)$，得
 \[

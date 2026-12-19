@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据结构进阶}
-\fancyhead[R]{\footnotesize 2015–2016学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
@@ -47,12 +20,12 @@
 \newcommand{\widegap}{\underline{\hspace{52mm}}}
 \newcommand{\ttt}[1]{\texttt{\detokenize{#1}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、简答题}{每题 5 分}
+\NWPart{一、简答题}{每题 5 分}
 \K{1．空指针}\quad $n$ 个结点有 $2n$ 个孩子指针域。非空二叉树除根外每个结点恰有一条入边，共用掉 $n-1$ 个域，故剩 $2n-(n-1)=$\Ans{$n+1$} 个空链域。单结点时两个都为空。
 
 \K{2．访问标记}\quad 初始均为假，首次发现顶点时置真。递归前或入队前检查，防止因回路反复遍历，也能据未标记顶点找到其他连通分量。
@@ -61,7 +34,7 @@
 
 \K{4．选小的十项}\quad 可维护容量 10 的大根堆，初始装前 10 项，余项中凡小于根者替换堆顶并向下调整。处理任意前缀后，堆始终保存该前缀最小的 10 项，根是当前取舍门槛。时间 $O(n\log 10)$，空间 $O(10)$，不需要全排序。若允许原地修改，也可线性建小根堆再取 10 次堆顶。只给题面无法判定具体实现的绝对耗时。
 
-\Q{二、单项选择题}{每题 1 分，星号见说明}
+\NWPart{二、单项选择题}{每题 1 分，星号见说明}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\
@@ -89,7 +62,7 @@
 \K{10．连通条件}\quad 若问六个顶点的连通图最少有几条边，生成树有 5 条。若按字面要求“无论怎样连边都保证连通”，则五点完全图加一孤点仍可有 10 条边，须至少 11 条，选项中无对应项。
 
 \newpage
-\Q{三、填空题}{每空 2 分}
+\NWPart{三、填空题}{每空 2 分}
 \K{1．翻倍循环}\quad \Ans{$\Theta(\log n)$}。第 $t$ 次后 $i=2^t$，$n\ge1$ 时首次大于 $n$ 需 $\lfloor\log_2 n\rfloor+1$ 次，按数学整数处理。
 
 \K{2．线索标志}\quad \Ans{\ttt{p->LTag==1 && p->RTag==1}}。约定 1 表示线索，0 表示孩子。$p$ 非空，左右都没有真实孩子才是叶结点。
@@ -106,7 +79,7 @@
 
 \K{8．建堆}\quad \Ans{$\lfloor n/2\rfloor$}。下标从 1 开始，有左孩子当且仅当 $2i\le n$，因此从最后一个非叶结点向前逐个下筛。
 
-\Q{四、构造题}{1．孩子兄弟表示与遍历　8 分}
+\NWPart{四、构造题}{1．孩子兄弟表示与遍历　8 分}
 按边给出的顺序从左到右，左指针指向第一个孩子，右指针指向下一个兄弟。下表的横线表示空指针，右图为相应二叉树。
 \begin{center}
 \begin{minipage}{.40\linewidth}\centering
@@ -137,7 +110,7 @@ A&B&--\\B&E&C\\C&F&D\\D&--&--\\E&--&--\\F&--&G\\G&--&--\\\bottomrule
 原树先序为 \Ans{A B E C F G D}，后序为 \Ans{E B F G C D A}。核对时分别等于右图二叉树的先序和中序。若“该树”指转换后的二叉树，其后序则为 E G F D C B A。
 
 \newpage
-\Q{四、构造题（续）}{}
+\NWPart{四、构造题（续）}{}
 \K{2．线性探查　8 分}\quad 初址依次为 $1,1,5,0,1$。冲突后每次向后试一格，末端回绕。探查路径依次为 $1$、$1\to2$、$5$、$0$、$1\to2\to3$。
 \begin{center}
 \begin{tabular}{|*{7}{c|}}\hline
@@ -192,7 +165,7 @@ A&B&--\\B&E&C\\C&F&D\\D&--&--\\E&--&--\\F&--&G\\G&--&--\\\bottomrule
 \end{minipage}
 \end{center}
 \newpage
-\Q{五、算法设计题}{每小题 10 分，C++17}
+\NWPart{五、算法设计题}{每小题 10 分，C++17}
 \K{1．递增单链表}\quad 传入第一个数据结点。如果外层有哨兵头结点，应传入头结点的后继。以严格递增为准，逐对比较相邻项，发现逆序或相等立即返回假。
 \begin{Code}
 struct Link { int data; const Link *next; };

@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微机原理实验}
-\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{listings}
 \lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
@@ -47,15 +20,13 @@
 \newcommand{\optx}[4]{\par\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}ll@{}}A．#1&B．#2\\C．#3&D．#4\end{tabular*}\par}
 \newcommand{\mx}[1]{\texttt{#1}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\quad 原科目栏“微机原理实验试题”\qquad 总分\ \gapline
+\hfill 总分\ \gapline\par
 
-\Q{题一}{30 分}
+\NWPart{题一}{30 分}
 汇编语言程序 ABC.ASM 的数据段定义如下。
 \begin{lstlisting}
 data segment
@@ -88,10 +59,10 @@ C:\masm>DEBUG ABC.EXE
 此程序在 DEBUG 中的开始地址为\gapline[3cm]，结束地址为\gapline[3cm]。
 
 代码段的段地址是\gapline[3cm]，程序数据段的段地址是\gapline[3cm]。
-\Space{18mm}
+\NWSpace{18mm}
 
 \newpage
-\Q{题一（续）}{}
+\NWPart{题一（续）}{}
 问在（2）位置键入 DEBUG 命令\gapline[4cm]，屏幕显示下列内容。
 \begingroup
 \lstset{basicstyle=\footnotesize\ttfamily}
@@ -128,10 +99,10 @@ DS=5B01   ES=5AF1   SS=5B01   CS=5B02   IP=001E   NV UP EI PL ZR NA PE NC
 问此程序的执行结果是\gapline[7cm]；
 
 程序的功能是\gapline[10.5cm]。
-\Space{19mm}
+\NWSpace{19mm}
 
 \newpage
-\Q{题二}{30 分}
+\NWPart{题二}{30 分}
 下面是用冒泡排序法将键盘输入的字符按 ASCII 码大小排序的程序，试完成下列程序。
 \begin{lstlisting}[basicstyle=\footnotesize\ttfamily]
 Crlf    macro
@@ -181,7 +152,7 @@ code    ends
 \end{lstlisting}
 
 \newpage
-\Q{题三}{40 分}
+\NWPart{题三}{40 分}
 用 8255 并行口 A 控制 LED 发光二极管的亮灭，使 8 个 LED 循环依次点亮。
 
 8255 的端口地址是
@@ -191,5 +162,5 @@ code    ends
 73H&70H&71H&72H\\\bottomrule
 \end{tabular}
 \end{center}
-\Space{155mm}
+\NWSpace{155mm}
 \end{document}

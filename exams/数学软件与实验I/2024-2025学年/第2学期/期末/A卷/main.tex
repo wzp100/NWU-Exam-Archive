@@ -1,50 +1,23 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数学软件与实验 I（2024 级）}
-\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
-\newcommand{\blank}{\underline{\hspace{18mm}}}
+\newcommand{\blank}{\NWBlank[17.5mm]}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Hint{2024 级　开卷　印数 200 份。所有答案均写在答题纸上。四大题共 100 分。}
-\Q{一、填空题}{每题 2 分，共 20 分}
+\NWInstruction{2024 级。所有答案均写在答题纸上。}
+\NWPart{一、填空题}{每题 2 分，共 20 分}
 \begin{enumerate}
 \item MATLAB 中用于生成全 1 矩阵的函数是\blank，生成单位矩阵的函数是\blank。
 \item MATLAB 用于存储各种变量和结果的内存空间称为\blank。
 \item 在 MATLAB 中，M 文件有两种类型\blank、\blank。
-\item 用于终止当前循环并跳出循环体的命令是\blank，仅跳过当前循环迭代的命令是\blank。
+\item 用于终止当前循环并跳出循环体的命令是\blank，\\仅跳过当前循环迭代的命令是\blank。
 \item MATLAB 默认的输出格式是\blank。
 \item 在 MATLAB 中，可以用\blank 函数产生行向量。
 \item 将矩阵 A 重新转成 $m\times n$ 的二维矩阵的命令为\underline{\hspace{32mm}}。
@@ -52,27 +25,27 @@
 \item 若 A 是一个 $3\times4$ 矩阵，则 \texttt{size(A)} 的结果是\blank，\texttt{length(A)} 的结果是\blank。
 \item 在 MATLAB 中，表示矩阵转置的运算符是\blank，共轭转置的运算符是\blank。
 \end{enumerate}
-\Q{二、写出下列操作的 MATLAB 命令，不用写输出结果}{每题 6 分，共 30 分}
+\NWPart{二、写出下列操作的 MATLAB 命令，不用写输出结果}{每题 6 分，共 30 分}
 \begin{enumerate}
-\item 计算表达式 $(5+\cos47^\circ)/(1+|x-y|)$ 的值，并将结果赋值给 $z$，然后显示计算结果。其中 $x=\sqrt{7-2\mathrm i}$，$y=e^{\pi/2}$。\Space{8mm}
-\item 矩阵 $A=\begin{bmatrix}22&54\\36&78\end{bmatrix}$，将矩阵 $A$ 的每一列元素堆叠起来，形成一个列向量，并写出运行结果。\Space{5mm}
-\item 将 $[101,125]$ 范围内的 25 个整数填入一个 5 行 5 列的表格中，使其每行每列及对角线的和均为 565。\Space{6mm}
-\item 将矩阵 $A$ 按逆时针方向旋转 $90^\circ$，其中 \texttt{A=[57, 19, 38; -2, 31, 8; 0, 84, 5]}。\Space{6mm}
+\item 计算表达式 $(5+\cos47^\circ)/(1+|x-y|)$ 的值，并将结果赋值给 $z$，然后显示计算结果。其中 $x=\sqrt{7-2\mathrm i}$，$y=e^{\pi/2}$。\NWSpace{8mm}
+\item 矩阵 $A=\begin{bmatrix}22&54\\36&78\end{bmatrix}$，将矩阵 $A$ 的每一列元素堆叠起来，形成一个列向量，并写出运行结果。\NWSpace{5mm}
+\item 将 $[101,125]$ 范围内的 25 个整数填入一个 5 行 5 列的表格中，使其每行每列及对角线的和均为 565。\NWSpace{6mm}
+\item 将矩阵 $A$ 按逆时针方向旋转 $90^\circ$，其中 \texttt{A=[57, 19, 38; -2, 31, 8; 0, 84, 5]}。\NWSpace{6mm}
 \item 用求逆矩阵的方法解线性方程组
 $\begin{cases}x+2y+3z=5,\\ x+4y+9z=-2,\\x+8y+27z=6.\end{cases}$
 \end{enumerate}
-\Warn{本题组总要求说不用写输出结果，第 2 题另要求写出结果，均按原文保留。}
+\NWNote{本题组总要求说不用写输出结果，第 2 题另要求写出结果，均按原文保留。}
 \newpage
-\Q{三、写出下列命令的输出结果}{每题 6 分，共 30 分}
+\NWPart{三、写出下列命令的输出结果}{每题 6 分，共 30 分}
 \begin{enumerate}
 \item 给定
 \begin{Code}
 A=[1 5 7 9; 3 2 4 6; 0 7 8 10; 1 3 5 8];
 B=[2 3 9 1; 4 -2 -6 -5; 5 1 2 6; 2 4 7 9];
 \end{Code}
-（1）\texttt{A1=A.*B}\qquad （2）\texttt{A2=A*B}\Space{13mm}
+（1）\texttt{A1=A.*B}\qquad （2）\texttt{A2=A*B}\NWSpace{13mm}
 \item \texttt{A=[2, 2, 3; 4, 5, -6; 7, 8, 9];}　写出以下命令的输出结果。\par
-（1）\texttt{A1=det(A)}\qquad （2）\texttt{A2=trace(A)}\qquad （3）\texttt{A3=sort(A)}\Space{10mm}
+（1）\texttt{A1=det(A)}\qquad （2）\texttt{A2=trace(A)}\qquad （3）\texttt{A3=sort(A)}\NWSpace{10mm}
 \item 写出其运行结果。
 \begin{Code}
 s=0;    a=[12,13;15,16;18,19];
@@ -82,15 +55,15 @@ end
 disp(s);
 \end{Code}
 \item \texttt{clear all;} \qquad $A=\begin{bmatrix}1&3&5\\4&5&6\\7&8&9\end{bmatrix}$。\par
-（1）\texttt{A1=[A;[10,11,12]]}　（2）\texttt{A2=A1(1:3,[2,3])}　（3）\texttt{A3=A1(2,[1,2])}\Space{9mm}
+（1）\texttt{A1=[A;[10,11,12]]}　（2）\texttt{A2=A1(1:3,[2,3])}　（3）\texttt{A3=A1(2,[1,2])}\NWSpace{9mm}
 \item 给定
 \begin{Code}
 a=[1+2i, 2+3i; 5+3i, 4-2i];
 b=[3+2i, 2+6i; 7+4i, 8-4i]
 \end{Code}
-（1）\texttt{A=real(a)}\qquad （2）\texttt{B=max(b)}\qquad （3）\texttt{C=min(a,b)}\Space{8mm}
+（1）\texttt{A=real(a)}\qquad （2）\texttt{B=max(b)}\qquad （3）\texttt{C=min(a,b)}\NWSpace{8mm}
 \end{enumerate}
-\Q{四、简答题}{每题 5 分，共 20 分}
+\NWPart{四、简答题}{每题 5 分，共 20 分}
 \begin{enumerate}
 \item 简述 MATLAB 中 \texttt{if} 语句的三种格式及其适用场景。
 \item 请简述脚本文件和函数文件的主要区别。

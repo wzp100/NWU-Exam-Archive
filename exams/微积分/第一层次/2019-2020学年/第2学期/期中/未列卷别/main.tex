@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,17 +16,17 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{1}{曲面与平面}
+\NWPart{1. 曲面与平面}{}
 设曲面 $\Sigma:\dfrac{x^2}2+y^2+\dfrac{z^2}4=1$，平面 $\Pi:2x+2y+z+5=0$。
 \par （1）求曲面 $\Sigma$ 平行于平面 $\Pi$ 的切平面方程；
 \par （2）求曲面 $\Sigma$ 与平面 $\Pi$ 之间的最长与最短距离。
-\Space{31mm}
-\Q{2}{可微性}
+\NWSpace{26mm}
+\NWPart{2. 可微性}{}
 讨论函数
 \[
  f(x,y)=\begin{cases}
@@ -64,25 +36,25 @@
 \]
 在 $(0,0)$ 点处的可微性。
 
-\Space{29mm}
-\Q{3}{微分与偏导}
+\NWSpace{24mm}
+\NWPart{3. 微分与偏导}{}
 设 $u=f\left(\dfrac xy,\dfrac yz\right)$，其中 $f$ 有连续的二阶偏导数，计算 $\MD u$ 以及 $\dfrac{\partial^2u}{\partial z\partial y}$。
-\Space{31mm}
-\Q{4}{极值}
+\NWSpace{26mm}
+\NWPart{4. 极值}{}
 求函数 $f(x,y)=(1+\ME^y)\cos x-y\ME^y$ 的极值点与极值。
 \newpage
-\Q{5. 计算下列二重积分}{}
-\MI{（1）} $\displaystyle\iint_D(x+2y)\MD x\MD y$，其中 $D$ 是由摆线的一拱 $\begin{cases}x=t-\sin t,\\y=1-\cos t\end{cases}\ (0\le t\le2\pi)$ 与直线 $y=0$ 围成的平面闭区域；
-\Space{26mm}
-\MI{（2）} $\displaystyle\iint_{x^2+y^2\le1}(x+y+1)^2\MD x\MD y$。
-\Space{24mm}
-\Q{6. 计算下列三重积分}{}
-\MI{（1）} $\displaystyle\iiint_V xy^2z^3\MD x\MD y\MD z$，其中 $V$ 是由平面 $x=1,\ y=x,\ z=0$ 与曲面 $z=xy$ 围成的空间闭区域；
-\Space{25mm}
-\MI{（2）} $\displaystyle\iiint_V(x^2+y^2+x^{2019}y^{2020})\MD x\MD y\MD z$，其中 $V$ 是由球面 $x^2+y^2+z^2=2$ 与旋转抛物面 $z=x^2+y^2$ 围成的空间闭区域。
-\Space{25mm}
-\Q{7. 求下列微分方程的解}{}
-\MI{（1）} $y-xy'=2y(1+x^2)$；
-\Space{25mm}
-\MI{（2）} 设二阶常系数线性微分方程 $y''+\alpha y'+\beta y=\gamma\ME^x$ 的一个特解为 $y=\ME^{2x}+(x+1)\ME^x$，确定常数 $\alpha,\beta,\gamma$，并求该方程的通解。
+\NWPart{5. 计算下列二重积分}{}
+\NWItem[3em]{（1）} $\displaystyle\iint_D(x+2y)\MD x\MD y$，其中 $D$ 是由摆线的一拱 $\begin{cases}x=t-\sin t,\\y=1-\cos t\end{cases}\ (0\le t\le2\pi)$ 与直线 $y=0$ 围成的平面闭区域；
+\NWSpace{26mm}
+\NWItem[3em]{（2）} $\displaystyle\iint_{x^2+y^2\le1}(x+y+1)^2\MD x\MD y$。
+\NWSpace{24mm}
+\NWPart{6. 计算下列三重积分}{}
+\NWItem[3em]{（1）} $\displaystyle\iiint_V xy^2z^3\MD x\MD y\MD z$，其中 $V$ 是由平面 $x=1,\ y=x,\ z=0$ 与曲面 $z=xy$ 围成的空间闭区域；
+\NWSpace{25mm}
+\NWItem[3em]{（2）} $\displaystyle\iiint_V(x^2+y^2+x^{2019}y^{2020})\MD x\MD y\MD z$，其中 $V$ 是由球面 $x^2+y^2+z^2=2$ 与旋转抛物面 $z=x^2+y^2$ 围成的空间闭区域。
+\NWSpace{25mm}
+\NWPart{7. 求下列微分方程的解}{}
+\NWItem[3em]{（1）} $y-xy'=2y(1+x^2)$；
+\NWSpace{25mm}
+\NWItem[3em]{（2）} 设二阶常系数线性微分方程 $y''+\alpha y'+\beta y=\gamma\ME^x$ 的一个特解为 $y=\ME^{2x}+(x+1)\ME^x$，确定常数 $\alpha,\beta,\gamma$，并求该方程的通解。
 \end{document}

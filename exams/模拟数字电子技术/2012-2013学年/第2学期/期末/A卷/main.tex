@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}模拟数字电子技术}
-\fancyhead[R]{\footnotesize 2012–2013学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -178,14 +151,13 @@
  \fi
 \end{tikzpicture}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数 230　满分 100 分\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、选择题}{每小题 2 分，共 30 分}
+\NWPart{一、选择题}{每小题 2 分，共 30 分}
 \begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=4pt]
 \item 温度升高时，二极管的反向饱和电流将（\quad）。
 \opt{增大}{减小}{不变}{不能确定}
@@ -229,7 +201,7 @@
 \end{tikzpicture}
 \end{center}
 \newpage
-\Q{一、选择题（续）}{每小题 2 分}
+\NWPart{一、选择题（续）}{每小题 2 分}
 \begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=4pt,start=11]
 \item 8 线--3 线优先编码器的输入为 $I_0$ 至 $I_7$，当优先级别最高的 $I_7$ 有效时，其输出 $\bar Y_2\cdot\bar Y_1\cdot\bar Y_0$ 的值是（\quad）。
 \opt{000}{010}{111}{101}
@@ -246,10 +218,10 @@ C．A 和 B 都不对
 \opt{$n$}{$2n$}{$n^2$}{$2^n$}
 \end{enumerate}
 
-\Q{二、填空题}{每空 1 分，共 20 分}
+\NWPart{二、填空题}{每空 1 分，共 20 分}
 \begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=3pt]
 \item PN 结正偏导通，反偏截止，称为 PN 结的\gap 性能。PN 结加正向电压时，空间电荷区将\gap。PN 结反向偏置时，PN 结的内电场将\gap。
-\item 为了使三极管能有效地起放大作用，要求三极管的发射区掺杂浓度\gap，基区宽度\gap，集电结结面积比发射结结面积大。
+\item 为了使三极管能有效地起放大作用，要求三极管的发射区掺杂浓度\gap[21mm]，基区宽度\gap[21mm]，集电结结面积比发射结结面积大。
 \item 放大器级间耦合方式有三种，\gap 耦合、\gap 耦合、\gap 耦合，在集成电路中通常采用的耦合是\gap。
 \item 差分放大电路的差模信号是两个输入端信号的\gap，共模信号是两个输入端信号的\gap[18mm]。
 \item 简单电压比较器与滞回电压比较器相比，前者的抗干扰能力比后者的抗干扰能力\gap。
@@ -282,7 +254,7 @@ C．A 和 B 都不对
 \end{enumerate}
 \newpage
 \normalsize
-\Q{三、计算题}{第 1 题 12 分，第 2 题 8 分，共 20 分}
+\NWPart{三、计算题}{第 1 题 12 分，第 2 题 8 分，共 20 分}
 1、电路如图 2 所示。晶体管的 $\beta=100$，$r_{bb'}=100\,\Omega$。
 \begin{enumerate}[leftmargin=2.35em,label=（\arabic*）]
 \item 求电路的 $Q$ 点。
@@ -291,7 +263,7 @@ C．A 和 B 都不对
 \end{enumerate}
 \begin{center}图 2\end{center}
 \biasedBJT
-\Space{28mm}
+\NWSpace{28mm}
 2、已知图 3（a）所示电路中的集成运放均为理想运放，求此电路输出电压与输入电压的运算关系式。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.17cm,y=1.20cm]
@@ -311,9 +283,9 @@ C．A 和 B 都不对
  \Gr{2.54}{.38}\Gr{7.50}{.03}
 \end{tikzpicture}\FF{3（a）}
 \end{center}
-\Space{21mm}
+\NWSpace{21mm}
 \newpage
-\Q{四、分析题}{共 14 分，每题 7 分}
+\NWPart{四、分析题}{共 14 分，每题 7 分}
 1、写出如图 4 所示电路的真值表及最简逻辑表达式，并说明电路功能。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.2cm,y=.97cm]
@@ -332,22 +304,22 @@ C．A 和 B 都不对
  (8.84,2.11)--(9.60,2.11)node[right]{$Y$};
 \end{tikzpicture}\FF{4}
 \end{center}
-\Space{27mm}
+\NWSpace{27mm}
 2、TTL 触发器电路如图 5 所示，分析电路功能。并在 CP 信号的计数周期内，画出各输出端的波形。
 \dualJK
 \begin{center}图 5\end{center}
 \waveJK{0}
 
 \newpage
-\Q{五、设计题}{共 16 分，第 1 题 6 分，第 2 题 10 分}
+\NWPart{五、设计题}{共 16 分，第 1 题 6 分，第 2 题 10 分}
 1、用如图 6 所示的 8 选 1 数据选择器 CT74LS151 实现下列函数。
 \[
  Y(A,B,C,D)=\sum m(1,5,6,7,9,11,12,13,14).
 \]
 \ctMux{0}
 \begin{center}图 6\end{center}
-\Space{24mm}
+\NWSpace{24mm}
 2、用 74LS161（功能表见表 1）来构成一个十进制计数器。要求按自然态序进行计数，请分别用清零端和置数端来完成这个设计，写出设计过程，画出逻辑电路。
 \ctTable
-\Space{60mm}
+\NWSpace{60mm}
 \end{document}

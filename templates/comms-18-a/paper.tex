@@ -1,0 +1,74 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\NWPart{一、选择题}{每题 2 分，共 20 分}
+\begin{enumerate}[itemsep=16pt,parsep=3pt]
+\item 二进制数字通信系统的最佳接收，最常用的度量准则是\NWPick。
+\NWTwo{最小均方误差}{最高频带利用率}{最小误码率}{最大输入信噪比}
+\item 国际标准规定的 PCM 语音话路速率为\NWPick。
+\NWFour{8 Kbit/s}{64 Kbit/s}{1544 Kbit/s}{2048 Kbit/s}
+\item 下列不属于变参信道传输媒质特点的是\NWPick。
+\NWTwo{对信号的衰耗随时间的变化而变化}{传输时延随时间也发生变化}{等效于一个非时变的线性网络}{具有多径传播}
+\item 以下方法中，\NWPick 是不能作为增大视距传播距离的方法。
+\NWFour{中继通信}{卫星通信}{平流层通信}{地波通信}
+\item 语音信号的编码属于\NWPick。
+\NWFour{非线性编码}{线性编码}{差错控制编码}{CMI 码}
+\item 对于各种二进制数字调制系统，在相同输入信噪比条件下，\NWPick 系统的抗噪声性能最好，\NWPick 系统噪声性能最差，\NWPick 系统的频带利用率最低。
+\NWFour{2DPSK}{2PSK}{2FSK}{2ASK}
+\item 均匀量化器的量化噪声功率与信号大小\NWPick 关，\\非均匀量化可以改善\NWPick 信号的量化信噪比。
+\NWFour{无}{有}{大}{小}
+\end{enumerate}
+\NWNote{本部分原卷列 7 个题号，共 10 个选择空。}
+\newpage
+\NWPart{二、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}[itemsep=9pt]
+\item 消息中的信息量与消息发生的概率有关，不可能发生事件的信息量为\NWBlank。
+\item 部分响应系统的原理和目的是\NWBlank[9cm]。
+\item 2DPSK 调制解调系统是为了解决 2PSK 系统的\NWBlank[3cm]现象而提出来的。
+\item 双极性基带信号，当满足\NWBlank[4cm]条件时，其功率谱无离散谱分量。
+\item 按信号复用方式分类，通信系统可分为\NWBlank[7.5cm]。
+\item 同步是数字通信的一个重要环节。通信系统中的同步有\NWBlank[5cm]，\\[3pt]其中\NWBlank 同步可以解决相干解调问题，利用\NWBlank 同步可以确定各个码元的抽样判决时刻。
+\item 已知信息代码为 $1101000010110000000011$，\\[4pt]
+CMI 码\NWBlank[10cm]和\\[4pt]
+HDB$_3$ 码\NWBlank[10cm]。
+\end{enumerate}
+\medskip
+\NWPart{三、简答计算题}{每小题 7 分，共 35 分}
+\begin{enumerate}
+\item 多径传播是一种什么现象？它对信号可能会造成哪些影响？
+\NWSpace{23mm}
+\item 已知某八进制数字传输系统的信息速率为 3600 b/s，接收端在 1 小时内共收到 432 个错误码元。试计算：（1）半小时内传送的码元总数；（2）该系统的误码率。
+\NWSpace{30mm}
+\item 什么是白噪声？其频谱和自相关函数有什么特点？白噪声通过理想低通或者理想带通滤波器后的情况如何？
+\NWSpace{23mm}
+\end{enumerate}
+\newpage
+\NWContinue{三、简答计算题}
+\begin{enumerate}[start=4]
+\item 何谓奈奎斯特速率和奈奎斯特带宽？此时系统的频带利用率有多大？
+\NWSpace{21mm}
+\item 什么是匹配滤波器？其传输函数和信号频谱有何关系？
+\NWSpace{23mm}
+\end{enumerate}
+\NWPart{四、综合题}{共 25 分}
+\NWItem{1.}采用 24 路复用方式传输信号，每路话音信号动态范围为 12 V，抽样速率为 8 KHz，进行二进制 PCM 编码，每帧加 1 bit 作为帧同步信号。系统采用 2DPSK 方式传输。
+\NWNote{综合题未说明量化律、编码位数及动态范围的定义。}
+\begin{enumerate}[label=（\arabic*）,leftmargin=3.3em]
+\item 给出采样值为 $+8.25\,\mathrm V$ 时编码器的输出码组和量化误差。
+\NWSpace{16mm}
+\item 计算系统的码元传输速率。
+\NWSpace{10mm}
+\item 设码元传输速率与载频相等，初相位为 0，画出 2DPSK 的波形。
+\NWSpace{22mm}
+\item 计算 2DPSK 信号的第一个零点带宽。
+\NWSpace{10mm}
+\item 若采用相干解调，试画出整个系统的组成框图。
+\end{enumerate}
+\NWSpace{25mm}
+\end{document}

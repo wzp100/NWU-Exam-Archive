@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2017–2018学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,43 +16,42 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \setlength{\medskipamount}{4pt}
-\Q{一、二}{客观题速查}
+\NWPart{一、二}{客观题速查}
 \MTable{ccccc}{1&2&3&4&5}{D&A&B&D&C\\\midrule6&7&8&9&10\\\midrule $\pi$&$2$&$1/4$&$1/3$（见条件）&$2$}
-\Q{一、单项选择题}{}
-\MAns{1}{连续函数与极限} 设极限为 $L$。若 $L+\sin L=0$，则 $|L|\le1$，而 $[-1,1]$ 上非零的 $L$ 与 $\sin L$ 同号，因此只能 $L=0$。A 可取常数列 $\pi$，B、C 均可取常数列 $-1$ 作反例。
-\MAns{2}{拼接点连续} 当 $x\to0^+$，$1-\cos\sqrt x\sim x/2$。右极限 $1/(2a)$ 与函数值 $b$ 相等，故 $ab=1/2$，其中 $a\ne0$。
-\MAns{3}{绝对值与消零} 多项式的三个单根为 $0,2,3$。在 $0$ 处 $f(x)=O(x^2)$，差商趋零。在 $2,3$ 处，正弦不为零，左右导数互为相反数且都非零。故有两个不可导点。
-\MAns{4}{曲线与弦} $f''\ge0$ 使 $f'$ 单调不减。对 $0<x<1$，用中值定理比较两段割线斜率，
+\NWPart{一、单项选择题}{}
+\NWSolution{1.}{连续函数与极限} 设极限为 $L$。若 $L+\sin L=0$，则 $|L|\le1$，而 $[-1,1]$ 上非零的 $L$ 与 $\sin L$ 同号，因此只能 $L=0$。A 可取常数列 $\pi$，B、C 均可取常数列 $-1$ 作反例。
+\NWSolution{2.}{拼接点连续} 当 $x\to0^+$，$1-\cos\sqrt x\sim x/2$。右极限 $1/(2a)$ 与函数值 $b$ 相等，故 $ab=1/2$，其中 $a\ne0$。
+\NWSolution{3.}{绝对值与消零} 多项式的三个单根为 $0,2,3$。在 $0$ 处 $f(x)=O(x^2)$，差商趋零。在 $2,3$ 处，正弦不为零，左右导数互为相反数且都非零。故有两个不可导点。
+\NWSolution{4.}{曲线与弦} $f''\ge0$ 使 $f'$ 单调不减。对 $0<x<1$，用中值定理比较两段割线斜率，
 \[
  \frac{f(x)-f(0)}x\le\frac{f(1)-f(x)}{1-x},
 \]
 即 $f(x)\le g(x)$，两端取等。反例 $f=x^2$ 排除 A、B，$f=2x-x^2$ 排除 C。
-\MAns{5}{变上限积分} 在 $[1,3]\subset(0,\pi)$ 上 $I'_x=\ME^{x^2}\sin x>0$，故 $I_1<I_2<I_3$。下限 $\ME$ 固定，作差时消去。
-\Q{二、填空题}{}
-\MAns{6}{夹逼} 被开方数介于 $\pi^n$ 与 $3\pi^n$，开 $n$ 次方后两端均趋于 $\pi$。
-\MAns{7}{渐近线} $x\to-\infty$ 时 $y\to0$；$x\to+\infty$ 时 $y-x=\ln(1+\ME^{-x})\to0$。函数在全实轴连续，无竖直渐近线，故共 $2$ 条，分别为 $y=0$ 与 $y=x$。
+\NWSolution{5.}{变上限积分} 在 $[1,3]\subset(0,\pi)$ 上 $I'_x=\ME^{x^2}\sin x>0$，故 $I_1<I_2<I_3$。下限 $\ME$ 固定，作差时消去。
+\NWPart{二、填空题}{}
+\NWSolution{6.}{夹逼} 被开方数介于 $\pi^n$ 与 $3\pi^n$，开 $n$ 次方后两端均趋于 $\pi$。
+\NWSolution{7.}{渐近线} $x\to-\infty$ 时 $y\to0$；$x\to+\infty$ 时 $y-x=\ln(1+\ME^{-x})\to0$。函数在全实轴连续，无竖直渐近线，故共 $2$ 条，分别为 $y=0$ 与 $y=x$。
 \newpage
-\MAns{8}{黎曼和与分部积分} 令 $t=k/n$，极限为
+\NWSolution{8.}{黎曼和与分部积分} 令 $t=k/n$，极限为
 \[
  \int_0^1 t\ln(1+t)\MD t
  =\frac{\ln2}2-\frac12\int_0^1\left(t-1+\frac1{1+t}\right)\MD t=\frac14 .
 \]
-\MAns{9}{导数定义} 左边为 $kf'(x_0)$，对 $k=0$ 也成立。若 $f'(x_0)\ne0$ 或要求等式对任意可导函数都成立，得 $\boxed{k=1/3}$。若给定的 $f'(x_0)=0$，则任意实数 $k$ 均可。
-\MAns{10}{曲率} $y'=1-1/x^2,\ y''=2/x^3$，故 $\kappa(1)=2/(1+0)^{3/2}=2$。
-\Q{三、计算与证明题}{}
-\MAns{11}{先估计再取极限} 在 $0\le t\le x$ 上有 $1\le\ME^t\le\ME^x$，且 $\int_0^x\sqrt{x-t}\MD t=2x^{3/2}/3$。因此
+\NWSolution{9.}{导数定义} 左边为 $kf'(x_0)$，对 $k=0$ 也成立。若 $f'(x_0)\ne0$ 或要求等式对任意可导函数都成立，得 $\boxed{k=1/3}$。若给定的 $f'(x_0)=0$，则任意实数 $k$ 均可。
+\NWSolution{10.}{曲率} $y'=1-1/x^2,\ y''=2/x^3$，故 $\kappa(1)=2/(1+0)^{3/2}=2$。
+\NWPart{三、计算与证明题}{}
+\NWSolution{11.}{先估计再取极限} 在 $0\le t\le x$ 上有 $1\le\ME^t\le\ME^x$，且 $\int_0^x\sqrt{x-t}\MD t=2x^{3/2}/3$。因此
 \[
  \frac23\le\frac{\int_0^x\sqrt{x-t}\,\ME^t\MD t}{\sqrt{x^3}}
  \le\frac23\ME^x .
 \]
 $x\to0^+$ 时两侧均趋于 $\boxed{2/3}$。若置 $t=xu$，常数正好是 $\int_0^1\sqrt{1-u}\MD u$。
-\MAns{12}{隐函数二次求导} 令 $F(x,y)=y+\sin(xy)-x$，$F_y(0,0)=1$，故原点附近存在光滑函数 $y=f(x)$。对恒等式求导，
+\NWSolution{12.}{隐函数二次求导} 令 $F(x,y)=y+\sin(xy)-x$，$F_y(0,0)=1$，故原点附近存在光滑函数 $y=f(x)$。对恒等式求导，
 \[
  y'+\cos(xy)(y+xy')-1=0,\qquad
  \boxed{f'(x)=\frac{1-y\cos(xy)}{1+x\cos(xy)}}.
@@ -90,7 +61,7 @@ $x\to0^+$ 时两侧均趋于 $\boxed{2/3}$。若置 $t=xu$，常数正好是 $\i
  y''-\sin(xy)(y+xy')^2+\cos(xy)(2y'+xy'')=0,
 \]
 所以 $\boxed{f''(0)=-2}$。复核：代入 $y=x-x^2$，等式左端为 $O(x^3)$。
-\MAns{13}{间断点与拐点} 写成 $y=x-1+1/(x+1)$，定义域为 $\MR\setminus\{-1\}$。直接求导得
+\NWSolution{13.}{间断点与拐点} 写成 $y=x-1+1/(x+1)$，定义域为 $\MR\setminus\{-1\}$。直接求导得
 \[
  y'=\frac{x(x+2)}{(x+1)^2},\qquad y''=\frac2{(x+1)^3}.
 \]
@@ -98,7 +69,7 @@ $x\to0^+$ 时两侧均趋于 $\boxed{2/3}$。若置 $t=xu$，常数正好是 $\i
 故在 $(-\infty,-2),(0,\infty)$ 上递增，在 $(-2,-1),(-1,0)$ 上递减。极大值点为 $(-2,-4)$，极小值点为 $(0,0)$。在 $(-\infty,-1)$ 向下弯，在 $(-1,\infty)$ 向上弯。$x=-1$ 不在定义域，故无拐点。
 \Hint{手写参考解将二阶导数写成 $(x+1)/(x+1)^4$，漏了系数 $2$。直接按 $y'=1-1/(x+1)^2$ 求导可核对。}
 \newpage
-\MAns{14}{圆环法与柱壳法} 固定 $0\le y\le8$，水平线段从 $x=\sqrt[3]y$ 到 $x=2$，旋转后的外半径为 $2$，内半径为 $\sqrt[3]y$。
+\NWSolution{14.}{圆环法与柱壳法} 固定 $0\le y\le8$，水平线段从 $x=\sqrt[3]y$ 到 $x=2$，旋转后的外半径为 $2$，内半径为 $\sqrt[3]y$。
 \begin{center}
 \begin{tikzpicture}[x=1.75cm,y=.49cm,>=Stealth,font=\small]
 \fill[tealnote!15] plot[domain=0:2,samples=80] (\x,{\x^3})--(2,0)--cycle;
@@ -125,12 +96,12 @@ $x\to0^+$ 时两侧均趋于 $\boxed{2/3}$。若置 $t=xu$，常数正好是 $\i
  =\boxed{\frac{64\pi}5}.
 \]
 检验：按柱壳法，半径为 $x$，高度 $x^3$，故 $V=2\pi\int_0^2x^4\MD x=64\pi/5$。
-\MAns{15}{构造辅助函数} 令 $F(x)=\ME^{-x}f(x)$，则 $F$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，且 $F(a)=F(b)=0$。由罗尔定理得 $\xi\in(a,b)$ 使
+\NWSolution{15.}{构造辅助函数} 令 $F(x)=\ME^{-x}f(x)$，则 $F$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，且 $F(a)=F(b)=0$。由罗尔定理得 $\xi\in(a,b)$ 使
 \[
  0=F'(\xi)=\ME^{-\xi}[f'(\xi)-f(\xi)].
 \]
 因指数因子非零，$f'(\xi)-f(\xi)=0$。
-\MAns{16}{单调性与变上限积分}
+\NWSolution{16.}{单调性与变上限积分}
 \par\noindent（1）在 $[a,x]$ 上积分 $0\le g(t)\le1$，立得
 \[
  0\le\int_a^xg(t)\MD t\le x-a.

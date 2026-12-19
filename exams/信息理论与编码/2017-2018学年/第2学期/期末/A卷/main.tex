@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信息理论与编码}
-\fancyhead[R]{\footnotesize 2017–2018学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,16 +11,16 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-{\small 本科考试\qquad 闭卷\qquad 印数栏未见数值\hfill 总分\gap}
+\hfill 总分\gap\par
 \par\textbf{\underline{所有题目在答题纸上作答。}}
-\Q{一、填空题}{20 分，每空 1 分}
+\NWPart{一、填空题}{20 分，每空 1 分}
 \begin{enumerate}[itemsep=6pt]
 \item 一个离散信源包含 10 个信源符号，该信源在\gap 分布下达到熵的最大值，最大值是\gap。若离散信源的极限熵是 $3\,\text{bit/符号}$，这个信源的相对率是\gap，剩余度是\gap。
 \setcounter{enumi}{2}
@@ -60,7 +33,7 @@
 \item 若失真矩阵为 $D=\begin{bmatrix}2&1\\1&0\\3&1\end{bmatrix}$，输入等概，则 $D_{\min}=$\gap，相应的编码转移概率矩阵是\gap[3.15cm]。$D_{\max}=$\gap，相应的编码转移概率矩阵是\gap[3.15cm]。
 \end{enumerate}
 
-\newpage\Q{二、判断对错，并说明理由}{10 分，每题 2 分}
+\newpage\NWPart{二、判断对错，并说明理由}{10 分，每题 2 分}
 \begin{enumerate}[itemsep=5pt]
 \item 信源符号的相关程度越大，信源的符号熵越大，信源的剩余度越小。
 \item 互信息总是非负值。
@@ -68,21 +41,21 @@
 \item 在信息处理过程中熵不会增加。
 \item $R(D)$ 是满足 $D$ 准则下平均传送每个信源符号所需最小的比特数。
 \end{enumerate}
-\Q{三、名词解释}{10 分，每个名词 2 分}
+\NWPart{三、名词解释}{10 分，每个名词 2 分}
 极限熵\qquad 差熵\qquad 香农公式\qquad Kraft 不等式\qquad 最大似然译码准则
-\Space{10mm}
-\Q{四、简答题}{20 分，每题 5 分}
+\NWSpace{10mm}
+\NWPart{四、简答题}{20 分，每题 5 分}
 \begin{enumerate}
 \item 请画出一个通信系统的模型，并说出各部分的功能。
-\Space{7mm}
+\NWSpace{7mm}
 \item 简述信源编码定理的内容和其意义。
-\Space{7mm}
+\NWSpace{7mm}
 \item 简述线性分组码纠正随机错误能力与最小汉明距离的关系。
-\Space{7mm}
+\NWSpace{7mm}
 \item 简述信道容量和信息率失真函数的对偶意义（从定义、特性、解决的问题三方面）。
-\Space{7mm}
+\NWSpace{7mm}
 \end{enumerate}
-\Q{五、综合计算题}{40 分，每题 10 分}
+\NWPart{五、综合计算题}{40 分，每题 10 分}
 \begin{enumerate}
 \item 黑白气象传真图的消息只有黑色和白色两种，求
 \begin{enumerate}[label=（\arabic*）]
@@ -99,7 +72,7 @@ P(\text{白}\mid\text{黑})&=0.2,&P(\text{黑}\mid\text{黑})&=0.8 .
 \end{enumerate}
 \end{enumerate}
 \newpage
-\Q{五、综合计算题（续）}{每题 10 分}
+\NWPart{五、综合计算题（续）}{每题 10 分}
 \begin{enumerate}[start=2]
 \item \begin{minipage}[t]{.55\linewidth}
 设 DMC 信道的传输情况如下图所示。
@@ -119,14 +92,14 @@ P(\text{白}\mid\text{黑})&=0.2,&P(\text{黑}\mid\text{黑})&=0.8 .
 \draw[->,preaction={draw=white,line width=2.2pt,-}](x3)--node[pos=.17,right]{$1/2$}(y0);
 \end{tikzpicture}
 \end{minipage}
-\Space{7mm}
+\NWSpace{7mm}
 \item 有一个二元序列，已知 $p(0)=0.9$，$p(1)=0.1$。
 \begin{enumerate}[label=（\arabic*）]
 \item 求这个信源的熵和信源剩余度。
 \item 对信源的三次无记忆扩展信源进行霍夫曼编码，写出编码的过程，并求平均码长及编码的编码效率。
 \item 如果把信源的 $N$ 次无记忆扩展信源进行霍夫曼编码，求 $N\to\infty$ 时的平均码长。
 \end{enumerate}
-\Space{25mm}
+\NWSpace{25mm}
 \item 如果进行汉明编码，码长为 7，校验位为 3。请回答以下问题。
 \begin{enumerate}[label=（\arabic*）]
 \item 设信息位为 $c_6,c_5,c_4,c_3$，校验位为 $c_2,c_1,c_0$，写出求 $c_2,c_1,c_0$ 的方程组。

@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字逻辑原理与应用}
-\fancyhead[R]{\footnotesize 2013–2014学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
 \newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
 \newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
@@ -106,16 +79,13 @@
 \end{scope}}
 \newcommand{\gap}[1][21mm]{\underline{\hspace{#1}}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数栏留空　考试日期未显示\par}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \textbf{注意}\quad 所有答案都写在答题纸上，标明题号，本试卷上出现的答案无效！
 
-\Q{一、填空题}{每空 1 分，共 19 分}
+\NWPart{一、填空题}{每空 1 分，共 19 分}
 \begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=5pt]
 \item 已知 $X=-1001$，则 $[X]_{\text{原码}}$ 为\gap，$[X]_{\text{反码}}$ 为\gap，$[X]_{\text{补码}}$ 为\gap。
 \item $(45.7)_{10}$ 的 8421 码是\gap[31mm]，余 3 码是\gap[31mm]。
@@ -128,31 +98,31 @@
 \item 如果某电路的输出仅取决于电路当时的输入，则该电路是\gap 电路。如果某电路的输出不仅取决于电路当时的输入，而且还与过去的输入序列有关，则该电路是\gap 电路。
 \end{enumerate}
 
-\Q{二、简答题}{每题 6 分，共 18 分}
-1、简述行波进位加法器和先行进位加法器的特点及优缺点，并写出多位加法器中第 $i$ 级进位 $C_i$ 的逻辑表达式。\Space{14mm}
+\NWPart{二、简答题}{每题 6 分，共 18 分}
+1、简述行波进位加法器和先行进位加法器的特点及优缺点，并写出多位加法器中第 $i$ 级进位 $C_i$ 的逻辑表达式。\NWSpace{14mm}
 
-2、简述逻辑电路中的竞争与冒险。\Space{14mm}
+2、简述逻辑电路中的竞争与冒险。\NWSpace{14mm}
 
-3、简述时序电路的设计步骤。\Space{14mm}
+3、简述时序电路的设计步骤。\NWSpace{14mm}
 
 \newpage
-\Q{三、应用题}{每题 5 分，共 15 分}
+\NWPart{三、应用题}{每题 5 分，共 15 分}
 1、求下列函数的反函数
 \[
   F=ABC+\bar BC\bar D+\bar C(B+D).
 \]
-\Space{11mm}
+\NWSpace{11mm}
 2、用卡诺图化简下面逻辑函数
 \[
  F(A,B,C,D)=\sum m(1,3,4,5,7,9)+\sum d(11,12,13,15).
 \]
-\Space{20mm}
+\NWSpace{20mm}
 3、用 8 选 1 数据选择器实现以下三变量函数
 \[
  F=AB+\bar AC+\bar BC.
 \]
-\Space{20mm}
-\Q{四、分析题}{每题 12 分，共 24 分}
+\NWSpace{20mm}
+\NWPart{四、分析题}{每题 12 分，共 24 分}
 1、分析图 1 所示的组合逻辑电路，写出逻辑函数表达式、真值表，并说明电路的逻辑功能。
 \begin{center}
 \begin{tikzpicture}[wire,y=1.16cm,x=1.24cm]
@@ -172,9 +142,9 @@
  (8.92,2.63)--(9.54,2.63)node[right]{$F$};
 \end{tikzpicture}\FF{1}
 \end{center}
-\Space{29mm}
+\NWSpace{29mm}
 \newpage
-\Q{四、分析题（续）}{12 分}
+\NWPart{四、分析题（续）}{12 分}
 2、分析图 2 所示的同步时序电路。
 \begin{center}
 \begin{tikzpicture}[wire,font=\small,y=1.02cm,x=1.10cm]
@@ -207,12 +177,12 @@
  (7.33,1.09)--(7.07,1.09)to[jump](6.79,1.09)--(6.25,1.09)--(6.25,1.55);
 \end{tikzpicture}\FF{2}
 \end{center}
-\Space{25mm}
+\NWSpace{25mm}
 
-\Q{五、设计题}{每题 12 分，共 24 分}
+\NWPart{五、设计题}{每题 12 分，共 24 分}
 1、设计一个判别电路。当输入 8421 BCD 代码的值在 $4$ 至 $8$ 的范围时（包括 $4$ 和 $8$），电路输出 1，否则输出 0。
-\Space{26mm}
+\NWSpace{26mm}
 
 2、在只有原变量输入的条件下，设计一个有 2 个输入变量 $A$ 和 $B$ 的数码比较器，当 $A>B$ 时，输出 $F_1F_2=10$，当 $A=B$ 时，输出 $F_1F_2=11$，当 $A<B$ 时输出 $F_1F_2=01$。
-\Space{25mm}
+\NWSpace{25mm}
 \end{document}

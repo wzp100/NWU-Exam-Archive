@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理及应用}
-\fancyhead[R]{\footnotesize 2015–2016学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,27 +42,25 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　满分 100 分　印数及考试日期未列出\par}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、名词解释及其原理}{每题 5 分，40 分}
+\NWPart{一、名词解释及其原理}{每题 5 分，40 分}
 \begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=17mm]
 \item 半导体应变计
 \item 热电偶
 \item 光电倍增管
 \item 磁通门传感器
-\item 旁热式 SnO$_2$ 电阻氧气传感器
+\item 旁热式 \texorpdfstring{SnO$_2$}{SnO2} 电阻氧气传感器
 \item 磁敏二极管
 \item 热敏电阻
 \item CCD 传感器
 \end{enumerate}
 
 \newpage
-\Q{二、电路原理分析}{25 分}
-\Q{1．}{15 分}
+\NWPart{二、电路原理分析}{25 分}
+\NWPart{1．}{15 分}
 图 1 中 H 为霍尔效应传感器，$T_7$ 为 pnp 管，其它三极管皆为 npn 管。
 \begin{enumerate}[label=（\arabic*）,nosep]
 \item 若 H 是 n 型半导体，在磁场方向为 $\bullet$ 时，判断霍尔电场的方向。
@@ -134,10 +105,10 @@
 \end{tikzpicture}
 \FF{1}
 \end{center}
-\Warn{跨线弧处不接通。$R_8$ 下端在原图与地线之间留有一小段空隙，照录。}
-\Space{12mm}
+\NWNote{跨线弧处不接通。$R_8$ 下端在原图与地线之间留有一小段空隙，照录。}
+\NWSpace{12mm}
 \begin{minipage}[c]{.44\linewidth}
-\Q{2．}{10 分}
+\NWPart{2．}{10 分}
 图 2 为一个差动式压力传感器。其中膜片是 $75\,\mu\mathrm m$ 厚硅片。
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.5em]
 \item 简述测试原理。
@@ -175,9 +146,9 @@
 \end{minipage}
 
 \newpage
-\Q{三、设计题}{35 分}
+\NWPart{三、设计题}{35 分}
 设计一个窗口太阳能电池供电的、带遥控的、家用自动温控风扇。
-\Q{（1）}{6 分}
+\NWPart{（1）}{6 分}
 图 3 中 BG$_1$、BG$_2$ 是晶体管温度传感器，BG$_3$、BG$_4$、BG$_5$ 为 pnp 管，设计电路、器件各参数，使得电路输出电压与温度成正比。
 \begin{center}
 \begin{tikzpicture}[wire,font=\small,scale=.89,transform shape]
@@ -200,17 +171,17 @@
 \end{tikzpicture}
 \FF{3}
 \end{center}
-\Space{10mm}
+\NWSpace{10mm}
 
-\Q{（2）}{8 分}
+\NWPart{（2）}{8 分}
 用图 3 作为集成温度传感器核心模块，为交流电供电的风扇设计一个温控电路，当房间温度超过 $27\,^\circ\mathrm C$ 使得风扇能自动转动。
-\Space{21mm}
+\NWSpace{21mm}
 
-\Q{（3）}{8 分}
+\NWPart{（3）}{8 分}
 若温控电路需要电源为 15 V、功耗为 0.5 W，若单个光伏 PN 结白天放在窗口处可提供 400 mV 电压、15 mA 光电流，用太阳能电池组设计出该电源，让风扇 24 小时都能运行。
-\Space{21mm}
+\NWSpace{21mm}
 
-\Q{（4）}{13 分}
+\NWPart{（4）}{13 分}
 为风扇设计一个遥控电路调整风扇的转速，三个档位（低、中、高）。
-\Space{24mm}
+\NWSpace{24mm}
 \end{document}

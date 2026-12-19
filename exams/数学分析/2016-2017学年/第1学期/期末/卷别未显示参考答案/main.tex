@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数学分析}
-\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -42,37 +14,37 @@
 \newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
 \newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、二}{客观题速查}
+\NWPart{一、二}{客观题速查}
 \MTable{ccccc}{题号&1&2&3&4}{选择&(b)&(a)&(b)&(b)\\[2pt]填空&$x=1,\ z=1$&$2017!$&$\int_0^1\MD x\int_{x^2}^x f(x,y)\MD y$&$4\pi$}
-\Q{一、选择题}{}
-\MAns{1}{梯度} $\nabla u=2(x,y,z)/(x^2+y^2+z^2)$，代入 $M$ 得 $(2,4,-4)/9$。与位置向量点乘为 $2$，符合沿射线缩放时的对数导数。
-\MAns{2}{雅可比} $x=u(1-v),\ y=uv$，故 $J=\begin{vmatrix}1-v&-u\\v&u\end{vmatrix}=u$。反变换 $u=x+y,\ v=y/(x+y)$ 的雅可比为 $1/u$。
-\MAns{3}{变上限求导} $I'(y)=2yf(y)+\int_0^y f(x)\MD x$，于是 $I''(y)=3f(y)+2yf'(y)$。以 $f=1$ 检查，$I=3y^2/2$。
-\MAns{4}{全微分} 被积式为 $\MD(x^2/y)$，沿曲线 $x^2/y$ 恒为 $2$，差为零。直接令 $\MD y=x\MD x$ 两项也相消。
-\Q{二、填空题}{}
-\MAns{1}{交线切向量} 两曲面在给定点的法向量为 $(2,0,0),(0,0,2)$，公切向量平行 $y$ 轴，故切线为 $(1,t,1)$。
-\MAns{2}{分部积分} $J_n=\int_0^\infty x^n\ME^{-x}\MD x$ 满足 $J_0=1,\ J_n=nJ_{n-1}$，因指数衰减使无穷端边界项为零，故 $J_{2017}=2017!$。
-\MAns{3}{变换积分次序} $y\le x\le\sqrt y$ 在单位方形中等价于 $x^2\le y\le x$。取 $f=1$ 检查，两种次序均给出面积 $1/6$。
-\MAns{4}{弧长积分} 被积函数恒为 $2$，乘单位圆周长 $2\pi$ 即 $4\pi$。
-\Q{三、计算题}{}
-\MAns{1}{横向切片} 由 $y^2=y+2$ 得上下界 $-1,2$，故
+\NWPart{一、选择题}{}
+\NWSolution{1.}{梯度} $\nabla u=2(x,y,z)/(x^2+y^2+z^2)$，代入 $M$ 得 $(2,4,-4)/9$。与位置向量点乘为 $2$，符合沿射线缩放时的对数导数。
+\NWSolution{2.}{雅可比} $x=u(1-v),\ y=uv$，故 $J=\begin{vmatrix}1-v&-u\\v&u\end{vmatrix}=u$。反变换 $u=x+y,\ v=y/(x+y)$ 的雅可比为 $1/u$。
+\NWSolution{3.}{变上限求导} $I'(y)=2yf(y)+\int_0^y f(x)\MD x$，于是 $I''(y)=3f(y)+2yf'(y)$。以 $f=1$ 检查，$I=3y^2/2$。
+\NWSolution{4.}{全微分} 被积式为 $\MD(x^2/y)$，沿曲线 $x^2/y$ 恒为 $2$，差为零。直接令 $\MD y=x\MD x$ 两项也相消。
+\NWPart{二、填空题}{}
+\NWSolution{1.}{交线切向量} 两曲面在给定点的法向量为 $(2,0,0),(0,0,2)$，公切向量平行 $y$ 轴，故切线为 $(1,t,1)$。
+\NWSolution{2.}{分部积分} $J_n=\int_0^\infty x^n\ME^{-x}\MD x$ 满足 $J_0=1,\ J_n=nJ_{n-1}$，因指数衰减使无穷端边界项为零，故 $J_{2017}=2017!$。
+\NWSolution{3.}{变换积分次序} $y\le x\le\sqrt y$ 在单位方形中等价于 $x^2\le y\le x$。取 $f=1$ 检查，两种次序均给出面积 $1/6$。
+\NWSolution{4.}{弧长积分} 被积函数恒为 $2$，乘单位圆周长 $2\pi$ 即 $4\pi$。
+\NWPart{三、计算题}{}
+\NWSolution{1.}{横向切片} 由 $y^2=y+2$ 得上下界 $-1,2$，故
 \[
  \int_{-1}^2\MD y\int_{y^2}^{y+2}xy\MD x
  =\frac12\left[\frac{y^4}4+\frac{4y^3}3+2y^2-\frac{y^6}6\right]_{-1}^{2}
  =\boxed{\frac{45}8}.
 \]
 换序核查时 $0\le x\le1$ 的部分关于 $x$ 轴对称，余下部分为 $\frac12\int_1^4x[x-(x-2)^2]\MD x=45/8$。
-\MAns{2}{分离全微分} 取 $U=\ME^x\sin y-x-y$，原式为 $\MD U-2y\MD x$。按端点，$U(O)-U(A)=2$。取 $x=1+\cos t,\ y=\sin t$，$0\le t\le\pi$，得
+\NWSolution{2.}{分离全微分} 取 $U=\ME^x\sin y-x-y$，原式为 $\MD U-2y\MD x$。按端点，$U(O)-U(A)=2$。取 $x=1+\cos t,\ y=\sin t$，$0\le t\le\pi$，得
 \[
  I=2+2\int_0^\pi\sin^2t\MD t=\boxed{2+\pi}.
 \]
 若补上 $O$ 到 $A$ 的直径，直径贡献 $-2$，闭路结果为 $\pi$。格林公式也给出 $2$ 乘半圆面积。
-\MAns{3}{柱坐标与区域选择} 令 $r^2=x^2+y^2$，交线满足 $r^2=3z,\ r^2+z^2=4$，解得 $z=1,\ r=\sqrt3$（另一根 $-4$ 不合 $z\ge0$）。取球内且在抛物面上方的部分，则
+\NWSolution{3.}{柱坐标与区域选择} 令 $r^2=x^2+y^2$，交线满足 $r^2=3z,\ r^2+z^2=4$，解得 $z=1,\ r=\sqrt3$（另一根 $-4$ 不合 $z\ge0$）。取球内且在抛物面上方的部分，则
 \[
  \begin{aligned}
  I&=\int_0^{2\pi}\MD\theta\int_0^{\sqrt3}r\MD r\int_{r^2/3}^{\sqrt{4-r^2}}z\MD z\\
@@ -84,7 +56,7 @@
 按高度分层复算，$z=1$ 前后截面半径平方分别为 $3z$、$4-z^2$，所以
 $\pi\int_0^1 3z^2\MD z+\pi\int_1^2 z(4-z^2)\MD z=13\pi/4$。
 \Hint{题面未指明所取的球内部分。若取抛物面下方的另一块，因全球对 $z$ 的积分为零，则结果为 $-13\pi/4$。}
-\MAns{4}{球面投影} 两块投影相同，平面极坐标范围为 $-\pi/2\le\theta\le\pi/2$，$0\le r\le2\cos\theta$。每块 $z=\pm\sqrt{4-r^2}$，面积元为 $2r\MD r\MD\theta/\sqrt{4-r^2}$，故
+\NWSolution{4.}{球面投影} 两块投影相同，平面极坐标范围为 $-\pi/2\le\theta\le\pi/2$，$0\le r\le2\cos\theta$。每块 $z=\pm\sqrt{4-r^2}$，面积元为 $2r\MD r\MD\theta/\sqrt{4-r^2}$，故
 \[
  \begin{aligned}
  |S|&=4\int_{-\pi/2}^{\pi/2}\MD\theta
@@ -94,13 +66,13 @@ $\pi\int_0^1 3z^2\MD z+\pi\int_1^2 z(4-z^2)\MD z=13\pi/4$。
  \end{aligned}
 \]
 $r=2$ 处按反常积分取极限，根式奇点可积。结果大于两倍投影面积 $2\pi$，小于半个球面面积 $8\pi$。
-\Q{四、证明题}{}
-\MAns{1}{一致控制} 对一切 $y\ge1$ 及 $x\ge0$，
+\NWPart{四、证明题}{}
+\NWSolution{1.}{一致控制} 对一切 $y\ge1$ 及 $x\ge0$，
 \[
  \left|\frac{\cos xy}{x^2+y^2}\right|\le\frac1{x^2+1}.
 \]
 右端在 $[0,\infty)$ 的积分为 $\pi/2$，不含参数。特别是 $T>R>0$ 时，绝对值的尾积分不超过 $\int_R^\infty x^{-2}\MD x=1/R$，一致趋于零。由一致柯西准则即证。
-\MAns{2}{高斯公式与补面} 取向量场 $\boldsymbol F=(0,y,2)$，散度为 $1$。用下侧单位圆盘封闭上半球，球面的外侧即题设上侧。由高斯公式，总通量为单位半球体积 $2\pi/3$。底盘外法向量 $(0,0,-1)$，通量为 $-2\pi$，故
+\NWSolution{2.}{高斯公式与补面} 取向量场 $\boldsymbol F=(0,y,2)$，散度为 $1$。用下侧单位圆盘封闭上半球，球面的外侧即题设上侧。由高斯公式，总通量为单位半球体积 $2\pi/3$。底盘外法向量 $(0,0,-1)$，通量为 $-2\pi$，故
 \[
  \iint_{\Sigma} y\MD z\MD x+2\MD x\MD y
  =\frac{2\pi}3-(-2\pi)=\boxed{\frac{8\pi}3}.

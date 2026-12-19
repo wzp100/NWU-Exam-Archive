@@ -1,12 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\examheader{2020--2021 学年第 1 学期期末}{工程数学\quad A 卷参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
 \brief{原卷 1/2、2/2 两页合排。式中 $R$ 表示矩阵的秩，$\varepsilon$ 是单位阶跃，采用角频率 $\omega$ 和核 $\ee^{-\mathrm j\omega t}$。}
-\parttitle{一、填空题}{20 空速查}
+\NWPart{一、填空题}{20 空速查}
 \begin{figcenter}
 \renewcommand{\arraystretch}{1.22}\small
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
@@ -34,7 +35,7 @@ $n$ 行各提出一个因子 $k$，共提出 $k^n$。取 $A=E$，对角元均变
 \q{7．均值与方差}{仿射变换}
 $E(Z)=4\cdot4-3=13$，$Z-E(Z)=4[X-E(X)]$，平方取期望得 $D(Z)=4^2\cdot2=32$。
 \newpage
-\parttitle{一、填空题（续）}{}
+\NWPart{一、填空题（续）}{}
 \q{8．公共周期}{频率比、最小公倍数}
 两个振荡项的周期分别为 $2\pi/(\pi/4)=8$、$2\pi/(\pi/3)=6$，最小公倍数为 $T=24$，故 $\Omega=2\pi/24=\pi/12$。原来的两个角频率分别是 $3\Omega$、$4\Omega$，倍数互素。
 \q{9．连续时间卷积}{翻转平移、冲激抽样}
@@ -47,7 +48,7 @@ $E(Z)=4\cdot4-3=13$，$Z-E(Z)=4[X-E(X)]$，平方取期望得 $D(Z)=4^2\cdot2=32
 无穷远处衰减要求 $\operatorname{Re}(s-a)>0$。若 $a$ 为实数，写为 $\operatorname{Re}s>a$。
 \q{11．冲激和阶跃}{抽样、右边信号}
 从 $0^-$ 计入整个原点冲激，$\int_{0^-}^\infty\delta(t)\ee^{-st}\dd t=1$。阶跃对应上一题 $a=0$，变换为 $1/s$，$\operatorname{Re}s>0$。两者相差因子 $s$，符合阶跃求导得到冲激的关系。
-\parttitle{二、选择题}{答案速查}
+\NWPart{二、选择题}{答案速查}
 \answers{1&2&3&4&5}{C&A&C&C&B}
 \answers{6&7&8&9&10}{D&A&D&D&D}
 \q{1．C\quad 转置矩阵的下标}{行列相乘}
@@ -57,7 +58,7 @@ $(AB^T)_{ij}=\sum_{k=1}^n a_{ik}(B^T)_{kj}=\sum_{k=1}^n a_{ik}b_{jk}$。取 $B=E
 \q{3．C\quad 秩为一}{行向量成比例}
 第一行非零，第二行是其 $4$ 倍。第三行前三项已是第一行对应项的 $3$ 倍，须有 $k=3\cdot3=9$。若 $k\ne9$，取第 1、3 行和第 1、4 列的二阶子式 $k-9$ 非零。
 \newpage
-\parttitle{二、选择题（续）}{}
+\NWPart{二、选择题（续）}{}
 \q{4．C\quad 含重复取值的分布律}{归一化、离散期望}
 由 $0.2+a+0.4+0.2=1$ 得 $a=0.2$。按原表首尾两格均为 $1$，合并后概率为 $0.4$，故
 \[
@@ -83,7 +84,7 @@ $(AB^T)_{ij}=\sum_{k=1}^n a_{ik}(B^T)_{kj}=\sum_{k=1}^n a_{ik}b_{jk}$。取 $B=E
 用 $f(t)=\ee^{-t}\varepsilon(t)$ 验算，得 $1/(s+3)$，正是 $\ee^{-3t}\varepsilon(t)$ 的变换。
 
 \newpage
-\parttitle{三、简单计算题}{按原题号解答}
+\NWPart{三、简单计算题}{按原题号解答}
 \tip{分值校注}{原卷第 2 页印“每题 2 分，共 20 分”，列出 8 个题号。第 5、7 题各有两处作答，共 10 处。按题号计为 16 分，按作答处计为 20 分，未改原题分值。}
 \q{1．三次项的系数}{行列式展开、置换符号}
 末三行只在各自对角线上含 $x$。若首行取 $2x$，其余三行全取对角得四次项，仅两行取对角会迫使第三行也取对角。首行取 $x$ 时，三次项只能来自列序 $(2,1,3,4)$，故系数为 $\boxed{-1}$。直接展开为 $2x^4-x^3-7x^2+12x-8$。
@@ -127,7 +128,7 @@ $\boxed{g_\tau(t)=\varepsilon(t+\tau/2)-\varepsilon(t-\tau/2)}$。门内两项�
 \q{8．由象函数求初值}{初值定理、部分分式}
 $f(0_+)=\lim_{s\to+\infty}s(6s+10)/[(s+2)(s+1)]=\boxed6$。分拆为 $2/(s+2)+4/(s+1)$，原函数右极限也为 $2+4$。
 \newpage
-\parttitle{四、计算题}{第 1 至 3 题}
+\NWPart{四、计算题}{第 1 至 3 题}
 \q{1．含参线性方程组（10 分）}{行列式、相容性、自由参数}
 系数矩阵 $A$ 的三个主对角元均为 $\alpha$，其余为 $1$。把第二、三行分别减第一行，提出两个公因子 $\alpha-1$，得
 \[
@@ -165,7 +166,7 @@ $P(-1<X<1)=F(1)-F(-1)=\boxed{1/4}$，$P(X>2)=1-F(2)=\boxed0$。验证 $\int_0^2 
 \tip{原卷第 2 页}{清晰扫描确认中段为 $kx^2$。另图手写的 $3x^2/8$ 是 $x^3/8$ 的导数，与本题不符。}
 
 \newpage
-\parttitle{四、计算题（续）}{第 4 至 6 题}
+\NWPart{四、计算题（续）}{第 4 至 6 题}
 \q{4．周期矩形脉冲（6 分）}{脉宽、基频、傅里叶系数}
 图中相邻脉冲中心为 $-4,0,4$，故 $T=4$，$\Omega=2\pi/T=\pi/2$。在代表周期 $[-2,2)$ 中，$-1<t<1$ 时幅值为 $1$，其余开区间为零。指数形式的系数为
 \[

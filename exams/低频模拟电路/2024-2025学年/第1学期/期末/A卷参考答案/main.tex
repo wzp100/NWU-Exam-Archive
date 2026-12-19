@@ -1,26 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
 \usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
 \usepackage{xcolor}
-\definecolor{ink}{HTML}{183951}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small 西北大学\quad 2024--2025 学年第一学期}
-\fancyhead[R]{\small\heiti 低频模拟电路\quad A 卷参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+
 \setlength{\parindent}{0pt}
 \setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
-\newcommand{\parttitle}[2]{\par\medskip
-  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
 
 \usepackage{tikz,amssymb}
 \usetikzlibrary{arrows.meta,calc,positioning}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{key}{HTML}{86511C}
+
 \newcommand{\q}[2]{\par\medskip
   {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
 \newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
@@ -31,13 +21,13 @@
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
 \setlength{\parskip}{2pt}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 
-\q{一、1．二极管的伏安特性}{正向导通、反向截止、击穿}
+\NWPart{一、1．二极管的伏安特性}{正向导通、反向截止、击穿}
 设 $u_D$ 为阳极相对阴极的电压，$i_D$ 以阳极流向阴极为正。未击穿时近似满足
 \[
  i_D=I_S\!\left(\exp\frac{u_D}{nU_T}-1\right).
@@ -81,7 +71,8 @@
 \end{center}
 \tip{读图}{横轴按频率的对数等距。虚线是两段渐近线，实线在截止频率处平滑过渡。}
 
-\nextpart{一、简答题（续）}
+\newpage
+\NWPart{一、简答题（续）}{}
 \q{3．集成运放的组成}{差分输入、高增益、低输出电阻}
 \begin{center}
 \begin{tikzpicture}[>=Latex,thick,font=\small,box/.style={draw=ink,rounded corners,align=center,minimum width=2.7cm,minimum height=1.05cm}]
@@ -130,7 +121,8 @@
 \end{center}
 \tip{验算}{输出每半个输入周期重复一次，峰值反压为 $U_m$。若选负半周导通的管，管压波形平移半个输入周期。}
 
-\nextpart{二、固定偏置共射放大器}
+\newpage
+\NWPart{二、固定偏置共射放大器}{}
 \q{从直流工作点到削波}{直流通路、微变等效、负载线}
 \step{（1）求静态工作点。}直流下耦合电容开路，发射极接地。由基极回路得 $V_{CC}=I_{BQ}R_b+U_{BE}$。先按放大区计算，再检查假设。
 \[
@@ -173,7 +165,8 @@
 增大 $R_b$ 会减小基流并提高 $U_{CEQ}$，给下侧腾出空间，却减少上侧空间。减小 $R_b$ 作用相反。
 \tip{结论与校验}{单独调整偏置不能同时消除双侧削波，应减小输入幅度并合理设置工作点。按原工作点，输入增加 $1\,\mathrm{mV}$ 时基流增加 $0.4\,\mu\mathrm A$，集流增加 $32\,\mu\mathrm A$，故输出下降 $160\,\mathrm{mV}$，与增益相符。}
 
-\nextpart{三、两级放大器的交流负反馈}
+\newpage
+\NWPart{三、两级放大器的交流负反馈}{}
 \q{沿信号通路判断组态}{瞬时极性、电压取样、串联比较}
 中频下将 $C_1,C_2,C_3$ 看作短路，将直流电源看作交流地。$C_3$ 旁路第二级的发射极电阻。反馈电阻 $R_f$ 的右端接第二级集电极，左端接第一级发射极。
 \begin{center}
@@ -216,7 +209,8 @@
 \]
 \tip{验算}{两级共射各反相一次，闭环电压增益应取正号。分压电阻是第一级的 $R_{e1}$，第二级的 $R_{e2}$ 已被电容旁路。}
 
-\nextpart{四、两级运算电路}
+\newpage
+\NWPart{四、两级运算电路}{}
 \q{先求中间节点，再作加权求和}{虚短、虚断、反相加法}
 \step{（1）分别判断两个运放。}两级均有输出到反相输入端的电阻反馈。假设运放理想、工作在线性区，输入电流为零。同相端经电阻接地，电阻压降为零，故两个同相端均为零电位。虚短给出两个反相端也为零电位。
 \begin{center}
@@ -259,7 +253,8 @@
 \end{center}
 \tip{检查极性}{只让第一路输入时，总增益应为正。只让第二路输入时，总增益应为负。实际运放若已饱和，虚短条件不再适用。}
 
-\nextpart{五、双端输入、双端输出差分放大器}
+\newpage
+\NWPart{五、双端输入、双端输出差分放大器}{}
 \q{差模微变等效与电压增益}{对称性、差模半电路、输出极性}
 \step{（1）分解输入。}按图 4 的正负号取 $u_{id}=u_{I1}-u_{I2}$，$u_o=u_{C1}-u_{C2}$。共模分量为 $u_{ic}=(u_{I1}+u_{I2})/2$。两管匹配，共模引起的集电极电压变化相同，取差后抵消。
 \[
@@ -306,7 +301,8 @@
 \]
 \tip{验算}{左管基极电压较高，左管集电极电压下降约 $0.40\,\mathrm V$，右侧上升约 $0.40\,\mathrm V$。按左正右负读出，结果为负。}
 
-\nextpart{六、三角波发生器}
+\newpage
+\NWPart{六、三角波发生器}{}
 \q{从门限到斜率}{同相滞回比较、反相积分、稳压限幅}
 \step{（1）辨认功能。}$A_1$ 的反相端接地，输出经 $R_4$ 限流后由双向稳压管限幅，$u_{O1}\simeq\pm8\,\mathrm V$。$R_2$ 将限幅电压送回同相端，形成正反馈，故 $A_1$ 构成同相滞回比较器。$A_2$ 的输入元件为 $R_3$，反馈元件为 $C$，构成反相积分器。
 \step{（2）求翻转门限。}比较器的同相输入端不吸收电流，故

@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字信号处理}
-\fancyhead[R]{\footnotesize 2014–2015学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,15 +11,16 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-{\small 西北大学本科考试\qquad 闭卷\hfill 总分\gap}
-\Q{一、单项选择题}{每题 4 分，共 5 题，共 20 分}
+\hfill 总分\gap\par
+\NWPart{一、单项选择题}{每题 4 分，共 5 题，共 20 分}
 \begin{enumerate}[itemsep=5pt]
 \item 系统输入为 $x(n)$，输出为 $y(n)$，$3^nu(n)$，该系统是\gap。
 \two{因果稳定系统}{非因果稳定系统}{因果非稳定系统}{非因果非稳定系统}
@@ -59,11 +33,11 @@
 \item 在定性地画系统函数的幅频特性曲线时，以下\gap 情况下幅频特性曲线可能出现峰。
 \two{靠近单位圆的零点}{在原点的零点}{靠近单位圆的极点}{在原点的极点}
 \end{enumerate}
-\Warn{第 1 题两份底图中 $y(n)$ 与 $3^nu(n)$ 之间均仅见逗号，原样保留。}
-\Q{二、填空题}{每题 5 分，共 4 题，共 20 分}
+\NWNote{第 1 题两份底图中 $y(n)$ 与 $3^nu(n)$ 之间均仅见逗号，原样保留。}
+\NWPart{二、填空题}{每题 5 分，共 4 题，共 20 分}
 \begin{enumerate}[itemsep=6pt]
 \item $x(n)=\tfrac12\delta(n+1)+\tfrac12\delta(n-1)$，则 $X(\eu^{\iu\omega})=$\gap[4cm]。
-\item 一个线性时不变系统的网络结构图如下，该系统的单位脉冲响应 $h(n)=$\gap[4cm]。
+\item 一个线性时不变系统的网络结构图如下，该系统的单位脉冲响应 $h(n)=$\gap[36mm]。
 \begin{center}
 \begin{tikzpicture}[x=1.65cm,y=1.45cm,font=\small]
 \draw[axis](-.82,0)node[left]{$x(n)$}--(0,0);
@@ -83,27 +57,27 @@
 \item IIR 数字滤波器中\gap 型的 IIR 网络结构调整零极点位置最方便，\gap 型的 IIR 网络结构计算误差最小。
 \end{enumerate}
 \newpage
-\Q{三、分析与问答题}{每题 10 分，共 20 分}
+\NWPart{三、分析与问答题}{每题 10 分，共 20 分}
 \textbf{1．}设以下系统分别用差分方程描述，$x(n)$ 和 $y(n)$ 分别表示系统输入和输出，试判断系统是否为线性时不变系统？
 \[
  (1)\quad y(n)=2x(n)+3;\qquad (2)\quad y(n)=\sum_{m=0}^{n}x(m).
 \]
-\Space{9mm}
+\NWSpace{9mm}
 \textbf{2．}窗函数法设计 FIR 数字滤波器时，时域加窗对滤波器的幅度特性有哪些影响？在设计过程中应如何减少这些影响？
-\Space{12mm}
-\Q{四、计算与画图题}{共 3 题，共 40 分}
+\NWSpace{12mm}
+\NWPart{四、计算与画图题}{共 3 题，共 40 分}
 \textbf{1．}（12 分）设 $x_1(n)=\delta(n)+3\delta(n-1)+2\delta(n-2)$，$x_2(n)=u(n)-u(n-3)$。
 \begin{enumerate}
 \item 计算两个序列的线性卷积 $x_l(n)=x_1(n)*x_2(n)$，并画出 $x_l(n)$ 的时域波形。
 \item 如果计算两个序列的圆周卷积 $x_c(n)$，在什么条件下 $x_c(n)=x_l(n)$？
 \end{enumerate}
-\Space{9mm}
+\NWSpace{9mm}
 \textbf{2．}（12 分）已知模拟滤波器传输函数为 $H_a(s)=\dfrac1{s^2+3s+2}$，设 $T=1\,\mathrm{s}$。
 \begin{enumerate}
 \item 用双线性变换法将 $H_a(s)$ 转换为数字滤波器系统函数 $H(z)$。
 \item 用直接 II 型画出该数字滤波器的网络结构图。
 \end{enumerate}
-\Space{9mm}
+\NWSpace{9mm}
 \textbf{3．}（16 分）用矩形窗设计具有线性相位的低通数字滤波器。已知所逼近的理想低通滤波器传输函数 $H_d(\eu^{\iu\omega})$ 为
 \[
  H_d(\eu^{\iu\omega})=\begin{cases}

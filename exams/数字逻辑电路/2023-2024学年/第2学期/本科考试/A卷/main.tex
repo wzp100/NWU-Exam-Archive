@@ -1,16 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
-\examheader{2023--2024 学年第 2 学期本科考试}{数字逻辑电路\quad A 卷}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
 \newcommand{\edgeup}{\tikz[baseline=-.25em,x=.5cm,y=.4cm,>=Stealth]{
  \draw(0,0)--(.32,0)--(.32,1)--(1.08,1)--(1.08,0)--(1.4,0);
  \draw[->](.32,.05)--(.32,.96);}}
+
 \begin{document}
 \input{archive.tex}
-\brief{闭卷\quad 卷头为本科考试出题专用纸，未列期中或期末及考试日期。第 1 面卷脚 B 栏旁手写“225”，两面均未单列印数栏，数字用途未注明。}
+\NWNote{第 1 面 B 栏旁手写“225”，用途未注明。}
 姓名\blank[1.8cm]\quad 年级\blank[1.3cm]\quad 院系\blank[1.8cm]\quad 专业\blank[1.8cm]\quad 学号\blank[2.1cm]\quad 总分\blank[1.1cm]
-\parttitle{一、完成以下小题}{每小题 5 分，$5\times4=20$ 分}
+\NWPart{一、完成以下小题}{每小题 5 分，$5\times4=20$ 分}
 \qt{1} 化简逻辑函数 $Y$ 为最简与或式。
 \[
  Y(A,B,C,D)=\sum m(3,4,5,7,8,9,10,11)+\sum d(0,1,2,13,14,15)
@@ -85,7 +85,7 @@
 \end{figcenter}
 \writing
 \newpage
-\parttitle{二、}{20 分}
+\NWPart{二、}{20 分}
 74HC138 逻辑图如图所示，其功能描述如下。当 $S_1=1$、$\bar S_2+\bar S_3=0$ 时，译码器处于工作状态。否则，译码器被禁止，所有的输出端被封锁在高电平。工作时，
 \[
  \bar Y_0=\overline{\bar A_2\bar A_1\bar A_0},\quad
@@ -182,7 +182,7 @@
 \end{figcenter}
 \writing
 \newpage
-\parttitle{三、}{20 分}
+\NWPart{三、}{20 分}
 分析该电路工作情况，画出在时钟脉冲作用下 $Q_1$、$Q_2$ 和 $Y$ 的输出波形，设触发器初态为 0。
 \begin{figcenter}
 \begin{tikzpicture}[thick,x=1cm,y=.90cm,font=\small,dot/.style={circle,fill,inner sep=1.36pt}]
@@ -210,7 +210,7 @@
 \end{tikzpicture}
 \end{figcenter}
 \writing
-\parttitle{四、}{20 分}
+\NWPart{四、}{20 分}
 用四位二进制加法计数器 74LS161 和门电路设计一个序列信号发生电路，要求在时钟脉冲作用下，电路周期性输出脉冲序列 $1100010101$。
 \begin{figcenter}
 74LS161 功能表\par\medskip
@@ -225,7 +225,7 @@ $\times$&1&1&0&\multicolumn{2}{c|}{保\qquad 持}\\\hline
 \end{figcenter}
 \writing
 \newpage
-\parttitle{五、}{20 分}
+\NWPart{五、}{20 分}
 设计一个时序如图所示的同步时序逻辑电路，要求电路可以自启动。
 \begin{figcenter}
 \begin{tikzpicture}[x=1.08cm,y=.86cm,font=\small,>=Stealth,thick]

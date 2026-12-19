@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}线性代数}
-\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,13 +16,11 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　满分 100 分　印数栏留空　考试日期未列出\par}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{1}{10 分}
+\NWPart{1}{10 分}
 计算行列式（$D_n$ 为 $n$ 阶行列式）：
 \[
  D_n=\begin{vmatrix}
@@ -61,28 +31,28 @@
  n&n&n&\cdots&n+x
  \end{vmatrix}.
 \]
-\Space{16mm}
-\Q{2}{10 分}
+\NWSpace{16mm}
+\NWPart{2}{10 分}
 设行列式 $D=\begin{vmatrix}6&0&8&0\\4&4&4&4\\0&28&0&0\\5&3&-2&2\end{vmatrix}$，求其第四行各元素的代数余子式之和。
-\Space{16mm}
-\Q{3}{10 分}
+\NWSpace{16mm}
+\NWPart{3}{10 分}
 设矩阵 $X$ 满足 $A^*X=A^{-1}B+2X$，其中
 $A=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix},\ B=\begin{pmatrix}1&1\\1&0\\0&-1\end{pmatrix}$，求 $X$。
-\Space{20mm}
-\Q{4}{20 分}
+\NWSpace{20mm}
+\NWPart{4}{20 分}
 设列矩阵 $X=(x_1,x_2,\ldots,x_n)^T$ 满足 $X^TX=a,\ H=E-aXX^T$，其中 $a$ 是常数，证明：
 \par （1）$H$ 是对称阵；
 \par （2）$HH^T=E-2aXX^T+a^3XX^T$。
 \newpage
-\Q{5}{10 分}
+\NWPart{5}{10 分}
 已知 $n$ 阶方阵 $A$ 满足条件 $A^5=A^3$。求证：$R(A^3)+R(A^2-E)=n$。
-\Space{37mm}
-\Q{6}{20 分}
+\NWSpace{37mm}
+\NWPart{6}{20 分}
 $H(i,j)$ 表示第 $i$ 行与第 $j$ 列交叉位置的元素为 $1$，其余元素全为 $0$ 的 $n$ 阶方阵。
 \par （1）求所有与 $H(i,j)$ 乘积可交换的矩阵；
 \par （2）如果矩阵 $A$ 与所有的 $n$ 阶方阵都可交换，证明 $A=aE$，其中 $a$ 为参数。
-\Space{40mm}
-\Q{7}{10 分}
+\NWSpace{40mm}
+\NWPart{7}{10 分}
 设线性方程组为
 \[
  \begin{cases}
@@ -92,7 +62,7 @@ $H(i,j)$ 表示第 $i$ 行与第 $j$ 列交叉位置的元素为 $1$，其余元
  \end{cases}
 \]
 当 $\lambda$ 为何值时，此方程组有（1）唯一解；（2）无解；（3）有无穷解？并在有无穷解时写出其通解。
-\Space{31mm}
-\Q{8}{10 分}
+\NWSpace{31mm}
+\NWPart{8}{10 分}
 求方阵 $\begin{pmatrix}3&-2&0&-1\\0&2&2&1\\1&-2&-3&-2\\0&1&2&1\end{pmatrix}$ 的逆矩阵。
 \end{document}

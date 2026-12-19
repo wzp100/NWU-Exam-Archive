@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据库系统}
-\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -42,12 +15,11 @@
  num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
 \newcommand{\ChoiceCC}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&C．#4\end{tabularx}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单选题}{每题 1 分，共 20 分}
+\NWPart{一、单选题}{每题 1 分，共 20 分}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\
@@ -95,7 +67,7 @@
 \K{19．两段锁}\quad 两段锁保证冲突可串行化，却允许两个事务先各持一把锁再互相等对方，仍可能死锁。
 
 \K{20．访问技术}\quad ADO 用于数据访问，其他三项为服务器端页面或脚本技术。
-\Q{二、填空题}{共 8 空}
+\NWPart{二、填空题}{共 8 空}
 \K{1 至 3．体系结构与数据访问}\quad 浏览器／服务器（Browser/Server）；角色；游标。浏览器充当访问入口，服务器承载主要服务。以角色为中介向用户分配一组权限可减少重复操作。游标从查询结果集中逐条提取记录，协调 SQL 与宿主语言。
 
 \K{4．完整性约束}\quad 依四个空分别写在职工表、工作表、工作表和职工表的相应位置。
@@ -113,7 +85,7 @@ CHECK (性别 <> '男' OR 年龄 BETWEEN 18 AND 55)
    \sigma_{\text{名称}=\text{‘金山公司’}}(\text{公司})\bigr).
 \]
 
-\Q{三、简答题}{14 分}
+\NWPart{三、简答题}{14 分}
 \K{1．文件系统局限}\quad 文件结构往往与应用程序高度耦合，修改文件格式时相关程序也需调整。不同程序各自维护相近的数据，冗余大、共享差，重复副本容易不一致。跨文件约束、并发访问控制、安全和故障恢复通常由各程序自行实现，难以统一维护。
 
 \K{2．恢复原理}\quad 保留后援副本与日志等冗余信息。先写日志原则要求相关日志先于被修改的数据页持久化，提交成功前提交日志也应落盘。系统故障后先确定已提交、未完成事务及需要检查的脏页。对已提交而结果未持久化的更新，使用新值重做 REDO；对未提交而效果已写回的更新，按相反顺序使用旧值撤销 UNDO。若介质损坏，先装入有效副本，再应用日志。不同恢复算法的具体扫描次序可有区别。
@@ -129,7 +101,7 @@ T_2:&S(A),\,X(B),\,R(A)=3,\,W(B)=4,&\text{提交，释放两锁}.
 \]
 若 $T_2$ 在 $T_1$ 提交前申请 $S(A)$，须等到对方释放 $X(A)$。该调度等价于 $T_1,T_2$ 的串行顺序，结果为 $(3,4)$。
 
-\Q{四、设计题 1}{工厂、产品与职工，12 分}
+\NWPart{四、设计题 1}{工厂、产品与职工，12 分}
 \K{E-R 模型}\quad 各实体框内列出属性，主码加下划线，联系属性由椭圆标出。计划数量依赖工厂与产品组合。聘期和工资描述聘用关系，按题设每人只在一个工厂工作。
 \begin{center}
 \begin{tikzpicture}
@@ -156,7 +128,7 @@ T_2:&S(A),\,X(B),\,R(A)=3,\,W(B)=4,&\text{提交，释放两锁}.
 \end{itemize}
 若按多期保留聘用史，应另设聘用表并引入能区分各次聘用的日期或编号。本题按当前聘用关系设计。
 
-\Q{四、设计题 2}{函数依赖与分解，12 分}
+\NWPart{四、设计题 2}{函数依赖与分解，12 分}
 \K{1．依赖与码}\quad 依次用 $A,E,G,C,M$ 代表运动员编号、比赛项目、成绩、比赛类别和比赛主管。三条规则直接给出 $AE\to G,\ E\to C,\ C\to M$。$A,E$ 都不出现在右部，故任一码都须包含二者。$(AE)^+$ 能再推出 $G,C,M$，所以 $AE$ 是唯一候选码。
 
 \K{2．范式}\quad 各属性原子化时达到 1NF。因 $E\to C$，非主属性比赛类别仅依赖于复合码的一部分，违反 2NF。另有 $E\to C\to M$ 的传递依赖。
@@ -164,7 +136,7 @@ T_2:&S(A),\,X(B),\,R(A)=3,\,W(B)=4,&\text{提交，释放两锁}.
 \K{3．分解}\quad 成绩（\underline{运动员编号，比赛项目}，成绩）、项目（\underline{比赛项目}，比赛类别）、类别（\underline{比赛类别}，比赛主管）。依赖各自保留；成绩与项目交于比赛项目，决定项目表，连接后再与类别表交于比赛类别，决定类别表，故分解无损。三个子关系的决定因素都是各自的码，均达到 BCNF。
 
 \Needspace{24\baselineskip}
-\Q{四、设计题 3}{图书出库，10 分}
+\NWPart{四、设计题 3}{图书出库，10 分}
 \K{SQL Server 示例}\quad 设 \texttt{BID} 为整数主键，\texttt{QTY} 非空且非负。将库存判断和扣减放入同一条条件更新，避免先查后改时被其他事务抢占。用\href{https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql/}{\K{OUTPUT 子句}}捕获本次操作的余量。
 \begin{Code}
 CREATE PROCEDURE dbo.StockOut @bid int, @s int AS
@@ -196,7 +168,7 @@ EXEC dbo.StockOut @bid=91002, @s=6;
 SELECT QTY FROM dbo.BOOK WHERE BID=91002;
 ROLLBACK;
 \end{Code}
-\Q{四、设计题 4}{每问 2 分}
+\NWPart{四、设计题 4}{每问 2 分}
 \Hint{数量按实际供应的件数求和。表中红色若编码为“红色”，须同步替换筛选常量。第 8 问以样例库中已定义级联删除为前提，见下文。}
 \Needspace{4\baselineskip}\K{（1）按主码定位}
 \begin{Code}

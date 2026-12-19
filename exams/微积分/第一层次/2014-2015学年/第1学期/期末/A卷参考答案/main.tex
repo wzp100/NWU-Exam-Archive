@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2014–2015学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,32 +16,32 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \setlength{\medskipamount}{4pt}
-\Q{一、二}{客观题速查}
+\NWPart{一、二}{客观题速查}
 \MTable{ccccc}{1&2&3&4&5}{B&C&D&D&A\\\midrule6&7&8&9&10\\\midrule
 $-4,\ 6$&$-3f'(x_0)$&$(\pm1,\ln2)$&$\frac{\sin t}{1-\cos t}$&$\frac1{1+x^2}-\frac{3\pi}8$}
-\Q{一、单项选择题}{}
-\MAns{1}{奇偶性} 按 $a>0,\ a\ne1$。因 $\sqrt{x^2+1}>|x|$，定义域为实数集。又 $(\sqrt{x^2+1}+x)(\sqrt{x^2+1}-x)=1$，所以 $f(-x)=-f(x)$，并非恒零。
-\MAns{2}{导数判别} $f'<0$ 表示严格递减，$f''>0$ 表示斜率递增，曲线在切线上方，按本卷术语为上凹。
-\MAns{3}{不定积分的常数} 不定积分表示一族原函数，A、C 少了任意常数。求导时常数消失，B 多了 $C$。若 $F'=f$，则 $\MD(F+C)=f(x)\MD x$，D 正确。
-\MAns{4}{变上限积分} $t^2-t+1=(t-1/2)^2+3/4>0$，故 $F'(x)=3x/(x^2-x+1)$ 在 $(0,1]$ 上为正，在 $0$ 处等于零。最小值 $F(0)=0$。同卷附解将导数在闭区间内都写成严格正，应排除左端。
-\MAns{5}{右端点和} 提出 $1/n$ 后得
+\NWPart{一、单项选择题}{}
+\NWSolution{1.}{奇偶性} 按 $a>0,\ a\ne1$。因 $\sqrt{x^2+1}>|x|$，定义域为实数集。又 $(\sqrt{x^2+1}+x)(\sqrt{x^2+1}-x)=1$，所以 $f(-x)=-f(x)$，并非恒零。
+\NWSolution{2.}{导数判别} $f'<0$ 表示严格递减，$f''>0$ 表示斜率递增，曲线在切线上方，按本卷术语为上凹。
+\NWSolution{3.}{不定积分的常数} 不定积分表示一族原函数，A、C 少了任意常数。求导时常数消失，B 多了 $C$。若 $F'=f$，则 $\MD(F+C)=f(x)\MD x$，D 正确。
+\NWSolution{4.}{变上限积分} $t^2-t+1=(t-1/2)^2+3/4>0$，故 $F'(x)=3x/(x^2-x+1)$ 在 $(0,1]$ 上为正，在 $0$ 处等于零。最小值 $F(0)=0$。同卷附解将导数在闭区间内都写成严格正，应排除左端。
+\NWSolution{5.}{右端点和} 提出 $1/n$ 后得
 $\lim_{n\to\infty}\frac1n\sum_{k=1}^n[1+(k/n)^2]^{-1}=\int_0^1\frac{\MD x}{1+x^2}=\pi/4$，在 $1/2$ 与 $1$ 之间。
-\Q{二、填空题}{}
-\MAns{6}{消去零因子} 有限极限要求分子在 $-1$ 处为零，即 $a+4=0$。这时 $x^3+3x+4=(x+1)(x^2-x+4)$，消去后代 $-1$ 得 $6$。
-\MAns{7}{差商拆分} 在分子中加减 $f(x_0)$，两段分别趋于 $-2f'(x_0)$ 与 $-f'(x_0)$，相加得 $-3f'(x_0)$。令 $f(x)=x$ 也可直接核对系数。
-\MAns{8}{拐点} $y'=2x/(1+x^2)$，$y''=2(1-x^2)/(1+x^2)^2$。在 $x=\pm1$ 处均变号，函数值均为 $\ln2$。
-\MAns{9}{参数导数} $\MD y/\MD x=a\sin t/[a(1-\cos t)]$。假定 $a\ne0$，在 $t\notin2\pi\mathbb Z$ 时化为 $\cot(t/2)$，其余为尖点。
-\MAns{10}{常数代换} 记 $J=\int_0^1 f(t)\MD t$，在 $[0,1]$ 上对等式两边积分，得 $J=\pi/4+3J$，即 $J=-\pi/8$。代回得 $f(x)=1/(1+x^2)-3\pi/8$，积分还原 $-\pi/8$。
+\NWPart{二、填空题}{}
+\NWSolution{6.}{消去零因子} 有限极限要求分子在 $-1$ 处为零，即 $a+4=0$。这时 $x^3+3x+4=(x+1)(x^2-x+4)$，消去后代 $-1$ 得 $6$。
+\NWSolution{7.}{差商拆分} 在分子中加减 $f(x_0)$，两段分别趋于 $-2f'(x_0)$ 与 $-f'(x_0)$，相加得 $-3f'(x_0)$。令 $f(x)=x$ 也可直接核对系数。
+\NWSolution{8.}{拐点} $y'=2x/(1+x^2)$，$y''=2(1-x^2)/(1+x^2)^2$。在 $x=\pm1$ 处均变号，函数值均为 $\ln2$。
+\NWSolution{9.}{参数导数} $\MD y/\MD x=a\sin t/[a(1-\cos t)]$。假定 $a\ne0$，在 $t\notin2\pi\mathbb Z$ 时化为 $\cot(t/2)$，其余为尖点。
+\NWSolution{10.}{常数代换} 记 $J=\int_0^1 f(t)\MD t$，在 $[0,1]$ 上对等式两边积分，得 $J=\pi/4+3J$，即 $J=-\pi/8$。代回得 $f(x)=1/(1+x^2)-3\pi/8$，积分还原 $-\pi/8$。
 \Hint{同卷四页附解没有第 11 至 13 题。这三题按原卷照片补录、独立求解。}
 \newpage
-\Q{三、计算题与证明题}{}
-\MAns{11}{对数与积分平均值} (1) 当 $x\to+\infty$ 时，$\pi/2-\arctan x=\arctan(1/x)\sim1/x$。取对数得
+\NWPart{三、计算题与证明题}{}
+\NWSolution{11.}{对数与积分平均值} (1) 当 $x\to+\infty$ 时，$\pi/2-\arctan x=\arctan(1/x)\sim1/x$。取对数得
 \[
  \frac{\ln(\arctan(1/x))}{\ln x}=\frac{-\ln x+o(1)}{\ln x}\to-1,
  \quad\text{原极限为 }\boxed{\ME^{-1}}.
@@ -80,26 +52,26 @@ $\lim_{n\to\infty}\frac1n\sum_{k=1}^n[1+(k/n)^2]^{-1}=\int_0^1\frac{\MD x}{1+x^2
  \longrightarrow\boxed{af(a)} .
 \]
 原文“$x$ 连续”并未限制 $f$，无法保证结论。例如 $a=1$，$f(t)=\mathbf1_{\{t>1\}}$，则左极限为 $0$ 而右极限为 $1$。
-\MAns{12}{分部积分与部分分式} (1) 以 $\arctan x$ 为被求导项，
+\NWSolution{12.}{分部积分与部分分式} (1) 以 $\arctan x$ 为被求导项，
 \[
  I=\left[\frac{x^2}2\arctan x\right]_0^1-\frac12\int_0^1\left(1-\frac1{1+x^2}\right)\MD x
  =\boxed{\frac\pi4-\frac12}.
 \]
 (2) $1/(x^3+x)=1/x-x/(1+x^2)$，所以原函数为 $\boxed{\ln|x|-\frac12\ln(1+x^2)+C}$，分别在 $x>0$ 或 $x<0$ 取常数。求导通分即得原式。
-\MAns{13}{隐式求导} 已知点满足 $4-4+4=4$。由 $2x+y+(x+2y)y'=0$，知 $y'(2)=-2/(-2)=1$。故切线 $y=x-4$，法线 $y=-x$。两者过 $(2,-2)$，斜率乘积为 $-1$。
-\MAns{14}{罗尔定理} 取 $g(x)=\ME^x f(x)$。由假设知 $g$ 在闭区间连续、开区间可导，且 $g(0)=g(1)=0$。故存在 $\xi\in(0,1)$ 使 $0=g'(\xi)=\ME^\xi[f'(\xi)+f(\xi)]$，除以正数 $\ME^\xi$ 即证。
-\MAns{15}{奇偶性与三角换元} 含 $x$ 的奇函数项积分为零。对余项令 $x=2\sin t$，
+\NWSolution{13.}{隐式求导} 已知点满足 $4-4+4=4$。由 $2x+y+(x+2y)y'=0$，知 $y'(2)=-2/(-2)=1$。故切线 $y=x-4$，法线 $y=-x$。两者过 $(2,-2)$，斜率乘积为 $-1$。
+\NWSolution{14.}{罗尔定理} 取 $g(x)=\ME^x f(x)$。由假设知 $g$ 在闭区间连续、开区间可导，且 $g(0)=g(1)=0$。故存在 $\xi\in(0,1)$ 使 $0=g'(\xi)=\ME^\xi[f'(\xi)+f(\xi)]$，除以正数 $\ME^\xi$ 即证。
+\NWSolution{15.}{奇偶性与三角换元} 含 $x$ 的奇函数项积分为零。对余项令 $x=2\sin t$，
 \[
  I=-4\int_0^2(4-x^2)^{3/2}\MD x
  =-64\int_0^{\pi/2}\cos^4t\MD t=-64\cdot\frac{3\pi}{16}=\boxed{-12\pi}.
 \]
 末步可用 $8\cos^4t=3+4\cos2t+\cos4t$ 验证。原被积函数非正，符号相符。
-\MAns{16}{圆环法} 在 $0\le y\le1$ 时，内外半径分别为 $y^2,\sqrt y$，故
+\NWSolution{16.}{圆环法} 在 $0\le y\le1$ 时，内外半径分别为 $y^2,\sqrt y$，故
 \[
  V=\pi\int_0^1(y-y^4)\MD y=\boxed{3\pi/10}.
 \]
 用柱壳法得 $2\pi\int_0^1x(\sqrt x-x^2)\MD x=2\pi(2/5-1/4)$，相同。
-\MAns{17}{中点作差} 令 $m=(a+b)/2$。由单调性，$(x-m)[f(x)-f(m)]\ge0$。又 $\int_a^b(x-m)\MD x=0$，故
+\NWSolution{17.}{中点作差} 令 $m=(a+b)/2$。由单调性，$(x-m)[f(x)-f(m)]\ge0$。又 $\int_a^b(x-m)\MD x=0$，故
 \[
  2\int_a^b xf(x)\MD x-(a+b)\int_a^b f(x)\MD x
  =2\int_a^b(x-m)[f(x)-f(m)]\MD x\ge0 .

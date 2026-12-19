@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字信号处理}
-\fancyhead[R]{\footnotesize 2011–2012学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,39 +11,40 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单项选择题}{答案速查}
+\NWPart{一、单项选择题}{答案速查}
 \begin{center}
 \begin{tabular}{@{}lccccc@{}}\toprule
 题号&1&2&3&4&5\\\midrule 答案&C&D&A&A&C\\\bottomrule
 \end{tabular}
 \end{center}
-\keypt{1．因果稳定性}冲激响应在 $n<0$ 为零，故因果。$\sum_{n=0}^{\infty}3^n$ 发散，冲激输入已产生无界输出，不稳定。
-\keypt{2．离散性}DFT 以 $N$ 个离散频点表示 $N$ 个离散时域样值。二域均离散。
-\keypt{3．左边序列}对 $a\ne0$，令 $m=-n$，则 $X(z)=-\sum_{m=1}^\infty(z/a)^m=1/(1-az^{-1})$。公比的模必须小于 1，故 $|z|<|a|$，包含原点，不含边界。
-\keypt{4．极点映射}左半平面极点对应随时间衰减的指数，离散化后极点应在单位圆内，保证因果实现时单位圆落在 ROC 内。
-\keypt{5．零极点几何}极点到考察点的距离出现在幅值分母，故未抵消的极点靠近单位圆时可能形成峰。原点到单位圆上各点的距离均为 1，不影响幅频形状。
-\Q{二、填空题}{答案速查}
+\NWSolution{1.}{因果稳定性}冲激响应在 $n<0$ 为零，故因果。$\sum_{n=0}^{\infty}3^n$ 发散，冲激输入已产生无界输出，不稳定。
+\NWSolution{2.}{离散性}DFT 以 $N$ 个离散频点表示 $N$ 个离散时域样值。二域均离散。
+\NWSolution{3.}{左边序列}对 $a\ne0$，令 $m=-n$，则 $X(z)=-\sum_{m=1}^\infty(z/a)^m=1/(1-az^{-1})$。公比的模必须小于 1，故 $|z|<|a|$，包含原点，不含边界。
+\NWSolution{4.}{极点映射}左半平面极点对应随时间衰减的指数，离散化后极点应在单位圆内，保证因果实现时单位圆落在 ROC 内。
+\NWSolution{5.}{零极点几何}极点到考察点的距离出现在幅值分母，故未抵消的极点靠近单位圆时可能形成峰。原点到单位圆上各点的距离均为 1，不影响幅频形状。
+\NWPart{二、填空题}{答案速查}
 \begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
 1&$\cos4\omega$\\2&5\\3&$\ge32$\\4&反馈支路，级联\\
 5&直接型、级联型、线性相位型、频率采样型\\\bottomrule
 \end{tabularx}
-\keypt{1．对称冲激}提前、延迟 4 点的 DTFT 相加后得到 $(\eu^{4\iu\omega}+\eu^{-4\iu\omega})/2=\cos4\omega$。
-\keypt{2．抽头}沿主链每经过一个 $z^{-1}$，时标减 1。第一支路没有延时，$h(0)=2$，以后各系数依次为 $3,4,5,6,7$。代入冲激输入正好得到表中抽头，且直流增益为 $2+3+4+5+6+7=27$。第 3 个延时之后的抽头正是 5。
-\keypt{3．频域采样}取 $N$ 点频域样值作 IDFT，得到按 $N$ 折叠的序列。原序列从 0 开始连续 32 个非零点，故至少需 32 点。
-\keypt{4．IIR}有限阶 IIR 的常用实现包含反馈支路。级联型以一、二阶节分组存放零极点，便于局部调整。
-\keypt{5．FIR}分别可按多项式系数、乘积因式、对称抽头折叠或频域等距样值实现。
+\NWSolution{1.}{对称冲激}提前、延迟 4 点的 DTFT 相加后得到 $(\eu^{4\iu\omega}+\eu^{-4\iu\omega})/2=\cos4\omega$。
+\NWSolution{2.}{抽头}沿主链每经过一个 $z^{-1}$，时标减 1。第一支路没有延时，$h(0)=2$，以后各系数依次为 $3,4,5,6,7$。代入冲激输入正好得到表中抽头，且直流增益为 $2+3+4+5+6+7=27$。第 3 个延时之后的抽头正是 5。
+\NWSolution{3.}{频域采样}取 $N$ 点频域样值作 IDFT，得到按 $N$ 折叠的序列。原序列从 0 开始连续 32 个非零点，故至少需 32 点。
+\NWSolution{4.}{IIR}有限阶 IIR 的常用实现包含反馈支路。级联型以一、二阶节分组存放零极点，便于局部调整。
+\NWSolution{5.}{FIR}分别可按多项式系数、乘积因式、对称抽头折叠或频域等距样值实现。
 \newpage
-\Q{三、1　系统性质}{固定下限与时移}
+\NWPart{三、1　系统性质}{固定下限与时移}
 \keypt{（1）偏置}输入为 0 时输出 3，所以非线性。无论先后顺序，移位 $k$ 都给出 $2x(n-k)+3$，故为时不变系统。
 \keypt{（2）累加器}对 $y(n)=\sum_{m=0}^n x(m)$，求和对输入线性。固定下限 0 时，先移位一位得 $\sum_{m=-1}^{n-1}x(m)$，先求和再移位得 $\sum_{m=0}^{n-1}x(m)$，在 $n\ge1$ 相差 $x(-1)$。故对全体双边输入为线性时变。若只讨论从 0 开始、负下标补零的输入和右移，或题意为从 $-\infty$ 起的累加器，则可写 $y=x*u$，在相应定义域内是 LTI。
-\Q{三、2　线性卷积与时域波形}{长度 3 与长度 3}
+\NWPart{三、2　线性卷积与时域波形}{长度 3 与长度 3}
 \keypt{（1）卷积}$x_2$ 在 $0,1,2$ 各为 1，所以 $x_l(n)=x_1(n)+x_1(n-1)+x_1(n-2)$。逐点得到
 \[
  x_l=\{1,\ 1+3,\ 1+3+2,\ 3+2,\ 2\}=\boxed{\{1,4,6,5,2\}},\quad n=0,\ldots,4.
@@ -89,7 +63,7 @@
 其余均为 0，序列和 $18=(1+3+2)(1+1+1)$。
 \keypt{（2）圆周卷积}必须将两序列补零到共同的 $N\ge3+3-1=5$ 点，按模 $N$ 循环卷积，这时没有重叠。若 $N=4$，末项 2 会加到首项 1 上，直接验证不相等。
 \newpage
-\Q{三、3　因果稳定系统}{零极点、幅频响应与复指数输入}
+\NWPart{三、3　因果稳定系统}{零极点、幅频响应与复指数输入}
 \keypt{（1）系统函数}对差分方程作零状态变换，将反馈项移至左边，有
 \[
  H(z)=\frac{1+0.6z^{-1}}{1-0.8z^{-1}}=\frac{z+0.6}{z-0.8},\qquad |z|>0.8 .
@@ -130,7 +104,7 @@
 \]
 把 $y(n)=Cx(n)$ 代回原式，恰有 $C(1-0.8\eu^{-\iu\pi/4})=1+0.6\eu^{-\iu\pi/4}$。
 \newpage
-\Q{三、4　两种离散化}{统一使用 $q=z^{-1}$}
+\NWPart{三、4　两种离散化}{统一使用 $q=z^{-1}$}
 \keypt{（1）双线性变换}因 $T=0.5$，$s=4(1-q)/(1+q)$。由 $2s^2+3s+1=(2s+1)(s+1)$，
 \[
  H_B(z)=\frac{(1+q)^2}{(9-7q)(5-3q)}

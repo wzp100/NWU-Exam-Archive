@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字信号处理}
-\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,49 +11,50 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单项选择题}{答案速查}
+\NWPart{一、单项选择题}{答案速查}
 \begin{center}
 \begin{tabular}{@{}lccccc@{}}\toprule
 题号&1&2&3&4&5\\\midrule 答案&C&A&D&B（通常条件）&C\\\bottomrule
 \end{tabular}
 \end{center}
-\keypt{1．时变增益}固定序列 $g(n)=\cos(2\pi n/5+\pi/8)$ 与输入相乘满足叠加，但移位输入后乘的是 $g(n)$，移位输出后乘的是 $g(n-k)$。取常数输入、$k=1$ 即得反例，故线性时变。
-\keypt{2．原点因子}单位圆上 $|z^m|=1$，故原点处的零极点不改变幅值，只可能改变相位。
-\keypt{3．时域混叠}恢复长度 32 的矩形序列需 $N\ge32$。16 点时下标相差 16 的值折叠相加，不能直接恢复。
-\keypt{4．量化误差}级联型按节放置零极点，调整方便。并联型各支路的局部误差不会通过后级级联放大，按常见教材的定性比较可填并联型。严格比较舍入噪声还取决于字长、量化位置、各节缩放和信号统计，不能从拓扑一项推出无条件最小。
-\keypt{5．频率映射}$s=\iu\Omega$ 对应 $z=\eu^{\iu\Omega T}$ 或 $(1+\iu\Omega T/2)/(1-\iu\Omega T/2)$，模都等于 1。左半平面才映到圆内，印刷题问的是虚轴。
-\Q{二、填空题}{答案速查}
+\NWSolution{1.}{时变增益}固定序列 $g(n)=\cos(2\pi n/5+\pi/8)$ 与输入相乘满足叠加，但移位输入后乘的是 $g(n)$，移位输出后乘的是 $g(n-k)$。取常数输入、$k=1$ 即得反例，故线性时变。
+\NWSolution{2.}{原点因子}单位圆上 $|z^m|=1$，故原点处的零极点不改变幅值，只可能改变相位。
+\NWSolution{3.}{时域混叠}恢复长度 32 的矩形序列需 $N\ge32$。16 点时下标相差 16 的值折叠相加，不能直接恢复。
+\NWSolution{4.}{量化误差}级联型按节放置零极点，调整方便。并联型各支路的局部误差不会通过后级级联放大，按常见教材的定性比较可填并联型。严格比较舍入噪声还取决于字长、量化位置、各节缩放和信号统计，不能从拓扑一项推出无条件最小。
+\NWSolution{5.}{频率映射}$s=\iu\Omega$ 对应 $z=\eu^{\iu\Omega T}$ 或 $(1+\iu\Omega T/2)/(1-\iu\Omega T/2)$，模都等于 1。左半平面才映到圆内，印刷题问的是虚轴。
+\NWPart{二、填空题}{答案速查}
 \begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
 1&单位圆上\\2&9\\3&3，4，2，1\\4&直接型、并联型、级联型\\5&吉布斯\\\bottomrule
 \end{tabularx}
-\keypt{1．频域采样}对区间 $0\le n<N$ 的有限序列，将 $z_k=\eu^{\iu2\pi k/N}$ 代入 $X(z)$，即定义式中的 $N$ 点 DFT。
-\keypt{2．线性卷积}两矩形序列支撑均为 $0,\dots,4$，相卷积后为 $0,\dots,8$，共 $5+5-1=9$ 项。首末系数都为 1。
-\keypt{3．基 2 蝶形}8 点需 $\log_2 8=3$ 级，每级 $8/2=4$ 个蝶形。一个蝶形对 $A,B$ 计算 $A\pm WB$，共两次复数加减和一次复乘。
-\keypt{4．网络结构}直接型来自差分式，因式分解后按节相乘为级联，部分分式相加为并联。
-\keypt{5．截断振铃}在理想频响的间断附近加窗后会出现过冲及振荡，矩形窗加长主要缩窄振荡区域，并不让最大过冲趋零。
+\NWSolution{1.}{频域采样}对区间 $0\le n<N$ 的有限序列，将 $z_k=\eu^{\iu2\pi k/N}$ 代入 $X(z)$，即定义式中的 $N$ 点 DFT。
+\NWSolution{2.}{线性卷积}两矩形序列支撑均为 $0,\dots,4$，相卷积后为 $0,\dots,8$，共 $5+5-1=9$ 项。首末系数都为 1。
+\NWSolution{3.}{基 2 蝶形}8 点需 $\log_2 8=3$ 级，每级 $8/2=4$ 个蝶形。一个蝶形对 $A,B$ 计算 $A\pm WB$，共两次复数加减和一次复乘。
+\NWSolution{4.}{网络结构}直接型来自差分式，因式分解后按节相乘为级联，部分分式相加为并联。
+\NWSolution{5.}{截断振铃}在理想频响的间断附近加窗后会出现过冲及振荡，矩形窗加长主要缩窄振荡区域，并不让最大过冲趋零。
 \newpage
-\Q{三、判断题}{答案速查}
+\NWPart{三、判断题}{答案速查}
 \begin{center}
 \begin{tabular}{@{}lccccc@{}}\toprule
 题号&1&2&3&4&5\\\midrule 答案&对&错&对&通常对&对\\\bottomrule
 \end{tabular}
 \end{center}
-\keypt{1．极点}对化简后的因果有理系统，ROC 在最外极点外且必须包含单位圆，故所有极点模严格小于 1。
-\keypt{2．左边序列}例如 $-a^nu(-n-1)$ 的 ROC 是 $|z|<|a|$。题把圆内说成了圆外。
-\keypt{3．栅栏效应}补零增加 DFT 采样点，栅格间距 $f_s/N$ 缩小，可更接近实际谱峰，故能减小栅栏效应。没有增加真实观测时间，不能靠补零把两个相近的谱峰真正分开。
-\keypt{4．同指标阶数}按常用幅频指标，IIR 可用极点形成陡峭过渡带，通常较低阶即可达到相同要求。该比较是工程经验，若要求严格线性相位、特殊幅度形状或对任意设计断言，则不是无条件定理。
-\keypt{5．理想采样}时域乘冲激串，频域变为间隔 $f_s$ 的移位谱之和 $X_s(f)=\frac1T\sum_{k\in\mathbb Z}X(f-k f_s)$，故周期性复制。
-\Q{四、1　因果与稳定}{逐一检验}
+\NWSolution{1.}{极点}对化简后的因果有理系统，ROC 在最外极点外且必须包含单位圆，故所有极点模严格小于 1。
+\NWSolution{2.}{左边序列}例如 $-a^nu(-n-1)$ 的 ROC 是 $|z|<|a|$。题把圆内说成了圆外。
+\NWSolution{3.}{栅栏效应}补零增加 DFT 采样点，栅格间距 $f_s/N$ 缩小，可更接近实际谱峰，故能减小栅栏效应。没有增加真实观测时间，不能靠补零把两个相近的谱峰真正分开。
+\NWSolution{4.}{同指标阶数}按常用幅频指标，IIR 可用极点形成陡峭过渡带，通常较低阶即可达到相同要求。该比较是工程经验，若要求严格线性相位、特殊幅度形状或对任意设计断言，则不是无条件定理。
+\NWSolution{5.}{理想采样}时域乘冲激串，频域变为间隔 $f_s$ 的移位谱之和 $X_s(f)=\frac1T\sum_{k\in\mathbb Z}X(f-k f_s)$，故周期性复制。
+\NWPart{四、1　因果与稳定}{逐一检验}
 \keypt{（1）$3^nu(n)$}负下标处为零，系统因果。取有界单位冲激输入即输出增长指数，且 $\sum_n|h(n)|=\infty$，系统不稳定。
 \keypt{（2）$\delta(n+4)$}卷积给 $y(n)=x(n+4)$，依赖未来输入，系统非因果。绝对和为 1，且 $\sup|y(n)|=\sup|x(n)|$，所以稳定。
-\Q{四、2　一阶系统}{零极点与约消}
+\NWPart{四、2　一阶系统}{零极点与约消}
 \keypt{（1）范围}零初态下 $(1-bz^{-1})Y=(1-az^{-1})X$，所以
 \[
  H(z)=\frac{z-a}{z-b},\qquad
@@ -88,7 +62,7 @@
 \]
 后一项只在 $n\ge1$ 计算。若 $a\ne b$，因果 ROC 为 $|z|>|b|$，稳定要求 $|b|<1$，对 $a$ 没有额外限制。若 $a=b$ 则约消为 1，零状态输入输出总是稳定，内部递推若还要求初态扰动衰减仍需 $|b|<1$。
 \newpage
-\Q{四、2　一阶系统（续）}{幅频特性}
+\NWPart{四、2　一阶系统（续）}{幅频特性}
 \keypt{（2）代入与作图}令 $a=1/2,b=-1/2$，则
 \[
  |H(\eu^{\iu\omega})|
@@ -106,7 +80,7 @@
 \end{tikzpicture}
 \end{center}
 在 $0,\pi/2,\pi$ 分别取 $1/3,1,3$，从直流至 $\pi$ 单调递增，关于 $\pi$ 对称并以 $2\pi$ 为周期。零点靠近正实轴、极点靠近负实轴也给出同样趋势。
-\Q{四、3　谱分析}{记录时长与采样间隔}
+\NWPart{四、3　谱分析}{记录时长与采样间隔}
 \keypt{（1）教材临界值}取 $T_p=NT$ 和 $F=f_s/N=1/T_p$。由分辨率与奈奎斯特条件，
 \[
  T_p\ge0.1\,\mathrm{s},\qquad
@@ -117,7 +91,7 @@
 \keypt{（2）分辨率提高一倍}要求 $F\le5\,\mathrm{Hz}$，同采样率时需 $T_p\ge0.2\,\mathrm{s}$，故 $N_{\min}=\boxed{1600}$。若取基 2 FFT 对应长度，可选 1024、2048 个真实样点。
 \Hint{若需对恰好 4 kHz 的任意相位正弦也保证不丢失，应严格取 $f_s>8$ kHz，即 $T<125\,\mu$s，此时 125 只是上确界。将采样率选在临界值稍上方，最少整数样点可分别取 801 与 1601。}
 \newpage
-\Q{四、4　脉冲响应不变法}{采样间隔 $T=2$ 与直接 II 型}
+\NWPart{四、4　脉冲响应不变法}{采样间隔 $T=2$ 与直接 II 型}
 \keypt{（1）模拟冲激响应}
 \[
  H_a(s)=\frac1{2(s+1/2)(s+1)}

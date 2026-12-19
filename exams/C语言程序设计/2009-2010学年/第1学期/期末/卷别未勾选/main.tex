@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}C语言程序设计}
-\fancyhead[R]{\footnotesize 2009–2010学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
@@ -36,16 +9,16 @@
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\quad A、B 栏均未勾选\quad 考试日期、印数未列出。
+
 
 \K{注意}\quad 请将答案写在统一配发的答题纸上。
-\Warn{两张卷首依次印 2009--2010、2010--2011 学年，两处出题日均印 2010 年 12 月 15 日。依首页编目，保留差异。所附答题纸原题名为《程序设计基础》。代码中的中文引号和标点用对应的半角形式。}
-\Q{一、单项选择题}{每小题 2 分，共 20 分}
+\NWNote{两张卷首依次印 2009--2010、2010--2011 学年，两处出题日均印 2010 年 12 月 15 日。依首页编目，保留差异。所附答题纸原题名为《程序设计基础》。代码中的中文引号和标点用对应的半角形式。}
+\NWPart{一、单项选择题}{每小题 2 分，共 20 分}
 \par\noindent\textbf{1．}\blank 是合法的用户自定义标识符。
 \ChoiceRow{\texttt{b-b}}{\texttt{float}}{\texttt{<fr>}}{\texttt{isw}}
 \medskip
@@ -89,7 +62,7 @@ main()
 
 
 \newpage
-\Q{二、判断题}{每小题 2 分，共 20 分}
+\NWPart{二、判断题}{每小题 2 分，共 20 分}
 \begin{enumerate}[itemsep=10pt]
 \item C 语言源程序文件通过了编译、连接之后，生成一个后缀为 .EXE 的文件。\hfill （\quad ）
 \item 结构化程序设计的三种基本结构是选择、循环和函数。\hfill （\quad ）
@@ -103,7 +76,7 @@ main()
 \item 若有定义 \texttt{char *p="computer";} 则表示 p 的值是字符串 \texttt{" computer "}。\hfill （\quad ）
 \end{enumerate}
 
-\Q{三、填空题}{每小题 2 分，共 10 分}
+\NWPart{三、填空题}{每小题 2 分，共 10 分}
 \begin{enumerate}[itemsep=12pt]
 \item \texttt{x=6;} C 语言表达式 \texttt{5>x>7} 的值是 \blank 。
 \item C 语言中 \texttt{putchar(c)} 函数的功能是 \underline{\hspace{68mm}}。
@@ -112,7 +85,7 @@ main()
 \item 一个只在定义它的函数中使用的变量称为 \blank 。
 \end{enumerate}
 \newpage
-\Q{四、读程序写结果}{每小题 5 分，共 30 分}
+\NWPart{四、读程序写结果}{每小题 5 分，共 30 分}
 \K{1．}写出下列程序的运行结果。
 \begin{Code}
 change(int x, int y)
@@ -124,7 +97,7 @@ main()
     printf("%d,%d\n",x,y);
 }
 \end{Code}
-\Space{5mm}
+\NWSpace{5mm}
 \K{2．}写出下列程序的运行结果。
 \begin{Code}
 main()
@@ -136,7 +109,7 @@ main()
     }
 }
 \end{Code}
-\Space{5mm}
+\NWSpace{5mm}
 \K{3．}写出下列程序的运行结果。
 \begin{Code}
 main()
@@ -149,7 +122,7 @@ main()
     printf("%d  %d  %d  ",*p,m,n);
 }
 \end{Code}
-\Space{5mm}
+\NWSpace{5mm}
 \newpage
 \K{4．}下列程序段的输出是 \blank 。
 \begin{Code}
@@ -167,7 +140,7 @@ main()
     printf("%d  %d\n",k,f(k));
 }
 \end{Code}
-\Space{5mm}
+\NWSpace{5mm}
 \K{5．}写出下列程序的运行结果。
 \begin{Code}
 main()
@@ -183,7 +156,7 @@ main()
     }
 }
 \end{Code}
-\Space{5mm}
+\NWSpace{5mm}
 \K{6．}写出下列程序的运行结果。
 \begin{Code}
 int f(int b[],int n)
@@ -200,11 +173,11 @@ main()
     printf("%d\n",f(a,10));
 }
 \end{Code}
-\Space{5mm}
+\NWSpace{5mm}
 
 \newpage
-\Q{五、编程题}{每题 10 分，共 20 分}
-\K{1．}求 $3\times3$ 矩阵的主对角线元素之和。要求矩阵从键盘中获得。\Space{79mm}
+\NWPart{五、编程题}{每题 10 分，共 20 分}
+\K{1．}求 $3\times3$ 矩阵的主对角线元素之和。要求矩阵从键盘中获得。\NWSpace{79mm}
 
 \K{2．}设有 10 位候选人编号分别为 $1,2,\ldots,10$，竞选学生会主席，900 名同学参加了投票，每人只能投 1 位候选人，选谁就投谁的编号。请编写程序实现下列要求。
 \begin{enumerate}[label=（\arabic*）]
@@ -213,22 +186,22 @@ main()
 \end{enumerate}
 \newpage
 \begin{center}{\Large\heiti\color{ink}《程序设计基础》答题纸}\end{center}
-\Q{一、单项选择题}{每小题 2 分，共 20 分}
+\NWPart{一、单项选择题}{每小题 2 分，共 20 分}
 \begin{center}\begin{tabular}{|*{10}{c|}}\hline
 1&2&3&4&5&6&7&8&9&10\\\hline
 \rule[-3mm]{0pt}{9mm}&&&&&&&&&\\\hline
 \end{tabular}\end{center}
-\Q{二、判断题}{每小题 2 分，共 20 分}
+\NWPart{二、判断题}{每小题 2 分，共 20 分}
 \begin{center}\begin{tabular}{|*{10}{c|}}\hline
 1&2&3&4&5&6&7&8&9&10\\\hline
 \rule[-3mm]{0pt}{9mm}&&&&&&&&&\\\hline
 \end{tabular}\end{center}
-\Q{三、填空题}{每小题 2 分，共 10 分}
+\NWPart{三、填空题}{每小题 2 分，共 10 分}
 1．\blank\quad 2．\underline{\hspace{48mm}}\quad 3．\underline{\hspace{46mm}}
 
 4．\blank\quad 5．\underline{\hspace{48mm}}
-\Q{四、读程序写结果}{每小题 5 分，共 30 分}
+\NWPart{四、读程序写结果}{每小题 5 分，共 30 分}
 \foreach \i in {1,2,3,4,5,6}{\i．\underline{\hspace{115mm}}\par\smallskip}
-\Q{五、编程题}{每题 10 分，共 20 分}
+\NWPart{五、编程题}{每题 10 分，共 20 分}
 \K{注意}\quad 空白不够写反面！
 \end{document}

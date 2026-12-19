@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2024–2025学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -42,52 +14,52 @@
 \newcommand{\Mabcd}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(a)\ #1&(b)\ #2&(c)\ #3&(d)\ #4\end{tabularx}\par}
 \newcommand{\MTable}[3]{\begin{center}\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2\\\midrule #3\\\bottomrule\end{tabular*}\end{center}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 {\small\heiti 答题说明：请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
-\Q{一、单项选择题}{每题 4 分，共 20 分}
-\MI{1} 数列 $\{a_n\}$ 无界是数列发散的\MPick。
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\NWItem{1.} 数列 $\{a_n\}$ 无界是数列发散的\MPick。
 \MPair{充分非必要条件}{必要非充分条件}{充分必要条件}{既非充分又非必要条件}
-\MI{2} 函数 $f(x)=\dfrac{x\ln|x|}{x^2-3x+2}$ 的间断点的个数为\MPick。
+\NWItem{2.} 函数 $f(x)=\dfrac{x\ln|x|}{x^2-3x+2}$ 的间断点的个数为\MPick。
 \MRow{$0$}{$1$}{$2$}{$3$}
-\MI{3} 当 $x\to0^+$ 时，与 $\sqrt x$ 等价的无穷小是\MPick。
+\NWItem{3.} 当 $x\to0^+$ 时，与 $\sqrt x$ 等价的无穷小是\MPick。
 \MRow{$\sin\sqrt x$}{$1-\ME^{\sqrt x}$}{$\sqrt{1+\sqrt x}-1$}{$\ln(1-\sqrt x)$}
-\MI{4} 设 $f(x)=(x^2-1)(x^2-4)$，则 $f'(x)=0$ 有\MPick。
+\NWItem{4.} 设 $f(x)=(x^2-1)(x^2-4)$，则 $f'(x)=0$ 有\MPick。
 \MRow{一个实根}{两个实根}{三个实根}{四个实根}
-\MI{5} 在下列反常积分中收敛的是\MPick。
+\NWItem{5.} 在下列反常积分中收敛的是\MPick。
 \MPair{$\displaystyle\int_2^{+\infty}\frac{\ln x}x\MD x$}{$\displaystyle\int_2^{+\infty}\frac1{x(\ln x)^{1/2}}\MD x$}{$\displaystyle\int_2^{+\infty}\frac1{x\ln x}\MD x$}{$\displaystyle\int_2^{+\infty}\frac1{x(\ln x)^2}\MD x$}
-\Q{二、填空题}{每题 4 分，共 20 分}
-\MI{6} 若 $\displaystyle\lim_{x\to0}\frac{\sin kx}{x(x+2)}=3$，则 $k=$\MF。
-\MI{7} 由方程 $y^2-2xy+9=0$ 确定了隐函数 $y=y(x)$，则 $\MD y=$\MF[40mm]。
-\MI{8} 由参数方程 $\begin{cases}x=\ln(1+t^2),\\y=t-\arctan t\end{cases}$ 确定的函数 $y$ 的导数 $\dfrac{\MD y}{\MD x}=$\MF。
-\MI{9} 曲线 $f(x)=\dfrac1{1+x^2}$ 在 $(-\infty,+\infty)$ 的上凸区间是\MF[45mm]。
-\MI{10} 曲线 $f(x)=\dfrac23 x^{3/2}$ 上相应于 $0\le x\le3$ 的一段弧长为\MF。
+\NWPart{二、填空题}{每题 4 分，共 20 分}
+\NWItem{6.} 若 $\displaystyle\lim_{x\to0}\frac{\sin kx}{x(x+2)}=3$，则 $k=$\MF。
+\NWItem{7.} 由方程 $y^2-2xy+9=0$ 确定了隐函数 $y=y(x)$，则 $\MD y=$\MF[40mm]。
+\NWItem{8.} 由参数方程 $\begin{cases}x=\ln(1+t^2),\\y=t-\arctan t\end{cases}$ 确定的函数 $y$ 的导数 $\dfrac{\MD y}{\MD x}=$\MF。
+\NWItem{9.} 曲线 $f(x)=\dfrac1{1+x^2}$ 在 $(-\infty,+\infty)$ 的上凸区间是\MF[45mm]。
+\NWItem{10.} 曲线 $f(x)=\dfrac23 x^{3/2}$ 上相应于 $0\le x\le3$ 的一段弧长为\MF。
 \newpage
-\Q{三、计算题与证明}{每题 10 分，共 60 分}
-\MI{11} 计算下列极限。
+\NWPart{三、计算题与证明}{每题 10 分，共 60 分}
+\NWItem{11.} 计算下列极限。
 \[
  (1)\ \lim_{n\to\infty}\frac1n\sum_{i=1}^n\sqrt{1+\frac in}
  \qquad\qquad
  (2)\ \lim_{x\to0}\frac{\displaystyle\int_0^{x^2}t\sin t\MD t}{x^6}
 \]
-\Space{50mm}
-\MI{12} 求函数 $y=\dfrac{2x}{(x-1)^2}$ 的单调区间、极值点、渐近线。
-\Space{54mm}
-\MI{13} 计算定积分。
+\NWSpace{50mm}
+\NWItem{12.} 求函数 $y=\dfrac{2x}{(x-1)^2}$ 的单调区间、极值点、渐近线。
+\NWSpace{54mm}
+\NWItem{13.} 计算定积分。
 \[
  (1)\ \int_{1/\ME}^{\ME}2x|\ln x|\MD x
  \qquad\qquad
  (2)\ \int_{-1}^1(x^2-2x)\sqrt{1-x^2}\MD x
 \]
 \newpage
-\MI{14} 设曲线 $y=(x-1)^2$ 在点 $(2,1)$ 处的法线、$x$ 轴及该曲线所围成的区域为 $D$，求区域 $D$ 的面积以及该区域绕 $x$ 轴旋转一周的旋转体积。
-\Space{68mm}
-\MI{15} 证明当 $x>0$ 时，$x-\dfrac{x^2}2+\dfrac{x^3}3>\ln(1+x)$。
-\Space{62mm}
-\MI{16} 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，$f(0)f(1)<0$。证明：存在 $\xi\in(0,1)$，使得
+\NWItem{14.} 设曲线 $y=(x-1)^2$ 在点 $(2,1)$ 处的法线、$x$ 轴及该曲线所围成的区域为 $D$，求区域 $D$ 的面积以及该区域绕 $x$ 轴旋转一周的旋转体积。
+\NWSpace{68mm}
+\NWItem{15.} 证明当 $x>0$ 时，$x-\dfrac{x^2}2+\dfrac{x^3}3>\ln(1+x)$。
+\NWSpace{62mm}
+\NWItem{16.} 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，$f(0)f(1)<0$。证明：存在 $\xi\in(0,1)$，使得
 \[
  f(\xi)\ME^\xi+f'(\xi)(\ME^\xi-1)=0.
 \]

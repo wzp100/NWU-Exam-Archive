@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}电子信息科学与技术专业实验}
-\fancyhead[R]{\footnotesize 2019–2020学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{listings}
 \lstset{language=Verilog,basicstyle=\small\ttfamily,keywordstyle=\color{ink}\bfseries,commentstyle=\color{tealnote},numberstyle=\scriptsize\color{gray},tabsize=2,showstringspaces=false,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
 
@@ -36,16 +9,16 @@
 \newcommand{\pinsource}{见 \href{https://www.terasic.com.tw/wiki/images/f/f2/DE2_115_manual.pdf}{Terasic DE2-115 手册}表 4-1、4-3。LED 为高电平点亮，红灯所在 I/O 标准为 2.5 V。滑动开关的 I/O 标准按 JP7 实际设置。约束前应核对随板工程的引脚表。}
 \newcommand{\pinsteps}{在 Quartus II 建立对应开发板器件的工程，编译分析顶层端口。在 Pin Planner 中按上表设置 Location 和 I/O Standard。完成全编译，检查无引脚冲突，用 USB-Blaster 经 JTAG 下载生成的 \texttt{.sof}。逐一拨动开关，稳定后检查输出。}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\qquad 总分\ \underline{\hspace{2cm}}
+\hfill 总分\ \underline{\hspace{2cm}}\par
 
 \textbf{说明}\quad 请将所有答案写在答题纸上。
 
-\Q{一、填空题}{每空 1 分，共计 20 分}
+\NWPart{一、填空题}{每空 1 分，共计 20 分}
 \begin{enumerate}[itemsep=6pt]
 \item 使用 Quartus II 配置引脚有 3 种方法，分别是\gap{1}；\gap{2}和\gap{3}。
 \item 视频原始图像中存在着大量的信息冗余，如\gap{4}、\gap{5}、\gap{6}、谱间冗余、几何结构冗余、视觉冗余和知识冗余等等。
@@ -60,26 +33,26 @@
 \item 一个典型的数据采集卡的功能主要由\gap{20}、模拟输入、数字 I/O、计数器/定时器等，这些功能分别由相应的电路来实现。
 \end{enumerate}
 
-\Q{二、简答题}{30 分}
+\NWPart{二、简答题}{30 分}
 1．简述基于 FPGA 的数字系统设计流程。（6 分）
-\Space{9mm}
+\NWSpace{9mm}
 
 \newpage
-\Q{二、简答题（续）}{}
+\NWPart{二、简答题（续）}{}
 \begin{enumerate}[start=2,itemsep=5pt]
 \item 基于 FPGA 的一位全加器设计输入完成后，输入引脚为 Ain、Bin、Cin，输出引脚为 Co、Sum，现需编程下载到开发板 DE2-115 上，验证是否可实现一位全加器的逻辑功能。请问如何设计引脚绑定来完成逻辑功能的硬件测试？（6 分）
-\Space{11mm}
+\NWSpace{11mm}
 \item 简述抑制啸叫的几种方法，并给出每一种方法的原理。（6 分）
-\Space{11mm}
+\NWSpace{11mm}
 \item 简述啸叫信号的频谱特性，并给出啸叫检测的方案。（6 分）
-\Space{11mm}
+\NWSpace{11mm}
 \item 简述一个完整车牌识别过程中所包含的主要模块及每个模块的功能。（6 分）
-\Space{11mm}
+\NWSpace{11mm}
 \end{enumerate}
 
-\Q{三、设计题}{22 分}
+\NWPart{三、设计题}{22 分}
 1．采用 Verilog HDL 设计一个 4-16 译码器。（10 分）
-\Space{10mm}
+\NWSpace{10mm}
 
 2．现有四类音乐的倒谱系数特征，分别用 1、2、3、4 标识，提取出的信号分别存储于 data1.mat、data2.mat、data3.mat、data4.mat 四个数据文件中，总共 2000 组样本，每组数据为 25 维，第一维为类别标识，后 24 维为语音特征信号，文件名、类别和样本顺序如下表所示。
 \begin{center}
@@ -92,14 +65,14 @@ data4.mat&4&1501～2000\\\bottomrule
 \end{tabular}
 \end{center}
 试按照 matlab 的语法要求和规范，编写 BP 网络训练程序，每一类选 400 个样本训练网络，并利用剩余的样本对训练出来的网络进行性能测试。（12 分）
-\Space{19mm}
+\NWSpace{19mm}
 
 \newpage
-\Q{四、综合题}{28 分}
+\NWPart{四、综合题}{28 分}
 1．计数器电路是数字系统中使用最多的时序电路之一，模值可变的计数器由于计数容量可以根据需要进行变化，能用于对时钟脉冲计数、分频、定时、产生脉冲序列以及进行数字运算等。本题要求使用 Verilog HDL 语言设计一个模值可变的计数器，可实现模 16 计数器、模 64 计数器的功能选择。模值选择为“16”或者“64”，通过一个选择语句即可实现。（12 分）
-\Space{61mm}
+\NWSpace{61mm}
 
 2．假设有一部电影，时长 120 min，电影的每帧图像的分辨率为 $1920\times1080$，图像为 RGB 模式的彩色图像，每帧图像都不经过压缩，图像格式为 .bmp 格式，每分钟播放 25 帧图像，帧间也不进行压缩，试计算这部电影所需的存储空间。为了减小存储空间，达到视频压缩的目的，试给出压缩原理和压缩方案。（16 分）
-\Space{65mm}
+\NWSpace{65mm}
 
 \end{document}

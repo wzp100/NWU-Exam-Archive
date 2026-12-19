@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}电路分析}
-\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -51,13 +24,12 @@
 \newcommand{\Vsource}[3]{\draw(#1,#2)circle(.31);\node[left]at(#1-.35,#2){$#3$};\node at(#1+.40,#2+.40){$+$};\node at(#1+.40,#2-.40){$-$};}
 \newcommand{\upp}[2]{\draw[->](#1,#2)--++(0,.53);}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空}{23 空速查}
+\NWPart{一、填空}{23 空速查}
 \begin{center}\renewcommand{\arraystretch}{1.32}
 \begin{tabularx}{.98\linewidth}{cXcX}\toprule
 题号&按各空顺序&题号&按各空顺序\\\midrule
@@ -78,12 +50,12 @@
 \fl{8}\K{相量关系}\quad 关联方向下 $\dot U_C=\dot I_C/(\mathrm j\omega C)$，$\dot U_L=\mathrm j\omega L\dot I_L$。两阻抗相角分别为 $-90^\circ$ 和 $90^\circ$。
 
 \newpage
-\Q{一、填空（续）}{第 9 至 11 题}
+\NWPart{一、填空（续）}{第 9 至 11 题}
 \fl{9}\K{谐振}\quad 串联时 $L,C$ 两端电压相消，电压幅值可大于总电压。并联时两支路电流相消，电流幅值可大于总电流。
 \fl{10}\K{互感}\quad 两线圈完全耦合时互感幅值为 $\sqrt{L_1L_2}$。按 $M\ge 0$ 约定，$0\le k\le1$。若用有符号互感，耦合强度写成 $|M|/\sqrt{L_1L_2}$。
 \fl{11}\K{对称正序}\quad 令 $\dot U_{AN}=U_p\angle0^\circ$，$\dot U_{BN}=U_p\angle{-120^\circ}$。两相相减，$\dot U_{AB}=U_p(3/2+\mathrm j\sqrt3/2)=\sqrt3U_p\angle30^\circ$。若采用负序，角度相反。
 
-\Q{二、判断}{按理想元件和通常的正弦稳态条件判定}
+\NWPart{二、判断}{按理想元件和通常的正弦稳态条件判定}
 \begin{center}
 \begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}c*{10}{c}@{}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\\midrule
@@ -102,7 +74,7 @@
 \fl{10}\K{三角形连接}\quad 平衡时线电流是两个相电流的相量差，大小为相电流的 $\sqrt3$ 倍。
 
 \newpage
-\Q{三、简单计算}{五空速查}
+\NWPart{三、简单计算}{五空速查}
 \begin{center}\renewcommand{\arraystretch}{1.30}
 \begin{tabular}{cl}\toprule
 题号&结果\\\midrule
@@ -111,26 +83,26 @@
 3&$180^\circ$（相差奇数倍 $\pi$）\\
 4&$0.1\angle0^\circ\,\mathrm A$，$6$\\\bottomrule
 \end{tabular}\end{center}
-\Q{1．图 1 的端口等效电阻}{平衡电桥}
+\NWPart{1．图 1 的端口等效电阻}{平衡电桥}
 上下两个顶点之间的左右两路各由两个 $1\,\Omega$ 电阻串联构成。交换左右支路不改变激励，故两侧中点等电位。中间的 $1\,\Omega$ 电阻电流为零。
 \[
  R_{\rm ab}=(1+1)\parallel(1+1)+2=1+2=\boxed{3\,\Omega}.
 \]
 若注入 $1\,\mathrm A$，两侧各流 $0.5\,\mathrm A$，上下顶点压降为 $1\,\mathrm V$。再串入 $2\,\Omega$ 支路的 $2\,\mathrm V$，合计 $3\,\mathrm V$。
-\Q{2．图 2 的分段信号}{各跳变时刻的增量}
+\NWPart{2．图 2 的分段信号}{各跳变时刻的增量}
 令 $\varepsilon(t)$ 为单位阶跃，按右连续约定。$t=0,1,3$ 处的跳变量依次为 $1-0,3-1,0-3$，故
 \[
  \boxed{f(t)=\varepsilon(t)+2\varepsilon(t-1)-3\varepsilon(t-3)}.
 \]
 逐段代回得到 $0,1,3,0$，与图一致。若阶跃在原点取 $1/2$，只影响三处跳变点的瞬时取值。
-\Q{3．同频电流相位差}{有效值相量相加}
+\NWPart{3．同频电流相位差}{有效值相量相加}
 令两电流相差 $\varphi$。将合成相量与其共轭相乘得
 \[
  20^2=30^2+10^2+2\times30\times10\cos\varphi,
  \qquad\cos\varphi=-1.
 \]
 故夹角为 $\boxed{180^\circ}$。两电流反相时，合成有效值恰为 $30-10=20\,\mathrm A$，达到可取最小值。
-\Q{4．图 3 理想变压器}{折算阻抗、功率匹配}
+\NWPart{4．图 3 理想变压器}{折算阻抗、功率匹配}
 图示两电流均指向同名端，$\dot I_2=-n\dot I_1$。副边负载折算至原边为 $n^2R_L$。取 $n=2$，
 \[
  \dot I_1=\frac{4\angle0^\circ}{36+2^2\times1}
@@ -139,7 +111,7 @@
 理想变压器无损耗。要使负载功率最大，须有 $n^2R_L=36\,\Omega$，即 $\boxed{n=6}$。代入得 $P_L=4^2/(4\times36)=1/9\,\mathrm W$，比 $n=2$ 时的 $0.04\,\mathrm W$ 大。
 
 \newpage
-\Q{四、1．图 4 的结点电压}{10 分\quad 电源极性与电流方向}
+\NWPart{四、1．图 4 的结点电压}{10 分\quad 电源极性与电流方向}
 令图示右下参考点的电位为零，结点 1、2、3 的电位为 $V_1,V_2,V_3$。以下数值采用伏、安和欧姆。独立电压源直接给出
 \[
  V_1=100,\qquad V_2=110.
@@ -155,7 +127,7 @@
 中间 $1\,\Omega$ 电阻的压降为 $20\,\mathrm V$。电流源上端电位 $100-20=80$，下端为 $75$，故 $\boxed{U=5\,\mathrm V}$。
 \Hint{验算。由结点 2 向结点 3 流入 $17.5\,\mathrm A$，再加 $20\,\mathrm A$，恰等于右侧支路流出的 $75/2=37.5\,\mathrm A$。}
 
-\Q{四、2．图 5 的负载最大功率}{12 分\quad 保留受控源求端口特性}
+\NWPart{四、2．图 5 的负载最大功率}{12 分\quad 保留受控源求端口特性}
 以上端为正记负载电压为 $v$，流入负载的电流为 $i_L$。取下方导线为零电位，$8\,\Omega$ 上端电位为 $x$，控制电流 $I=x/8$。令横向 $2\,\Omega$ 电阻中的电流 $j$ 向右。用伏、安、欧姆为单位，
 \[
  \frac{x-12}{2}+\frac{x}{8}+j=0,\qquad
@@ -173,7 +145,7 @@
 \Hint{验算。短路使 $v=0$，从 $12-4j=0$ 得短路电流 $3\,\mathrm A$，符合 $6/2=3$。匹配时 $v=3\,\mathrm V$、$i_L=1.5\,\mathrm A$，$j=2.25\,\mathrm A$、$x=6\,\mathrm V$，回代 $6-4.5+2\times0.75=3$。}
 
 \newpage
-\Q{四、3．图 6 的换路电流}{12 分\quad 电容电压连续与三要素}
+\NWPart{四、3．图 6 的换路电流}{12 分\quad 电容电压连续与三要素}
 以电容上端为正，下方导线为参考点。右端 $3\,\mathrm V$ 电源左正右负，故图示向上电流为
 \[
  i(t)=\frac{3-u_c(t)}{50}\,\mathrm A
@@ -204,7 +176,7 @@
 \Hint{独立验算。结点电流应满足 $i=u_c/50+C\,du_c/dt$。代入得到 $30+10\mathrm e^{-2t}-20\mathrm e^{-2t}$ 毫安，与上式相同。连续量是电容电压，开关切换前右侧支路电流为零。}
 
 \newpage
-\Q{四、4．图 7 的支路相量}{10 分\quad 并联导纳与相量守恒}
+\NWPart{四、4．图 7 的支路相量}{10 分\quad 并联导纳与相量守恒}
 取电感、电容支路电压上正下负，支路电流都向下。按题给电抗
 \[
  Z_L=\mathrm j\,\Omega,\quad Z_C=-2\mathrm j\,\Omega,\quad
@@ -223,7 +195,7 @@
 \]
 \Hint{核对。$-2+4=2$ 满足 KCL。电阻压降为实部 $4\,\mathrm V$，加上并联电压的虚部 $\mathrm j4\,\mathrm V$，恢复题给电源相量。}
 
-\Q{四、5．图 8 网络 N 的三种功率}{8 分\quad 复功率守恒}
+\NWPart{四、5．图 8 网络 N 的三种功率}{8 分\quad 复功率守恒}
 图示电压包括网络 N 和回流支路的 $0.5\,\Omega$ 电阻。电流从总端口正端流入，按有效值相量计算吸收复功率，
 \[
  \underline S_{\rm in}=\dot U\dot I^*

@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用}
-\fancyhead[R]{\footnotesize 2010–2011学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,16 +42,16 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small\linespread{.96}\selectfont
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
-\Q{一、1．热敏电阻}{10 分}
+\NWPart{一、1．热敏电阻}{10 分}
 主要有正温度系数 PTC、负温度系数 NTC 与临界温度型 CTR。$T$ 用绝对温标，令 $\alpha_R=\mathrm d\ln R/\mathrm dT$，则
 \[
 \begin{array}{lll}
@@ -89,7 +62,7 @@
 \]
 CTR 在临界点附近突变，常见负突变型可用 $T<T_c$ 时 $R_H$、$T>T_c$ 时 $R_L\ll R_H$ 的分段模型描述。突变处不宜假定有限常温度系数。
 
-\Q{一、2．石英正压电效应}{10 分}
+\NWPart{一、2．石英正压电效应}{10 分}
 石英晶体不具反演中心。沿适当方向施力，使正负电荷中心相对位移，撤力时极化恢复，受力反向时压电电荷反号。材料受力后极化改变，表面产生电荷。取应力列向量 $\bm\sigma=(\sigma_{xx},\sigma_{yy},\sigma_{zz},\tau_{yz},\tau_{zx},\tau_{xy})^{\mathsf T}$，忽略外加场，三轴关系为
 \[
  \Delta P_x=\sum_{j=1}^6 d_{1j}\sigma_j,\quad
@@ -107,14 +80,15 @@ CTR 在临界点附近突变，常见负突变型可用 $T<T_c$ 时 $R_H$、$T>T
 \end{center}
 图中 $\dot Q$ 为压电等效电流源，$C_p,R_p$ 分别为晶片电容和漏电阻。$C_c$ 代表电缆电容，$C_i,R_i$ 是放大器输入负载。若有效压电常数为 $d$，则 $Q=dF$。理想开路、忽略漏电与附加电容时 $U=Q/C_p$。晶轴方向不同，$d$ 可变号或为零。
 
-\Q{一、3．光电导}{8 分}
+\NWPart{一、3．光电导}{8 分}
 入射光被吸收使材料内产生额外自由载流子，电导改变。设无光时 $G_d$ 为暗电导，照明时 $G_l$ 为亮电导，则光电导是增量 $\Delta G=G_l-G_d$。在均匀体材料、迁移率近似不变时
 \[
  \Delta G=\frac{S}{L}\,q(\mu_n\Delta n+\mu_p\Delta p).
 \]
 同一外加电压 $U$ 下光电流增量为 $U\Delta G$，遮光并等待载流子复合后应趋向零。
 
-\Q{一、4．AD590}{12 分}
+\newpage
+\NWPart{一、4．AD590}{12 分}
 AD590 是两端电流型集成温度传感器。两只同温双极管在固定电流密度比 $r>1$ 下，结电压差 $\Delta V_{BE}=(kT/q)\ln r$ 正比于绝对温度。经电阻转换、镜像及校准，使整个器件的端电流 $I_T\simeq T\cdot1\,\mu\mathrm A/\mathrm K$。图示功能原理与典型接法，参见\href{https://www.analog.com/media/en/technical-documentation/data-sheets/AD590.pdf}{ADI 的 AD590 数据手册}。
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize]
@@ -131,8 +105,7 @@ AD590 是两端电流型集成温度传感器。两只同温双极管在固定�
 \end{center}
 负载电阻 $R_L=10\,\mathrm{k}\Omega$，则 $U_o=0.010(t+273.15)$ V。25 ℃ 时电流约 $298.15\,\mu\mathrm A$，输出约 2.9815 V，芯片两端仍有约 9 V。
 
-\newpage
-\Q{一、5．三个 MOS 电容与电荷转移}{10 分}
+\NWPart{一、5．三个 MOS 电容与电荷转移}{10 分}
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize,scale=.95,transform shape]
  \draw(0,0)rectangle(6.03,2.31) (0,2.03)--(6.03,2.03);
@@ -159,7 +132,7 @@ AD590 是两端电流型集成温度传感器。两只同温双极管在固定�
 \end{center}
 以 P 型硅为例，通过氧化层绝缘的栅极加正压，排斥空穴，表面形成耗尽层。栅压越正，电子势能越低，势阱越深。邻栅处低电压形成势垒，防止信号电荷过早流走。$t_1$ 时 $G_1$ 高，光生电子收集在其下。$t_2$ 保持 $G_1$，先升高转移电极 $G_2$，使两阱相通。$t_3$ 降低 $G_1$，电子集中到 $G_2$ 下，再按同样顺序转至 $G_3$。每步先接通后撤去源阱，避免电荷损失。图右为示意势能，时序不表示具体电压。
 
-\Q{一、6．霍尔效应}{12 分}
+\NWPart{一、6．霍尔效应}{12 分}
 载流子在垂直磁场中受洛伦兹力横向偏转，横向积累电荷形成电场。稳态下 $q_s(\boldsymbol E_H+\boldsymbol v\times\boldsymbol B)=0$。若电流沿 $x$、磁场沿 $z$，有
 \[
  E_y=R_H J_x B_z,\quad R_H=\frac{1}{nq_s},\quad
@@ -167,7 +140,7 @@ AD590 是两端电流型集成温度传感器。两只同温双极管在固定�
 \]
 这里 $d$ 是片厚，$\theta$ 是场与法线的夹角，$q_s$ 是含符号电荷，$n$ 为载流子浓度。反转电流或磁场一次，电压反号。电流灵敏系数 $K_H=R_H/d$，减薄或选用低载流子浓度材料可提高其绝对值。应兼顾输入电阻、温漂和自热。增大偏置电流虽增大幅值，并不改变理想 $K_H$。实际输出还受几何形状、接触尺寸、温度和零场失调影响。
 
-\Q{二、1．电阻变化率与 CD 端压差}{应变、恒压全桥与串联电阻}
+\NWPart{二、1．电阻变化率与 CD 端压差}{应变、恒压全桥与串联电阻}
 \K{先算应变系数}　由 $R=\rho l/S$，轴向伸长 $\varepsilon$ 时 $S$ 相对减小 $2\nu\varepsilon$。压阻效应给出 $\Delta\rho/\rho=\pi_lY\varepsilon$，故沿题设一阶模型，
 \[
  K=1+2\nu+\pi_l Y=1+0.4+80\times10^{-11}\times1.67\times10^{11}=135,
@@ -187,7 +160,7 @@ $R_2=R_4=2.810\,\mathrm{k}\Omega$，$R_1=R_3=1.190\,\mathrm{k}\Omega$。两条�
 检验 $V_C+V_D=3.425$ V，C 电位较高。若按原图把理想 12 V 源与理想 6.85 V 稳压管直接并联，条件矛盾。若移除稳压支路只取 12 V 理想源，则 $U_{AB}=6$ V、$U_{CD}=2.430$ V。若原意是把限流电阻移到稳压管之前，使桥直接稳压，$U_{CD}=2.77425$ V，这属于改接后的结果。
 
 \newpage
-\Q{二、2．电压型集成温度传感器}{电流密度比与恒温控制}
+\NWPart{二、2．电压型集成温度传感器}{电流密度比与恒温控制}
 \K{（1）图二中的结电压差}　两管基极相连，BG$_1$ 发射极接参考端，BG$_2$ 发射极在 $R_1$ 上端。两管同工艺、同温，忽略基极电流，设发射结面积 $A_1,A_2$。由 $V_{BEi}=U_T\ln[I_i/(J_s A_i)]$，
 \[
  \Delta V_{be}=V_{BE1}-V_{BE2}
@@ -233,7 +206,7 @@ $R_2=R_4=2.810\,\mathrm{k}\Omega$，$R_1=R_3=1.190\,\mathrm{k}\Omega$。两条�
 \end{center}
 例如设 $t_s=50\,^\circ\mathrm C$，$U_r=3.2315$ V。49 ℃ 时 $V_o=3.2215$ V，51 ℃ 时 $V_o=3.2415$ V，动作方向符合负反馈要求。
 
-\Q{二、3．太阳能楼道照明}{昼夜门控、人员触发、延时关灯}
+\NWPart{二、3．太阳能楼道照明}{昼夜门控、人员触发、延时关灯}
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize]
  \node[box](pv)at(0,3.86){光伏板};

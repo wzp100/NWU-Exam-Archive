@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字逻辑原理与应用}
-\fancyhead[R]{\footnotesize 2014–2015学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
 \newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
 \newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
@@ -106,16 +79,14 @@
 \end{scope}}
 \newcommand{\gap}[1][21mm]{\underline{\hspace{#1}}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数栏留空　考试日期未显示\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \textbf{注意}\quad 所有答案都写在答题纸上，标明题号，本试卷上出现的答案无效！
 
-\Q{一、填空题}{每空 1 分，共 20 分}
+\NWPart{一、填空题}{每空 1 分，共 20 分}
 \begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=5pt]
 \item 已知 $[X]_{\text{补码}}=10011$，则 $[X]_{\text{反码}}=$\gap，$[X]_{\text{原码}}=$\gap，$X=$\gap。
 \item $(10110111.100101)_2$ 的八进制数是\gap，十六进制数是\gap。
@@ -129,7 +100,7 @@
 \item 时序电路可以分为\gap 和\gap 两大类。
 \end{enumerate}
 
-\Q{二、判断题}{每题 2 分，共 12 分}
+\NWPart{二、判断题}{每题 2 分，共 12 分}
 \begin{enumerate}[leftmargin=1.75em,label=\arabic*.,itemsep=4pt]
 \item 8421 码和格雷码都是有权码。\hfill（\quad）
 \item 逻辑代数中的三种基本逻辑运算分别是“与”、“或”、“非”。\hfill（\quad）
@@ -139,23 +110,23 @@
 \item 组合逻辑电路中的竞争是由逻辑设计错误引起的。\hfill（\quad）
 \end{enumerate}
 
-\Q{三、简答题}{每题 7 分，共 14 分}
-1、简述反演规则和对偶规则。\Space{11mm}
+\NWPart{三、简答题}{每题 7 分，共 14 分}
+1、简述反演规则和对偶规则。\NWSpace{11mm}
 
-2、试分别写出 D 触发器和 JK 触发器的功能表。\Space{13mm}
+2、试分别写出 D 触发器和 JK 触发器的功能表。\NWSpace{13mm}
 
 \newpage
-\Q{四、用真值表证明}{7 分}
+\NWPart{四、用真值表证明}{7 分}
 \[
  AB+\bar AC+\bar BC=AB+C.
 \]
-\Space{35mm}
-\Q{五、用卡诺图化简下面逻辑函数}{7 分}
+\NWSpace{35mm}
+\NWPart{五、用卡诺图化简下面逻辑函数}{7 分}
 \[
  F(A,B,C,D)=\sum m^4(3,6,11,15)+\sum d^4(4,5,7,9,13).
 \]
-\Space{35mm}
-\Q{六、组合逻辑分析与改进}{10 分}
+\NWSpace{35mm}
+\NWPart{六、组合逻辑分析与改进}{10 分}
 分析图 1 所示的组合逻辑电路，并画出改进后的逻辑电路图。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.20cm,y=1.11cm]
@@ -173,16 +144,16 @@
  (8.52,2.43)--(9.26,2.43)node[right]{$F$};
 \end{tikzpicture}\FF{1}
 \end{center}
-\Space{31mm}
+\NWSpace{31mm}
 \newpage
-\Q{七、设计题}{每题 10 分，共 30 分}
+\NWPart{七、设计题}{每题 10 分，共 30 分}
 1、用一个 4 输入 16 输出变量译码器和一个 8 输入“与非”门设计一个四变量判奇电路，四个变量中有奇数个 1 时，输出为 1，否则，输出为 0。
-\Space{56mm}
+\NWSpace{56mm}
 
 2、某加工厂有三台设备 $A,B,C$，当三台设备全部正常工作时，灯 $L_1$ 和灯 $L_2$ 都灭。当有一台设备不能正常工作时，灯 $L_1$ 亮。有两台设备不能正常工作时，灯 $L_2$ 亮。三台设备都不能正常工作时，灯 $L_1$ 和灯 $L_2$ 都亮，试设计该控制电路。（假设设备正常工作时为 0，灯灭时为 0。）
-\Warn{扫描件此处有涂改。同卷第七题照片及《14-15 A.doc》正文均印“设备正常工作时为 0，灯灭时为 0”。扫描件下部裁切，闭卷、卷别、命题信息据同卷 Word 页脚复核。}
-\Space{45mm}
+\NWNote{扫描件此处有涂改。同卷第七题照片及《14-15 A.doc》正文均印“设备正常工作时为 0，灯灭时为 0”。扫描件下部裁切，闭卷、卷别、命题信息据同卷 Word 页脚复核。}
+\NWSpace{45mm}
 
 3、某序列检测器有一个输入端 $X$ 和一个输出端 $Z$，从输入端 $X$ 输入一串随机的二进制代码，当输入序列中出现 1001 时，输出端 $Z$ 为 1，否则 $Z$ 为 0，试建立不可重叠 1001 序列检测器的原始状态图和原始状态表。（设初始状态为 $A$。）
-\Space{51mm}
+\NWSpace{51mm}
 \end{document}

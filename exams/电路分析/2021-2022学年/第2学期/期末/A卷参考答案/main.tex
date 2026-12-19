@@ -1,14 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
 \input{../A卷/figures.tex}
-\examheader{2021–2022 学年第 2 学期本科期末考试}{电路分析\quad A 卷参考答案}
+
 \newcommand{\cmini}[2]{\par\smallskip{\color{ink}\heiti #1}\enspace{\small\color{key}关键词\enspace #2}\quad\ignorespaces}
 \csolutiontrue
+
 \begin{document}
 \input{archive.tex}
-\parttitle{一、填空}{每空 1 分，共 26 分}
+\input{../../../../../../common/exam-dense.tex}
+\NWPart{一、填空}{每空 1 分，共 26 分}
 \begingroup\small\renewcommand{\arraystretch}{1.28}
 \begin{tabularx}{\linewidth}{@{}c X c X@{}}
 \toprule
@@ -46,7 +48,7 @@
 \cmini{11}{星形连接}线电流就是对应的相电流。对称时两相电压相差 $120^\circ$，线电压为两相相量之差，模为 $U_{\rm ph}\sqrt{2-2\cos120^\circ}=\sqrt3\,U_{\rm ph}$。不对称时无此固定电压比。
 
 \newpage
-\parttitle{二、判断下列说法是否正确}{每题 1 分，共 10 分}
+\NWPart{二、判断下列说法是否正确}{每题 1 分，共 10 分}
 \begingroup\renewcommand{\arraystretch}{1.4}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
 \toprule 题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
@@ -89,7 +91,7 @@
 \par\endgroup
 
 \newpage
-\parttitle{三、简单计算}{只填结果，每空 3 分，共 24 分}
+\NWPart{三、简单计算}{只填结果，每空 3 分，共 24 分}
 \begin{figcenter}
 \begingroup\small\renewcommand{\arraystretch}{1.18}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clcl@{}}
@@ -178,7 +180,7 @@ $t=0$ 时 $S$ 断开，右支路上端悬空，故 $i_2(0^+)=0\,\mathrm A$。此
 \stp{验算及约定}电阻、电容电压有效值各 $25\,\mathrm V$，相差 $90^\circ$，平方和开方仍为 $25\sqrt 2\,\mathrm V$。初相末尾被遮，若记为 $\varphi$，则 $u_s(t)=50\cos(10^6t+\varphi-45^\circ)\,\mathrm V$。故初相不影响所求模值。若按峰值相量，模为 $50\,\mathrm V$。瞬时绝对值 $|u_s(t)|$ 则随时间变化。
 
 \newpage
-\parttitle{四、综合计算}{共 40 分}
+\NWPart{四、综合计算}{共 40 分}
 \q{1．用结点电压法求电流源两端的电压}{参考结点、极性、支路电流}
 \cfigsingle{\cfigseven}{7}
 

@@ -1,18 +1,19 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../common/exam-layout.tex}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-notation.tex}
 \input{figures.tex}
-\examheader{2021–2022 学年第 2 学期本科期末考试}{电路分析\quad A 卷}
+
 \renewcommand{\qt}[1]{\par\smallskip{\color{ink}\bfseries #1、}\ignorespaces}
 \newcommand{\cspace}[1]{\par\vspace*{#1}}
 \newcommand{\cb}{\blank[1.72cm]}
 \newcommand{\judge}[2]{\par\medskip{\color{ink}\bfseries #1、}#2\hfill\pick\par}
+
 \begin{document}
 \input{archive.tex}
-\brief{闭卷\quad 学科核心课程\quad 教学课时数 48\hfill 各题分数 26、10、24、40\quad 满分 100 分}
+\brief{学科核心课程\quad 教学课时数 48\hfill 各题分数 26、10、24、40}
 {\small 院系\blank[2cm]\quad 专业\blank[2cm]\quad 年级\blank[1.5cm]\quad 姓名\blank[1.9cm]\quad 学号\blank[2.8cm]\par}
-\parttitle{一、填空}{每空 1 分，共 26 分}
+\NWPart{一、填空}{每空 1 分，共 26 分}
 \qt{1}电路的基本定律有\cb 定律和\cb 定律（写文字或字母均可），这两个定律列写的表达式是\cb （等式/不等式），总电流是分电流之和这句话体现\cb 定律。
 
 \qt{2}理想电压源输出的\cb 值恒定，该原件的\cb 由它本身和外电路共同决定。两个理想电压源并联时，其电压大小需\cb 。
@@ -37,10 +38,10 @@
 \qt{11}对电源端和负载端都是 Y-Y 型的三相电路，线电流是相电流的\cb 倍，线电压是相电压的\cb 倍。
 
 \vfill
-\tip{重排说明}{原卷第 1 页左右栏分拍，第 2 页为整页，四大题均在。按图号将题图移至相应题干旁。出题人据两页印刷栏暂辨，部分字模糊。原图未列考试日期和印数。}
+\tip{原卷说明}{原卷第 1 页左右栏分拍，第 2 页为整页，四大题均在。按图号将题图移至相应题干旁。出题人据两页印刷栏暂辨，部分字模糊。原图未列考试日期和印数。}
 
 \newpage
-\parttitle{二、判断下列说法是否正确}{对的填 T，错的填 F，每题 1 分，共 10 分}
+\NWPart{二、判断下列说法是否正确}{对的填 T，错的填 F，每题 1 分，共 10 分}
 \judge{1}{电压的参考方向与真实方向相反，求解时，该电压不能设为 $-u$。}
 \judge{2}{应用结点电压法求解电路时，可同时任选两个结点设为 0 电位参考点。}
 \judge{3}{两个电路等效，等效之外（未被替换）的部分电路属性不变。}
@@ -59,7 +60,7 @@
 \writing
 
 \newpage
-\parttitle{三、简单计算}{只填结果，每空 3 分，共 24 分}
+\NWPart{三、简单计算}{只填结果，每空 3 分，共 24 分}
 \qt{1}图 1 中电流 $i$ 的大小为\blank[2.3cm]，电流源吸收功率为\blank[2.3cm]。
 \qt{2}图 2 中电压 $u_2$ 大小为\blank[2.3cm]。
 \cfigpair{\cfigone}{1}{\cfigtwo}{2}
@@ -74,7 +75,7 @@
 \brief{第 6 题校注\quad 初相为 $+15^\circ$，角度符号处有笔迹。“模值”沿用原卷用语。}
 
 \newpage
-\parttitle{四、综合计算}{共 40 分}
+\NWPart{四、综合计算}{共 40 分}
 \qt{1}（10 分）电路如图 7，零电位点按照图示选取，用结点电压法求解图中电压 $U$。
 
 \qt{2}（10 分）电路如图 8，

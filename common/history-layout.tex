@@ -1,8 +1,3 @@
-% 供同层级的《中国近现代史纲要》题卷与解析共用。Fandol 缺 U+7395 和 U+8D5F。
-% archive-han.ttf 为 Noto Serif SC 字形子集，许可见 archive-han-OFL.txt。
-\xeCJKsetup{AutoFallBack=true}
-\setCJKfallbackfamilyfont{\CJKrmdefault}[Path=../../../../../../common/]{archive-han.ttf}
-
 % 练习横线不属于原题文字。
 \newcommand{\historylines}[1]{%
   \par\begingroup\offinterlineskip
@@ -16,7 +11,7 @@
   \par\medskip\begingroup\hangindent=4.3em\hangafter=1
   \makebox[4.3em][l]{\heiti\color{ink}材料#1：}\ignorespaces“#2”\par\endgroup}
 \newcommand{\historygrid}[1]{%
-  \parttitle{小论文答题纸}{练习附页\qquad 每行 25 格，共 1\,000 格\qquad 原题要求不少于 #1 字}
+  \NWPart{小论文答题纸}{练习附页\qquad 每行 25 格，共 1\,000 格\qquad 原题要求不少于 #1 字}
   \par\smallskip 题目\enspace\blank[14cm]
   \begin{figcenter}
   \begin{tikzpicture}[x=5.5mm,y=-5.5mm]

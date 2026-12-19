@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据库系统}
-\fancyhead[R]{\footnotesize 2020–2021学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -41,14 +14,14 @@
  att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
  num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Hint{考试形式　闭卷，时间为 120 分钟。不允许学生携带任何纸张进入考场。可携带黑或蓝色笔、修正带（液）、计算器等文具进入考场。}
+\NWInstruction{不允许学生携带任何纸张进入考场。可携带黑或蓝色笔、修正带（液）、计算器等文具进入考场。}
 班级\underline{\hspace{18mm}}\hfill 学号\underline{\hspace{30mm}}\hfill 姓名\underline{\hspace{26mm}}\hfill 成绩\underline{\hspace{17mm}}
-\Q{一、填空题}{每题 2 分，共 20 分}
+\NWPart{一、填空题}{每题 2 分，共 20 分}
 \begin{enumerate}
 \item 在层次模型中，可以使用\blank 和\blank 两种方法将一个多对多联系分解为两个一对多联系。
 \item 在数据模型中，\blank 指对某一类数据的结构和属性的说明，\blank 是它的一个具体赋值。
@@ -61,7 +34,7 @@
 \item 两个函数依赖集 $F$ 和 $G$ 等价的充分必要条件是\underline{\hspace{48mm}}。
 \item 在关系模式 $R$ 中，能函数决定所有属性的属性组，称为模式 $R$ 的\blank。
 \end{enumerate}
-\Q{二、选择题}{每题 2 分，共 20 分}
+\NWPart{二、选择题}{每题 2 分，共 20 分}
 \begin{enumerate}[start=1]
 \item 数据库在磁盘上的基本组织形式是（\quad ）\ChoiceRow{DB}{文件}{二维表}{系统目录}
 \item 数据库系统与文件系统的本质区别在于（\quad ）\ChoiceRow{逻辑独立性}{数据完整性}{并发处理}{数据结构化}
@@ -77,17 +50,17 @@
 \item 一个事务一旦提交，它对数据库的改变就应该是永久性的，这是事务的（\quad ）\ChoiceRow{持续性}{一致性}{隔离性}{原子性}
 \item 检索所有比“WANG”年龄大的学生姓名、年龄和性别。正确的 SELECT 语句是（\quad ）\ChoiceLong{SELECT SNAME,AGE,SEX FROM STUDENT WHERE AGE$>$(SELECT AGE FROM STUDENT WHERE SNAME=’WANG’)}{SELECT SNAME,AGE,SEX FROM STUDENT WHERE SNAME=”WANG”}{SELECT SNAME,AGE,SEX FROM STUDENT WHERE AGE$>$(SELECT AGE WHERE SNAME=”WANG”)}{SELECT SNAME,AGE,SEX FROM STUDENT WHERE AGE$>$WANG.AGE}
 \end{enumerate}
-\Q{三、简答题}{每题 4 分，共 20 分}
+\NWPart{三、简答题}{每题 4 分，共 20 分}
 \begin{enumerate}
-\item 为什么使用索引技术可以提高数据库查询的效率，说明其基本原理。\Space{6mm}
-\item 需求分析调查中常用的方法有哪些？\Space{6mm}
-\item 试举例说明如果一个关系 $R$ 属于 3NF，但是不一定属于 BCNF。\Space{6mm}
+\item 为什么使用索引技术可以提高数据库查询的效率，说明其基本原理。\NWSpace{6mm}
+\item 需求分析调查中常用的方法有哪些？\NWSpace{6mm}
+\item 试举例说明如果一个关系 $R$ 属于 3NF，但是不一定属于 BCNF。\NWSpace{6mm}
 \item 已知关系模式 $R(U,F)$，其中 $U=\{A,B,C,D,E\}$，
-$F=\{AB\to C,B\to D,C\to E,EC\to B,AC\to B\}$。求 $(AC)_F^+$。\Space{6mm}
+$F=\{AB\to C,B\to D,C\to E,EC\to B,AC\to B\}$。求 $(AC)_F^+$。\NWSpace{6mm}
 \item 举例说明在多粒度封锁中为什么要使用意向锁？意向锁的含义是什么？
 \end{enumerate}
 \newpage
-\Q{四、综合题}{40 分}
+\NWPart{四、综合题}{40 分}
 \begin{enumerate}
 \item 在医院中，病人通过挂号可以到科室去看病，每个科室中都有多个医生，一个医生只能在一个科室中看病，一个病人可以看多个医生，一个医生也可以看多个病人。已知
 \begin{itemize}
@@ -100,7 +73,7 @@ $F=\{AB\to C,B\to D,C\to E,EC\to B,AC\to B\}$。求 $(AC)_F^+$。\Space{6mm}
 \item 转化为相应关系模型，指明主码、外码。（5 分）
 \item 给出上述模型的 BCNF。（3 分）
 \end{enumerate}
-\Warn{原卷写作 Paient、Deptment、Tilte，以下沿用。}\Space{27mm}
+\NWNote{原卷写作 Paient、Deptment、Tilte，以下沿用。}\NWSpace{27mm}
 \item 设有三个关系，车手关系 D、车赛关系 C 和参赛关系 DC，请用关系代数完成下列查询。
 \begin{itemize}
 \item D（Dno,Dname,Dsex,Ddept,Dage），括号内各属性依次表示车手编号、车手姓名、车手性别、所属车队、车手年龄。

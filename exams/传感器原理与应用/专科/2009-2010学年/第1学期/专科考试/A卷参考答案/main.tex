@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用（专科）}
-\fancyhead[R]{\footnotesize 2009–2010学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,13 +42,13 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、填空速查}{42 分，按版面所见空位列出}
+\NWPart{一、填空速查}{42 分，按版面所见空位列出}
 \begin{center}
 \renewcommand{\arraystretch}{1.26}
 \begin{tabularx}{\linewidth}{cX}\toprule
@@ -108,7 +81,7 @@ $d$ 为厚度。$+Y$ 侧电位高。有限长样品的接触边界使霍尔场�
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
-\Q{二、1．N 型气敏电阻}{8 分}
+\NWPart{二、1．N 型气敏电阻}{8 分}
 \par\smallskip{\centering
 \begin{tikzpicture}[wire,font=\footnotesize,scale=.90,transform shape]
  \draw(0,.4)rectangle(6,.84) (0,.84)rectangle(6,1.38) (0,1.38)rectangle(6,1.86);
@@ -123,7 +96,7 @@ $d$ 为厚度。$+Y$ 侧电位高。有限长样品的接触边界使霍尔场�
 \par}\smallskip
 在常用工作温区，以吸附氧为 $\mathrm O^-$ 举例，$\mathrm O_2+2e^-\to2\mathrm O^-_{\rm ads}$，N 型表面耗尽区变宽，晶粒间势垒上升。氢反应 $\mathrm H_2+\mathrm O^-_{\rm ads}\to\mathrm H_2O+e^-$ 则使多数载流子浓度回升。可用串联定阻的分压读出电阻变化。
 
-\Q{二、2．热电偶及应用}{10 分}
+\NWPart{二、2．热电偶及应用}{10 分}
 A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测量端与参考端温度分别为 $T,T_0$。用塞贝克系数表示总电势，
 \[
  E_{AB}(T,T_0)=\int_{T_0}^{T}\bigl(S_A-S_B\bigr)\,\mathrm d\theta
@@ -149,7 +122,7 @@ A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测�
 \]
 校验 $5.811+7.648=13.459$。若测量端与参考端等温，读数为零。
 
-\Q{二、3．光生伏特效应及灯的供电}{12 分}
+\NWPart{二、3．光生伏特效应及灯的供电}{12 分}
 受光照时，吸收光子形成的电子与空穴在结区内建场作用下分离，电子到 N 区、空穴到 P 区，P 端对 N 端呈正电势。设光通量为 $\Phi$，温度、光谱不变，则近似有
 \[
  I_{\rm ph}=S\Phi,\quad I=I_{\rm ph}-I_s(e^{U/(nU_T)}-1),
@@ -179,7 +152,7 @@ $U=0$ 时 $I_{\rm sc}=I_{\rm ph}$，$I=0$ 才有 $U=U_{\rm oc}$。
 图中为条件示例。若单片实测工作点可达 $0.40$ V、$12$ mA，变换效率 $90\%$，8 串 4 并可给出 $8\times4\times0.40\times12\times0.90=138.24$ mW，超过额定值。实际须按最不利光照下的工作点选串并数，题中两个极限不足以唯一决定。
 
 \newpage
-\Q{三、1．磁敏二极管高斯计}{12 分}
+\NWPart{三、1．磁敏二极管高斯计}{12 分}
 \K{管芯与偏转}　左为 P$^+$ 区，右为 N$^+$ 区，中间为高阻近本征区。上表面做成高复合区，下表面复合率低。正偏时空穴向右、电子向左，因电性相反，二者的磁力 $q\boldsymbol v\times\boldsymbol B$ 同向。约定入纸面为 $B>0$，则二者都偏向上表面，复合增多，I 区过剩载流子浓度降低。在相同正向端电压下，电流密度减小。反向加场则二者向下，复合减弱，电流密度增大。
 
 \par\smallskip{\centering
@@ -228,7 +201,7 @@ $U=0$ 时 $I_{\rm sc}=I_{\rm ph}$，$I=0$ 才有 $U=U_{\rm oc}$。
 $B=0$ 时各管共同的温度漂移抵消，反向磁场使示值反号。若还要消除灵敏度温漂，可测温后使 $G(T)s(T)$ 近似不变。
 在零磁场先调零，再用已知 $B_0$ 校正表头。读数换算为 $B=B_0(U_o-U_{o0})/(U_{oB_0}-U_{o0})$。若标定场用特斯拉，乘 $10^4$ 换为高斯。原大题没有给管参数，不能唯一选定增益。
 
-\Q{三、2．电扇温控与遥控}{16 分}
+\NWPart{三、2．电扇温控与遥控}{16 分}
 采用\href{https://www.analog.com/media/en/technical-documentation/data-sheets/AD590.pdf}{AD590} 的 $1\,\mu\mathrm A/\mathrm K$ 特性，$10\,\mathrm{k}\Omega$ 取样使 $U_T=0.010(t+273.15)$ V。室温超过 20 ℃ 时，$U_T>2.9315$ V，比较器输出 $H=1$。
 \par\smallskip{\centering
 \begin{tikzpicture}[wire,font=\footnotesize,scale=.90,transform shape]

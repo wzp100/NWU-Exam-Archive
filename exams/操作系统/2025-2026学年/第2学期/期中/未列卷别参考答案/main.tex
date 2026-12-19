@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}操作系统}
-\fancyhead[R]{\footnotesize 2025–2026学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,18 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{I 至 III．客观题速查}{英文填词，中文说明}
+\NWPart{I 至 III．客观题速查}{英文填词，中文说明}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}rXrcrcc@{}}
 \toprule 题 & 填空 & 题 & 选择 & 题 & 判断 & 原填\\ \midrule
@@ -69,13 +43,13 @@
 \keypt{13、14｜同步原因和死锁}线程同步保护共享可变状态、协调执行次序。即使不直接操作进程控制块，竞争同一变量仍需要同步。死锁要求一组参与者互等而无法自行推进，原句的 periodic（周期性）不能替代 permanent（永久性）。
 \keypt{15｜原填 F 的适用性}经典模型既有有界环形缓冲区，也有抽象无界缓冲区。前者满时生产者等待，后者只保留空时消费者等待和互斥要求。按算法模型应判 T。若特指物理存储器可实际提供无限容量，则不能实现这种字面意义的无限缓冲区。
 \newpage
-\Q{IV．名词解释}{每项 3 分}
+\NWPart{IV．名词解释}{每项 3 分}
 \keypt{16｜Mutex}互斥锁。同一时刻至多一个执行者持有，其他申请者须等待。通常由取得锁的线程释放。
 \keypt{17｜Process}进程。执行中的程序连同其地址空间、执行上下文、资源和控制信息。相同程序可产生多个进程。
 \keypt{18｜Concurrency}并发。多个执行流在同一时间段内都有进展，可以在单核上交错推进，也可由多核并行推进。
 \keypt{19｜Deadlock}死锁。一组进程各自等候只能由本组其他进程触发的事件，而这些进程也在等待，致使该组不能自行继续执行。
 \keypt{20｜Interrupt}中断。处理器响应事件，保存必要状态并转入相应处理例程。处理完毕后可恢复此前的执行流或转入被调度的执行流。
-\Q{V．简答题}{每题 5 分}
+\NWPart{V．简答题}{每题 5 分}
 \keypt{21｜Four necessary conditions}互斥（mutual exclusion），占有并等待（hold and wait），不可抢占（no preemption），循环等待（circular wait）。死锁必然具备这些必要条件；有多份资源实例时，只从资源图有环不能断定已经死锁。
 \keypt{22｜Semaphore}首先初始化可用许可数。随后只可通过原子等待操作 \texttt{semwait} 和原子释放操作 \texttt{semsignal} 操作。等待时有许可就取得一个，无许可则阻塞。释放时有等待者就唤醒一个并交付许可，否则增加可用数。
 \keypt{23｜线程切换的代价}按同一进程内的上下文切换理解。线程共享地址空间、页表和许多进程级资源，通常可保留地址映射，减少地址转换缓存和数据缓存失效，主要保存和恢复寄存器、栈指针、程序计数器等。用户级线程库还可能避免进入内核。严格说，特权级切换（mode switch）与调度切换（context switch）是两个概念。
@@ -90,7 +64,7 @@
 \end{enumerate}
 \keypt{25｜Objectives}便利性（convenience）指向用户和程序提供统一易用的抽象。效率（efficiency）指合理分配 CPU、存储和设备。可演进性（ability to evolve）指能在保持已有服务的基础上加入新设备、新功能并修正实现。
 \newpage
-\Q{VI．应用题 26}{银行家算法，9 分}
+\NWPart{VI．应用题 26}{银行家算法，9 分}
 \keypt{（a）剩余需求}按 A、B、C、D 次序，以最大声明减去当前占用，逐元素相减得到
 \[
 \mathit{Need}=\mathit{Claim}-\mathit{Allocation}
@@ -132,7 +106,7 @@ P2 & $(6,7,9,8)$ & $(0,0,3,4)$ & $(6,7,12,12)$\\ \bottomrule
 此时 P2 最多还要 6 个 A，只剩 4 个。P5 最多还要 7 个 B，只剩 6 个。P5 手里恰有 2 个 A，而 P2 新占 1 个 B。若双方随后都申请到声明上限且不提前释放，就可能互相等待。
 \Hint{不能立即批准。分配将造成不安全状态，可能死锁的进程是 P2 和 P5。并非此时就已经发生死锁。穷举 $5!=120$ 种次序，原状态仅有上述完整序列，试分配后最长可完成前缀为 P1、P3、P4。}
 \newpage
-\Q{27．两级生产消费}{8 分}
+\NWPart{27．两级生产消费}{8 分}
 \keypt{信号量初始化}设两池均为空且 $N,M>0$。用 $e_i,f_i,m_i$ 表示第 $i$ 池的空位数、产品数和互斥信号量。初值为
 \[
 (e_1,f_1,m_1)=(N,0,1),\qquad(e_2,f_2,m_2)=(M,0,1).
@@ -155,7 +129,7 @@ $\mathrm{semsignal}(f_1)$ & 将 $x$ 加工成 $y$ & 消费 $y$\\
 \end{tabularx}
 \end{center}
 池空时相应消费者阻塞在 $f_i$，池满时生产者阻塞在 $e_i$。二者均在取得互斥量之前等待计数许可。B 在等待下游空位时没有持有第一池的锁，因而不会把上游的互斥区一并占住。
-\Q{28．并发交错}{8 分}
+\NWPart{28．并发交错}{8 分}
 \keypt{初值和执行粒度}以题面伪代码的每条语句为原子操作，按顺序一致的交错模型。先由 p 单独运行两轮，每轮 $k\leftarrow 2k+1$，故 $5\to11\to23$。
 记 D 为乘 2，I 为自增，P 为打印，Z 为清零。须保持 D 在 I 前、P 在 Z 前。下一轮恰有 $\binom42=6$ 种交错。
 \begin{center}\small

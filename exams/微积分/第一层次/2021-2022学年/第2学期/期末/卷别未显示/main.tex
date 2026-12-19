@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2021–2022学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,54 +16,54 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \begingroup\small\setlength{\medskipamount}{4pt}
 {\small\heiti 答题说明：请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
-\Q{一、单项选择题}{每题 4 分，共 20 分}
-\MI{1} 设 $y_1$ 和 $y_2$ 是微分方程 $y''+py'+qy=f(x)$ 的两个特解，则以下正确的是\MPick。
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\NWItem{1.} 设 $y_1$ 和 $y_2$ 是微分方程 $y''+py'+qy=f(x)$ 的两个特解，则以下正确的是\MPick。
 \begin{enumerate}[label=\Alph*、,itemsep=1pt,topsep=2pt,leftmargin=3em]
 \item $y_1+y_2$ 仍是该方程的解
 \item $y_1-y_2$ 仍是该方程的解
 \item $y_1+y_2$ 是方程 $y''+py'+y=0$ 的解
 \item $y_1-y_2$ 是方程 $y''+py'+qy=0$ 的解
 \end{enumerate}
-\MI{2} 函数 $f(x,y)$ 在点 $(x,y)$ 可微分是 $f(x,y)$ 在该点连续的\MPick。
+\NWItem{2.} 函数 $f(x,y)$ 在点 $(x,y)$ 可微分是 $f(x,y)$ 在该点连续的\MPick。
 \noindent A、必要条件\hfill B、充分条件\hfill C、充要条件\hfill D、既非充分也非必要条件\par
-\MI{3} 设 $I_1=\iint_D\ln^3(x+y)\MD x\MD y,\ I_2=\iint_D(x+y)^3\MD x\MD y,\ I_3=\iint_D[\sin(x+y)]^3\MD x\MD y$，其中 $D$ 由 $x=0,\ y=0,\ x+y=1/2,\ x+y=1$ 所围成，则 $I_1,I_2,I_3$ 的大小顺序为\MPick。
+\NWItem{3.} 设 $I_1=\iint_D\ln^3(x+y)\MD x\MD y,\ I_2=\iint_D(x+y)^3\MD x\MD y,\ I_3=\iint_D[\sin(x+y)]^3\MD x\MD y$，其中 $D$ 由 $x=0,\ y=0,\ x+y=1/2,\ x+y=1$ 所围成，则 $I_1,I_2,I_3$ 的大小顺序为\MPick。
 \MRow{$I_1<I_2<I_3$}{$I_3<I_2<I_1$}{$I_1<I_3<I_2$}{$I_3<I_1<I_2$}
-\MI{4} 若级数 $\displaystyle\sum_{n=1}^\infty u_n^2$ 收敛，则级数 $\displaystyle\sum_{n=1}^\infty(-1)^{n-1}u_n$\MPick。
+\NWItem{4.} 若级数 $\displaystyle\sum_{n=1}^\infty u_n^2$ 收敛，则级数 $\displaystyle\sum_{n=1}^\infty(-1)^{n-1}u_n$\MPick。
 \noindent A、绝对收敛\hfill B、条件收敛\hfill C、发散\hfill D、可能收敛，也可能发散\par
-\MI{5} 设曲线积分 $\displaystyle\int_\Gamma yf(x)\MD x+[2xf(x)-x^2]\MD y$ 在右半平面 $(x>0)$ 内与路径无关，其中 $f(x)$ 可导，且 $f(1)=1$，则 $f(x)=$\MPick。
+\NWItem{5.} 设曲线积分 $\displaystyle\int_\Gamma yf(x)\MD x+[2xf(x)-x^2]\MD y$ 在右半平面 $(x>0)$ 内与路径无关，其中 $f(x)$ 可导，且 $f(1)=1$，则 $f(x)=$\MPick。
 \MRow{$\frac23x+\frac13x^{-1/2}$}{$\frac13x^{1/2}+\frac13x^{-1/2}$}{$\frac13x-\frac13x^{-1/2}$}{$\frac23x+\frac23x^{-1/2}$}
-\Q{二、填空题}{每空 4 分，共 20 分}
-\MI{6} 微分方程 $y'+y''=xy''$ 满足条件 $y'(2)=1,\ y(2)=1$ 的解是\MF[53mm]。
-\MI{7} 设 $\vec a=\sqrt3\{1,-1,2\},\vec b=\{2,-1,3\}$，则 $|(4\vec a-3\vec b)\times(8\vec a-5\vec b)|=$\MF。
-\MI{8} 周期为 $2\pi$ 的周期函数 $f(x)$，它在一个周期上的表达式为 $f(x)=x\ (-\pi\le x<\pi)$，设它的傅立叶级数的和函数为 $S(x)$，则 $S(\tfrac{3\pi}2)=$\MF。
-\MI{9} 设 $f(x,y,z)=\ln(x^2+y^2+z^2)$，则 $\operatorname{grad}f(1,-1,2)=$\MF[41mm]。
-\MI{10} $\displaystyle\int_0^1\MD y\int_y^1\frac{\tan x}x\MD x=$\MF。
+\NWPart{二、填空题}{每空 4 分，共 20 分}
+\NWItem{6.} 微分方程 $y'+y''=xy''$ 满足条件 $y'(2)=1,\ y(2)=1$ 的解是\MF[53mm]。
+\NWItem{7.} 设 $\vec a=\sqrt3\{1,-1,2\},\vec b=\{2,-1,3\}$，则 $|(4\vec a-3\vec b)\times(8\vec a-5\vec b)|=$\MF。
+\NWItem{8.} 周期为 $2\pi$ 的周期函数 $f(x)$，它在一个周期上的表达式为 $f(x)=x\ (-\pi\le x<\pi)$，设它的傅立叶级数的和函数为 $S(x)$，则 $S(\tfrac{3\pi}2)=$\MF。
+\NWItem{9.} 设 $f(x,y,z)=\ln(x^2+y^2+z^2)$，则 $\operatorname{grad}f(1,-1,2)=$\MF[41mm]。
+\NWItem{10.} $\displaystyle\int_0^1\MD y\int_y^1\frac{\tan x}x\MD x=$\MF。
 \par\endgroup
 \newpage
-\Q{三、计算与证明题}{每题 10 分，共 60 分}
-\MI{11} 求直线 $L\colon\begin{cases}2x-y+z-1=0,\\x+y-z+1=0\end{cases}$ 在平面 $\Pi\colon x+2y-z=0$ 上的投影直线的方程。
-\Space{55mm}
-\MI{12} 试求曲面 $4z=x^2+y^2$ 含于球面 $x^2+y^2+z^2=12$ 内部分曲面的面积。
-\Space{55mm}
-\MI{13} 函数 $z=z(x,y)$ 由方程 $x^2+y^2+z^2=yf\left(\dfrac zy\right)$ 所确定，证明
+\NWPart{三、计算与证明题}{每题 10 分，共 60 分}
+\NWItem{11.} 求直线 $L\colon\begin{cases}2x-y+z-1=0,\\x+y-z+1=0\end{cases}$ 在平面 $\Pi\colon x+2y-z=0$ 上的投影直线的方程。
+\NWSpace{55mm}
+\NWItem{12.} 试求曲面 $4z=x^2+y^2$ 含于球面 $x^2+y^2+z^2=12$ 内部分曲面的面积。
+\NWSpace{55mm}
+\NWItem{13.} 函数 $z=z(x,y)$ 由方程 $x^2+y^2+z^2=yf\left(\dfrac zy\right)$ 所确定，证明
 \[
  (x^2-y^2-z^2)\frac{\partial z}{\partial x}+2xy\frac{\partial z}{\partial y}=2xz.
 \]
 \newpage
-\MI{14} 计算 $I=\displaystyle\iint_\Sigma 2xz^2\MD y\MD z+y(z^2+1)\MD z\MD x+(9-z^3)\MD x\MD y$，其中 $\Sigma$ 为以下曲面的下侧：
+\NWItem{14.} 计算 $I=\displaystyle\iint_\Sigma 2xz^2\MD y\MD z+y(z^2+1)\MD z\MD x+(9-z^3)\MD x\MD y$，其中 $\Sigma$ 为以下曲面的下侧：
 \[
  z=x^2+y^2+1\ (1\le z\le2).
 \]
-\Space{55mm}
-\MI{15} 将 $f(x)=\ln(1+x+x^2+x^3)$ 展开为 $x$ 的幂级数。
-\Space{57mm}
-\MI{16} 求在上半椭球面 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$ 与坐标面 $z=0$ 所围空间区域内所能容纳的最大长方体的边长和体积。
+\NWSpace{55mm}
+\NWItem{15.} 将 $f(x)=\ln(1+x+x^2+x^3)$ 展开为 $x$ 的幂级数。
+\NWSpace{57mm}
+\NWItem{16.} 求在上半椭球面 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$ 与坐标面 $z=0$ 所围空间区域内所能容纳的最大长方体的边长和体积。
 
 \end{document}

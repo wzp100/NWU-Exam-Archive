@@ -1,46 +1,19 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}人工智能概述}
-\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
-\newcommand{\blank}{\underline{\hspace{21mm}}}
+\newcommand{\blank}{\NWBlank[20.5mm]}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Hint{闭卷。卷面印数栏模糊，原件第 1 张左缘个别题号与选项首字残缺，按连续题号排录。}
-\Q{一、单项选择题}{每小题 2 分，共 10 小题，20 分}
+\NWNote{原件第 1 张左缘个别题号与选项首字残缺，按连续题号排录。}
+\NWPart{一、单项选择题}{每小题 2 分，共 10 小题，20 分}
 \begin{enumerate}[start=1]
 \item 智能的特征是具记忆与思维能力，以下哪种思维被称为灵感思维，具有不定期突发性？（\quad ）\ChoiceRow{顿悟思维}{逻辑思维}{形象思维}{抽象思维}
 \item “每个学生都有喜欢的课”，用谓词公式可以表示成如下形式（\quad ）\Choice{$(\exists x)(\forall y)\operatorname{Like}(x,y)$}{$(\exists x)(\exists y)\operatorname{Like}(x,y)$}{$(\forall x)(\forall y)\operatorname{Like}(x,y)$}{$(\forall x)(\exists y)\operatorname{Like}(x,y)$}
@@ -54,30 +27,30 @@
 \item 关于生成对抗网络说法错误的是（\quad ）\ChoiceLong{生成对抗网络训练过程难以收敛，经常出现震荡。}{生成式学习算法能够创造的新样本是有限的。}{生成对抗网络包含生成网络和对抗网络。}{生成网络把随机点变成与数据集相似的图片。}
 \item 在可信度方法中，若证据 A 的可信度 $\mathrm{CF}(F)=0$，这意味着（\quad ）\Choice{证据 A 不可信}{对证据 A 一无所知}{没有意义}{证据 A 可信}
 \end{enumerate}
-\Warn{第 4 题原作 CH，B、D 相同。第 10 题原题的 A、$F$ 记号不一致，按原图保留。}
-\Q{二、填空题}{每空 1 分，共 10 空，10 分}
+\NWNote{第 4 题原作 CH，B、D 相同。第 10 题原题的 A、$F$ 记号不一致，按原图保留。}
+\NWPart{二、填空题}{每空 1 分，共 10 空，10 分}
 \begin{enumerate}
 \item 人类智能活动主要是获得并运用知识，但知识需要用适当的模式表示出来，试列出三种学到的知识表示方法。\blank、\blank、\blank。
 \item 深度优先搜索 open 表采用\blank 数据结构，宽度优先搜索中 open 表采用\blank 数据结构。
-\item 遗传算法主要借用生物进化中适者生存的规律，包含了\blank、\blank、\blank、\blank 和\blank 等五个基本要素。
+\item 遗传算法主要借用生物进化中适者生存的规律，\\包含了\blank、\blank、\blank、\blank 和\blank 等五个基本要素。
 \end{enumerate}
-\Q{三、简答题}{每小题 10 分，共 4 小题，40 分}
+\NWPart{三、简答题}{每小题 10 分，共 4 小题，40 分}
 \begin{enumerate}
-\item 简述并简单画出生成对抗网络的结构，描述生成对抗网络的训练过程。\Space{11mm}
-\item 简述遗传算法的一般步骤并画出遗传算法基本流程。\Space{11mm}
-\item 什么是盲目搜索？主要有几种盲目搜索策略？试简述各种盲目搜索策略的基本过程。\Space{11mm}
-\item 试画出专家系统一般结构。\Space{11mm}
+\item 简述并简单画出生成对抗网络的结构，描述生成对抗网络的训练过程。\NWSpace{11mm}
+\item 简述遗传算法的一般步骤并画出遗传算法基本流程。\NWSpace{11mm}
+\item 什么是盲目搜索？主要有几种盲目搜索策略？试简述各种盲目搜索策略的基本过程。\NWSpace{11mm}
+\item 试画出专家系统一般结构。\NWSpace{11mm}
 \end{enumerate}
 \newpage
-\Q{四、应用题}{每小题 10 分，共 3 小题，30 分}
+\NWPart{四、应用题}{每小题 10 分，共 3 小题，30 分}
 \begin{enumerate}
-\item 已知 $F_1$ 王（Wang）先生是小李（Li）的老师。$F_2$ 小李与小张（Zhang）是同班同学。$F_3$ 如果 $x$ 与 $y$ 是同班同学，则 $x$ 的老师也是 $y$ 的老师。应用归结原理求解问题。小张的老师是谁？\Space{37mm}
-\item 设有模糊控制规则，“如果温度低，则将风门开大”。设温度和风门开度的论域为 $\{1,2,3,4,5\}$。“温度低”和“风门大”的模糊量
+\item 已知 $F_1$ 王（Wang）先生是小李（Li）的老师。$F_2$ 小李与小张（Zhang）是同班同学。$F_3$ 如果 $x$ 与 $y$ 是同班同学，则 $x$ 的老师也是 $y$ 的老师。应用归结原理求解问题。小张的老师是谁？\NWSpace{37mm}
+\item 设有模糊控制规则，“如果温度低，则将风门开大”。设温度和风门开度的论域为 $\{1,2,3,4,5\}$。\\“温度低”和“风门大”的模糊量
 \begin{align*}
 \text{“温度低”}&=1/1+0.6/2+0.3/3+0.0/4+0/5,\\
 \text{“风门大”}&=0/1+0.0/2+0.3/3+0.6/4+1/5.
 \end{align*}
-已知事实“温度较低”，可以表示为“温度较低”$=0.8/1+1/2+0.6/3+0.3/4+0/5$。试用模糊推理确定风门开度（模糊决策采用最大隶属度方法）。\Space{26mm}
+已知事实“温度较低”，可以表示为“温度较低”$=0.8/1+1/2+0.6/3+0.3/4+0/5$。试用模糊推理确定风门开度（模糊决策采用最大隶属度方法）。\NWSpace{26mm}
 \item 给定一个 $5\times5$ 的像素值矩阵图（a），像素值仅为 0 或者 1，卷积核图（b）是一个 $3\times3$ 的矩阵，求经过卷积（卷积步长为 1）和最大池化（池化核大小为 $2\times2$）之后的特征输出。
 \[
 \underset{\text{（a）像素值矩阵}}{\begin{bmatrix}

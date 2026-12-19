@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}基础物理（下）}
-\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -37,12 +10,12 @@
 \tikzset{flow/.style={postaction={decorate},decoration={markings,mark=at position .62 with {\arrow{Stealth}}}}}
 \newcommand{\varoiint}{\mathop{\vcenter{\hbox{\ooalign{\hfil$\scriptstyle\bigcirc$\hfil\cr$\displaystyle\iint$\cr}}}}\nolimits}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、选择题}{速查与解析}
+\NWPart{一、选择题}{速查与解析}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\
@@ -69,7 +42,7 @@
 
 \K{10．马吕斯定律}\quad 自然光通过理想起偏片后剩 $I_0/2$，通过第二片后 $I=(I_0/2)\cos^2 30^\circ=3I_0/8$。
 
-\Q{二、填空题}{速查}
+\NWPart{二、填空题}{速查}
 \begin{center}\small\begin{tabularx}{\linewidth}{cX}\toprule
 1&$E_x=\dfrac{\lambda x}{2\pi\varepsilon_0(x^2+y^2)}$，$E_y=\dfrac{\lambda y}{2\pi\varepsilon_0(x^2+y^2)}$\\[6pt]
 2&$\ln 2:\ln 3$\\
@@ -96,15 +69,15 @@
  =\frac{6.63\times10^{-34}\times3.00\times10^8}{400\times10^{-9}}
  -2.49\times1.60\times10^{-19}=9.885\times10^{-20}\,\mathrm J .
 \]
-\Warn{照片首位发虚。若按 100\,nm 读，结果为 $1.5906\times10^{-18}\,\mathrm J$，波段也应为紫外。结合题干“紫光”采用 400\,nm。核对原图时不以手写演算为判据。}
-\Q{计算题 1　平行板中的金属板}{串联模型}
+\NWNote{照片首位发虚。若按 100\,nm 读，结果为 $1.5906\times10^{-18}\,\mathrm J$，波段也应为紫外。结合题干“紫光”采用 400\,nm。核对原图时不以手写演算为判据。}
+\NWPart{计算题 1　平行板中的金属板}{串联模型}
 \K{（1）电容}　设金属板不带净电荷、不接地且不碰任一极板。设两侧空气隙分别为 $x,d-t-x$，忽略边缘场。导体内部 $\vec E=0$，两个间隙的场强大小均为 $Q/(\varepsilon_0S)$。从高电势极板走向低电势极板，
 \[
  U=\frac{Q}{\varepsilon_0 S}\big[x+(d-t-x)\big],\qquad
  C=\frac QU=\boxed{\frac{\varepsilon_0S}{d-t}}.
 \]
 \K{（2）位置}　移动金属板只改变两个间隙各自厚度，不改变总厚度 $d-t$，故 $C$ 不变。代入两个空气电容的串联关系同样得到 $1/C=(d-t)/(\varepsilon_0 S)$。令 $t=0$ 还原为空气平板电容。
-\Q{计算题 2　空心圆柱导体}{安培环路定理}
+\NWPart{计算题 2　空心圆柱导体}{安培环路定理}
 \K{对称性}　取 $I$ 为电流大小，磁场沿绕轴圆周，方向按右手定则。在半径 $d$ 的同轴环上，$2\pi d B=\mu_0 I_{\rm enc}$。电流密度 $J=I/[\pi(R^2-r^2)]$。
 
 \K{分段}　孔内未包围电流，导体内部包围电流为 $J\pi(d^2-r^2)$，导体外包围全部电流。因此
@@ -125,7 +98,7 @@
 \node at (3.54,1.02){示意取 $R=2r$};
 \end{tikzpicture}\end{center}
 \Hint{在 $d=r$ 处第二段为零，在 $d=R$ 处与外场相接。$r\to0$ 时中段正比于 $d$，还原为均匀实心圆柱。}
-\Q{计算题 3　交流电流的感应}{先定回路方向}
+\NWPart{计算题 3　交流电流的感应}{先定回路方向}
 \K{（1）磁通}　选 $A\to B\to C\to D\to A$ 为正向，面积法向朝纸外。直线电流向上为正，导线右侧磁场向纸内。按准静态近似，对竖条 $l\,\mathrm dx$ 积分，
 \[
  \Phi(t)=-\frac{\mu_0 l I_0}{2\pi}\sin(\omega t)\int_a^b\frac{\mathrm dx}x
@@ -136,7 +109,7 @@
  \boxed{\mathcal E(t)=\frac{\mu_0 l I_0\omega}{2\pi}\ln\frac ba\cos(\omega t)} .
 \]
 初始时刻入纸面的磁通增强，正向感应电流产生出纸面的磁场，与楞次定律一致。若法向改朝里，两式同时变号。磁通的单位 Wb，电动势的单位 V。
-\Q{计算题 4　光栅衍射}{主极大与缺级}
+\NWPart{计算题 4　光栅衍射}{主极大与缺级}
 \K{（1）光栅常数}　设 $D=a+b$，其中 $b$ 是不透光宽度。由 $D\sin\phi_k=k\lambda$，
 \[
  D=\frac{2(600\,\mathrm{nm})}{0.20}=\frac{3(600\,\mathrm{nm})}{0.30}=\boxed{6.00\,\mu\mathrm m}.
@@ -149,7 +122,7 @@
  \qquad\boxed{15\text{ 条}}.
 \]
 零级不会因 $m=0$ 消失。$k=\pm10$ 仅对应掠射极限，不打到前方光屏上。
-\Q{证明题　同心圆弧电场线}{静电环量}
+\NWPart{证明题　同心圆弧电场线}{静电环量}
 \K{条件}　按静电场理解。若只给瞬变电场的几何形状，不能直接断言环量为零。取相同两条径向线及半径 $r_1,r_2$ 的两小段圆弧为闭合回路，张角 $\Delta\theta$。圆弧段沿相反方向走，径向段处处与场垂直、积分为零。因此
 \[
  0=\oint\vec E\cdot\mathrm d\vec l

@@ -1,26 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
 \usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
 \usepackage{xcolor}
-\definecolor{ink}{HTML}{183951}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small 西北大学\quad 2023--2024 学年第二学期}
-\fancyhead[R]{\small\heiti 离散数学\quad A 卷参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+
 \setlength{\parindent}{0pt}
 \setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
-\newcommand{\parttitle}[2]{\par\medskip
-  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
 
 \usepackage{tikz,amssymb}
 \usetikzlibrary{arrows.meta,calc,positioning}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{key}{HTML}{86511C}
+
 \newcommand{\q}[2]{\par\medskip
   {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
 \newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
@@ -31,13 +21,14 @@
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\nextpart}[1]{\newpage{\Large\heiti\color{ink}#1}\par\smallskip}
 \setlength{\parskip}{2pt}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 
-\q{一、判断题}{范式、函数、代数结构、图论}
+\NWPart{一、判断题}{范式、函数、代数结构、图论}
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
@@ -75,7 +66,8 @@
 \step{10．路径术语。}按本卷采用的术语，基本路径没有重复顶点，简单路径没有重复边。前者一定满足后者。例如 $a-b-c-a-d$ 未重复边，却两次经过 $a$。
 \tip{术语约定}{不同教材对“简单路径”的译法有差别。作答时先写明是否允许重复顶点、重复边，避免只用名称判断。}
 
-\nextpart{二、命题逻辑与三、谓词推理}
+\newpage
+\NWPart{二、命题逻辑与三、谓词推理}{}
 \q{二、求两种主范式}{蕴含消去、极小项、极大项}
 \step{先化简。}设原式为 $F$。把 $P\to S$ 改写为 $\neg P\vee S$，得到
 \[
@@ -121,7 +113,8 @@
 由第二个前提取一个新的见证元 $c$，拆开合取得 $A(c)$ 与 $C(c)$。对第一个前提代入同一个 $c$，得到 $C(c)\to G(c)$。由 $C(c)$ 推出 $G(c)$，再与 $A(c)$ 合并，最后作存在推广，结论成立。
 \tip{量词}{只能对已知的这头牛作推理。前提无法推出所有动物都吃草。}
 
-\nextpart{四、模 4 同余关系}
+\newpage
+\NWPart{四、模 4 同余关系}{}
 \q{按余数分组}{等价关系、关系矩阵、商集}
 定义 $xRy\Longleftrightarrow 4\mid(x-y)$。只要证明以下三条性质，就能把有序对按等价类整块列出。
 \begin{enumerate}
@@ -168,7 +161,8 @@
 \end{center}
 \tip{三种表示的交叉检查}{一共有 $1^2+3^2+4^2+2^2=30$ 个有序对。图中 10 个自环和 10 条双向连线，正好贡献 $10+2\times10=30$ 个矩阵中的 $1$。}
 
-\nextpart{五、偏序与六、满同态}
+\newpage
+\NWPart{五、偏序与六、满同态}{}
 \q{五、从哈斯图恢复关系}{自反、传递、上下界}
 \begin{minipage}{.65\linewidth}
 约定下方元素小于上方元素。沿边向上走一步，得到覆盖关系
@@ -216,7 +210,8 @@
 \end{center}
 \tip{检查}{若自然数包含 $0$，再把 $0$ 放在偶数那一行，证明不变。$1$ 与 $3$ 的像相同，所以映射并非单射。}
 
-\nextpart{七、格不等式与八、完全图的子图}
+\newpage
+\NWPart{七、格不等式与八、完全图的子图}{}
 \q{七、从下界推出不等式}{交、联、最大下界}
 把 $x\ast y$ 看成两者的最大下界，把 $x\oplus y$ 看成最小上界。令
 \[
@@ -267,7 +262,8 @@ $K_5$ 含任意两点间的边，所以只需给出各子图选用的边，并�
 \step{（2）二分图。}分成 $\{a,b\}$ 与 $\{c,d,e\}$，保留全部六条跨组边，删去同组边。每条边两端分属两组。
 \step{（3）欧拉且非哈密顿。}保留全部五点，只取三角形 $abc$ 与 $ade$ 的边。各点度数为 $4,2,2,2,2$，图连通，欧拉回路可取 $a-b-c-a-d-e-a$。删除 $a$ 后图分成两块。若有哈密顿回路，删去 $a$ 后余下顶点仍由一条路径相连，矛盾。
 
-\nextpart{九、最小与最大生成树}
+\newpage
+\NWPart{九、最小与最大生成树}{}
 \q{按权排序并逐边判环}{Kruskal 算法、连通分量、树的边数}
 给原图上、左、右、中、下方内点、底点分别记作 $T,L,R,M,N,B$。边上的数字表示权值。两个内点 $M,N$ 之间没有直接连线。图有六个顶点，任一生成树都恰有五条边。
 

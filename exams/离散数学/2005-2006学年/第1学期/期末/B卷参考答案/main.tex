@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}离散数学}
-\fancyhead[R]{\footnotesize 2005–2006学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,42 +16,41 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \setlength{\medskipamount}{4pt}
-\Q{一、逻辑、关系与树}{}
-\MAns{1}{量词辖域} 按 $(\exists x)(C(x)\land Q(x))$ 读第二前提。取见证 $a$，则 $C(a)$ 与 $Q(a)$ 同时成立。第一前提全称实例化为 $C(a)\to(W(a)\land R(a))$，因此 $R(a)$。分别存在推广并合取，即
+\NWPart{一、逻辑、关系与树}{}
+\NWSolution{1.}{量词辖域} 按 $(\exists x)(C(x)\land Q(x))$ 读第二前提。取见证 $a$，则 $C(a)$ 与 $Q(a)$ 同时成立。第一前提全称实例化为 $C(a)\to(W(a)\land R(a))$，因此 $R(a)$。分别存在推广并合取，即
 \[
  (\exists x)\,Q(x)\land(\exists x)\,R(x).
 \]
 若按 $((\exists x)C(x))\land Q(x)$ 读，第二个 $x$ 是自由变量。对任一满足前提的赋值，用该赋值给出的对象证明 $\exists x\,Q(x)$，再取 $C$ 的见证证明 $\exists x\,R(x)$，结论仍成立。
-\MAns{2}{消去蕴涵与吸收} 原式等价于
+\NWSolution{2.}{消去蕴涵与吸收} 原式等价于
 \[
  \neg(\neg P\lor Q)\land(\neg R\lor P)
  \equiv P\land\neg Q\land(\neg R\lor P)
  \equiv\boxed{P\land\neg Q}.
 \]
 最后一式既是单个合取项组成的析取范式，又是两个单文字子句组成的合取范式。若保留三个变元，析取范式也可写成 $(P\land\neg Q\land R)\lor(P\land\neg Q\land\neg R)$，合取范式取上式中间项。真值恰在 $P$ 真、$Q$ 假时为真，与 $R$ 无关。
-\MAns{3}{关系闭包} 自反闭包、对称闭包与传递闭包依次为
+\NWSolution{3.}{关系闭包} 自反闭包、对称闭包与传递闭包依次为
 \[
  R\cup\{(2,2),(3,3),(4,4)\},\qquad
  R\cup\{(2,1),(4,1)\},\qquad R .
 \]
 前两项分别只补缺少的对角元和反向对。原关系中两步可达的路径只能先经过 $(1,1)$，故 $R^2=R$，已经传递。
-\MAns{4}{握手定理} 设叶数为 $l$。树有 $l+5$ 个顶点及 $l+4$ 条边，故
+\NWSolution{4.}{握手定理} 设叶数为 $l$。树有 $l+5$ 个顶点及 $l+4$ 条边，故
 $9+4+l=2(l+4)$，解得 $\boxed{l=5}$。复核总度 $18$，等于 $9$ 条边的端点总数。
-\Q{二、命题符号化}{假言推理与析取三段论}
+\NWPart{二、命题符号化}{假言推理与析取三段论}
 令 $P,Q,R,S$ 依次表示“我去图书馆”“我去查资料”“我去实验室”“我去上课”。要证
 \[
  P\to Q,\quad Q\to\neg R,\quad P\lor S\quad\models\quad R\to S.
 \]
 假定 $R$。由第二前提的逆否命题得 $\neg Q$，再由第一前提得 $\neg P$。由 $P\lor S$ 得 $S$。撤销假设即有 $R\to S$。反过来，若结论假，即 $R\land\neg S$，第三、第一前提依次给出 $P,Q$，与第二前提矛盾。
 \newpage
-\Q{三、偏序关系}{}
-\MAns{1}{列出自反对和向上路径} 用 $uv$ 简记 $(u,v)$。从图中逐个起点向上追踪，
+\NWPart{三、偏序关系}{}
+\NWSolution{1.}{列出自反对和向上路径} 用 $uv$ 简记 $(u,v)$。从图中逐个起点向上追踪，
 \[
  \begin{aligned}
  R=\{&aa,ab,ac,ad,ae,af,ag,\ bb,bd,bf,bg,\ cc,ce,cf,cg,\\
@@ -87,20 +58,20 @@ $9+4+l=2(l+4)$，解得 $\boxed{l=5}$。复核总度 $18$，等于 $9$ 条边的
  \end{aligned}
 \]
 共 $7+4+4+3+3+2+1=24$ 对。可取 $Q=\{b,c\}$，公共下界集为 $\{a\}$，公共上界集为 $\{f,g\}$，有 $\inf Q=a,\ \sup Q=f$。
-\MAns{2}{删去覆盖对} 从关系集合中仅删 $(f,g)$，保留 $(b,g),(c,g)$ 等有序对。因 $f,g$ 间没有严格中间元，不会破坏传递性，自反性与反对称性也保持。此时 $f,g$ 仍恰为全部公共上界且互不可比，故 $Q$ 有上界而没有最小上界。
-\Q{四、群及自同态}{}
-\MAns{1}{封闭性与逆元} 相乘时两指数分别相加，仍为有理数。数的乘法满足结合律。单位元 $1=2^03^0$，且 $2^m3^n$ 的逆元为 $2^{-m}3^{-n}\in G$，故构成交换群。
-\MAns{2}{良定义与乘法保持} 若 $2^m3^n=2^p3^q$，取正整数 $N$ 消去全部分母，得 $2^{N(m-p)}3^{N(n-q)}=1$。将负指数项移边，用整数唯一分解得 $m=p,n=q$。于是 $f$ 良定义，且 $2^m=2^m3^0\in G$。对 $u=2^m3^n,v=2^p3^q$，
+\NWSolution{2.}{删去覆盖对} 从关系集合中仅删 $(f,g)$，保留 $(b,g),(c,g)$ 等有序对。因 $f,g$ 间没有严格中间元，不会破坏传递性，自反性与反对称性也保持。此时 $f,g$ 仍恰为全部公共上界且互不可比，故 $Q$ 有上界而没有最小上界。
+\NWPart{四、群及自同态}{}
+\NWSolution{1.}{封闭性与逆元} 相乘时两指数分别相加，仍为有理数。数的乘法满足结合律。单位元 $1=2^03^0$，且 $2^m3^n$ 的逆元为 $2^{-m}3^{-n}\in G$，故构成交换群。
+\NWSolution{2.}{良定义与乘法保持} 若 $2^m3^n=2^p3^q$，取正整数 $N$ 消去全部分母，得 $2^{N(m-p)}3^{N(n-q)}=1$。将负指数项移边，用整数唯一分解得 $m=p,n=q$。于是 $f$ 良定义，且 $2^m=2^m3^0\in G$。对 $u=2^m3^n,v=2^p3^q$，
 \[
  f(uv)=2^{m+p}=2^m2^p=f(u)f(v).
 \]
 所以 $f$ 为自同态。由 $f(3)=f(1)=1$ 知它并非自同构。
-\Q{五、同余关系的合成}{反例}
+\NWPart{五、同余关系的合成}{反例}
 取 $X=\{1,2,3\}$，运算 $x*y=x$。任何等价关系都与此运算相容，因为 $x\sim x',y\sim y'$ 时 $x*y=x\sim x'=x'*y'$。取分划 $\{1,2\}\mid\{3\}$ 和 $\{1\}\mid\{2,3\}$ 所定的同余关系 $R,S$。
 有 $1R2S3$，而从 $3$ 先经 $R$ 只能到 $3$，再经 $S$ 不能到 $1$。合成不对称，命题为假。反序合成为其逆关系，同样不对称。
 \newpage
-\Q{六、图论}{}
-\MAns{1}{按顶点度数与割点构造} 取下列三个简单无向图。
+\NWPart{六、图论}{}
+\NWSolution{1.}{按顶点度数与割点构造} 取下列三个简单无向图。
 \begin{center}
 \begin{tikzpicture}[scale=1.08,pt/.style={circle,fill=ink,inner sep=1.8pt},font=\small]
 \begin{scope}
@@ -126,7 +97,7 @@ $9+4+l=2(l+4)$，解得 $\boxed{l=5}$。复核总度 $18$，等于 $9$ 条边的
 \item $a,b,c,d,a$ 是哈密顿回路。但 $a,c$ 的度均为 $3$，不存在欧拉回路。
 \item $a,c$ 为度 $1$ 的叶子，既无欧拉回路，也不可能有经过全部顶点的圈。
 \end{enumerate}
-\MAns{2}{欧拉公式} 将外部面也计入 $k$，则 $\boxed{n-m+k=2}$。
+\NWSolution{2.}{欧拉公式} 将外部面也计入 $k$，则 $\boxed{n-m+k=2}$。
 若图是树，则 $m=n-1,k=1$，公式成立。否则取一个圈上的一条边删去。圈上其余部分仍连接该边的端点，故连通性不变。该边两侧原来分属两个面，删去边后两面合并，$m,k$ 同时减一，$n-m+k$ 不变。有限次删边后成为生成树，因此原图也满足公式。
 \Hint{用第（1）题的三图检验，$(n,m,k)$ 依次为 $(5,6,3),(4,5,3),(3,2,1)$，三次相减再相加都得 $2$。}
 \end{document}

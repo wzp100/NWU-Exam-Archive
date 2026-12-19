@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2022–2023学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,52 +16,51 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数 1620　考试日期 2023-07-05\par}
+\input{../../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \begingroup\small\setlength{\medskipamount}{4pt}
 {\small\heiti 答题说明：请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
-\Q{一、单项选择题}{每题 4 分，共 20 分}
-\MI{1} 已知两直线 $\dfrac{x-4}2=\dfrac{y+1}3=\dfrac{z+2}5$ 和 $\dfrac{x+1}{-3}=\dfrac{y-1}2=\dfrac{z-3}4$，则它们是\MPick。
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\NWItem{1.} 已知两直线 $\dfrac{x-4}2=\dfrac{y+1}3=\dfrac{z+2}5$ 和 $\dfrac{x+1}{-3}=\dfrac{y-1}2=\dfrac{z-3}4$，则它们是\MPick。
 \MPair{两条相交的直线}{两条异面直线}{两条平行但不重合的直线}{两条重合的直线}
-\MI{2} 函数 $f(x,y)$ 在点 $(x_0,y_0)$ 处两个偏导数 $f'_x,f'_y$ 存在是 $f(x,y)$ 在该点连续的\MPick。
+\NWItem{2.} 函数 $f(x,y)$ 在点 $(x_0,y_0)$ 处两个偏导数 $f'_x,f'_y$ 存在是 $f(x,y)$ 在该点连续的\MPick。
 \MPair{充分条件而非必要条件}{必要条件而非充分条件}{充分必要条件}{既非充分又非必要条件}
-\MI{3} 设 $S$ 为柱面 $x^2+y^2=1,0\le z\le1$ 的外侧，则 $\displaystyle\iint_S(x+y+z)\MD y\MD z=$\MPick。
+\NWItem{3.} 设 $S$ 为柱面 $x^2+y^2=1,0\le z\le1$ 的外侧，则 $\displaystyle\iint_S(x+y+z)\MD y\MD z=$\MPick。
 \MRow{$0$}{$\pi+1$}{$\pi$}{$1$}
-\MI{4} 设常数 $a>0$，则级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac{n+a}{n^2}$\MPick。
+\NWItem{4.} 设常数 $a>0$，则级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac{n+a}{n^2}$\MPick。
 \MRow{不收敛}{绝对收敛}{条件收敛}{收敛性与 $a$ 有关}
-\MI{5} 设函数 $f(x)$ 是以 $2\pi$ 为周期的周期函数，它在区间 $[-\pi,\pi)$ 上的表达式为\\[3pt]
+\NWItem{5.} 设函数 $f(x)$ 是以 $2\pi$ 为周期的周期函数，它在区间 $[-\pi,\pi)$ 上的表达式为\\[3pt]
 $f(x)=\begin{cases}-x,&-\pi\le x\le0,\\1,&0<x<\pi,\end{cases}$ 则 $f(x)$ 的傅立叶级数在点 $x=\pi$ 处收敛于\MPick。
 \MRow{$\dfrac{\pi+1}2$}{$\dfrac{\pi-1}2$}{$\dfrac{-\pi+1}2$}{$1$}
-\Q{二、填空题}{每题 4 分，共 20 分}
-\MI{6} 设 $|\bm a|=2,|\bm b|=\sqrt2,\bm a\cdot\bm b=2$，则 $|\bm a\times\bm b|=$\MF。
-\MI{7} 点 $A(4,1,-2)$ 到直线 $\begin{cases}x-y+z+5=0,\\2x+z-4=0\end{cases}$ 的距离为\MF。
-\MI{8} 函数 $z=x^2-y^2$ 在点 $(1,1)$ 处沿与 $x$ 轴正向夹角为 $60^\circ$ 的方向 $l$ 的导数为\MF。
-\MI{9} $\displaystyle\int_1^2\MD x\int_{\sqrt x}^x\sin\frac{\pi x}{2y}\MD y+
+\NWPart{二、填空题}{每题 4 分，共 20 分}
+\NWItem{6.} 设 $|\bm a|=2,|\bm b|=\sqrt2,\bm a\cdot\bm b=2$，则 $|\bm a\times\bm b|=$\MF。
+\NWItem{7.} 点 $A(4,1,-2)$ 到直线 $\begin{cases}x-y+z+5=0,\\2x+z-4=0\end{cases}$ 的距离为\MF。
+\NWItem{8.} 函数 $z=x^2-y^2$ 在点 $(1,1)$ 处沿与 $x$ 轴正向夹角为 $60^\circ$ 的方向 $l$ 的导数为\MF。
+\NWItem{9.} $\displaystyle\int_1^2\MD x\int_{\sqrt x}^x\sin\frac{\pi x}{2y}\MD y+
  \int_2^4\MD x\int_{\sqrt x}^2\sin\frac{\pi x}{2y}\MD y=$\MF。
-\MI{10} 曲面 $z-\ME^z+2xy=3$ 在点 $(1,2,0)$ 处的切平面方程为\MF[42mm]。
+\NWItem{10.} 曲面 $z-\ME^z+2xy=3$ 在点 $(1,2,0)$ 处的切平面方程为\MF[42mm]。
 \par\endgroup
 \newpage
-\Q{三、计算与证明题}{每小题 10 分}
-\MI{11} 设函数 $z=z(x,y)$ 有连续的二阶偏导数，$x=r\cos\theta,y=r\sin\theta$，求证
+\NWPart{三、计算与证明题}{每小题 10 分}
+\NWItem{11.} 设函数 $z=z(x,y)$ 有连续的二阶偏导数，$x=r\cos\theta,y=r\sin\theta$，求证
 \[
  \frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial y^2}
  =\frac{\partial^2z}{\partial r^2}+\frac1r\frac{\partial z}{\partial r}
  +\frac1{r^2}\frac{\partial^2z}{\partial\theta^2}.
 \]
-\Space{46mm}
-\MI{12} 求由 $x^2+y^2+z^2-2x+2y-4z=10$ 所确定的函数 $z=f(x,y)$ 的极值。
-\Space{56mm}
-\MI{13} 求方程 $y''-2y'+2y=x\ME^x\cos x$ 的通解。
+\NWSpace{46mm}
+\NWItem{12.} 求由 $x^2+y^2+z^2-2x+2y-4z=10$ 所确定的函数 $z=f(x,y)$ 的极值。
+\NWSpace{56mm}
+\NWItem{13.} 求方程 $y''-2y'+2y=x\ME^x\cos x$ 的通解。
 \newpage
-\MI{14} 计算三重积分 $\displaystyle\iiint_V\sqrt{x^2+y^2}\MD x\MD y\MD z$，其中 $V$ 是由 $x^2+y^2=z^2$ 和 $z=1$ 所围的区域。
-\Space{60mm}
-\MI{15} 将 $f(x)=\arctan x$ 展开为 $x$ 的幂级数，并求级数 $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{2n-1}$ 的和。
-\Space{57mm}
-\MI{16} 设 $f(x)$ 具有连续的二阶导数，且 $f(1)=f'(1)=1$，及
+\NWItem{14.} 计算三重积分 $\displaystyle\iiint_V\sqrt{x^2+y^2}\MD x\MD y\MD z$，其中 $V$ 是由 $x^2+y^2=z^2$ 和 $z=1$ 所围的区域。
+\NWSpace{60mm}
+\NWItem{15.} 将 $f(x)=\arctan x$ 展开为 $x$ 的幂级数，并求级数 $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{2n-1}$ 的和。
+\NWSpace{57mm}
+\NWItem{16.} 设 $f(x)$ 具有连续的二阶导数，且 $f(1)=f'(1)=1$，及
 \[
  \oint_L\left[\frac{y^2}x+xf\left(\frac yx\right)\right]\MD x+
  \left[y-xf'\left(\frac yx\right)\right]\MD y=0,

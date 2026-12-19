@@ -1,6 +1,6 @@
 % !TeX program = xelatex
-\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
 \usepackage{amsmath, amssymb, bm} % 数学公式与粗体矢量
 \usepackage{enumitem}
 \usepackage{tikz}
@@ -10,25 +10,14 @@
 \definecolor{guide}{HTML}{006960}
 \setlist{itemsep=5pt,topsep=4pt,parsep=0pt}
 
-% --- 页面设置 ---
-\geometry{left=2.0cm, right=2.0cm, top=2.5cm, bottom=2.5cm}
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{基础物理学（第一层次 II）}
-\rhead{期末试卷全解}
-\cfoot{第 \thepage 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\setlength{\headheight}{17pt} % 修正页眉高度警告
-
-% --- 自定义命令 ---
 \newcommand{\ans}[1]{\noindent\textbf{【答案】#1}}
 \newcommand{\analysis}{\noindent\textbf{【解析】}}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 % ====== 一、选择题 ======
-\section*{一、选择题（每小题 3 分，共 45 分）}
+\NWPart{一、选择题}{每小题 3 分，共 45 分}
 \begin{center}\small
 \setlength{\tabcolsep}{4.2pt}
 \begin{tabular}{c|*{15}{c}}
@@ -128,7 +117,7 @@
 \end{enumerate}
 
 % ====== 二、判断题 ======
-\section*{二、判断题（每小题 1 分，共 5 分）}
+\NWPart{二、判断题}{每小题 1 分，共 5 分}
 \noindent\textbf{速查}\quad 1．对\qquad 2．错\qquad 3．对\qquad 4．错（由中央向外）\qquad 5．错\par
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -150,7 +139,7 @@
 
 \newpage
 % ====== 三、证明题 ======
-\section*{三、证明题（10 分）}
+\NWPart{三、证明题}{10 分}
 
 \textbf{题目}：证明空腔内电场为匀强电场 $\vec{E} = \frac{\rho}{3\varepsilon_0}\vec{a}$。
 
@@ -179,7 +168,7 @@
 因为 $\rho, \varepsilon_0, \vec{a}$ 均为常数，所以 $\vec{E}$ 为恒矢量，即空腔内为匀强电场。 \hfill \textbf{证毕}
 
 % ====== 四、计算题 ======
-\section*{四、计算题（每小题 10 分，共 40 分）}
+\NWPart{四、计算题}{每小题 10 分，共 40 分}
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
     % --- 计算题 1 ---

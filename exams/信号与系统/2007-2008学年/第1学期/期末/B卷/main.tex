@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2007–2008学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,19 +11,19 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数及考试日期未显示\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\sname
-\Q{一、填空题}{18 空，每空 2 分，共 36 分}
+\NWStudents
+\NWPart{一、填空题}{18 空，每空 2 分，共 36 分}
 \begin{enumerate}[itemsep=7pt]
 \item 系统 $y_f(t)=f(-t)$ 是\gap[17mm]、\gap[17mm]、\gap[18mm] 系统。（非／线性、非／时变、非／因果）
 \item 积分 $\displaystyle\int_{-\infty}^\infty\eu^{-2t}\bigl(\delta'(t)-\delta(t)\bigr)\ddt t$ 等于\gap。
@@ -62,13 +35,13 @@
 \item 无失真传输系统的转移函数 $H(\iu\omega)=$\gap[38mm]。
 \item 稳定系统的系统函数 $H(s)$ 的全部极点满足\gap[49mm]。
 \item 两个线性时不变系统级联构成的系统\gap[17mm]（是／不是）线性时不变的。
-\item 根据 Heisenberg 不等式，窗口傅立叶变换时间分辨率和频率分辨率满足不等式\gap[29mm]。
+\item 根据 Heisenberg 不等式，窗口傅立叶变换时间分辨率和频率分辨率满足不等式\gap[25mm]。
 \item 已知某滤波器的系统函数 $H(s)=\dfrac{s}{s^2+10s+100}$，该滤波器呈\gap[22mm] 幅频特性。
 \item $H(s)=\dfrac{(s+8+\iu8)(s+8-\iu8)}{(s+10-\iu10)(s+10+\iu10)}$ 是一个\gap[30mm] 系统。
 \item 以 $-1+\iu$ 为极点的二阶全通系统的系统函数为\gap[49mm]。
 \end{enumerate}
 \newpage
-\Q{二}{10 分}
+\NWPart{二}{10 分}
 已知 $f(t)$ 是包络为三角脉冲 $f_1(t)$ 的调幅信号，载波为 $\cos(\omega_0t)$。调幅系统如图 1，$f(t)$ 的波形见图 2。求 $f(t)$ 的频谱函数 $F(\iu\omega)$。
 \begin{center}
 \begin{tikzpicture}[font=\small]
@@ -85,8 +58,8 @@
 \end{scope}
 \end{tikzpicture}
 \end{center}
-\Space{18mm}
-\Q{三}{18 分}
+\NWSpace{18mm}
+\NWPart{三}{18 分}
 如图 3 所示的两个带限信号 $f_1(t)$ 和 $f_2(t)$ 的乘积被一周期冲激序列 $p(t)$ 抽样，系统如图 4 所示。
 \begin{center}
 \begin{tikzpicture}[font=\small]
@@ -112,9 +85,9 @@
 \item 试画出在采样间隔为 $T_{\max}$ 时 $f_s(t)$ 的频谱图。
 \item 画出当 $T=\frac1{6000}$ 时 $f_s(t)$ 的频谱图。由频谱图说明一下，若用 $f_s(t)$ 无失真恢复出 $f(t)$，那么理想低通滤波器的截至频率 $\omega_c$ 应该在什么范围内。
 \end{enumerate}
-\Space{30mm}
+\NWSpace{30mm}
 \newpage
-\Q{四}{18 分}
+\NWPart{四}{18 分}
 已知如图 5 所示的系统。
 \begin{center}
 \begin{tikzpicture}[font=\small,x=1.42cm,y=1cm]
@@ -136,8 +109,8 @@
 \end{center}
 （1）求系统函数 $H(s)$；（2）欲使系统稳定，试确定 $K$ 的取值范围；\par
 （3）若系统属临界稳定，试确定 $\iu\omega$ 轴上的极点。
-\Space{11mm}
-\Q{五}{18 分}
+\NWSpace{11mm}
+\NWPart{五}{18 分}
 如图 6 所示 RLC 系统，$u_s(t)=6\,\mathrm V,\ L=1\,\mathrm H,\ C=1\,\mathrm F,\ R_1=3\,\Omega,\ R_2=2\,\Omega,\ R_3=1\,\Omega$。$t<0$ 时电路已达稳态，$t=0$ 时开关 $s$ 闭合。求解下列问题：
 \begin{center}
 \begin{tikzpicture}[font=\small,thick]
@@ -156,10 +129,10 @@
 \end{center}
 \begin{enumerate}[label=（\arabic*）]
 \item 求电容电压和电感电流的初始值 $u_c(0_-)$、$i_L(0_-)$。
-\Space{10mm}
+\NWSpace{10mm}
 \item 画出开关 $s$ 闭合后的图 6 所示电路的 $s$ 域模型。
-\Space{20mm}
+\NWSpace{20mm}
 \item 求开关 $s$ 闭合后电压 $y(t)$ 的零输入响应、零状态响应和全响应。
-\Space{13mm}
+\NWSpace{13mm}
 \end{enumerate}
 \end{document}

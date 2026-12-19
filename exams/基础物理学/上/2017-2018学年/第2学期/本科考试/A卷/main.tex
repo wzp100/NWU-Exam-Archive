@@ -1,8 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../../common/exam-layout.tex}
-\examheader{2017--2018 学年第 2 学期本科考试}{基础物理学（上）\quad A 卷}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-notation.tex}
 \newcommand{\wavedraw}[1]{%
  \begin{tikzpicture}[x=.75cm,y=.93cm,>=Stealth,font=\small]
  \draw[->](-.15,0)--(8.4,0)node[right]{$x$};
@@ -21,12 +20,12 @@
  \foreach \s/\p/\where in {a/.52/above left,b/2.18/above right,c/3.22/below left,d/4.88/below right}{
    \fill (\p,{sin(\p*360/5.4)})circle(1.25pt)node[\where,inner sep=2pt]{$\s$};}
  \end{tikzpicture}}
+
 \begin{document}
 \input{archive.tex}
-\brief{原卷抬头“本科考试出题专用纸”\quad 闭卷\quad 页脚手注 1230 份\quad 考试日期未显示}
 \brief{姓名\blank[1.5cm]\quad 年级\blank[1.1cm]\quad 院系\blank[1.5cm]\quad 专业\blank[1.6cm]\quad 学号\blank[2cm]\quad 总分\blank[1.5cm]}
 \textbf{注意}\quad 所有答案写在答题纸上，并标明题号。
-\parttitle{一、选择题}{每小题 3 分，共 30 分}
+\NWPart{一、选择题}{每小题 3 分，共 30 分}
 \qt{1} 质点作曲线运动，$\vec r\,(x,y)$ 表示位置矢量，$S$ 表示路程，$a_\tau$ 表示切向加速度，下列表达式中正确的是\pick。
 \four{$\dfrac{\dd v}{\dd t}=a$}{$\dfrac{\dd r}{\dd t}=v$}{$\dfrac{\dd s}{\dd t}=v$}{$\left|\dfrac{\dd^2\vec r}{\dd t^2}\right|=\vec a$}
 \qt{2} 关于质点系内质点间内力作功的问题，下列说法中正确的是\pick。
@@ -60,7 +59,7 @@
 \qt{6} 对一个系统来说，下列各种说法正确的是\pick。
 \two{动量守恒，角动量必守恒}{角动量守恒，动量必守恒}{角动量守恒，机械能必守恒}{前三种说法都不正确}
 \newpage
-\parttitle{一、选择题（续）}{每小题 3 分}
+\NWPart{一、选择题（续）}{每小题 3 分}
 \qt{7} 花样滑冰运动员绕过自身的竖直轴转动，开始时两臂伸开，转动惯量为 $J_0$，角速度为 $\omega_0$，然后她将两臂收回，使转动惯量减少为 $\dfrac13J_0$，这时她转动的角速度变为\pick。
 \four{$\dfrac13\omega_0$}{$\dfrac1{\sqrt3}\omega_0$}{$3\omega_0$}{$\sqrt3\omega_0$}
 \qt{8} 一平面简谐波表达式为 $y=-0.05\sin\pi(t-2x)$（SI），则该波的频率 $\nu\ (\mathrm{Hz})$、波速 $u\ (\mathrm{m/s})$ 及波线上各点振动的振幅 $A\ (\mathrm m)$ 依次为\pick。
@@ -76,14 +75,14 @@
 \qt{10} 理想气体处于温度为 $T$ 的平衡态时，若分子自由度为 $i$，则每个分子具有\pick。
 \two{具有平均动能 $\dfrac i2RT$}{具有平均平动动能 $\dfrac i2kT$}
 {具有平均动能 $\dfrac i2kT$}{具有平均平动动能 $\dfrac i2RT$}
-\parttitle{二、填空题}{每小题 3 分，共 21 分}
+\NWPart{二、填空题}{每小题 3 分，共 21 分}
 \qt{1} 一个质量为 $m$ 的质点，作半径为 $R$ 的圆周运动，如果其速率 $V$ 与路程 $S$ 在数值上的关系为 $V=1+2S$（SI）。则质点所受的作用力的大小以路程 $S$ 来表示的表达式为\\[3pt] $F=$\blank[7cm]。
 \qt{2} 质量为 $m=1\,\mathrm{kg}$ 的质点，在 $XOY$ 平面内运动，其运动方程为 $x=5t,\ y=0.5t^2$（SI），在 $t=3\,\mathrm s$ 到 $t=4\,\mathrm s$ 这段时间内外力对质点所作的功为\blank[4cm]。
 \qt{3} 质量为 $M$ 的木块静止在光滑的水平面上，一质量为 $m$ 的子弹以速度 $v_0$ 水平射入木块内，并与木块一起运动，在这一过程中，木块对子弹所作的功为\blank[4.5cm]，子弹对木块所作的功为\blank[4.5cm]。
 \qt{4} 质量为 $m$ 的均质杆，长为 $l$，以角速度 $\omega$ 绕过杆的中心且垂直于杆的固定轴转动，此时杆的总动量为\blank[2cm]，动能为\blank[3cm]，角动量为\blank[3cm]。
 
 \newpage
-\parttitle{二、填空题（续）}{每小题 3 分}
+\NWPart{二、填空题（续）}{每小题 3 分}
 \qt{5} 已知一质点的质量 $m=1\,\mathrm{kg}$，其速度为 $\vec v=(-2\cos\omega t\,\vec i+2\sin\omega t\,\vec j)\,\mathrm{m/s}$，其中 $\omega=\dfrac{\pi}{2}\,\mathrm{rad/s}$，则
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
  \item 在时刻 $t_0=0$ 到时刻 $t_1=4\,\mathrm s$ 的过程中，质点的动量增量为 $\Delta(mv)=$\blank[3cm]；
@@ -95,7 +94,7 @@
 微观量是\blank[3cm]，宏观量与微观量之间关系通过\blank[3cm] 来联系的。
 \qt{7} $f(v)=\dfrac{\dd N}{N\dd v}$ 表示\blank[10cm]，\\[3pt]
 因此 $f(v)$ 这一函数定量反映出\blank[5cm]，称为\blank[3.5cm]。
-\parttitle{三、简答题}{7 分}
+\NWPart{三、简答题}{7 分}
 \qt{1} 如图所示，（A）表示一驻波在 $t$ 时刻振动到最大位移处的波形，图中（B）表示一右行波在 $t$ 时刻的波形，分别在图中标出 $a$、$b$、$c$、$d$ 四点此时的运动速度方向，并简要概述驻波和行波的区别？（从振幅、相位以及能量特点三个方面考虑）
 \begin{figcenter}
  \wavedraw{0}\hfill\wavedraw{1}
@@ -103,7 +102,7 @@
 \brief{填空第 6 题“平动能动能”照录。简答图纵轴标记不清，波形上下界用 $A$ 与 $-A$ 表示。}
 \writing
 \newpage
-\parttitle{四、计算题}{共 42 分}
+\NWPart{四、计算题}{共 42 分}
 \qt{1} （12 分）一质点的运动学方程为 $x=2t,\quad y=4(1-t^2)$（SI）。
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
  \item 写出质点的轨迹方程；
@@ -118,7 +117,7 @@
 \end{enumerate}
 \writing
 \newpage
-\parttitle{四、计算题（续）}{第 3、4 题各 10 分}
+\NWPart{四、计算题（续）}{第 3、4 题各 10 分}
 \qt{3} （10 分）一平面简谐波在媒质中以速度 $u=20\,\mathrm{cm/s}$ 自左向右传播。已知波线上某点 A 的振动表达式为 $y=3\cos(4\pi t-\pi)$（SI）。D 点在 A 点右方 $9\,\mathrm m$ 处。
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
  \item 若取 $x$ 轴方向向左，并以 A 为坐标原点，试写出波的表达式，并给出 D 点的振动方程；

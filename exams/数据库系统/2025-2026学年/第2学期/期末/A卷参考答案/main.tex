@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数据库系统}
-\fancyhead[R]{\footnotesize 2025–2026学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
@@ -41,12 +14,11 @@
  att/.style={ellipse,draw=tealnote,minimum height=5mm,font=\footnotesize,inner sep=2pt},
  num/.style={font=\scriptsize,inner sep=1.5pt,fill=white,text=black}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、选择题}{速查}
+\NWPart{一、选择题}{速查}
 \begin{center}
 \begin{tabular}{r*{15}{c}}\toprule 题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\midrule
 选项&B&B&A&B&B&A&D&C&B&D&B&A&A&A&D\\\bottomrule
@@ -68,7 +40,7 @@
 \par\K{14．封锁}\quad 封锁按相容关系限制冲突的读写。日志、备份主要支持故障恢复。
 \par\K{15．中间结果}\quad 在保持语义和后续所需列的前提下，尽早进行选择、投影，以连接代替适用的乘积加选择。等值谓词才可直接合并为等值连接。先完全形成笛卡尔积通常产生过大的中间表。
 
-\Q{二、填空题}{按空序列出}
+\NWPart{二、填空题}{按空序列出}
 \begin{tabularx}{\linewidth}{@{}rllX@{}}
 \toprule 题号&第一空&第二空&说明\\\midrule
 1&数据转储&登记日志文件&前者保存副本，后者记录更新。\\
@@ -78,7 +50,7 @@
 5&SQL 通信区&主变量&前者传递执行状态，后者在宿主程序与 SQL 之间交换数据，另有游标协调集合与逐条处理。\\
 \bottomrule\end{tabularx}
 
-\Q{三、简答题}{规范化、并发控制与恢复}
+\NWPart{三、简答题}{规范化、并发控制与恢复}
 \K{1．从 1NF 到 BCNF}\quad 先求属性闭包和候选码。1NF 要求属性值不可再分。到 2NF 时消除非主属性对任一候选码的部分函数依赖。到 3NF 时进一步消除非主属性对码的传递依赖。精确定义为每个非平凡依赖 $X\to A$，要么 $X$ 是超码，要么 $A$ 为主属性。到 BCNF 时去掉后一例外，每个非平凡依赖的决定因素都必须是超码。若 $X\to Y$ 违反 BCNF，可将 $R$ 分为 $X\cup Y$ 和 $R-(Y-X)$，二者公共属性 $X$ 决定前者，故无损；再对投影出的依赖重复检查。BCNF 分解未必保持全部依赖。
 
 \K{2．共享锁与排他锁}\quad 事务取得对象的 S 锁可读，其他事务也可读。取得 X 锁后可读写，其他事务不能在该对象上再获得 S 或 X 锁。下表行是已有锁，列是另一事务的申请。
@@ -95,7 +67,7 @@ S&相容&不相容\\X&不相容&不相容\\\bottomrule\end{tabular}
 \item 教材有时另列恶意破坏。先隔离故障、确认可信恢复点，再恢复干净副本并核对业务数据。
 \end{itemize}
 
-\Q{四、关系代数及 SQL 语句}{每题 4 分}
+\NWPart{四、关系代数及 SQL 语句}{每题 4 分}
 \K{1．先选后投影}\quad
 $\pi_{\mathrm{Sname,Sno}}(\sigma_{\mathrm{City}=\text{“西安”}}(\mathrm{Supplier}))$。
 
@@ -131,7 +103,7 @@ WHERE NOT EXISTS (
 \end{Code}
 直接在连接结果里筛选 \texttt{Pno <> 'P3'} 会误选既供 P3 又供其他零件的商家，并漏掉没有供应记录的商家。
 
-\Q{五、数据库设计}{教学管理}
+\NWPart{五、数据库设计}{教学管理}
 \K{1．E-R 模型}\quad 方框为实体，菱形为联系，椭圆为联系属性。数字标在参与实体的一侧，例如多个学生对应一个专业。为简化图形，实体标识及名称列在下一表。
 \begin{center}
 \begin{tikzpicture}
@@ -176,7 +148,7 @@ WHERE NOT EXISTS (
 
 若题意为同一课程的所有教师共用相同教室和课时，则有“课程号 $\to$ 教室、课时”。原讲授表出现部分依赖，应把这两列移到课程表，讲授只保留两个编号。若允许重修或同一搭配多次开课，须增加开课标识并相应改键。
 
-\Q{六、SQL 编程}{MySQL 存储过程示例}
+\NWPart{六、SQL 编程}{MySQL 存储过程示例}
 假设 \texttt{emp\_id} 为主键。无分组聚合即使没有匹配行仍返回一个结果，因而每条路径都给输出参数赋值。
 \begin{Code}
 DELIMITER //

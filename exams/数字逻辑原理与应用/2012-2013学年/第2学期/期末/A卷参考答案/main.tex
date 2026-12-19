@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字逻辑原理与应用}
-\fancyhead[R]{\footnotesize 2012–2013学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
 \newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
 \newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
@@ -106,14 +79,13 @@
 \end{scope}}
 \newcommand{\gap}[1][21mm]{\underline{\hspace{#1}}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、填空题}{每空 1 分，速查与核对}
+\NWPart{一、填空题}{每空 1 分，速查与核对}
 \begin{center}
 \begin{tabular}{clcl}\toprule
 题号&参考填法&题号&参考填法\\\midrule
@@ -142,7 +114,7 @@
 
 \textbf{9、10．位数与时序}\quad 选 8 路需 $\log_2 8=3$ 个地址位。一个双稳态触发器有 0、1 两个稳态，存一位。各存储元件是否按统一时钟节拍更新，区分同步与异步。
 
-\Q{二、判断题}{每题 2 分}
+\NWPart{二、判断题}{每题 2 分}
 \textbf{速查}\quad 1 错，2 对，3 错，4 对，5 对。
 
 \textbf{1．无消去律}\quad 例如 $A=1,B=0,C=1$，两边均为 1，但 $B\ne C$。
@@ -155,7 +127,7 @@
 
 \textbf{5．译码器}\quad 在同一使能条件下，输出只依赖当前输入代码，无存储状态。
 \newpage
-\Q{三、简答题}{每题 6 分}
+\NWPart{三、简答题}{每题 6 分}
 \textbf{1．反演与对偶}\quad 保持原式运算次序，必要处补括号。对偶式同时交换与、或运算及常量 0、1，变量保留原有否定关系。恒等式两边同时取对偶仍成立。反演式还须把每个原变量与反变量互换，所得为原函数的补。例如 $F=A+\bar BC$ 的对偶式为 $A(\bar B+C)$，反演式为 $\bar A(B+\bar C)$。按德摩根定律直接求 $\bar F$ 得到同式。
 
 \textbf{2．进位链}\quad 令 $G_i=A_iB_i,\ P_i=A_i\oplus B_i$。两者均满足 $C_{i+1}=G_i+P_iC_i$。行波进位逐级传递，单元简单，位数增加使最坏等待时间近似线性增长。先行进位展开如
@@ -163,7 +135,7 @@ $C_2=G_1+P_1G_0+P_1P_0C_0$，各项可同时产生，减少串联延时。代价
 
 \textbf{3．有无状态}\quad 组合逻辑稳定输出 $Y=f(X)$，仅由当前输入决定。时序逻辑含存储单元，$Q^+=g(X,Q)$，输出为 $h(X,Q)$ 或 $h(Q)$，同一输入可因过去历史不同得到不同结果。例子分别是译码器和计数器。
 
-\Q{四、1．组合电路}{10 分，异或与进位}
+\NWPart{四、1．组合电路}{10 分，异或与进位}
 设第一个异或门输出为 $P=A\oplus B$，故
 \[
  F_1=P\oplus C,\qquad
@@ -180,7 +152,7 @@ $A$&$B$&$C$&$P$&$F_1$&$F_2$&$A$&$B$&$C$&$P$&$F_1$&$F_2$\\\midrule
 \end{center}
 逐行验算算术和 $A+B+C=2F_2+F_1$，故该电路为一位全加器，$F_1$ 为和，$F_2$ 为进位。
 
-\Q{四、2．同步时序分析}{10 分，移位反馈}
+\NWPart{四、2．同步时序分析}{10 分，移位反馈}
 图 2 中下方与非门取 $Q_1,\bar Q_0$，其结果和 $\bar Q_2$ 送入与门。三个 D 触发器共用 CP，
 \[
  Q_2^+=D_2=Q_1,\quad Q_1^+=D_1=Q_0,\quad
@@ -201,7 +173,7 @@ $A$&$B$&$C$&$P$&$F_1$&$F_2$&$A$&$B$&$C$&$P$&$F_1$&$F_2$\\\midrule
 \end{center}
 主环含六态，是带纠错反馈的同步六进制计数器。这个环中每次只变一位。两个余态 $101\to010\to100$，至多两拍回到主环，具有自启动能力。
 \newpage
-\Q{五、1．逻辑函数设计}{10 分，利用无关项}
+\NWPart{五、1．逻辑函数设计}{10 分，利用无关项}
 \begin{center}
 \begin{tabular}{c|cccc}
 $AB\backslash CD$&00&01&11&10\\\hline
@@ -233,7 +205,7 @@ $3,7,11,15$&$CD$\\\bottomrule
 \end{tikzpicture}
 \end{center}
 
-\Q{五、2．结业评判电路}{10 分，三只与非门}
+\NWPart{五、2．结业评判电路}{10 分，三只与非门}
 令赞成和通过均记为 1。按多数表决原应为 $AB+AC+BC$，再加上 $A$ 单独通过的权限，根据吸收律
 \[
  F=A+AB+AC+BC=\boxed{A+BC}=\overline{\ \overline{AA}\cdot\overline{BC}\ } .
@@ -250,7 +222,7 @@ $3,7,11,15$&$CD$\\\bottomrule
 \end{center}
 $A=1$ 时四种组合均通过。$A=0$ 时仅 $BC=11$ 通过，故真值为 $\sum m(3,4,5,6,7)$。
 
-\Q{五、3．可重叠 1101 检测}{10 分，Mealy 型}
+\NWPart{五、3．可重叠 1101 检测}{10 分，Mealy 型}
 状态表示到目前为止，已输入串的最长后缀与目标串真前缀的匹配情况。$S_0$ 初态为空，$S_1,S_2,S_3$ 分别为已匹配 1、11、110。图边和表格分别标 $X/Z$、次态/$Z$。
 \begin{center}
 \begin{minipage}{.34\linewidth}

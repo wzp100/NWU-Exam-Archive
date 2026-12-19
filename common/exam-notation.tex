@@ -1,0 +1,24 @@
+% 本库早期试卷沿用的题号、数学记号与答题区命令。
+\newcommand{\qt}[1]{\par\smallskip{\color{ink}\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\q}[2]{\par\medskip
+  {\color{ink}\heiti #1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak}
+\newcommand{\tip}[2]{\par\smallskip
+  \begingroup\small\color{tealnote}\setlength{\fboxsep}{6pt}%
+  \colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\heiti #1\enspace\songti #2}}\par\endgroup}
+\newcommand{\brief}[1]{\par{\small\color{ink}#1\par}\smallskip}
+\newcommand{\pick}{（\hspace{1.6em}）}
+\newcommand{\blank}[1][3cm]{\underline{\makebox[#1]{}}}
+\newcommand{\opts}[1]{\par\nobreak\begingroup\renewcommand{\arraystretch}{1.45}#1\par\endgroup}
+\let\four\NWFour
+\let\two\NWTwo
+\newcommand{\answers}[2]{\par\smallskip\begingroup\centering
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{5}{c}@{}}
+  \toprule 题号 & #1\\\midrule 答案 & #2\\\bottomrule
+  \end{tabular*}\par\endgroup}
+\newcommand{\writing}{\par\vspace*{\fill}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\stp}[1]{\par\smallskip{\color{ink}\heiti #1}\enspace}
+\newenvironment{figcenter}{\par\smallskip\begingroup\centering}{\par\endgroup\smallskip}

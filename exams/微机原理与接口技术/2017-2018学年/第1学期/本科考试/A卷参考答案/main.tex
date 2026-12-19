@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微机原理与接口技术}
-\fancyhead[R]{\footnotesize 2017–2018学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{listings}
 \lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
@@ -60,14 +33,12 @@
  \node[align=left] at(8.85,.52){0 为输出\\1 为输入};
 \end{tikzpicture}\par{\small 8255A 控制字格式}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \begingroup\small
-\Q{一、填空题速查}{}
+\NWPart{一、填空题速查}{}
 \begin{center}\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{cl}\toprule
 题号&各空\\\midrule
@@ -87,7 +58,7 @@
 \item \K{控制方式}　程序控制含无条件和查询，中断由设备提出服务请求，DMA 由控制器直接组织数据搬运。加上 I/O 处理机即原题四类。
 \item \K{外部中断}　INTR 为可屏蔽请求，通常由外部中断控制器给出类型号。NMI 不受 IF 控制，类型号固定为 2，常用于紧急事件。
 \end{enumerate}
-\Q{二、程序填空速查}{}
+\NWPart{二、程序填空速查}{}
 \begin{center}
 \begin{tabular}{cl}\toprule
 1&0C0H、JZ、1、EXIT、0\\
@@ -102,7 +73,7 @@
 \K{3．移位相加}\quad 清 AH 后 $AX=X$。左移一位得 $2X$，复制给 BX。再左移两位得 $8X$，两者相加得 $10X$。以 $X=255$ 验算，结果 $2550=09F6\mathrm H$，不超 16 位。
 \endgroup
 \newpage
-\Q{三、1．实地址方式下的数据寻址}{立即数、寄存器与内存}
+\NWPart{三、1．实地址方式下的数据寻址}{立即数、寄存器与内存}
 \begin{center}\renewcommand{\arraystretch}{1.18}
 \begin{tabular}{lll}\toprule
 方式&示例&操作数或有效地址\\\midrule
@@ -117,7 +88,7 @@
 \end{center}
 这是 16 位有效地址的常用分类。80486 还可加地址大小前缀使用 32 位有效地址，按基址加比例变址和位移形成偏移，比例可取 1、2、4、8，但须服从实模式的段限制。
 
-\Q{三、2．指令纠错}{每项给一组合法写法}
+\NWPart{三、2．指令纠错}{每项给一组合法写法}
 \begin{enumerate}[label=（\arabic*）,leftmargin=3em]
 \item 普通 MOV 不允许源、目的均为内存。若按字传送，先 \mx{MOV AX,[SI]} 再 \mx{MOV [BX],AX}。
 \item AX 为 16 位，BL 为 8 位。只传低字节可用 \mx{MOV AL,BL}，若应零扩展，则用 80486 的 \mx{MOVZX AX,BL}。
@@ -125,20 +96,20 @@
 \item 立即数不能作目的。若要修改偏移 1234H 的字，应写 \mx{ADD [1234H],AX}。若要使 AX 增加该常量，则是 \mx{ADD AX,1234H}。
 \item 间接 I/O 端口号须在 DX。若 BX 已存端口号，先 \mx{MOV DX,BX}，再 \mx{IN AL,DX}。
 \end{enumerate}
-\Q{三、3．地址变换}{保护方式的两步转换}
+\NWPart{三、3．地址变换}{保护方式的两步转换}
 由逻辑地址的段选择子定位描述符表中的段描述符，取段基址，检查权限、界限后加段内偏移得线性地址。不开分页时，这就是物理地址。开分页时，以普通 4 KiB 页为例，线性地址最高 10 位索引页目录，中间 10 位索引页表，低 12 位为页内偏移。页框物理基址加低 12 位得到物理地址。页表项还必须满足存在性和访问权限等条件。
 
-\Q{三、4．8237A}{DMA 通道配置}
+\NWPart{三、4．8237A}{DMA 通道配置}
 8237A 管理四路 DMA 请求，负责仲裁、申请总线、产生地址与读写选通、更新计数及报告传送完成。先复位或屏蔽目标通道，再设置命令字、清字节顺序触发器，按低字节在先写入起始地址和 $N-1$，必要时设置外部页寄存器。再写方式字选择通道、方向、增减地址、自动预置与工作方式，最后解除屏蔽，等待请求。若传送 1 字节，计数初值应为 0。
 \newpage
-\Q{三、5．中断与入口地址}{保护方式的 IDT}
+\NWPart{三、5．中断与入口地址}{保护方式的 IDT}
 中断是处理器因事件暂时转入相应服务程序，处理后再按规定返回的机制。保护方式下，类型码 $n$ 对应门描述符的线性地址为
 \[
  \mathrm{IDTR.base}+8n.
 \]
 先确认 $8n+7$ 未超过表界限，再读取门并检查类型、权限和存在性。对中断门或陷阱门，由门取目标段选择子与入口偏移，用选择子查 GDT 或 LDT 得到代码段描述符，检查段界限与权限。必要时切换栈，保存返回现场，装载 CS、EIP。入口线性地址是段基址加偏移，若分页开启还要完成页转换。任务门则按其目标 TSS 完成任务切换。例 $n=21\mathrm H$ 时门偏移是 108H。
 
-\Q{四、1．十六进制显示}{四位值到大写 ASCII}
+\NWPart{四、1．十六进制显示}{四位值到大写 ASCII}
 以下均为独立程序片段，假定 DS 已初始化指向数据段。数值 0 至 9 加 30H，数值 10 至 15 加 $41\mathrm H-0A\mathrm H=37\mathrm H$。用 DOS 的 INT 21H、AH=02H 输出 DL 的字符。
 \begin{lstlisting}
         MOV SI,OFFSET BUF
@@ -155,7 +126,7 @@ DECIM:  ADD DL,30H
 \end{lstlisting}
 校验。09H、0AH、0FH 分别产生 39H、41H、46H，即 9、A、F。只输出十个字符，不改变原数组。
 
-\Q{四、2．成绩极值}{首项初始化，无符号比较}
+\NWPart{四、2．成绩极值}{首项初始化，无符号比较}
 \begin{minipage}[c]{.47\linewidth}
 \begin{lstlisting}
         MOV SI,OFFSET MARK
@@ -185,7 +156,7 @@ BH、BL 始终分别保存已扫描成绩的最大、最小值。第一项用于
 \newpage
 \begingroup\small
 \lstset{basicstyle=\footnotesize\ttfamily}
-\Q{四、3．由小到大排列}{无符号字节冒泡排序}
+\NWPart{四、3．由小到大排列}{无符号字节冒泡排序}
 \begin{minipage}[c]{.47\linewidth}
 \begin{lstlisting}
         MOV BL,9
@@ -209,7 +180,7 @@ KEEP:   INC SI
 首趟比较 9 对，最后一次只比较一对，合计 $9+8+\dots+1=45$ 次。例 00H、FFH、7FH 应排成 00H、7FH、FFH，FFH 按 255 处理。
 \end{minipage}
 
-\Q{五、十二灯循环点亮}{两个端口与延时子程序}
+\NWPart{五、十二灯循环点亮}{两个端口与延时子程序}
 选择 PA0 至 PA7 接第 1 至 8 盏灯，PB0 至 PB3 接第 9 至 12 盏灯。各阳极经限流与必要的同相驱动接相应输出，各阴极共地。A、B 均方式 0 输出，C 口按输出设置且不用，故控制字 $1000\,0000_2=80\mathrm H$。用 BX 的低 12 位维持仅一位为 1 的灯码。循环中先全灭再写新值，避免从最后一盏回到第一盏时两灯短暂同亮。
 \begin{lstlisting}
         MOV DX,8026H

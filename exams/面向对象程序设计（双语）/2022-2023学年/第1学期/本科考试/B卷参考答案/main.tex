@@ -1,46 +1,17 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}面向对象程序设计（双语）}
-\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
 \setlength{\emergencystretch}{4em}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单项选择题}{20 分，星号题另说明读法}
+\NWPart{一、单项选择题}{20 分，星号题另说明读法}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\
@@ -70,7 +41,7 @@
 \K{10．父类访问}\quad Java 没有 \texttt{super.super.p} 这种语法。d 按“不能越过父类的覆盖直接指定祖父实现”读才成立。若中间类没覆盖祖父方法，继承下来的可访问方法仍能调用，因此 d 字面也不严谨。
 
 \newpage
-\Q{一、单项选择题（续）}{第 11–20 题}
+\NWPart{一、单项选择题（续）}{第 11–20 题}
 \K{11．关键字}\quad \texttt{instanceof} 全部小写。关键字区分大小写。
 
 \K{12．重写签名}\quad Object 的 equals 参数是 Object，返回 boolean，且为公有实例方法。只接收 String 会形成重载。
@@ -93,7 +64,7 @@
 
 \Hint{核对条目见 \href{https://docs.oracle.com/javase/specs/jls/se17/html/jls-13.html\#jls-13.1}{\K{Java 语言规范的二进制命名}}、\href{https://openjfx.io/javadoc/17/javafx.graphics/javafx/scene/Scene.html}{\K{Scene 的根节点要求}}。}
 \newpage
-\Q{二、多项选择题}{20 分，原卷漏选扣分，多选不得分}
+\NWPart{二、多项选择题}{20 分，原卷漏选扣分，多选不得分}
 \begin{center}
 \begin{tabular}{r*{5}{c}}\toprule
 题号&1&2&3&4&5\\
@@ -123,7 +94,7 @@
 \K{10．舞台与场景}\quad 启动 JavaFX 应用时框架提供主舞台。可另建舞台，调用 show 显示。设置场景用 setScene，没有题列的 addScene。
 
 \newpage
-\Q{三、程序填空题}{每题 5 分}
+\NWPart{三、程序填空题}{每题 5 分}
 \K{1．取余与截断}\quad 在空处填入
 \begin{Code}
 while (n!=0) {
@@ -142,7 +113,7 @@ java.util.Collections.shuffle(list);
 \end{Code}
 
 也可从末位开始，每轮在尚未固定的前缀中等概率抽一个下标，与当前末位交换。每步只置换顺序，故仍包含 0 到 9 各一次，不应写成某个固定序列。
-\Q{四、读程序写结果题}{每题 5 分}
+\NWPart{四、读程序写结果题}{每题 5 分}
 \K{1．构造顺序}\quad 建 B 时先执行 A 的字段初始化和构造器，打印时 i 为 7。随后 B 调用覆盖的 setI 把 i 改为 60，没有第二条输出。
 \begin{Code}
 i from A is 7
@@ -161,7 +132,7 @@ The OK button is clicked
 \K{4．按键事件}\quad 面板获得焦点时，按下方向键产生 KEY\_PRESSED，打印 \texttt{Key pressed DOWN}，尾随一个空格，不换行。方向键单独使用不输入字符，没有对应的 KEY\_TYPED 行。参阅 \href{https://openjfx.io/javadoc/17/javafx.graphics/javafx/scene/input/KeyEvent.html}{\K{JavaFX 按键事件说明}}。
 
 \newpage
-\Q{五、编程题}{第 1 题，10 分}
+\NWPart{五、编程题}{第 1 题，10 分}
 \K{1．对象与变长集合}\quad 题首写 personal information，后续字段与示例都指向几何图形，按详细要求实现。两段合在 Main.java 中，id 初始化后只读，name 和 color 可读写。按题设假定输入记录完整。
 \begin{Code}
 import java.util.*;
@@ -203,7 +174,7 @@ public class Main {
 \Hint{输入 \texttt{1 Yuan1 Black} 和结束记号 \texttt{quit} 时，先打印 1，下一行打印 \texttt{id:1 name:Yuan1 color:Black}。若第一项就是结束记号，只打印 0。}
 
 \newpage
-\Q{五、编程题（续）}{第 2 题，10 分}
+\NWPart{五、编程题（续）}{第 2 题，10 分}
 \K{2．抽象类与子类}\quad 单独建立第二份 Main.java。保留上一题的导入和 Shape 类成员，将类头改为下列形式并增加抽象方法。原第一题的 main 不再使用。
 \begin{Code}
 abstract class Shape {
@@ -252,7 +223,7 @@ class Circle extends Shape {
 \end{Code}
 
 \newpage
-\Q{五、编程题（续）}{第 2 题的输入与统计}
+\NWPart{五、编程题（续）}{第 2 题的输入与统计}
 \K{按行区分形状}\quad 每行 4 个字段表示圆，5 个表示矩形。第一个数是 id，不能拿示例里的 1、2 当作固定类型码。题中一处写 total score，末条明确要求 total area，以下求总面积。
 \begin{Code}
 public class Main {
@@ -289,7 +260,7 @@ public class Main {
 
 \K{边界}\quad 半径取 0 或 10、宽高取 0 或 20 都合法。写成“满足闭区间”的否定，也能挡住 NaN。构造与更新共用检查，非法更新不会改掉先前的值。
 \newpage
-\Q{五、编程题（续）}{第 3 题，10 分}
+\NWPart{五、编程题（续）}{第 3 题，10 分}
 \K{3．按编号查找}\quad 新建 ShapeWindow.java，和第二题共用图形类。按题设，已有数据在显示前装入 shapes。尺寸按窗口外框，输入编号后单击按钮。未找到时清空上次的颜色和面积。
 \begin{Code}
 import java.util.ArrayList;

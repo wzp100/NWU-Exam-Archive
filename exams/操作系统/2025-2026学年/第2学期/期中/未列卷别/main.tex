@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}操作系统}
-\fancyhead[R]{\footnotesize 2025–2026学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,14 +11,15 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \begin{center}
@@ -53,7 +27,7 @@
 \end{center}
 {\small Major: Software Engineering of 2024 \hfill Duration: 2 hours \hfill Examination Time: May 6, 2026}
 \begingroup\small\raggedright
-\Q{I. Fill-in-the-Blank Questions}{2 points each, totally 10 points}
+\NWPart{I. Fill-in-the-Blank Questions}{2 points each, totally 10 points}
 \begin{enumerate}[label=(\arabic*),itemsep=2pt]
 \item A process that cannot execute until some event occurs is said to be in the (\gap) state.
 \item Interrupt-driven I/O, although more efficient than simple Programmed I/O, still requires the use of the (\gap) to transfer data between memory and an I/O module.
@@ -61,7 +35,7 @@
 \item The basic requirement for support of concurrent process is the ability to enforce (\gap[35mm]).
 \item The (\gap[35mm]) policy condition, which says a process may hold allocated resources while awaiting assignment of others, must be present for a deadlock to be possible.
 \end{enumerate}
-\Q{II. Single Choice Questions}{3 points each, totally 15 points}
+\NWPart{II. Single Choice Questions}{3 points each, totally 15 points}
 \begin{enumerate}[start=6,label=(\arabic*),itemsep=2pt]
 \item The general role of an operating system is to \pick.
 \begin{enumerate}[label=\Alph*.,nosep]
@@ -85,7 +59,7 @@
 \two{Mutual exclusion}{Hold and wait}{Non Preemption}{Circular wait}
 \end{enumerate}
 \par\endgroup\newpage
-\Q{III. True / False Questions}{2 points each, totally 10 points}
+\NWPart{III. True / False Questions}{2 points each, totally 10 points}
 \begin{enumerate}[start=11,label=(\arabic*),itemsep=6pt]
 \item The principal function of the processor is to execute machine instructions residing in main memory. \pick
 \item A fetched instruction is normally loaded into the Instruction Register. \pick
@@ -93,7 +67,7 @@
 \item Deadlock can be defined as the periodic blocking of a set of processes that either compete for system resources or communicate with each other. \pick
 \item A finite circular buffer and an infinite buffer are two ways to implement a data storage area for the classic Producer/Consumer Problem. \pick
 \end{enumerate}
-\Q{IV. Definition}{3 points each, totally 15 points}
+\NWPart{IV. Definition}{3 points each, totally 15 points}
 \begin{enumerate}[start=16,label=(\arabic*),itemsep=6mm]
 \item Mutex
 \item Process
@@ -101,8 +75,8 @@
 \item Deadlock
 \item Interrupt
 \end{enumerate}
-\Space{5mm}
-\Q{V. Short Answer Questions}{5 points each, totally 25 points}
+\NWSpace{5mm}
+\NWPart{V. Short Answer Questions}{5 points each, totally 25 points}
 \begin{enumerate}[start=21,label=(\arabic*),itemsep=8mm]
 \item What are the four conditions that create deadlock?
 \item What operations can be performed on a semaphore?
@@ -111,7 +85,7 @@
 \item What are the objects of Operating System? （整理者注，objectives 更精确）
 \end{enumerate}
 \newpage
-\Q{VI. Problem Solving}{25 points}
+\NWPart{VI. Problem Solving}{25 points}
 \textbf{(26)} (9 points) Consider the following snapshot of a system. There are no outstanding unsatisfied requests for resources.
 \begin{center}
 \begin{tabular}{cccc}\toprule
@@ -130,9 +104,9 @@ Questions:
 \item Is this system currently in a safe? If so, please give a safety sequence. （整理者注，in a safe state）
 \item If a request from p2 arrives for $(0,1,0,0)$, can that request be safely granted immediately? Which processes, if any, are or may become deadlocked if this whole request is granted immediately?
 \end{enumerate}
-\Space{9mm}
+\NWSpace{9mm}
 \textbf{(27)} (8 points) There are three processes A, B, and C, in which A and B constitute a pair of producer and consumer (A as producer, B as consumer), and share a buffer pool consisting of $N$ buffer blocks; B and C constitute a pair of producer and consumer (B as producer, C as consumer), and share a buffer pool consisting of another $M$ buffer blocks. Please describe the synchronization relationship among them using semwait and semsignal operations.
-\Space{15mm}
+\NWSpace{15mm}
 \textbf{(28)} (8 points) Consider a concurrent program with two processes, p and q, defined as follows. Let the initial value of k be 5, and p run two circle firstly. Please give the print value after p and q run a circle concurrently. （整理者注，printed values）
 \begin{center}
 \begin{minipage}{.4\linewidth}

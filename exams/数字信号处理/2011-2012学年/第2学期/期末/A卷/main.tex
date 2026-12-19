@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字信号处理}
-\fancyhead[R]{\footnotesize 2011–2012学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,16 +11,17 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-{\small 西北大学本科考试\qquad 闭卷\hfill 总分\gap}
-\sname
-\Q{一、单项选择题}{每题 4 分，共 5 题，共 20 分}
+\hfill 总分\gap\par
+\NWStudents
+\NWPart{一、单项选择题}{每题 4 分，共 5 题，共 20 分}
 \begin{enumerate}[itemsep=1pt]
 \item 设一系统的单位脉冲响应为 $h(n)=3^nu(n)$，则该系统是\gap。
 \two{因果稳定系统}{非因果稳定系统}{因果非稳定系统}{非因果非稳定系统}
@@ -60,10 +34,10 @@
 \item 在定性地画系统函数的幅频响应曲线时，以下\gap 情况下幅频响应曲线可能出现峰值。
 \two{靠近单位圆的零点}{在原点的零点}{靠近单位圆的极点}{在原点的极点}
 \end{enumerate}
-\Q{二、填空题}{每题 4 分，共 5 题，共 20 分}
+\NWPart{二、填空题}{每题 4 分，共 5 题，共 20 分}
 \begin{enumerate}[itemsep=1pt]
 \item $x(n)=\tfrac12\delta(n+4)+\tfrac12\delta(n-4)$，则 $X(\eu^{\iu\omega})=$\gap[4cm]。
-\item 一个线性时不变系统的网络结构图如下，该系统的单位取样响应为 $h(n)$，则其中 $h(3)=$\gap[1.25cm]。
+\item 一个线性时不变系统的网络结构图如下，该系统的单位取样响应为 $h(n)$，则其中 $h(3)=$\gap[11mm]。
 \begin{center}
 \begin{tikzpicture}[x=1.65cm,y=1.12cm,font=\small]
 \draw[axis](-.82,0)node[left]{$x(n)$}--(0,0);
@@ -84,18 +58,18 @@
 \item FIR 滤波器常用的网络结构有\gap、\gap、\gap、\gap。
 \end{enumerate}
 \newpage
-\Q{三、计算与画图题}{共 4 题，共 60 分}
+\NWPart{三、计算与画图题}{共 4 题，共 60 分}
 \textbf{1．}（12 分）设以下系统分别用差分方程描述，$x(n)$ 和 $y(n)$ 分别表示系统输入和输出，试判断系统是否为线性时不变系统。
 \[
  (1)\quad y(n)=2x(n)+3;\qquad (2)\quad y(n)=\sum_{m=0}^{n}x(m).
 \]
-\Space{12mm}
+\NWSpace{12mm}
 \textbf{2．}（12 分）设 $x_1(n)=\delta(n)+3\delta(n-1)+2\delta(n-2)$，$x_2(n)=u(n)-u(n-3)$。
 \begin{enumerate}
 \item 计算两个序列的线性卷积 $x_l(n)=x_1(n)*x_2(n)$，并画出 $x_l(n)$ 波形图。
 \item 如果计算两个序列的循环（圆周）卷积 $x_c(n)$，在什么条件下 $x_c(n)=x_l(n)$？
 \end{enumerate}
-\Space{14mm}
+\NWSpace{14mm}
 \textbf{3．}（18 分）设一线性因果稳定系统的差分方程为
 \[
  y(n)=0.8y(n-1)+x(n)+0.6x(n-1).
@@ -105,7 +79,7 @@
 \item 求系统的频率响应函数 $H(\eu^{\iu\omega})$，并定性地画出其幅频响应曲线图。
 \item 设系统输入 $x(n)=\eu^{\iu\frac\pi4 n}$，求系统输出 $y(n)$。
 \end{enumerate}
-\Space{15mm}
+\NWSpace{15mm}
 \textbf{4．}（18 分）已知模拟滤波器传输函数为 $H_a(s)=\dfrac1{2s^2+3s+1}$，设 $T=0.5\,\mathrm s$。
 \begin{enumerate}
 \item 用双线性变换法将 $H_a(s)$ 转换为数字滤波器系统函数 $H(z)$。

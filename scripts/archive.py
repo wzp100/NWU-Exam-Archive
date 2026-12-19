@@ -79,6 +79,12 @@ def title(row, kind, folder):
     project = '../' * len(folder.parts) + 'common/gitee-project.png'
     label = '试卷' if kind == 'paper' else '参考答案'
     url = quote(direct(folder), safe=':/').replace('%', r'\%').replace('_', r'\_')
+    if row.get('layout') == 'v2':
+        if __package__:
+            from .exam_layout import masthead
+        else:
+            from exam_layout import masthead
+        return masthead(row, kind, label, url, GE, project)
     line = f"{row['dept']}　出题人：{row['author']}　出题日期：{row['date']}"
     if row['id'] == 'dsp-23':
         line = '所附截图未显示出题院系、出题人和出题日期'
@@ -236,8 +242,12 @@ def render(rows, check=False):
     sync(ROOT / 'common/gitee-project.png', qr(GE))
     for row, kind, folder in docs(rows):
         base = ROOT / folder
-        if r'\input{archive.tex}' not in (base / 'main.tex').read_text(encoding='utf-8'):
+        source = (base / 'main.tex').read_text(encoding='utf-8')
+        if r'\input{archive.tex}' not in source:
             raise ValueError(f'{folder} 缺少 archive.tex 引用')
+        if row.get('layout') not in (None, 'v2') or (
+                (row.get('layout') == 'v2') != ('common/exam-v2.tex' in source)):
+            raise ValueError(f'{folder} 的 layout 与模板引用不一致')
         sync(base / 'archive.tex', title(row, kind, folder))
         sync(base / 'gitee-qr.png', qr(direct(folder)))
         if check and not (ROOT / pdf(folder)).is_file():

@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}计算机组成原理}
-\fancyhead[R]{\footnotesize 2025–2026学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,19 +11,20 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
 \newcommand{\nnum}[1]{\textcircled{\scriptsize#1}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 
-\Q{一至三、客观题速查}{有歧义的题目按下文给出的条件取值}
+\NWPart{一至三、客观题速查}{有歧义的题目按下文给出的条件取值}
 \begin{center}\small
 \begin{tabular}{@{}rccccc@{}}
 \toprule 题号 & 1&2&3&4&5\\ \midrule
@@ -59,12 +33,12 @@
 三、填空 & 8&\texttt{BF430000H}&$\lceil (n-1)t_1/(nt_2-t_1)\rceil$&3333H&65532\\ \bottomrule
 \end{tabular}
 \end{center}
-\Q{一、判断题}{补码、存储器与寻址}
+\NWPart{一、判断题}{补码、存储器与寻址}
 \keypt{1｜奇校验}$-37$ 的 8 位补码为 $256-37=219=(11011011)_2$。原有 6 个 1，再加 1 变成奇数个。
 \keypt{2｜局部性}最近用过的内容往往会再次使用，邻近地址也容易被访问。cache 以块装入并暂存，利用这两种局部性。
 \keypt{3、4｜存储接口}常用 SRAM 的行、列地址可同时提供，典型 DRAM 才复用行列地址引脚。双端口存储器冲突仲裁中，低有效 BUSY 降为 0 表示该端口收到忙指示，须等待，此端没有取得优先权。
 \keypt{5｜目的寻址}按目的在前的格式，目标是寄存器 $R_1$，属于寄存器寻址。立即数常量本身不能作为可写的目的位置。
-\Q{二、单项选择}{按题中经典教学模型作答}
+\NWPart{二、单项选择}{按题中经典教学模型作答}
 \keypt{1、2｜数据宽度与分片}Intel 4004 按 4 位数处理，补码下界为 $-2^3=-8$。每片 16 K 字节覆盖 $4000\mathrm H$ 个地址，4321H 所在片的地址范围为 4000H 至 7FFFH。前三项均落在此范围，8765H 落在下一片。
 \keypt{3｜逐项核对}
 \begin{enumerate}[label=\nnum{\arabic*},itemsep=1pt]
@@ -80,7 +54,7 @@
 故只计\nnum4 和\nnum6，选 D。若将\nnum7 中“在操作系统控制下”只理解成策略由操作系统管理，则\nnum7 亦可成立，A 恰含\nnum4、\nnum7 而 D 含三项。原题对“控制”和“执行”区分不够。
 \newpage
 \keypt{4、5｜控制存储与 RISC}控制存储器保存全部微程序，微指令寄存器只保留当前微指令。经典 RISC 模型采用规整、通常固定长的指令，大量寄存器及装入、存储访存，利于流水处理，故单选取 B。选项 D 的“必须”按经典教材的设计目标理解，并非指令集必然要求某一微体系结构。
-\Q{三、填空题}{容量、格式转换和有效地址}
+\NWPart{三、填空题}{容量、格式转换和有效地址}
 \keypt{1｜组数}按 $1\,\mathrm{KB}=1024\,\mathrm B$，一块为 $8\times4=32\,\mathrm B$。共有 $1024/32=32$ 行，4 路组相联故 $32/4=8$ 组。反算 $8\times4\times32=1024$。
 \keypt{2｜IEEE754}有 $195=(11000011)_2$，故
 \[
@@ -99,11 +73,11 @@ m_{\min}=\left\lceil\frac{T}{\tau}\right\rceil
 该式要求 $n>1$，$nt_2>t_1$。无加速 $t_1=t_2$ 时回到 1。只传一个字时不能据时长确定并行度，至少一个模块。
 \keypt{4｜基址加变址}把指令中的字段解释为寄存器内容相加再加位移，地址为 $0040\mathrm H+0007\mathrm H+6=004D\mathrm H$。从箭头 $0050\mathrm H$ 向上移三个单元，依次为 5555H、4444H、3333H，故 $R_1$ 取 \texttt{3333H}。
 \keypt{5｜整数转换}转为 16 位无符号整数相当于模 $2^{16}$，得 $65536-4=\boxed{65532}$，位型为 FFFCH。原题按通常的整数提升与输出实现作答。若要避免可变参数格式和整数提升的歧义，可明确使用 \texttt{printf("\%hu",y)} 或先转成 \texttt{unsigned int} 再配 \texttt{\%u}。
-\Q{四、简答题}{提高交换速率与微指令格式}
+\NWPart{四、简答题}{提高交换速率与微指令格式}
 \keypt{1｜三类措施}增设高速缓存，利用时空局部性减少平均访存时间。加宽主存字和数据总线或采用突发传送，使一次寻址传送多个相邻字。采用低位交叉的多模块存储器，让相邻字分属不同模块，错开启动并重叠访问。最后两项要有足够总线带宽，连续访问才能充分受益。
 \keypt{2｜水平型微指令}选择水平型，优先直接控制或字段直接编码。较长控制字可同时表示多项互不冲突的微操作，译码短、并行度高，因而可用较少微指令构成快速微程序。代价是控存位宽较大。
 \newpage
-\Q{五、综合题}{1．浮点数加法}
+\NWPart{五、综合题}{1．浮点数加法}
 \keypt{原数译码}两数符号位均为 0，单精度偏置为 127。取出阶码并恢复隐含位。
 \[
 \begin{aligned}
@@ -124,7 +98,7 @@ b&=(1.100100)_2\times2^{132-127}=50
 a+b=(1.0100000)_2\,2^7=(0.1010000)_2\,2^8 .
 \]
 这里尾数求和保留临时进位，右规后阶加 1。含符号的 4 位阶码最大正数为 7，不能表示 $+8$，因此\Ans{上溢}。独立核对，目标格式最大正数为 $(1-2^{-7})2^7=127$，而 $110+50=160$。
-\Q{2．数组访问}{以首址块对齐、写分配为主解}
+\NWPart{2．数组访问}{以首址块对齐、写分配为主解}
 \keypt{访问轨迹}每行容纳 $16/4=4$ 个 int，设数组从第一个块首开始。仅统计数组的引用，不计循环变量和取指。初始先写下标 0，然后每轮先读 $i-1$ 再写 $i$，共 $1+7\times2=15$ 次。
 \[
  \underbrace{W_0,R_0,W_1,R_1,W_2,R_2,W_3,R_3}_{\text{第一块}}
@@ -140,7 +114,7 @@ a+b=(1.0100000)_2\,2^7=(0.1010000)_2\,2^8 .
 \end{center}
 \keypt{条件变化}若写不分配，首写 0、4 不装入，随后的首次读 0、4 也失配，于是 $h=11/15=0.7333$。按同一简化时序，并查得 $103.3333\,\mathrm{ns},0.4839$，串查得 $116.6667\,\mathrm{ns},0.4286$。若首址仅按字对齐而未按块对齐，8 个字跨 3 块。按写分配为 3 次失配，$h=0.8000$。原题条件不足以在这些约定间唯一选择。
 \newpage
-\Q{3．存储器扩展}{位并联，字分组}
+\NWPart{3．存储器扩展}{位并联，字分组}
 \keypt{（1）容量}位向需 $16/8=2$ 片，字向需 $32/8=4$ 组，共 \Ans{8 片}。按 16 位字编址，一组占 $2^{13}=2000\mathrm H$ 个地址。$A_{12:0}$ 对所有芯片并接，实际 DRAM 通过行列地址复用器依次送 7 位行和 6 位列。两片各连接 8 条不同的数据线，同组共用片选，所有芯片共用读写控制。
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,x=1cm,y=1.04cm]
@@ -177,7 +151,7 @@ a+b=(1.0100000)_2\,2^7=(0.1010000)_2\,2^8 .
 \]
 异步刷新按行分散，两次刷新启动时刻相隔 $8000/128=62.5\,\mathrm{\mu s}$，扣除本行刷新时间，可连续存取 $\lfloor(62.5-0.25)/0.2\rfloor=\boxed{311\ \text{次}}$。再多一次需 $62.65\,\mathrm{\mu s}$，已超出间隔。
 \newpage
-\Q{4．CPU 与 ALU}{控制通路、速度及有符号溢出}
+\NWPart{4．CPU 与 ALU}{控制通路、速度及有符号溢出}
 \keypt{（1）至（3）结构与部件}图中指存与数存、指令总线与数据总线分离，属哈佛结构。IR 为指令寄存器，保存当前指令直至相关字段已被使用。操作码送控制器译码，地址码提供寄存器编号、位移或地址。ALU 为算术逻辑单元。
 \keypt{（4）一位全加器}令 $B'_i=B_i\oplus M$，$C_0=M$。先将 $B_i$ 与控制信号异或，再进入全加器，故
 \[

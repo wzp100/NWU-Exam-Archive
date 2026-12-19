@@ -1,11 +1,14 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../../common/exam-layout.tex}
-\examheader{2022--2023 学年第 1 学期期末}{微积分（第一层次）\quad A 卷}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
-\brief{闭卷\quad 印数 2800\quad 考试日期 2023 年\quad 月\quad 日（原卷月、日留空）}
+\NWNote{原卷考试日期2023 年，月、日留空。}
+
+
 \begin{figcenter}
 \renewcommand{\arraystretch}{1.22}
 \begin{tabular}{|*{6}{>{\centering\arraybackslash}p{1.93cm}|}}\hline
@@ -13,7 +16,7 @@
 \end{tabular}
 \end{figcenter}
 \textbf{答题说明}\quad 请将答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与解答题答案填在题下的空白处。
-\parttitle{一、单项选择题}{每题 3 分，共 15 分}
+\NWPart{一、单项选择题}{每题 3 分，共 15 分}
 \qt{1} 设两个数列 $\{a_n\},\{b_n\}$ 有 $\lim\limits_{n\to\infty}(a_n-b_n)=0$，
 $\lim\limits_{n\to\infty}(a_nb_n)=1$，则不可能出现\pick。
 \two{$\{a_n\},\{b_n\}$ 都收敛且极限值相同}{$\{a_n\},\{b_n\}$ 都发散}
@@ -32,13 +35,13 @@ b,&x\le0
 \two{$\displaystyle2\int_1^2\ln(1+x)\dd x$}{$\displaystyle\int_0^1\ln(1+x)^2\dd x$}
 {$\displaystyle\int_0^1\ln^2(1+x)\dd x$}{$\displaystyle\int_1^2\ln^2(1+x)\dd x$}
 \newpage
-\parttitle{二、填空题}{每题 3 分，共 15 分}
+\NWPart{二、填空题}{每题 3 分，共 15 分}
 \qt{6} $\displaystyle\int\frac{\dd x}{x\sqrt{1-(\ln x)^2}}=$\blank[5cm]。
 \qt{7} 函数 $y=\sqrt{3x^2+1}$ 的渐近线为\blank[6cm]。
 \qt{8} $\displaystyle\frac{\dd}{\dd x}\int_0^x\sin(x-t)^2\dd t=$\blank[5cm]。
 \qt{9} 曲线 $y=x+\dfrac1x$ 在 $x=2$ 处的曲率为\blank。
 \qt{10} $\displaystyle\int_1^{+\infty}\frac{\arctan x}{x^2}\dd x=$\blank[5cm]。
-\parttitle{三、计算题}{每题 10 分，共 30 分}
+\NWPart{三、计算题}{每题 10 分，共 30 分}
 \qt{11} 求极限
 \[
  \text{（1）}\lim_{x\to+\infty}\left(\sin\frac1x+\cos\frac1x\right)^x
@@ -54,7 +57,7 @@ b,&x\le0
 \]
 \writing
 \newpage
-\parttitle{三、计算题（续）}{每题 10 分}
+\NWPart{三、计算题（续）}{每题 10 分}
 \qt{13} 求积分
 \[
  \text{（1）}\int_0^\pi\frac{x\sin x}{1+\cos^2x}\dd x
@@ -62,7 +65,7 @@ b,&x\le0
  \text{（2）}\int_0^{\ln2}\sqrt{\ee^x-1}\dd x .
 \]
 \writing
-\parttitle{四、解答和证明题}{每题 10 分，共 40 分}
+\NWPart{四、解答和证明题}{每题 10 分，共 40 分}
 \qt{14} 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且
 $f(0)=f(1)=0$，$f\left(\dfrac12\right)=1$。
 证明至少存在一点 $\xi\in(0,1)$，使得 $f'(\xi)=1$。
@@ -70,7 +73,7 @@ $f(0)=f(1)=0$，$f\left(\dfrac12\right)=1$。
 \qt{15} 设函数 $f(x)=\displaystyle\int_0^1|t^2-x^2|\dd t$，求 $f'(x)$ 并讨论 $f(x)$ 的最值。
 \writing
 \newpage
-\parttitle{四、解答和证明题（续）}{每题 10 分}
+\NWPart{四、解答和证明题（续）}{每题 10 分}
 \qt{16} 证明 $\displaystyle\int_0^{\pi/2}\frac{\sin x}{1+x^2}\dd x
  <\int_0^{\pi/2}\frac{\cos x}{1+x^2}\dd x$。
 \writing

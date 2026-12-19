@@ -1,51 +1,23 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数学分析}
-\fancyhead[R]{\footnotesize 2022–2023学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
 \newcommand{\MSS}[1]{\vspace*{#1}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题速查}{每小题 4 分}
+\NWPart{一、填空题速查}{每小题 4 分}
 \begin{center}\renewcommand{\arraystretch}{1.4}
 \begin{tabular}{clcl}\toprule
 题号&结果&题号&结果\\\midrule
@@ -54,39 +26,39 @@
 3&$2$&7&$\cos x-2\sin x/x+C$\\
 4&$2t$&8&$2\ln 2/\pi$\\\bottomrule
 \end{tabular}\end{center}
-\MAns{1}{零点阶数}
+\NWSolution{1.}{零点阶数}
 分母在 $0,\pm1$ 为零。$x\to0$ 时 $\sin x/x\to1$，极限为 $-1$，可去。
 在 $\pm1$ 分子均不为零，分母均为一阶零，故恰有两个无穷间断点。
-\MAns{2}{对数等价}
+\NWSolution{2.}{对数等价}
 原式对数的极限为 $\lim_{x\to0}2\ln(1-ax)/x=-2a$，与 $3$ 相等，得 $a=-3/2$。此时底数 $1+3x/2$ 在零点附近为正。
-\MAns{3}{导数定义}
+\NWSolution{3.}{导数定义}
 $f(x)/x\to f'(0)=1$，又 $x^2/(1-\cos x)\to2$，两者相乘得 $2$。
-\MAns{4}{参数求导}
+\NWSolution{4.}{参数求导}
 $x'(t)=1/(1+t^2)>0$，$y'(t)=2t/(1+t^2)$，相除得 $2t$。由 $y=-2\ln\cos x$ 也得到 $2\tan x=2t$。
-\MAns{5}{二阶导数判别}
+\NWSolution{5.}{二阶导数判别}
 内点极值要求 $f'(2)=0$。代回原式得 $f''(2)=1-\ME^{-1}>0$，所以是极小值。
-\MAns{6}{定积分是常数}
+\NWSolution{6.}{定积分是常数}
 令 $c=\int_0^1t f(t)\MD t$，于是 $f(t)=\ME^t-c$。
 代入得 $c=[(t-1)\ME^t]_0^1-c/2=1-c/2$，故 $c=2/3$。验算 $1-(2/3)/2=2/3$。
-\MAns{7}{分部积分}
+\NWSolution{7.}{分部积分}
 令 $F(x)=\sin x/x$，则 $f=F'$。在 $x\ne0$ 的区间内，
 \[
  \int x f'(x)\MD x=xf(x)-F(x)+C=\cos x-\frac{2\sin x}{x}+C.
 \]
 求导时 $f-F'=0$，留下 $xf'$。
-\MAns{8}{黎曼和}
+\NWSolution{8.}{黎曼和}
 补入 $k=0$ 的零项，和式为左端点和。被积函数连续，故极限为
 $\int_0^1\tan(\pi t/4)\MD t=-(4/\pi)\ln\cos(\pi/4)=2\ln2/\pi$。
 \newpage
-\Q{二、计算题}{每小题 8 分}
-\MAns{9}{剥离三次项}
+\NWPart{二、计算题}{每小题 8 分}
+\NWSolution{9.}{剥离三次项}
 \[
  \frac{6+f(x)}{x^2}=\frac{\sin6x+xf(x)}{x^3}
    +\frac{6x-\sin6x}{x^3}.
 \]
 第一项趋于零，第二项由 $\sin u=u-u^3/6+o(u^3)$ 得 $6^3/6=\boxed{36}$。
 取 $f(x)=-\sin(6x)/x$ 可检验符号。
-\MAns{10}{根式换元与分部积分}
+\NWSolution{10.}{根式换元与分部积分}
 在 $x>\ln2$ 上令 $u=\sqrt{\ME^x-2}$，则 $\ME^x\MD x=2u\MD u$，且 $x=\ln(u^2+2)$。原积分为
 \[
  \begin{aligned}
@@ -97,7 +69,7 @@ $\int_0^1\tan(\pi t/4)\MD t=-(4/\pi)\ln\cos(\pi/4)=2\ln2/\pi$。
  \end{aligned}
 \]
 对 $u$ 求导，后两项的有理部分与对数求导的附加项抵消，得 $2\ln(u^2+2)=2x$，再乘 $u'$ 即还原。
-\MAns{11}{二阶导数变号}
+\NWSolution{11.}{二阶导数变号}
 \[
  f'(x)=\frac{2x}{(1+x^2)^2},\qquad f''(x)=\frac{2(1-3x^2)}{(1+x^2)^3}.
 \]
@@ -108,24 +80,25 @@ $\int_0^1\tan(\pi t/4)\MD t=-(4/\pi)\ln\cos(\pi/4)=2\ln2/\pi$。
           \left(x-\frac{\varepsilon}{\sqrt3}\right)} .
 \]
 两切线斜率相反且截距同为 $-1/8$，与偶函数的对称性相符。
-\MAns{12}{区间中心与对称性}
+\NWSolution{12.}{区间中心与对称性}
 令 $u=x-1$，则根式为 $\sqrt{1-u^2}$，积分等于
 \[
  \int_{-1}^{1}u\sqrt{1-u^2}\MD u+2\int_{-1}^1\sqrt{1-u^2}\MD u
  =0+2\cdot\frac{\pi}{2}=\boxed{\pi}.
 \]
-第一项是奇函数的对称区间积分，第二项可用上半圆面积计算。也可令 $u=\sin t$，
-结果为 $2\int_{-\pi/2}^{\pi/2}\cos^2 t\MD t=\pi$。
+第一项是奇函数的对称区间积分，第二项可用上半圆面积计算。
+
+也可令 $u=\sin t$，结果为 $2\int_{-\pi/2}^{\pi/2}\cos^2 t\MD t=\pi$。
 \newpage
-\Q{三、证明和解答题}{每小题 12 分}
-\MAns{13}{无界子列与聚点}
+\NWPart{三、证明和解答题}{每小题 12 分}
+\NWSolution{13.}{无界子列与聚点}
 按无穷大量指绝对值趋于正无穷的约定。无界数列去掉任意有限项后仍无界，所以可以从 $n_0=0$ 开始，依次选
 $n_k>n_{k-1}$，使 $|x_{n_k}|>k$。这给出第一条子列。
 
 因为原列不是无穷大量，存在 $M>0$，对每个 $N$ 都能找到 $n>N$ 使 $|x_n|\le M$。
 递推选出无穷多个这样的项，构成有界子列。由有界数列的收敛子列定理，它又含一条收敛于某个 $a\in[-M,M]$ 的子列。这也是原数列的子列。
 \Hint{若把题中的 $\infty$ 专指 $+\infty$，结论须另加上方无界。例如 $x_{2k}=0,\ x_{2k-1}=-k$ 满足原假设，却没有趋于 $+\infty$ 的子列。}
-\MAns{14}{两次罗尔定理}
+\NWSolution{14.}{两次罗尔定理}
 按题意取 $f$ 在 $[0,1]$ 二阶可导，端点取单侧导数。由 $F(0)=F(1)=0$，第一次应用罗尔定理得 $c\in(0,1)$，使 $F'(c)=0$。
 又
 \[
@@ -133,7 +106,7 @@ $n_k>n_{k-1}$，使 $|x_{n_k}|>k$。这给出第一条子列。
 \]
 $F'$ 在 $[0,c]$ 连续、在 $(0,c)$ 可导，第二次应用罗尔定理得 $\xi\in(0,c)$，使 $F''(\xi)=0$。
 例如取 $f(x)=1-x$，则 $F''(x)=2-6x$，所求点为 $1/3$。
-\MAns{15}{差函数的符号}
+\NWSolution{15.}{差函数的符号}
 设 $h(x)=x+x/(1+x)-2\ln(1+x)$，则 $h(0)=0$，
 \[
  h'(x)=1+\frac1{(1+x)^2}-\frac2{1+x}

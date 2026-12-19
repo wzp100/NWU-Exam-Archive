@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字逻辑原理与应用}
-\fancyhead[R]{\footnotesize 2013–2014学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
 \newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
 \newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
@@ -106,14 +79,13 @@
 \end{scope}}
 \newcommand{\gap}[1][21mm]{\underline{\hspace{#1}}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、填空题}{每空 1 分，速查}
+\NWPart{一、填空题}{每空 1 分，速查}
 \begin{center}
 \begin{tabular}{cl}\toprule
 题号&参考填法\\\midrule
@@ -144,7 +116,7 @@
 
 \textbf{9．状态}\quad 仅依赖当前输入的为组合逻辑。以内部状态保存历史信息的为时序逻辑。
 
-\Q{二、简答题}{每题 6 分}
+\NWPart{二、简答题}{每题 6 分}
 \textbf{1．进位链}\quad 从第 1 位起编号，第 $i$ 位的输入为 $A_i,B_i,C_{i-1}$，输出的进位为 $C_i$。取 $G_i=A_i B_i,\ P_i=A_i\oplus B_i$，则
 \[
  C_i=G_i+P_i C_{i-1}
@@ -155,19 +127,19 @@
 
 行波进位按递推式逐位等待，结构规则、门数少，最坏延时随位数近似线性增加。先行进位先产生各组 $P,G$，按展开式并行形成进位，速度快，但门的输入数和连线增加，多位时需分组。
 \newpage
-\Q{二、简答题（续）}{每题 6 分}
+\NWPart{二、简答题（续）}{每题 6 分}
 \textbf{2．竞争与冒险}\quad 同一输入沿不同延时的路径传到后级，信号到达先后不一，会发生竞争。竞争使输出可能短时出现不应有的跳变，称为冒险。例 $F=AB+\bar AC$，当 $B=C=1$ 时，理想 $F=1$，但 $A$ 变化时两项可能短暂同为 0。加入冗余项 $BC$ 可消除此处的静态 1 冒险。
 
 \textbf{3．时序设计}\quad 明确输入输出、时钟及初始条件，抽象状态，列原始状态图或表。合并等价状态并编码，选择触发器，求次态和输出方程，再由特性表求激励函数并化简。画电路，逐态检查规定转移、输出、自启动和时序约束。
 
-\Q{三、1．反函数}{5 分，德摩根定律}
+\NWPart{三、1．反函数}{5 分，德摩根定律}
 逻辑代数中取反函数即逐项求补。第三项中的 $B+D$ 求补后为 $\bar B\bar D$，得到
 \[
  \boxed{\bar F=(\bar A+\bar B+\bar C)(B+\bar C+D)(C+\bar B\bar D)} .
 \]
 按 $ABCD$ 给输入编号，原式为 0 的位置为 $0,3,6,7,8,11$。代入上式，恰好这些位置取 1。
 
-\Q{三、2．化简}{5 分，卡诺图}
+\NWPart{三、2．化简}{5 分，卡诺图}
 \begin{center}
 \begin{tabular}{c|cccc}
 $AB\backslash CD$&00&01&11&10\\\hline
@@ -185,7 +157,7 @@ $4,5,12,13$&$B\bar C$\\\bottomrule
 \end{center}
 所以 $\boxed{F=D+B\bar C}$。前一组覆盖所有奇数格，后一组除重叠格与无关格外只添所需的 $m_4$，未覆盖任一指定 0 格。
 
-\Q{三、3．八选一实现}{5 分，按地址展开}
+\NWPart{三、3．八选一实现}{5 分，按地址展开}
 \[
  F=AB+\overline{AB}\,C=AB+C=\sum m(1,3,5,6,7).
 \]
@@ -203,7 +175,7 @@ $4,5,12,13$&$B\bar C$\\\bottomrule
 \end{center}
 校验时取 $C=1$，所有奇数地址均选 1。$C=0$ 时仅地址 6 的 $AB=11$，偶数端恰好只有 $D_6=1$。
 \newpage
-\Q{四、1．组合电路}{12 分，不一致检测}
+\NWPart{四、1．组合电路}{12 分，不一致检测}
 第一级三门自上而下给出 $\bar A,B+C,\overline{BC}$。第二级与非，末级再与非，由双重否定
 \[
  F=\overline{\ \overline{\bar A(B+C)}\cdot\overline{A\,\overline{BC}}\ }
@@ -219,7 +191,7 @@ $F$&0&1&1&1&1&1&1&0\\\bottomrule
 \end{center}
 输入全相同输出 0，否则输出 1。独立检查可取 $F=\overline{\bar A\bar B\bar C+ABC}$，零点同为 000、111。
 
-\Q{四、2．同步时序电路}{12 分，反馈与余态}
+\NWPart{四、2．同步时序电路}{12 分，反馈与余态}
 三只 D 触发器共钟，$Y_i=Q_i$。每一路 D 输入前均有反相器，和前级输出端的小圆圈抵消。中间复合门的两支分别接 $\bar Q_1,Q_0$ 和 $Q_1,\bar Q_0$。于是
 \[
  \begin{aligned}
@@ -247,7 +219,7 @@ $D_0$&1&0&1&0&0&0&0&0\\
 \end{center}
 正常环由 0 递增至 4 后回到 0，是同步五进制加法计数器。三个未用状态最多一拍回到正常序列，可以自启动。
 
-\Q{五、1．BCD 范围判断}{12 分，用无关项化简}
+\NWPart{五、1．BCD 范围判断}{12 分，用无关项化简}
 令 $A,B,C,D$ 为权为 8、4、2、1 的输入位。$F$ 在 4、5、6、7、8 取 1，在 0 至 3 及 9 取 0，若保证合法 BCD，10 至 15 为无关项。卡诺图按 $AB$ 行、$CD$ 列排。
 \begin{center}
 \begin{tabular}{c|cccc}
@@ -266,7 +238,7 @@ $8,10,12,14$&$A\bar D$\\\bottomrule
 \end{center}
 得 $\boxed{F=B+A\bar D}$，接线见下页。$B$ 覆盖 4 至 7，$A\bar D$ 在 8、9 中只选 8，两组均不包括 0 至 3。
 \newpage
-\Q{五、1．BCD 范围判断（续）}{接线与输入范围}
+\NWPart{五、1．BCD 范围判断（续）}{接线与输入范围}
 \begin{center}
 \begin{tikzpicture}[wire]
  \draw(0,0)node[left]{$D$}--(1.03,0);\Inv{1.03}{0}\draw(1.82,0)--(3.45,0)
@@ -295,7 +267,7 @@ $8,10,12,14$&$A\bar D$\\\bottomrule
 \end{tikzpicture}
 \end{center}
 
-\Q{五、2．一位数码比较器}{12 分，仅用原变量输入}
+\NWPart{五、2．一位数码比较器}{12 分，仅用原变量输入}
 \begin{center}
 \begin{tabular}{cc|c|cc}\toprule
 $A$&$B$&比较&$F_1$&$F_2$\\\midrule

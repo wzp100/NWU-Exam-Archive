@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字信号处理}
-\fancyhead[R]{\footnotesize 2012–2013学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,39 +11,39 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单项选择题}{答案速查}
+\NWPart{一、单项选择题}{答案速查}
 \begin{center}
 \begin{tabular}{@{}lcccc@{}}\toprule
 题号&1&2&3&4\\\midrule 答案&D&C&D&B\\\bottomrule
 \end{tabular}
 \end{center}
-\keypt{1．频率比}离散正弦存在正整数周期要求 $\omega_0/(2\pi)$ 为有理数。题面印 $1.2n$，无 $\pi$，对应 $0.6/\pi$ 为无理数，故非周期。
-\keypt{2．时变增益}乘固定序列 $g(n)=\eu^{\sin(0.99\pi n)}$ 对输入线性。因 $g(0)=1$、$g(1)\ne1$，常数输入得到非常数输出，系统时变。
-\keypt{3．指数抵消}$x(n)=(-1)^n$，$W_4^{2n}=(-1)^n$，所以 $X(2)=\sum_{n=0}^3(-1)^{2n}=4$。
-\keypt{4．分类约定}抽头 $\{1,0.9,-0.9,-1\}$ 满足 $h(n)=-h(3-n)$。按题面第一类对称、第二类反对称，长度 $N=4$，选 B。按四型分类则称 IV 型。
-\Q{二、填空题}{答案速查}
+\NWSolution{1.}{频率比}离散正弦存在正整数周期要求 $\omega_0/(2\pi)$ 为有理数。题面印 $1.2n$，无 $\pi$，对应 $0.6/\pi$ 为无理数，故非周期。
+\NWSolution{2.}{时变增益}乘固定序列 $g(n)=\eu^{\sin(0.99\pi n)}$ 对输入线性。因 $g(0)=1$、$g(1)\ne1$，常数输入得到非常数输出，系统时变。
+\NWSolution{3.}{指数抵消}$x(n)=(-1)^n$，$W_4^{2n}=(-1)^n$，所以 $X(2)=\sum_{n=0}^3(-1)^{2n}=4$。
+\NWSolution{4.}{分类约定}抽头 $\{1,0.9,-0.9,-1\}$ 满足 $h(n)=-h(3-n)$。按题面第一类对称、第二类反对称，长度 $N=4$，选 B。按四型分类则称 IV 型。
+\NWPart{二、填空题}{答案速查}
 \begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
 1&$1+\eu^{-\iu\omega}+\eu^{-2\iu\omega}+\eu^{-3\iu\omega}$\\
 2&$1/(1-2z^{-1})$，$|z|>2$\\
 3&$\ge16$\\
 4&10，512\\\bottomrule
 \end{tabularx}
-\keypt{1．矩形序列}对 $n=0,1,2,3$ 求和，也即 $(1-\eu^{-4\iu\omega})/(1-\eu^{-\iu\omega})$，在 $\omega=2\pi k$ 处由原和取 4。
-\keypt{2．几何级数}公比为 $2z^{-1}$，严格小于 1 的模才可求和，边界不含。
-\keypt{3．频域采样}等间隔频率样值经 IDFT 恢复的是按 $N$ 周期折叠的序列，故长度 16 时至少需 16 点以免重叠。
-\keypt{4．FFT}由 $1024=2^{10}$ 得 10 级，每级按两点一组，有 $1024/2=512$ 个蝶形。
+\NWSolution{1.}{矩形序列}对 $n=0,1,2,3$ 求和，也即 $(1-\eu^{-4\iu\omega})/(1-\eu^{-\iu\omega})$，在 $\omega=2\pi k$ 处由原和取 4。
+\NWSolution{2.}{几何级数}公比为 $2z^{-1}$，严格小于 1 的模才可求和，边界不含。
+\NWSolution{3.}{频域采样}等间隔频率样值经 IDFT 恢复的是按 $N$ 周期折叠的序列，故长度 16 时至少需 16 点以免重叠。
+\NWSolution{4.}{FFT}由 $1024=2^{10}$ 得 10 级，每级按两点一组，有 $1024/2=512$ 个蝶形。
 \newpage
-\Q{三、1　因果性与稳定性}{冲激响应的支撑与绝对和}
+\NWPart{三、1　因果性与稳定性}{冲激响应的支撑与绝对和}
 \keypt{（1）增长序列}$3^nu(n)$ 在 $n<0$ 为零，故因果。绝对和 $\sum_{n\ge0}3^n$ 发散，取单位冲激输入即得无界输出，系统不稳定。
 \keypt{（2）三抽头}$h(-1)=1/4$，故非因果。绝对和 $1/4+1/2+1/4=1$，任意幅值不超过 $M$ 的输入，输出幅值也不超过 $M$，稳定。
-\Q{三、2　卷积}{延时两点叠加}
+\NWPart{三、2　卷积}{延时两点叠加}
 第二序列 $h(n)$ 在 0 和 2 非零，支撑长度为 3。所以 $y(n)=x(n)+x(n-2)$，
 \[
  \begin{array}{c|rrrrrr}
@@ -81,7 +54,7 @@
  \end{array}
 \]
 两序列补零到相同长度 $N\ge4+3-1=6$，圆周卷积无混叠，与线性卷积一致，必要时删去尾零。校验 $\sum y=20=10\times2$。
-\Q{三、3　差分式的可行性}{正反馈、收敛域及零极点}
+\NWPart{三、3　差分式的可行性}{正反馈、收敛域及零极点}
 \keypt{（1）系统函数}直接移项而不改符号，得到
 \[
  H(z)=\frac1{1-z^{-1}-z^{-2}/6}
@@ -102,9 +75,9 @@
 
 \end{tikzpicture}
 \end{center}
-\Warn{因果要求 $|z|>p$，不含单位圆。稳定要求 $|r|<|z|<p$，对应双边序列。原方程不可能同时满足因果和稳定。}
+\NWNote{因果要求 $|z|>p$，不含单位圆。稳定要求 $|r|<|z|<p$，对应双边序列。原方程不可能同时满足因果和稳定。}
 \newpage
-\Q{三、3　差分式的可行性（续）}{两种可行的逆变换}
+\NWPart{三、3　差分式的可行性（续）}{两种可行的逆变换}
 \keypt{（2）冲激响应}由
 \[
  H(z)=\frac{p}{p-r}\frac1{1-pz^{-1}}
@@ -119,7 +92,7 @@
  h_{\rm s}(n)=-\frac{p^{n+1}u(-n-1)+r^{n+1}u(n)}{p-r}.
 \]
 左边和右边均按几何比衰减，故绝对可和。代回 $n=0$，有 $h(0)-h(-1)-h(-2)/6=1$，与单位冲激吻合。
-\Q{三、4　脉冲响应不变法}{直接 II 型}
+\NWPart{三、4　脉冲响应不变法}{直接 II 型}
 \keypt{（1）采样}$H_a(s)=5/(s+1)-5/(s+2)$。因果时 $h_a(t)=5(\eu^{-t}-\eu^{-2t})u(t)$。令 $a=\eu^{-1/2}$，$b=\eu^{-1}$，按 $h(n)=Th_a(nT)$ 取样，得
 \[
  h(n)=2.5(a^n-b^n)u(n),\qquad
@@ -148,7 +121,7 @@
 \end{center}
 单位冲激响应首项为 0，后一项为 $2.5(a-b)$，与采样相符。
 \newpage
-\Q{三、5　33 点频率采样}{带通指标与相位}
+\NWPart{三、5　33 点频率采样}{带通指标与相位}
 \keypt{（1）确定频点}对 $N=33$ 的实对称 FIR，群延迟 $(N-1)/2=16$。正频率采样点 $\omega_k=2\pi k/33$ 必须满足
 \[
  0.4\pi\le\frac{2\pi k}{33}\le0.5\pi

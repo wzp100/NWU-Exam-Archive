@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理及应用}
-\fancyhead[R]{\footnotesize 2020–2021学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -51,14 +24,13 @@
 \newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
 \tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、填空速查}{每空 1 分，按题面先后顺序}
+\NWPart{一、填空速查}{每空 1 分，按题面先后顺序}
 \begin{center}\small
 \renewcommand{\arraystretch}{1.22}
 \begin{tabularx}{.99\linewidth}{cX}\toprule
@@ -70,12 +42,12 @@
 \end{tabularx}
 \end{center}
 
-\Q{一、1．气敏器件}{9 分}
+\NWPart{一、1．气敏器件}{9 分}
 N 型金属氧化物的多数载流子是电子。氧吸附时从表面夺取电子，耗尽层加宽，导电通道变窄，电阻上升。预热有助于使表面吸附与反应达到稳定，减少漂移。常用稳定加热电源、分压读出、放大滤波和指示四部分构成检测链。
 
 设 $R_a$ 是基准空气中电阻，$R_g$ 是待测气氛中电阻。用氧化性气体的电阻比定义，$S=R_g/R_a>1$。若教材统一用电导比，则 $G_g/G_a=R_a/R_g<1$；用相对变化率则为 $(R_g-R_a)/R_a$。必须注明所用定义。
 
-\Q{一、2．锗磁敏三极管}{8 分，先定载流子方向}
+\NWPart{一、2．锗磁敏三极管}{8 分，先定载流子方向}
 以发射区在左、集电区在右、下方为高复合区，空穴由左向右为例。取右为 $+x$、上为 $+y$，纸面向外为 $+z$。磁场进入纸面时
 \[
  q\boldsymbol v\times\boldsymbol B
@@ -84,16 +56,16 @@ N 型金属氧化物的多数载流子是电子。氧吸附时从表面夺取电
 \]
 空穴远离下方高复合区，抵达集电极的比例升高。在发射极电流近似不变时，$I_C$ 增大，$I_B=I_E-I_C$ 减小，故 $\beta=I_C/I_B$ 增大。若实际结构使载流子偏向复合区，则依次填增大、减小、减小。原卷未给管芯横截面与注入方向，单凭“进入纸面”不能区分镜像装片。
 
-\Q{一、3．压电与测厚}{9 分}
+\NWPart{一、3．压电与测厚}{9 分}
 沿敏感方向用有效压电系数 $d_p$ 表示，外力 $F$ 产生电荷 $Q=d_pF$。忽略漏电时，开路电压为 $Q/C_p$。发射时电压使晶片伸缩，接收时回波使晶片受力产生电荷。垂直入射且介质均匀时，表面到底面再返回的路程是 $2h$，所以 $h=c\Delta t/2$，需扣除探头自身延迟。
 
-\Q{一、4．光电池}{7 分}
+\NWPart{一、4．光电池}{7 分}
 光照形成电子–空穴对，由结区内建电场分离。理想输出
 $I=I_{\rm ph}-I_s[\exp(U/(nU_T))-1]$，$U_T=kT/q$。置 $I=0$ 得开路电压，置 $U=0$ 得 $I_{\rm sc}=I_{\rm ph}$。恒温时后者近似正比于光强。防反二极管由光伏阵列正极向充电控制器正向导通。
 
 \newpage
 \normalsize
-\Q{二、1．光电倍增管}{15 分，光电发射和二次发射}
+\NWPart{二、1．光电倍增管}{15 分，光电发射和二次发射}
 \K{（1）倍增路径}　光子打到光阴极 K，外光电效应产生光电子。聚焦场将电子送向第一倍增极，撞击后释放多个二次电子。各倍增极电位逐级升高，电子反复加速、撞击、倍增，最后由阳极 A 收集。
 \begin{center}
 \begin{tikzpicture}[wire,font=\small]
@@ -148,8 +120,8 @@ $I=I_{\rm ph}-I_s[\exp(U/(nU_T))-1]$，$U_T=kT/q$。置 $I=0$ 得开路电压，
 
 
 \newpage
-\Q{二、2．电压型集成温度传感器与恒温控制}{15 分}
-\K{从结电压差得到温度}　两只匹配的硅双极管处于同温度，在正向有源区近似有 $J=J_s\exp(qV_{BE}/kT)$。设计两支路的电流密度比 $r=J_1/J_2>1$ 恒定，则
+\NWPart{二、2．电压型集成温度传感器与恒温控制}{15 分}
+\K{从结电压差得到温度}　两只匹配的硅双极管处于同温度，在正向有源区近似有\par $J=J_s\exp(qV_{BE}/kT)$。设计两支路的电流密度比 $r=J_1/J_2>1$ 恒定，则
 \[
  \Delta V_{BE}=V_{BE1}-V_{BE2}=\frac{kT}{q}\ln r,\qquad
  T=\frac{q\,\Delta V_{BE}}{k\ln r}.
@@ -193,7 +165,7 @@ $I=I_{\rm ph}-I_s[\exp(U/(nU_T))-1]$，$U_T=kT/q$。置 $I=0$ 得开路电压，
 \end{center}
 上端经限流电阻 $R_s$ 供电。低温时同相输入高于 $U_2$，输出高，开启加热。升温时同相电压降低，达到上限后关断。96 ℃ 和 98 ℃ 时同相端分别为 3.1585 V、3.1385 V，恰在阈值两侧。可设置少量回差抑制抖动。若选用独立的 \href{https://www.ti.com/product/LM35}{LM35}，则其对地输出以摄氏零度为基准，比较阈值应改为 0.970 V，并将传感器接比较器反相端。
 
-\Q{二、3．突变型 PTC}{8 分，过热时限流}
+\NWPart{二、3．突变型 PTC}{8 分，过热时限流}
 突变段可用局部指数模型 $R_T\simeq R_c\exp[B(T-T_c)]$，$B>0$。因而
 \[
  T\simeq T_c+\frac{\ln(R_T/R_c)}{B},\qquad
@@ -202,7 +174,7 @@ $I=I_{\rm ph}-I_s[\exp(U/(nU_T))-1]$，$U_T=kT/q$。置 $I=0$ 得开路电压，
 这里 $T_c$ 为选定的转折区参考点。突变区外不能把 $B$ 当作全温区常量，实际测温须按标定曲线反查。图 1 的 $R_T$ 串在原边，冷态阻值低。若负载增大或过热使 PTC 升至转折区，阻值陡增，原边电流、变压器端电压和铜耗随之下降，温升受抑。冷却并满足复位条件后可恢复；持续故障下 PTC 可能因自热维持高阻。图中未给热耦合、负载和散热参数，不能由此算出唯一变压器温度曲线。
 
 \newpage
-\Q{二、4．差动电容}{10 分}
+\NWPart{二、4．差动电容}{10 分}
 \K{（1）精确关系与线性近似}　忽略边缘效应，令 $\varepsilon=\varepsilon_0\varepsilon_r$，$C_0=\varepsilon S/d$，$x=\Delta d/d$，$|x|<1$。题设动极板向左移动，故
 \[
  C_1=\frac{C_0}{1-x},\qquad C_2=\frac{C_0}{1+x},
@@ -239,7 +211,7 @@ $F'(\tau)=1-(1+h/\tau)e^{-h/\tau}>0$，所以在题设位移方向输出平均�
 \Hint{零位移时两半周面积相消；反向位移等于交换两只电容，输出平均值必反号。负载瞬时电压含载波，取均值或低通后才是这里的位移信号。}
 
 \newpage
-\Q{三、遥控启动的霍尔转速表}{19 分，测量对象为转轴}
+\NWPart{三、遥控启动的霍尔转速表}{19 分，测量对象为转轴}
 按“4000 转”指 $4000\,\mathrm{r/min}$ 解。给出一种测周方案。设转轴有一个磁标志，每转一个有效脉冲，不直接操纵汽车动力或点火系统。
 
 \K{（1）遥控接收与测量通道}

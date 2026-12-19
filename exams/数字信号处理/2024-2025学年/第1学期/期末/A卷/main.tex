@@ -1,21 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
 \usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
 \usepackage{xcolor}
-\definecolor{ink}{HTML}{183951}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small 西北大学\quad 2024--2025 学年第一学期期末考试}
-\fancyhead[R]{\small\heiti 数字信号处理\quad A 卷}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+
 \setlength{\parindent}{0pt}
 \setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
-\newcommand{\parttitle}[2]{\par\medskip
-  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,decorations.markings}
 \newcommand{\pick}{（\hspace{1.4em}）}
@@ -29,31 +21,32 @@
     A.\ #1 & B.\ #2 \\ C.\ #3 & D.\ #4
   \end{tabularx}}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 {\small 姓名\blank[2.1cm]\hfill 年级\blank[1.8cm]\hfill 院系\blank[2.1cm]\hfill 专业\blank[2.1cm]\hfill 学号\blank[2.5cm]\par}
 \medskip
-{\small\heiti 答题须知\quad 闭卷
+{\small\heiti 答题须知
 \begin{enumerate}[nosep]
  \item 所有试题答案均需在答题纸上作答，否则无效！
  \item 试卷及答题纸上均需正确填写姓名、学号和班级专业等个人信息。
  \item 交卷时将试题纸在外，答题纸在内，对折后提交至监考老师处，不得私自留存。
 \end{enumerate}}
 \bigskip
-\parttitle{一、填空}{共 10 空，每空 2 分，共 20 分}
+\NWPart{一、填空}{共 10 空，每空 2 分，共 20 分}
 \begin{enumerate}[itemsep=8pt]
  \item 已知序列 $x(n)=\cos(0.125\pi n)$，则该序列的周期为\blank。
  \item 已知序列 $x(n)=-2^n u(-n-1)$，则该序列的 $Z$ 变换 $X(z)=$\blank[2.4cm]，收敛域为\blank。
  \item 若某线性时不变系统的输入为 $\delta(n)$ 时，系统零状态响应为 $R_5(n)$，则当输入为
  $u(n)-u(n-1)$ 时，该系统的零状态响应为\blank。
- \item 已知序列 $x(n)=\{1,4,0,3\}$，$n\in[0,3]$，则进行圆周（循环）左移 1 位后的序列为\blank[3cm]。
+ \item 已知序列 $x(n)=\{1,4,0,3\}$，$n\in[0,3]$，则进行圆周（循环）左移 1 位后的序列为\blank[2.45cm]。
  \item 用基 2 时域抽取 FFT 算法计算 2048 点 DFT，需要\blank 次复数乘法，\blank 次复数加法。
  \item 在双线性变换法中，模拟角频率 $\Omega$ 和数字角频率 $\omega$ 的关系是\blank[4cm]，假设 $T$ 为采样周期。
  \item 第二类线性相位 FIR 滤波器，其单位脉冲响应 $h(n)$ 需满足\blank[4cm]条件，当其长度 $N$ 为奇数时，能设计\blank[3cm]经典类型的数字滤波器［选填：低通、高通、带通、带阻］。
 \end{enumerate}
 \vfill
-\parttitle{二、简答题}{共 4 题，每题 6 分，共 24 分}
+\NWPart{二、简答题}{共 4 题，每题 6 分，共 24 分}
 \begin{enumerate}[itemsep=14pt]
  \item 简述时域离散系统因果性与稳定性的定义、时域判定和频域判定方法。
  \item 简述利用 DFT 计算线性卷积的主要流程，并说明线性卷积与圆周（循环）卷积相等的条件。
@@ -61,8 +54,7 @@
  \item 简述窗函数法设计线性相位 FIR 数字滤波器的步骤和关键要点。
 \end{enumerate}
 \vfill
-\newpage
-\parttitle{三、计算题}{共 3 题，每题 8 分，共 24 分}
+\NWPart{三、计算题}{共 3 题，每题 8 分，共 24 分}
 \begin{enumerate}[itemsep=8pt]
  \item 判断下列系统是否为线性时不变系统，并说明理由。（假定 $x(n)$ 为实序列）\par
  （1）$y(n)=nx(n)$；\qquad （2）$y(n)=2^{x(n)}$。
@@ -73,7 +65,7 @@
  $h(n)=\{1,1,1,2\}$，$n\in[0,3]$，求 4 点和 8 点圆周（循环）卷积。
 \end{enumerate}
 \vfill
-\parttitle{四、综合题}{共 3 题，每题 10 分，共 30 分}
+\NWPart{四、综合题}{共 3 题，每题 10 分，共 30 分}
 \begin{enumerate}[itemsep=9pt]
  \item 已知序列 $x(n)=\{0,1+j4,-2+j3,4-j2,-5-j6,-j2,3\}$，$n\in[-3,3]$，试求
  \begin{enumerate}
@@ -126,12 +118,5 @@ $\mathrm e^{-4}\approx0.018$，$\mathrm e^{-5}\approx0.007$。}
 \vfill
 {\footnotesize\color{ink}\hrule\smallskip 转录注：三、2 原文作“情况下是确定”，按“情况下确定”理解。三、3 两序列均记为 $h(n)$，详解将输入记为 $x(n)$。原卷合计 98 分。}
 \par\medskip
-{\small\centering\renewcommand{\arraystretch}{1.24}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}|c|c|c|c|c|c|c|c|}
- \hline
- 出题院系 & 信通系 & 出题人 & 王宾、杨文静 & 出题日期 & 2024 年 11 月 24 日 & 卷别 & A 卷 \\
- \hline
- 考试形式 & 闭卷 & 印数 & & 审批人 & & 总分 & \\
- \hline
-\end{tabular*}\par}
+\hfill\NWField{审批人}{20mm}\quad\NWField{总分}{18mm}
 \end{document}

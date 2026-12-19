@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微机原理与接口技术}
-\fancyhead[R]{\footnotesize 2010–2011学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{listings}
 \lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
@@ -96,14 +69,14 @@
  \node at(6.5,-1.17){$\mathrm{PC}_7\sim\mathrm{PC}_0$ 的编码};
 \end{tikzpicture}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\quad 印数\ \gapline\qquad 总分\ \gapline
+\hfill 总分\ \gapline\par
 
-\Q{一、填空题}{每空 1 分，共 15 分}
+\NWPart{一、填空题}{每空 1 分，共 15 分}
 \begin{enumerate}[itemsep=5pt]
 \item 80486 CPU 的系统总线按功能分为\gapline、\gapline 和\gapline{} 3 种类型。
 \item 80486 CPU 的指令由\gapline 和\gapline 两部分构成。
@@ -114,7 +87,7 @@
 \item 80486 CPU 有三种工作方式，分别是\gapline、\gapline、\gapline。
 \end{enumerate}
 
-\Q{二、选择题}{每空 1 分，共 10 分}
+\NWPart{二、选择题}{每空 1 分，共 10 分}
 \begingroup\small
 \begin{enumerate}[itemsep=4pt]
 \item 数据的输入/输出指的是（\quad）进行数据交换。
@@ -141,21 +114,21 @@ E．高&F．低&G．ECL&H．CMOS
 \endgroup
 
 \newpage
-\Q{三、简答题}{每小题 4 分，共 20 分}
+\NWPart{三、简答题}{每小题 4 分，共 20 分}
 \begin{enumerate}[itemsep=6pt]
 \item 80486 CPU 的中断源分为哪几类？各有什么特点？
-\Space{26mm}
+\NWSpace{26mm}
 \item 描述符表的作用是什么？有几类描述符表？
-\Space{26mm}
+\NWSpace{26mm}
 \item 设 8253 计数器的时钟输入频率为 1.91 MHz，为产生 25 kHz 的方波输出信号，应向计数器装入的计数初值为多少？
-\Space{25mm}
+\NWSpace{25mm}
 \item 8237A 单字节 DMA 传送与数据块 DMA 传送有什么不同？
-\Space{25mm}
+\NWSpace{25mm}
 \item 8259A 的初始化命令字和操作命令字有什么区别？它们对应于编程结构哪些内部寄存器？
-\Space{23mm}
+\NWSpace{23mm}
 \end{enumerate}
 
-\Q{四、计算题}{每问 2 分，共 20 分}
+\NWPart{四、计算题}{每问 2 分，共 20 分}
 \begin{enumerate}
 \item 执行下列指令后，（BX）=\gapline[4cm]？
 \begin{lstlisting}
@@ -168,15 +141,15 @@ E．高&F．低&G．ECL&H．CMOS
 \end{enumerate}
 
 \newpage
-\Q{四、计算题（续）}{}
+\NWPart{四、计算题（续）}{}
 \begin{enumerate}[start=3,itemsep=7pt]
 \item 设（BX）=0328H，（SI）=023CH，执行 \mx{LEA BX,[BX+SI+0F45H]} 后，（BX）=\gapline？
 \item 按照下列要求写出相应的汇编指令或程序。
 \begin{enumerate}[label=（\arabic*）,leftmargin=3em]
 \item 将 BH 寄存器的高 4 位和低 4 位数据互换？
-\Space{12mm}
+\NWSpace{12mm}
 \item 屏蔽 DX 寄存器的 D3、D8 和 D11 位？
-\Space{12mm}
+\NWSpace{12mm}
 \end{enumerate}
 \item 若（SP）=2000H，（AX）=1257H，（BX）=1948H，试指出下列指令或程序段执行后有关寄存器的内容。
 \begin{lstlisting}
@@ -191,14 +164,14 @@ E．高&F．低&G．ECL&H．CMOS
 (1) ASC_DATA DB '1234'
 (2) HEX_DATA DB 1234H
 \end{lstlisting}
-\Space{9mm}
+\NWSpace{9mm}
 \end{enumerate}
-\Warn{四、5 的 BX 初值处有杂点，按 1948H 录。四、6（2）两字母按原印 DB 保留。}
+\NWNote{四、5 的 BX 初值处有杂点，按 1948H 录。四、6（2）两字母按原印 DB 保留。}
 
-\Q{五、程序设计题}{每小题 8 分，共 16 分}
+\NWPart{五、程序设计题}{每小题 8 分，共 16 分}
 \begin{enumerate}[itemsep=6pt]
 \item 编写程序，比较两个字符串 STRING1 和 STRING2 所含字符是否完全相同，若相同则显示“\mx{MATCH}”，若不同则显示“\mx{NO MATCH}”。
-\Space{17mm}
+\NWSpace{17mm}
 \item 编写一个程序，接收从键盘输入的 10 个十进制数字，输入回车符则停止输入，然后将这些数字加密后（用 XLAT 指令变换）存入内存缓冲区 BUFFER。其中加密表为
 \begin{center}
 \begin{tabular}{l*{10}{c}}\toprule
@@ -206,12 +179,12 @@ E．高&F．低&G．ECL&H．CMOS
 密码数字&7&5&9&1&3&6&8&0&2&4\\\bottomrule
 \end{tabular}
 \end{center}
-\Space{16mm}
+\NWSpace{16mm}
 \end{enumerate}
 
 
 \newpage
-\Q{六、接口设计题}{共 19 分}
+\NWPart{六、接口设计题}{共 19 分}
 1．有如下接口原理图，如图一所示，要求发光二极管 $L_0$ 在 $K_1$ 启动后亮 20 秒后就熄灭；$L_1$ 亮 4 秒熄灭 4 秒交替进行，具体要求如下。（10 分）
 \begin{enumerate}[label=（\arabic*）,leftmargin=3em,itemsep=1pt]
 \item 写出 8253 的端口地址。
@@ -271,10 +244,10 @@ $D_0$&0 二进制计数，1 十进制计数。\\\bottomrule
 \end{tabularx}
 \FF{二}
 \end{center}
-\Space{13mm}
+\NWSpace{13mm}
 
 \newpage
-\Q{六、接口设计题（续）}{}
+\NWPart{六、接口设计题（续）}{}
 2．有如下接口原理图，如图三所示，设 8255A 的 A 口地址为 70H，B 口地址为 71H，C 口地址为 72H，控制端口地址为 73H。要求编写出从输入机连续输入 30 个数据并存入以 BUFF1 开始的存储器单元中，再由打印机打出该 30 个数据的汇编源程序。（9 分）
 \begin{center}
 \InputPrint
@@ -288,6 +261,6 @@ $D_0$&0 二进制计数，1 十进制计数。\\\bottomrule
 \BsrRaw
 \FF{五}
 \end{center}
-\Warn{图五末端括号和 X 的位置按印刷图保留，原图编码范围有疑。}
-\Space{29mm}
+\NWNote{图五末端括号和 X 的位置按印刷图保留，原图编码范围有疑。}
+\NWSpace{29mm}
 \end{document}

@@ -1,0 +1,121 @@
+% 西北大学试卷存档计划 · 试卷、参考答案共用样式。载入后由 archive.tex 设置卷次。
+\XeTeXgenerateactualtext=1
+% 与数学分析Ⅱ、近现代史纲要原有字库一致。补字字体仅含两个缺失汉字。
+\xeCJKDeclareCharClass{CJK}{"2161}
+\xeCJKsetup{AutoFallBack=true}
+\IfFileExists{../../../../../../common/archive-han.ttf}
+  {\setCJKfallbackfamilyfont{\CJKrmdefault}[Path=../../../../../../common/]{archive-han.ttf}}
+  {\setCJKfallbackfamilyfont{\CJKrmdefault}[Path=../../../../../../../common/]{archive-han.ttf}}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz,booktabs,tabularx}
+\usepackage{enumitem,fancyhdr,lastpage,needspace,etoolbox}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\definecolor{ink}{HTML}{183951}
+\definecolor{key}{HTML}{86511C}
+\definecolor{tealnote}{HTML}{006459}
+\definecolor{nwgray}{HTML}{43525B}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=2em,labelsep=.55em,
+  itemsep=5pt,parsep=1pt,topsep=3pt,partopsep=0pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em,itemsep=3pt,topsep=3pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}}
+\newif\ifNWAnswer
+\newcounter{nwpart}
+\newcommand{\NWRule}[2]{\par\nointerlineskip{\color{#1}\hrule height #2\relax}}
+\newcommand{\NWFoot}{%
+  \fancyfoot[L]{\footnotesize\color{nwgray}西北大学试卷存档计划}%
+  \fancyfoot[R]{\footnotesize\color{ink}第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}}
+\fancypagestyle{nwfirst}{\fancyhf{}\NWFoot\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{nwnext}{\fancyhf{}\NWFoot
+  \fancyhead[L]{\small\heiti\color{ink}\NWShort}%
+  \fancyhead[R]{\footnotesize\color{nwgray}\NWPeriod\quad\NWExam\quad\NWLabel}%
+  \renewcommand{\headrulewidth}{.45pt}}
+\newcommand{\NWSetup}[7]{%
+  \ifstrequal{#1}{answer}{\NWAnswertrue}{\NWAnswerfalse}%
+  \def\NWCourse{#2}\def\NWSchool{#3}\def\NWPeriod{#4}\def\NWExam{#5}\def\NWLabel{#6}\def\NWShort{#7}%
+  \hypersetup{pdftitle={#2　#4　#5　#6},pdfsubject={#3　#6},pdflang={zh-CN}}%
+  \pagestyle{nwnext}\thispagestyle{nwfirst}}
+\newcommand{\NWCode}[3]{%
+  \begin{minipage}[c]{23mm}\centering
+  \href{#1}{\includegraphics[width=22.5mm]{#2}}\par
+  \vspace{-3pt}{\scriptsize\color{nwgray}#3}\end{minipage}}
+% 左栏预留长院系和多人署名。右栏起点与二维码区域的左缘对齐。
+\newcommand{\NWPrintBlank}{\leavevmode\raisebox{-.35ex}{\color{nwgray!60}\rule{20mm}{.4pt}}}
+\newcommand{\NWMetaCell}[2]{%
+  \hangindent=5.5em\hangafter=1\raggedright
+  \makebox[4.5em][l]{\footnotesize\heiti\color{nwgray}\makebox[4em][s]{#1}}%
+  \hspace{1em}\color{black}#2\strut\par}
+\newcommand{\NWMetaRow}[4]{%
+  \noindent\parbox[t]{\dimexpr\linewidth-55mm\relax}{\NWMetaCell{#1}{#2}}\hfill
+  \parbox[t]{49mm}{\NWMetaCell{#3}{#4}}\par}
+\newcommand{\NWMetaFull}[2]{\noindent\parbox[t]{\linewidth}{\NWMetaCell{#1}{#2}}\par}
+\newcommand{\NWMetaNote}[1]{{\footnotesize\raggedright\color{nwgray}#1\par}}
+\newcommand{\NWTitle}[6]{%
+  \noindent\begin{minipage}[c]{\dimexpr\linewidth-52mm\relax}
+  \raggedright
+  {\small\heiti\color{ink}\NWSchool\enspace{\color{tealnote}\rule[-1.5pt]{.7pt}{9pt}}\enspace\NWPeriod\par}
+  \vspace{4pt}
+  {\fontsize{21pt}{26pt}\selectfont\heiti\color{ink}\NWCourse
+    \ifNWAnswer\hspace{.5em}\mbox{\large\color{tealnote}参考答案}\fi\par}
+  \vspace{4pt}
+  {\small\heiti\color{ink}#4\par}
+  \end{minipage}\hfill
+  \NWCode{#1}{gitee-qr.png}{\NWLabel\ PDF}\hspace{1.5mm}%
+  \NWCode{#2}{#3}{项目主页}\par
+  \vspace{5pt}\NWRule{ink}{1pt}\vspace{6pt}%
+  \begingroup\small\setlength{\parskip}{2.5pt}%
+    #5%
+    \ifNWAnswer #6\fi
+  \endgroup
+  \vspace{5pt}\NWRule{ink!35}{.45pt}\nobreak\smallskip}
+% 标签由调用方按原卷填写。续题和不规则题号不自动改序。
+\newcommand{\NWPart}[2]{%
+  \par\Needspace{5\baselineskip}\addvspace{10pt}%
+  \stepcounter{nwpart}\pdfbookmark[1]{#1}{nwpart.\arabic{nwpart}}%
+  {\color{ink}\heiti\large\rule[-1.6pt]{2.3pt}{12pt}\hspace{.55em}#1\hfill
+    {\small\mdseries\songti #2}\par}%
+  \nobreak\smallskip}
+\newcommand{\NWContinue}[1]{\par\Needspace{4\baselineskip}%
+  {\color{ink}\heiti #1（续）\par}\nobreak\smallskip}
+\newcommand{\NWItem}[2][2em]{\par\Needspace{2.6\baselineskip}\smallskip
+  \hangindent=#1\noindent\makebox[#1][l]{\bfseries #2}\ignorespaces}
+\newcommand{\NWBlank}[1][22mm]{\leavevmode\underline{\makebox[#1]{\strut}}}
+\newcommand{\NWPick}{\mbox{（\hspace{1.5em}）}}
+\newcommand{\NWSpace}[1]{\par\nobreak\vspace{#1}\par}
+\newcommand{\NWField}[2]{\mbox{#1\enspace\NWBlank[#2]}}
+\newcommand{\NWStudents}{\par\medskip{\small
+  \NWField{姓名}{18mm}\hfill\NWField{年级}{14mm}\hfill\NWField{院系}{21mm}\hfill
+  \NWField{专业}{19mm}\hfill\NWField{学号}{25mm}\par}\smallskip}
+\newcommand{\NWInstruction}[1]{\par{\small\heiti 作答要求\quad\songti #1\par}\smallskip}
+\newcommand{\NWNote}[1]{\par{\small\color{nwgray}\heiti 校注\quad\songti #1\par}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\NWFour}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+  A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
+\newcommand{\NWTwo}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}YY@{}}
+  A.\ #1&B.\ #2\\[2pt]C.\ #3&D.\ #4\end{tabularx}\par}
+% 答案专用命令误入试卷时终止编译。
+\newcommand{\NWOnlyAnswer}{\ifNWAnswer\else
+  \PackageError{exam-v2}{Answer content in paper}{Move the solution to the answer file.}\fi}
+\newenvironment{NWQuickList}{\NWOnlyAnswer\par\smallskip
+  \begingroup\small\renewcommand{\arraystretch}{1.21}%
+  \tabularx{\linewidth}{@{}cY@{}}\toprule 题号 & 答案（按空排列）\\\midrule}
+  {\bottomrule\endtabularx\par\endgroup\smallskip}
+\newcommand{\NWQuick}[3]{\NWOnlyAnswer\par\medskip\begingroup\small
+  \renewcommand{\arraystretch}{1.32}%
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{#1}{c}@{}}
+  \toprule 题号&#2\\\midrule 答案&#3\\\bottomrule
+  \end{tabular*}\par\endgroup\smallskip}
+\newcommand{\NWSolution}[2]{\NWOnlyAnswer\par\Needspace{2.7\baselineskip}%
+  \addvspace{6pt}{\bfseries\color{ink}#1}\enspace{\heiti\color{key}#2}\quad\ignorespaces}
+\newcommand{\NWStep}[1]{\NWOnlyAnswer\par{\heiti\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\NWTip}[2]{\NWOnlyAnswer\par\smallskip\begingroup\small
+  \setlength{\fboxsep}{6pt}\colorbox{tealnote!6}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{tealnote}\heiti #1\quad\songti #2}}\par\endgroup}
+\newenvironment{NWFigure}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}
+  \def\NWCaption{#1}\centering}{\par\smallskip{\footnotesize\color{nwgray}\NWCaption\par}%
+  \end{minipage}\par\smallskip}

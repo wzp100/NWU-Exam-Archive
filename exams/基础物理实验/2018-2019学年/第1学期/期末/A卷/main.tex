@@ -1,46 +1,18 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}基础物理实验}
-\fancyhead[R]{\footnotesize 2018–2019学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\Choice}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X@{}}A．#1&B．#2\\C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 \newcommand{\blank}{\underline{\hspace{21mm}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Hint{闭卷，A 卷，印数 1100。原卷标题为“本科普通物理实验期末试题”，考试科目栏为“基础物理实验”。所有答案必须写在答题纸上，并写清题号，写在其它位置一律无效。严守考试纪律，凡有任何违纪行为者本科目记零分。}
-\Q{第一部分　误差理论}{16 分}
+\NWInstruction{所有答案必须写在答题纸上，并写清题号，写在其它位置一律无效。严守考试纪律，凡有任何违纪行为者本科目记零分。}
+\NWPart{第一部分　误差理论}{16 分}
 \K{一、填空题（每题 2 分，共 8 分）}
 \begin{enumerate}
 \item 测量是指\underline{\hspace{95mm}}。
@@ -48,7 +20,7 @@
 \item 在没给出厂公差时，非连续刻度的量具（如游标卡尺）的误差计为\blank。
 \item 常用数据处理方法有\underline{\hspace{66mm}}。（写出四种）
 \end{enumerate}
-\Q{二、单选题}{每题 2 分，共 8 分}
+\NWPart{二、单选题}{每题 2 分，共 8 分}
 \begin{enumerate}[start=1]
 \item 下列关于误差的说法正确的是（\quad ）\Choice{测量次数足够多时，可以消除误差。}{产生误差的原因是操作失误。}{随机误差不可能是负值。}{在测量中，误差是不可避免的。}
 \item 某电阻的测量结果为 $R=(35.78\pm0.05)\,\Omega$，$E_R=0.14\%$，$P=0.683$。下列各种解释正确的是（\quad ）\ChoiceLong{被测电阻值不是 $35.73\,\Omega$ 就是 $35.83\,\Omega$。}{被测电阻真值在区间 $[35.73,35.83]\,\Omega$ 内的概率是 $E_R=0.14\%$。}{被测电阻的真值包含在区间 $[35.73,35.83]\,\Omega$ 内的概率是 0.683。}{以上都不对。}
@@ -56,8 +28,8 @@
 \item 下列误差中，可以确定属于系统误差的是（\quad ）\ChoiceLong{某位同学用螺旋测微计多次测量同一金属丝直径时，每次测量结果均不同。}{测量前，电表指针没有指在“0”点引起的误差。}{通过多次测量取平均值可以有效减小的误差。}{以上都不是。}
 \end{enumerate}
 \newpage
-\Q{第二部分　实验操作}{84 分}
-\Q{伸长法测量杨氏模量实验}{7 分}
+\NWPart{第二部分　实验操作}{84 分}
+\NWPart{伸长法测量杨氏模量实验}{7 分}
 \K{计算题}　在拉伸法测量钢丝的杨氏模量实验中，在依次悬挂不同个数砝码（每个砝码 1\,kg）时，某同学实验得到钢丝望远镜筒内标尺的读数的平均值如下表所示。
 
 \begin{center}\small\begin{tabular}{lrrrrrr}\toprule
@@ -65,10 +37,10 @@
 标尺的读数平均值 $\bar n_i$（cm）&1.905&1.435&0.910&0.395&$-0.125$&$-0.610$\\\bottomrule
 \end{tabular}\end{center}
 
-请用逐差法计算每悬挂 1 个砝码钢丝的标尺读数增量 $\Delta n_i$ 的平均值、该值的 A 类不确定度（即平均值的标准误差，置信概率取 68.3\%）、B 类不确定度（$\Delta_{\text{仪}}=0.5\,\mathrm{mm}$），并正确表示每悬挂 1 个砝码标尺读数增量平均值的实验结果（即平均值 $\pm$ 不确定度，用 mm 作单位）。\Space{24mm}
-\Q{声速的测量实验}{7 分}
-\K{简答题}　在均匀介质中声音的速度和声源频率、声波波长是否有关系？本实验中选择什么频率的声源，原因是什么？本实验中使用了哪两种方法在示波器上观测声速，分别说明两种方法。\Space{18mm}
-\Q{刚体转动惯量的测量}{6 分，仅非物理学院学生作答}
+请用逐差法计算每悬挂 1 个砝码钢丝的标尺读数增量 $\Delta n_i$ 的平均值、该值的 A 类不确定度（即平均值的标准误差，置信概率取 68.3\%）、B 类不确定度（$\Delta_{\text{仪}}=0.5\,\mathrm{mm}$），并正确表示每悬挂 1 个砝码标尺读数增量平均值的实验结果（即平均值 $\pm$ 不确定度，用 mm 作单位）。\NWSpace{24mm}
+\NWPart{声速的测量实验}{7 分}
+\K{简答题}　在均匀介质中声音的速度和声源频率、声波波长是否有关系？本实验中选择什么频率的声源，原因是什么？本实验中使用了哪两种方法在示波器上观测声速，分别说明两种方法。\NWSpace{18mm}
+\NWPart{刚体转动惯量的测量}{6 分，仅非物理学院学生作答}
 \K{单选题}　下列方法中不能用来测量刚体转动惯量的是\blank。
 \ChoiceRow{恒力矩法}{三线摆法}{扭摆法}{单摆法}
 \K{填空题}　实验中要计算圆盘绕中心轴转动惯量的理论值 $I_{\text{理论}}$，计算公式为 $I=\frac12 mr^2$。用游标卡尺测量圆盘的直径，测量结果如图所示（游标上“1”后面第二格对齐）。读数应为\blank\,mm，若该圆环的质量为 465.45\,g，则该圆环的 $I_{\text{理论}}=$\blank\,$\mathrm{kg\,m^2}$（小数点后保留两位）。
@@ -85,44 +57,44 @@
 \draw[-{Stealth},thick] (5.9,1.55) node[above]{对齐位}--(7,.44);
 \node[below] at (23,-1.22){$0.02\,\mathrm{mm}$};
 \end{tikzpicture}\end{center}
-\Warn{本题后段印成“圆环”，前文和所给公式均指圆盘。}
+\NWNote{本题后段印成“圆环”，前文和所给公式均指圆盘。}
 \newpage
-\Q{金属比热容的测量实验}{6 分，仅物理学院学生作答}
+\NWPart{金属比热容的测量实验}{6 分，仅物理学院学生作答}
 下表为某同学用冷却法测量 Cu 和 Fe 的比热容的实验原始数据记录表。
 \begin{center}\begin{tabular}{lrrrrr}\toprule
 时间（s）／次数&1&2&3&4&5\\\midrule
 Cu&16.81&16.36&16.17&16.78&16.34\\
 Fe&18.46&18.42&16.89&18.21&18.36\\\bottomrule
 \end{tabular}\end{center}
-两金属的质量分别为 $M_{\rm Cu}=12.609\,\mathrm g$，$M_{\rm Fe}=10.897\,\mathrm g$。两金属样品的形状、体积、表面光滑程度均相同，已知 Cu 的比热容 $C_{\rm Cu}=393\,\mathrm{J/(kg\cdot{}^\circ C)}$，请根据实验数据求出 Fe 的比热容，并根据误差评定原理计算其不确定度。（时间测量仪的最小分度为 0.01\,s，忽略质量测量误差）\Space{24mm}
-\Q{金属线胀系数的测量实验}{7 分}
+两金属的质量分别为 $M_{\rm Cu}=12.609\,\mathrm g$，$M_{\rm Fe}=10.897\,\mathrm g$。两金属样品的形状、体积、表面光滑程度均相同，已知 Cu 的比热容 $C_{\rm Cu}=393\,\mathrm{J/(kg\cdot{}^\circ C)}$，请根据实验数据求出 Fe 的比热容，并根据误差评定原理计算其不确定度。（时间测量仪的最小分度为 0.01\,s，忽略质量测量误差）\NWSpace{24mm}
+\NWPart{金属线胀系数的测量实验}{7 分}
 \K{计算题}　下表是在测量金属线胀系数实验中所得到的升温过程中铜管形变量的测量结果。
 \begin{center}\small\begin{tabular}{lrrrrrrrr}\toprule
 温度（$^\circ\mathrm C$）&25&30&35&40&45&50&55&60\\
 形变量 $\Delta l$（mm）&0.201&0.241&0.280&0.313&0.368&0.401&0.441&0.482\\\bottomrule
 \end{tabular}\end{center}
-已知在 $25\,^\circ\mathrm C$ 时，铜管的长度是 40.00\,cm。请根据表中数据，利用作图法求出该金属的线胀系数（自己设计坐标）。\Space{23mm}
-\Q{等厚干涉及其应用实验}{8 分}
+已知在 $25\,^\circ\mathrm C$ 时，铜管的长度是 40.00\,cm。请根据表中数据，利用作图法求出该金属的线胀系数（自己设计坐标）。\NWSpace{23mm}
+\NWPart{等厚干涉及其应用实验}{8 分}
 \K{简答题 1}　实验中，产生的干涉暗条纹满足公式 $R=\dfrac{r_k^2}{k\lambda}$，其中 $R$、$r_k$、$k$、$\lambda$ 分别描述实验装置的平凸镜曲率半径、暗条纹的半径、暗条纹的级次以及光波的波长。若测出 $r_k$、数出其干涉条纹级次 $k$，以及给定的 $\lambda$，就可由本公式计算出 $R$ 的值。上述实验测量 $R$ 的方案是否可行，为什么？
 
 \K{简答题 2}　本实验所用的牛顿环装置在实践中有广泛的应用，请你举出两个实践应用的例子，并简要说明原理。
 \newpage
-\Q{单缝夫琅和费衍射实验}{6 分}
+\NWPart{单缝夫琅和费衍射实验}{6 分}
 \K{简答题}　单缝衍射实验中，若缝宽变窄，则条纹宽度会发生什么变化？若某同学在实验中对第三级暗纹位置进行测量后，$-3$ 级对应 21.000\,mm，$+3$ 级对应 1.500\,mm，根据理论推导的狭缝宽度公式 $a=\dfrac{k\lambda l}{x_k}$（其中 $l=57.65\,\mathrm{cm}$，$\lambda=650\,\mathrm{nm}$）计算缝宽，说明为什么采用第三级条纹计算。
-\Space{20mm}
-\Q{电表改装与校准实验}{10 分}
+\NWSpace{20mm}
+\NWPart{电表改装与校准实验}{10 分}
 \begin{enumerate}[start=1]
 \item 某同学在校准电流表的过程中发现，被改装表的示值恒大于标准表的示值，产生这种结果的原因可能是（\quad ）\Choice{并联在被改装表上的电阻偏大}{并联在被改装表上的电阻偏小}{串联在被改装表上的电阻偏大}{串联在被改装表上的电阻偏小}
 \item 某电流表的量程为 10\,mA，准确度级别为 0.5，现用它测量一个 8\,mA 左右的电流，则测量的基本误差为（\quad ）\ChoiceRow{0.01\,mA}{0.03\,mA}{0.05\,mA}{0.08\,mA}
 \end{enumerate}
-\K{设计题}　请将一个额定电流为 1\,mA、内阻为 150 欧姆的毫安表改装成一个量程为 3\,V 的电压表。要求（1）写出改装原理（2）计算出相关的电阻值（3）画出电路图。\Space{28mm}
-\Q{示波器的使用实验}{7 分}
+\K{设计题}　请将一个额定电流为 1\,mA、内阻为 150 欧姆的毫安表改装成一个量程为 3\,V 的电压表。要求（1）写出改装原理（2）计算出相关的电阻值（3）画出电路图。\NWSpace{28mm}
+\NWPart{示波器的使用实验}{7 分}
 \K{单选题}　利用示波器观测信号时，若将“TIME/DIV”旋钮调至“x-y”档，同时只由“CH1”通道输入一正弦信号，则（\quad ）
 \Choice{屏幕上显示正弦信号}{屏幕上显示竖直方向的直线}{屏幕上显示水平方向直线}{屏幕上显示“李萨如图”}
 \K{作图题}　将频率为 100\,Hz 和 50\,Hz 的两个正弦信号同时输入示波器，将“TIME/DIV”旋钮调节到“x-y”档位，试画出在屏幕上可能显示的图形，并写出频率比和切点数比的关系。
-\Space{21mm}
+\NWSpace{21mm}
 \newpage
-\Q{伏安法测量电阻实验}{6 分}
+\NWPart{伏安法测量电阻实验}{6 分}
 \K{单选题}　在伏安法测电阻实验中，系统误差的主要来源为（\quad ）
 \ChoiceRow{电表内阻的影响}{导线的接触电阻}{读数误差}{温度影响}
 \K{填空题}　下图是某同学在用伏安法测量电阻时电压表和电流表的指示情况。已知电压表选的是 0--3\,V 量程，电流表选的是 0--3\,mA 量程，电压表和电流表的内阻分别为 $3000\,\Omega$ 和 $10\,\Omega$。测量选用的是电流表的内接法，则被测电阻值为\blank\,$\Omega$，若两电表的准确度等级均为 0.5，则本次测量的误差为\blank。
@@ -143,9 +115,9 @@ Fe&18.46&18.42&16.89&18.21&18.36\\\bottomrule
 \end{scope}}
 \end{tikzpicture}
 \end{center}
-\Q{光电效应实验}{10 分}
+\NWPart{光电效应实验}{10 分}
 \begin{minipage}[c]{.69\linewidth}
-\K{简答题}　本实验中用来观察光电效应的核心器件是“光电管”。右图为利用光电管观察“光电效应”现象的原理示意图。请结合图中所示介绍利用光电管观察光电效应现象的原理。\Space{10mm}
+\K{简答题}　本实验中用来观察光电效应的核心器件是“光电管”。右图为利用光电管观察“光电效应”现象的原理示意图。请结合图中所示介绍利用光电管观察光电效应现象的原理。\NWSpace{10mm}
 \K{简答题}　本实验还可用来测量物理学中的一个重要常数——普朗克常数。结合右图说明测量普朗克常数的原理。（说明相关概念，给出测量公式）
 \end{minipage}\hfill\begin{minipage}[c]{.28\linewidth}\centering
 \begin{tikzpicture}[thick,font=\footnotesize,>=Stealth,scale=.88,transform shape]
@@ -170,7 +142,7 @@ Fe&18.46&18.42&16.89&18.21&18.36\\\bottomrule
 \foreach \point in {(-1.93,2.34),(1.93,2.34),(-1.93,1.1)}\fill \point circle (1.6pt);
 \end{tikzpicture}
 \end{minipage}
-\Q{惠斯通电桥测量电阻}{10 分}
+\NWPart{惠斯通电桥测量电阻}{10 分}
 \K{单选题}　测量惠斯通电桥的灵敏度的方法是当电桥平衡后，将 $R_0$ 改变一个较小值 $\Delta R_0$ 使检流计指针偏转 $\Delta n$ 格。为了研究电源电动势对电桥灵敏度的影响，可在电源电动势为 3\,V、6\,V、9\,V 的情况下分别测量电桥的灵敏度。若三次测量均使检流计偏转 5 格，三次测量 $R_0$ 的改变量分别为 $\Delta R_{01}$、$\Delta R_{02}$、$\Delta R_{03}$，则正常情况下，下列关系正确的是（\quad ）
 \Choice{$\Delta R_{01}<\Delta R_{02}<\Delta R_{03}$}{$\Delta R_{01}=\Delta R_{02}=\Delta R_{03}$}{$\Delta R_{01}>\Delta R_{02}>\Delta R_{03}$}{$\Delta R_{01}<\Delta R_{02}=\Delta R_{03}$}
 \K{设计题 1}　提供器件有直流电源、滑线变阻器、检流计、被测电阻、四转盘电阻箱，各一个。利用自组惠斯通电桥测量电阻。画出电路图，利用交换法测量被测电阻，并说明原理。

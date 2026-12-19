@@ -1,12 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../../common/exam-layout.tex}
-\examheader{2017--2018 学年第 2 学期本科考试}{基础物理学（上）\quad A 卷参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-notation.tex}
+
+
 \begin{document}
 \input{archive.tex}
 \brief{按原卷四大题的顺序独立推导。未特别说明时取地面为惯性参考系，物理量采用国际单位制。}
-\parttitle{一、选择题}{答案速查}
+\NWPart{一、选择题}{答案速查}
 \begin{figcenter}
  \renewcommand{\arraystretch}{1.24}
  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{c}@{}}
@@ -41,7 +42,7 @@
 \q{6．D\quad 三个守恒条件}{合外力、合外力矩、机械能}
 外力偶的合力为零，但力矩不为零，排除 A。指向固定点的外力对此点的力矩为零，仍会改变动量，排除 B。两质点沿连心线发生非弹性碰撞时总角动量可守恒，机械能仍有损失，排除 C。
 \newpage
-\parttitle{一、选择题（续）}{第 7 至 10 题}
+\NWPart{一、选择题（续）}{第 7 至 10 题}
 \q{7．C\quad 收回双臂}{转动惯量、角动量守恒}
 忽略冰面对竖直转轴的阻力矩。原题写“减少为”，即 $J'=J_0/3$，由 $J_0\omega_0=J'\omega'$ 得 $\boxed{\omega'=3\omega_0}$。此时转动动能为原来的 3 倍，增加的能量来自运动员做功。
 \q{8．C\quad 从表达式读取波的参数}{角频率、波数、振幅}
@@ -61,7 +62,7 @@
 同地同时有 $\Delta x=\Delta t=0$，所有惯性系都测得 $\Delta t'=0$。异地同时则要看空间间隔在运动方向上的投影，故 A、B 均不能一概而论。若 $0<c|\Delta t|<|\Delta x|$，取 $u=c^2\Delta t/\Delta x$ 可使两事件同时，排除 D。
 \q{10．C\quad 理想气体分子的平均动能}{能量均分、分子与摩尔}
 在经典平衡模型中，每个独立二次型动能项平均贡献 $kT/2$。每个分子有 $i$ 个这类自由度时，$\overline{E_k}=ikT/2$，其中三维平动部分恒为 $3kT/2$。乘阿伏伽德罗常数才得到每摩尔的 $iRT/2$。
-\parttitle{二、填空题}{答案速查，按各空顺序排列}
+\NWPart{二、填空题}{答案速查，按各空顺序排列}
 \begin{figcenter}
 \small
 \renewcommand{\arraystretch}{1.4}
@@ -77,7 +78,7 @@
 \end{tabularx}
 \end{figcenter}
 \newpage
-\parttitle{二、填空题详解}{第 1 至 5 题}
+\NWPart{二、填空题详解}{第 1 至 5 题}
 \q{1．变速圆周运动}{链式法则、法向加速度}
 路程满足 $\dot S=V$，给定 $V=1+2S$，其中常数项的单位为 $\mathrm{m/s}$，系数 $2$ 的单位为 $\mathrm{s^{-1}}$。沿切线及指向圆心的两分量为
 \[
@@ -117,7 +118,7 @@ $\vec L$ 的方向按右手定则沿转轴。验算有 $2E_k=\vec L\cdot\vec\ome
 \tip{原卷校注}{填空第 5 题的 $t_1$ 在（1）和（3）中分别取 $4\,\mathrm s$ 和 $1\,\mathrm s$。各小问按本问写明的时间计算，不能用首末动量相同推断整个过程守恒。}
 
 \newpage
-\parttitle{二、填空题详解（续）}{第 6、7 题}
+\NWPart{二、填空题详解（续）}{第 6、7 题}
 \q{6．压强和温度的统计意义}{各向同性、能量均分}
 设单位体积的分子数为 $n=N/V$，单个分子质量为 $m_0$。由分子与器壁碰撞的动量通量及各向同性，$\overline{v_x^2}=\overline{v^2}/3$。于是
 \[
@@ -128,7 +129,7 @@ $\vec L$ 的方向按右手定则沿转轴。验算有 $2E_k=\vec L\cdot\vec\ome
 \tip{原卷校注}{原图第 6 题首句印作“平动能动能”，按下句的“平动动能”理解。严格说，单个分子的速度及平动动能是微观量，$n$ 和 $\overline{\varepsilon_t}$ 是由微观信息得到的集合统计量。速查表按气体动理论的分子描述归类。}
 \q{7．分子速率的分布}{概率密度、归一化}
 令 $\dd N$ 为速率在 $[v,v+\dd v]$ 内的分子数，则 $f(v)\dd v=\dd N/N$ 为这个区间的分子占比。$f(v)$ 表示在 $v$ 附近每单位速率区间所占的比例，反映分子按速率分布的规律，称为速率分布函数。检验 $\int_0^\infty f(v)\dd v=1$，而 $f(v)$ 的单位为 $\mathrm{s/m}$。
-\parttitle{三、简答题}{7 分}
+\NWPart{三、简答题}{7 分}
 \q{1．四点速度及两类波的比较}{波形斜率、相位、能流}
 取向上为 $+y$。图（A）达到位移极值，四点此时的速度均为零。图（B）满足 $y=f(x-ut)$，故 $\partial y/\partial t=-u\,\partial y/\partial x$。右行波上，斜率为正处向下，斜率为负处向上。
 \begin{figcenter}
@@ -167,7 +168,7 @@ $\vec L$ 的方向按右手定则沿转轴。验算有 $2E_k=\vec L\cdot\vec\ome
 \end{tabularx}
 \end{figcenter}
 \newpage
-\parttitle{四、计算题}{第 1、2 题}
+\NWPart{四、计算题}{第 1、2 题}
 \q{1．质点的平面运动（12 分）}{消参、平均速度、时间导数}
 以 $x,y$ 正方向的单位矢量分别为 $\vec i,\vec j$。下列公式以秒为时间单位、米为长度单位。
 \stp{（1）轨迹}
@@ -228,7 +229,7 @@ $\vec L$ 的方向按右手定则沿转轴。验算有 $2E_k=\vec L\cdot\vec\ome
 \]
 验算用 $\omega\dd\omega=\alpha\dd\theta$ 从 $0$ 积至 $\pi/2$，得 $\omega^2/2=3g/(2l)$，与能量法相同。
 \newpage
-\parttitle{四、计算题（续）}{第 3、4 题}
+\NWPart{四、计算题（续）}{第 3、4 题}
 \q{3．更换坐标系描述右行波（10 分）}{传播时延、坐标变换}
 波速 $u=20\,\mathrm{cm/s}=0.20\,\mathrm{m/s}$。已知 $\omega=4\pi\,\mathrm{rad/s}$，故 $T=0.50\,\mathrm s$，$\lambda=uT=0.10\,\mathrm m$，波数 $k=\omega/u=20\pi\,\mathrm{rad/m}$。以下 $x,y$ 用米，$t$ 用秒。
 \begin{figcenter}

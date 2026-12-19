@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字逻辑电路}
-\fancyhead[R]{\footnotesize 2017–2018学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
 \newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
 \newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
@@ -136,13 +109,13 @@
  \fi
 \end{scope}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Warn{闭卷，B 卷。题号与图号依照原件，图号从 2 跳到 4。}
-\Q{一、完成以下小题}{原印 $5\times4=20$ 分}
+\NWNote{题号与图号依照原件，图号从 2 跳到 4。}
+\NWPart{一、完成以下小题}{原印 $5\times4=20$ 分}
 1．图 1-1 电路是由两个三态门构成的逻辑电路，写出 $F$ 的逻辑表达式。
 \begin{center}
 \begin{tikzpicture}[wire,font=\small,y=.81cm]
@@ -163,16 +136,16 @@
 \FF{1-1}
 \end{center}
 2．化简 $F(A,B,C,D)=\sum(m_0,m_1,m_2,m_3,m_8,m_9,m_{10},m_{12},m_{14})$。
-\Space{14mm}
+\NWSpace{14mm}
 
 3．某 D/A 转换器的最大输出电压 $V_o=10$ 伏，若要求输出端能分辨 0.1 伏电压（即 $V_{\rm LSB}=0.1$ 伏），问输入二进制数码位数 $n$ 多大？
-\Space{9mm}
+\NWSpace{9mm}
 
 4．555 定时器电路如图 1-2 所示，已知输入波形 $U_I$，画出输出波形 $U_O$。
 \schmitt{1-2}
 
 \newpage
-\Q{二、数据选择器}{20 分}
+\NWPart{二、数据选择器}{20 分}
 四选一数据选择器组成的电路和输入波形如图 2 所示。写出逻辑函数 $F$ 的表达式并根据给出的输入波形画出函数 $F$ 的输出波形。
 \begin{center}
 \begin{tikzpicture}[wire,x=.97cm,font=\small]
@@ -184,8 +157,8 @@
 \end{tikzpicture}
 \FF{2}
 \end{center}
-\Space{22mm}
-\Q{三、十二进制计数器}{20 分}
+\NWSpace{22mm}
+\NWPart{三、十二进制计数器}{20 分}
 利用 4 位二进制计数器 74LS161 和门电路实现十二进制计数器。要求
 \begin{enumerate}[label=（\arabic*）,nosep]
  \item 用置数法，初态为 $Q_3Q_2Q_1Q_0=0011$。
@@ -193,9 +166,9 @@
  \item 画出逻辑电路图。
 \end{enumerate}
 \tabOneSixOne{1}
-\Space{38mm}
+\NWSpace{38mm}
 \newpage
-\Q{四、时序逻辑电路设计}{20 分}
+\NWPart{四、时序逻辑电路设计}{20 分}
 时序逻辑电路状态转换图如图 4 所示。试用 JK 触发器实现该电路。（可附加门电路）
 \begin{center}
 \begin{tikzpicture}[wire,st/.style={draw,circle,minimum size=9mm}]
@@ -210,8 +183,8 @@
 \end{tikzpicture}
 \FF{4}
 \end{center}
-\Space{37mm}
-\Q{五、移位寄存器型计数器}{20 分}
+\NWSpace{37mm}
+\NWPart{五、移位寄存器型计数器}{20 分}
 图 5 是一个移位寄存型计数器，画出它的状态转换图，说明这是几进制计数器，能否自启动。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.03cm]
@@ -237,5 +210,5 @@
 \end{tikzpicture}
 \FF{5}
 \end{center}
-\Space{34mm}
+\NWSpace{34mm}
 \end{document}

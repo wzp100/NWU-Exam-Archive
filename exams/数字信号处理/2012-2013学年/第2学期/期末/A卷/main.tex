@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数字信号处理}
-\fancyhead[R]{\footnotesize 2012–2013学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,18 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-{\small 西北大学本科考试\qquad 闭卷\hfill 总分\gap}
+\hfill 总分\gap\par
 \par\textbf{答题说明}\quad 所有试题答案需在答题纸上作答，否则无效。试卷及答题纸上均需正确填写姓名、学号和班级专业等个人信息。
-\sname
-\Q{一、单项选择题}{每题 5 分，共 4 题，共 20 分}
+\NWStudents
+\NWPart{一、单项选择题}{每题 5 分，共 4 题，共 20 分}
 \begin{enumerate}[itemsep=8pt]
 \item 序列 $x(n)=\cos(1.2n)$ 的周期为\pick
 \four{10}{12}{24}{非周期}
@@ -59,23 +33,23 @@
 \item 某 FIR 滤波器的系统函数为 $H(z)=1+0.9z^{-1}-0.9z^{-2}-z^{-3}$，则该系统属于\pick
 \two{$N$ 为奇数的第二类线性相位滤波器}{$N$ 为偶数的第二类线性相位滤波器}{$N$ 为奇数的第一类线性相位滤波器}{$N$ 为偶数的第一类线性相位滤波器}
 \end{enumerate}
-\Q{二、填空题}{每题 5 分，共 4 题，共 20 分}
+\NWPart{二、填空题}{每题 5 分，共 4 题，共 20 分}
 \begin{enumerate}[itemsep=9pt]
 \item 设 $x(n)=R_4(n)$，则 $X(\eu^{\iu\omega})=$\gap[5cm]。
 \item 序列 $x(n)=2^nu(n)$，则其 $z$ 变换 $X(z)=$\gap[4cm]，收敛域为\gap。
 \item 序列 $x(n)=R_{16}(n)$，只有当频域采样点数 $N$\gap 时，可以由 $X(k)$ 恢复原序列 $x(n)$，否则产生混叠现象。
 \item 利用基 2 FFT 算法对序列 $x(n)$ 进行 1024 点 FFT 运算的过程中，可以分解为\gap 级蝶形，每级蝶形有\gap 个蝶形运算。
 \end{enumerate}
-\Q{三、计算与画图题}{共 5 题，共 60 分}
+\NWPart{三、计算与画图题}{共 5 题，共 60 分}
 \textbf{1．}（12 分）以下序列是系统的单位脉冲响应 $h(n)$，试判断其系统是否因果和稳定，并说明原因。
 \[
  (1)\quad 3^nu(n);\qquad
  (2)\quad \tfrac14\delta(n+1)+\tfrac12\delta(n)+\tfrac14\delta(n-1).
 \]
 \newpage
-\Q{三、计算与画图题（续）}{每题 12 分}
+\NWPart{三、计算与画图题（续）}{每题 12 分}
 \textbf{2．}（12 分）序列 $x(n)=\delta(n)+2\delta(n-1)+3\delta(n-2)+4\delta(n-3)$，$h(n)=\delta(n)+\delta(n-2)$，求 $x(n)$ 与 $h(n)$ 的线性卷积，并说明 $x(n)$ 与 $h(n)$ 圆周卷积和线性卷积相等的条件。
-\Space{12mm}
+\NWSpace{12mm}
 \textbf{3．}（12 分）设某 LTI 因果稳定系统的差分方程为
 \[
  6y(n)=6x(n)+6y(n-1)+y(n-2).
@@ -84,14 +58,14 @@
 \item 求系统函数 $H(z)$ 和收敛域 ROC，并画出系统的零极点分布图。
 \item 求系统的单位脉冲响应 $h(n)$。
 \end{enumerate}
-\Warn{两个反馈项前均为正号，保留原题“因果稳定”字样。}
-\Space{10mm}
+\NWNote{两个反馈项前均为正号，保留原题“因果稳定”字样。}
+\NWSpace{10mm}
 \textbf{4．}（12 分）已知模拟滤波器传输函数为 $H_a(s)=\dfrac5{s^2+3s+2}$，设 $T=0.5\,\mathrm{s}$。
 \begin{enumerate}
 \item 用脉冲响应不变法将 $H_a(s)$ 转换为数字滤波器系统函数 $H(z)$。
 \item 用直接 II 型结构实现 $H(z)$。
 \end{enumerate}
-\Space{10mm}
+\NWSpace{10mm}
 \textbf{5．}（12 分）利用频率采样法设计线性相位 FIR 带通数字滤波器，设 $N=33$，理想带通滤波器幅度特性 $H_d(\omega)$ 如图所示。
 \begin{center}
 \begin{tikzpicture}[x=5cm,y=2cm,font=\small]

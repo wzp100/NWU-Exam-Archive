@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微机原理与接口技术}
-\fancyhead[R]{\footnotesize 2010–2011学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{listings}
 \lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
@@ -96,13 +69,13 @@
  \node at(6.5,-1.17){$\mathrm{PC}_7\sim\mathrm{PC}_0$ 的编码};
 \end{tikzpicture}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small
-\Q{一、二、客观题速查}{选择题第 5、7 题各两空}
+\NWPart{一、二、客观题速查}{选择题第 5、7 题各两空}
 \begin{center}
 \renewcommand{\arraystretch}{1.03}
 \begin{tabularx}{.95\linewidth}{cX}\toprule
@@ -122,7 +95,7 @@
 \end{center}
 \begingroup\small
 \setlength{\parskip}{0pt}
-\Q{一、填空说明}{}
+\NWPart{一、填空说明}{}
 \begin{enumerate}[itemsep=1pt,noitemsep,topsep=2pt]
 \item \K{总线分工}　地址指明对象，数据传送内容，控制信号规定读写等操作及时序。
 \item \K{指令字段}　操作码指出做什么，操作数部分标识参与操作的对象。隐含操作数可不单列。
@@ -132,7 +105,7 @@
 \item \K{寻址与编址}　如 \mx{IN AL,70H} 直接写出端口号，\mx{IN AL,DX} 由寄存器间接指定。若按端口所在地址空间分，则答独立编址和统一编址，亦称 I/O 映射和存储器映射。
 \item \K{执行环境}　实模式兼容早期软件，保护方式提供权限检查，虚拟 8086 提供保护环境下的 8086 执行条件。
 \end{enumerate}
-\Q{二、选择说明}{}
+\NWPart{二、选择说明}{}
 \begin{enumerate}[itemsep=1pt,noitemsep,topsep=2pt]
 \item \K{I/O}　按程序控制的输入输出，CPU 经接口同外设交换数据，外设也可经 DMA 访问内存。
 \item \K{DMA 数据路径}　控制器代管总线，典型传送的一端是存储器，另一端是外设。
@@ -146,13 +119,13 @@
 \endgroup
 
 \newpage
-\Q{三、1．中断源}{外部事件、软件请求和异常}
+\NWPart{三、1．中断源}{外部事件、软件请求和异常}
 按来源可先分外部中断和内部中断。外部中断来自处理器以外，通常与指令执行异步。INTR 可由 IF 屏蔽，NMI 不受 IF 屏蔽。内部情况还可分两类。
 \begin{itemize}[itemsep=1pt,noitemsep,topsep=2pt]
 \item 软件显式执行 \mx{INT n} 等指令请求服务，类型号由指令给出。
 \item 处理器检测到指令执行有关的异常，如除法错、无效指令、缺页等。可再按返回位置及能否重启分为故障、陷阱、中止。
 \end{itemize}
-\Q{三、2．描述符表}{保护方式寻址和权限检查}
+\NWPart{三、2．描述符表}{保护方式寻址和权限检查}
 描述符记录段或门的属性，处理器据此查找基址、界限、入口并执行类型和特权检查。
 \begin{center}
 \begin{tabularx}{.97\linewidth}{lX}\toprule
@@ -164,7 +137,7 @@ IDT、IDTR&中断描述符表，按中断或异常向量选择相应门。\\\bot
 \end{center}
 段选择子由 TI 决定选 GDT 还是 LDT。若仅问段描述符表就列这两类；按本题的广义描述符表还包括 IDT。
 
-\Q{三、3．8253 方波初值}{方式 3，整数分频}
+\NWPart{三、3．8253 方波初值}{方式 3，整数分频}
 \[
  N_*=\frac{1.91\times10^6}{25\times10^3}=76.4.
 \]
@@ -172,16 +145,16 @@ IDT、IDTR&中断描述符表，按中断或异常向量选择相应门。\\\bot
 $f=1.91\,\mathrm{MHz}/76\approx25.1316\,\mathrm{kHz}$，比目标高约 $0.526\%$。
 取 77 时约为 24.8052 kHz，偏低约 $0.779\%$。前者更近，且为偶数，高、低电平各 38 拍，故要求最近的对称方波时取 76。
 
-\Q{三、4．单字节和数据块 DMA}{总线使用权}
+\NWPart{三、4．单字节和数据块 DMA}{总线使用权}
 8237A 单次传送方式每取得一次总线，完成一次传送、更新地址和计数就释放总线。即使请求保持，也要再次申请，CPU 能在两次传送间利用总线。块传送一旦响应请求，可持续占用总线直到终计数或外部结束，块内无须为每个字节重做仲裁。例如搬运 256 字节，按每次一字节计，前者需 256 次授权，理想的后者只需 1 次。
 
-\Q{三、5．8259A 命令字}{固定初始化序列与运行中的控制}
+\NWPart{三、5．8259A 命令字}{固定初始化序列与运行中的控制}
 初始化命令字依次装入相应的初始化控制寄存器，确定以后工作的基本条件。ICW1 给出触发方式、单片或级联及是否需 ICW4；ICW2 给出向量基值；级联时 ICW3 指定主从连接；需要时 ICW4 设 CPU 类型、自动结束中断等。
 
 操作命令字在初始化后按需写入。OCW1 写中断屏蔽寄存器 IMR，OCW2 控制中断结束和优先级轮转，可清除 ISR 的相应在服务位。OCW3 控制轮询、特殊屏蔽和读寄存器选择，供后续读取请求寄存器 IRR 或在服务寄存器 ISR。不能把 OCW2、OCW3 当作任意覆写 ISR、IRR 的数据。参见 \href{https://pdos.csail.mit.edu/6.828/2018/readings/hardware/8259A.pdf}{Intel 8259A 数据手册}的初始化及操作命令字部分。
 
 \newpage
-\Q{四、计算结果速查}{以下均为十六进制或另标单位}
+\NWPart{四、计算结果速查}{以下均为十六进制或另标单位}
 \begin{center}
 \begin{tabularx}{.96\linewidth}{cX}\toprule
 题号&结果\\\midrule
@@ -194,13 +167,13 @@ $f=1.91\,\mathrm{MHz}/76\approx25.1316\,\mathrm{kHz}$，比目标高约 $0.526\%
 \end{tabularx}
 \end{center}
 
-\Q{四、1．循环左移}{字宽 16 位}
+\NWPart{四、1．循环左移}{字宽 16 位}
 先转 1 位，$4\mathrm{DABH}\to9\mathrm{B56H}$；再转 $\mathrm{CL}=3$ 位，合计一组 4 位。原最高十六进制数字 4 回绕到最低端，得到 \Ans{DAB4H}。反向右转 4 位恢复原值。
 
-\Q{四、2．段地址}{反推段首}
+\NWPart{四、2．段地址}{反推段首}
 实地址方式下，段首为 $\mathrm{DS}\times10\mathrm H$，故 $\mathrm{DS}=\mathrm{A1000H}/10\mathrm H=\mathrm{A100H}$。加最大偏移 FFFFH 恰得 B0FFFH。若在保护方式下，只给物理地址范围不能唯一反推选择子。
 
-\Q{四、3．求有效地址}{LEA 不取存储单元内容}
+\NWPart{四、3．求有效地址}{LEA 不取存储单元内容}
 \[
  (0328\mathrm H+023\mathrm{CH})+0\mathrm{F45H}
  =0564\mathrm H+0\mathrm{F45H}
@@ -208,13 +181,13 @@ $f=1.91\,\mathrm{MHz}/76\approx25.1316\,\mathrm{kHz}$，比目标高约 $0.526\%
 \]
 减去位移和原 BX 可还原 SI=023CH。这里只求偏移，不能再加段基址。
 
-\Q{四、4．位运算}{循环移位、按位清零}
+\NWPart{四、4．位运算}{循环移位、按位清零}
 （1）按 8086 指令格式用 \mx{MOV CL,4}，再 \mx{ROL BH,CL}。例如 A5H 变为 5AH，再做一次回到 A5H。80486 还可直接用 \mx{ROL BH,4}。
 
 （2）屏蔽按清零理解。第 3、8、11 位的掩码为
 $2^3+2^8+2^{11}=0908\mathrm H$。按 16 位取反得到 F6F7H，故用 \mx{AND DX,0F6F7H}。以全 1 试之，结果 $1111\,0110\,1111\,0111_2$ 只有上述三处为 0。
 
-\Q{四、5．压栈和弹栈}{先减后存、先取后加}
+\NWPart{四、5．压栈和弹栈}{先减后存、先取后加}
 \begin{center}
 \begin{tabular}{lcccc}\toprule
 步骤&第一次压 AX&第二次压 AX&压 BX&弹至 DX\\\midrule
@@ -224,13 +197,13 @@ SP&1FFEH&1FFCH&1FFAH&1FFCH\\
 \end{center}
 AX 从未改写，DX 等于原 BX，净压入 2 个字，所以 SP 共减 4。即使 BX 初值印迹另有读法，也只有 DX 跟随该值改变。
 
-\Q{四、6．数据定义}{字节字符串和整数字面量}
+\NWPart{四、6．数据定义}{字节字符串和整数字面量}
 第一项按字符依次放 31H、32H、33H、34H，共 4 字节，无隐含终止符。第二项 \mx{DB} 只定义单字节整数，1234H 超出范围，不能无损汇编。宽松实现若截断，仅保留 34H 一个字节。若原意为 \mx{DW 1234H}，则存 34H、12H 两个字节。
 
 
 \newpage
 \begingroup\small\lstset{basicstyle=\footnotesize\ttfamily}
-\Q{五、1．比较两串}{双指针、同时结束}
+\NWPart{五、1．比较两串}{双指针、同时结束}
 以下两题均设数据段和栈已初始化，使用 DOS 的 \mx{INT 21H} 服务。这里约定输入字符串末尾有 0 字节。另置 \mx{MSG1 DB 'MATCH','\$'} 和 \mx{MSG2 DB 'NO MATCH','\$'}。
 \begin{lstlisting}
         MOV SI,OFFSET STRING1
@@ -251,7 +224,7 @@ PRINT:  MOV AH,09H
 \end{lstlisting}
 每次比较前，两指针前的字符一一相等。只有两串当前位置相等且均为 0 才报告相同，故两空串相同，\mx{AB} 和 \mx{ABC} 不同。若按长度保存，应先比较总长度，再逐字节比较等长区间。
 
-\Q{五、2．读数与加密}{限长后查表}
+\NWPart{五、2．读数与加密}{限长后查表}
 数据段定义 \mx{TABLE DB 7,5,9,1,3,6,8,0,2,4}、\mx{BUFFER DB 10 DUP(?)} 和 \mx{LEN1 DB ?}。按最多 10 个有效数字处理，遇回车结束，忽略非数字及超出容量的输入。先把有效数字值暂存在 BUFFER，收到回车后原地转换。
 \noindent\begin{minipage}[t]{.47\linewidth}\K{输入与筛选}
 \begin{lstlisting}
@@ -291,7 +264,7 @@ READY:  NOP
 \mx{XLAT} 取 DS:[BX+AL]，下标恒在 0 至 9 之间。输入 \mx{0123456789} 得 7、5、9、1、3、6、8、0、2、4。立即回车时长度为 0，跳过循环。若需字符码，可在查表后加 30H。
 
 \newpage
-\Q{六、1．8253 端口和定时}{低电平亮、门控触发、两级分频}
+\NWPart{六、1．8253 端口和定时}{低电平亮、门控触发、两级分频}
 \K{（1）地址译码}　有效条件为 $A_7=1,A_6=A_5=0$，且译码器的 $CBA=A_4A_3A_2=111$，于是 $\overline{Y}_7=0$。与 I/O 周期的低电平控制信号一起使 $\overline{CS}=0$。低两位直达片内地址线，因此
 \[
  (A_7\cdots A_0)_2=1001\,11xx,\qquad
@@ -336,11 +309,11 @@ READY:  NOP
 \Hint{方式 3 初始输出高，故 $L_1$ 先灭后亮。图中 GATE$_1$、GATE$_2$ 接常高，$K_1$ 只控制 $L_0$。仅凭给出的连线不能保证 $L_1$ 由 $K_1$ 同步触发并先亮。参见 \href{https://bitsavers.trailing-edge.com/components/intel/8051/MCS-51_Users_Manual_Jan81.pdf}{Intel 手册中 8253/8253-5 的图 5 时序}。}
 
 \newpage
-\Q{六、2．8255A 输入后打印}{方式 1，轮询握手完成位}
+\NWPart{六、2．8255A 输入后打印}{方式 1，轮询握手完成位}
 A 口为方式 1 输入，B 口为方式 1 输出，未作握手的 C 口位按输入处理。方式字取
 $1\ 01\ 1\ 1\ 1\ 0\ 1=1011\,1101_2=\mathrm{BDH}$。
 
-\Warn{图五把位选择画在 $D_2\sim D_0$。正确的按位置位/复位字应为 $D_7=0$，$D_6\sim D_4$ 无关，$D_3\sim D_1$ 选择 PC 位，$D_0$ 决定置 1 或清 0。}
+\NWNote{图五把位选择画在 $D_2\sim D_0$。正确的按位置位/复位字应为 $D_7=0$，$D_6\sim D_4$ 无关，$D_3\sim D_1$ 选择 PC 位，$D_0$ 决定置 1 或清 0。}
 用 09H 置 PC4 对应的输入中断允许锁存器，05H 置 PC2 对应的输出中断允许锁存器。两路 INTR 可作为 C 口状态读回，不要求 CPU 接收中断。此处按图中未连 CPU 中断输入处理。
 
 \begin{lstlisting}

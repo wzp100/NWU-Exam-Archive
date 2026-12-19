@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理与应用}
-\fancyhead[R]{\footnotesize 2017–2018学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,16 +42,16 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small\linespread{.96}\selectfont
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
-\Q{一、填空速查}{40 分，按空位顺序列出}
+\NWPart{一、填空速查}{40 分，按空位顺序列出}
 \begin{center}
 \renewcommand{\arraystretch}{1.22}
 \begin{tabularx}{\linewidth}{cX}\toprule
@@ -120,7 +93,7 @@
 \end{center}
 
 \newpage
-\Q{二、1．热电偶与两点温差}{12 分}
+\NWPart{二、1．热电偶与两点温差}{12 分}
 A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测量端与参考端温度分别为 $T,T_0$。用塞贝克系数表示总电势，
 \[
  E_{AB}(T,T_0)=\int_{T_0}^{T}\bigl(S_A-S_B\bigr)\,\mathrm d\theta
@@ -157,7 +130,7 @@ A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测�
 \end{tikzpicture}
 \end{center}
 
-\Q{二、2．旁热气敏电阻与报警}{13 分}
+\NWPart{二、2．旁热气敏电阻与报警}{13 分}
 加热器与测量电极电绝缘，保持敏感膜的工作温度。以吸附氧为 $\mathrm O^-_{\rm ads}$ 为例，$\mathrm O_2+2e^-\to2\mathrm O^-_{\rm ads}$，表面电子耗尽层加宽。氢气反应 $\mathrm H_2+\mathrm O^-_{\rm ads}\to\mathrm H_2O+e^-$ 则返还电子，使 N 型膜的电导回升。
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize]
@@ -190,7 +163,7 @@ A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测�
 极限检查 $R_g\to0$ 时 $V_s\to V$，$R_g\to\infty$ 时 $V_s\to0$。这是教学用比较电路，未给气体选择性、校准曲线等参数，不能据此设定实际报警浓度。
 
 \newpage
-\Q{二、3．硅杯式压力传感器}{15 分}
+\NWPart{二、3．硅杯式压力传感器}{15 分}
 在硅片背面刻蚀出杯形空腔，薄膜上按晶向和应力分布布置四个扩散电阻。受压差 $p-p_r$ 后膜片弯曲，纵向与横向压阻效应使两对电阻变化方向相反。背腔抽真空时测绝对压力，通参考压力时测压差。
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize,scale=.70,transform shape]
@@ -233,7 +206,7 @@ A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测�
 \]
 正压差时右管电流增加，右集电极电压下降，核对负号。等压时输出零。全桥抵消各臂共同温漂，$D_1$ 调整桥压，$D_2$ 和 $R_5$ 调整尾电流。还要在工作温区标定，令 $g_mR_c E_bk_p$ 的温度系数尽量接近零。
 
-\Q{三、遥控电扇与太阳能遥控器}{20 分}
+\NWPart{三、遥控电扇与太阳能遥控器}{20 分}
 \K{（1）温控和遥控接收}　按\href{https://www.analog.com/media/en/technical-documentation/data-sheets/AD590.pdf}{AD590} 每开尔文 1 微安，取样电阻 $10\,\mathrm{k}\Omega$，则 $U_T=0.010(t+273.15)$ V。令 $U_r=3.0115$ V，则 $t>28\,^\circ\mathrm C$ 时比较器输出 $H=1$。27 ℃ 与 29 ℃ 分别得到 3.0015、3.0215 V，分居阈值两侧。
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize,scale=.86,transform shape]

@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}电子信息科学与技术专业实验}
-\fancyhead[R]{\footnotesize 2019–2020学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{listings}
 \lstset{language=Verilog,basicstyle=\small\ttfamily,keywordstyle=\color{ink}\bfseries,commentstyle=\color{tealnote},numberstyle=\scriptsize\color{gray},tabsize=2,showstringspaces=false,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
 
@@ -36,13 +9,13 @@
 \newcommand{\pinsource}{见 \href{https://www.terasic.com.tw/wiki/images/f/f2/DE2_115_manual.pdf}{Terasic DE2-115 手册}表 4-1、4-3。LED 为高电平点亮，红灯所在 I/O 标准为 2.5 V。滑动开关的 I/O 标准按 JP7 实际设置。约束前应核对随板工程的引脚表。}
 \newcommand{\pinsteps}{在 Quartus II 建立对应开发板器件的工程，编译分析顶层端口。在 Pin Planner 中按上表设置 Location 和 I/O Standard。完成全编译，检查无引脚冲突，用 USB-Blaster 经 JTAG 下载生成的 \texttt{.sof}。逐一拨动开关，稳定后检查输出。}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \begingroup\small
-\Q{一、填空速查}{20 空，每空 1 分}
+\NWPart{一、填空速查}{20 空，每空 1 分}
 \begin{center}
 \renewcommand{\arraystretch}{1.17}
 \begin{tabularx}{.99\linewidth}{cXcX}\toprule
@@ -59,7 +32,7 @@
 10&小&20&模拟输出\\\bottomrule
 \end{tabularx}
 \end{center}
-\Q{一、逐题说明}{}
+\NWPart{一、逐题说明}{}
 \begin{enumerate}[itemsep=3pt]
 \item \K{约束入口}　图形界面外也可在 QSF 写入 \texttt{set\_location\_assignment PIN\_AB28 -to Cin}。同一顶层端口只需要一组相容约束。参见 \href{https://cdrdv2-public.intel.com/653805/quartusii_handbook_9_1.pdf}{Quartus II 手册}的引脚设置章节。
 \item \K{相关性}　相邻像素相似产生空间冗余，相邻帧相似产生时间冗余，重复纹理产生结构冗余。按教材分类，结构冗余也可细分；参看\href{https://www.tup.tsinghua.edu.cn/upload/books/yz/075552-01.pdf}{《数据统计与数据预处理》第二章}。
@@ -77,10 +50,10 @@
 
 \newpage
 \begingroup\small
-\Q{二、1．基于 FPGA 的设计流程}{6 分}
+\NWPart{二、1．基于 FPGA 的设计流程}{6 分}
 确定功能、接口和时钟指标，选择器件；划分模块，用 HDL 或原理图输入；编写测试激励作功能仿真；综合并分配器件引脚、I/O 标准和时序约束；布局布线，作静态时序分析，必要时作时序仿真；生成配置文件、下载、实测。不满足要求时，按功能错误、约束错误或时序违例返回对应步骤。
 
-\Q{二、2．一位全加器上板}{6 分}
+\NWPart{二、2．一位全加器上板}{6 分}
 \begin{center}
 \begin{tabular}{cll}\toprule
 顶层端口&板上资源&封装位置（加前缀 \texttt{PIN\_}）\\\midrule
@@ -99,7 +72,7 @@ Co Sum&00&01&01&10&01&10&10&11\\\bottomrule
 \end{center}
 按数值复核 $2\mathrm{Co}+\mathrm{Sum}=\mathrm{Ain}+\mathrm{Bin}+\mathrm{Cin}$。例如 011 的数值和为 2，只有进位灯亮。
 
-\Q{二、3．啸叫抑制}{6 分}
+\NWPart{二、3．啸叫抑制}{6 分}
 扬声器到话筒再到放大器构成正反馈环路。某频率上环路相位接近 $2k\pi$ 且幅值增益达到或超过 1 时，微小扰动可能维持或增长。
 \begin{itemize}[itemsep=2pt]
 \item 降低增益、调整话筒与扬声器的间距或指向，直接降低声反馈增益。
@@ -108,10 +81,10 @@ Co Sum&00&01&01&10&01&10&10&11\\\bottomrule
 \item 也可小幅移频，使每次循环不在同一频率相干叠加，但可能影响音色。
 \end{itemize}
 
-\Q{二、4．啸叫检测}{6 分}
+\NWPart{二、4．啸叫检测}{6 分}
 典型啸叫在短时谱上呈突出的窄带峰，峰频跨帧较稳定，起振阶段幅度持续上升。分帧加窗作 FFT，找高于噪声底的局部极大。设峰值功率为 $P_k$，去掉主瓣后邻域平均功率为 $\bar P$，计算 $10\log_{10}(P_k/\bar P)$。同时检查峰值占帧总能量的比例及连续若干帧的频率偏差。满足幅度、持续性和频率稳定条件才报警，用较低退出阈值防止反复开关。还应检查谐波结构，避免把单帧乐音峰误判为啸叫。
 
-\Q{二、5．车牌识别模块}{6 分}
+\NWPart{二、5．车牌识别模块}{6 分}
 \begin{enumerate}[itemsep=2pt]
 \item \K{采集和预处理}　获得车辆图像，校正照明，按需灰度化、降噪和增强对比度。
 \item \K{定位}　利用牌照颜色、密集竖直边缘和连通区域的长宽比筛选候选框，裁出车牌。
@@ -122,7 +95,7 @@ Co Sum&00&01&01&10&01&10&10&11\\\bottomrule
 \endgroup
 
 \newpage
-\Q{三、1．4-16 译码器}{10 分}
+\NWPart{三、1．4-16 译码器}{10 分}
 约定无使能端、高电平有效，输入为 4 位无符号整数 $i$，输出从 0 开始编号，只有第 $i$ 位为 1。
 \begin{lstlisting}
 module decoder4x16 (
@@ -143,7 +116,7 @@ endmodule
 \end{center}
 校验非零且 $\mathrm{dout}\mathbin{\&}(\mathrm{dout}-1)=0$，并检查唯一高位等于输入编号。
 
-\Q{三、2．音乐分类的 BP 网络}{12 分，先划分再归一化}
+\NWPart{三、2．音乐分类的 BP 网络}{12 分，先划分再归一化}
 按题意给出一组可行的参数。输入 24 个特征，隐层 16 个双曲正切单元，输出 4 个 softmax 概率。先按类别各取 400 个训练、100 个测试。标签只生成目标值，严禁把第 1 列当作预测特征。
 \begin{center}
 \begin{tikzpicture}[>=Stealth,thick,font=\small]
@@ -169,7 +142,7 @@ endmodule
 偏置梯度分别是对应 $D$ 的各列之和。计算 $D_1$ 时必须用更新前的 $W_2$。
 
 \newpage
-\Q{三、2．续}{MATLAB 脚本，使用支持隐式扩展的矩阵运算}
+\NWPart{三、2．续}{MATLAB 脚本，使用支持隐式扩展的矩阵运算}
 \begingroup\small
 约定每个 MAT 文件中含唯一的数值矩阵，形状为 $500\times25$ 或其转置。程序用行末断言核标签、样本数和测试集覆盖情况，矩阵方向不符合时先转置。
 \begin{lstlisting}[language=Matlab,basicstyle=\footnotesize\ttfamily]
@@ -218,7 +191,7 @@ fprintf('Accuracy = %.2f%%\n',100*mean(pred==actual));
 
 \newpage
 \begingroup\small
-\Q{四、1．可变模计数器}{12 分}
+\NWPart{四、1．可变模计数器}{12 分}
 \K{状态与控制}　用 6 个触发器覆盖 $0\sim63$，约定 \texttt{sel64}=0 时模 16，为 1 时模 64，\texttt{rst} 为同步高有效清零。模值选择用一个条件运算符完成，终值取模数减 1。
 \begin{lstlisting}
 module mod_counter (
@@ -242,7 +215,7 @@ endmodule
 
 \K{切换边界}　使用“大于等于”可处理从模 64 缩到模 16 时计数已越界的情况。如当前为 37，切小后下一拍归零；当前为 14 则下一拍到 15，再归零。反向切换时，若当前为 15 且已选模 64，下拍到 16。约定选择信号在采样沿前已稳定，板上异步开关应先同步。
 
-\Q{四、2．电影的存储空间}{16 分，先按原印每分钟 25 帧}
+\NWPart{四、2．电影的存储空间}{16 分，先按原印每分钟 25 帧}
 设 RGB 每通道 8 位，每像素 3 B，不含音频、封装及文件系统开销。每行 $1920\times3=5760$ B，恰为 4 的倍数，所以 BMP 行末不需填充。每帧像素占
 \[
  F=1920\times1080\times3=6\,220\,800\ {\rm B}.

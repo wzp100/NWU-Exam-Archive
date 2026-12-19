@@ -1,13 +1,13 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\input{../../../../../../../common/exam-layout.tex}
-\examheader{2022--2023 学年第 2 学期本科考试}{数字逻辑电路（第一层次）\quad A 卷参考答案}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-notation.tex}
+
 
 \begin{document}
 \input{archive.tex}
 \brief{以下为独立推导。用 $+$ 表示或、相邻变量表示与、横线表示取反，$\oplus$ 表示异或。}
-\parttitle{一、基本题}{每小题 5 分}
+\NWPart{一、基本题}{每小题 5 分}
 \q{1．化简含整体反号的函数}{德摩根律、吸收律}
 按第 1 面第 1 小题的横线范围，第二项对 $ABC$ 整体取反，末项对 $B+D$ 整体取反。先展开
 \[
@@ -84,7 +84,7 @@ $AB\backslash CD$&00&01&11&10\\\hline
 \end{figcenter}
 
 \newpage
-\parttitle{一、基本题（续）}{定时与转换}
+\NWPart{一、基本题（续）}{定时与转换}
 \q{4．555 构成反相施密特触发器}{双阈值、滞回、锁存}
 \begin{figcenter}
 \begin{minipage}{.49\linewidth}\centering

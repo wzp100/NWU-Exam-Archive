@@ -1,44 +1,16 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}数学软件与实验 I（2024 级）}
-\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题}{速查与说明}
+\NWPart{一、填空题}{速查与说明}
 \begin{tabularx}{\linewidth}{@{}r l X@{}}
 \toprule 题号&填空&依据\\\midrule
 1&\texttt{ones}，\texttt{eye}&前者每个元素都为 1，后者主对角线为 1，其他为 0。\\
@@ -52,7 +24,7 @@
 9&\texttt{[3 4]}，\texttt{4}&分别是各维长度、最大维长度。\\
 10&\texttt{.\textquotesingle}，\texttt{\textquotesingle}&普通转置 $A^{\mathsf T}$ 只交换下标，共轭转置 $A^*$ 还要取共轭。\\\bottomrule
 \end{tabularx}
-\Q{二、编写命令}{第 2 题按小题要求给出结果，其他数值供自检}
+\NWPart{二、编写命令}{第 2 题按小题要求给出结果，其他数值供自检}
 \K{1．角度与复数模}\quad \texttt{cosd} 按度数计算，\texttt{abs} 给出复数的模。用 \texttt{2i} 避免工作区变量 \texttt{i} 的干扰。
 \begin{Code}
 x = sqrt(7-2i);  y = exp(pi/2);
@@ -83,7 +55,7 @@ $\det D=12\ne0$，故逆存在，且
  u=(23,-29/2,11/3)^{\mathsf T}.
 \]
 代回分别得 $23-29+11=5$、$23-58+33=-2$、$23-116+99=6$。
-\Q{三、命令输出}{区分逐元素、逐列与矩阵运算}
+\NWPart{三、命令输出}{区分逐元素、逐列与矩阵运算}
 \K{1．两种乘法}\quad \texttt{.*} 逐位置相乘，\texttt{*} 用左行和右列做内积。
 \[
  A_1=\begin{bmatrix}2&15&63&9\\12&-4&-24&-30\\0&7&16&60\\2&12&35&72\end{bmatrix},\qquad
@@ -117,7 +89,7 @@ $A_2=2+5+9=16$。
 \]
 原题给 \texttt{b} 赋值后没有分号，逐行运行还会先显示 \texttt{b} 本身。比较规则可查\href{https://www.mathworks.com/help/matlab/ref/double.min.html}{\K{MathWorks 的 min 文档}}。
 
-\Q{四、简答题}{控制结构、文件组织、稀疏存储与范数}
+\NWPart{四、简答题}{控制结构、文件组织、稀疏存储与范数}
 \K{1．三种分支}\quad 单分支只在条件成立时执行；双分支处理两个互斥结果；多分支按书写顺序选中首个成立的分支，无一成立时进入可选的 \texttt{else}。以判断标量 $x$ 为例。
 \begin{Code}
 if x<0, x=-x; end

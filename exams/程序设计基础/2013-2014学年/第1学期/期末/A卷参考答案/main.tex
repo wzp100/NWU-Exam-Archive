@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}程序设计基础}
-\fancyhead[R]{\footnotesize 2013–2014学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
@@ -36,12 +9,12 @@
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、单项选择题}{每题 2 分}
+\NWPart{一、单项选择题}{每题 2 分}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\
@@ -70,7 +43,7 @@
 
 \Hint{星号标出原文存在歧义、选项不严谨或附答需限定的地方。原附答依次为 D、D、D、D、D、A、B、D、C、C。C 语言依据可核对 \href{https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf}{\K{WG14 草案 N1570}} 第 6.5.6、6.8.4.1、6.8.6.4 及 7.24.4.2 节。}
 \newpage
-\Q{二、填空题}{每空 2 分}
+\NWPart{二、填空题}{每空 2 分}
 \begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
 题&填法\\\midrule
 1&顺序结构、选择结构、循环结构\\
@@ -100,7 +73,7 @@
 \K{8．格式尾部空白}\quad 两个逗号要和输入中对应分隔符匹配。附答为 \texttt{10.0,22.0,33.0,}。最后一个逗号可使格式串末尾的空白指令停止等待，并留在输入流中。若只在交互终端回车，末尾空白仍可能继续等待非空白字符。更简洁的实用格式可删去最后那个空格。
 
 \newpage
-\Q{三、填程序题}{每空 2 分}
+\NWPart{三、填程序题}{每空 2 分}
 \begin{center}
 \begin{tabular}{ccccc}\toprule
 （1）&（2）&（3）&（4）&（5）\\\midrule
@@ -109,7 +82,7 @@
 \end{center}
 \K{1．追加字符串}\quad 假设两字符串不重叠且目标缓冲区有足够空间。跳过 s 原有字符后，每轮把 t 所指字符写入当前空位，再将两指针各前移一位，最后补终止符。比如将 \texttt{"U"} 追加到 \texttt{"NW"}，原数组变为 \texttt{"NWU"}。
 
-\Warn{原函数末句是 \texttt{return s;}，此时 s 已指向终止符，若按返回值输出字符串，看到的是空串。若约定返回完整拼接结果的首地址，应把该句改为 \texttt{return p;}。这项改动在题设两空之外。}
+\NWNote{原函数末句是 \texttt{return s;}，此时 s 已指向终止符，若按返回值输出字符串，看到的是空串。若约定返回完整拼接结果的首地址，应把该句改为 \texttt{return p;}。这项改动在题设两空之外。}
 
 \K{2．逐行求最大}\quad 每行从第 0 列开始记录最大元素位置，遇到更大值更新下标。三行的最大值下标分别为 2、1、0，故输出如下。
 \begin{Code}
@@ -118,7 +91,7 @@ The max value in line 1 is 6
 The max value in line 2 is 8
 \end{Code}
 
-\Q{四、读程序，写结果}{每题 3 分}
+\NWPart{四、读程序，写结果}{每题 3 分}
 \K{1．输入模拟}\quad 采用原附答的一组输入 \texttt{1+2 2-1 2+4}，输出为
 \begin{Code}
 1+2=3
@@ -143,9 +116,9 @@ m=0,n=1,The result is: 0
 
 \K{5．数组求和}\quad 输出 \Ans{55}。$i$ 取 0 至 9，十项均被计入，$1+2+\cdots+10=10\times11/2$。
 
-\Warn{读程序题保留早期写法并按预期入口说明逻辑。实际编译需补齐头文件、显式返回类型，程序入口写作 \texttt{int main(void)}，不返回值的交换函数声明为 \texttt{void}。}
+\NWNote{读程序题保留早期写法并按预期入口说明逻辑。实际编译需补齐头文件、显式返回类型，程序入口写作 \texttt{int main(void)}，不返回值的交换函数声明为 \texttt{void}。}
 
-\Q{五、写程序题}{各段 C 程序分别编译}
+\NWPart{五、写程序题}{各段 C 程序分别编译}
 \K{1．平行四边形（7 分）}\quad 设字符在输入首位，随后是正的行数、列数。按附答将顶边置于右侧，第 $i$ 行先打印行数减 $i$ 个空格，再打印固定列数个字符。
 \begin{Code}
 #include <stdio.h>

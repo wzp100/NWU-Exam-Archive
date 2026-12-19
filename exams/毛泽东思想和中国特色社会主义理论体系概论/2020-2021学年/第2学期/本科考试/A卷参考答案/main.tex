@@ -1,41 +1,15 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}毛泽东思想和中国特色社会主义理论体系概论}
-\fancyhead[R]{\footnotesize 2020–2021学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、名词解释}{各 4 分}
+\NWPart{一、名词解释}{各 4 分}
 \K{1．马克思主义中国化}\quad 将马克思主义基本原理同中国具体实际相结合，研究解决中国革命、建设和改革中的实际问题，把中国实践经验上升为理论，并使理论具有中国的表达形式和民族特色。
 
 \K{2．社会主义本质论}\quad 邓小平概括的社会主义本质是解放生产力、发展生产力，消灭剥削、消除两极分化，最终达到共同富裕。前两项说明物质基础，后几项说明社会关系与发展目的。
@@ -44,12 +18,12 @@
 
 \K{4．“四史”教育}\quad 学习党史、新中国史、改革开放史、社会主义发展史。通过史实弄清不同阶段的历史任务、道路选择和实践经验，以及四个历史过程之间的联系。
 
-\Q{二、辨析题}{结论、依据、适用条件}
+\NWPart{二、辨析题}{结论、依据、适用条件}
 \K{1．人民立场}\quad 按历史唯物主义和党的宗旨，该论断成立。人民是历史的创造者，是取得政权、建设国家和巩固政权所依靠的力量。“江山”在这里指政治共同体和政权根基。守江山重在维护人民利益、取得群众信任。判断工作成效应考察群众能否参与、发展成果能否惠及群众、实际困难有没有得到解决。
 
 \K{2．生态与发展}\quad 该论断揭示生态保护与经济发展能够相互促进。良好生态本身具有公共福利价值，也能通过节约资源、减少污染损害、发展适宜产业转化为持续的经济收益。转化要有生态承载能力、合理制度和技术条件。不能将其理解为任意开发都会获利，或一切生态价值都要以短期价格衡量。
 
-\Q{三、简答题}{各 10 分}
+\NWPart{三、简答题}{各 10 分}
 \K{1．初步探索的经验教训}\quad 以中国实际为出发点独立探索，不能机械照搬外国模式。正确认识社会主要矛盾，把发展生产力摆在重要位置。尊重客观经济规律，综合平衡，量力而行。正确处理人民内部矛盾，发展民主、健全法制。坚持民主集中制、集体领导和实事求是，健全纠错机制。学习其他国家有益经验，扩大对外交流。
 
 \K{2．社会主要矛盾的变化}\quad 由人民日益增长的物质文化需要同落后的社会生产之间的矛盾，转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。生产能力显著提高，需要扩展到民主、法治、公平、正义、安全、环境等方面，制约因素突出表现为区域、城乡和服务质量等差距。要提高发展质量，补齐短板。主要矛盾变化没有改变社会主义初级阶段的基本国情和我国作为世界最大发展中国家的国际地位。
@@ -59,7 +33,7 @@
 
 \K{4．人类命运共同体}\quad 以各国相互联系、利益交融为现实基础。政治上尊重差异、平等协商，安全上协商合作，经济上共同发展，文明上交流互鉴，生态上共同保护环境。对应目标是持久和平、普遍安全、共同繁荣、开放包容、清洁美丽。可用跨境污染说明单方行动的局限和协调治理的必要性。
 
-\Q{四、论述题}{结合材料分期说明}
+\NWPart{四、论述题}{结合材料分期说明}
 \K{1．历史贡献及原因}
 
 新民主主义革命时期，把民族独立和人民解放作为历史任务，探索适合中国条件的革命道路，建立中华人民共和国，为国家发展创造政治前提。社会主义革命和建设时期，完成社会主义改造，建立社会主义基本制度，推进工业化，积累了物质基础、人才和制度经验。改革开放新时期，依据社会主义初级阶段的判断推进改革，扩大开放，开创和发展中国特色社会主义。进入新时代，围绕发展不平衡不充分等问题，统筹经济、政治、文化、社会、生态文明建设，推进脱贫攻坚等任务。

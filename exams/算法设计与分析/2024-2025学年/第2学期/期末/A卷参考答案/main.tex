@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}算法设计与分析}
-\fancyhead[R]{\footnotesize 2024–2025学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
@@ -37,13 +10,12 @@
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 \newcommand{\qgap}[1]{\underline{\makebox[26mm]{\small(#1)}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \Hint{随卷参考资料署名为 Claude Sonnet 4.6。本稿按原卷独立推导，涉及随机算法的放大条件、背包排序和矩阵连乘下标等处，附有与原参考资料的区别。}
-\Q{一、简答题}{每题 5 分}
+\NWPart{一、简答题}{每题 5 分}
 \K{1．分治}\quad 分解，将原问题拆成规模更小、结构相同的若干子问题。求解，达到边界时直接计算，否则递归处理。合并，将子问题答案组合成原问题的解。递归中规模应严格减小，并覆盖所有边界情况。
 
 \K{2．回溯与分支限界}\quad 二者都从根开始在解空间树中搜索，可以利用可行性约束和目标函数界剪去无效子树。回溯通常采用深度优先，沿一条路径试探，失败后撤销选择，能枚举可行解，也能求最优解。分支限界通常面向最优化，用队列或优先队列维护待扩展的活结点，分支生成子问题，用现有可行解与各结点的界作比较。例如最小化时，某子树下界不小于当前最优值，就无须再搜索该子树来找严格更优解。
@@ -52,7 +24,7 @@
 
 \K{4．活结点表}\quad FIFO 队列按生成顺序取结点，通常逐层扩展。优先队列按限界值等优先级取结点，例如最大化时优先取上界大的结点，最小化时优先取下界小的结点。若使用堆，插入和弹出通常为 $O(\log L)$，$L$ 是当前活结点数。
 
-\Q{二、选择题}{速查及依据}
+\NWPart{二、选择题}{速查及依据}
 \begin{center}
 \begin{tabular}{r*{10}{c}}\toprule
 题号&1&2&3&4&5&6&7&8&9&10\\\midrule
@@ -79,7 +51,7 @@
 
 \K{10．随机失败}\quad “失败”按明确返回未找到解理解，选 B。蒙特卡洛的风险是结论有误，通常不会发出已知错误的信号。
 
-\Q{三、填空题}{每空 2 分}
+\NWPart{三、填空题}{每空 2 分}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule 空号&填入内容\\\midrule
 1、2&使用分数背包上界的回溯法和分支限界法；普通动态规划法。若回溯只做容量剪枝，按下文另一口径。\\
@@ -99,7 +71,7 @@
 
 \K{5．最长公共子序列}\quad 末字符相等可让一组最优匹配使用这两个字符；不同时至少舍弃其中一个，取两个子问题的最大值。空前缀长度为 0。若实际下标从 0 到 $m,n$，应分配 $(m+1)\times(n+1)$ 个单元。
 
-\Q{四、分析与构造题}{每题 10 分}
+\NWPart{四、分析与构造题}{每题 10 分}
 \K{1．递归选择排序}\quad 按题意从下标 1 起存放元素。在第 $i$ 趟找出 $a[i\ldots n]$ 的最小元素，必要时和 $a[i]$ 交换，故每趟结束时前 $i$ 项已在最终位置。
 \begin{center}
 \begin{tabular}{rrrrrrrl}\toprule
@@ -148,7 +120,7 @@ $\boxed{(A_1A_2)((A_3A_4)(A_5A_6))}$。
        =\frac1n\sum_{j=1}^n(n-j)t_{\pi(j)} .
 \]
 若相邻两项 $a,b$ 满足 $t_a>t_b$，交换后只改变这两个作业的等待时间之和，原值比新值大 $t_a-t_b>0$，其余作业不变。故消除逆序总会改进，首项可取最短者，等时任取。固定最短的首项后，剩余作业等待总量等于它们独立调度的等待总量加 $(n-1)t_{\min}$。若余下安排非最优即可替换并改善全局，与最优性矛盾。因而同时满足贪心选择和最优子结构。
-\Q{五、算法设计}{C++17 参考实现}
+\NWPart{五、算法设计}{C++17 参考实现}
 两段代码均按标准库配置，使用头文件 \texttt{<cstddef>}、\texttt{<algorithm>}、\texttt{<string>} 和 \texttt{<vector>}。假设链表无环，字符串的每个待处理字符对应一个存储单元。
 
 \K{1．不带头节点的单链表}\quad 空表长度为零。非空时首结点计一次，余下恰为后继所指子链。每次递归去掉一个结点，必到空指针。

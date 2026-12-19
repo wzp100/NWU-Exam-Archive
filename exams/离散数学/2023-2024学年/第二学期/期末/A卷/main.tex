@@ -1,8 +1,8 @@
 % !TeX program = xelatex
-\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage[margin=2cm]{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
 \setlength{\parindent}{0pt}
-\ctexset{section={format=\normalsize\bfseries\raggedright,beforeskip=8pt,afterskip=6pt}}
+
 \usepackage{amsmath, amssymb, amsfonts} % 数学符号
 \usepackage{graphicx} % 插入图片
 \usepackage{tikz} % 用于绘图
@@ -10,18 +10,18 @@
 \usepackage{enumitem} % 用于列表格式
 \usepackage{multirow} % 用于表格合并行
 
-% 设置页面样式
-\pagestyle{empty}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \medskip\hfill 总分\ \underline{\hspace{2cm}}\par
 
 \textbf{注意：请将所有答案写在答题纸上。}
 
 % ---------------------- 第一题 ----------------------
-\section*{一、（共 20 分，每小题 2 分。）判断下列命题的真假。}
+\NWPart{第一题}{共 20 分，每小题 2 分。}
+判断下列命题的真假。
 \begin{enumerate}[label=\arabic*., itemsep=0.5em]
     \item 基本积之和称为合取范式，基本和之积称为析取范式。 \hfill (\quad)
     \item $(\exists x)A(x) \vee (\exists x)B(x) \Leftrightarrow (\exists x)(A(x) \vee B(x))$。 \hfill (\quad)
@@ -36,15 +36,18 @@
 \end{enumerate}
 
 % ---------------------- 第二题 ----------------------
-\section*{二、（10 分）求命题公式 $(P \to (Q \wedge R)) \wedge (\neg P \to R)$ 的主合取范式和主析取范式。}
+\NWPart{第二题}{10 分}
+求命题公式 $(P \to (Q \wedge R)) \wedge (\neg P \to R)$ 的主合取范式和主析取范式。
 \vspace{2em}
 
 % ---------------------- 第三题 ----------------------
-\section*{三、（10 分）根据谓词逻辑的知识，符号化下列命题并推证其结论：所有牛都吃草，有些动物是牛，所以有些动物吃草。}
+\NWPart{第三题}{10 分}
+根据谓词逻辑的知识，符号化下列命题并推证其结论：所有牛都吃草，有些动物是牛，所以有些动物吃草。
 \vspace{2em}
 
 % ---------------------- 第四题 ----------------------
-\section*{四、（10 分）设 $X = \{1, 2, 3, 4, 5, 6, 7, 9, 10, 14\}$，$Z$ 是整数集合，$R$ 是 $X$ 上的“模 4 同余”关系：}
+\NWPart{第四题}{10 分}
+设 $X = \{1, 2, 3, 4, 5, 6, 7, 9, 10, 14\}$，$Z$ 是整数集合，$R$ 是 $X$ 上的“模 4 同余”关系：
 \begin{enumerate}[label=(\arabic*)]
     \item 证明 $R$ 是等价关系，并写出 $R$ 的关系矩阵，并画出关系图；
     \item 求出 $X$ 中各元素的 $R$ 等价类，并求出 $X$ 对 $R$ 的商集。
@@ -53,7 +56,8 @@
 
 % ---------------------- 第五题 ----------------------
 \begin{minipage}{0.6\textwidth}
-    \section*{五、（10 分）设 $A = \{b, c, d, e, f, g, h\}$。已知偏序集 $\langle A, R\rangle$ 的哈斯图如下：}
+    \NWPart{第五题}{10 分}
+设 $A = \{b, c, d, e, f, g, h\}$。已知偏序集 $\langle A, R\rangle$ 的哈斯图如下：
     \begin{enumerate}[label=(\arabic*)]
         \item 列出关系 $R$，并求其对称闭包 $s(R)$；
         \item 若有集合 $W = \{c, d, e\}$，求 $W$ 的最大元、最小元、极大元、极小元和最小上界。
@@ -77,21 +81,23 @@
 \end{minipage}
 \vspace{1em}
 
-\newpage
 % ---------------------- 第六题 ----------------------
-\section*{六、（10 分）$U = \langle \mathbb{N}, +\rangle$ 是代数系统，其中 $\mathbb{N}$ 是自然数集合，$+$ 是自然数加法。$X = \{1, -1\}$，$V = \langle X, \times\rangle$ 是代数系统，其中 $\times$ 是自然数乘法。存在映射 $f: \mathbb{N} \to X$，}
+\NWPart{第六题}{10 分}
+$U = \langle \mathbb{N}, +\rangle$ 是代数系统，其中 $\mathbb{N}$ 是自然数集合，$+$ 是自然数加法。$X = \{1, -1\}$，$V = \langle X, \times\rangle$ 是代数系统，其中 $\times$ 是自然数乘法。存在映射 $f: \mathbb{N} \to X$，
 \[ f(n) = \begin{cases} 1 & n \text{ 为偶数} \\ -1 & n \text{ 为奇数} \end{cases} \]
 \textbf{证明 $f$ 是 $U$ 到 $V$ 的满同态。}
 \vspace{2em}
 
 % ---------------------- 第七题 ----------------------
-\section*{七、（10 分）证明：$\langle L, \le\rangle$ 是格，$\ast$ 和 $\oplus$ 是相应于 $\le$ 的保交和保联运算，则对 $L$ 中的任意元素 $a, b$ 和 $c$，有}
+\NWPart{第七题}{10 分}
+证明：$\langle L, \le\rangle$ 是格，$\ast$ 和 $\oplus$ 是相应于 $\le$ 的保交和保联运算，则对 $L$ 中的任意元素 $a, b$ 和 $c$，有
 \[ a \oplus (b \ast c) \le (a \oplus b) \ast (a \oplus c) \]
 \vspace{1em}
 
 % ---------------------- 第八题 ----------------------
 \begin{minipage}{0.6\textwidth}
-    \section*{八、（10 分）已知含有五个顶点的无向完全图如下：}
+    \NWPart{第八题}{10 分}
+已知含有五个顶点的无向完全图如下：
     \begin{enumerate}[label=(\arabic*)]
         \item 找出一子图，并满足该子图是可平面图；
         \item 找出一子图，并满足该子图是二分图；
@@ -115,7 +121,8 @@
 
 % ---------------------- 第九题 ----------------------
 \begin{minipage}{0.6\textwidth}
-    \section*{九、（10 分）已知无向连通赋权图如下：}
+    \NWPart{第九题}{10 分}
+已知无向连通赋权图如下：
     \begin{enumerate}[label=(\arabic*)]
         \item 求权值最小的生成树；
         \item 求权值最大的生成树。

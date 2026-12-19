@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}传感器原理及应用}
-\fancyhead[R]{\footnotesize 2015–2016学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -69,17 +42,17 @@
 
 \setlength{\emergencystretch}{5em}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \small\linespread{.96}\selectfont
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
-\Q{一、名词及原理}{每题 5 分，共 40 分}
-\Q{1．半导体应变计}{几何变化与压阻}
+\NWPart{一、名词及原理}{每题 5 分，共 40 分}
+\NWSolution{1.}{半导体应变计}几何变化与压阻\par
 电阻 $R=\rho l/S$。单向受力时一阶相对变化为
 \[
  \frac{\Delta R}{R}=(1+2\nu_p)\varepsilon+\frac{\Delta\rho}{\rho}
@@ -87,7 +60,7 @@
 \]
 $\nu_p$ 为泊松比，$Y$ 为弹性模量，$\pi_l$ 为纵向压阻系数。半导体中应力改变能带和载流子输运，压阻项通常占主导。接成差动桥把电阻变化变成电压变化。
 
-\Q{2．热电偶}{塞贝克效应}
+\NWSolution{2.}{热电偶}塞贝克效应\par
 A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测量端与参考端温度分别为 $T,T_0$。用塞贝克系数表示总电势，
 \[
  E_{AB}(T,T_0)=\int_{T_0}^{T}\bigl(S_A-S_B\bigr)\,\mathrm d\theta
@@ -95,26 +68,26 @@ A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测�
 \]
 可从两接点的接触电势差与各导体的温差电势理解。插入第三导体时，只要其两接点等温，附加电势就抵消。两端等温时热电势为零，使用时须保持参考端温度已知或补偿其变化。
 
-\Q{3．光电倍增管}{外光电效应和二次电子发射}
+\NWSolution{3.}{光电倍增管}外光电效应和二次电子发射\par
 光阴极吸收光子发射光电子，静电聚焦后电子依次撞击电位逐级升高的倍增极，释放更多二次电子，阳极收集。若阴极灵敏度为 $S_K$、各级二次发射系数为 $\delta_j$、总收集效率为 $\eta$，则 $I_A=\eta S_K\Phi\prod_j\delta_j$。用于微弱光信号测量。
 
-\Q{4．磁通门传感器}{饱和与偶次谐波}
+\NWSolution{4.}{磁通门传感器}饱和与偶次谐波\par
 用周期励磁使高磁导率铁芯交替进入正负饱和。无外场时两半周对称，偶次谐波相消。轴向外场使两个方向的饱和时刻不同，检测线圈出现二次谐波。相敏检波后，弱场下输出与轴向磁场近似成正比，反向时相位差 $180^\circ$。
 
-\Q{5．旁热式 SnO$_2$ 电阻氧气传感器}{表面吸附}
+\NWSolution{5.}{旁热式 SnO$_2$ 电阻氧气传感器}表面吸附\par
 加热器与气敏电阻通过绝缘层隔开，前者保持工作温度，后者由测量电极读出。氧气在 N 型氧化锡表面吸附并俘获电子，耗尽层变宽，晶粒间的导电势垒升高，电阻增大。在一定温湿度和气氛下用标定曲线求氧浓度，避免把加热电流当作气敏电流。
 
-\Q{6．磁敏二极管}{非对称复合}
+\NWSolution{6.}{磁敏二极管}非对称复合\par
 PIN 结构的长 I 区两侧表面复合速率不同。正偏时，电子与空穴速度相反、电荷也相反，横向磁力同向。载流子被推向强复合面时，复合增强、I 区电阻上升，恒压下电流下降。磁场反向则电流上升。
 
-\Q{7．热敏电阻}{阻温特性}
+\NWSolution{7.}{热敏电阻}阻温特性\par
 以温度引起的显著电阻变化测温或控制。NTC 可近似用 $R=R_0e^{B(1/T-1/T_0)}$，$B>0$，温度系数 $-B/T^2<0$。PTC 在其工作区随温度上升而增阻。CTR 在临界温度附近发生电阻突变。检测电流不能过大，以免自热改变读数。
 
-\Q{8．CCD 传感器}{势阱中的电荷转移}
+\NWSolution{8.}{CCD 传感器}势阱中的电荷转移\par
 电荷耦合器件由相邻 MOS 电容构成。栅压在半导体表面形成势阱，光生少数载流子被收集为电荷包。多相时钟依次改变各阱深，把电荷包移交给下一电极，末端转换为电压。固定积分时间、未饱和时电荷量反映光强。
 
 \newpage
-\Q{二、1．霍尔集成开关}{15 分，方向、电场与两端电平}
+\NWPart{二、1．霍尔集成开关}{15 分，方向、电场与两端电平}
 规定向右、向上、向纸外分别为 $+x,+y,+z$，$\bullet$ 表示出纸面为正。H 的偏置电流经 $D_1,D_2$ 自上而下，n 型中的电子速度向上。$\boldsymbol v\times\boldsymbol B$ 向右，电子带负电，因此受力向左。左边积负电，右边电势高，\Ans{霍尔电场由右向左}。
 
 右端接 $T_1$ 基极，左端接 $T_2$ 基极。令 $U_H=V_{\text{右}}-V_{\text{左}}$，片厚 $d$，载流子浓度 $n$、偏置电流 $I_H$ 近似不变，忽略几何修正，
@@ -135,7 +108,7 @@ PIN 结构的长 I 区两侧表面复合速率不同。正偏时，电子与空�
 
 $T_3$ 的集电极与 $T_4$ 的基极同点，有再生作用。通常增场达 $B_{\rm op}$ 才动作，减场至 $B_{\rm rp}$ 才复位，$B_{\rm rp}<B_{\rm op}$，其间保持原状态。原题没有给失调量和电阻数值，不能定量给阈值，也不能保证退至零就复位。若 $R_8$ 确实开路，则 $T_8$ 基极缺少该泄放支路，低场和翻转可靠性须重新核实。
 
-\Q{二、2．差动压力传感器与双 T 电路}{10 分}
+\NWPart{二、2．差动压力传感器与双 T 电路}{10 分}
 令差压 $\Delta P=P_2-P_1$，正差压使中间硅膜向左偏。硅膜和两侧玻璃内面的金属层构成一对电容。近似用等效平均位移 $x$ 表示弯曲，在线性弹性范围 $x\simeq k_p\Delta P$。设间距 $d$、初始电容 $C_0$，则
 \[
  C_1=\frac{C_0}{1-x/d},\qquad C_2=\frac{C_0}{1+x/d},
@@ -169,7 +142,7 @@ $T_3$ 的集电极与 $T_4$ 的基极同点，有再生作用。通常增场达 
 半周期远大于两时间常数时，正负面积相加再除周期，低通后得到 $\overline u_o\simeq fU_*R_e(C_1-C_2)$。$P_2>P_1$ 时 $C_1>C_2$，负半周幅值建立较慢，平均值为正。等压时恰为零，压差反向则反号。
 
 \newpage
-\Q{三、1．温度芯片参数}{6 分}
+\NWPart{三、1．温度芯片参数}{6 分}
 取 BG$_3$、BG$_4$、BG$_5$ 为匹配等面积 PNP 镜像管，忽略基极电流与厄利效应，故 $I_1\simeq I_2\simeq I_o=I$。BG$_1$ 与 BG$_2$ 同温、同工艺，发射结面积之比为 $r=A_1/A_2>1$。基极相连，BG$_1$ 发射极高出地 $IR_1$，所以
 \[
  IR_1=V_{BE2}-V_{BE1}
@@ -179,7 +152,7 @@ $T_3$ 的集电极与 $T_4$ 的基极同点，有再生作用。通常增场达 
 \]
 $T$ 是绝对温度。用 $k/q\simeq86.1733\,\mu\mathrm{V/K}$，例如取 $r=8$，$R_1=1.000\,\mathrm{k}\Omega$、$R_2\simeq55.806\,\mathrm{k}\Omega$，得到约 $10\,\mathrm{mV/K}$，300 K 时 $I\simeq53.76\,\mu\mathrm A$，$V_o\simeq3.000$ V。应保证镜像管工作在放大区，保持电阻比稳定。实际还需启动支路避免自偏置停在零电流解。
 
-\Q{三、2．温控使能}{8 分}
+\NWPart{三、2．温控使能}{8 分}
 室温 27 ℃ 对应 $T=300.15$ K，设比较器反相端基准 $U_r=3.0015$ V，传感器接同相端。超过阈值则 $H=1$，允许隔离的风扇控制器运行。例 26、28 ℃ 分别给出 2.9915、3.0115 V，一低一高。可以在升温超过 27 ℃ 起转，降至 26.5 ℃ 停止，以减少反复启停。
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize,scale=.94,transform shape]
@@ -195,7 +168,7 @@ $T$ 是绝对温度。用 $k/q\simeq86.1733\,\mu\mathrm{V/K}$，例如取 $r=8$�
  \draw[->](5.25,.13)node[below]{档位控制}--(gate.south);
 \end{tikzpicture}
 \end{center}
-\Q{三、3．窗口光伏供电}{8 分}
+\NWPart{三、3．窗口光伏供电}{8 分}
 温控电路电流 $0.5/15=33.33$ mA。先视 0.4 V、15 mA 为可同时达到的工作点。若仅在晴天即时供电，忽略损耗至少需 $\lceil15/0.4\rceil=38$ 片串联，$\lceil33.33/15\rceil=3$ 串并联。38 串 3 并仅为 0.684 W，不能保证夜间供电。
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize]
@@ -211,7 +184,7 @@ $T$ 是绝对温度。用 $k/q\simeq86.1733\,\mu\mathrm{V/K}$，例如取 $r=8$�
 
 题中 0.5 W 仅对应温控，按第 2 问风扇另有交流供电。若风扇也依靠光伏，设交流功率 $P_f$、逆变效率 $\eta_i$，每天另需 $24P_f/\eta_i$ Wh 及相应逆变器。无日照及负载参数不能保证任意天气下 24 小时连续工作。
 
-\Q{三、4．遥控三档调速}{13 分}
+\NWPart{三、4．遥控三档调速}{13 分}
 \begin{center}
 \begin{tikzpicture}[wire,font=\footnotesize]
  \node[box](s)at(0,0){低、中、高键\\编码发射};

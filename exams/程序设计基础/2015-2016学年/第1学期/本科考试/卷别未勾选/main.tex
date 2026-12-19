@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}程序设计基础}
-\fancyhead[R]{\footnotesize 2015–2016学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
 \newcommand{\blank}{\underline{\hspace{18mm}}}
@@ -36,15 +9,15 @@
 \newcommand{\ChoiceRow}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}X X X X@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}}
 \newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-闭卷\quad 卷别栏 A、B 均未勾选\quad 考试日期、印数未列出
+
 \par\K{注意}\quad 请将答案全部写在统一配发的答题纸上。
-\Warn{第 1 张与第 2 张的文本框各有一段程序，已放回对应空位处。代码中的全角标点按半角排印，程序原有运算符、变量及缺字保留。}
-\Q{一、选择题，可以多选}{每小题 2 分，共 20 分}
+\NWNote{第 1 张与第 2 张的文本框各有一段程序，已放回对应空位处。代码中的全角标点按半角排印，程序原有运算符、变量及缺字保留。}
+\NWPart{一、选择题，可以多选}{每小题 2 分，共 20 分}
 \par\noindent\textbf{1．}下面用指数形式表示的浮点数正确的是 \blank。
 \ChoiceRow{8.88e+18}{e8}{0.88e4.5}{.e5}
 \medskip
@@ -91,7 +64,7 @@ main()
 \medskip
 
 \newpage
-\Q{二、填空题}{每空 2 分，共 20 分}
+\NWPart{二、填空题}{每空 2 分，共 20 分}
 \K{1．}完善下面程序，实现任给正整数 $n$，计算 $1!+2!+3!+\cdots+n!$ 的功能。
 \begin{Code}
 main()
@@ -110,9 +83,9 @@ main()
 \end{Code}
 
 \K{2．}共用体和结构体的区别为 \underline{\hspace{18mm}（3）\hspace{65mm}}。
-\Space{5mm}
+\NWSpace{5mm}
 \K{3．}递归函数和普通函数的区别是 \underline{\hspace{18mm}（4）\hspace{55mm}}。
-\Space{5mm}
+\NWSpace{5mm}
 \K{4．}完善下面程序实现打印 $1!$ 到 $5!$。
 \begin{Code}
 main()
@@ -131,7 +104,7 @@ int fac(int n)
 
 \K{5．}定义字符指针数组变量 p 的语句为（7）\blank，定义字符数组指针变量 p 的语句为（8）\blank，定义字符指针的指针变量 p 的语句为（9）\blank，定义指向返回值为字符的函数的指针变量 p 为（10）\blank。
 \newpage
-\Q{三、分析下面程序，若有错误请指出，若没有请写出运行结果}{每题 3 分，共 15 分}
+\NWPart{三、分析下面程序，若有错误请指出，若没有请写出运行结果}{每题 3 分，共 15 分}
 \K{1．}
 \begin{Code}
 main()
@@ -142,7 +115,7 @@ main()
     printf("%d,%d,%d,%d\n",*p,*q,a,b);
 }
 \end{Code}
-\Space{10mm}
+\NWSpace{10mm}
 \K{2．}
 \begin{Code}
 void fun(char *c, int d)
@@ -156,7 +129,7 @@ main()
     fun(&b,a); printf("%c,%c\n",a,b);
 }
 \end{Code}
-\Space{10mm}
+\NWSpace{10mm}
 \K{3．}
 \begin{Code}
 int f(int n)
@@ -171,7 +144,7 @@ main()
     printf("m=%d",f(m));
 }
 \end{Code}
-\Space{10mm}
+\NWSpace{10mm}
 \newpage
 \K{4．}
 \begin{Code}
@@ -187,7 +160,7 @@ void Test(void)
     printf(str);
 }
 \end{Code}
-\Space{10mm}
+\NWSpace{10mm}
 \K{5．}
 \begin{Code}
 int f(int n) {
@@ -201,14 +174,14 @@ main() {
     printf("i=%d j=%d s=%d \n",i,j,s);
 }
 \end{Code}
-\Space{10mm}
+\NWSpace{10mm}
 
 \newpage
-\Q{四、写程序题}{共 45 分}
+\NWPart{四、写程序题}{共 45 分}
 \K{1．（10 分）}编写程序模拟 $n$ 个人选举班长并统计选票结果的过程。假设候选人有 3 人，分别用 a、b、c 表示。$n$ 个人每人有一张选票并且一张选票只能写一个人名。这些选票上的人名由程序键盘输入，若输入的不是 a、b、c 则视为无效票，选举结束后输出每个候选人的得票数。
-\Space{83mm}
+\NWSpace{83mm}
 \K{2．（10 分）}任意输入 10 个正整数，找出其中的素数，并将这些素数由小到大排列。要求判断是否为素数和排序过程都用函数实现。
-\Space{69mm}
+\NWSpace{69mm}
 \newpage
 \K{3．（15 分）}写几个函数实现下面功能。
 \begin{enumerate}[label=（\arabic*）]
@@ -217,7 +190,7 @@ main() {
 \item 输出平均分最高的学生信息（包括学号、姓名、三门课程成绩、平均分数）。
 \item 从主函数输入要查找的学号，编写函数输出该学生的姓名。
 \end{enumerate}
-\Space{95mm}
+\NWSpace{95mm}
 \K{4．（10 分）}写一个函数完成查找串 s2 在串 s1 中第一次出现的位置，要求用指针实现。
-\Space{61mm}
+\NWSpace{61mm}
 \end{document}

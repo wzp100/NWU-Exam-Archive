@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}计算机组成原理}
-\fancyhead[R]{\footnotesize 2025–2026学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,15 +11,16 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
 \newcommand{\nnum}[1]{\textcircled{\scriptsize#1}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 
@@ -54,7 +28,7 @@
 \textbf{请将所有答案标清题号写在答题纸上，写在试卷上的答案一律无效！}
 
 试卷和答题纸上都必须写清楚姓名和学号，考试结束后将试卷和答题纸交回（试卷和答题纸分开交），不允许将试卷带出考场。
-\Q{一、判断题}{正确的打 $\surd$，错误的打 $\times$，每题 1 分，共 5 分}
+\NWPart{一、判断题}{正确的打 $\surd$，错误的打 $\times$，每题 1 分，共 5 分}
 \begin{enumerate}[itemsep=2pt]
 \item 将十进制数 $-37$ 表示为 8 位二进制补码后配合奇校验码传输，对应校验位为 1。\pick
 \item 高速缓存 cache 的基本原理是程序运行具有时间和空间的局部性。\pick
@@ -62,7 +36,7 @@
 \item 存储器 IDT7133 读写冲突时，若某端口 $\overline{\mathrm{BUSY}}$ 线由 1 变 0，则该端口具有优先读写权。\pick
 \item 已知 $R_1$ 是某 CPU 中的一个通用寄存器，在机器指令 \texttt{MOV R1,4000H} 中，目的操作数的寻址方式是立即寻址。\pick
 \end{enumerate}
-\Q{二、单项选择题}{每题只有 1 个正确选项，每题 2 分，共 10 分}
+\NWPart{二、单项选择题}{每题只有 1 个正确选项，每题 2 分，共 10 分}
 \begin{enumerate}[itemsep=3pt]
 \item 世界上第一个 CPU 是 Intel4004，此 CPU 对应补码所能表示的最小定点整数是\gap[13mm]。
 \four{$-7$}{$-8$}{$-15$}{$-16$}
@@ -88,7 +62,7 @@
 \end{enumerate}
 \par\endgroup
 \newpage
-\Q{三、填空题}{每空 2 分，共 10 分}
+\NWPart{三、填空题}{每空 2 分，共 10 分}
 \begin{enumerate}[itemsep=5pt]
 \item 某 4 路组相连映射的 cache 大小 1 KB，存储器每个字长为 32 位。当某次 cache 不命中时，cache 中会有 8 个连续字被替换的记录，则此 cache 分为\gap 组。
 \item 十进制数 $\left(-\dfrac{195}{256}\right)_{10}$ 转为 IEEE754 的 32 位浮点数格式，用十六进制表示为\gap。
@@ -116,19 +90,19 @@ printf("%u\n", y);
 \end{tikzpicture}
 \end{minipage}
 \end{enumerate}
-\Q{四、简答题}{共 10 分}
+\NWPart{四、简答题}{共 10 分}
 \begin{enumerate}
 \item 为了提高 CPU 和主存之间的数据交换速率，可以采用哪几种技术策略？请对其详细说明。（6 分）
-\Space{18mm}
+\NWSpace{18mm}
 \item 已知某微程序控制器中的微指令寄存器字长较长，要求执行一条机器指令时需迅速，且只能用简单的几条微指令构成微程序。请问此时需要选用哪种微指令格式？为什么？（4 分）
-\Space{16mm}
+\NWSpace{16mm}
 \end{enumerate}
 \newpage
-\Q{五、综合题}{10+10+15+30=65 分}
+\NWPart{五、综合题}{10+10+15+30=65 分}
 \textbf{1．}浮点数有两种规格化存储方式，分别是无隐含位和有隐含位的存储方式。无隐含位的浮点数 $x$ 可以表示为 $x=\pm0.M\times2^e$，$M$ 的首位必须是 1，表示为补码时符号位和最高有效位须不同。有隐含位的浮点数 $x$ 可以表示为 $x=\pm1.M\times2^e$，含有隐含位 1，IEEE754 格式浮点数（即 32 位机器的 float 类型）即采用此种方式存储。
 
 有两个数 $a$ 和 $b$，两者在 32 位机器上以 float 型存储，对应存储的十六进制编码分别是 $(\mathtt{42DC0000})_{16}$ 和 $(\mathtt{42480000})_{16}$。现在让浮点数 $a$ 和 $b$ 在另一台机器上以无隐含位方式表示（尾数 8 位，阶码 4 位，两者均包含 1 位符号位），请写出计算 $a+b$ 的过程（舍入采用简单截尾策略），并说明 $a+b$ 是否会产生溢出及其原因。（10 分）
-\Space{28mm}
+\NWSpace{28mm}
 \textbf{2．}以下 C 语言程序段实现了一个等差数列求和的功能。
 \begin{verbatim}
 int s[8], i;
@@ -137,10 +111,10 @@ for(i=1;i<=7;i++)
     s[i]=s[i-1]+i;
 \end{verbatim}
 已知 int 型为 32 位定点数，存放数组 \texttt{s} 的 cache 每行有 16 B，按字连续编址，初始状态下 cache 为空。现已知 cache 存取周期是 $t_c=50\,\mathrm{ns}$，主存存取周期是 $t_m=250\,\mathrm{ns}$。若采用直接映射方式，求从赋值语句开始到 for 循环结束时存放数组 \texttt{s} 的 cache 的命中率 $h$ 以及 cache-主存系统的平均访问时间 $t$ 和效率 $e$（结果保留 4 位小数）。（10 分）
-\Space{22mm}
-\Warn{原件未写数组相对块边界的位置、写失配处理策略及缓存与主存查询是否并行。}
+\NWSpace{22mm}
+\NWNote{原件未写数组相对块边界的位置、写失配处理策略及缓存与主存查询是否并行。}
 \newpage
-\Q{五、3．存储器扩展}{15 分}
+\NWPart{五、3．存储器扩展}{15 分}
 \begin{minipage}{.68\linewidth}
 利用若干 $8\mathrm K\times8$ 位的 DRAM 芯片和 74LS138 集成译码器（如右图）以及适当的逻辑门设计 $32\mathrm K\times16$ 位的存储器（控制线仅含片选线 $\overline{\mathrm{CS}}$ 和读写线 $R/\overline W$）。译码器的使能端在 $G_1,\overline G_{2A},\overline G_{2B}=100$ 时正常工作，$C,B,A$ 是三个由高到低的输入端。系统提供地址线 $A_{27}\sim A_0$，提供数据线 $D_{15}\sim D_0$。给所设计存储器分配的起始地址是 \texttt{8E2000H}。
 \end{minipage}\hfill
@@ -156,15 +130,15 @@ for(i=1;i<=7;i++)
 \filldraw[fill=white](2.56,7.36-\i*.95)circle(1.7pt);}
 \end{tikzpicture}
 \end{minipage}
-\Warn{原图地址线最高位的下标字形较小，暂读 27。地址为六位十六进制，高位不足时前补 0。}
+\NWNote{原图地址线最高位的下标字形较小，暂读 27。地址为六位十六进制，高位不足时前补 0。}
 \begin{enumerate}[label=（\arabic*）]
 \item 求出所需 DRAM 数量，并画出系统总线和存储器的连接图。（10 分）
-\Space{53mm}
+\NWSpace{53mm}
 \item 设该 DRAM 芯片结构是 128 行 $\times64$ 列 $\times8$ 位，刷新周期是 $8\,\mathrm{ms}$。设刷新 1 行需 $0.25\,\mathrm{\mu s}$，读写 1 行需 $0.2\,\mathrm{\mu s}$。如果采用集中式刷新，则在一个刷新周期里 DRAM 一共进行了多少次连续的读写？如果采用异步刷新，相邻两次刷新间隔期间最多可以进行多少次连续的存取操作？（写出解题过程，结果均保留整数）。（5 分）
-\Space{25mm}
+\NWSpace{25mm}
 \end{enumerate}
 \newpage
-\Q{五、4．CPU 基本结构}{30 分}
+\NWPart{五、4．CPU 基本结构}{30 分}
 某 CPU 主频为 $520\,\mathrm{MHz}$，平均每分钟能执行约 30 亿条指令，基本结构如下。
 \begin{center}
 \begin{tikzpicture}[x=.925cm,y=.81cm,font=\footnotesize,block/.style={draw=ink,minimum width=19mm,minimum height=6mm,align=center},wire/.style={draw=ink,thick},terminal/.style={draw=ink,fill=white}]
@@ -235,7 +209,7 @@ JMP & $y$ &1&1\\ \bottomrule
 \end{center}
 每条指令中的一个机器周期包含 4 个时钟周期 $T_1\sim T_4$。设一个指令周期仅包含有两个子过程，取指令（含译码）和执行指令。设 CPU 中计算加减法的 ALU 电路基本结构如下页图，图中 FA 代表一位全加器，$\mathrm{FA}_7$ 对应最高位，$\mathrm{FA}_0$ 对应最低位。$A_i$ 和 $B_i$ 是 $\mathrm{FA}_i$ 的两个输入，$S_i$ 是对应输出求和结果，$C_{i+1}$ 是 $\mathrm{FA}_i$ 的进位输出（其中 $i=0,1,\ldots,7$）。OF 是状态寄存器 PSW 中的某一位，当 $\mathrm{OF}=1$ 时程序中断并报错。
 \newpage
-\Q{五、4（续）}{8 位加减运算电路}
+\NWPart{五、4（续）}{8 位加减运算电路}
 \begin{center}
 \begin{tikzpicture}[font=\small,x=.98cm,y=.93cm]
 \foreach \i/\u in {7/1.8,6/5.3,1/10.1,0/13.45}{

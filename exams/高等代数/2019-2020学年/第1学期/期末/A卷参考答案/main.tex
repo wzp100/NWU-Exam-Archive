@@ -1,51 +1,23 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}高等代数}
-\fancyhead[R]{\footnotesize 2019–2020学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
 \newcommand{\MSS}[1]{\vspace*{#1}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题}{答案速查}
+\NWPart{一、填空题}{答案速查}
 \begin{center}
 \begin{tabular}{ccc}
 \toprule (1)&(2)&(3)\\ \midrule
@@ -53,14 +25,14 @@
 \bottomrule
 \end{tabular}
 \end{center}
-\MAns{(1)}{模素数分解} 记题中多项式为 $P$。在 $\mathbb F_2$ 上有
+\NWSolution{(1)}{模素数分解} 记题中多项式为 $P$。在 $\mathbb F_2$ 上有
 \[
  \overline P=x^5+1=(x+1)(x^4+x^3+x^2+x+1).
 \]
 四次因子在 $0,1$ 处都取值 $1$，除以唯一的不可约二次多项式 $x^2+x+1$ 余 $x+1$，故它不可约。若 $P$ 在有理数域上可约，按高斯引理可分为首一整系数因子。模 $2$ 后次数都不变，只有 $1+4$ 这一种分法，必有整数根 $\pm1$。然而 $P(1)=8,\ P(-1)=-10$，矛盾。
-\MAns{(2)}{按列展开} 用 $(1,3,1,1)^{\mathsf T}$ 替换第二列，其余列不变，题中各代数余子式保持不变。新矩阵为 $2E+J$，其中 $J$ 全为 $1$，在全一向量方向上特征值为 $4$，在其正交补上为 $0$。故所求为 $6\cdot 2^3=48$。直接计算四个代数余子式依次为 $-4,20,-4,-4$，加权和相同。
-\MAns{(3)}{分块伴随} 记所给矩阵为 $C$。交换前后两组行需 $n$ 次对换，故 $\det C=(-1)^n\det A\det B$。右乘速查表中的分块矩阵部分恰得 $E_{2n}$，再用 $C^*=(\det C)C^{-1}$ 即可。
-\Q{二}{辗转相除与裴蜀等式}
+\NWSolution{(2)}{按列展开} 用 $(1,3,1,1)^{\mathsf T}$ 替换第二列，其余列不变，题中各代数余子式保持不变。新矩阵为 $2E+J$，其中 $J$ 全为 $1$，在全一向量方向上特征值为 $4$，在其正交补上为 $0$。故所求为 $6\cdot 2^3=48$。直接计算四个代数余子式依次为 $-4,20,-4,-4$，加权和相同。
+\NWSolution{(3)}{分块伴随} 记所给矩阵为 $C$。交换前后两组行需 $n$ 次对换，故 $\det C=(-1)^n\det A\det B$。右乘速查表中的分块矩阵部分恰得 $E_{2n}$，再用 $C^*=(\det C)C^{-1}$ 即可。
+\NWPart{二}{辗转相除与裴蜀等式}
 令 $r=2x^2+3x+1=(2x+1)(x+1)$，则
 \[
  f=xg-r,\qquad g=\frac{2x-1}{4}r-\frac34(x+1).
@@ -71,14 +43,14 @@
  \boxed{u=\frac{1-2x}{3},\qquad v=\frac{2x^2-x-4}{3}}.
 \]
 展开检验，$(1-2x)f+(2x^2-x-4)g=3x+3$。
-\Q{三}{列的多线性}
+\NWPart{三}{列的多线性}
 第 $i$ 列写成 $(a_i-x)e_i+x\mathbf 1$。若两列选取第二项，行列式为零。恰有第 $i$ 列选取第二项时，从 $\mathbf 1=\sum_j e_j$ 中只取 $e_i$ 才有贡献。合并零列或一列选取第二项的情形得
 \[
  \boxed{D_n=\prod_{i=1}^n(a_i-x)+x\sum_{i=1}^n\prod_{j\ne i}(a_j-x)}.
 \]
 推导不需除以 $a_i-x$。取 $n=2$，化为 $a_1a_2-x^2$。
 \newpage
-\Q{四}{解集的仿射结构}
+\NWPart{四}{解集的仿射结构}
 记方程组为 $Ax=b$，$m=n-r$。每个 $\alpha_i-\alpha_{m+1}$（$1\le i\le m$）都是齐次解。若它们的线性组合为零，则
 \[
  \sum_{i=1}^m c_i\alpha_i-\left(\sum_{i=1}^m c_i\right)\alpha_{m+1}=0.
@@ -88,26 +60,26 @@
  \boxed{x=\alpha_{m+1}+\sum_{i=1}^m t_i(\alpha_i-\alpha_{m+1})},\qquad t_i\ \text{任意}.
 \]
 代入左端恒得 $b$。若 $r=n$，和式为空，仅余唯一解 $\alpha_1$。
-\Q{五}{构造逆矩阵}
+\NWPart{五}{构造逆矩阵}
 由 $A^2+A=-E$ 得
 \[
  (A+2E)(E-A)=2E-A-A^2=3E.
 \]
 两因子都是 $A$ 的多项式，交换相乘结果相同。因此在通常的实数域或复数域上，$(A+2E)^{-1}=(E-A)/3$。
-\Q{六}{先消元再分类}
+\NWPart{六}{先消元再分类}
 第三式减 $\lambda$ 倍第二式，得 $x_1=1$。若 $\lambda=0$，第二式成为 $0=1$，\Ans{无解}。若 $\lambda\ne0$，第二式得 $x_3=x_2+1-1/\lambda$。代入第一式，化为 $\lambda(1+\lambda)x_2=0$。
 \begin{itemize}[leftmargin=2em]
 \item $\lambda\ne0,-1$ 时有\Ans{唯一解} $(1,0,1-1/\lambda)^{\mathsf T}$。
 \item $\lambda=-1$ 时有\Ans{无穷多解} $(1,t,t+2)^{\mathsf T}$，其中 $t$ 任意。
 \end{itemize}
 验算时，系数行列式为 $-\lambda^2(1+\lambda)$。将第二种情形代回三式，左端依次为 $0,1,0$。
-\Q{七}{像与核}
+\NWPart{七}{像与核}
 由 $(A-E)A=0$ 得 $\operatorname{im}A\subseteq\ker(A-E)$。反过来，若 $(A-E)y=0$，则 $y=Ay\in\operatorname{im}A$。两空间相等，故
 \[
  R(A)=\dim\ker(A-E)=n-R(A-E).
 \]
-\Q{八}{秩一分解与幂零性}
-\MAns{(1)}{列空间} $(\det A)^l=0$，而 $A\ne0$，所以二阶矩阵 $A$ 的秩恰为 $1$。任选非零列 $a=(a_1,a_2)^{\mathsf T}$，两列必分别为 $b_1a,b_2a$，其中至少有一个系数为 $1$。令 $b=(b_1,b_2)^{\mathsf T}$ 即得 $A=ab^{\mathsf T}$。
-\MAns{(2)}{内积为标量} $A^2=a(b^{\mathsf T}a)b^{\mathsf T}=kA$，取 $k=b_1a_1+b_2a_2$。
-\MAns{(3)}{归纳降幂} $A\ne0$ 保证 $l\ge2$。由上式归纳得 $0=A^l=k^{l-1}A$，只能 $k=0$，从而 $A^2=0$。
+\NWPart{八}{秩一分解与幂零性}
+\NWSolution{(1)}{列空间} $(\det A)^l=0$，而 $A\ne0$，所以二阶矩阵 $A$ 的秩恰为 $1$。任选非零列 $a=(a_1,a_2)^{\mathsf T}$，两列必分别为 $b_1a,b_2a$，其中至少有一个系数为 $1$。令 $b=(b_1,b_2)^{\mathsf T}$ 即得 $A=ab^{\mathsf T}$。
+\NWSolution{(2)}{内积为标量} $A^2=a(b^{\mathsf T}a)b^{\mathsf T}=kA$，取 $k=b_1a_1+b_2a_2$。
+\NWSolution{(3)}{归纳降幂} $A\ne0$ 保证 $l\ge2$。由上式归纳得 $0=A^l=k^{l-1}A$，只能 $k=0$，从而 $A^2=0$。
 \end{document}

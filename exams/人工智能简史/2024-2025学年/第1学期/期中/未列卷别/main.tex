@@ -1,52 +1,26 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}人工智能简史}
-\fancyhead[R]{\footnotesize 2024–2025学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newenvironment{Essay}{\par\begingroup\small\setlength{\parindent}{2em}\setlength{\parskip}{3pt}\setlength{\baselineskip}{15.35pt}}{\par\endgroup}
 \newcommand{\T}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent{\heiti\color{ink}#1}\par\nobreak}
 \newcommand{\R}[1]{\textsuperscript{\textcolor{key}{[#1]}}}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{期中考试试题}{开卷考试}
+
 {\small 试题发放时间 2024 年 10 月 30 日\hfill 原提交截止时间 2024 年 11 月 10 日 24:00\par}
 \bigskip
+\pdfbookmark[1]{第一题}{essay.一}
 一、从数学机械化、知识图谱、第五代计算机这三个主题中任选一个，论述其历史发展过程。（内容不少于 2000 字）
-\Space{64mm}
+\NWSpace{64mm}
 
+\pdfbookmark[1]{第二题}{essay.二}
 二、结合自身所属学科，论述人工智能在自己所属领域的应用，并举例说明。（内容不少于 3000 字）
 \vfill
-\Q{附　期中考试注意事项}{配套通知摘录}
+\NWPart{附　期中考试注意事项}{配套通知摘录}
 \begin{itemize}
 \item 试题于 2024 年 10 月 30 日在课程群内公示。
 \item 试卷提交形式为 PDF 文件，以“姓名+学号”命名该文件，并以“姓名+学号”为邮件标题。

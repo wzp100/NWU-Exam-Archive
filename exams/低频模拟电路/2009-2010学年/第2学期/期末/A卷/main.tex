@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}低频模拟电路}
-\fancyhead[R]{\footnotesize 2009–2010学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -85,14 +58,12 @@
  #6
 }
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　满分 100 分　印数及考试日期未显示\par}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、选择填空}{每空 2 分，共 30 分}
+\NWPart{一、选择填空}{每空 2 分，共 30 分}
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.55em,itemsep=2.1mm]
 \item 二极管\gap[11mm]时导通，其正向电流较大，\gap[11mm]时截止，反向电流很小。
 
@@ -131,7 +102,7 @@ a2. 二极管\quad b2. 变频电路\quad c2. 低通滤波器\quad d2. 高通滤�
 \end{enumerate}
 
 \newpage
-\Q{二、双二极管电路}{10 分}
+\NWPart{二、双二极管电路}{10 分}
 电路如图 1 示，二极管均为理想二极管，即导通时电压为 0，截止时反向电流为 0。分析该电路并画出输入输出波形图。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.12cm,y=1.03cm]
@@ -150,8 +121,8 @@ a2. 二极管\quad b2. 变频电路\quad c2. 低通滤波器\quad d2. 高通滤�
  \node[left]at(.19,2.15){$u_I=6\sin\omega t\ (\mathrm V)$};\node[right]at(8.38,2.15){$u_O$};
 \end{tikzpicture}\FF{1}
 \end{center}
-\Space{20mm}
-\Q{三、两路输出的放大电路}{20 分}
+\NWSpace{20mm}
+\NWPart{三、两路输出的放大电路}{20 分}
 如图 2 所示放大电路，设三极管 $\beta=100$，$r_{bb'}=100\,\Omega$，试求
 
 （1）静态工作点。
@@ -182,7 +153,7 @@ a2. 二极管\quad b2. 变频电路\quad c2. 低通滤波器\quad d2. 高通滤�
 \end{tikzpicture}\FF{2}
 \end{center}
 \newpage
-\Q{四、测量放大器}{15 分}
+\NWPart{四、测量放大器}{15 分}
 图 3 电路为一个高输入阻抗、低输出阻抗的测量放大器。若集成运放均为理想运放，试写出输出电压的表达式。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.05cm,y=.91cm]
@@ -197,9 +168,9 @@ a2. 二极管\quad b2. 变频电路\quad c2. 低通滤波器\quad d2. 高通滤�
  \Rh{5.54}{.20}{R_3}\Rh{8.60}{.20}{R_4}\Gr{10.26}{.20}
 \end{tikzpicture}\FF{3}
 \end{center}
-\Space{13mm}
+\NWSpace{13mm}
 
-\Q{五、反馈组态与改接}{10 分}
+\NWPart{五、反馈组态与改接}{10 分}
 电路如图 4 所示。分析说明电路的反馈组态，并写出在深度负反馈条件下的闭环电压增益 $A_{uvf}=U_o/U_i$ 的表达式。若要实现并联反馈，则电路应作何变动？写出改动后电路的闭环电压增益 $A_{uif}$ 表达式。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.01cm,y=.90cm]
@@ -222,9 +193,9 @@ a2. 二极管\quad b2. 变频电路\quad c2. 低通滤波器\quad d2. 高通滤�
  \node[right]at(4.17,4.67){$T_1$};\node[left]at(7.12,4.67){$T_2$};\node[right]at(5.74,2.54){$T_3$};
 \end{tikzpicture}\FF{4}
 \end{center}
-\Space{19mm}
+\NWSpace{19mm}
 \newpage
-\Q{六、阶跃响应}{15 分}
+\NWPart{六、阶跃响应}{15 分}
 图 5 电路中的运放和电容均理想，电阻 $R_1=R=R'=100\,\mathrm{k}\Omega$，$R_2=R_f=100\,\Omega$，电容 $C=1\,\mu\mathrm F$。若输入电压在 $t=0$ 时刻自零跳变到 $-1\,\mathrm V$，试求输出电压自零上升到 $+6\,\mathrm V$ 所需要的时间（设 $t=0$ 时 $u_o=0$），并说明运放 $A_1$ 和 $A_2$ 各起什么作用。
 \begin{center}
 \begin{tikzpicture}[wire,x=1.05cm,y=1.07cm]
@@ -243,6 +214,6 @@ a2. 二极管\quad b2. 变频电路\quad c2. 低通滤波器\quad d2. 高通滤�
  \Rv{2.88}{1.88}{R'}\Cv{8.16}{1.68}{C}\Gr{8.16}{.94}\Gr{2.88}{.94}
 \end{tikzpicture}\FF{5}
 \end{center}
-\Space{61mm}
-\Warn{图 3 字母 $A$、$B$、$C$、$D$ 用于标记四个节点。图 4 电阻下标较小，重排以 $R_{b1}$、$R_{b2}$ 表示两只基极电阻，$R_f$ 表示跨接右侧基极与输出的电阻。}
+\NWSpace{61mm}
+\NWNote{图 3 字母 $A$、$B$、$C$、$D$ 用于标记四个节点。图 4 电阻下标较小，重排以 $R_{b1}$、$R_{b2}$ 表示两只基极电阻，$R_f$ 表示跨接右侧基极与输出的电阻。}
 \end{document}

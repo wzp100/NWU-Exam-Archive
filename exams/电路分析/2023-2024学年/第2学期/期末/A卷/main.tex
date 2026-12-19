@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}电路分析}
-\fancyhead[R]{\footnotesize 2023–2024学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
 \newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
 \newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
@@ -51,16 +24,14 @@
 \newcommand{\Vsource}[3]{\draw(#1,#2)circle(.31);\node[left]at(#1-.35,#2){$#3$};\node at(#1+.40,#2+.40){$+$};\node at(#1+.40,#2-.40){$-$};}
 \newcommand{\upp}[2]{\draw[->](#1,#2)--++(0,.53);}
 
-
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \textbf{请将答案写在答题纸上！！！\quad 写到试卷上不给分。}\par
-闭卷\quad 学科平台课程\quad 教学课时数 45\quad 各题分数 23、10、15、52\quad 满分 100 分
+学科平台课程\quad 教学课时数 45\quad 各题分数 23、10、15、52
 
-\Q{一、填空}{每空 1 分，共 23 分}
+\NWPart{一、填空}{每空 1 分，共 23 分}
 \fl{1}KCL 反映了\bl 守恒，KVL 反映了\bl 守恒。
 \fl{2}某个元件的电流和电压满足关联参考方向时，元件功率的含义为\bl（填吸收或发出）；若电流和电压为非关联参考方向时，元件功率的含义为\bl（填吸收或发出）。
 \fl{3}电压源对外不可以\bl（填开路或短路）；电流源对外不可以\bl（填开路或短路）。
@@ -74,7 +45,7 @@
 \fl{11}Y 型对称三相电源中，线电压是相电压的\bl 倍，线电压\bl（填超前或滞后）相电压 $30^\circ$。
 \newpage
 
-\Q{二、判断下列说法是否正确}{对的填 T，错的填 F，每题 1 分，共 10 分}
+\NWPart{二、判断下列说法是否正确}{对的填 T，错的填 F，每题 1 分，共 10 分}
 \judge{1}{电压源的输出电压仅是时间的函数，不随负载变化。}
 \judge{2}{理想电压源和理想电流源之间可以相互转换。}
 \judge{3}{支路电流和回路电流都是假想的电流。}
@@ -86,7 +57,7 @@
 \judge{9}{动态元件只产生无功功率，不产生有功功率。}
 \judge{10}{对称三相电源的三角形连接中，线电流等于相电流。}
 
-\Q{三、简单计算}{只填结果，每空 3 分，共 15 分}
+\NWPart{三、简单计算}{只填结果，每空 3 分，共 15 分}
 \fl{1}图 1 中 $R_{\rm ab}=$\bl$\Omega$。
 \fl{2}用阶跃函数表示图 2 中的 $f(t)$，则 $f(t)=$\underline{\hspace{4cm}}。
 
@@ -113,10 +84,10 @@
 \end{minipage}
 \end{center}
 \fl{3}两个同频率正弦交流电流 $i_1$、$i_2$ 的有效值各为 $30\,\mathrm A$ 和 $10\,\mathrm A$。当 $i_1+i_2$ 的有效值为 $20\,\mathrm A$ 时，$i_1$ 与 $i_2$ 的相位差是\bl。
-\Space{18mm}
+\NWSpace{18mm}
 \newpage
 
-\Q{三、简单计算（续）}{每空 3 分}
+\NWPart{三、简单计算（续）}{每空 3 分}
 \fl{4}理想变压器如图 3 所示，原副线圈匝数比 $n=2$ 时，电流 $\dot I_1=$\bl$\mathrm A$；若要 $R_L$ 上获得最大功率，则应使线圈匝数比 $n=$\bl。
 \begin{center}
 \begin{tikzpicture}[wire]
@@ -135,7 +106,7 @@
 \end{tikzpicture}\FF{3}
 \end{center}
 
-\Q{四、综合计算}{共 52 分}
+\NWPart{四、综合计算}{共 52 分}
 \fl{1}（10 分）图 4 所示电路中，参考结点已标出，用结点电压法计算电压 $U$ 和电流 $I$。
 \begin{center}
 \begin{tikzpicture}[wire,scale=1.13]
@@ -157,10 +128,10 @@
  \node at(2.14,-.22){$+$};\node at(3.26,-.22){$-$};\node[below] at(2.70,-.35){$110\,\mathrm V$};
 \end{tikzpicture}\FF{4}
 \end{center}
-\Space{23mm}
+\NWSpace{23mm}
 \newpage
 
-\Q{四、综合计算（续）}{第 2、3 题}
+\NWPart{四、综合计算（续）}{第 2、3 题}
 \fl{2}（12 分）如图 5 所示，负载电阻 $R_L$ 可任意改变，问 $R_L$ 为何值时其上可获得最大功率，并求出该最大功率值 $P_{\rm Lmax}$。
 \begin{center}
 \begin{tikzpicture}[wire,scale=1.13]
@@ -175,7 +146,7 @@
  \draw[->](7.09,.83)--(7.92,2.09);
 \end{tikzpicture}\FF{5}
 \end{center}
-\Space{35mm}
+\NWSpace{35mm}
 \fl{3}（12 分）图 6 中电路开关在位置 $a$ 已久。$t=0$ 时开关由 $a$ 打到 $b$，用三要素法求 $t\ge 0_+$ 时的电流 $i(t)$。
 \begin{center}
 \begin{tikzpicture}[wire,scale=1.16]
@@ -198,9 +169,9 @@
  \draw[->](6.65,.61)--(6.65,1.55)node[right,midway]{$i(t)$};
 \end{tikzpicture}\FF{6}
 \end{center}
-\Space{28mm}
+\NWSpace{28mm}
 \newpage
-\Q{四、综合计算（续）}{第 4、5 题}
+\NWPart{四、综合计算（续）}{第 4、5 题}
 \fl{4}（10 分）图 7 中正弦稳态电路中，$R=2\,\Omega$，$\omega L=1\,\Omega$，$\dfrac{1}{\omega C}=2\,\Omega$，$\dot U_s=4\sqrt 2\angle45^\circ\,\mathrm V$，求 $\dot U_C$、$\dot U_L$、$\dot I_C$ 和 $\dot I_L$。
 \begin{center}
 \begin{tikzpicture}[wire,scale=1.15]
@@ -218,7 +189,7 @@
   \node at(\x+.53,2.61){$+$};\node at(\x+.53,1.92){$\dot U_{\lab}$};\node at(\x+.53,1.23){$-$};}
 \end{tikzpicture}\FF{7}
 \end{center}
-\Space{40mm}
+\NWSpace{40mm}
 \fl{5}（8 分）图 8 的网络 N 中含有电阻、电容和电感三种元件，根据图中给出的电压和电流，求网络 N 的有功功率 $P_N$、无功功率 $Q_N$ 和视在功率 $S_N$。
 \begin{center}
 \begin{tikzpicture}[wire,scale=1.15]
@@ -232,5 +203,5 @@
  \node at(-.46,1.4){$\dot U=4\angle30^\circ\,\mathrm V$};
 \end{tikzpicture}\FF{8}
 \end{center}
-\Space{27mm}
+\NWSpace{27mm}
 \end{document}

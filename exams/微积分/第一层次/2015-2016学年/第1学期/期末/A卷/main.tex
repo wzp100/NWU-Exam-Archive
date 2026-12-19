@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}微积分（第一层次）}
-\fancyhead[R]{\footnotesize 2015–2016学年\quad 第1学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,50 +16,52 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数 1350　考试日期仅可见 2016 年 1 月\par}
+\input{../../../../../../../common/exam-dense.tex}
+\NWNote{原卷考试日期仅可见 2016 年 1 月。}
+
+
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 {\small\heiti 答题说明：答案全部填写在本试卷装订线内，其中选择题答案填在题后括号内，填空题答案填在题后划线处，计算与证明题答案填在题下的空白处。}
-\Q{一、单项选择题}{每题 4 分，共 20 分}
-\MI{1} 已知 $\displaystyle\lim_{x\to\infty}\left(\frac{x+a}{x-a}\right)^x=9$，常数 $a=$\MPick。
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\NWItem{1.} 已知 $\displaystyle\lim_{x\to\infty}\left(\frac{x+a}{x-a}\right)^x=9$，常数 $a=$\MPick。
 \MABCD{$\ln3$}{$\ln2$}{$1$}{$2$}
-\MI{2} 设 $f(x)=\dfrac{2^{1/x}-1}{2^{1/x}+1}$，则 $x=0$ 是\MPick。
+\NWItem{2.} 设 $f(x)=\dfrac{2^{1/x}-1}{2^{1/x}+1}$，则 $x=0$ 是\MPick。
 \MABCD{震荡间断点}{跳跃间断点}{可去间断点}{无穷间断点}
-\MI{3} 函数 $f(x)$ 具有任意阶导数，且 $f'(x)=[f(x)]^2$，$f(x)$ 的 $n$（$n\ge2$）阶导数是\MPick。
+\NWItem{3.} 函数 $f(x)$ 具有任意阶导数，且 $f'(x)=[f(x)]^2$，$f(x)$ 的 $n$（$n\ge2$）阶导数是\MPick。
 \MABCD{$n![f(x)]^{n+1}$}{$n[f(x)]^{n+1}$}{$[f(x)]^{2n}$}{$n![f(x)]^{2n}$}
-\MI{4} 若曲线 $y=f(x)$ 在区间 $(a,b)$ 内有 $f'(x)<0,\ f''(x)>0$，则曲线在此区间内\MPick。
+\NWItem{4.} 若曲线 $y=f(x)$ 在区间 $(a,b)$ 内有 $f'(x)<0,\ f''(x)>0$，则曲线在此区间内\MPick。
 \MABCD{单增上凹}{单增下凹}{单减上凹}{单减下凹}
-\MI{5} 下列等式中，正确的是\MPick。
+\NWItem{5.} 下列等式中，正确的是\MPick。
 \MABpair{$\displaystyle\int f'(x)\MD x=f(x)$}{$\displaystyle\frac{\MD}{\MD x}\int f(x)\MD x=f(x)+C$}{$\displaystyle\int\MD f(x)=f(x)$}{$\displaystyle\MD\int f(x)\MD x=f(x)\MD x$}
-\Q{二、填空题}{每题 4 分，共 20 分}
-\MI{6} $\displaystyle\lim_{x\to0}\cot x\left(\frac1{\sin x}-\frac1x\right)=$\MF。
-\MI{7} 设 $\begin{cases}x=\ME^t\sin t,\\y=\ME^t\cos t,\end{cases}$ 则 $\dfrac{\MD y}{\MD x}=$\MF[44mm]。
-\MI{8} 设 $\displaystyle\lim_{\Delta x\to0}\frac{f(x_0+k\Delta x)-f(x_0)}{\Delta x}=\frac13 f'(x_0)$，则 $k=$\MF。
-\MI{9} 函数 $F(x)=\displaystyle\int_1^x\left(2-\frac1{\sqrt t}\right)\MD t\ (x>0)$ 的单调减少区间是\MF[37mm]。
-\MI{10} 函数 $f(x)=\ln x$ 在点 $(1,0)$ 处的曲率是\MF。
+\NWPart{二、填空题}{每题 4 分，共 20 分}
+\NWItem{6.} $\displaystyle\lim_{x\to0}\cot x\left(\frac1{\sin x}-\frac1x\right)=$\MF。
+\NWItem{7.} 设 $\begin{cases}x=\ME^t\sin t,\\y=\ME^t\cos t,\end{cases}$ 则 $\dfrac{\MD y}{\MD x}=$\MF[44mm]。
+\NWItem{8.} 设 $\displaystyle\lim_{\Delta x\to0}\frac{f(x_0+k\Delta x)-f(x_0)}{\Delta x}=\frac13 f'(x_0)$，则 $k=$\MF。
+\NWItem{9.} 函数 $F(x)=\displaystyle\int_1^x\left(2-\frac1{\sqrt t}\right)\MD t\ (x>0)$ 的单调减少区间是\MF[37mm]。
+\NWItem{10.} 函数 $f(x)=\ln x$ 在点 $(1,0)$ 处的曲率是\MF。
 \newpage
-\Q{三、计算与证明题}{每小题 10 分}
-\MI{11} 确定常数 $a,b,c$ 的值，使
+\NWPart{三、计算与证明题}{每小题 10 分}
+\NWItem{11.} 确定常数 $a,b,c$ 的值，使
 \[
  \lim_{x\to0}\frac{ax-\sin x}{\displaystyle\int_b^x\frac{\ln(1+t^3)}t\MD t}=c\qquad(c\ne0).
 \]
-\Space{56mm}
-\MI{12} 计算不定积分。
+\NWSpace{56mm}
+\NWItem{12.} 计算不定积分。
 \[
  (1)\ \int\frac{\MD x}{1+\sqrt[3]{x+1}}\qquad\qquad
  (2)\ \int\frac{x+5}{x^2-6x+13}\MD x.
 \]
-\Space{55mm}
-\MI{13} 求曲线 $xy+\ME^y=\ME$ 在点 $(0,1)$ 处的切线方程。
+\NWSpace{55mm}
+\NWItem{13.} 求曲线 $xy+\ME^y=\ME$ 在点 $(0,1)$ 处的切线方程。
 \newpage
-\MI{14} 计算定积分 $\displaystyle\int_{-2}^2(x-2)\sqrt{(4-x^2)^3}\MD x$。
-\Space{55mm}
-\MI{15} 设函数 $f(x)$ 在闭区间 $[0,1]$ 上可微，对于 $[0,1]$ 上每一个 $x$，函数 $f(x)$ 的值都在开区间 $(0,1)$ 内，且 $f'(x)\ne1$。证明：在 $(0,1)$ 内有且仅有一个 $x$，使 $f(x)=x$。
-\Space{51mm}
-\MI{16} 设非负函数 $f(x)$ 在 $[0,1]$ 上满足 $xf'(x)=f(x)+\dfrac{3a}2 x^2$，曲线 $y=f(x)$ 与直线 $x=1$ 及坐标轴所围图形的面积为 $2$。
+\NWItem{14.} 计算定积分 $\displaystyle\int_{-2}^2(x-2)\sqrt{(4-x^2)^3}\MD x$。
+\NWSpace{55mm}
+\NWItem{15.} 设函数 $f(x)$ 在闭区间 $[0,1]$ 上可微，对于 $[0,1]$ 上每一个 $x$，函数 $f(x)$ 的值都在开区间 $(0,1)$ 内，且 $f'(x)\ne1$。证明：在 $(0,1)$ 内有且仅有一个 $x$，使 $f(x)=x$。
+\NWSpace{51mm}
+\NWItem{16.} 设非负函数 $f(x)$ 在 $[0,1]$ 上满足 $xf'(x)=f(x)+\dfrac{3a}2 x^2$，曲线 $y=f(x)$ 与直线 $x=1$ 及坐标轴所围图形的面积为 $2$。
 \begin{enumerate}[label=(\arabic*)]
 \item 求函数 $f(x)$；
 \item 当 $a$ 为何值时，所围图形绕 $x$ 轴一周所得旋转体体积最小？

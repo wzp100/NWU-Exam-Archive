@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}高频电子线路实验}
-\fancyhead[R]{\footnotesize 2021–2022学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,18 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、简答题}{制作、测量与调谐}
+\NWPart{一、简答题}{制作、测量与调谐}
 \keypt{单层空心电感}以绝缘圆柱为骨架，按线圈平均直径 $D$、绕组轴向长度 $\ell$、匝数 $N$ 估算。漆包线绕成单层，均匀排布，预留引线，去除两端漆层后固定并用电感表复核。按随卷给出的近似式，
 \[
  L(\mu\mathrm H)\simeq\frac{0.01\,D N^2}{\ell/D+0.44},\qquad
@@ -72,7 +46,7 @@ $D$ 和 $\ell$ 都以 cm 代入。近似式忽略引线及寄生参数，拉开�
 \end{tikzpicture}。断电后隔离器件，数字万用表置二极管档，交换表笔各测一次。通常硅管正向显示有限压降，反向显示超量程；正向读数时红表笔所接者为阳极，黑表笔所接者为阴极。
 \par 作为可变电容使用时使 PN 结反偏。反偏升高使耗尽区变宽，结电容减小。在谐振网络中 $f_0=1/(2\pi\sqrt{LC_{\rm eq}})$，故可通过电压调谐选频回路、振荡器或实现调频。
 \Hint{电感近似式采用随卷手写答案的口径。变容二极管在电调谐电路中反向偏置，数字表正向档只用于判别极性。}
-\Q{二、1　读数说明}{载频与调制度的分支}
+\NWPart{二、1　读数说明}{载频与调制度的分支}
 对载波峰峰值 $U_{\rm pp}$、调制度 $m$ 的单音 AM，正包络的峰谷为 $U_{\rm pp}(1\pm m)/2$，两个单边谱线峰值均为 $mU_{\rm pp}/4$，位置为 $f_c\pm f_m$。故载频末位即使改读，包络及谱线相对高度不变，只需平移频率坐标并重算载波周期。
 \begin{center}
 \begin{tabular}{lrrr}\toprule
@@ -84,7 +58,7 @@ $D$ 和 $\ell$ 都以 cm 代入。近似式忽略引线及寄生参数，拉开�
 \end{center}
 若调制度实为 $90\%$，则正包络峰谷为 $4.75$ V、$0.25$ V，边频峰值为 $1.125$ V。下页按 $80\%$ 计算。
 \newpage
-\Q{二、1　操作和图形}{暂按载频 456 kHz、调制度 80\%}
+\NWPart{二、1　操作和图形}{暂按载频 456 kHz、调制度 80\%}
 \Hint{按理想波形及电路模型给出预期结果。未提供实验原始读数，图线为理论示意，测量栏供实际操作时填写。}
 \keypt{（1）时域读数}选正弦载波、内调幅，载波 $456$ kHz、$5$ V 峰峰值，调制波为 $800$ Hz 正弦波，深度 80\%。确认发生器负载设定和实际端接相符。按负载上的电压，取峰值归一化的调制波 $q(t)$，令 $t=0$ 对应正峰，
 \[
@@ -115,7 +89,7 @@ $D$ 和 $\ell$ 都以 cm 代入。近似式忽略引线及寄生参数，拉开�
 \end{center}
 载波峰值仍为 2.5 V。量得边载比应为调制度的一半，双边带宽为 1.6 kHz。
 \newpage
-\Q{二、2}{单管双调谐放大器}
+\NWPart{二、2}{单管双调谐放大器}
 按随卷手绘图，集电极接 $L_1$ 抽头，输出取自 $L_2$ 抽头。两谐振支路的下端通过 $C_k$ 耦合，上端同接 $V_{CC}$，$C_c$ 隔直输出。
 \begin{center}
 \begin{tikzpicture}[font=\small,semithick,x=1.13cm,y=1.04cm]

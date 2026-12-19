@@ -1,40 +1,12 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}高等数学（第一层次）}
-\fancyhead[R]{\footnotesize 2014–2015学年\quad 第2学期\quad 试题}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../../common/exam-v2.tex}
+\input{../../../../../../../common/exam-subjects.tex}
 \newcommand{\MD}{\mathop{}\!\mathrm{d}}
 \newcommand{\ME}{\mathrm{e}}
 \newcommand{\MR}{\mathbb{R}}
 \newcommand{\MF}[1][28mm]{\underline{\hspace{#1}}}
-\newcommand{\MI}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\MAns}[2]{\par\Needspace{2.9\baselineskip}\medskip\noindent\textbf{#1.}\enspace\K{#2}\quad\ignorespaces}
+
 \newcommand{\MRow}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}A.\ #1&B.\ #2\\[4pt]C.\ #3&D.\ #4\end{tabularx}\par}
 \newcommand{\MPick}{（\hspace{9mm}）}
@@ -44,44 +16,46 @@
 \newcommand{\MABCD}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2&(C)\ #3&(D)\ #4\end{tabularx}\par}
 \newcommand{\MABpair}[4]{\par\nobreak\smallskip\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}(A)\ #1&(B)\ #2\\[4pt](C)\ #3&(D)\ #4\end{tabularx}\par}
 
-\usepackage[hidelinks,bookmarks=false]{hyperref}
 \begin{document}
 \input{archive.tex}
-{\footnotesize\color{archivegreen}闭卷　印数 950　考试日期 2015 年 7 月，日未填\par}
+\input{../../../../../../../common/exam-dense.tex}
+\NWNote{原卷考试日期2015 年 7 月，日留空。}
+
+
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
 \setlength{\medskipamount}{4pt}\setlength{\smallskipamount}{2pt}
 
-\Q{一、单项选择题}{每题 3 分，共 15 分}
-\MI{1} 下列微分方程中以 $y=C_1\cos2x+C_2\sin2x$（$C_1,C_2$ 为任意常数）为通解的是\MPick。
+\NWPart{一、单项选择题}{每题 3 分，共 15 分}
+\NWItem{1.} 下列微分方程中以 $y=C_1\cos2x+C_2\sin2x$（$C_1,C_2$ 为任意常数）为通解的是\MPick。
 \MABCD{$y''+4y'=0$}{$y''-4y'=0$}{$y''+4y=0$}{$y''-4y=0$}
-\MI{2} $z=f(x,y)$ 的全微分为 $\MD z=x\MD x+y\MD y$，则点 $(0,0)$\MPick。
+\NWItem{2.} $z=f(x,y)$ 的全微分为 $\MD z=x\MD x+y\MD y$，则点 $(0,0)$\MPick。
 \MABpair{不是 $f(x,y)$ 的连续点}{不是 $f(x,y)$ 的极值点}{是 $f(x,y)$ 的极大值点}{是 $f(x,y)$ 的极小值点}
-\MI{3} 二次积分 $\displaystyle\int_0^1\MD x\int_0^{\sqrt{1-x^2}}f(x,y)\MD y$ 在极坐标下可以写成\MPick。
+\NWItem{3.} 二次积分 $\displaystyle\int_0^1\MD x\int_0^{\sqrt{1-x^2}}f(x,y)\MD y$ 在极坐标下可以写成\MPick。
 \MABpair{$\displaystyle\int_0^{\pi/2}\MD\theta\int_0^1 f(r\cos\theta,r\sin\theta)\MD r$}{$\displaystyle\int_0^{\pi/2}\MD\theta\int_0^1 f(r\cos\theta,r\sin\theta)r\MD r$}{$\displaystyle\int_0^{\pi/4}\MD\theta\int_0^1 f(r\cos\theta,r\sin\theta)\MD r$}{$\displaystyle\int_0^{\pi/4}\MD\theta\int_0^1 f(r\cos\theta,r\sin\theta)r\MD r$}
-\MI{4} 设函数 $f(x)=\begin{cases}-x,&-\pi\le x\le0,\\0,&0<x<\pi,\end{cases}$，则其以 $2\pi$ 为周期的傅里叶级数在点 $x=-\pi$ 处收敛于\MPick。
+\NWItem{4.} 设函数 $f(x)=\begin{cases}-x,&-\pi\le x\le0,\\0,&0<x<\pi,\end{cases}$，则其以 $2\pi$ 为周期的傅里叶级数在点 $x=-\pi$ 处收敛于\MPick。
 \MABCD{$0$}{$\dfrac\pi2$}{$-\dfrac\pi2$}{$\pi$}
-\MI{5} 下列级数中发散的是\MPick。
+\NWItem{5.} 下列级数中发散的是\MPick。
 \par\nobreak\smallskip\noindent{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}(A) $\displaystyle\sum_{n=1}^\infty(-1)^{n-1}\frac1{\ln(n+1)}$&(B) $\displaystyle\sum_{n=1}^\infty\frac n{3n-1}$&(C) $\displaystyle\sum_{n=1}^\infty(-1)\frac1{3^n}$&(D) $\displaystyle\sum_{n=1}^\infty\frac n{3^{n/2}}$\end{tabular*}}\par
-\Q{二、填空题}{每题 3 分，共 15 分}
-\MI{1} 微分方程 $xy'+y=0$ 满足条件 $y(1)=1$ 的解 $y=$\MF。
-\MI{2} 设 $\vec a=(1,3,2),\ \vec b=(2,x,5)$，当 $x=$\MF 时，$\vec a\perp\vec b$。
-\MI{3} 设 $f(u,v)$ 是二元可微函数，$z=f\left(\dfrac yx,\dfrac xy\right)$，则 $\dfrac{\partial z}{\partial y}=$\MF[45mm]。
-\MI{4} 已知 $\dfrac{axy\MD x-x^2\MD y}{y^2}$ 为上半平面 $(y>0)$ 内某函数的全微分，则 $a=$\MF。
-\MI{5} 级数 $\displaystyle\sum_{n=1}^\infty\frac{(x-1)^n}{2^n\cdot n}$ 的收敛域为\MF。
+\NWPart{二、填空题}{每题 3 分，共 15 分}
+\NWItem{1.} 微分方程 $xy'+y=0$ 满足条件 $y(1)=1$ 的解 $y=$\MF。
+\NWItem{2.} 设 $\vec a=(1,3,2),\ \vec b=(2,x,5)$，当 $x=$\MF 时，$\vec a\perp\vec b$。
+\NWItem{3.} 设 $f(u,v)$ 是二元可微函数，$z=f\left(\dfrac yx,\dfrac xy\right)$，则 $\dfrac{\partial z}{\partial y}=$\MF[45mm]。
+\NWItem{4.} 已知 $\dfrac{axy\MD x-x^2\MD y}{y^2}$ 为上半平面 $(y>0)$ 内某函数的全微分，则 $a=$\MF。
+\NWItem{5.} 级数 $\displaystyle\sum_{n=1}^\infty\frac{(x-1)^n}{2^n\cdot n}$ 的收敛域为\MF。
 \newpage
-\Q{三、计算题与证明题}{每小题 10 分}
-\MI{1} 求曲面 $z=xy$ 上的点，使这点处的法线垂直于平面 $x+3y+z+9=0$，并写出该法线方程。
-\Space{41mm}
-\MI{2} 设 $z=z(x,y)$ 是由方程 $\dfrac xz=\ln\dfrac zy$ 所确定，计算 $\MD z$。
-\Space{40mm}
-\MI{3} 计算 $\displaystyle\iint_D x[1+yf(\sqrt{x^2+y^2})]\MD x\MD y$，其中 $D$ 是由 $y=x^3$，$y=1$ 和 $x=-1$ 所围成的区域，$f$ 是 $D$ 上的连续函数。
-\Space{40mm}
-\MI{4} 计算 $\displaystyle\oint_C xy^2\MD y-x^2y\MD x$，其中 $C$ 为正向圆周 $x^2+y^2=a^2$。
+\NWPart{三、计算题与证明题}{每小题 10 分}
+\NWItem{1.} 求曲面 $z=xy$ 上的点，使这点处的法线垂直于平面 $x+3y+z+9=0$，并写出该法线方程。
+\NWSpace{41mm}
+\NWItem{2.} 设 $z=z(x,y)$ 是由方程 $\dfrac xz=\ln\dfrac zy$ 所确定，计算 $\MD z$。
+\NWSpace{40mm}
+\NWItem{3.} 计算 $\displaystyle\iint_D x[1+yf(\sqrt{x^2+y^2})]\MD x\MD y$，其中 $D$ 是由 $y=x^3$，$y=1$ 和 $x=-1$ 所围成的区域，$f$ 是 $D$ 上的连续函数。
+\NWSpace{40mm}
+\NWItem{4.} 计算 $\displaystyle\oint_C xy^2\MD y-x^2y\MD x$，其中 $C$ 为正向圆周 $x^2+y^2=a^2$。
 \newpage
-\MI{5} 已知数列 $\{na_n\}$ 收敛，级数 $\displaystyle\sum_{n=2}^\infty n(a_n-a_{n-1})$ 收敛，证明级数 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
-\Space{62mm}
-\MI{6} 将函数设 $f(x)=\dfrac{\MD}{\MD x}\left(\displaystyle\sum_{n=1}^\infty\dfrac{x^{2n}}{2n}\right)$，将 $f(x)$ 展开成 $x+2$ 的幂级数。
-\Space{64mm}
-\MI{7} 计算曲面积分 $\displaystyle\iint_S x\MD y\MD z+y\MD z\MD x+z\MD x\MD y$，其中 $S$ 为曲面 $z=x^2+y^2$ 在 $0\le z\le1$ 部分，方向朝向 $z$ 轴。
+\NWItem{5.} 已知数列 $\{na_n\}$ 收敛，级数 $\displaystyle\sum_{n=2}^\infty n(a_n-a_{n-1})$ 收敛，证明级数 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+\NWSpace{62mm}
+\NWItem{6.} 将函数设 $f(x)=\dfrac{\MD}{\MD x}\left(\displaystyle\sum_{n=1}^\infty\dfrac{x^{2n}}{2n}\right)$，将 $f(x)$ 展开成 $x+2$ 的幂级数。
+\NWSpace{64mm}
+\NWItem{7.} 计算曲面积分 $\displaystyle\iint_S x\MD y\MD z+y\MD z\MD x+z\MD x\MD y$，其中 $S$ 为曲面 $z=x^2+y^2$ 在 $0\le z\le1$ 部分，方向朝向 $z$ 轴。
 \end{document}

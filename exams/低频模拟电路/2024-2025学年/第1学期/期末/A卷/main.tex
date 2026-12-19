@@ -1,26 +1,23 @@
 % !TeX program = xelatex
-\documentclass[11pt,a4paper,UTF8,fontset=fandol]{ctexart}
-\usepackage[margin=19mm,top=22mm,bottom=21mm,headheight=15pt]{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
 \usepackage{amsmath,enumitem,tabularx,fancyhdr,tikz}
 \usetikzlibrary{arrows.meta,calc}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{西北大学\quad 2024--2025 学年第一学期期末本科考试}
-\fancyhead[R]{低频模拟电路\quad A 卷}
-\cfoot{第 \thepage{} 页}
+
 \setlength{\parindent}{0pt}
 \setlist[enumerate]{label=(\arabic*),leftmargin=2em,itemsep=2pt,parsep=0pt,topsep=4pt}
 \newcommand{\question}[2]{\par\medskip{\heiti\large #1}\quad #2\par}
 \tikzset{every picture/.style={line width=.65pt,>=Stealth,font=\small},
  dot/.style={circle,fill=black,inner sep=1.55pt},port/.style={circle,draw,fill=white,inner sep=1.8pt}}
 \newcommand{\gnd}[2]{\draw (#1,#2)--++(0,-.2) ++(-.27,0)--++(.54,0);}
-% 电阻符号的参数是中心坐标，端点离中心各 0.5 个单位。
+
 \newcommand{\rh}[3]{\draw (#1-.5,#2-.13) rectangle (#1+.5,#2+.13);
  \node[above] at (#1,#2+.14) {$#3$};}
 \newcommand{\rv}[3]{\draw (#1-.13,#2-.5) rectangle (#1+.13,#2+.5);
  \node[right,align=left] at (#1+.15,#2) {#3};}
 \newcommand{\capH}[3]{\draw (#1-.09,#2-.34)--++(0,.68) (#1+.09,#2-.34)--++(0,.68);
  \node[above] at (#1,#2+.32) {$#3$};}
-% 局部坐标以基极水平线与集电极竖线的交点为原点。
+
 \newcommand{\npn}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
  \draw[very thick] (-.58,-.34)--(-.58,.34);
  \draw (-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.8);
@@ -33,10 +30,11 @@
  \node at (.77,0) {$A_{#3}$};
 \end{scope}}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
-\question{一、（25 分）简答题}{每小题 5 分，共 5 小题。}
+\NWPart{一、简答题}{25 分}
+每小题 5 分，共 5 小题。
 \begin{enumerate}[label=(\arabic*)]
     \item 简述二极管的伏安特性。
     \item 分析一阶有源低通滤波电路的幅频特性。
@@ -47,7 +45,8 @@
 
 
 \vfill
-\question{二、（15 分）}{放大电路如图 1(a) 所示，晶体管 $r_{bb^{\prime}}=1.2\,\mathrm{k}\Omega$，$\beta=80$，$U_{BE}=0.7\,\mathrm V$，$U_T=26\,\mathrm{mV}$。}
+\NWPart{第二题}{15 分}
+放大电路如图 1(a) 所示，晶体管 $r_{bb^{\prime}}=1.2\,\mathrm{k}\Omega$，$\beta=80$，$U_{BE}=0.7\,\mathrm V$，$U_T=26\,\mathrm{mV}$。
 \begin{enumerate}
  \item 求静态工作点；
  \item 求电压放大倍数、输入电阻、输出电阻；
@@ -81,7 +80,8 @@
 \end{center}
 \vfill
 \begin{minipage}{.39\linewidth}
-\question{三、（15 分）}{电路如图 2 所示。}
+\NWPart{第三题}{15 分}
+电路如图 2 所示。
 \begin{enumerate}
  \item 判断电路引入的是哪种组态的交流负反馈？
  \item 求反馈系数；
@@ -89,7 +89,7 @@
 \end{enumerate}
 \end{minipage}\hfill
 \begin{minipage}{.60\linewidth}\centering
-\begin{tikzpicture}[scale=.82]
+\begin{tikzpicture}[scale=.76]
  \npn{0}{0}{1}\npn{3.05}{1.35}{1}
  \draw (-2.05,0) node[dot]{}--(-1,0) (-2.05,0)--(-2.05,1.65)
  (-2.05,2.65)--(-2.05,4)--(0,4) node[dot]{}--(3.05,4) node[dot]{}--(4.45,4) node[port]{} node[right=2pt] {$+V_{CC}$};
@@ -122,7 +122,8 @@
 \end{tikzpicture}\par 图 2
 \end{minipage}
 \newpage
-\question{四、（15 分）}{运算电路如图 3 所示。}
+\NWPart{第四题}{15 分}
+运算电路如图 3 所示。
 \begin{enumerate}
  \item $A_1$、$A_2$ 分别构成哪种运算电路？
  \item 求 $u_{O2}$ 的表达式；
@@ -150,7 +151,8 @@
 \end{tikzpicture}\par 图 3\par}
 \vfill
 \begin{minipage}{.47\linewidth}
-\question{五、（15 分）}{双端输入、双端输出差分放大电路如图 4 所示，$T_1$ 管和 $T_2$ 管的 $\beta$ 均为 40，$r_{be}$ 均为 $5\,\mathrm{k}\Omega$。}
+\NWPart{第五题}{15 分}
+双端输入、双端输出差分放大电路如图 4 所示，$T_1$ 管和 $T_2$ 管的 $\beta$ 均为 40，$r_{be}$ 均为 $5\,\mathrm{k}\Omega$。
 \begin{enumerate}
  \item 画出差模微变等效电路；
  \item 求差模放大倍数 $A_d$；
@@ -177,7 +179,8 @@
 \end{tikzpicture}\par 图 4
 \end{minipage}
 \vfill
-\question{六、（15 分）}{三角波发生电路如图 5 所示。}
+\NWPart{第六题}{15 分}
+三角波发生电路如图 5 所示。
 \begin{enumerate}
  \item $A_1$、$A_2$ 分别构成哪种电路？
  \item 画出 $A_1$ 构成电路的电压传输特性曲线；
@@ -210,7 +213,4 @@
  \draw (8.65,-.35)--(10.45,-.35) node[port]{} node[right=2pt] {$u_O$};
 \end{tikzpicture}\par 图 5\par}
 \vfill
-{\small\centering
-闭卷\quad A 卷\quad 印数 187\quad 出题院系：信息学院\quad 出题日期：2024 年 11 月 18 日\\
-出题人：陈晓璇、孟娜、姜博、周延\par}
 \end{document}

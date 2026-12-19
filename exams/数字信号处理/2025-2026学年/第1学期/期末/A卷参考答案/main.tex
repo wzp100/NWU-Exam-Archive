@@ -1,27 +1,18 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
-% 在本文件所在目录运行 latexmk -xelatex main.tex，自动补全页码引用。
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
-\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
 \usepackage{amsmath,amssymb,enumitem,fancyhdr,lastpage,tabularx,booktabs}
 \usepackage{xcolor}
-\definecolor{ink}{HTML}{183951}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small 西北大学\quad 2025--2026 学年第一学期期末考试}
-\fancyhead[R]{\small\heiti 数字信号处理\quad A 卷参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
+
 \setlength{\parindent}{0pt}
 \setlist[enumerate,1]{label=\arabic*.,leftmargin=1.9em,labelsep=.55em,topsep=4pt,parsep=0pt}
 \setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.9em,topsep=3pt,parsep=0pt,itemsep=3pt}
-\newcommand{\parttitle}[2]{\par\medskip
-  {\color{ink}\heiti\large #1}\quad{\small #2}\par\nobreak}
+
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{key}{HTML}{86511C}
-\newcommand{\q}[2]{\par\medskip
-  {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak\smallskip}
+
+\newcommand{\q}[2]{\par\smallskip
+  {\heiti\large\color{ink}#1}\hfill{\small\color{key}关键词\enspace #2}\par\nobreak}
 \newcommand{\step}[1]{\par\smallskip{\heiti\color{ink}#1}\enspace}
 \newcommand{\tip}[2]{\par\smallskip
   \begingroup\small\color{tealnote}\setlength{\fboxsep}{6pt}%
@@ -36,16 +27,17 @@
 \newcommand{\pole}[2]{\draw[key,very thick] (#1-.065,#2-.065)--(#1+.065,#2+.065) (#1-.065,#2+.065)--(#1+.065,#2-.065);}
 \newcommand{\zeroat}[2]{\draw[ink,thick,fill=white] (#1,#2) circle[radius=2.2pt];}
 \newcommand{\figtext}[1]{\par{\small\color{ink}#1}}
-\newenvironment{diagram}{\par\smallskip\begingroup\centering\small}{\par\endgroup\smallskip}
+\newenvironment{diagram}{\par\begingroup\centering\small}{\par\endgroup}
 \usepackage{graphicx,xcolor}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
 
 
-\parttitle{一、单选题}{答案速查与第 1--5 题解析}
+\NWPart{一、单选题}{答案速查与第 1--5 题解析}
 \begin{diagram}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{8}{c}@{}}
@@ -105,7 +97,8 @@ $\omega_0=\Omega_0T=10\times0.001=\boxed{0.01\,\mathrm{rad}/\text{样点}}$。
 \end{diagram}
 \begingroup
 \setlength{\parskip}{0pt}
-\nextpart{一、单选题\quad 第 6--8 题}
+\newpage
+\NWPart{一、单选题}{第 6--8 题}
 \q{6．D\quad 12 次复数乘法}{基 2 FFT、共享乘积}
 $8=2^3$，共 3 级，每级 $8/2=4$ 个蝶形。每个蝶形先算 $t=Wb$，再算 $a+t$、$a-t$。
 按标准计数，复乘次数为 $4\times3=\boxed{12}$，复加次数为 $2\times12=24$。
@@ -119,7 +112,7 @@ $\boxed{\omega=\Omega T}$（模 $2\pi$）。若 $\Omega$ 增加 $2\pi/T$，数�
 \q{8．D\quad 反对称且长度为偶数}{线性相位、高通、端点响应}
 \step{先明确题中的分类。}
 按对称性分两类，第二类对应四型中的 III、IV 型，满足
-$\boxed{h(n)=-h(N-1-n)}$。
+\[ \boxed{h(n)=-h(N-1-n)}. \]
 \begin{diagram}
 \begin{tikzpicture}[x=.68cm,y=.33cm]
  \foreach \u/\txt in {0/{奇数长度},7.2/{偶数长度}}{
@@ -179,7 +172,8 @@ $\sum_k|h(k)|<\infty$。若 $|x(n)|\le M$，则 $|y(n)|\le M\sum_k|h(k)|$。
 \end{diagram}
 \tip{判题顺序}{对因果有理系统，稳定等价于约分后全部极点都在单位圆内。}
 \endgroup
-\nextpart{二、简答题\quad 卷积与 FFT}
+\newpage
+\NWPart{二、简答题}{卷积与 FFT}
 \q{2．线性卷积与循环卷积}{序列长度、补零、回绕}
 \step{从下标看区别。}
 设 $x,h$ 分别从下标 0 开始，有效长度为 $L,M$。线性卷积时，序列在区间外取零。
@@ -250,7 +244,8 @@ $Y(k)=X(k)H(k)$，再做 $N$ 点 IDFT，保留前 $L+M-1$ 个样点。
 对输入 $a,b$，先暂存 $t=Wb$ 和原 $a$，再把 $a+t$、$a-t$ 写回原来的两个地址。
 每级完成后复用同一组 $N$ 个存储位置。常用实现以倒位序 $0,2,1,3$ 输入，自然序输出。
 \tip{复杂度}{递归至 2 点，每级 $N/2$ 个蝶形，共 $\log_2 N$ 级。每个蝶形共享一次复乘，另用两次复加，减法按加法计。}
-\nextpart{二、简答题\quad 数字滤波器}
+\newpage
+\NWPart{二、简答题}{数字滤波器}
 \q{4．比较 IIR 与 FIR 系统}{冲激响应、反馈、稳定性、相位}
 判断时在零初始状态输入 $\delta(n)$，看 $h(n)$ 是否在有限个样点之后恒为零。
 \begin{diagram}
@@ -309,7 +304,8 @@ $Y(k)=X(k)H(k)$，再做 $N$ 点 IDFT，保留前 $L+M-1$ 个样点。
 换用汉宁窗、海明窗或凯泽窗可压低旁瓣，代价是同长度下过渡带通常变宽。
 \tip{设计顺序}{先按允许波纹选窗，再按过渡带宽调整长度。若换窗后过渡带太宽，可增加抽头数并重新检查频响。}
 
-\nextpart{三、计算题\quad 第 1 题}
+\newpage
+\NWPart{三、计算题}{第 1 题}
 \q{两个系统是否线性时不变}{叠加性、零输入、齐次性、延迟检验}
 判断 LTI 时需要分别检查线性和时不变性。线性要求对任意实数 $c_1,c_2$ 和输入 $x_1,x_2$，
 \[
@@ -371,7 +367,8 @@ $[x(n-m)]^2$，故时不变。结论仍为\textbf{非线性、时不变}。
 \end{diagram}
 \tip{判断小结}{零输入有非零输出可以否定线性。零输入输出为零却不能证明线性。两个系统都不满足 LTI 的全部条件。}
 
-\nextpart{三、计算题\quad 第 2 题}
+\newpage
+\NWPart{三、计算题}{第 2 题}
 \q{求 4 点与 8 点 DFT}{旋转因子、补零、实序列共轭对称}
 由冲激的抽样位置直接读出 $x(0)=1,x(1)=2,x(2)=3,x(3)=4$。取 $W_N=\ee^{-\jj2\pi/N}$，
 \[
@@ -434,7 +431,8 @@ $k$ & $X_8(k)$ & $k$ & $X_8(k)$\\\midrule
 \end{diagram}
 \tip{验算}{8 个频点之和应为 $8x(0)=8$。三对共轭项虚部相消，实部共为 $2(1-\sqrt2-2+1+\sqrt2)=0$，再加 $10-2=8$。}
 
-\nextpart{四、综合题\quad 第 1 题}
+\newpage
+\NWPart{四、综合题}{第 1 题}
 \q{双边指数序列 $x(n)=a^{-|n|}$}{分段求和、收敛域交集、零极点}
 已知 $|a|>1$。先分开非负和负下标：当 $n\ge0$ 时，$x(n)=a^{-n}$；
 当 $n<0$ 时，$|n|=-n$，所以 $x(n)=a^n$。将 $n=0$ 只计入第一段。
@@ -498,7 +496,8 @@ $|a|>1$ 保证 $a\ne a^{-1}$。分子为零给出零点 $z=0$，分母为零给�
 \end{minipage}
 \tip{收敛性检查}{单位圆位于圆环内，与 $\sum_n|x(n)|=1+2\sum_{n=1}^{\infty}|a|^{-n}=1+2/(|a|-1)<\infty$ 相符。零点按有理式的延拓确定，原点不在原级数的收敛域内。}
 
-\nextpart{四、综合题\quad 第 2 题}
+\newpage
+\NWPart{四、综合题}{第 2 题}
 \q{由差分方程分析因果滤波器}{因式分解、稳定性、直接 I 型}
 \step{（1）零初始条件下取 $Z$ 变换。}
 用 $y(n-k)\leftrightarrow z^{-k}Y(z)$，将所有含 $Y$ 的项放在左边：
@@ -567,7 +566,8 @@ $|a|>1$ 保证 $a\ne a^{-1}$。分子为零给出零点 $z=0$，分母为零给�
 \end{tikzpicture}
 \end{diagram}
 \tip{首项验算}{输入单位冲激，静止初态下 $y(0)=1$，$y(1)=1/3+3/4=13/12$。代入上面的 $h(n)$，在 $n=1$ 也得到 $5/3-7/12=13/12$。}
-\nextpart{四、综合题\quad 第 3 题}
+\newpage
+\NWPart{四、综合题}{第 3 题}
 \q{脉冲响应不变法与直接 II 型}{部分分式、极点映射、共用延时}
 \step{（1）分解模拟系统函数。}
 $2s^2+3s+1=2(s+\tfrac12)(s+1)$。设两个分式的分子为 $A,B$，通分后有

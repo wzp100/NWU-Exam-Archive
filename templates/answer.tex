@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% 复制到正式卷目录，改名 main.tex。catalog.json 的 layout 使用 v2。
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+% 仅在此处加载课程需要的额外宏包和绘图命令。
+\begin{document}
+\input{archive.tex}
+
+% 与试卷逐题对应。替换所有占位内容，核对真实署名和原附答案的来源。
+\NWPart{一、选择题}{共 … 分}
+\NWQuick{2}{1&2}{…&…}
+\NWSolution{1.}{关键词}说明正确项的依据及其余选项不成立的原因。
+\NWSolution{2.}{关键词}写清适用条件，必要时给出反例。
+
+\NWPart{二、填空题}{共 … 分}
+\begin{NWQuickList}
+1 & 按空格先后列答案\\
+\end{NWQuickList}
+\NWSolution{1.}{关键词}给出推导或定义，核对单位、符号和范围。
+
+\NWPart{三、计算与证明题}{共 … 分}
+\NWSolution{1.}{关键词}列出已知量、未知量、正方向和必要假设。
+\NWStep{（1）}写出适用公式，代入并给出含单位的结果。
+\NWStep{（2）}说明如何使用第一问的结果。
+\NWStep{验算}用另一条关系、量纲或边界值核查。
+% \NWTip{其他约定}{简要说明采用其他约定时，结论如何变化。}
+
+\NWSolution{2.}{关键词}说明证明思路与关键条件。
+\NWStep{证明}逐步给出推理依据，最后回到命题本身。
+\end{document}

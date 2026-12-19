@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}锁相技术与频率合成}
-\fancyhead[R]{\footnotesize 2019–2020学年\quad 第2学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,18 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空速查}{采用正弦鉴相器，角频率单边范围}
+\NWPart{一、填空速查}{采用正弦鉴相器，角频率单边范围}
 设 $K$ 是折合到角频率的最大控制频移，$\Delta\omega_0$ 为固有频差，$A$ 为角频率阶跃幅度。
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}rXrX@{}}
@@ -87,7 +61,7 @@ B_L=\int_0^\infty |H(\iu2\pi f)|^2\ddt f
 \]
 积分可先以 $x\mapsto1/x$ 得等值积分，两式相加后令 $y=x-1/x$ 化为反正切。双边积分为 $K/2$。
 \keypt{15｜平均模数}设有 $m$ 次除 58，则 $57(100-m)+58m=5738$，得 $m=38$，余 62 次。
-\Q{二、简答题}{非线性相位模型与小信号模型}
+\NWPart{二、简答题}{非线性相位模型与小信号模型}
 \keypt{1｜相位模型}各相位相对于自由振荡相位计，$K_v$ 用 $\mathrm{rad/(s\cdot V)}$ 表示。
 \begin{center}
 \begin{tikzpicture}[font=\small]
@@ -113,7 +87,7 @@ H_e(s)=\frac1{1+H_o}.
 \keypt{4｜跳周}展开的相差由一个稳定区越到相邻区，净增或净减约 $2\pi$，相当于多计或少计一个周期。跳周后仍可能重新锁定。
 \keypt{5｜捕获}初始差频在捕获带内时，先经历可能伴有多次跳周的频率牵引。差频足够小时转入相位快捕，最后由阻尼衰减过渡到稳态。同步带内并不必然能从任意初态自行捕获。
 \newpage
-\Q{三、计算题}{各频带先报正向边界，负向对称}
+\NWPart{三、计算题}{各频带先报正向边界，负向对称}
 \keypt{1｜一阶环的频率平衡}以 Hz 计，最大控制频移为 $K_f=1.5\times2=3\,\mathrm{kHz}$。瞬时频差为 $f-f_o-3\sin\phi$（kHz），$f_o=10\,\mathrm{kHz}$。
 \begin{enumerate}[label=（\arabic*）]
 \item $12.5-10=2.5<3$，可以保持锁定。稳定相差为 $\arcsin(5/6)\approx56.44^\circ$。
@@ -144,7 +118,7 @@ q\simeq\frac{\int_0^{2\pi}\sin\phi/(v-a\sin\phi)\ddt\phi}
 \]
 解出 $d=(1-a/2)q+a/(2q)$，其最小值为 $\sqrt{a(2-a)}=\sqrt5/3$。故捕获边界约为 $K_\omega\sqrt5/3$，确有 $\Delta\omega_L<\Delta\omega_P<\Delta\omega_H$。
 \newpage
-\Q{第三题的模型核验}{近似带宽和指定初态下的临界值}
+\NWPart{第三题的模型核验}{近似带宽和指定初态下的临界值}
 \Hint{原题没有注明快捕的初态和判据。前页是快慢分量估算，以下数值专指所列非线性模型和判据。}
 \keypt{单位核对}若将 $10\,\mathrm{Hz}$ 直接当成 $K_\omega=10\,\mathrm{rad/s}$，估算依次得 $10,\ 7.454,\ 3.333\,\mathrm{rad/s}$。不能同时使用两种单位。
 \keypt{数值复核}在相差单调转动时，以相差作自变量，建立一圈后的映射 $P(q_0)=q(2\pi)$。
@@ -153,7 +127,7 @@ q\simeq\frac{\int_0^{2\pi}\sin\phi/(v-a\sin\phi)\ddt\phi}
 \]
 用四阶龙格库塔法找转动解的折叠边界 $P(q_0)=q_0,\ P'(q_0)=1$。按 $20\pi$ 取值，分别用每周 480、960 步，均得 $q_0\approx0.419851$、$d\approx0.745532$，即 $46.843\,\mathrm{rad/s}$，与前页慢变量结果相差约 $0.011\,\mathrm{rad/s}$。
 若规定从 $\phi=q=0$ 突加频差，首次相差峰值不得越过 $\pi-\arcsin d$，对时间积分并二分频差，得临界约 $28.083\,\mathrm{rad/s}$。这项检验保留了快捕过程中慢支路的变化，故比冻结慢支路的估值大。
-\Q{四、综合题}{双模预分频与吞脉冲计数}
+\NWPart{四、综合题}{双模预分频与吞脉冲计数}
 \keypt{（1）原理框图}设主计数器计满 $B$ 次，吞脉冲计数器计满 $A$ 次。每轮先用 101 模，计满 $A$ 后切至 100 模，主计数器满时重装两者。
 \begin{center}
 \begin{tikzpicture}[font=\small]

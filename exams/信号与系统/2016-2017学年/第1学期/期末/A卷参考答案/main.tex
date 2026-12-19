@@ -1,34 +1,7 @@
 % !TeX program = xelatex
-% !TeX encoding = UTF-8
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
-\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,graphicx,xcolor,tikz}
-\usepackage{siunitx,enumitem,booktabs,array,tabularx,multicol,fancyhdr,lastpage,needspace}
-\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,automata,graphs}
-\definecolor{ink}{HTML}{183951}
-\definecolor{key}{HTML}{86511C}
-\definecolor{tealnote}{HTML}{006459}
-\definecolor{archiveink}{HTML}{183951}
-\definecolor{archivegreen}{HTML}{006459}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt plus 1pt minus 1pt}
-\setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.05em}
-\setlist[enumerate,2]{label=（\arabic*）,leftmargin=3em}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{ink}信号与系统}
-\fancyhead[R]{\footnotesize 2016–2017学年\quad 第1学期\quad 参考答案}
-\fancyfoot[C]{\small 第 \thepage{} 页\enspace / \enspace 共 \pageref{LastPage} 页}
-\newcommand{\Q}[2]{\par\Needspace{3.7\baselineskip}\medskip{\large\color{ink}\heiti #1}\enspace{\small\color{key}#2}\par\nobreak\smallskip}
-\newcommand{\K}[1]{{\color{key}\heiti #1}}
-\newcommand{\Hint}[1]{\par\smallskip\begingroup\small\color{tealnote}\setlength{\fboxsep}{5pt}\noindent\colorbox{tealnote!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
-\newcommand{\Warn}[1]{\par{\small\color{key}\heiti 校注\quad\songti #1\par}}
-\newcommand{\Space}[1]{\par\nobreak\vspace{#1}\par}
-\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
-\raggedbottom
-\allowdisplaybreaks[2]
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/exam-subjects.tex}
 \newcommand{\gap}[1][2.25cm]{\underline{\makebox[#1]{\strut}}}
 \newcommand{\pick}{（\hspace{1.2em}）}
 \newcommand{\four}[4]{\par\nobreak\begin{tabularx}{\linewidth}{@{}XXXX@{}}A.\ #1&B.\ #2&C.\ #3&D.\ #4\end{tabularx}\par}
@@ -38,17 +11,18 @@
 \newcommand{\eu}{\mathrm{e}}
 \newcommand{\ddt}{\,\mathrm{d}}
 \newcommand{\sincf}{\operatorname{sinc}}
-\newcommand{\sname}{\par{\small 姓名\gap[20mm]\hfill 年级\gap[17mm]\hfill 院系\gap[21mm]\hfill 专业\gap[19mm]\hfill 学号\gap[24mm]}\par}
+
 \tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
 
 \usetikzlibrary{decorations.markings}
 \tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
-\usepackage[hidelinks,bookmarks=false]{hyperref}
+
 \begin{document}
 \input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}
-\Q{一、填空题}{速查}
+\NWPart{一、填空题}{速查}
 \begin{enumerate}[itemsep=1pt]
 \item 加法器、比例乘法器、积分器。
 \item $\dfrac13 F(-\iu\omega/3)$。
@@ -57,7 +31,7 @@
 \end{enumerate}
 \keypt{1、2　运算和尺度}三类运算分别实现求和、常数加权与状态积分。令 $v=-3t$，积分方向改变、雅可比绝对值为 $1/3$，核变为 $\eu^{\iu\omega v/3}$，得到第 2 题结果。
 \keypt{3、4　抽样及因式}冲激截取 $t=1$，得 $\eu^{-(1-2)}=\eu$。分母 $(s+2)(s+3)$ 与分子 $s+1$ 互素，根即相应极点和零点。
-\Q{二、简答题}{每题 6 分}
+\NWPart{二、简答题}{每题 6 分}
 \keypt{1　稳定性}有界输入产生有界零状态输出称 BIBO 稳定。普通连续 LTI 冲激响应的充要条件是 $\int_{-\infty}^{\infty}|h(t)|\ddt t<\infty$。充分性由卷积上界直接得出，必要性可在固定时刻用反向共轭相位的有界输入检验。相应收敛域包含虚轴；对因果且分子次数不高于分母的有理系统，所有极点在开左半平面，有限直通项单独处理。
 \keypt{2　时间和带宽}在 $[-\tau/2,\tau/2]$ 取 1 的门函数，频谱为
 \[
@@ -67,7 +41,7 @@
 单边第一零点为 $2\pi/\tau$ rad/s，即 $1/\tau$ Hz。脉宽越短，频带越宽；严格而言旁瓣无限延伸。
 \keypt{3　采样率}原带宽 $30$ Hz，临界采样率 $2\times30=60$ Hz，间隔为 $1/60$ s，约 $16.67$ ms。时间压缩为原来一半，最高频率加倍为 $60$ Hz，临界率为 $120$ Hz。端点有离散谱线时采样率宜严格高于该值。
 \keypt{4　无失真条件}若 $y(t)=Kf(t-t_d)$，则输入各频率分量上必须有 $H(\iu\omega)=K\eu^{-\iu\omega t_d}$。幅度保持常数，去掉整体常相位后相位随频率线性变化，群延时为 $t_d$。
-\Q{三、计算题}{1、2　因果卷积与拉氏变换}
+\NWPart{三、计算题}{1、2　因果卷积与拉氏变换}
 \keypt{1　重叠区间}同时满足 $\lambda\ge0$ 和 $t-\lambda\ge0$，所以 $t<0$ 时为零，$t\ge0$ 时
 \[
  \int_0^t\eu^{-2\lambda}\ddt\lambda=\tfrac12(1-\eu^{-2t}).
@@ -75,7 +49,7 @@
 合并得 $\frac12(1-\eu^{-2t})u(t)$。其导数正是 $f_1(t)$，与 $f_2'= \delta$ 相符。
 \keypt{2　乘以时间}由 $\eu^{-3t}u(t)\leftrightarrow1/(s+3)$，得 $F(s)=-\ddt[1/(s+3)]/\ddt s=1/(s+3)^2$。积分 $\int_0^\infty t\eu^{-(s+3)t}\ddt t$ 需 $\Re s>-3$。
 \newpage
-\Q{三、计算题（续）}{3、4　零状态响应与流图}
+\NWPart{三、计算题（续）}{3、4　零状态响应与流图}
 \keypt{3　部分分式}$Y=HF=1/[(s+1)(s+2)]=1/(s+1)-1/(s+2)$，所以 $y(t)=(\eu^{-t}-\eu^{-2t})u(t)$。初值为零且 $y'+2y=f$，吻合。
 \keypt{4　负反馈节点}记第一个积分器前的节点量为 $W$，三个积分器输出为 $X_1,X_2,X_3$，则
 \[
@@ -88,7 +62,7 @@
 \]
 验算：取 $s=1$ 时 $X_1=X_2=X_3=F/16$，得 $Y/F=1/16$。高频主项 $2/s$ 也符合最短路径。
 
-\Q{四、1}{零状态响应和零输入响应}
+\NWPart{四、1}{零状态响应和零输入响应}
 单边变换给出
 \[
  (s+2)(s+3)Y=2F(s)+(s+5)y(0^-)+y'(0^-).
@@ -105,13 +79,13 @@
  y_x(t)=4\eu^{-2t}-3\eu^{-3t}\quad(t\ge0).
 \]
 验算：$4-3=1,\ -8+9=1$。
-\Q{四、2}{两支路均为正号}
+\NWPart{四、2}{两支路均为正号}
 按图 $Y=G(F+KY)$，故
 \[
  H(s)=\frac G{1-KG}=\frac{s}{s^2+(4-K)s+4}.
 \]
 二阶特征式各系数为正，即 \Ans{$K<4$}。边界 $K=4$ 有极点 $\pm2\iu$，$K>4$ 两根实部之和为正，均不稳定。$K=0$ 时退化为原子系统，核对无误。
-\Q{四、3}{RC 分压与阶跃响应}
+\NWPart{四、3}{RC 分压与阶跃响应}
 电容阻抗为 $1/(\iu\omega C)$，按上正下负的参考方向分压得
 \[
  H(\iu\omega)=\frac{1/(\iu\omega C)}{R+1/(\iu\omega C)}
