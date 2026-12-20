@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{amsmath,amssymb,enumitem}
+\begin{document}
+\input{archive.tex}
+\NWNote{答案说明}{本答案为依据照片题面整理的非官方解答。A 卷有裁切题干，无法确认处均按可见文字说明。}
+\NWPart{一、选择题速查}{答案}
+\begin{center}B，A，C，D，二阶非线性偏微分方程（原选项疑印“三阶”）。\end{center}
+\NWPart{一、选择题解析}{}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 复解析函数在区域内可逐次求导，选 B。
+\item $\overline z$ 处处连续，其他命题不成立，选 A。
+\item 奇点 $0,-1,-4$ 将以 0 为中心的区域分成 $0<|z|<1$、$1<|z|<4$、$|z|>4$ 三个环域，选 C。
+\item $\ln\sqrt{x^2+y^2}$ 在原点以外调和，选 D。
+\item 最高阶导数为二阶，且含 $\sin u$，故为二阶非线性偏微分方程。原图选项的“ 三阶”字样疑为印刷错误。
+\end{enumerate}
+\NWPart{二、填空题}{}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 欧拉公式。
+\item $R=\infty$，因为系数比值检验给出整函数。
+\item $u_t=\dfrac{k}{c\rho}u_{xx}+\dfrac{F(x,t)}{c\rho}$。
+\item 两端点为 $x-\sqrt3t$ 与 $x+\sqrt3t$，即区间 $[x-\sqrt3t,x+\sqrt3t]$。
+\item 依赖区域。
+\end{enumerate}
+\NWPart{三、解答题}{}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 利用标准积分 $\int_0^{2\pi}(a+b\cos\theta)^{-1}d\theta=2\pi/\sqrt{a^2-b^2}$，得 $\boxed{\pi/2}$。
+\item $e^z-1$ 在 $z=2k\pi i$ 处有一阶零点。$k\ne0$ 时为一阶极点；在 $z=0$ 处 $1/(e^z-1)-1/z$ 可去，展开为 $-1/2-z/12+\cdots$。
+\item 设 $u=\sum_{n\ge1}q_n(t)\sin nx$。则 $q_1(0)=1$，其余 $q_n(0)=0$，且
+\[
+ q_n'(0)=\frac2\pi\int_0^\pi x^2\sin nx\,dx=-\frac{2\pi(-1)^n}{n}+\frac{4((-1)^n-1)}{\pi n^3}.
+\]
+因此
+\[
+ u=\sin x\cos(at)+\sum_{n=1}^{\infty}\frac{q_n'(0)}{an}\sin(nx)\sin(ant).
+\]
+\item 物理上可视为长度为 1、两端保持零温度的均匀细杆热传导。边界条件给出两端温度，初值给出 $t=0$ 时温度分布。分离变量得
+\[
+ u(x,t)=2e^{-a^2\pi^2t}\sin(\pi x).
+\]
+代回可得 $u_t=a^2u_{xx}$，并满足边界、初值条件。
+\end{enumerate}
+\end{document}

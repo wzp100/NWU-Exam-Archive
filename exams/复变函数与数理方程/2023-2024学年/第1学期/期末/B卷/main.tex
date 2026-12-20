@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{amsmath,amssymb,enumitem}
+\begin{document}
+\input{archive.tex}
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item $1+i\sqrt3$ 的指数形式为（\quad）。\quad A. $2e^{i\pi/3}$\quad B. $e^{i\pi/3}$\quad C. $2e^{-i\pi/3}$\quad D. $2e^{i\pi/6}$
+\item $z=\pi$ 是 $\dfrac{\sin z}{z-\pi}$ 的（\quad）。\quad A. 可去奇点\quad B. 二阶极点\quad C. 一阶零点\quad D. 本质奇点
+\item 洛朗级数的正则部分是（\quad）。\quad A. 主要部分\quad B. 解析部分\quad C. 无穷部分\quad D. 都不对
+\item 以下命题正确的选项是（\quad）。
+\begin{enumerate}[label=\Alph*.]
+\item $i<2i$\item 零的辐角是零\item 仅存在一个实数 $z$ 使 $1/z=-z$\item $\dfrac1i\,\overline z=\overline{iz}$
+\end{enumerate}
+\item 一维杆中每点都在发散热量，热流密度为 $F(x,t)$，热传导系数为 $k$，截面先热、体密度为 $\rho$，比热为 $c$，则热传导方程是（\quad）。
+\begin{enumerate}[label=\Alph*.]\item $u_{tt}=a^2u_{xx}+F/(c\rho)$\item $u_t=a^2u_{xx}+F/(c\rho)$\item $F_{tt}=a^2F_{xx}+u/(c\rho)$\item $F_t=a^2F_{xx}+u/(c\rho)$\end{enumerate}
+\end{enumerate}
+\NWPart{二、填空题}{每题 4 分，共 20 分}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 设 $z_0$ 为复函数 $f(z)$ 的可去奇点，则 $f(z)$ 在该点处的留数为\underline{\hspace{35mm}}。
+\item $\dfrac{\sin z}{z}$ 的孤立奇点为\underline{\hspace{35mm}}。
+\item 幂级数 $\displaystyle\sum_{n=0}^{\infty}\frac{z^n}{n!}$ 的收敛半径为\underline{\hspace{35mm}}。
+\item 边值问题 $X''+\lambda X=0,\ X'(0)=0,\ X(\pi)=0$ 的固有值为\underline{\hspace{28mm}}，固有函数为\underline{\hspace{28mm}}。
+\item 长为 $\pi$ 的两端固定弦的自由振动，初始位移为 $x\sin2x$，初始速度为 $\cos2x$，其定解条件是\underline{\hspace{20mm}}。
+\end{enumerate}
+\NWPart{三、解答题}{共 60 分}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 计算 $\displaystyle\oint_{|z|=2}\frac{z}{(8-z^2)(z+i)}\,dz$。（10 分）
+\item 求函数 $\displaystyle\frac{\sin z^3}{z^6}$ 在 $0<|z|<\infty$ 内的洛朗展开式。（10 分）
+\item 函数 $\displaystyle f(z)=\frac1{e^z-1}-\frac1z$ 有哪些奇点？各属何种类型并说明阶数。（10 分）
+\item 用分离变量法解下列混合问题。（15 分）
+\[
+ u_{tt}=a^2u_{xx},\quad u(0,t)=u(\pi,t)=0,\quad u(x,0)=\sin x,\quad u_t(x,0)=x^2.
+\]
+\item 解问题（15 分）
+\[
+ u_t=a^2u_{xx},\qquad u(x,0)=1-2x+3x^2.
+\]
+\NWNote{原图未显示}{第 5 题的空间范围和边界条件在照片中未完整显示。上式按整条实线上的热方程初值问题理解，若原卷另有边界条件，应以清晰原件为准。}
+\end{enumerate}
+\end{document}

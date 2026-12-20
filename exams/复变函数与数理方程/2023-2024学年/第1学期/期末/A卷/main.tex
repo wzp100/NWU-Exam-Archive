@@ -1,0 +1,57 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{amsmath,amssymb,enumitem}
+\begin{document}
+\input{archive.tex}
+\NWNote{排版说明}{本稿依据所附 A 卷照片重排。照片第 2 页左侧有裁切，无法确认的题干不作推测；照片中的手写内容不纳入题面。}
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 假设函数 $f(z)$ 在区域 $D$ 内解析，那么函数 $f(z)$ 在区域 $D$ 内（\quad）。
+\begin{enumerate}[label=\Alph*.]
+\item 在有限个点可导\quad \item 存在任意阶导数\quad \item 在无穷多个点可导\quad \item 存在有限个点不可导
+\end{enumerate}
+\item 以下命题正确的选项是（\quad）。
+\begin{enumerate}[label=\Alph*.]
+\item 函数 $f(z)=\overline z$ 在 $z$ 平面上处处连续
+\item 如果 $f'(a)$ 存在，那么 $f'(z)$ 在 $a$ 解析
+\item 每一个幂级数在它的收敛圆周上处处收敛
+\item 如果 $v$ 是 $u$ 的共轭调和函数，那么 $u$ 也是 $v$ 的共轭调和函数
+\end{enumerate}
+\item 函数 $f(z)=\dfrac{1}{z(z+1)(z+4)}$ 以 $z=0$ 为中心的各圆环内的洛朗展开式有（\quad）个。
+\begin{enumerate}[label=\Alph*.]\item 1\item 2\item 3\item 4\end{enumerate}
+\item 拉普拉斯方程 $u_{xx}+u_{yy}=0$ 的一个解是（\quad）。
+\begin{enumerate}[label=\Alph*.]
+\item $u=e^x\sin(xy)$\item $u=\sqrt{x^2+y^2}$\item $u=1/\sqrt{x^2+y^2}$\item $u=\ln\sqrt{x^2+y^2}$
+\end{enumerate}
+\item 微分方程 $u_{xx}+u_{yy}-\sin u=\ln(1+x^2)$ 是（\quad）。
+\begin{enumerate}[label=\Alph*.]
+\item 三阶线性偏微分方程\item 三阶非线性偏微分方程
+\item 三阶线性齐次微分方程\item 三阶非线性常微分方程
+\end{enumerate}
+\NWNote{原图疑误}{照片中的四个选项均印有“三阶”，但按最高导数阶数和含 $\sin u$ 的形式，方程应为二阶非线性偏微分方程。}
+\end{enumerate}
+\NWPart{二、填空题}{共 23 分}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 公式 $e^{ix}=\cos x+i\sin x$ 称为\underline{\hspace{35mm}}。
+\item 幂级数 $\displaystyle\sum_{n=0}^{\infty}\frac{nz^n}{n!}$ 的收敛半径为\underline{\hspace{35mm}}。
+\item 一维热传导问题中，热流密度为 $F(x,t)$，热传导系数为 $k$，密度为 $\rho$，比热为 $c$，其热传导方程为\underline{\hspace{45mm}}。
+\item 方程 $u_{tt}-3u_{xx}=0$ 的解 $u(x,t)$ 依赖过点 $(x,t)$ 的两条特征直线在 $x$ 轴所截得的区间\underline{\hspace{35mm}}。
+\item 对 $u|_{t=0}=\varphi(x),\ u_t|_{t=0}=\psi(x)$，两条特征直线与 $x$ 轴围成的三角形区域称为\underline{\hspace{18mm}}。
+\end{enumerate}
+\NWPart{三、解答题}{共 57 分}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 计算 $\displaystyle\int_0^{2\pi}\frac{d\theta}{5+3\cos\theta}$。（原图分值未完整显示。）
+\item 复数函数 $\displaystyle f(z)=\frac{1}{e^z-1}-\frac1z$ 有哪些奇点？各属何种类型并说明阶数。
+\item 一根长度为 $\pi$、两端固定的弦作自由振动，初始位移为 $\sin x$，初始速度为 $x^2$。写出定解问题并求其傅里叶解。
+\item 对定解问题
+\[
+ u_t=a^2u_{xx},\qquad u(0,t)=u(1,t)=0,\qquad u(x,0)=2\sin(\pi x),
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 简述一种符合该定解问题的物理过程。
+\item 简述上述定解问题的定解条件。
+\item 对上述定解问题进行傅里叶求解。
+\end{enumerate}
+\end{enumerate}
+\end{document}

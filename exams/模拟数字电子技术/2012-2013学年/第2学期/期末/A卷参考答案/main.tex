@@ -165,39 +165,54 @@
 选项&A&B&C&C&D&D&D$^*$&A&C&C&A&B&A&A&D\\\bottomrule
 \end{tabular}
 \end{center}
+\NWLegacyBookmark{1.}%
 \textbf{1．反向电流}\quad 温度升高时本征载流子浓度提高，可供反向漂移的少数载流子增加，普通二极管的反向饱和电流随之增大。
 
+\NWLegacyBookmark{2.}%
 \textbf{2．射极跟随器}\quad 共集电极电路由发射极输出，电压串联负反馈使输出电阻低。在通常可比的偏置及信号源下，晶体管基极侧的等效电阻折算到发射极约缩小为原来的 $1/(\beta+1)$。
 
+\NWLegacyBookmark{3.}%
 \textbf{3．集成工艺}\quad 邻近同类器件经历相近的工艺和温度变化，故参数匹配较好。绝对精度和温度不变性没有同样的保证。
 
+\NWLegacyBookmark{4.}%
 \textbf{4．电流串联}\quad 输入串联比较可提高输入电阻，减小取自信号源的电流。输出侧要稳定电流，故用电流取样。
 
+\NWLegacyBookmark{5.}%
 \textbf{5．偏置稳定}\quad 直流负反馈对静态量的偏移产生抵消作用。展宽通频带等是交流负反馈的典型作用。
 
+\NWLegacyBookmark{6.}%
 \textbf{6．负载法}\quad 用戴维南等效，$U_L=U_{\rm oc}R_L/(R_o+R_L)$。同负载时，
 \[
  R_{o\text{甲}}=(3/2-1)R_L=0.5R_L,\qquad R_{o\text{乙}}=(3/1-1)R_L=2R_L .
 \]
 甲输出掉压较少，输出电阻较小，选择 D。
 
+\NWLegacyBookmark{7.}%
 \textbf{7．反馈组态}\quad 恒流信号源适合并联比较，以降低输入电阻。按要求驱动较大负载电阻而保持电流的常见理解，选电流取样，提高输出电阻，使 $R_o\gg R_L$，即 D。
 \Hint{星号表示需要说明判据。“负载电阻的阻值大”单独不能指定要稳定电压还是电流。若要求电流输入、稳定电压输出，应取 B，电压并联负反馈。}
 
+\NWLegacyBookmark{8.}%
 \textbf{8．共模抑制}\quad 共模时两支发射极电流同向改变，长尾电阻的压降提供负反馈。纯差模时增量近似抵消，尾电阻影响很小。
 
+\NWLegacyBookmark{9.}%
 \textbf{9．集电极开路}\quad OC 门可共接一只上拉电阻。任一输出下拉即可使总线为低，均不下拉才为高，正逻辑实现线与。
 
+\NWLegacyBookmark{10.}%
 \textbf{10．触发器反馈}\quad A 取 $J=K=1$，B 取 $D=\bar Q$，两者都翻转。C 取 $J=Q,K=\bar Q$，由 $Q^+=J\bar Q+\bar K Q=Q$，初态为 0 则保持 0。D 取 $J=1,K=Q$，在初态 0 时第一拍已置 1，故只有 C 满足条件。
 
+\NWLegacyBookmark{11.}%
 \textbf{11．低有效编码}\quad 7 的正码为 111。题中三位分别有反线，按从高到低排列得到 000，故选 A。中间的点按三位输出分隔理解。可核\href{https://www.ti.com/lit/ds/symlink/sn74ls148.pdf}{74LS148 功能表}。
 
+\NWLegacyBookmark{12.}%
 \textbf{12．信息量}\quad 每个双稳态触发器记一位，8 位需要 8 个。
 
+\NWLegacyBookmark{13.}%
 \textbf{13．补零左移}\quad 保留低四位，相当于每拍乘 2 再取模 16。从 11 开始得到 $6,12,8,0$，对应 A。
 
+\NWLegacyBookmark{14.}%
 \textbf{14．差分输入}\quad 温度变化使匹配管产生近似相同的漂移，差分取出时相消，故可减小温漂。
 
+\NWLegacyBookmark{15.}%
 \textbf{15．最大模}\quad $N$ 个触发器共 $2^N$ 种组合，全部纳入循环时达到上限。选项用的小写 $n$ 即题干的 $N$。
 \newpage
 \NWPart{二、填空题}{每空 1 分，速查}
@@ -216,33 +231,44 @@
 10&饱和\\\bottomrule
 \end{tabular}
 \end{center}
+\NWLegacyBookmark{1.}%
 \textbf{1．PN 结}\quad 正向电压抵消部分内建势垒，使耗尽层变窄，扩散电流大。反偏时空间电荷区变宽，势垒升高，内部电场增强。在未击穿的正常范围内正向容易导电、反向仅有很小电流。
 
+\NWLegacyBookmark{2.}%
 \textbf{2．三极管结构}\quad 发射区重掺杂有利于提升发射效率，窄基区减少注入载流子在基区中的复合，集电结收集到的载流子因而增多。
 
+\NWLegacyBookmark{3.}%
 \textbf{3．级间耦合}\quad 直接耦合传递直流分量。阻容耦合可使各级静态偏置相互独立。变压器耦合便于阻抗变换。大电容和变压器不利于片上集成，集成电路常直接耦合。
 
+\NWLegacyBookmark{4.}%
 \textbf{4．差模与共模}\quad 取 $u_d=u_1-u_2$、$u_c=(u_1+u_2)/2$，反算 $u_1=u_c+u_d/2,\ u_2=u_c-u_d/2$。两个输入相同时共模分量应等于原输入，故第二空不能只写和。
 
+\NWLegacyBookmark{5.}%
 \textbf{5．抗扰性}\quad 简单比较器在单一阈值附近遇到噪声可反复翻转。滞回电路正反转换的阈值不同，回差范围内的微小扰动不会使输出反复跳变。
 
+\NWLegacyBookmark{6.}%
 \textbf{6．开关工作}\quad 普通双极型数字开关的两个稳态常为截止和饱和，分别近似断开与接通。
 
+\NWLegacyBookmark{7.}%
 \textbf{7．BCD}\quad 将十位 6 和个位 5 分别编码成四位二进制，得 0110 和 0101。直接将 65 整体转为二进制得到的 1000001 不符合逐位编码要求。
 
+\NWLegacyBookmark{8.}%
 \textbf{8．门符号}\quad （a）两输入恰有一个 1 时输出 1，故 $Y=A\bar B+\bar A B$。（b）主符号为与，输出有反相小圆圈，带三态标记和低有效使能端，令 $e$ 表示该端的实际电平，
 \[
  Y=\begin{cases}\overline{AB},&e=0,\\\mathrm{Z}\ (\text{高阻}),&e=1.\end{cases}
 \]
 例如 $A=B=1$ 且使能时，输出 0。高阻表示断开驱动，不等同于逻辑 0 或 1。
 
+\NWLegacyBookmark{9.}%
 \textbf{9．代数化简}\quad $Y=AB+(\bar A+\bar B)C=AB+\overline{AB}\,C=AB+C$，再两次取反得 $Y=\overline{\ \overline{AB}\cdot\overline{CC}\ }$。$C=1$ 时原式恒为 1，$C=0$ 时原式为 $AB$，与化简结果一致。
 
+\NWLegacyBookmark{10.}%
 \textbf{10．共射失真}\quad 图 1 下半周谷底变平。NPN 共射输出为集电极电压，导通增强时集电极电压降低，进入饱和后无法继续降低，故为饱和失真。截止失真会在上端削顶。
 \newpage
 \NWPart{三、1．分压偏置共射放大器}{12 分，保留基极负载效应}
 先说明模型。取硅管 $U_{BE}=0.70\,\mathrm V$，室温热电压 $U_T=26\,\mathrm{mV}$，忽略晶体管输出电阻的有限值。中频交流下各正常电容视为短路。电阻以下用 $\mathrm{k}\Omega$、电流用 $\mathrm{mA}$、电压用 $\mathrm V$ 代入。
 
+\NWLegacyBookmark{1.}%
 \textbf{（1）静态工作点}\quad 直流时三只电容均开路。基极偏置网络的戴维南电压、电阻以及总发射极电阻为
 \[
  U_{\rm th}=12\frac5{25+5}=2,\qquad R_B=25\parallel 5=\frac{25}{6},\qquad R_E=R_f+R_e=1.3.
@@ -259,6 +285,7 @@
 \]
 反算 $U_E=1.260\,\mathrm V,\ U_B=1.960\,\mathrm V,\ U_C=7.202\,\mathrm V$，满足 $U_C>U_B>U_E$，发射结正偏、集电结反偏，放大区假设成立。再验 $(12-U_B)/25-U_B/5=I_B$。
 
+\NWLegacyBookmark{2.}%
 \textbf{（2）中频参数}\quad $C_e$ 只旁路 $R_e$，$R_f$ 仍串在发射极。设基极小信号电流为 $i_b$，
 \[
  r_{be}=r_{bb'}+(1+\beta)\frac{U_T}{I_{EQ}}
@@ -274,6 +301,7 @@
 \]
 求 $R_o$ 时移去负载并使输入电压为零，$i_b=0$。外接测试电压只在集电极电阻上产生电流。负号说明两端按图中相同极性测量时，中频输出反相。
 
+\NWLegacyBookmark{3.}%
 \textbf{（3）$C_e$ 开路}\quad 直流通路不变。交流发射极电阻变为 $1.3\,\mathrm{k}\Omega$，有
 \[
  \dot A_u'=-\frac{250}{2.809+101\times1.3}=-1.864,\qquad

@@ -96,38 +96,53 @@
 5&3&10&同步、异步\\\bottomrule
 \end{tabular}
 \end{center}
+\NWLegacyBookmark{1.}%
 \textbf{1．五位补码}\quad 符号位为 1。减去 1 得到反码 10010，保留首位、其余各位取反得原码 11101。按补码权值反算 $-16+2+1=-13$，与 $-(1101)_2$ 一致。
 
+\NWLegacyBookmark{2.}%
 \textbf{2．分组转换}\quad 八进制为 $010\,110\,111.100\,101$，十六进制为 $1011\,0111.1001\,0100$。两者十进制值都是 $183+37/64$。
 
+\NWLegacyBookmark{3.}%
 \textbf{3．十进制代码}\quad 举常用的 8421 码和余 3 码。前者按各位权求和，后者对每个十进制数字先加 3 再编码。
 
+\NWLegacyBookmark{4.}%
 \textbf{4．全加器}\quad 两个待加位和一个低位进位共同决定和与进位，本位算术和可达 3。
 
+\NWLegacyBookmark{5.}%
 \textbf{5、6．地址容量}\quad $k$ 个选择位至多选 $2^k$ 路，因此 8 选 1 要 3 位。全译码时每一个输入组合对应一条输出线，合计 $2^n$ 条。
 
+\NWLegacyBookmark{7.}%
 \textbf{7．时序机}\quad 状态表用行、列给出现态、输入到次态和输出的对应，状态图用结点、箭头表示同一关系。若按输出模型分类，另有 Moore 型和 Mealy 型，分别对应只由状态决定输出和状态、输入共同决定输出。
 
+\NWLegacyBookmark{8.}%
 \textbf{8、9、10．存储与时钟}\quad 触发器有两个稳定状态，故存 $\log_2 2=1$ 位。同步电路中组合部分计算输出和激励，存储部分保存状态，各触发器共用时钟。按是否统一节拍分同步、异步。
 
 \NWPart{二、判断题}{每题 2 分}
 \textbf{速查}\quad 1 错，2 对，3 错，4 对，5 对，6 错。
 
+\NWLegacyBookmark{1.}%
 \textbf{1．权值}\quad 8421 码的四位各有固定权。格雷码即使只用两位，01 和 11 分别表示 1 和 2，若固定加权，10 应表示 1，实际却表示 3。
 
+\NWLegacyBookmark{2.}%
 \textbf{2．基本运算}\quad 与、或、非能组合实现任意逻辑函数。
 
+\NWLegacyBookmark{3.}%
 \textbf{3．反例}\quad $A=B=1$ 时，$A+B=1=A$ 成立，而 $B$ 为 1。从集合角度看，条件只要求 $B$ 为 1 的情形包含于 $A$ 为 1 的情形中。
 
+\NWLegacyBookmark{4.}%
 \textbf{4．规范与或式}\quad 最小项含全部变量，各出现一次，若干最小项相或即为规范与或式。
 
+\NWLegacyBookmark{5.}%
 \textbf{5．冒险判断}\quad 在两级电路、单变量变化条件下，可用代数代入法，也可用卡诺图检查是否有未被同一圈覆盖的相邻同值格。
 
+\NWLegacyBookmark{6.}%
 \textbf{6．传播延时}\quad 正确的逻辑也可能竞争。信号从不同路径到达有先后，组合电路可能暂时出现不期望的脉冲。
 \newpage
 \begingroup\setlength{\parskip}{2pt}\setlength{\topsep}{3pt}\NWPart{三、简答题}{每题 7 分}
+\NWLegacyBookmark{1.}%
 \textbf{1．对偶与反演}\quad 保持运算次序和括号层次，交换与、或，交换常量 0、1，变量的极性不变，得到对偶式。进一步把每个变量与它的补互换，就得到原函数的反函数。若 $F=A(\bar B+C)$，对偶式为 $A+\bar B C$，反函数为 $\bar A+B\bar C$。后一式也可由德摩根定律验得。
 
+\NWLegacyBookmark{2.}%
 \textbf{2．触发器功能表}\quad 直接置位、复位均无效。$Q$ 为有效时钟沿到来前的原状态，$Q^+$ 为该时钟沿后的新状态。
 \begin{center}
 \begin{tabular}{cccl}\toprule

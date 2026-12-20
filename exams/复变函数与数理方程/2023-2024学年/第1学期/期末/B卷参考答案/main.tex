@@ -1,0 +1,48 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{amsmath,amssymb,enumitem}
+\begin{document}
+\input{archive.tex}
+\NWNote{答案说明}{本答案为依据 B 卷照片整理的非官方解答。第 5 题空间范围和边界条件未完整显示，相关结果按整条实线上的初值问题给出。}
+\NWPart{一、选择题速查}{答案}
+\begin{center}A，A，B，D，B\end{center}
+\NWPart{一、选择题解析}{}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item $1+i\sqrt3=2e^{i\pi/3}$，选 A。
+\item $\sin z/(z-\pi)$ 在 $z=\pi$ 的极限为 $-1$，是可去奇点，选 A。
+\item 洛朗级数的正则部分是非负幂次组成的解析部分，选 B。
+\item 复数没有大小次序，且 $\overline{iz}=-i\overline z=(1/i)\overline z$，选 D。
+\item 热方程为 $u_t=a^2u_{xx}+F/(c\rho)$，选 B。
+\end{enumerate}
+\NWPart{二、填空题}{}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item $0$。
+\item $z=0$，为可去奇点。
+\item $R=\infty$。
+\item $\lambda_n=(n+\tfrac12)^2$，$X_n(x)=\cos((n+\tfrac12)x)$，$n=0,1,2,\ldots$。
+\item $u(0,t)=u(\pi,t)=0$，$u(x,0)=x\sin2x$，$u_t(x,0)=\cos2x$。
+\end{enumerate}
+\NWPart{三、解答题}{}
+\begin{enumerate}[label=\arabic*,leftmargin=2.2em]
+\item 圆 $|z|=2$ 内只有 $z=-i$。其留数为 $(-i)/(8-(-i)^2)=-i/9$，故积分为 $\boxed{2\pi/9}$。
+\item
+\[
+\frac{\sin z^3}{z^6}=\sum_{n=0}^{\infty}\frac{(-1)^n z^{6n-3}}{(2n+1)!},\qquad 0<|z|<\infty.
+\]
+\item $z=2k\pi i$ 是 $1/(e^z-1)$ 的极点。$k\ne0$ 时为一阶极点；$z=0$ 处与 $-1/z$ 抵消，成为可去奇点。
+\item 设 $u=\sum_{n\ge1}q_n(t)\sin nx$，则
+\[
+ q_n(0)=\delta_{n1},\qquad q_n'(0)=-\frac{2\pi(-1)^n}{n}+\frac{4((-1)^n-1)}{\pi n^3}.
+\]
+因此
+\[
+ u=\sin x\cos(at)+\sum_{n=1}^{\infty}\frac{q_n'(0)}{an}\sin(nx)\sin(ant).
+\]
+\item 若按整条实线上的热方程初值问题理解，初值是二次多项式，$u_{xx}=6$，所以
+\[
+ u(x,t)=1-2x+3x^2+6a^2t.
+\]
+若原卷另有边界条件，应据清晰原件重新求解。
+\end{enumerate}
+\end{document}

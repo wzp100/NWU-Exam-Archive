@@ -22,7 +22,7 @@
 
 \NWPart{一、单项选择题}{每题 4 分，共 20 分}
 
-\begin{enumerate}
+\begin{enumerate}[before=\NWAnswerEnumInstall,after=\NWAnswerEnumRestore]
     \item \textbf{答案：B}
 
     \textbf{解析：} B 漏了非零条件。取 $\alpha(x)\equiv0$，它是无穷小，倒数却没有定义。若在去心邻域内 $\alpha(x)\ne0$，则 $|1/\alpha(x)|\to+\infty$，即使符号变化也成立。A、D 由取绝对值后的极限法则可得，C 由夹逼定理可得。
@@ -72,14 +72,17 @@
 \newpage
 \NWPart{二、填空题}{每空 4 分，共 20 分}
 
+\NWLegacyBookmark{6.}%
 6. \textbf{答案：} $\frac{1}{2}$
 
    \textbf{解析：} 令 $t = x^2, dt = 2xdx$。原式 $= \frac{1}{2} \int_0^{+\infty} e^{-t} dt = \frac{1}{2}[-e^{-t}]_0^{+\infty} = \frac{1}{2}$。
 
+\NWLegacyBookmark{7.}%
 7. \textbf{答案：} 0
 
    \textbf{解析：} 该函数为奇函数，图像关于原点对称。二阶导数 $y''(x) = -x(x^2+1)^{-3/2}$，在 $x=0$ 处 $y''(0)=0$，故曲率 $K = \frac{|y''|}{(1+y'^2)^{3/2}} = 0$。
 
+\NWLegacyBookmark{8.}%
 8. \textbf{答案：} $x + y - \pi = 0$
 
    \textbf{解析：} 当 $t = \frac{\pi}{2}$ 时，$x = \pi - 2, y = 2$。切线斜率 $k_t = \frac{y'_t}{x'_t} = \frac{2\sin t}{2(1-\cos t)} \Big|_{t=\pi/2} = 1$。
@@ -97,10 +100,12 @@
 \node[below left] at (0,0){$O$};
 \end{tikzpicture}
 \end{center}
+\NWLegacyBookmark{9.}%
 9. \textbf{答案：} $\left(\frac{3}{2}\right)^5$ （或 $\frac{243}{32}$）
 
    \textbf{解析：} $\lim_{n \to \infty} \frac{(2n)^{10}(3n)^{20}}{(6n^2)^{15}} = \frac{2^{10} \cdot 3^{20}}{6^{15}} = \frac{2^{10} \cdot 3^{20}}{2^{15} \cdot 3^{15}} = \frac{3^5}{2^5}$。
 
+\NWLegacyBookmark{10.}%
 10. \textbf{答案：} $\displaystyle\frac{3\cos 3x}{2\sin 3x\ln 2}+2x\,3^{x^2}\ln 3$，其中 $\sin 3x>0$。
 
     \textbf{解析：} 原题中根号只覆盖 $\sin 3x$。先换底，再分别对两项使用链式法则。
@@ -111,8 +116,9 @@
 
 \NWPart{三、计算题}{每题 10 分，共 30 分}
 
+\NWLegacyBookmark{11.}%
 11. \textbf{解：}
-\begin{enumerate}
+\begin{enumerate}[before=\NWAnswerEnumInstall,after=\NWAnswerEnumRestore]
     \item[(1)] 利用麦克劳林公式：
     $\sin x = x - \frac{x^3}{6} + o(x^3), \quad \arctan x = x - \frac{x^3}{3} + o(x^3)$。
     分母等价无穷小替换：$x^2 \ln(1+x) \sim x^3$。
@@ -127,6 +133,7 @@
 \end{enumerate}
 
 \newpage
+\NWLegacyBookmark{12.}%
 12. \textbf{解：}
 方程两边对 $x$ 求导（注意 $y$ 是 $x$ 的函数）：
 \[ y' f(x) + y f'(x) + 2x f(y) + x^2 f'(y) y' = 2x \]
@@ -135,6 +142,7 @@
 在 $f(x)+x^2 f'(y)\ne 0$ 时，两边同除以该系数，得到
 \[ \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{2x - y f'(x) - 2x f(y)}{f(x) + x^2 f'(y)} \]
 
+\NWLegacyBookmark{13.}%
 13. \textbf{解：}
 曲线 $y=\sin x$ 与 $y=\cos x$ 在 $[0, \frac{\pi}{2}]$ 上的交点为 $x = \frac{\pi}{4}$。
 旋转体体积由两部分组成：
@@ -171,6 +179,7 @@ V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{
 \newpage
 \NWPart{四、证明题}{每题 10 分，共 30 分}
 
+\NWLegacyBookmark{14.}%
 14. \textbf{证明：}
 要证 $\frac{x-y}{x} < \ln \frac{x}{y} < \frac{x-y}{y}$，即证 $\frac{x-y}{x} < \ln x - \ln y < \frac{x-y}{y}$。
 设 $f(t) = \ln t$，在区间 $[y, x]$ 上应用拉格朗日中值定理：
@@ -180,9 +189,10 @@ V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{
 \[ \frac{x-y}{x} < \frac{x-y}{\xi} < \frac{x-y}{y} \]
 即得证。
 
+\NWLegacyBookmark{15.}%
 15. \textbf{证明：}
 构造辅助函数 $F(x) = f(x) - \tan x$。
-\begin{enumerate}
+\begin{enumerate}[before=\NWAnswerEnumInstall,after=\NWAnswerEnumRestore]
     \item \textbf{存在性：}
     \[ F(0) = f(0) - 0 > 0 \quad (\text{已知 } 0 < f(x)) \]
     \[ F(\frac{\pi}{4}) = f(\frac{\pi}{4}) - 1 < 0 \quad (\text{已知 } f(x) < 1) \]
@@ -196,6 +206,7 @@ V &= \pi \int_0^{\frac{\pi}{4}} (\cos^2 x - \sin^2 x) dx + \pi \int_{\frac{\pi}{
     即 $F(x)$ 在该区间内单调递减，故零点唯一。
 \end{enumerate}
 
+\NWLegacyBookmark{16.}%
 16. \textbf{证明：}
 先假设题中以 $0$ 为下限的积分收敛。左边是同一个函数在 $b$ 和 $a$ 处的差，令
 \[

@@ -11,6 +11,7 @@
 \usepackage{enumitem,fancyhdr,lastpage,needspace,etoolbox}
 \usetikzlibrary{arrows.meta,calc,patterns,positioning}
 \usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\pdfstringdefDisableCommands{\def\nnum#1{#1}}
 \definecolor{ink}{HTML}{183951}
 \definecolor{key}{HTML}{86511C}
 \definecolor{tealnote}{HTML}{006459}
@@ -25,7 +26,11 @@
 \AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}%
   \setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}}
 \newif\ifNWAnswer
+\newif\ifNWAnswerNewPart
 \newcounter{nwpart}
+\newcounter{nwsolution}
+\def\NWLastBookmarkPart{}
+\def\NWLastLegacyTitle{}
 \newcommand{\NWRule}[2]{\par\nointerlineskip{\color{#1}\hrule height #2\relax}}
 \newcommand{\NWFoot}{%
   \fancyfoot[L]{\footnotesize\color{nwgray}西北大学试卷存档计划}%
@@ -39,6 +44,8 @@
   \ifstrequal{#1}{answer}{\NWAnswertrue}{\NWAnswerfalse}%
   \def\NWCourse{#2}\def\NWSchool{#3}\def\NWPeriod{#4}\def\NWExam{#5}\def\NWLabel{#6}\def\NWShort{#7}%
   \hypersetup{pdftitle={#2　#4　#5　#6},pdfsubject={#3　#6},pdflang={zh-CN}}%
+  \setcounter{nwsolution}{0}%
+  \ifNWAnswer\pdfbookmark[1]{#2　参考答案}{nw.answer.root}\fi
   \pagestyle{nwnext}\thispagestyle{nwfirst}}
 \newcommand{\NWCode}[3]{%
   \begin{minipage}[c]{23mm}\centering
@@ -74,11 +81,54 @@
   \endgroup
   \vspace{5pt}\NWRule{ink!35}{.45pt}\nobreak\smallskip}
 % 标签由调用方按原卷填写。续题和不规则题号不自动改序。
+\makeatletter
+\newif\ifNWPartQuestion
+\def\NWGetPartSection#1、#2\NWSectionEnd{#1、}
+\newcommand{\NWDetectPartQuestion}[1]{%
+  \NWPartQuestionfalse
+  \@for\NWPartDigit:=1,2,3,4,5,6,7,8,9\do{%
+    \edef\NWPartNeedle{、\NWPartDigit}%
+    \expandafter\in@\expandafter{\NWPartNeedle}{#1}%
+    \ifin@\NWPartQuestiontrue\fi}}
+\makeatother
 \newcommand{\NWPart}[2]{%
   \par\Needspace{5\baselineskip}\addvspace{10pt}%
-  \stepcounter{nwpart}\pdfbookmark[1]{#1}{nwpart.\arabic{nwpart}}%
-  {\color{ink}\heiti\large\rule[-1.6pt]{2.3pt}{12pt}\hspace{.55em}#1\hfill
-    {\small\mdseries\songti #2}\par}%
+  \stepcounter{nwpart}%
+  \ifNWAnswer
+    \NWDetectPartQuestion{#1}%
+    \ifNWPartQuestion
+      \edef\NWCurrentPartSection{\expandafter\NWGetPartSection#1\NWSectionEnd}%
+      \ifx\NWCurrentPartSection\NWLastBookmarkPart
+        \NWAnswerNewPartfalse
+      \else
+        \NWAnswerNewParttrue
+        \pdfbookmark[2]{\texorpdfstring{\NWCurrentPartSection}{\NWCurrentPartSection}}{nwpart.\arabic{nwpart}}%
+        \xdef\NWLastBookmarkPart{\NWCurrentPartSection}%
+      \fi
+      \stepcounter{nwlegacy}%
+      \pdfbookmark[3]{\texorpdfstring{#1}{#1}}{nwlegacy.\arabic{nwlegacy}}%
+    \else
+      \def\NWCurrentBookmarkPart{#1}%
+      \ifx\NWCurrentBookmarkPart\NWLastBookmarkPart
+        \NWAnswerNewPartfalse
+      \else
+        \NWAnswerNewParttrue
+        \pdfbookmark[2]{\texorpdfstring{#1}{#1}}{nwpart.\arabic{nwpart}}%
+        \xdef\NWLastBookmarkPart{#1}%
+      \fi
+    \fi
+  \else
+    \pdfbookmark[1]{#1}{nwpart.\arabic{nwpart}}%
+  \fi
+  \ifNWAnswer
+    \ifNWAnswerNewPart
+      {\color{ink}\heiti\large\rule[-1.6pt]{2.3pt}{12pt}\hspace{.55em}#1\hfill
+        {\small\mdseries\songti #2}\par}%
+    \fi
+  \else
+    {\color{ink}\heiti\large\rule[-1.6pt]{2.3pt}{12pt}\hspace{.55em}#1\hfill
+      {\small\mdseries\songti #2}\par}%
+  \fi
   \nobreak\smallskip}
 \newcommand{\NWContinue}[1]{\par\Needspace{4\baselineskip}%
   {\color{ink}\heiti #1（续）\par}\nobreak\smallskip}
@@ -111,8 +161,44 @@
   \toprule 题号&#2\\\midrule 答案&#3\\\bottomrule
   \end{tabular*}\par\endgroup\smallskip}
 \newcommand{\NWSolution}[2]{\NWOnlyAnswer\par\Needspace{2.7\baselineskip}%
+  \stepcounter{nwsolution}%
+  \pdfbookmark[3]{\texorpdfstring{#1}{#1}}{nwsolution.\arabic{nwsolution}}%
+  \xdef\NWLastLegacyTitle{#1}%
   \addvspace{6pt}{\bfseries\color{ink}#1}\enspace{\heiti\color{key}#2}\quad\ignorespaces}
 \newcommand{\NWStep}[1]{\NWOnlyAnswer\par{\heiti\color{ink}#1}\enspace\ignorespaces}
+\newcounter{nwlegacy}
+\newcommand{\NWLegacyBookmark}[1]{%
+  \ifNWAnswer
+    \stepcounter{nwlegacy}%
+    \pdfbookmark[3]{\texorpdfstring{#1}{#1}}{nwlegacy.\arabic{nwlegacy}}%
+    \xdef\NWLastLegacyTitle{#1}%
+  \fi}
+% 兼容旧答案中直接使用 enumerate 的题目。一级列表的每个条目作为三级题号书签，
+% 仅在答案页启用，试卷页不改变目录结构。
+\makeatletter
+\newcommand{\NWAnswerEnumBookmark}{%
+  \ifNWAnswer\ifnum\@enumdepth=1
+    \edef\NWCurrentEnumBookmark{\arabic{enumi}}%
+    \ifx\NWCurrentEnumBookmark\NWLastEnumBookmark\else
+      \edef\NWCurrentEnumTitle{\NWCurrentEnumBookmark.}%
+      \ifx\NWCurrentEnumTitle\NWLastLegacyTitle\else
+        \stepcounter{nwlegacy}%
+        \pdfbookmark[3]{\NWCurrentEnumTitle}{nwlegacy.\arabic{nwlegacy}}%
+        \xdef\NWLastLegacyTitle{\NWCurrentEnumTitle}%
+      \fi
+      \xdef\NWLastEnumBookmark{\NWCurrentEnumBookmark}%
+    \fi
+  \fi\fi}
+\newcommand{\NWAnswerEnumInstall}{%
+  \ifNWAnswer
+    \def\NWLastEnumBookmark{}%
+    \let\NWOriginalItem\item
+    \apptocmd{\item}{\NWAnswerEnumBookmark}{}{}%
+  \fi}
+\newcommand{\NWAnswerEnumRestore}{%
+  \ifNWAnswer\let\item\NWOriginalItem\fi}
+\setlist[enumerate,1]{before=\NWAnswerEnumInstall,after=\NWAnswerEnumRestore}
+\makeatother
 \newcommand{\NWTip}[2]{\NWOnlyAnswer\par\smallskip\begingroup\small
   \setlength{\fboxsep}{6pt}\colorbox{tealnote!6}{%
   \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{tealnote}\heiti #1\quad\songti #2}}\par\endgroup}

@@ -165,39 +165,54 @@
 选项&C&A&C&C&D&D&D$^*$&A&C&D&A&B&A&A&D\\\bottomrule
 \end{tabular}
 \end{center}
+\NWLegacyBookmark{1.}%
 \textbf{1．稳压区}\quad 稳压管在反向击穿区工作，伏安特性很陡，电流随负载变化时两端电压变化较小。实际工作必须限流。
 
+\NWLegacyBookmark{2.}%
 \textbf{2．发射结}\quad 放大时发射结正偏，势垒降低，多数载流子大量向另一侧扩散，扩散电流占主导。集电结反偏，主要靠电场收集载流子。
 
+\NWLegacyBookmark{3.}%
 \textbf{3．截止频率}\quad 在上下截止频率处，电压增益的模为中频值的 $1/\sqrt 2\simeq0.707$。相同阻抗下的功率比是 $1/2$。
 
+\NWLegacyBookmark{4.}%
 \textbf{4．电流串联}\quad 输入串联比较可提高输入电阻，减小取自信号源的电流。输出侧要稳定电流，故用电流取样。
 
+\NWLegacyBookmark{5.}%
 \textbf{5．偏置稳定}\quad 直流负反馈对静态量的偏移产生抵消作用。展宽通频带等是交流负反馈的典型作用。
 
+\NWLegacyBookmark{6.}%
 \textbf{6．负载法}\quad 用戴维南等效，$U_L=U_{\rm oc}R_L/(R_o+R_L)$。同负载时，
 \[
  R_{o\text{甲}}=(3/2-1)R_L=0.5R_L,\qquad R_{o\text{乙}}=(3/1-1)R_L=2R_L .
 \]
 甲输出掉压较少，输出电阻较小，选择 D。
 
+\NWLegacyBookmark{7.}%
 \textbf{7．反馈组态}\quad 恒流信号源适合并联比较，以降低输入电阻。按要求驱动较大负载电阻而保持电流的常见理解，选电流取样，提高输出电阻，使 $R_o\gg R_L$，即 D。
 \Hint{星号表示需要说明判据。“负载电阻的阻值大”单独不能指定要稳定电压还是电流。若要求电流输入、稳定电压输出，应取 B，电压并联负反馈。}
 
+\NWLegacyBookmark{8.}%
 \textbf{8．共模抑制}\quad 共模时两支发射极电流同向改变，长尾电阻的压降提供负反馈。纯差模时增量近似抵消，尾电阻影响很小。
 
+\NWLegacyBookmark{9.}%
 \textbf{9．集电极开路}\quad OC 门可共接一只上拉电阻。任一输出下拉即可使总线为低，均不下拉才为高，正逻辑实现线与。
 
+\NWLegacyBookmark{10.}%
 \textbf{10．竞争冒险}\quad 代数消除互补路径或加入覆盖相邻项的冗余项可消除特定静态冒险。输出端适当加电容可滤去短毛刺。对输入端笼统并联电容可能拖慢边沿，无法保证各路径匹配，故选 D。
 
+\NWLegacyBookmark{11.}%
 \textbf{11．低有效编码}\quad 7 的正码为 111。题中三位分别有反线，按从高到低排列得到 000，故选 A。中间的点按三位输出分隔理解。可核\href{https://www.ti.com/lit/ds/symlink/sn74ls148.pdf}{74LS148 功能表}。
 
+\NWLegacyBookmark{12.}%
 \textbf{12．信息量}\quad 每个双稳态触发器记一位，8 位需要 8 个。
 
+\NWLegacyBookmark{13.}%
 \textbf{13．补零左移}\quad 保留低四位，相当于每拍乘 2 再取模 16。从 13 开始得到 $10,4,8,0$，对应 A。
 
+\NWLegacyBookmark{14.}%
 \textbf{14．差分输入}\quad 温度变化使匹配管产生近似相同的漂移，差分取出时相消，故可减小温漂。
 
+\NWLegacyBookmark{15.}%
 \textbf{15．最大模}\quad $N$ 个触发器共 $2^N$ 种组合，全部纳入循环时达到上限。选项用的小写 $n$ 即题干的 $N$。
 \newpage
 \NWPart{二、填空题}{每空 1 分，速查}
@@ -215,22 +230,31 @@
 9&$AB+C,\ \overline{\ \overline{AB}\cdot\bar C\ }$\\\bottomrule
 \end{tabular}
 \end{center}
+\NWLegacyBookmark{1.}%
 \textbf{1．温漂}\quad 在常温附近的通常工作区，电流放大系数往往随温度上升而增大，反向饱和电流随热激发增强而增大。$U_{BE}$ 的比较以导通电流近似恒定为条件，此时通常下降。
 
+\NWLegacyBookmark{2.}%
 \textbf{2．载流子输运}\quad 发射区重掺杂有利于提高发射效率。基区要薄且轻掺杂，使射入的载流子在基区复合少，多数能到达集电结。
 
+\NWLegacyBookmark{3.}%
 \textbf{3．级间耦合}\quad 阻容耦合以电容隔断级间直流通路，后级的静态偏置不受前级直流电位直接影响。在集成电路中通常采用直接耦合，能传递直流且无需大耦合电容。
 
+\NWLegacyBookmark{4.}%
 \textbf{4．双极型三极管}\quad 两类载流子共同参与。采用共射电流控制模型，放大区有 $i_C\simeq\beta i_B$，基极需取电流，故相对场效应管栅极输入电阻较小。
 
+\NWLegacyBookmark{5.}%
 \textbf{5．抗扰性}\quad 简单比较器只设一个阈值，输入在阈值附近抖动会反复翻转。滞回比较器的上、下阈值相隔一段回差，减小误触发。
 
+\NWLegacyBookmark{6.}%
 \textbf{6．工作区}\quad 比较器通常开环或用正反馈，输出在正、负饱和两种状态之间切换。线性运算电路一般引入负反馈，保证运放在线性放大区内工作。若两空按连接方式作答，可分别写开环、正反馈。
 
+\NWLegacyBookmark{7.}%
 \textbf{7．开关模型}\quad 普通双极型开关以截止表示断开，以饱和表示导通。高速防饱和器件另论。
 
+\NWLegacyBookmark{8.}%
 \textbf{8．编码与进制}\quad 6、8 分别编码为 0110、1000。普通二进制直接分解 $68=64+4$，七位写作 1000100，补成八位为 01000100。
 
+\NWLegacyBookmark{9.}%
 \textbf{9．化简}\quad 由德摩根定律及吸收关系
 \[
  Y=AB+(\bar A+\bar B)C=AB+\overline{AB}\,C=(AB+1)(AB+C)=AB+C.
@@ -240,6 +264,7 @@
 \NWPart{三、1．分压偏置共射放大器}{16 分，保留基极负载效应}
 先说明模型。取硅管 $U_{BE}=0.70\,\mathrm V$，室温热电压 $U_T=26\,\mathrm{mV}$，忽略晶体管输出电阻的有限值。中频交流下各正常电容视为短路。电阻以下用 $\mathrm{k}\Omega$、电流用 $\mathrm{mA}$、电压用 $\mathrm V$ 代入。
 
+\NWLegacyBookmark{1.}%
 \textbf{（1）静态工作点}\quad 直流时三只电容均开路。基极偏置网络的戴维南电压、电阻以及总发射极电阻为
 \[
  U_{\rm th}=12\frac5{25+5}=2,\qquad R_B=25\parallel 5=\frac{25}{6},\qquad R_E=R_f+R_e=1.3.
@@ -256,6 +281,7 @@
 \]
 反算 $U_E=1.260\,\mathrm V,\ U_B=1.960\,\mathrm V,\ U_C=7.202\,\mathrm V$，满足 $U_C>U_B>U_E$，发射结正偏、集电结反偏，放大区假设成立。再验 $(12-U_B)/25-U_B/5=I_B$。
 
+\NWLegacyBookmark{2.}%
 \textbf{（2）中频参数}\quad $C_e$ 只旁路 $R_e$，$R_f$ 仍串在发射极。设基极小信号电流为 $i_b$，
 \[
  r_{be}=r_{bb'}+(1+\beta)\frac{U_T}{I_{EQ}}
@@ -271,6 +297,7 @@
 \]
 求 $R_o$ 时移去负载并使输入电压为零，$i_b=0$。外接测试电压只在集电极电阻上产生电流。负号说明两端按图中相同极性测量时，中频输出反相。
 
+\NWLegacyBookmark{3.}%
 \textbf{（3）$C_e$ 开路}\quad 直流通路不变。交流发射极电阻变为 $1.3\,\mathrm{k}\Omega$，有
 \[
  \dot A_u'=-\frac{250}{2.809+101\times1.3}=-1.864,\qquad
