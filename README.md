@@ -59,3 +59,7 @@ python scripts/archive.py --check --verify
 按 `/` 搜索，多个关键词用空格分开。可按学年、院系和卷别筛选，点书签在本机收藏。打开试卷后选择「对照」，电脑左右并排，手机竖屏上下排列。点击信息按钮查看出题日期和原件说明，或通过 Gitee 下载。
 
 主分支检查通过后自动部署 GitHub Pages。阅读器使用同源托管的 [Mozilla PDF.js](https://github.com/mozilla/pdf.js) 和已归档的 PDF。两站 Wiki 维护项目介绍及贡献指南。网站构建与测试方法见 [贡献指南](CONTRIBUTING.md)。
+
+## 许可
+
+本项目的原创代码和文档采用 [MITNC-1.0 (No Claude)](LICENSE)。试卷原件、题目、校徽及其他第三方材料的权利归原权利人所有。
