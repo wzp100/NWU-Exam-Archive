@@ -1,0 +1,185 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、单项选择题}{每小题 2 分}
+\NWQuick{10}{1&2&3&4&5&6&7&8&9&10}{D&A&C&B&A&B&B&A&D&C}
+
+\NWSolution{1.}{D．补码}按选项的 8 位宽度，$-1$ 的补码为 $2^8-1=255=\mathrm{FFH}$。81H、FEH 分别是同宽度的原码、反码。
+\NWSolution{2.}{A．系统总线}地址总线指出访问对象，数据总线传送内容，控制总线传送读写等信号。存储总线不属于这三类名称。
+\NWSolution{3.}{C．地址形成}段部件把逻辑地址转换为线性地址，分页部件再将线性地址映射至物理地址。未启用分页时可直接使用线性地址。
+\NWSolution{4.}{B．控制标志}DF 控制串指令对 SI、DI 的更新方向。AF、CF、PF 分别表示辅助进位、进位和奇偶状态。
+\NWSolution{5.}{A．操作数限制}DX 可以给出端口号，字节输入送 AL。普通 MOV 不能两端均为内存，立即数不能直接送段寄存器，最后一条的 8 位和 16 位操作数不等宽。
+\NWSolution{6.}{B．编址单位}x86 按字节编址，相邻地址差 1，字和双字分别占 2、4 个字节。
+\NWSolution{7.}{B．输入输出}按 IN、OUT 指令的常规语境，CPU 通过接口与外设交换数据。DMA 可直接在外设与内存间传送，但这不是一般 I/O 指令的两个端点。
+\NWSolution{8.}{A．级联容量}一片主 8237 的 4 路均作级联请求，每路再接一片 4 通道从片，最多 $4\times4=16$ 路。主片的级联通道不再重复计数。
+\NWSolution{9.}{D．中断优先次序}按 8086 指令边界的典型次序，已执行的 INT n 先转入处理，随后才是 NMI、允许响应的 INTR、单步陷阱。若只比较外部请求，则 NMI 高于 INTR。
+\NWSolution{10.}{C．方波分频}方式 3 下 $N=f_{\rm CLK}/f_o=10^6/10^3=1000$。偶数计数时高低电平各 500 个输入周期，合计 $1\,\mathrm{ms}$。
+
+
+\newpage
+\NWPart{二、填空题}{每空 1 分}
+\begin{NWQuickList}
+1&运算器、控制器、存储器\\
+2&实地址方式、保护方式\\
+3&\mx{OR AL,0FH}\\
+4&独立编址、统一编址\\
+5&串行、并行\\
+\end{NWQuickList}
+
+\NWSolution{1.}{五大部件}运算器执行算术和逻辑操作，控制器组织指令执行，存储器保存程序和数据，加上输入、输出设备构成五大部件。
+\NWSolution{2.}{工作方式}复位后进入实地址方式。另有保护方式与保护环境中的虚拟 8086 方式，分别填在原题两个空内的是实地址方式、保护方式。
+\NWSolution{3.}{掩码}$0\mathrm{FH}=0000\,1111_2$，按位或使低四位全 1，高四位不变。如 \mx{A0H OR 0FH = AFH}。
+\NWSolution{4.}{端口编址}独立编址采用单独 I/O 空间和 IN、OUT 指令。统一编址把设备寄存器映射到内存地址空间。
+\NWSolution{5.}{传输位宽}串行通信逐位传送，并行通信在多条线上同时传多位。同步、异步是按时钟关系分类。
+\begin{NWFigure}{左图每个时钟传一个数据位，右图四条数据线在同一时刻给出四位。}
+\begin{tikzpicture}[x=1.12cm,y=.68cm,font=\small,>=Latex]
+\node at (2.1,3.8){串行传送};
+\foreach \x/\z in {0/1,1/0,2/1,3/1}{
+ \draw[ink] (\x,1.2)rectangle ++(1,1);
+ \node at(\x+.5,1.7){$\z$};}
+\draw[->](0,.7)--(4.6,.7) node[right]{时间};
+\begin{scope}[xshift=8.5cm]
+\node at (1.4,3.8){并行传送};
+\foreach \y/\z in {0/1,1/1,2/0,3/1}{
+ \draw[ink,->](0,\y)--(3,\y);
+ \node[fill=white]at(1.5,\y){$\z$};}
+\end{scope}
+\end{tikzpicture}
+\end{NWFigure}
+
+
+\newpage
+\NWPart{三、简答与分析题}{}
+\NWSolution{1.}{变量和标号}变量命名数据对象，类型决定数据宽度，常用 BYTE、WORD、DWORD，也有 QWORD、TBYTE 等。标号命名指令位置，常分 NEAR（段内）与 FAR（段间）。两者都有段、偏移及类型属性。前者一般作为数据访问对象，后者多作控制转移目标。
+
+\NWSolution{2.}{实模式地址}以 8086、无段超越为例。括号内是偏移，$[\cdot]_{16}$ 表示保留低 16 位，最后按 20 位地址总线取模。
+\[
+\begin{array}{c|l|l}
+ &\text{寻址方式}&\text{物理地址，结果取低 20 位}\\ \hline
+ (1)&\text{直接寻址}&16\,DS+\mathtt{1000H}\\
+ (2)&\text{相对基址变址寻址}&16\,DS+[BX+SI+\mathtt{10H}]_{16}
+\end{array}
+\]
+两条均默认 DS。例取 $DS=2000\mathrm H,\ BX=0100\mathrm H,\ SI=0020\mathrm H$，分别得 21000H、20130H。第二条若把 BX 换成 BP，则默认段改为 SS。
+
+\NWSolution{3.}{分页}把线性空间划为等长页，把物理内存划为页框，用页表建立映射。因此连续的线性页不必占用连续的物理内存。可按需调入未驻留的页，减少外部碎片，按页设置读写和特权权限，也可把多个地址空间的页映射到相同页框实现共享。代价是页表空间、地址转换和缺页处理。
+
+\NWSolution{4.}{DMA}CPU 预设地址、方向和长度，DMA 控制器请求并取得总线后直接组织接口与存储器传输，逐次更新地址与计数，完成后通知 CPU。CPU 不必逐字节执行搬运指令，适合大块数据。总线被占用时 CPU 访存可能等待。
+
+\NWSolution{5.}{中断向量}设类型码为 $n$。8086 向量表从物理 00000H 开始，每项 4 字节，$4n$ 处的小端字送 IP，$4n+2$ 处的小端字送 CS。入口物理地址为 $16\,CS+IP$，取低 20 位。例如 $n=21\mathrm H$，查 00084H 和 00086H。检验末项 $n=255$ 占 003FCH 至 003FFH，正好用满 1 KiB。
+
+\begin{NWFigure}{8086 实模式中，一个中断向量占 4 字节，低地址在左。}
+\begin{tikzpicture}[x=2.5cm,y=.95cm,font=\small]
+\foreach \i/\n/\t in {0/4n/{IP 低字节},1/4n+1/{IP 高字节},2/4n+2/{CS 低字节},3/4n+3/{CS 高字节}}{
+ \draw[ink](\i,0)rectangle ++(1,1);
+ \node at (\i+.5,.5){\t};
+ \node at (\i+.5,1.4){$\n$};}
+\end{tikzpicture}
+\end{NWFigure}
+\newpage
+\begingroup\small
+\setlength{\parskip}{2pt}
+\lstset{basicstyle=\footnotesize\ttfamily}
+\NWPart{四、程序设计题}{独立 8086 程序片段，DS 已指向数据段}
+\NWSolution{1.}{用 CMP 和 TEST 判符号}输入是非零的 8 位补码整数。左边比较 $AL$ 与 0，若 $SF\ne OF$ 则小于 0。右边直接测试最高位。两种写法都保留 AL。
+\begin{center}
+\begin{minipage}{.453\linewidth}
+\begin{lstlisting}
+        MOV AH,1
+        CMP AL,0
+        JGE POS1
+        MOV AH,0FFH
+POS1:   NOP
+\end{lstlisting}
+\end{minipage}\qquad
+\begin{minipage}{.453\linewidth}
+\begin{lstlisting}
+        MOV AH,1
+        TEST AL,80H
+        JZ  POS2
+        MOV AH,0FFH
+POS2:   NOP
+\end{lstlisting}
+\end{minipage}
+\end{center}
+7FH 是最大正数，两段均跳过第二次赋值。80H 是最小负数，两段均把 AH 置为 FFH，即 $-1$。
+
+\NWSolution{2.}{十进制数字转 ASCII}按例子规定，从 DATA1 的低地址起存个位、十位、百位。每次让 AX 除以 10，商在 AL，余数在 AH，余数加 30H 得到字符。假定 DATA1 至少留 3 字节，采用最短十进制形式，CX 返回字节数。
+\begin{lstlisting}
+        MOV DI,OFFSET DATA1
+        MOV BL,10
+        XOR CX,CX
+NEXTD:  XOR AH,AH
+        DIV BL
+        ADD AH,30H
+        MOV [DI],AH
+        INC DI
+        INC CX
+        OR  AL,AL
+        JNZ NEXTD
+\end{lstlisting}
+$255=25\times10+5$，$25=2\times10+5$，$2=0\times10+2$，得到 35H、35H、32H。0 也会先进入循环一次，存 30H。若要求固定三位，可将 CX 初值改为 3，循环末三行换为 LOOP NEXTD。
+
+\NWSolution{3.}{有符号最值}先用第一个数同时初始化最大、最小值，余下九个逐一比较。JLE、JGE 判断有符号大小，避免把 FFH 当作 255。
+\begin{lstlisting}
+        MOV SI,OFFSET BUF
+        MOV BH,[SI]
+        MOV BL,BH
+        MOV CX,9
+NEXTB:  INC SI
+        MOV AL,[SI]
+        CMP AL,BH
+        JLE MINCHK
+        MOV BH,AL
+MINCHK: CMP AL,BL
+        JGE DONEB
+        MOV BL,AL
+DONEB:  LOOP NEXTB
+\end{lstlisting}
+每轮后 BH、BL 分别为已扫前缀的最大、最小数。末次地址为 BUF+9。若同时含 80H、7FH，则 BH=7FH、BL=80H。
+
+\endgroup
+\newpage
+\NWPart{五、接口设计题}{部分译码与七段显示}
+\NWSolution{1.}{端口地址}译码器使能要求 $A_{15}=1$、$A_6=0$ 且 $M/\overline{IO}=0$。选中 $\overline Y_4$ 时，$CBA=A_5A_4A_3=100$。图中与门的两个输入和输出均有反相圈，因而
+\[
+ \overline{CS}=\overline{\overline{A_0}\cdot\overline{(\overline Y_4)}}
+              =A_0+\overline Y_4.
+\]
+还要求 $A_0=0$。CPU 的 $A_2A_1$ 接 8255A 内部的 $A_1A_0$。令未参与译码的 $A_{14:7}=0$，
+\begin{center}
+\begin{tabular}{c|cccc}\toprule
+$A_2A_1$&00&01&10&11\\\midrule
+端口&PA&PB&PC&控制口\\
+地址&8020H&8022H&8024H&8026H\\\bottomrule
+\end{tabular}
+\end{center}
+最高位为 1、低 7 位相同的地址会选中同一端口。每个端口共有 $2^8$ 个等效地址（含表中地址）。例如 80A0H 仍选 PA。端口号超过 FFH，程序用 DX 间接寻址。
+
+\NWSolution{2.}{控制字和段码}方式选择位为 1，A、B 组均为方式 0，A 口输入、B 口输出，未用的 C 口可设输出，因此控制字 $1001\,0000_2=90\mathrm H$。若 C 口均设输入可用 99H。开关断开时上拉为 1，闭合时为 0。按图以 PA3 为高位读入四位电平。数码管各阳极经电阻接正电源，PB 输出经反相后驱动阴极，因此 PB 置 1 才点亮相应段。PB0 至 PB7 依次为 $a,b,c,d,e,f,g,DP$，小数点熄灭。
+\begin{lstlisting}
+SEGS    DB 3FH,06H,5BH,4FH,66H,6DH,7DH,07H
+        DB 7FH,6FH,77H,7CH,39H,5EH,79H,71H
+\end{lstlisting}
+以上段码表存入数据段并用 DS 指向该段，下面程序放在代码段。
+\begin{lstlisting}
+        MOV DX,8026H
+        MOV AL,90H
+        OUT DX,AL
+        MOV BX,OFFSET SEGS
+READSW: MOV DX,8020H
+        IN  AL,DX
+        AND AL,0FH
+        XLAT
+        MOV DX,8022H
+        OUT DX,AL
+        JMP READSW
+\end{lstlisting}
+\NWTip{段码检查}{输入 1111 时取第 15 号表项 71H，PB6、PB5、PB4、PB0 置 1，点亮 $g,f,e,a$ 显示 F。0000 取 3FH 显示 0，1000 取 7FH 显示 8。若题中的“1”另指定为开关闭合，应在掩码操作前加 \mx{NOT AL}。}
+\end{document}

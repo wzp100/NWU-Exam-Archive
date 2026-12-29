@@ -1,0 +1,277 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{每空 1 分}
+\begingroup\small
+\begin{center}
+\begin{tabular}{rlrl}\toprule
+题&答案&题&答案\\\midrule
+1&封装、继承、多态&6&组合、继承\\
+2&面向过程、基于对象、泛型&7&公有派生类\\
+3&\texttt{auto}、\texttt{decltype}&8&\texttt{dynamic\_cast}\\
+4&值传递、引用传递&9&重载、虚函数\\
+5&构造函数、析构函数&10&函数模板、类模板\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{对象特性} 封装限定访问边界，继承表达类的层次，多态允许相同调用有不同实现。
+
+\NWSolution{2.}{程序设计方法} 顺序过程可用自由函数组织。由类封装状态和操作体现基于对象的数据抽象，引入继承和动态分派体现面向对象，模板支持泛型算法。术语可参阅 \href{https://www.tup.com.cn/booksCenter/book_06840603.html}{清华大学出版社《C++ 面向对象程序设计（第 2 版）》简介}。
+
+\NWSolution{3.}{推断} auto 多由初始化式推断。decltype 取得实体声明类型或由表达式值类别确定的类型。
+
+\NWSolution{4.}{传参} 值传递创建副本，引用传递绑定原对象。普通指针形参也可按值传递地址。
+
+\NWSolution{5.}{生存期} 构造建立初始状态。析构在对象销毁时执行清理，所管理的资源应由析构逻辑或成员对象负责释放。
+
+\NWSolution{6.}{复用} 用成员对象组合可复用其实现，用公有继承可承接接口。也有教材称前者为实现复用，后者为接口复用。私有继承也能复用实现。
+
+\NWSolution{7.}{替换} 公有且无歧义的基类关系支持向上转换。用引用或指针保留动态类型，直接按值传递可能切片。
+
+\NWSolution{8.}{向下转换} 多态基类可在运行时检查。转换失败时指针结果为空，引用抛出 \texttt{std::bad\_cast}。
+
+\NWSolution{9.}{多态} 编译期可由函数或运算符重载选择实现，模板也能实现静态多态。运行期通过虚函数分派。
+
+\NWSolution{10.}{模板} 函数模板把算法的类型参数化，类模板把容器的元素类型等参数化。
+
+\endgroup
+\newpage
+\NWPart{二、判断题}{每题 1 分，错项附改正}
+\begin{center}\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+判断&对*&错&错&错&错&错&错&错&错&对\\\bottomrule
+\end{tabular}\end{center}
+\NWSolution{1.}{翻译单元} 按常见多文件工程理解。源文件连同包含进来的头文件等经预处理形成翻译单元，分别编译再链接。单文件程序同样合法，多文件并非必要条件。星号表示若把前半句读成“所有程序都必须由多个文件构成”，整句应判错。
+
+\NWSolution{2.}{标准流} cin 和 cout 分别是标准输入流对象和标准输出流对象。
+
+\NWSolution{3.}{初始化} new 表达式取得存储并初始化对象，必要时调用构造函数。malloc 只分配原始存储。new 与 delete、数组 new 与数组 delete、malloc 与 free 分别配对。
+
+\NWSolution{4.}{内联} inline 不能保证机器码一定展开。短小、频繁调用的函数常适合内联，过大可能使代码体积膨胀。
+
+\NWSolution{5.}{对象大小} 独立完整空类对象的大小至少为 1 字节，便于区别地址。含有虚函数时对象还可能有额外开销。
+
+\NWSolution{6.}{友元} 可以授权非成员友元函数访问私有成员，授权范围由类声明决定。
+
+\NWSolution{7.}{常成员函数} 常对象和非常对象都能调用。它不能通过自身修改普通非静态成员，但可以改变 mutable 成员。
+
+\NWSolution{8.}{默认构造} 声明了带参构造函数时就不一定有隐式默认构造函数。即使隐式声明也可能被删除，如有未提供初始化的引用成员。见 \href{https://eel.is/c++draft/class.default.ctor}{C++ 草案的默认构造函数条款}。
+
+\NWSolution{9.}{虚析构} 构造函数不能为虚函数，析构函数可以为虚函数。通过基类指针销毁派生对象时通常应采用虚析构。
+
+\NWSolution{10.}{菱形继承} 各路径都以虚继承到达同一祖先时，最派生对象只含一份该祖先子对象，可消除此种重复导致的二义性。不同中间类再引入同名成员仍可能冲突。
+\newpage
+\NWPart{三、分析程序}{每题 5 分}
+\begingroup\small
+\NWSolution{1.}{返回左值引用} 长度 3 与 4 比较后函数返回 s2 的引用。下标 0 赋值把 near 改成 fear，输出
+\begin{Code}
+car fear
+\end{Code}
+
+\NWSolution{2.}{委托构造} one 直接执行双参构造。two 从无参委托给单参，再委托给双参，最内层先执行。离开作用域时逆序析构。
+\begin{Code}
+one:
+X(int,int)
+two:
+X(int,int)
+X(int)
+X()
+~X()4,3
+~X()5,6
+\end{Code}
+
+\NWNote{第 2 页按 \texttt{X(m, 3)} 读取，若末位为 1，只有倒数第二行变为 \texttt{\textasciitilde X()4,1}。}
+
+\NWSolution{3.}{对象计数与拷贝消除} 初始为 0。a 正常构造，b 从 a 拷贝，f 按引用传参，故 f 中为 2。g 的局部对象使计数暂时为 3。若实施具名返回值优化，输出
+\begin{Code}
+before:0
+Y()
+Y(Y&)
+f:2
+Y()
+g:3
+operator=()
+after:2
+\end{Code}
+
+若未实施该优化，\texttt{g:3} 和 \texttt{operator=()} 之间另有一行 \texttt{Y(Y\&)}。赋值不新建 b，临时对象在完整表达式结束时销毁，所以最后都为 2。即使使用 C++17，返回具名局部对象仍允许两种情况。见 \href{https://eel.is/c++draft/class.copy.elision}{C++ 草案的拷贝消除条款}。
+
+\NWSolution{4.}{虚调用与静态绑定} 补全 main 末尾的右花括号后，三次均进入 Base 的 foo。goo 为虚函数，跟随动态对象，hoo 为非虚函数，在 Base 的函数体中绑定到 Base。派生类覆盖成员的私有访问级别不影响这次虚调用。
+\begin{Code}
+1:
+Base::goo
+Base::hoo
+Base::foo
+2:
+Derived::goo
+Base::hoo
+Base::foo
+3:
+Derived::goo
+Base::hoo
+Base::foo
+\end{Code}
+
+\endgroup
+\newpage
+\NWPart{四、补全代码}{每题 3 分}
+\NWSolution{1.}{原位大写} 引用循环变量可写回字符串。按当前 C 区域设置处理单字节字符，用无符号值调用 \texttt{<cctype>} 中的函数。
+\begin{Code}
+for (char& c:line)
+    c=static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+\end{Code}
+
+\NWSolution{2.}{逆向迭代} 第一次不加空格，此后在输出元素之前加一个空格。空向量不输出。
+\begin{Code}
+for (auto it=vec.rbegin();it!=vec.rend();++it) {
+    if (it!=vec.rbegin()) std::cout << ' ';
+    std::cout << *it;
+}
+\end{Code}
+
+\NWSolution{3.}{流引用} 流作为左操作数，使用非成员重载。输入要写回对象，输出可用常引用。返回原流的引用使连续操作成立。
+\begin{Code}
+std::istream& operator>>(std::istream& in,A& a);
+std::ostream& operator<<(std::ostream& out,const A& a);
+\end{Code}
+
+\NWSolution{4.}{禁止复制} 同时禁用复制构造和复制赋值，显式保留默认构造。
+\begin{Code}
+class B {
+public:
+    B()=default;
+    B(const B&)=delete;
+    B& operator=(const B&)=delete;
+};
+\end{Code}
+
+\NWSolution{5.}{纯虚函数} 只要至少有一个未给出具体覆盖实现的纯虚函数，类就是抽象类。第 4、5 题仅将花括号内的内容填入。
+\begin{Code}
+class C {
+public:
+    virtual void run()=0;
+    virtual ~C()=default;
+};
+\end{Code}
+
+\newpage
+\NWPart{五、编程题}{共 35 分}
+\NWSolution{1.}{平面点及重载（13 分）}两个实数作为对象状态，缺省值均取零。到点 $Q$ 的距离为
+\[
+ d(P,Q)=\sqrt{(x_P-x_Q)^2+(y_P-y_Q)^2}.
+\]
+到原点的情形用无参重载。moveTo 移到指定坐标，另列 translate 表示相对移动。
+\begin{Code}
+#include <cmath>
+#include <sstream>
+#include <string>
+class Point {
+    double x_, y_;
+public:
+    Point(double x=0,double y=0):x_(x),y_(y) {}
+    double x() const { return x_; }
+    double y() const { return y_; }
+    void setX(double x) { x_=x; }
+    void setY(double y) { y_=y; }
+    void moveTo(double x,double y) { setX(x); setY(y); }
+    void translate(double dx,double dy) { x_+=dx; y_+=dy; }
+    double distance() const { return std::hypot(x_,y_); }
+    double distance(const Point& q) const {
+        return std::hypot(x_-q.x_,y_-q.y_);
+    }
+    std::string str() const {
+        std::ostringstream out;
+        out << '(' << x_ << ',' << y_ << ')';
+        return out.str();
+    }
+};
+\end{Code}
+
+\NWTip{验算}{默认点的距离为 0。点 $(3,4)$ 距原点为 5，距 $(3,8)$ 为 4。把它平移 $(-3,-4)$ 回到原点，字符串表示为 \texttt{(0,0)}。}
+\newpage
+\NWContinue{五、编程题}
+\NWSolution{2.}{组合与封装（12 分）}照片缺 OrderLine 后半。下面按示例构造形式补一个可编译的公开接口，原有四个字段仍然私有。约定同编号的全部行随删除操作一同移除。
+\begin{Code}
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+using namespace std;
+class OrderLine {
+    int productId;
+    string name;
+    double price;
+    int amount;
+public:
+    OrderLine(int id,string n,double p,int q)
+      :productId(id),name(n),price(p),amount(q) {}
+    int id() const { return productId; }
+    double cost() const { return price*amount; }
+    void print(ostream& out) const {
+        out << productId << ' ' << name << ' ' << price
+            << ' ' << amount << ' ' << cost() << '\n';
+    }
+};
+class Order {
+    vector<OrderLine> lines;
+public:
+    void addOrderLine(OrderLine t) { lines.push_back(t); }
+    void removeOrderLine(int productId) {
+        auto end=remove_if(lines.begin(),lines.end(),
+            [=](const OrderLine& t){return t.id()==productId;});
+        lines.erase(end,lines.end());
+    }
+    double totalPrice() const {
+        double sum=0;
+        for (const auto& line:lines) sum+=line.cost();
+        return sum;
+    }
+    void displayOrder() const {
+        ostringstream out;
+        out << fixed << setprecision(2);
+        for (const auto& line:lines) line.print(out);
+        out << "Total " << totalPrice() << '\n';
+        cout << out.str();
+    }
+};
+\end{Code}
+
+\noindent 原例中 $9.5\times3+15.98\times2=60.46$。删除 101 后为 $31.96$。空订单合计为 0。演示保留原题 double 类型并按两位小数输出。
+\newpage
+\NWContinue{五、编程题}
+\NWSolution{3.}{合计面积（10 分）}
+\NWStep{（1）接口选择}\quad 原三个类都有可公开调用的 \texttt{double area()}，若各实参类型和个数在调用点已知，可用 C++17 变参模板和折叠表达式，不必修改各类，也无需共同基类。用左值引用接收具名对象，以兼容原声明没有 const 的情形。
+
+\NWStep{（2）完整定义}\quad 以 0.0 为初值，参数包中的每个形状分别调用自己的 area，再按加法折叠。
+\begin{Code}
+template<class... Shapes>
+double sumArea(Shapes&... shapes) {
+    return (0.0 + ... + shapes.area());
+}
+\end{Code}
+
+调用 \texttt{sumArea(rect,circle,triangle)} 可把三种不同对象传入，空参数包返回零。若要支持临时对象，也可把形参改写为 \texttt{Shapes\&\&... shapes}。
+
+\NWStep{运行时确定图形数量}\quad 如限用 C++11，或图形来自运行时组成的混合列表，可引入抽象基类 Shape，三个类改为公有派生并用 \texttt{double area() override} 覆盖。以下函数接受不拥有对象的引用列表，调用期间所有图形必须仍在生存期内。
+\begin{Code}
+#include <functional>
+#include <vector>
+struct Shape {
+    virtual double area()=0;
+    virtual ~Shape()=default;
+};
+double sumArea(const std::vector<std::reference_wrapper<Shape>>& v) {
+    double result=0;
+    for (auto s:v) result+=s.get().area();
+    return result;
+}
+\end{Code}
+
+\NWTip{验算}{用长宽为 3、4 的矩形、半径 1 的圆、底 4 高 5 的三角形验算，两种方法都应得 $12+\pi+10=22+\pi$。两种实现可独立选用。}
+\end{document}

@@ -1,0 +1,123 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/sensor-circuits.tex}
+
+\begin{document}
+\input{archive.tex}
+\textbf{电工、通信}
+\NWNote{合订第 16 页卷头为西北大学本科考试出题专用纸，按期末归档。学年原印“2006—200〔折痕〕”，第 2 学期。结合起始年与卷尾“07 年 6 月 17 日”暂定末位为 7。}
+\NWPart{一、简答}{49 分}
+\NWItem{1.}（10 分）何谓金属电阻的热电效应，给出其参数随温度变化的表达式，说明其温度系数的影响因素，给出其高精度测量电路图。
+\NWSpace{22mm}
+
+\NWItem{2.}（12 分）何谓压电效应？给出压电效应的一般表达式。若测量的力 $F=F_0\sin\omega t$，给出压电等效和放大电路，并给出放大后的输出电压与力的关系式。
+\NWSpace{22mm}
+
+\NWItem{3.}（15 分）何谓外光电效应？给出充气光电二极管的基本结构，简述其测量光强的原理，并说明其可测量光谱范围，给出检测电路图。
+\NWSpace{22mm}
+
+\NWItem{4.}（12 分）什么是霍尔效应？写出霍尔电压的表达式，说明其影响因素，并给出提高灵敏系数的办法。
+\NWSpace{17mm}
+\NWNote{第 1 题原印“热电效应”。第 2 题正弦力的幅值下标被折痕遮挡，以 $F_0$ 代记幅值。第 3 题“测量光强”处被笔迹遮盖，依残字暂读。}
+
+\newpage
+\NWPart{二、电路原理分析、计算与设计}{51 分}
+\NWItem{1.}（6 分）图 1 中 $E$ 是电源，$T$ 是热电偶，$R_1$、$R_2$、$R_3$ 是固定电阻，$R_a$ 是调零电阻，$R_T$ 是热敏电阻，说明毫伏表上的读数能够表达的信息，并简述原理。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,scale=.93]
+ \draw(0,4.71)node[dot]{}--(-4,4.71)--(-4,.31)--(0,.31)node[dot]{}--(2.20,2.51)node[dot]{}node[above right]{$b$}--(0,4.71)--(-2.20,2.51)node[dot]{}node[above left]{$a$}--(0,.31);
+ \CellV{-4}{2.51}{$E$}
+ \begin{scope}[shift={(-1.10,3.61)},rotate=45]\Rh{0}{0}{}\end{scope}
+ \node at(-1.50,3.99){$R_1$};
+ \begin{scope}[shift={(-1.10,1.41)},rotate=-45]\Rh{0}{0}{}\draw(-.84,-.37)--(-.45,-.37)--(.48,.37);\end{scope}
+ \node at(-1.76,1.10){$R_T$};
+ \begin{scope}[shift={(1.10,3.61)},rotate=-45]
+ \Rh{-.73}{0}{}\Rh{.73}{0}{}
+ \draw(-1.56,0)--(-1.56,.66)--(-.73,.66);\draw[-Stealth](-.73,.66)--(-.73,.13);
+ \end{scope}
+ \node at(1.55,4.86){$R_a$};\node at(2.13,3.57){$R_2$};
+ \begin{scope}[shift={(1.10,1.41)},rotate=45]\Rh{0}{0}{}\end{scope}
+ \node at(1.6,1.13){$R_3$};
+ \draw(2.2,2.51)--(4.25,2.51)--(4.25,-.51)--(.45,-.51)--(0,-1.20)node[dot]{}node[below]{$T$};
+ \draw[thick,dashed](-2.20,2.51)--(-2.79,2.51)--(-2.79,.49);
+ \draw[thick](-2.79,.49)to[vjump](-2.79,.13);
+ \draw[thick,dashed](-2.79,.13)--(-2.79,-.51)--(-.45,-.51)--(0,-1.20);
+ \draw[fill=white](3.28,2.51)circle(.54);\node at(3.28,2.51){mV};
+\end{tikzpicture}
+\FF{1}
+\end{center}
+\NWNote{图 1 以虚线区别热电偶的一侧引线，跨线处不连接。}
+
+\NWSpace{24mm}
+\NWItem{2.}（6 分）图 2 中 $E$ 是电源，$R_{\rm CdS}$ 是光敏电阻，$R_a$、$R_1\sim R_{10}$ 都是固定电阻，$R_L$ 是灯，D 是二极管，VT$_1$、VT$_2$ 分别是两个晶体管，说明此照明电路的原理。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.91,transform shape]
+ \draw(0,4.98)--(15.75,4.98)--(15.75,0)--(0,0)--cycle;
+ \draw(1.52,4.98)node[dot]{}--(1.52,0)node[dot]{};
+ \Rvl{0}{3.78}{R_{\rm CdS}}\Rvl{0}{1.1}{R_a}
+ \Rv{1.52}{3.78}{R_1}\Rv{1.52}{1.10}{R_2}
+ \opRev{4.55}{2.28}{A}
+ \draw(0,1.93)node[dot]{}node[left]{$a$}--(1.34,1.93)to[jump](1.70,1.93)--(4.55,1.93);
+ \draw(1.52,2.63)node[dot]{}--(4.55,2.63);
+ \Rh{2.96}{2.63}{R_5}\Rh{2.96}{1.93}{}\node[below]at(2.96,1.80){$R_6$};
+ \draw(4.11,2.63)node[dot]{}--(4.11,3.81)--(6.55,3.81)--(6.55,2.28)node[dot]{};
+ \Rh{5.29}{3.81}{R_{10}}
+ \draw(6.20,2.28)--(9.51,2.28);\Rh{7.32}{2.28}{R_3}\Dio{8.42}{2.28}{0}{D}
+ \draw(9.11,2.28)node[dot]{}--(9.11,0)node[dot]{};\Rvl{9.11}{1.06}{R_{4}}
+ \tNPN{10.51}{2.28}{1}\node[right]at(10.60,2.24){VT$_1$};
+ \draw(10.51,1.46)--(10.51,0)node[dot]{} (10.51,3.10)--(10.51,4.98)node[dot]{};
+ \Rvl{10.51}{4.19}{R_8}
+ \draw(10.51,3.33)node[dot]{}--(12.62,3.33);\Rh{11.58}{3.33}{R_7}
+ \tPNP{13.62}{3.33}\node[right]at(13.73,3.33){VT$_2$};
+ \draw(13.62,4.15)--(13.62,4.98)node[dot]{} (13.62,2.51)--(13.62,0)node[dot]{};
+ \draw[fill=white](13.5,4.29)rectangle(13.74,4.89);\node[right]at(13.76,4.59){$R_9$};
+ \draw[fill=white](13.62,1.27)circle(.4);\draw(13.34,.99)--(13.90,1.55) (13.34,1.55)--(13.90,.99);\node[right]at(14.05,1.27){$R_L$};
+ \CellV{15.75}{2.28}{$E$}
+\end{tikzpicture}
+\FF{2}
+\end{center}
+\NWNote{图 2 同相端反馈电阻暂读为 $R_{10}$，两条输入及晶体管周围的小下标依残字与位置暂排。节点 $a$ 为光敏支路中点。交叉处有跨线弧表示不相连。}
+
+
+\newpage
+\NWContinue{二、电路原理分析、计算与设计}
+\NWItem{3.}（19 分）图 3 中 $D_1,D_2$ 是二极管，$R_1\sim R_4$ 是四个应变计组成的电桥。当此电桥输出灵敏度最高时，计算出电路的输出电压 $V_o$。要求
+\begin{enumerate}[label=（\arabic*）,nosep]
+\item 若应变计用于测量应力 $T$，必须写出输出结果与应力的关系。
+\item 考虑到温度的影响，说明输出结果如何与温度无关。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,scale=.93,transform shape]
+ \draw(-.46,6.11)node[port]{}node[left]{$V_{CC}$}--(7.30,6.11)--(7.30,3.96);
+ \draw(.81,6.11)node[dot]{}--(.81,4.79)node[dot]{};
+ \DioV{.81}{5.44}{-90}{D_1}
+ \draw(0,4.79)--(1.62,4.79)--(1.62,0)node[dot]{}--(0,0)--cycle;
+ \Rvl{0}{3.84}{R_1}\Rvl{0}{1.15}{R_2}
+ \Rv{1.62}{3.84}{R_3}\Rv{1.62}{1.15}{R_4}
+ \draw(1.62,3.14)node[dot]{}node[above right=1pt,xshift=6pt]{$b$}--(3.70,3.14);
+ \draw(4.70,6.11)node[dot]{}--(4.70,3.96);
+ \Rv{4.70}{5.10}{R_{c1}}\Rv{7.30}{5.10}{R_{c2}}
+ \tNPN{4.70}{3.14}{1}\tNPN{7.30}{3.14}{-1}
+ \draw(4.70,2.32)--(7.30,2.32);
+ \draw(6,2.32)node[dot]{}--(6,0)--(1.62,0);
+ \DioV{6}{1.41}{-90}{D_2}
+ \Rv{6}{.55}{R_5}
+ \draw(0,1.96)node[dot]{}node[above right]{$a$}--(1.44,1.96)to[jump](1.8,1.96)--(5.82,1.96)to[jump](6.18,1.96)--(8.79,1.96)--(8.79,3.14)--(8.30,3.14);
+ \draw(7.30,4.50)node[dot]{}--(9.64,4.50)node[port]{};
+ \draw(4.70,4.04)node[dot]{}--(7.12,4.04)to[jump](7.48,4.04)--(9.64,4.04)node[port]{};
+ \node[right]at(9.89,4.27){$V_o$};
+\end{tikzpicture}
+\FF{3}
+\end{center}
+\NWNote{图 3 中两桥臂中点用小写 $a,b$ 标记以便指认。上、下两个输出端未印正负。}
+\NWSpace{46mm}
+\NWItem{4.}（19 分）设计一个自动洒水装置。要求
+\begin{enumerate}[label=（\arabic*）,nosep]
+\item 太阳能供电。
+\item 自动白天不洒水，每晚洒一次水，延时半小时。
+\item 冬天不洒水。
+\end{enumerate}
+\vfill
+\NWNote{原卷大题标 51 分，此四题印刷分值为 6、6、19、19，合计 50 分，照录。}
+\end{document}

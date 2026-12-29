@@ -1,0 +1,98 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\ImgGrid}[4]{%
+\begin{tikzpicture}[x=#1,y=-#1]
+\ifstrempty{#3}{}{\foreach \c/\r in {#3}{
+\fill[ink!85] (\c-1,\r-1) rectangle (\c,\r);}}
+\foreach \cc in {0,...,#2}\draw[ink!50,line width=.3pt] (\cc,0) -- (\cc,8);
+\foreach \rr in {0,...,8}\draw[ink!50,line width=.3pt] (0,\rr) -- (#2,\rr);
+\foreach \col in {1,...,#2}\node[font=\scriptsize] at (\col-.5,-.4){\col};
+\foreach \r in {1,...,8}\node[font=\scriptsize] at (-.4,\r-.5){\r};
+#4
+\end{tikzpicture}}
+\newcommand{\DoubtCells}[1]{\foreach \x/\y in {#1}{%
+ \fill[ink!14] (\x-1,\y-1) rectangle (\x,\y);
+ \node[font=\scriptsize\bfseries] at (\x-.5,\y-.5){?};
+ \draw[ink!62,thin] (\x-1,\y-1) rectangle (\x,\y);}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{现有原图为一张双栏合页，四大题合计 100 分。左栏标“第 1 页共 2 页”，未另见独立第 2 页。}
+\hfill\NWField{总分}{18mm}
+\NWPart{一、选择题}{每题 3 分，共 18 分}
+\begin{enumerate}
+\item 如果一幅图像的灰度直方图如下图所示，那么这幅图的整体亮度特点是\NWPick{}。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (0,0)--(3.7,0) node[right,font=\small]{灰度};
+\fill[black!80] (0,0)--(0,1.12)--(.17,1.1)--(.26,.56)--(.34,.47)--(.45,.73)--(.51,.49)--(.61,.4)--(.7,.21)--(.9,.17)--(1.1,.12)--(1.23,.06)--(1.6,.03)--(1.83,.05)--(2.12,.12)--(2.36,.08)--(2.57,.11)--(3,.03)--(3.4,0)--cycle;
+\end{tikzpicture}
+\end{center}
+\NWFour{图像整体偏亮}{图像整体偏暗}{图像正常}{无法判断}
+\item 在使用形态学进行填补孔隙并尽量保持原形状不变时，应该选择以下哪项处理\NWPick{}。
+\NWFour{开运算}{腐蚀}{膨胀}{闭运算}
+\item 如果图像中存在椒盐噪声，应该使用以下哪种滤波器进行处理？\NWPick{}
+\NWFour{均值滤波器}{中值滤波器}{高斯滤波器}{Sobel 滤波器}
+\item 与变换矩阵 $\begin{bmatrix}1&0&0\\0&1&0\\p&q&1\end{bmatrix}$ 对应的几何变换类型是\NWPick{}。
+\NWFour{旋转变换}{错切变换}{平移变换}{投影变换}
+\item 如果图像中某一个点的海森矩阵的两个特征值差值很大，那么这个点最可能是\NWPick{}。
+\NWFour{图像内部点}{角点}{图像背景点}{边缘点}
+\item 在描述图像颜色特征时，常用的 HSV 直方图共有多少维？\NWPick{}
+\NWFour{4 维}{8 维}{16 维}{20 维}
+\end{enumerate}
+\newpage
+\NWPart{二、填空题}{每题 4 分，共 12 分}
+\begin{enumerate}
+\item 用大津法对图像二值化，根据阈值将灰度图分成两类，均值分别是 $\mu_1$ 和 $\mu_2$，标准差是 $\sigma_1$ 和 $\sigma_2$，数量为 $\omega_1$ 和 $\omega_2$，此时两类的总类内方差为\underline{\hspace{38mm}}。
+\item 灰度图的顶帽操作保留下的像素点与周围像素相比灰度值更\underline{\hspace{22mm}}。
+\item \begin{tikzpicture}[baseline=1mm,x=4mm,y=4mm]
+\draw[thick] (0,2)--(2,2)--(2,1)--(1,1)--(1,0)--(0,0)--cycle;
+\foreach \x/\y in {0/2,1/2,2/2,2/1,1/1,1/0,0/0,0/1}\fill (\x,\y) circle(1.4pt);
+\end{tikzpicture}\qquad 此图形的形状数为\underline{\hspace{36mm}}。
+\end{enumerate}
+\NWPart{三、简答题}{30 分}
+\begin{enumerate}
+\item 简述图像处理和机器视觉的差异。（6 分）\NWSpace{29mm}
+\item 简述 canny 算子如何求图像边缘？（8 分）\NWSpace{29mm}
+\item 简述图像双线性插值的计算原理。（可作图说明）（8 分）\NWSpace{29mm}
+\item 简述 KNN 分类模型的计算原理。（8 分）\NWSpace{29mm}
+\end{enumerate}
+\newpage
+\NWPart{四、计算题}{40 分}
+\NWNote{合页右缘缺字，方括号内按文意补。第 1、4 题的网格底纹褪色，深色格按残痕暂读为前景，问号格存疑，其他零星浅点未计。为便于练习，可先将问号计入前景。}
+\begin{enumerate}
+\item 结构元素对原始图像分别进行图像形态学中的腐蚀和膨胀处理，请画出处理结果。可以画出 $8\times8$ 网[格，]用 1 或者其它标识表示前景。（10 分）
+\begin{center}
+\ImgGrid{5mm}{8}{3/2,2/3,3/3,4/3,6/3,7/3,2/4,3/4,4/4,5/4,2/5,3/5,4/5,5/5,3/6,3/7}{\DoubtCells{5/3,4/6}}\hspace{18mm}
+\begin{tikzpicture}[x=6mm,y=6mm]
+\foreach \i/\j in {0/0,2/0,1/1,0/2,2/2}{\fill[ink] (\i,\j) rectangle ++(1,1);}
+\draw[step=6mm] (0,0) grid (3,3);
+\draw[white,thick](1.5,1.5) circle(.32);
+\node[font=\small] at (1.5,-.95){圆圈为锚点};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tabular}{cc}
+\ImgGrid{6mm}{8}{}{}&\hspace{1cm}\ImgGrid{6mm}{8}{}{}\\
+腐蚀结果&\hspace{1cm}膨胀结果
+\end{tabular}
+\end{center}
+\item 请对下图做均值滤波处理（普通均值滤波、非高斯均值、核大小为 $3\times3$、零填充），结果如出现小[数，]四舍五入取整数。（10 分）
+\[
+ \begin{bmatrix}20&40&80&10&50\\10&80&200&100&0\\0&100&180&200&100\\100&150&120&50&0\end{bmatrix}
+\]
+\end{enumerate}
+\newpage
+\NWContinue{四、计算题}
+\begin{enumerate}[start=3]
+\item 请用霍夫变换对图像中的坐标分别为 $(-1,-1)$、$(0,1)$、$(1,2)$、$(2,5)$、$(3,5)$ 的点进行直线[拟合，]给出拟合过程及直线方程。（6 分）\NWSpace{67mm}
+\item \begin{minipage}[t]{.64\linewidth}（1）如下图所示，求下图中深色区域的面积、区域中心、圆形度。（6 分）\par
+（2）求深色区域的 4-连通轮廓图、8-连通轮廓图和两个轮廓图的周长。（8 分）\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\vspace{0pt}\centering \ImgGrid{5mm}{7}{3/2,2/3,3/3,4/3,3/4,4/4,3/5,4/5,5/5,3/6,4/6,5/6,3/7,4/7}{\DoubtCells{4/2,5/2,5/3,6/3,2/4,5/4}}\end{minipage}
+\end{enumerate}
+\begin{center}\begin{tabular}{cc}
+\ImgGrid{6mm}{7}{}{}&\hspace{1cm}\ImgGrid{6mm}{7}{}{}\\
+4-连通轮廓&\hspace{1cm}8-连通轮廓
+\end{tabular}\end{center}
+\end{document}

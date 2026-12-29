@@ -48,7 +48,8 @@ function notify(msg) {
 }
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const variantLabel = v => /^[A-Z]$/.test(v) ? v + ' 卷' : v
-const period = r => `${r.year} · 第 ${r.term} 学期`
+const period = r => `${r.year} · ${r.term == null ? '学期未列' : '第 '+r.term+' 学期'}`
+const fieldValues = (r,key) => key==='year' && r.yearCandidates ? [r.year,...r.yearCandidates] : [r[key]]
 const assessment = r => `${r.exam} ${variantLabel(r.variant)}`
 const meta = r => `${period(r)} · ${assessment(r)}`
 const saved = new Set((read('saved') || '').split(',').filter(Boolean))
@@ -57,7 +58,7 @@ const fields = {course:'课程',year:'学年',dept:'院系',variant:'卷别'}
 const modes = {paper:'试卷',answer:'答案',both:'对照'}
 const route = (r, kind) => '#' + r.id + '/' + kind
 const favorite = () => location.hash === '#saved'
-const options = key => [...new Set(rows.map(r=>r[key]))]
+const options = key => [...new Set(rows.flatMap(r=>fieldValues(r,key)))]
 
 function filters() {
   $('#stats').innerHTML = [[options('course').length,'门课程'],[rows.length,'套试卷'],[rows.filter(r=>r.answer).length,'份参考答案']]
@@ -96,7 +97,7 @@ function card(r) {
     <div class="subject">
       <div class="badge ${type}">${icon(type)}</div>
       <div><h3><a href="${route(r,'paper')}">${esc(course)}<small>${esc(level)}</small></a></h3>
-      <div class="meta">${esc(meta(r))}</div></div>
+      <div class="meta">${r.yearCandidates ? esc(r.yearCandidates.join('、'))+'<br>' : ''}${esc(meta(r))}</div></div>
     </div>
     <button class="bookmark" data-id="${r.id}" aria-label="收藏${esc(course+r.year)}" title="${saved.has(r.id)?'取消收藏':'收藏'}" aria-pressed="${saved.has(r.id)}">${icon('bookmark')}</button>
     <div class="facts">
@@ -114,13 +115,14 @@ function render() {
   for (const k of Object.keys(fields)) $('#'+k).classList.toggle('chosen',active.includes(k))
   $('#reset').disabled = !active.length && !$('#search').value
   const found = rows.filter(r=>{
-    const data = norm([r.course,meta(r),r.author,r.dept,r.date,r.topics,r.note].join('|'))
-    return (!favorite() || saved.has(r.id)) && active.every(k=>r[k]===$('#'+k).value)
+    const data = norm([r.course,meta(r),r.yearCandidates,r.author,r.dept,r.date,r.topics,r.note].join('|'))
+    return (!favorite() || saved.has(r.id)) && active.every(k=>fieldValues(r,k).includes($('#'+k).value))
       && words.every(w=>data.includes(w))
   })
   const sort = $('#sort').value
   found.sort((a,b)=>{
-    const byTime = a.year.localeCompare(b.year) || a.term-b.term
+    if (sort!=='subject' && (a.year==='学年待核') !== (b.year==='学年待核')) return a.year==='学年待核'?1:-1
+    const byTime = a.year.localeCompare(b.year) || (a.term??0)-(b.term??0)
     return sort==='subject' ? a.course.localeCompare(b.course,'zh-CN') || -byTime : sort==='old'?byTime:-byTime
   })
   $('#count').textContent = found.length + ' 套'
@@ -188,6 +190,7 @@ function details() {
   const r = current
   $('#dialogTitle').textContent = r.course
   const fields = {'出题院系':r.dept,'出题人':r.author,'出题日期':r.date,'考点':r.topics,'原卷说明':r.note}
+  if (r.yearCandidates) fields['待核学年'] = r.yearCandidates.join('、')
   if (r.answer) fields['参考答案'] = r.credit+'（非官方）'
   $('#description').innerHTML = `<p>${esc(meta(r))}</p><dl>${Object.entries(fields).map(([k,v])=>
     '<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')}</dl>`+

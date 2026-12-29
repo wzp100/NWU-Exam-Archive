@@ -1,0 +1,101 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\begingroup
+\setlength{\parskip}{1pt}
+\linespread{.94}\selectfont
+\NWPart{一、填空题}{每小题 4 分，共 20 分}
+\NWQuick{5}{1&2&3&4&5}{$10$&$1$&$144$&$1$（实数）&$k(1,\ldots,1)^{\mathsf T}$}
+\NWSolution{1.}{逆序对} 所有两两组合都是逆序对，个数为 $\binom52=10$，也可逐项数出 $4+3+2+1=10$。
+\NWSolution{2.}{按列展开} 原题给出的是余子式 $M_{i2}$。先乘符号 $(-1)^{i+2}$，得代数余子式 $-4,-1,-2,-1$。所以
+\[
+ D=(-2)(-4)+3(-1)+1(-2)+2(-1)=8-3-2-2=\boxed1.
+\]
+\NWSolution{3.}{伴随矩阵} 沿第一行展开得 $\det A=2(4+2)=12$。取行列式得 $|A^*|=12^2=144$。
+\NWSolution{4.}{列向量行列式} 等价条件为 $(1-t)(t^2+1)=0$。按实数范围，$t=1$，此时前两列确实相等。若允许复数，另有 $t=\pm\mathrm i$ 使第三列为零。
+\NWSolution{5.}{核的维数} 用 $A$ 左乘全一列向量 $\mathbf{1}$ 得到各行和，故 $A\mathbf1=0$。零空间维数为 $n-R(A)=1$，故 $x=k\mathbf1$，$k$ 任意。
+\NWPart{二、单项选择题}{每小题 4 分，共 20 分}
+\NWQuick{5}{6&7&8&9&10}{B&A（按暂读）&B&A&B}
+\NWSolution{6.}{零乘积} 若 $A$ 或 $B$ 可逆，分别左乘或右乘其逆将推出另一矩阵为零，与题设矛盾。因此二者秩都在 $1$ 与 $n-1$ 之间。
+\NWSolution{7.}{基变换} 将三个候选解相对原基的系数作列，行列式非零才是基础解系。按暂读 A 项，
+\[
+ \det\begin{pmatrix}1&0&0\\1&-1&0\\0&1&1\end{pmatrix}=-1\ne0 .
+\]
+B 的前两列之和为第三列，C 只用两个原基向量，D 的第二列减第一列等于第三列，均不成立。A 项差向量反号不影响结论。C 项若首向量实际为 $\alpha_2$ 且后两项仍为 $\alpha_1\pm\alpha_3$，则该组三列也独立，须以清晰原件复核。
+\par\endgroup
+\newpage
+\NWContinue{二、单项选择题}
+\NWSolution{8.}{相似对角化} 不同特征值的特征向量线性无关，足以组成一组基。反之 $n\ge2$ 时单位阵已是对角阵，却只有一个不同的特征值。
+\NWSolution{9.}{列关系} $Ax=0$ 就是用 $x_i$ 为系数对各列作零线性组合。系数只能全为零与列向量线性无关等价。
+\NWSolution{10.}{零乘积与反例} 由 $|A||B|=|AB|=0$ 即得 B。取
+\[
+ A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+\]
+则 $A\ne O,\ AB=O$，却有 $BA=B\ne O$。因此 $B$ 未必为零，且 $(A-B)^2=A^2+B^2-BA\ne A^2+B^2$，其他三项都被排除。
+\NWPart{三、计算题}{共 5 小题，满分 50 分}
+\NWSolution{11.}{同步置换行列} 对于 $n\ge2$，按指标 $1,n,2,3,\ldots,n-1$ 的顺序同时重排行列，两次置换的符号相乘为 $1$。前两行列成为一个二阶块，其他部分是 $aE_{n-2}$，故
+\[
+ D_n=\begin{vmatrix}a&1\\1&a\end{vmatrix}a^{n-2}
+ =\boxed{(a^2-1)a^{n-2}}.
+\]
+直接按排列定义检验，可能非零的项只有主对角线的 $a^n$ 和对换首末下标得到的 $-a^{n-2}$，与上式相符。$n=2$ 时只保留二阶块。
+\NWSolution{12.}{提取公共右因子} 由 $AB=A+2B$，移项得 $(A-2E)B=A$。记
+\[
+ C=A-2E=\begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix},
+ \qquad |C|=-2-2+3=-1.
+\]
+取代数余子式并转置，得
+\[
+ C^{-1}=\begin{pmatrix}1&-4&-3\\1&-5&-3\\-1&6&4\end{pmatrix}.
+\]
+由 $A=C+2E$ 可直接得到
+\[
+ B=C^{-1}A=E+2C^{-1}
+ =\boxed{\begin{pmatrix}3&-8&-6\\2&-9&-6\\-2&12&9\end{pmatrix}} .
+\]
+检验 $CB=C+2E=A$。直接相乘也有
+\[
+ AB=\begin{pmatrix}10&-14&-9\\5&-17&-12\\-5&26&21\end{pmatrix}=A+2B .
+\]
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{13.}{秩与特征值重数}令 $\mathbf{1}=(1,1,1,1)^{\mathsf T}$，则
+\[
+ A=(k-1)E+\mathbf1\mathbf1^{\mathsf T}.
+\]
+在 $\mathbf{1}$ 张成的直线上特征值为 $k+3$，在其三维正交补上特征值为 $k-1$。要使秩为 3，应同时有 $k+3=0,\ k-1\ne0$，故 $\boxed{k=-3}$。此时各行和为零，左上三阶主子式为 $(-1)(-4)^2=-16\ne0$。另一行列式零点 $k=1$ 时矩阵全为一，秩仅为 1。
+\NWSolution{14.}{消元与自由变量}第二、三行分别减去首行的 2 倍、5 倍，再以第二行消第三行的第二项，得
+\[
+ \left(\begin{array}{rrrr|r}
+ 1&1&0&0&5\\
+ 0&-1&1&2&-9\\
+ 0&0&0&-2&-4
+ \end{array}\right)
+ \sim
+ \left(\begin{array}{rrrr|r}
+ 1&0&1&0&-8\\
+ 0&1&-1&0&13\\
+ 0&0&0&1&2
+ \end{array}\right).
+\]
+取 $x_3=t$，通解为
+\[
+ \boxed{x=\begin{pmatrix}-8\\13\\0\\2\end{pmatrix}
+ +t\begin{pmatrix}-1\\1\\1\\0\end{pmatrix},\qquad t\in\mathbb R}.
+\]
+代入首个向量得左端 $5,1,3$，方向向量使三行左端全为零。
+\NWStep{校核}原卷印刷数字被遮，$5$ 仅有同页手写增广矩阵作旁证。若第一式右端为一般值 $b$，第二、三式保持不变，则 $x_4=(b-1)/2,\ x_1=2-2b-t,\ x_2=3b-2+t,\ x_3=t$。
+\NWSolution{15.}{正交的特征向量}取 $P=(p_1,p_2,p_3)$，三列两两正交且长度均为 3，故 $P^{\mathsf T}P=9E$，$P^{-1}=P^{\mathsf T}/9$。令 $\Lambda=\operatorname{diag}(1,0,-1)$，则
+\[
+ A=P\Lambda P^{-1}
+ =\frac{p_1p_1^{\mathsf T}-p_3p_3^{\mathsf T}}9
+ =\boxed{\frac13\begin{pmatrix}-1&0&2\\0&1&2\\2&2&0\end{pmatrix}}.
+\]
+回验 $Ap_1=p_1,\ Ap_2=0,\ Ap_3=-p_3$，且 $\operatorname{tr}A=0$，与特征值之和相等。
+\NWPart{四、证明题}{共 1 小题，满分 10 分}
+\NWSolution{16.}{可逆右乘保持列空间}$AB$ 的每一列都是 $A$ 的列的线性组合，故 $R(AB)\le R(A)$。由 $|B|\ne0$，可写 $A=(AB)B^{-1}$，同理得 $R(A)\le R(AB)$。两个方向合并即为 $R(AB)=R(A)$。这也说明 $B$ 的可逆性用在反向包含。若 $A\ne O$ 而 $B=O$ 则等式失败。
+\end{document}

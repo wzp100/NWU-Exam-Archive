@@ -1,0 +1,165 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt}}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{设备读数仅供对照}
+\begin{NWQuickList}
+1 & 9 kHz 至 1.5 GHz（随卷笔记），被测网络的幅频特性曲线\\
+2 & 约 1 kHz、3 V 峰峰值（同课实验记录，设备待核）\\
+3 & 检波电容的放电时间常数 $RC$ 过大\\
+4 & 非线性\\
+5 & 漆包线，$L(\mu\mathrm H)\simeq 0.01DN^2/(\ell/D+0.44)$，长度以 cm 计\\
+6 & 反向偏置，符号见下文\\
+\end{NWQuickList}
+\NWSolution{1.}{跟踪源与幅频特性}另份同课实验记录第 5 页提到 SSA3015X-TG。随卷手写给出的频段仅作参考，不能确认本场设备型号。跟踪源与当前分析频率同步改变，直通归一化后可测网络的幅频响应。分析仪的接收频段与跟踪源实际可输出的频段应分开核对。
+\NWSolution{2.}{校准依据}原卷未印仪器型号，空内笔迹被遮住。同课实验记录第 3 页描述自检方波约为 $1$ kHz、峰峰值约 $3$ V。不同型号仍应按面板校准输出确认。将探头和通道衰减倍率设为一致，以方波平顶既不圆钝也不过冲为补偿合适。
+\NWSolution{3.}{包络检波}检波时间常数需比载波周期长，又要能跟随包络变化。下降段若电容放电斜率绝对值小于包络下降速度，将发生惰性失真。\NWSolution{4.}{混频}理想线性叠加不产生新频率，故混频器需利用非线性产生和频、差频。
+\NWSolution{5.}{单层空心电感}以绝缘圆柱为骨架，按线圈平均直径 $D$、绕组轴向长度 $\ell$、匝数 $N$ 估算。随卷近似式适用于单层均匀绕制的空心线圈，
+\[
+ L(\mu\mathrm H)\simeq\frac{0.01\,D N^2}{\ell/D+0.44},\qquad
+ N\simeq\sqrt{\frac{L(\mu\mathrm H)(\ell/D+0.44)}{0.01D}} .
+\]
+$D$ 和 $\ell$ 都以 cm 代入。近似式忽略引线及寄生参数，拉开绕组通常会减小电感量，压紧通常会增大。
+\NWSolution{6.}{变容二极管}符号为 \begin{tikzpicture}[baseline=-.5ex,scale=.85,semithick]
+\draw(-1,0)node[left]{阳极}--(-.35,0)(-.35,-.36)--(.15,0)--(-.35,.36)--cycle
+(.15,-.38)--(.15,.38)(.29,-.38)--(.29,.38)(.29,0)--(.91,0)node[right]{阴极};
+\end{tikzpicture}。
+\par 作为可变电容使用时使 PN 结反偏。反偏升高使耗尽区变宽，结电容减小。在谐振网络中 $f_0=1/(2\pi\sqrt{LC_{\rm eq}})$，故可通过电压调谐选频回路、振荡器或实现调频。
+\NWTip{原注辨析}{随卷笔记写作“正向偏压”。变容二极管用作电调谐元件时取反偏，见 \href{https://www.skyworksinc.com/-/media/900F2141E45048DAA0A60CD40E8F567B.pdf}{Skyworks 变容二极管技术资料}。}
+\newpage
+\NWPart{二、操作题}{三角波调幅与单调谐电路}
+\NWSolution{1.}{三角波 AM 定量测量}
+\NWTip{读数说明}{按理想波形及电路模型给出预期结果。未提供实验原始读数，图线为理论示意，测量栏供实际操作时填写。}
+\NWStep{（1）时域读数}选正弦载波、内调幅，载波 $450$ kHz、$5$ V 峰峰值，调制波为 $800$ Hz 对称三角波，深度 80\%。确认发生器负载设定和实际端接相符。按负载上的电压，取峰值归一化的调制波 $q(t)$，令 $t=0$ 对应正峰，
+\[
+ u(t)=2.5[1+0.8q(t)]\cos(2\pi\cdot450000t)\ \mathrm V,\qquad T_m=1.25\ \mathrm{ms}.
+\]
+示波器补偿探头后，以调制同步信号触发。显示两三个包络周期，缩短时基核对 $T_c=2.222\,\mu\mathrm s$。包络上边界的最大、最小值分别为 $2.5(1\pm0.8)$，即 $4.5$ V、$0.5$ V。对应的局部峰峰值为 $9$ V、$1$ V。
+\begin{NWFigure}{左图为两个调制周期的包络，虚线间为载波活动范围。右图放大起始约四个载波周期。}
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=2.3cm,y=.54cm]
+\path[fill=tealnote!7](0,4.5)--(.625,.5)--(1.25,4.5)--(1.875,.5)--(2.5,4.5)--(2.5,-4.5)--(1.875,-.5)--(1.25,-4.5)--(.625,-.5)--(0,-4.5)--cycle;
+\foreach \d in {1,-1}\draw[ink,dashed,thick] (0,\d*4.5)--(.625,\d*.5)--(1.25,\d*4.5)--(1.875,\d*.5)--(2.5,\d*4.5);
+\draw[axis](-.05,0)--(2.85,0)node[above]{$t/\mathrm{ms}$};\draw[axis](0,-4.9)--(0,5.32)node[above]{$u/\mathrm V$};
+\foreach \x in {0.625,1.25,1.875,2.5} \draw[gray,thin](\x,0)--(\x,-.17) node[below=2.48cm,text=black]{$\x$};
+\foreach \y in {-4.5,0,4.5}\node[left]at(0,\y){$\y$};
+\draw[ink,<-](.625,.5)--(.625,3.1)node[above]{$0.5$};
+\end{scope}
+\begin{scope}[xshift=8.6cm,x=.6cm,y=.54cm]
+\draw[axis](0,0)--(10.25,0)node[above]{$t/\mu\mathrm s$};
+\draw[axis](0,-4.9)--(0,5.32)node[above]{$u/\mathrm V$};
+\foreach \y in {-4.5,4.5}\node[left]at(0,\y){$\y$};
+\draw[tealnote,thick] plot[domain=0:8.89,samples=240](\x,{(4.5-.0064*\x)*cos(162*\x)});
+\foreach \x/\lab in {2.222/2.22,4.444/4.44,6.667/6.67,8.889/8.89}
+ \draw[dotted](\x,-.12)--(\x,-4.87)node[below]{$\lab$};
+\end{scope}
+\end{tikzpicture}
+\end{NWFigure}
+反算调制度 $(9-1)/(9+1)=0.8$。每个调制周期对应 $562.5$ 个载波周期。
+\begin{center}\begin{tabular}{lccc}
+\toprule 待记录 & 调制周期（ms）& 最大局部峰峰值（V） & 最小局部峰峰值（V）\\\midrule
+示波器实测 & \NWBlank & \NWBlank & \NWBlank\\\bottomrule
+\end{tabular}\end{center}
+\newpage
+\NWContinue{二、操作题}
+\NWStep{1（2）频域读数}用合适的衰减和匹配接入频谱分析仪，中心频率置 450 kHz，分辨率带宽取明显小于 800 Hz。标记载波和边线，补偿外接衰减后按单边峰值作图。
+对称三角波有 $q(t)=\frac8{\pi^2}\sum_{n=1,3,\ldots}\cos(2\pi n f_mt)/n^2$。各谐波与载波相乘，在 $450\pm0.8n$ kHz 处各产生 $8/(\pi^2n^2)$ V 的边线。前三对分别约为 $0.811,0.0901,0.0324$ V，第一对约 $-9.78$ dBc。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.04cm,y=1.95cm]
+\draw[axis](-6.2,0)--(6.17,0)node[right]{$f/\mathrm{kHz}$};
+\draw[axis](-5.98,-.19)--(-5.98,2.9)node[above]{$U_{\rm p}/\mathrm V$};
+\foreach \xx/\lbl/\val in {-4.9/446/0.0324,-2.94/447.6/0.0901,-.98/449.2/0.811,0/450/2.5,.98/450.8/0.811,2.94/452.4/0.0901,4.9/454/0.0324}{
+\draw[sig](\xx,0)node[below=3pt]{\scriptsize $\lbl$}--(\xx,\val)node[above]{\scriptsize $\val$};\fill[tealnote](\xx,\val)circle(1pt);}
+\end{tikzpicture}
+\end{center}
+图示载波附近主要谱线。理想三角波非带限，极高次谐波可折叠到邻近频率。图中只画出前三对。测量时可用相对标记读出每对谱线与载波的差值。
+\[
+ U_{n,\pm}=\frac{2.5\times0.8}{2}\frac8{\pi^2n^2},\qquad
+ L_n=20\log_{10}\frac{U_{n,\pm}}{2.5}\quad(\mathrm{dBc}).
+\]
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule $n$ & 两侧频率（kHz）& 理论值（dBc）& 下边实测 & 上边实测\\\midrule
+1&449.2，450.8&$-9.78$&\NWBlank&\NWBlank\\
+3&447.6，452.4&$-28.87$&\NWBlank&\NWBlank\\
+5&446.0，454.0&$-37.74$&\NWBlank&\NWBlank\\\bottomrule
+\end{tabular}\end{center}
+\NWTip{三角调制的辨认}{正弦调制只产生一对主边线。对称三角调制还含三、五等奇次分量，边线幅值随 $1/n^2$ 递减。测不到弱边线时，先核对分辨率带宽、噪声底和显示动态范围。}
+\newpage
+\NWContinue{二、操作题}
+\NWSolution{2.}{单管单调谐放大器的负载效应}
+\NWStep{（1）典型电路}
+采用分压偏置共射电路，$R_c$ 是可切换的并联负载，次级线圈耦合输出。$C_e$ 旁路发射极电阻，电源端在高频下视作交流地。
+\begin{center}
+\begin{tikzpicture}[font=\small,semithick,x=1.13cm,y=1.04cm]
+\draw(0,0)--(5.2,0) (2,0)--(2,.61) (1.85,.61)rectangle(2.15,1.38)
+(2,1.38)--(2,3.43)(1.85,3.43)rectangle(2.15,4.17)(2,4.17)--(2,5.4)--(10.27,5.4)node[right]{$V_{CC}$};
+\draw(0,2.45)node[left]{$u_i$}--(.86,2.45)(.86,2.16)--(.86,2.74)(1.03,2.16)--(1.03,2.74)(1.03,2.45)--(3.16,2.45);
+\draw[line width=1.55pt](3.16,1.91)--(3.16,2.99);
+\draw(3.16,2.68)--(4.04,3.24);
+\draw[->](3.16,2.24)--(4.04,1.68);\draw(4.04,1.68)--(4.04,1.3)
+(3.88,.46)rectangle(4.2,1.3) (4.04,.46)--(4.04,0)
+(4.04,1.49)--(5.2,1.49)--(5.2,.94)(4.91,.94)--(5.49,.94)
+(4.91,.77)--(5.49,.77)(5.2,.77)--(5.2,0);
+\draw(3,0)--(3,-.23)(2.69,-.23)--(3.31,-.23)(2.78,-.35)--(3.22,-.35)(2.87,-.47)--(3.13,-.47);
+\node[left]at(1.83,3.8){$R_{b1}$};\node[left]at(1.83,1){$R_{b2}$};\node[above]at(.94,2.76){$C_b$};
+\node[left]at(3.8,.86){$R_e$};\node[right]at(5.54,.86){$C_e$};\node at(4.13,2.43){NPN};
+\foreach \x/\y in {2/2.45,4.04/1.49,2/5.4,4.04/0,3/0}\node[dot]at(\x,\y){};
+\draw(4.04,3.24)--(4.04,3.44)--(7.44,3.44)
+(4.96,5.4)--(4.96,4.56)(4.69,4.56)--(5.23,4.56)(4.69,4.38)--(5.23,4.38)(4.96,4.38)--(4.96,3.44)
+(6.19,5.4)--(6.19,4.85)(6.03,4.02)rectangle(6.35,4.85)(6.19,4.02)--(6.19,3.44)
+(7.44,3.44)--(7.44,3.72)arc(-90:90:.18)arc(-90:90:.18)arc(-90:90:.18)arc(-90:90:.18)--(7.44,5.4);
+\draw(8.52,3.06)--(8.52,3.34)arc(270:90:.18)arc(270:90:.18)arc(270:90:.18)arc(270:90:.18)--(8.52,4.88)--(9.55,4.88)
+(9.55,4.63)--(9.55,5.03)(9.72,4.63)--(9.72,5.03)(9.72,4.88)--(10.62,4.88)node[right]{$u_o$};
+\draw(8.2,3.06)--(8.84,3.06)(8.3,2.94)--(8.74,2.94)(8.4,2.82)--(8.64,2.82);
+\foreach \x/\y in {4.96/3.44,4.96/5.4,6.19/3.44,6.19/5.4,7.44/5.4}\node[dot]at(\x,\y){};
+\node at(4.52,4.48){$C$};\node[right]at(6.39,4.41){$R_c$};\node[left]at(7.36,4.78){$L$};\node[right]at(8.62,4.51){$L'$};\node at(9.62,4.22){$C_c$};
+\end{tikzpicture}
+\end{center}
+\NWStep{（2）测试流程}对放大器加小信号正弦激励，监测实际输入幅度，保持工作点不变，按从低到高的顺序扫过谐振区。若用跟踪源，先将连接线直通归一化，然后再串入被测电路。加入必要的隔直和衰减，避免输出削顶或仪器过载。在峰值、两侧半功率点和衰减到峰值 $0.1$ 的频点分别做标记。
+\[
+ A(f)=\frac{U_o}{U_i},\quad B_{0.7}=f_H-f_L,\quad K_{0.1}=\frac{B_{0.1}}{B_{0.7}}.
+\]
+半功率点取相对电压 $1/\sqrt2$（约 $-3$ dB），$0.1$ 幅度点对应 $-20$ dB。
+\NWStep{对照实验}先断开附加的 $R_c$，再将其并在谐振回路两端，其余接线、耦合、偏置、实际输入、测试带宽均保持不变。记录下表中的实测值，分别归一化后比较。
+\begin{center}
+\begin{tabular}{lccccc}\toprule
+负载状态 & $f_0$ & $A_{\max}$ & $B_{0.7}$ & $B_{0.1}$ & $K_{0.1}$\\\midrule
+断开 $R_c$&\NWBlank[15mm]&\NWBlank[15mm]&\NWBlank[15mm]&\NWBlank[15mm]&\NWBlank[15mm]\\
+接入 $R_c$&\NWBlank[15mm]&\NWBlank[15mm]&\NWBlank[15mm]&\NWBlank[15mm]&\NWBlank[15mm]\\\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\NWContinue{二、操作题}
+\NWStep{第 2 题的预期结果}以等效并联电阻 $R_p$ 和总回路电容 $C$ 表示单调谐网络，
+\[
+ f_0=\frac1{2\pi\sqrt{LC}},\quad Q_L=2\pi f_0 C R_p,\quad
+ B_{0.7}=\frac{f_0}{Q_L},\qquad A_{\max}\simeq g_mR_p
+\]
+（电压增益折算至集电极）。并联负载减小 $R_p$，峰值增益下降，带宽增大。纯电阻负载在此模型下不改变谐振频率。理想单调谐 $K_{0.1}\approx\sqrt{99}$，仅改变并联电阻不会必然使矩形系数减小。
+\[
+ \frac{|A(f)|}{A_{\max}}=
+ \frac{1}{\sqrt{1+Q_L^2(f/f_0-f_0/f)^2}},\qquad
+ B_{\rho}=\frac{f_0}{Q_L}\sqrt{\rho^{-2}-1}.
+\]
+用相对幅值 $\rho$ 分别取 $1/\sqrt2$ 和 $0.1$，两种带宽都与 $1/Q_L$ 成正比，其比值为 $\sqrt{99}$。例如在其他参数不变时，并联后 $R_p$ 减半，则 $Q_L$ 和谐振增益也减半，半功率带宽加倍。
+\begin{NWFigure}{按接入前峰值归一化的计算示例。虚实两条曲线分别取 $Q_L=10,20$，竖线为各自的半功率点。}
+\begin{tikzpicture}[x=26cm,y=6.5cm,font=\small]
+\draw[axis](.785,0)--(1.24,0)node[right]{$f/f_0$};
+\draw[axis](.8,0)--(.8,1.1)node[above]{相对增益};
+\foreach \x in {0.8,0.9,1,1.1,1.2}\draw(\x,0)--(\x,-.02)node[below]{$\x$};
+\foreach \y in {.5,1} \draw(.798,\y)node[left]{$\y$}--(.802,\y);
+\foreach \q/\h/\sty in {20/1/solid,10/.5/dashed}{
+ \draw[ink,very thick,\sty]plot[domain=.8:1.2,samples=221](\x,{\h/sqrt(1+\q*\q*(\x-1/\x)^2)});
+ \foreach \sg in {1,-1}{\pgfmathsetmacro{\p}{sqrt(1+1/(4*\q*\q))+\sg/(2*\q)}
+ \draw[dotted] (\p,0)--(\p,{\h/sqrt(2)});
+ \fill[ink] (\p,{\h/sqrt(2)}) circle(1.8pt);}}
+\draw[thick](1.09,.95)--(1.12,.95)node[right]{断开负载};
+\draw[thick,dashed](1.09,.84)--(1.12,.84)node[right]{接入负载};
+\end{tikzpicture}
+\end{NWFigure}
+\NWTip{原注辨析}{原手写结论包括矩形系数变小。若实际读数确有变化，应再检查附加寄生电容、耦合和读数误差。缺少原始曲线时，不能把这种变化直接当作普遍规律。}
+\end{document}

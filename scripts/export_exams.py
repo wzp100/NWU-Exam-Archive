@@ -41,11 +41,12 @@ def mapping(rows) -> dict[str, Path]:
     for row in rows:
         if not (row.get('paper') and row.get('answer')):
             continue
-        year = re.sub('[–—]', '-', row['year'])
+        year = archive.catalog_year(row) if row.get('yearCandidates') else archive.year_label(row, '')
+        year = re.sub('[–—]', '-', year)
         variant = row['variant']
         if re.fullmatch('[A-Z]', variant):
             variant += '卷'
-        prefix = f"{row['course']} {year}学年 第{row['term']}学期 {row['exam']} {variant}"
+        prefix = f"{row['course']} {year} {archive.term_label(row)} {row['exam']} {variant}"
         for kind, label in (('paper', '试卷'), ('answer', '参考答案')):
             folder = Path(row[kind])
             if folder.parts[:1] != ('exams',) or '..' in folder.parts:

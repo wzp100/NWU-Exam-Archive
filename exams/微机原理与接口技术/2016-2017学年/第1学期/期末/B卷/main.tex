@@ -1,0 +1,102 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\input{../../../../../../common/ppi-8255a.tex}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small}}
+\newcommand{\mx}[1]{\texttt{#1}}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+
+\begin{document}
+\input{archive.tex}
+\hfill\NWField{总分}{22mm}
+\NWPart{一、单项选择题}{每空 2 分，共 10 分}
+\NWInstruction{下面题只有一个答案是正确的，选择正确答案填入空白处。}
+\begin{enumerate}[itemsep=9mm]
+\item 8086CPU 通过\underline{\quad（1）\quad}控制线来区分是存储器访问，还是 I/O 访问。当 CPU 执行 \mx{IN AL, DX} 指令时，该信号线为\underline{\quad（2）\quad}电平。
+\par\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}cllll@{}}
+（1）&A．$M/\overline{IO}$&B．$\overline{DEN}$&C．ALE&D．$N/\overline{MX}$\\
+（2）&A．高&B．低&C．ECL&D．CMOS\\
+\end{tabular*}
+\item 下列指令中正确的是\NWBlank。
+\NWTwo{\mx{MOV AX, [SI][DI]}}{\mx{MOV BYTE PTR [BX], 1000}}{\mx{PB8 EQU DS:[BP+8]}}{\mx{MOV BX, OFFSET [SI]}}
+\item 在 8086 宏汇编过程中不会产生指令码，只用来指示汇编程序如何汇编的指令是\NWBlank。
+\NWFour{汇编指令}{伪指令}{机器指令}{宏指令}
+\item 微处理器系统中采用存储器映像方式编址时存储单元与 I/O 端口是通过\NWBlank 来区分的。
+\par A．不同的地址编码\qquad B．不同的读/写控制逻辑\qquad C．专用 I/O 指令
+\end{enumerate}
+
+\newpage
+\NWPart{二、判断并改错}{若有错，请指出错误并改正，每题 4 分，共 20 分}
+\begin{enumerate}[itemsep=8mm]
+\item 堆栈操作应满足先进先出原则。
+\item CPU 在未执行完当前指令的情况下，就可响应可屏蔽中断请求。
+\item 80x86 的一个汇编源程序可以只有一个段。
+\item 80x86 系统中，每个存储单元都只对应一个唯一的物理地址和一个唯一的逻辑地址。
+\item 串行接口中“串行”的含义仅指接口与外设之间的数据交换是串行的，而接口与 CPU 间的数据交换仍是并行的。
+\end{enumerate}
+\NWNote{判断题左缘截字，题号和第 3 至 5 题行首据同卷另一份照片及上下文补排。第 5 题的 CPU 另在同卷相邻照片栏边可见。}
+\medskip
+\NWPart{三、填空}{20 分，每空 1 分}
+\begin{enumerate}[itemsep=7pt]
+\item 32 位 CPU（80486）的三种工作方式是\NWBlank、\NWBlank 和\NWBlank。
+\item 80486 使用五个步骤的指令流水线技术，即\NWBlank、\NWBlank、\NWBlank、\NWBlank 和\NWBlank。
+\item 数据传送的控制方式有\NWBlank、\NWBlank、\NWBlank、\NWBlank。
+\item 8255A 的 3 种工作方式\NWBlank[3cm]、\NWBlank[3cm]、\NWBlank[3cm]。
+\item 串行通讯中有两种基本方式\NWBlank[3.5cm]、\NWBlank[3.5cm]。
+\item 80x86 的 \mx{OUT DX, AL} 输出指令为\NWBlank 寻址方式，当端口地址（DX）小于\NWBlank[2.1cm] 可用直接寻址。
+\item 设内存中一个数据区的起始地址是 1020H:0A1CBH，在存入 5 个字数据后，该数据区的下一个可以使用的单元的物理地址是\NWBlank[4cm]。
+\end{enumerate}
+
+\newpage
+\NWPart{四、简答题}{18 分，每题 6 分}
+\begin{enumerate}[itemsep=9mm]
+\item 说明 80486 系统中内存储器的物理地址的形成过程并图示之。
+\NWSpace{52mm}
+\item 说明 8237A 芯片的功能及其初始化编程过程。
+\NWSpace{46mm}
+\item 已知（AX）=2233H，（BX）=5566H，执行了下面的程序段后，
+\par（AX）=\NWBlank，\qquad （BX）=\NWBlank。
+\begin{lstlisting}
+        CMP AX,BX
+        JG NEXT
+        XCHG AX,BX
+NEXT:   NEG AX
+\end{lstlisting}
+\end{enumerate}
+
+\newpage
+\NWPart{五、程序设计}{32 分}
+\begin{enumerate}[itemsep=7pt]
+\item 统计在 AX 寄存器中有多少个 1，并将结果送 DL 寄存器。（8 分）
+\NWSpace{83mm}
+\item 某班 30 个学生的汇编语言考试成绩存放在 MARK 开始的单元，编写程序将其最高分和最低分取出，分别送 HIGH 和 LOW 单元，并显示输出。（10 分）
+\NWSpace{112mm}
+\end{enumerate}
+\newpage
+\NWContinue{五、程序设计}
+\begin{enumerate}[start=3]
+\item 8255A 接口电路如图所示。已知 8255A 控制字寄存器的端口地址为 103H，编写 8255A 初始化程序和循环移灯控制程序。初始时 $D_0$ 亮，其余不亮，$D_0$ 亮一秒后移位一次，$D_1$ 亮，其余不亮。以此类推每隔一秒移位一次，每移位 8 次为一个循环，共循环 8 次。要求用汇编语言写出满足上述要求的程序段（已知一个延时 1 秒的子程序入口地址为 DELAY1S）。（14 分）
+\end{enumerate}
+\begin{center}
+\CtrlWord\par\bigskip
+\begin{tikzpicture}[wire,x=1.19cm,y=1cm]
+ \draw(0,0)rectangle(2.16,5.43);\node[above]at(1.08,5.43){8255A};
+ \foreach\y/\k in{4.62/0,3.44/1,.65/7}{
+  \draw(2.16,\y)node[left]{$\mathrm{PB}_\k$}--(3.21,\y);
+  \Inv{3.21}{\y}
+  \draw(4,\y)--(5.04,\y) (5.04,\y-.32)--(5.04,\y+.32)
+  (5.04,\y)--(5.60,\y+.32)--(5.60,\y-.32)--cycle
+  (5.60,\y)--(6.51,\y)node[dot]{};
+  \draw[->,thin](5.28,\y+.32)--(5.07,\y+.71);
+  \draw[->,thin](5.46,\y+.39)--(5.25,\y+.78);
+  \node[above]at(6.06,\y){$D_\k$};}
+ \node at(1.53,2.08){$\vdots$};\node at(5.31,2.08){$\vdots$};
+ \draw(6.51,.65)--(6.51,4.62)--(7.29,4.62)
+ (7.29,4.49)rectangle(8.2,4.75)
+ (8.2,4.62)--(8.84,4.62)node[port]{}node[right]{$+5\,\mathrm V$};
+\end{tikzpicture}
+\end{center}
+\NWSpace{18mm}
+\end{document}

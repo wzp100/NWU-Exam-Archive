@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/oc-inputs.tex}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+
+\begin{document}
+\input{archive.tex}
+\NWField{总分}{18mm}
+\NWNote{本科考试出题专用纸，按期末归档。三张照片依合订第 3、2、1 页排为一至五题，未见卷脚与题五所指的表 1。}
+\NWPart{一、完成以下小题}{$5\times5=25$ 分}
+\NWItem{1.} 化简逻辑函数 $F(A,B,C)=A\overline C+\overline A C+B\overline C+\overline B C$ 为最简与或式。
+\NWSpace{34mm}
+
+\NWItem{2.} 化简逻辑函数 $F(A,B,C,D)=\sum m(0,1,2,5,8,9,10,12,14)$ 为最简或与式。
+\NWSpace{38mm}
+
+\NWItem{3.} 化简具有无关项的逻辑函数
+\[
+ F(A,B,C,D)=\sum m(2,3,7,8,11,14)+d(0,5,10,15)
+\]
+为最简与或式。
+\NWSpace{34mm}
+
+\newpage
+\NWContinue{一、完成以下小题}
+\NWItem{4.} 图 1 电路中门电路为 74 系列 OC 门，试根据输入信号的波形图画出输出 $Y$ 的输出电压波形。
+\begin{center}
+\begin{tikzpicture}[wire,x=.98cm,y=.87cm]
+ \foreach \y/\u/\v in {2.47/A/B,.77/C/D}{
+ \draw(-.04,\y+.24)node[left]{$\u$}--(.64,\y+.24) (-.04,\y-.24)node[left]{$\v$}--(.64,\y-.24);
+ \draw(.64,\y-.54)rectangle(1.86,\y+.54);\node at(1.25,\y){\&};\Nout{1.95}{\y}
+ \node[below]at(1.25,\y-.51){\scriptsize OC};
+ \draw(2.04,\y)--(2.82,\y)node[dot]{};}
+ \draw(2.82,.77)--(2.82,4.69)node[port]{}node[above]{$V_{\rm DD}$}
+ (2.82,1.63)node[dot]{}--(3.84,1.63)node[right]{$Y$};
+ \draw[fill=white](2.68,3.15)rectangle(2.96,4.20);\node[right]at(3.02,3.68){$R_L$};
+ \begin{scope}[shift={(6.68,0)}]
+ \ocInputs
+ \node[left] at (-.09,-1.28){$Y$};
+ \foreach \t in {.6,1.6,...,7.6}\draw[dashed,thin,nwgray!60](\t,0)--(\t,-1.86);
+ \draw[thin,->](0,-1.8)--(8.7,-1.8)node[right]{$t$};
+ \end{scope}
+\end{tikzpicture}
+\FF{1}
+\end{center}
+\NWSpace{27mm}
+
+\NWItem{5.} 回答问题，为什么 A/D 转换电路需要采样保持电路？
+
+
+\newpage
+\NWPart{二、最小项译码器}{15 分}
+图 2 电路中 74LS138 为最小项译码器，输出低电平有效。即当 $ABC=000$ 时，$\overline Y_0$ 输出低电平，其他输出均为高电平。试写出输出 $Y_1$ 和 $Y_2$ 的逻辑表达式，列出真值表，总结电路实现的逻辑功能。
+\begin{center}
+\begin{tikzpicture}[wire]
+ \draw(0,0)rectangle(4,6.30);
+ \node[rotate=90]at(1.94,3.15){74LS138};
+ \foreach \y/\v/\w in {5.33/1/S_1,4.49/0/S_2,3.65/0/S_3,2.32/A/A_2,1.48/B/A_1,.64/C/A_0}{
+  \draw(0,\y)node[right]{$\w$}--(-.88,\y)node[left]{$\v$};}
+ \Nout{-.09}{4.49}\Nout{-.09}{3.65}
+ \foreach \n in {0,...,7}{
+  \node[left]at(3.95,5.88-.78*\n){$Y_{\n}$};\Nout{4.09}{5.88-.78*\n}}
+ \draw(4.18,5.88)--(8.26,5.88);
+ \draw(4.18,4.32)--(4.98,4.32)--(4.98,5.54)--(8.26,5.54);
+ \draw(4.18,2.76)--(5.98,2.76)--(5.98,5.20)--(8.26,5.20);
+ \draw(4.18,.42)--(7.03,.42)--(7.03,4.86)--(8.26,4.86);
+ \draw(4.18,3.54)--(5.82,3.54)to[jump](6.14,3.54)--(6.87,3.54)to[jump](7.19,3.54)--(8.26,3.54);
+ \draw(4.18,1.98)--(4.98,1.98)--(4.98,2.60)to[vjump](4.98,2.92)--(4.98,3.20)--(5.82,3.20)to[jump](6.14,3.20)--(6.87,3.20)to[jump](7.19,3.20)--(8.26,3.20);
+ \draw(7.03,2.86)node[dot]{}--(8.26,2.86);
+ \draw(4.18,1.20)--(6.87,1.20)to[jump](7.19,1.20)--(7.73,1.20)--(7.73,2.52)--(8.26,2.52);
+ \foreach \y/\n in{5.37/1,3.03/2}{
+  \draw(8.26,\y-.74)rectangle(9.56,\y+.74);
+  \node at(8.91,\y){\&};\Nout{9.65}{\y}
+  \draw(9.74,\y)--(10.71,\y)node[right]{$Y_{\n}$};}
+\end{tikzpicture}
+\FF{2}
+\end{center}
+\NWSpace{24mm}
+\NWPart{三、函数发生器}{20 分}
+用 8 选 1 数据选择器设计一个函数发生器电路。函数发生器的功能表及 8 选 1 数据选择器逻辑图见图 3 所示。$G_1,G_0$ 为控制信号，$X,Z$ 为输入信号。
+\begin{center}
+\begin{tabular}{c|l}
+$G_1G_0$&$Y$\\\hline
+00&$\overline X Z+X\cdot1$\\
+01&$\overline X\cdot0+X\cdot Z$\\
+10&$\overline X Z+X\overline Z$\\
+11&$\overline X\,\overline Z+XZ$
+\end{tabular}
+\qquad
+\begin{tikzpicture}[wire,baseline=1.06cm]
+ \draw(0,0)rectangle(8.5,2.98);
+ \foreach \n in {0,...,7}{\node at(.55+1.06*\n,2.63){$D_{\n}$};}
+ \foreach \n in {0,1,2}{\node at(.55,.35+.76*\n){$A_{\n}$};}
+ \node at(4.42,1.52){8 选 1 数据选择器};\node at(4.42,.35){$Y$};
+\end{tikzpicture}
+\FF{3}
+\end{center}
+\NWNote{合订第 2 页图 3 最后一行的两条短横线紧邻，按两个变量分别取反暂排，亦可能为一条长反线。}
+
+\newpage
+\NWPart{四、移位寄存型计数器}{20 分}
+图 4 电路是一个移位寄存型计数器。试画出它的状态转换图，说明这是几进制计数器，能否自启动？
+\begin{center}
+\begin{tikzpicture}[wire,x=1.03cm]
+ \foreach \i/\x in {1/0,2/3.57,3/7.14}{
+  \Dedge{\x}{.92}{\i}
+  \node[below]at(\x+.85,.90){FF\i};
+  \draw(\x,2.20)--(\x-.44,2.20)--(\x-.44,.06)node[dot]{};
+ }
+ \draw(-1.11,.06)node[left]{CP}--(6.70,.06);
+ \draw(1.70,2.84)--(3.57,2.84) (5.27,2.84)--(7.14,2.84) (8.84,2.84)--(10.79,2.84)--(10.79,6.99);
+ \draw(6.50,2.84)node[dot]{}--(6.50,6.55)--(5.94,6.55);
+ \draw(10.79,6.99)--(5.94,6.99);
+ \draw(4.70,6.77)--(4.31,6.77)--(4.31,6.10)--(3.56,6.10);
+ \draw(9.08,5.54)--(6.66,5.54)to[jump](6.34,5.54)--(3.56,5.54);
+ \draw(2.50,5.82)--(-.94,5.82)--(-.94,2.84)--(0,2.84);
+ \draw(10.14,5.81)--(10.79,5.81)node[dot]{};
+ \draw(10.14,5.27)--(10.36,5.27)--(10.36,4.25)node[dot]{};
+ \draw(6.50,4.25)node[dot]{}--(10.63,4.25)to[jump](10.95,4.25)--(11.51,4.25);
+ \draw(10.79,4.79)node[dot]{}--(11.51,4.79);
+ \LG{3.03}{5.82}{\ge1}\LG{5.41}{6.77}{\ge1}\Nout{4.79}{6.77}
+ \LG{9.61}{5.54}{=1}\LG{12.04}{4.52}{\&}
+ \draw(12.57,4.52)--(13.13,4.52)node[right]{$Y$};
+\end{tikzpicture}
+\FF{4}
+\end{center}
+
+\NWSpace{36mm}
+\NWPart{五、计数器设计}{20 分}
+试利用两片 74LS161 采用两种方法设计一个模 24 计数器，分别画出状态转换示意图。74LS161 为 4 位二进制同步计数器，其功能表如表 1 所示。
+\NWNote{原图止于此处，未见表 1。另在解析中按器件资料提供功能对照，不能确认原表的排法。}
+\end{document}

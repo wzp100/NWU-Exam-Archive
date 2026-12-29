@@ -1,0 +1,62 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、选择题}{每小题 3 分，共 15 分}
+\NWQuick{5}{1&2&3&4&5}{A&D&D&D&A}
+\NWSolution{1.}{线性性与换列} 记 $c_j=(a_{1j},a_{2j})^{\mathsf T}$，题设给出 $|c_1,c_2|=m,\ |c_3,c_1|=n$。按第二列拆分后，后一项还需换列一次，所以
+\[
+ |c_1,c_2+c_3|=|c_1,c_2|+|c_1,c_3|=m-n.
+\]
+若 $c_3=c_2$，则 $n=-m$，所得 $2m$ 也与第二列倍乘相符。
+\NWSolution{2.}{逆矩阵} 由 $ABC=E$ 知三者都可逆，且 $BC=A^{-1}$，故 $BCA=E$。取两个不可交换的可逆矩阵 $A,B$，令 $C=B^{-1}A^{-1}$，其余三式均不成立。可取 $A=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$、$B=\bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$ 逐项验证。
+\NWSolution{3.}{秩的增量} 每增加一行至多添一个独立方向。从两列的零矩阵出发，分别添两个零行、一个零行和一个非零行、两行标准基向量，可使秩分别增加 $0,1,2$。添列时转置即可。
+\NWSolution{4.}{子式} 四阶阵的秩仅为 $2$，故三阶子式全部为零，即 $A^*=O$，其秩为 $0$。
+\NWSolution{5.}{仿射组合} $A(c_1\eta_1+c_2\eta_2)=(c_1+c_2)b$。非齐次保证 $b\ne0$，故和向量的像为 $2b$，既不等于 $0$，也不等于 $b$，故 A 项即使读成 $Ax=b$，仍然错误。分别代入可得
+\[
+ A\left(\tfrac12\eta_1+\tfrac12\eta_2\right)=b,\qquad A(\eta_1-\eta_2)=0,\qquad A(2\eta_1-\eta_2)=b .
+\]
+所以只有 A 项错误。
+\newpage
+\NWPart{二、填空题}{每小题 3 分，共 15 分}
+\NWQuick{5}{6&7&8&9&10}{$\begin{bmatrix}1&0&0\\0&2&2\\0&2&4\end{bmatrix}$&
+$\frac1d\begin{pmatrix}1/a&0&0\\0&0&1/c\\0&1/b&0\end{pmatrix}$&$-125$&$0$&全为正数}
+\NWSolution{6.}{右乘对角阵} 把 $A$ 的三列分别乘 $1,2,2$ 即得速查表中的矩阵。其行列式为 $4=|A||B|$。
+\NWSolution{7.}{置换与伸缩} 记 $x=dau,\ y=dbw,\ z=dcv$。由 $abcd\ne0$ 解得
+$u=x/(ad),\ v=z/(cd),\ w=y/(bd)$。将三式代回原映射即还原 $(x,y,z)$，逆阵见表。
+\NWSolution{8.}{伴随行列式} $AA^*=|A|E$，取行列式并消去非零因子 $|A|$ 得 $|A^*|=|A|^3=(-5)^3=-125$。
+\NWSolution{9.}{对称矩阵的正交性} 按实内积理解，$\lambda_1(p_1,p_2)=(Ap_1,p_2)=(p_1,Ap_2)=\lambda_2(p_1,p_2)$。因 $\lambda_1\ne\lambda_2$，内积为零。
+\NWSolution{10.}{正定二次型} 按二次型矩阵为实对称阵的约定，取任一特征向量 $v\ne0$，则 $0<v^{\mathsf T}Av=\lambda\|v\|^2$，所以每个特征值都为正。
+\NWPart{三、计算题}{每小题 10 分，共 70 分}
+\NWSolution{11.}{逆序换列与多线性} 将列次序完全颠倒，逆序数为 $6$，符号不变。所得矩阵为 $xE+\mathbf1(-1,1,-1,1)$，其中 $\mathbf{1}$ 为全一列。按列拆开，选到两个或更多全一列时行列式为零。仅选一列时总贡献为 $x^3(-1+1-1+1)=0$，故所求为 $\boxed{x^4}$。取 $x=0$ 时秩为 $1$，也得零。
+\NWSolution{12.}{矩阵求逆} 记题中的左乘矩阵、右端矩阵分别为 $M,N$。按第一行展开得 $\det M=4(-3)-(-5)+(-2)(-4)=1$，取代数余子式并转置得
+\[
+ M^{-1}=\begin{bmatrix}-3&-1&5\\5&2&-8\\-4&-1&6\end{bmatrix},\qquad
+ X=M^{-1}N=\begin{bmatrix}10&2\\-15&-3\\12&4\end{bmatrix}.
+\]
+\NWStep{验算}两列的像分别为 $(1,2,3)^{\mathsf T}$ 和 $(-3,2,-1)^{\mathsf T}$。
+\NWSolution{13.}{行相关与非零子式} $R_3=R_1-2R_2$，故秩至多为 $2$。左上二阶子式 $\begin{vmatrix}3&1\\1&-1\end{vmatrix}=-4\ne0$，故秩为 $\boxed2$，该子式为所求之一。
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{14.}{参数方程组} 记 $s=x_1+x_2+x_3$。三式分别为 $\lambda x_i+s=b_i$，其中 $b=(0,3,\lambda)^{\mathsf T}$。相加即 $(\lambda+3)s=\lambda+3$。
+\NWSolution{（1）}{无解} 当 $\lambda=0$ 时，前两式同时要求 $s=0$ 和 $s=3$，矛盾。
+\NWSolution{（2）}{唯一解} 当 $\lambda\ne0,-3$ 时，$s=1$，再逐式解出 $x_i$。唯一解为
+$(-1/\lambda,\,2/\lambda,\,1-1/\lambda)^{\mathsf T}$，三个分量之和恰为 $1$。
+\NWSolution{（3）}{无穷多解} 当 $\lambda=-3$ 时，$s$ 任意。令 $t=s/3$，得通解
+$(t,t-1,t+1)^{\mathsf T}$，$t\in\mathbb R$。代回左端依次得 $0,3,-3$。
+\NWStep{验算}系数矩阵 $\lambda E+J$ 的行列式为 $\lambda^2(\lambda+3)$，使行列式为零的两种情形均已处理。
+\NWSolution{15.}{线性表示} 前两列的前两行构成的子式为 $-2\ne0$。逐项验算
+\[
+ 2\alpha_1-\alpha_2=(1,3,3,5)^{\mathsf T}=\alpha_3,
+\]
+故秩为 $\boxed2$，$\{\alpha_1,\alpha_2\}$ 是一个最大无关组。
+\NWSolution{16.}{配方法} 按交叉项为 $4x_1x_3$，
+\[
+ f=(x_1+2x_3)^2-2x_2^2-6x_3^2.
+\]
+故取 $x_1=y_1-2y_3,\ x_2=y_2,\ x_3=y_3$，变换行列式为 $1$，标准形为 $y_1^2-2y_2^2-6y_3^2$。展开后 $x_3^2$ 的系数为 $4-6=-2$，检验相符。
+\NWTip{其他读法}{若下标实际为 $4x_1x_2$，交换上式中 $x_2$ 与 $x_3$，可取 $x_1=y_1-2y_2,\ x_2=y_2,\ x_3=y_3$，得 $y_1^2-6y_2^2-2y_3^2$。}
+\NWSolution{17.}{多项式作用于特征向量} 任取特征对 $Av=\lambda v,\ v\ne0$。有 $0=(A^2-3A+2E)v=(\lambda-1)(\lambda-2)v$，故 $\lambda$ 只能是 $1$ 或 $2$。未要求二者同时出现，例如 $A=E$ 时只有 $1$。
+\end{document}

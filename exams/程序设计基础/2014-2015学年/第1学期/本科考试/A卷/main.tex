@@ -1,0 +1,194 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\NWField{总分}{16mm}
+\NWInstruction{请将答案写在统一配发的答题纸上。}
+\NWNote{首页印 2014--2015 学年，次页印 2012--2013 学年，页脚均印 2011 年 11 月 21 日。页码标共 3 页，文件中仅见第 1、2 页两组卷头和页脚，末题为编程第 4 题，未见独立第 3 页。保留跳号、分值和原代码疑误，弯引号及中文代码标点改用半角。第 2 题 D 项原双竖线按 C 的逻辑或排印。}
+\NWPart{一、单项选择题}{每小题 2 分，共 20 分}
+\NWItem{1.}若已定义 x 和 y 为 double 类型，则表达式 \texttt{x=1, y=x*x+2/3} 的值是 \NWBlank[18mm]。
+\NWFour{1.0}{2}{1.67}{2.67}
+\NWItem{2.}正确表示逻辑关系“$a\ge {=}10$ 或 $a\le 0$”的 C 语言表达式是 \NWBlank[18mm]。
+\NWTwo{\texttt{a>=10 or a<=0}}{\texttt{a>=0|a<=10}}{\texttt{a>=10 \&\&a<=0}}{\texttt{a>=10||a<=0}}
+\NWItem{3.}若已定义 x 和 y 为 char 类型，则表达式 \texttt{x=65, y=x+3/2} 的值是 \NWBlank[18mm]。
+\NWFour{\texttt{'A'}}{\texttt{'B'}}{\texttt{'a'}}{\texttt{'b'}}
+\NWItem{4.}表达式“\texttt{13.5>0x13>2.5}”的值是 \NWBlank[18mm] 。
+\NWFour{1}{0}{true}{false}
+\NWItem{5.}有如下程序段，执行该程序段后，c 的值为 \NWBlank[18mm]。
+\begin{Code}
+int i=3,j=-1;
+int c=0;
+while(i-j) {i--;++j;c=i+j}
+\end{Code}
+\NWFour{0}{2}{4}{不确定}
+\newpage
+\NWContinue{一、单项选择题}
+\NWItem{6.}有以下程序段，while 循环执行的次数是 \NWBlank[18mm]。
+\begin{Code}
+int k=0,i=-2;
+while(k+i) { k+=2,i++};
+\end{Code}
+\NWFour{无限次}{执行 2 次}{一次也不执行}{执行 3 次}
+\NWItem{7.}有如下程序段，执行该程序段后，x 的值为 \NWBlank[18mm]。
+\begin{Code}
+int a=14,b=15,x=2;
+char c='A';
+x+=a&&b&&c-'B';
+\end{Code}
+\NWFour{0}{1}{2}{3}
+\NWItem{8.}如下程序运行结束后，\texttt{a[2]} 的值为 \NWBlank[18mm]。
+\begin{Code}
+void main()
+{
+    int a[6]={1,2,3,4,5,6},i=1;
+    while(i<5) {
+        a[i]+=a[i-1]+i++;
+    }
+}
+\end{Code}
+\NWFour{1}{10}{9}{4}
+\NWItem{9.}若有 \texttt{int a[3]=\{10,12,30\};}，\texttt{*(a+2)+a[1]} 的值应该为 \NWBlank[18mm] 。
+\NWFour{不确定}{22}{30}{42}
+\NWItem{10.}以下程序的输出结果是 \NWBlank[18mm]。
+\begin{Code}
+void main()
+{
+    int i=0,a=0;
+    while(i<20) {
+        for(;;) {
+            if((i%10)==0) break;
+            else i--;
+        }
+        i+=11; a+=i;
+    }
+    printf("%d\n",a);
+}
+\end{Code}
+\NWFour{21}{32}{33}{11}
+
+\newpage
+\NWPart{二、读程序写结果}{每小题 5 分，共 20 分}
+\NWItem{1.}
+\begin{Code}
+#include "stdio.h"
+#include "string.h"
+main()
+{
+    char a[10]="i am a student!",b[10]="a",*p.*q;
+    p=a; q=b;
+    for(;*p++!='\0';)
+        if(*q++)>*p  *q=*p;
+    *q='\0';
+    printf("%s\n",b)
+}
+\end{Code}
+输出 \underline{\hspace{100mm}}。\NWSpace{22mm}
+\NWItem{2.}
+\begin{Code}
+#include "stdio.h "
+main()
+{
+    int a[]={1,12,4,6,3,5},i,temp;
+    for(i=0;i<3;i++)
+        if(a[i]<a[5-i]) {
+            temp=a[i]; a[i]=a[5-i]; a[5-i]=temp;
+        }
+    for(i=0;i<6;i++)
+        printf("%d",a[i]);
+}
+\end{Code}
+输出 \underline{\hspace{100mm}}。\NWSpace{22mm}
+\newpage
+\NWContinue{二、读程序写结果}
+\NWItem{3.}
+\begin{Code}
+#include "stdio.h "
+#include "string.h "
+main()
+{
+    char a[20]="123&chinazyx@456",*p,i=0,len;
+    p=a; len=strlen(a);
+    while(a[i]!='\0'&&i+i<len) {
+        *p=a[i]+2; p=p+i;
+    }
+    printf("%s",a);
+}
+\end{Code}
+输出 \underline{\hspace{100mm}}。\NWSpace{22mm}
+\NWItem{4.}
+\begin{Code}
+#include "stdio.h"
+main()
+{
+    int arr[]={30,25,20,15,10,5}, *p=arr;
+    p++;
+    printf("%d\n",*(p+3));
+}
+\end{Code}
+输出 \underline{\hspace{100mm}}。\NWSpace{22mm}
+
+\newpage
+\NWPart{三、程序填空题}{每空 5 分，共 20 分}
+\NWItem{1.}以下函数的功能是求 $x$ 的阶乘 $x!$，请填空。
+\begin{Code}
+double fun(int x)
+    int i,z=1;
+    for(i=1; i<=x;i++)
+        __(1)___;
+    return z;
+)
+\end{Code}
+
+\NWItem{2.}在空白处填入代码，使得函数 isprime() 判断一个数是否为素数。
+\begin{Code}
+isprime(int n)
+{
+    int i;
+    for(i=2;i<=sqrt((double(n));i++)
+        if(__(2)___) return 0;
+    return 1;
+}
+\end{Code}
+
+\NWItem{3.}若已定义 \texttt{int a[10],i;}，以下 fun 函数的功能是，在第一个循环中给前 10 个数组元素依次赋 1、2、3、4、5、6、7、8、9、10，在第二个循环中使 a 数组前 10 个元素中的值对称折叠，变成 1、2、3、4、5、5、4、3、2、1。请填空。
+\begin{Code}
+fun(int a[])
+{
+    int i;
+    int a[10],i;
+    for(i=0;i<10;i++) a[i]=i+1;
+    for(i=0;i<5;i++)  __(3)___ =a[i];
+}
+\end{Code}
+
+\NWItem{4.}下面的函数实现用选择法对数组中的 10 个字符按由大到小排序。请填空。
+\begin{Code}
+void sort(a,n)
+char a[]; int n;
+{
+    int i,j,k;
+    char t;
+    for(i=0;i<n-1;i++) {
+        ___(4)___;
+        for(j=i+1;j<n;j++)
+            if (___(5)___) k=j;
+        t=a[k];a[k]=a[i];a[i]=t;
+    }
+}
+\end{Code}
+
+\newpage
+\NWPart{五、编程题}{每题 40 分，共 40 分}
+\NWNote{上述为原卷标分。上一部分实际标了五个空。两处均不擅自重分。}
+\NWItem{1.}编写一个程序，求 $4\times4$ 矩阵的第 1 和第 3 列的和，并计算这两个和的差值。\NWSpace{63mm}
+\NWItem{2.}编写一个程序，逐个比较 a、b 两个字符串对应位置中的字符，把 ASCII 值大或相等的字符依次存放到 c 数组中，形成一个新的字符串。例如，若 a 中的字符串为 \texttt{aBCDeFgH}，b 中的字符串为 \texttt{ABcd}，则 c 中的字符串应为 \texttt{aBcdeFgH}。\NWSpace{90mm}
+\newpage
+\NWContinue{五、编程题}
+\NWItem{3.}编写一个程序，用指针实现寻找一个数组中的最大值和最小值，并求出它们的和。\NWSpace{98mm}
+\NWItem{4.}编写一个求 $n!$ 的函数。\NWSpace{80mm}
+\end{document}

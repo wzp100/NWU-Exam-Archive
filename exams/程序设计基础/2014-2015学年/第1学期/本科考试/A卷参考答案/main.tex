@@ -1,0 +1,171 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、单项选择题}{每小题 2 分}
+\NWQuick{10}{1&2&3&4&5&6&7&8&9&10}{A&D&B&B&B*&A*&D&无&D&B}
+\NWNote{默认使用 ASCII。完整程序按补齐所需标准头文件、入口写成 \texttt{int main(void)} 分析。星号标出还须移入或补入分号的题。第 6 题仅按数学整数模型选项作答。}
+\begingroup\small
+\NWSolution{1.}{整除与逗号} 两个整数相除，$2/3$ 在这里先取整为 0。$x$ 已为 1.0，故赋给 $y$ 的值和整个逗号表达式的值均为 1.0。
+
+\NWSolution{2.}{逻辑或} 按 $a\ge10$ 或 $a\le0$ 理解。D 在普通 C 源文件中用两个竖线连接。若另行包含 \texttt{<iso646.h>}，A 中的 or 宏也有同样语义。B 的两个比较对任一常规整数至少有一个成立，C 的两个不等式无法同时成立。
+
+\NWSolution{3.}{字符码} 按 ASCII，$65+\lfloor3/2\rfloor=66$，为大写字母 B。
+
+\NWSolution{4.}{关系运算结合性} 十六进制 13 是十进制 19，先比较 $13.5>19$ 得 0，接着比较 $0>2.5$ 仍为 0。
+
+\NWSolution{5.}{循环不变量} 先给 \texttt{c=i+j} 补分号。$(i,j)$ 从 $(3,-1)$ 依次到 $(2,0),(1,1)$，和始终为 2。此时条件为零。
+
+\NWSolution{6.}{同余} 把原分号移至右花括号内。若忽略机器整数的上限，第 $t$ 轮结束后 $k+i=-2+3t$，永远不等于零。按课堂意图选无限次。标准 C 中实际继续执行会触及有符号整数溢出，无法保证永远循环。
+
+\NWSolution{7.}{逻辑值} a、b 和字符差均非零，逻辑与的结果为 1，故 x 从 2 变为 3。
+
+\NWSolution{8.}{求值顺序} 同一个完整表达式里，\texttt{i++} 的副作用与下标读取 i 没有顺序保证。按 C，行为未定义，四个选项都不能保证。若改成 \texttt{a[i]+=a[i-1]+i; ++i;}，则先得 $a[1]=2+1+1=4$，再得 $a[2]=3+4+2=9$，这时才选 C。
+
+\NWSolution{9.}{数组访问} 下标 2 为 30，下标 1 为 12，和为 42。
+
+\NWSolution{10.}{嵌套循环} 首轮起点为 0，直接退出内层，加 11 得 $(i,a)=(11,11)$。第二轮先退到 10，再加 11 得 $(21,32)$，外层结束。
+
+\NWTip{依据}{第 8 题的依据为 \href{https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf}{WG14 草案 N1570} 第 6.5 节第 2 段。用某个编译器的一次结果无法推定原语句有唯一值。}
+\endgroup
+\newpage
+\NWPart{二、读程序写结果}{按 C17 分析}
+\NWQuick{4}{1&2&3&4}{原文有语法错误&5126431&常见模型下不退出&10}
+\NWSolution{1.}{语法及缓冲区} \textbf{原程序不能正确编译，没有可确定的输出。} \texttt{*p.*q} 不能按两个指针声明解析，if 的条件括号位置不对，最后一条 printf 缺分号。即使修好标点，字符串 \texttt{"i am a student!"} 有 15 个普通字符，连终止符需 16 个位置，题中 a 只有 10 个。q 随循环递增，b 也不能保证有足够空间。
+\NWNote{原文不能唯一确定指针如何移动、两串如何比较。仅把声明改为 \texttt{char a[16]="i am a student!", b[16]="a", *p, *q;} 仍不足以确定正确的算法，不能据此编出一个字符串答案。}
+
+\NWSolution{2.}{镜像比较交换} 忽略头文件名末尾的空格，补上入口类型，按题意逐一比较下标对。
+\begin{center}\begin{tabular}{ccl}\toprule
+$i$&比较&处理后数组\\\midrule
+0&$1<5$&$5,12,4,6,3,1$\\
+1&$12<3$ 不成立&$5,12,4,6,3,1$\\
+2&$4<6$&$5,12,6,4,3,1$\\\bottomrule
+\end{tabular}\end{center}
+格式串不含分隔符，因此打印 \textbf{\texttt{5126431}}。
+
+\NWSolution{3.}{指针不前进} 忽略头文件名末尾的空格，$i$ 初值为 0，循环体从未修改 i，故 \texttt{p=p+i} 每次仍指向 $a[0]$。第一个字符为数字 1，在 ASCII 下数值 49。若以常见 8 位按模 256 回绕的方式读，首字节依次为 $49,51,53,\ldots$，总为奇数，不会成为终止符。按此逐步执行模型不退出，无法到达打印语句。超出 char 范围的有符号转换还依赖实现，C17 还允许编译器假定这类无可观测副作用、条件非常量的循环会终止（6.8.5 第 6 段），故原题没有可移植的固定输出。
+
+\NWSolution{4.}{指针位移} p 起于首元素，执行一次自增后指向下标 1，随后加 3 访问下标 4。输出 \textbf{10}。
+
+\newpage
+\NWPart{三、程序填空题}{题面实际有五空}
+\begin{center}\begin{tabular}{cl}\toprule
+空号&推荐填写\\\midrule
+（1）&\texttt{z*=i}\\
+（2）&\texttt{n\%i==0}\\
+（3）&\texttt{a[9-i]}\\
+（4）&\texttt{k=i}\\
+（5）&\texttt{a[j]>a[k]}\\\bottomrule
+\end{tabular}\end{center}
+
+\NWSolution{1.}{阶乘累积} 初值 $1$，每轮乘当前 $i$，循环后即为 $x!$。原稿在函数头后缺左花括号，结尾的右圆括号应是右花括号。若要使用较大范围，应同步更换累积变量的类型。函数声明为 double 不能挽救先在 int 中发生的溢出。
+
+\NWSolution{2.}{判断素数} 若 $n$ 有非平凡因子，必有一个不超过 $\sqrt n$。原程序还需给函数补上返回类型 int，在循环前排除 $n<2$ 并修正类型转换为 \texttt{sqrt((double)n)}。下列写法不依赖浮点舍入。
+\begin{Code}
+int isprime(int n) {
+    if (n<2) return 0;
+    for (int i=2; i<=n/i; ++i)
+        if (n%i==0) return 0;
+    return 1;
+}
+\end{Code}
+
+例如 1、4、49 均判为非素数，2、3、47 判为素数。
+
+\NWSolution{3.}{对称折叠} 两个对称位置的下标和为 9。令 $i$ 从 0 到 4，写入位置依次为 9、8、7、6、5，未改写读取的前五个数。应删掉重复声明 \texttt{int a[10],i;}，只保留形参 a 和一份局部 i，函数的返回类型应为 void。
+
+\NWSolution{4.}{降序选择} 先以当前下标为候选，遍历后缀并保持 k 指向已经检查过的最大字符，最后交换到下标 i。调用时 $n=10$，九轮后从大到小排列。原参数声明属于旧式定义，现代写法为 \texttt{void sort(char a[], int n)}。
+
+\newpage
+\NWPart{五、编程题}{各题独立，使用 C17}
+\NWSolution{1.}{两列求和} 按行输入 16 个整数。假定 int 为 32 位。下标从 0 起，第 1 和第 3 列的下标是 0 和 2。依次输出两列的和与前者减后者，若要求绝对差再取绝对值。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    int a[4][4];
+    long long s1=0, s3=0;
+    for (int i=0;i<4;++i) {
+        for (int j=0;j<4;++j)
+            if (scanf("%d",&a[i][j])!=1) return 1;
+        s1 += a[i][0];
+        s3 += a[i][2];
+    }
+    printf("%lld %lld %lld\n",s1,s3,s1-s3);
+    return 0;
+}
+\end{Code}
+
+以 $1$ 至 $16$ 按行排列，$s_1=1+5+9+13=28$，$s_3=3+7+11+15=36$，差为 $-8$。
+
+\NWSolution{2.}{按位取大} 每行一个 ASCII 字符串，约定每行最多 1022 个字符，剩余空间容纳换行和串尾。共同前缀位置逐一取码值较大者，再把较长字符串的剩余部分完整复制。
+\begin{Code}
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    char a[1024], b[1024], c[1024];
+    if (!fgets(a,sizeof a,stdin) || !fgets(b,sizeof b,stdin))
+        return 1;
+    a[strcspn(a,"\r\n")] = '\0';
+    b[strcspn(b,"\r\n")] = '\0';
+    size_t i=0,j=0,k=0;
+    while (a[i] && b[j]) {
+        c[k++] = a[i] >= b[j] ? a[i] : b[j];
+        ++i; ++j;
+    }
+    while (a[i]) c[k++]=a[i++];
+    while (b[j]) c[k++]=b[j++];
+    c[k]='\0';
+    puts(c);
+    return 0;
+}
+\end{Code}
+
+样例中首位取小写 a，次位同为 B，第三、四位取 c、d，再续上 eFgH，得到 \texttt{aBcdeFgH}。任一字符串为空时，直接保留另一串。
+
+\newpage
+\NWContinue{五、编程题}
+\NWSolution{3.}{指针扫描} 先输入正的元素个数，再输入各整数。两个极值都从第一项开始，每次解引用一个有效位置。输出最大值、最小值及二者之和，按常见 32 位 int 用更宽类型求和。
+\begin{Code}
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+int main(void) {
+    int n;
+    if (scanf("%d",&n)!=1 || n<=0 ||
+        (size_t)n>SIZE_MAX/sizeof(int)) return 1;
+    int *a=malloc((size_t)n*sizeof *a);
+    if (!a) return 1;
+    for (int *p=a;p<a+n;++p)
+        if (scanf("%d",p)!=1) { free(a); return 1; }
+    int hi=*a, lo=*a;
+    for (const int *p=a+1;p<a+n;++p) {
+        if (*p>hi) hi=*p;
+        if (*p<lo) lo=*p;
+    }
+    printf("%d %d %lld\n",hi,lo,(long long)hi+lo);
+    free(a);
+    return 0;
+}
+\end{Code}
+
+输入 \texttt{3 8 -3 4}，输出 \texttt{8 -3 5}。只有一个元素时，最大和最小都是它本身，输出的和是该数的两倍。
+
+\NWSolution{4.}{阶乘函数} 定义域为非负整数。用 1 作为乘法初值，$0!=1!=1$。乘之前先用整除检查下一步是否可表示，约定返回 0 表示超出类型容量。
+\begin{Code}
+#include <limits.h>
+unsigned long long factorial(unsigned n) {
+    unsigned long long f=1;
+    for (unsigned i=2;i<=n;++i) {
+        if (f>ULLONG_MAX/i) return 0;
+        f*=i;
+    }
+    return f;
+}
+\end{Code}
+
+例如 $5!=120$。在 64 位的 \texttt{unsigned long long} 环境中，$20!=2432902008176640000$ 尚可表示，而 $21!$ 超出范围。循环只需常数空间。
+\end{document}

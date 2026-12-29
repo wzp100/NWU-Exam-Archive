@@ -1,0 +1,109 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{wire/.style={thick,>=Stealth,font=\small}}
+\input{../../../../../../common/ppi-8255a.tex}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\PortDec}{%
+ \begin{tikzpicture}[wire,x=.735cm,y=.96cm,font=\footnotesize]
+  \draw(0,0)rectangle(3.20,6.08);
+  \node[rotate=90] at(2.29,3.04){74LS138};
+  \foreach\h/\a/\b in {5.60/{A_{15}}/G,2.65/{A_6}/{\overline G_{2B}},1.92/{A_5}/C,1.19/{A_4}/B,.46/{A_3}/A}{
+  \draw(-1.65,\h)node[left]{$\a$}--(0,\h)node[right]{$\b$};}
+  \LG{-1.62}{4.11}{\geqslant 1}
+  \draw(-1.09,4.11)--(0,4.11)node[right]{$\overline G_{2A}$};
+  \foreach\k in{0,...,7}{\draw(-2.91,3.58+.15*\k)--(-2.15,3.58+.15*\k);}
+  \draw[decorate,decoration={brace,amplitude=4pt}](-3.06,3.51)--(-3.06,4.71)node[midway,left=4pt]{$A_{14}\sim A_7$};
+  \LG{5.45}{4.91}{\geqslant 1}
+  \draw(3.20,5.18)--(4.92,5.18)node[midway,above]{$\overline Y_0$}
+    (4.13,4.64)node[left]{$A_0$}--(4.92,4.64)
+    (5.98,4.91)--(7.36,4.91)node[right]{$\overline{CS}$};
+  \draw(7.36,0)rectangle(10.65,6.08);
+  \node at(9.01,3.77){8255A};
+  \draw(6.18,2.57)node[left]{$A_2$}--(7.36,2.57)node[right]{$A_1$}
+      (6.18,1.84)node[left]{$A_1$}--(7.36,1.84)node[right]{$A_0$};
+
+   \draw(13.06,0)rectangle(14.91,5.05);
+   \node[align=center]at(13.99,3.92){打印机};
+   \draw[->,very thick](10.65,2.85)node[left]{A 口}--(13.06,2.85);
+   \draw[->](10.65,2.04)node[left]{PC7}--(13.06,2.04)node[midway,above]{$\overline{OBF}$}node[right]{$\overline{DST}$};
+   \draw[<-](10.65,1.19)node[left]{PC6}--(13.06,1.19)node[midway,above]{$\overline{ACK}$}node[right]{$\overline{ACK}$};
+   \draw[<-](10.65,.36)node[left]{PC4}--(13.06,.36)node[right]{BUS[Y]};
+
+ \end{tikzpicture}}
+
+\begin{document}
+\input{archive.tex}
+\hfill\NWField{总分}{22mm}
+\NWNote{原卷共 2 页，部分右边缘缺失。一、4 中的“最大 I/O”及二、2 中的寄存器名由相同试卷另一张照片补读。}
+\NWPart{一、填空题}{15 分，每空 1 分，共 15 空}
+\begin{enumerate}[itemsep=8mm]
+\item BCD 码是\NWBlank 进制编码的\NWBlank 进制数。
+\item 堆栈操作应满足\NWBlank 原则。
+\item 80486 CPU 的三种工作方式是实地址方式、\NWBlank 方式、\NWBlank 方式。
+\item 80486 CPU 地址线为\NWBlank 条，可寻址内存的最大范围为\NWBlank B，可寻址访问的最大 I/O 空间为\NWBlank B，其字长为\NWBlank 位。
+\item 8086 CPU 可寻址内存的最大范围为\NWBlank B，80486 CPU 可寻址内存的最大范围为\NWBlank B。
+\item 对于 8086 系统，已知某存储单元逻辑地址为 1200H:5678H，则其物理地址为\NWBlank。
+\item 可编程定时器/计数器 8253 的六种工作方式为\NWBlank、可编程单脉冲计数、\newline \NWBlank、\NWBlank、软件触发选通和硬件触发选通。
+\end{enumerate}
+\newpage
+\NWPart{二、阅读程序后填空}{18 分，每小题 6 分，共 3 小题}
+1．已知各标志位（CF，ZF，SF，PF，OF，AF）初始状态均为 0，执行以下程序段。
+\begin{lstlisting}
+        MOV AL,0A3H
+        XOR AL,29H
+        SUB AL,1FH
+\end{lstlisting}
+则运行后，AL=\NWBlank[1.7cm]，CF=\NWBlank[1.4cm]，ZF=\NWBlank[1.4cm]，SF=\NWBlank[1.4cm]，AF=\NWBlank[1.4cm]。\NWSpace{14mm}
+2．测试 DL 寄存器的最高位是否为 1，若是则将 0FFH 送入 AL 寄存器，否则将 0 送入 AL 寄存器。请将程序填写完整。
+\begin{lstlisting}
+        TEST DL,_______ (1)
+        _______ (2) KKK
+        MOV AL,_______ (3)
+        JMP _______ (4)
+KKK:    MOV AL,_______ (5)
+EXIT:   JMP $
+\end{lstlisting}
+\NWNote{末行标号左端被遮，原图清楚部分为 IT。按另一份照片中的标号尾部暂排作 EXIT。}\NWSpace{14mm}
+
+
+3．说明下列程序实现的功能\NWBlank[7cm]。
+\begin{lstlisting}
+        XOR AH,AH
+        SAL AX,1
+        MOV BX,AX
+        MOV CL,2
+        SAL AX,CL
+        ADD AX,BX
+\end{lstlisting}
+\newpage
+\NWPart{三、简答题}{25 分，每小题 5 分，共 5 小题}
+\begin{enumerate}[itemsep=35mm]
+\item 简述 80486 微处理器的基本组成。
+\item 试说明 80486 实地址方式下数据的寻址方式。
+\item 简述存储器分页管理的基本思想及线性地址到物理地址的变换过程。
+\item 说明 8237A 芯片的功能及其初始化编程过程。
+\item 简述 80486 CPU 保护方式下如何由中断类型码得到中断服务程序入口地址。
+\end{enumerate}
+\newpage
+\NWPart{四、编程题}{30 分，每小题 10 分，共 3 小题}
+\begin{enumerate}[itemsep=67mm]
+\item 将内存首地址为 BLOCK 开始的 10 个有符号字节数，按由大到小的次序排列。
+\item 在首地址为 BUF 的内存单元存放了 10 个字节的无符号数，试编程求其平均值，存入 AVE 单元。
+\item 在内存 BLOCK 单元开始按字节存放了 8 个无符号数，试编程统计其中奇数的个数，并将统计结果显示输出。
+\end{enumerate}
+\NWSpace{26mm}
+
+\newpage
+\NWPart{五、接口电路设计题}{12 分}
+有如下接口原理图，试写出 8255A 各端口地址，并编程实现将内存 BUF 开始的存储器单元中 30 个数据送打印机输出的程序。
+\begin{center}
+\CtrlWord\par\bigskip
+\PortDec\par
+{\small 接口电路}
+\end{center}
+\NWNote{控制字格式的左部被遮，按 8255A 标准格式补齐。接口图右侧缺边，数据指向打印机。PC7 连至的标记可辨为 $\overline{DST}$ 开头，PC6 接 $\overline{ACK}$，PC4 接线仅见 BUS 开头，图中方括号内为暂补。}
+\NWSpace{45mm}
+\end{document}

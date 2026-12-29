@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、选择题}{每小题 3 分，共 15 分}
+\NWQuick{5}{1&2&3&4&5}{A&B&D&D&A}
+\NWSolution{1.}{线性性与换列} 记 $c_j=(a_{1j},a_{2j})^{\mathsf T}$，题设给出 $|c_1,c_2|=m,\ |c_3,c_1|=n$。按第二列拆分后，后一项还需换列一次，所以
+\[
+ |c_1,c_2+c_3|=|c_1,c_2|+|c_1,c_3|=m-n.
+\]
+若 $c_3=c_2$，则 $n=-m$，所得 $2m$ 也与第二列倍乘相符。
+\NWSolution{2.}{乘积的行列式} $|A||B|=5\ne0$，所以 $|A|\ne0$，矩阵 $A$ 满秩，列向量线性无关。秩是 $n$，未必等于 $5$。
+\NWSolution{3.}{消去律} 若 $|A|\ne0$，在 $A(B-C)=O$ 左端乘 $A^{-1}$，即 $B=C$。取 $A=\operatorname{diag}(1,0)$，$B=\operatorname{diag}(0,1)$，$C=O$，则 $AB=AC=O$，其余三项都不成立。
+\NWSolution{4.}{伴随矩阵} 三阶阵的秩为 $1$，所有二阶子式均为零，故 $A^*=O$，秩为零。
+\NWSolution{5.}{仿射组合} $A(c_1\eta_1+c_2\eta_2)=(c_1+c_2)b$。非齐次保证 $b\ne0$，故和向量的像为 $2b$，不为零。分别代入可得
+\[
+ A\left(\tfrac12\eta_1+\tfrac12\eta_2\right)=b,\qquad A(\eta_1-\eta_2)=0,\qquad A(2\eta_1-\eta_2)=b .
+\]
+所以只有 A 项错误。
+\newpage
+\NWPart{二、填空题}{每小题 3 分，共 15 分}
+\NWQuick{5}{6&7&8&9&10}{$\begin{bmatrix}1&0&0\\0&2&2\\0&2&4\end{bmatrix}$&
+$(3E-A)/4$&$2$&$0$&全为正数}
+\NWSolution{6.}{右乘对角阵} 把 $A$ 的三列分别乘 $1,2,2$ 即得速查表中的矩阵，行列式为 $4=|A||B|$。
+\NWSolution{7.}{构造逆矩阵} $A^2=A+2E$，故 $(A+2E)(3E-A)=A-A^2+6E=4E$，两因子可交换，逆矩阵为 $(3E-A)/4$。
+\NWSolution{8.}{可逆左乘} 按第二行展开得 $\det B=2(3+2)=10\ne0$，左乘 $B$ 不改变 $A$ 的秩，故为 $2$。
+\NWSolution{9.}{对称矩阵的正交性} 按实内积理解，$\lambda_1(p_1,p_2)=(Ap_1,p_2)=(p_1,Ap_2)=\lambda_2(p_1,p_2)$。因 $\lambda_1\ne\lambda_2$，内积为零。
+\NWSolution{10.}{正定二次型} 按二次型矩阵为实对称阵的约定，取任一特征向量 $v\ne0$，则 $0<v^{\mathsf T}Av=\lambda\|v\|^2$，所以每个特征值都为正。
+\NWPart{三、计算证明题}{每小题 10 分，共 70 分}
+\NWSolution{11.}{逆序换列与多线性} 将列次序完全颠倒，逆序数为 $6$，符号不变。所得矩阵为 $xE+\mathbf1(-1,1,-1,1)$，其中 $\mathbf{1}$ 为全一列。按列拆开，选到两个或更多全一列时行列式为零。仅选一列时总贡献为 $x^3(-1+1-1+1)=0$，故所求为 $\boxed{x^4}$。取 $x=0$ 时秩为 $1$，也得零。
+\NWSolution{12.}{置换矩阵} 左乘所给矩阵 $P$ 交换第二、三行，$P^{-1}=P$。将右端矩阵的第二、三行互换即得
+$X=\begin{bmatrix}3&-2&-1\\1&-4&0\\2&0&-1\end{bmatrix}$。再交换一次可还原右端。
+\NWSolution{13.}{非零子式与线性表示} 前两列的前两行构成的子式为 $-2\ne0$。逐项验算
+\[
+ 2\alpha_1-\alpha_2=(1,3,3,5)^{\mathsf T}=\alpha_3,
+\]
+故秩为 $\boxed2$，$\{\alpha_1,\alpha_2\}$ 是一个最大无关组。
+\newpage
+\NWContinue{三、计算证明题}
+\NWSolution{14.}{参数方程组} 按题面暂读式，取 $x_0=(\lambda-1,0,1)^{\mathsf T}$，三式左端分别为 $0,\lambda,\lambda^2$，所以对每个 $\lambda$ 都相容。系数矩阵第二、三行各减第一行，提出两个 $\lambda$，得
+\[
+ D=\lambda^2\begin{vmatrix}1&1&1-\lambda\\0&1&1\\1&0&1\end{vmatrix}
+ =\lambda^2(\lambda+1).
+\]
+\NWSolution{（1）}{唯一解} 当 $\lambda\ne0,-1$ 时，系数矩阵可逆，唯一解为 $x_0$。
+\NWSolution{（2）}{无解} 上述特解对每个 $\lambda$ 都成立，故不存在使方程组无解的参数。
+\NWSolution{（3）}{无穷多解} 当 $\lambda=0$ 时，只需 $x_1+x_2+x_3=0$，有两个自由变量。当 $\lambda=-1$ 时，后两式给出 $x_1+x_3=-1,\ x_2+x_3=1$。取 $x_3=t$ 得 $(-1-t,1-t,t)$，代回第一式恒成立。
+\NWTip{其他读法}{若首行实际为 $x_1-x_2+(1-\lambda)x_3=0$ 且第三式仍以 $\lambda^2$ 为右端，$x_0$ 仍为特解，但行列式变为 $\lambda(\lambda-1)(\lambda+2)$，故 $0,1,-2$ 时有无穷多解，其余情形仍有唯一解。若末行右端记作 $b$，按题面正号，$\lambda=0$ 时须 $b=0$，$\lambda=-1$ 时须 $b=1$，否则无解。}
+\NWSolution{15.}{主元消去，依题面暂录矩阵} 作 $R_2+2R_1,\ R_3-2R_1,\ R_4-3R_1$ 分别替换后三行，得
+\[
+ \begin{bmatrix}
+ 1&-2&-1&0&2\\0&0&0&6&-2\\0&3&2&2&-1\\0&9&6&3&-2
+ \end{bmatrix}
+ \longrightarrow
+ \begin{bmatrix}
+ 1&0&1/3&0&16/9\\0&1&2/3&0&-1/9\\0&0&0&1&-1/3\\0&0&0&0&0
+ \end{bmatrix}.
+\]
+其中 $R_4-3R_3+R_2/2=0$。先把第二行除以 $6$，再从第三行减去新第二行的两倍后除以 $3$，用它消去第一行第二项，最后交换第二、三行。核对主元列为 $1,2,4$。若原矩阵被覆盖处另有读法，须按原数重新消元。
+\NWSolution{16.}{逐次配方} 展开可验
+\[
+ f=(x_1+x_2+x_3)^2+(x_2+2x_3)^2.
+\]
+令两括号分别为 $y_1,y_2$，取 $y_3=x_3$。反解为 $x_1=y_1-y_2+y_3,\ x_2=y_2-2y_3,\ x_3=y_3$，变换矩阵行列式为 $1$。标准形为 $y_1^2+y_2^2$，第三项系数为零。
+\NWSolution{17.}{逆矩阵消去} 由 $E+A$ 可逆，得 $B(E+A)=(E-A)(E+A)^{-1}(E+A)=E-A$。于是 $(E+B)(E+A)=(E+A)+(E-A)=2E$。
+\end{document}

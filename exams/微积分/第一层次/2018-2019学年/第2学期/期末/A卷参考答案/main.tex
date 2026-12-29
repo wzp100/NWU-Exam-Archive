@@ -1,0 +1,130 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\NWQuick{5}{1&2&3&4&5}{C&D（单侧定义）&A&B&C}
+\NWSolution{1.}{模长平方} 左右平方之差为 $4\vec a\cdot\vec b$，故内积为零。验以两正交单位向量，两模均为 $\sqrt2$。
+\NWSolution{2.}{方向导数的定义} $|f|\le\sqrt{x^2+y^2}/2$，故连续。两轴上恒为零，偏导数均为零。沿单位向量 $(a,b)$，有 $f(ta,tb)=|t|ab$。当 $t\downarrow0$ 时方向导数为 $ab$，可不为零，故不能由梯度的内积表示，原点不可微。依双侧极限定义，若 $ab\ne0$，两侧商分别为 $\pm ab$，故 C 也不成立。
+\NWSolution{3.}{线性组合} 由非齐次项 $q\not\equiv0$，两次代入分别要求 $\lambda+\mu=1$ 和 $\lambda-\mu=0$。仅 A 满足。
+\NWSolution{4.}{正负部分} 绝对收敛时 $|u_n|,|v_n|\le|a_n|$，两级数都收敛。条件收敛时令 $U_N,V_N$ 分别为这两个级数的前 $N$ 项和。$U_N+V_N$ 有界，$U_N-V_N=\sum_{n=1}^N|a_n|$ 趋于正无穷，故两者分别趋于正、负无穷。
+\NWSolution{5.}{周期端点} 左极限为 $1+\pi^2$，从右侧按周期接到 $-\pi$ 处为 $-1$，两者平均为 $\pi^2/2$。
+\NWTip{第 2 题的约定}{沿 $(1,1)/\sqrt2$ 的右导数是 $1/2$，左导数是 $-1/2$。若按双侧极限定义，C 和 D 均错误，原题不再有唯一选项。}
+\newpage
+\NWPart{二、填空题}{每题 4 分，共 20 分}
+\begin{NWQuickList}
+6 & $(xy)^z(z/x,\ z/y,\ \ln(xy))$，$xy>0$（按上标 $z$）\\
+7 & $1+(1-x)\ln|1-x|+C(1-x)$，$x\ne1$\\
+8 & $\displaystyle\int_1^2\,\mathrm{d}y\int_y^{y^2}\sin\frac{\pi x}{2y}\,\mathrm{d}x$\\
+9 & $\pi/8$\\
+10 & $\sum_{n=0}^\infty(-1)^nx^{3n}$，$|x|<1$（按上标 $3$，异读见下）\\
+\end{NWQuickList}
+\NWSolution{6.}{对数微分} 按上标 $z$，由 $\ln w=z\ln(xy)$ 求梯度即得。若指数另为函数 $u$，则一般式为 $(xy)^u[u\nabla\ln(xy)+\ln(xy)\nabla u]$。固定 $z=1$ 验证前两分量为 $(y,x)$。
+\NWSolution{7.}{积分因子} $\left(y/(1-x)\right)'=x/(1-x)^2$，积分即得。代回 $y'=-\ln|1-x|-1-C$ 可验。在 $x=1$ 不能可微延拓。
+\NWSolution{8.}{水平截线} 原域为 $1\le x\le4,\sqrt x\le y\le\min(x,2)$。解得 $1\le y\le2,\ y\le x\le y^2$，边界交点为 $(1,1),(2,2),(4,2)$。
+\begin{NWFigure}{原来在 $x=2$ 处分段。沿虚线水平切片，左端在 $x=y$，右端在 $x=y^2$。}
+\begin{tikzpicture}[x=1.62cm,y=1.6cm,>=Stealth,font=\small]
+\draw[->] (0,0) -- (4.52,0) node[right]{$x$};
+\draw[->] (0,0) -- (0,2.5) node[above]{$y$};
+\fill[tealnote!12] (1,1)--(2,2)--(4,2) -- plot[domain=4:1,samples=50](\x,{sqrt(\x)})--cycle;
+\draw[ink,thick] (1,1)--node[above left]{$y=x$}(2,2)--(4,2);
+\draw[ink,thick] plot[domain=1:4,samples=50](\x,{sqrt(\x)});
+\draw[thin,densely dotted] (1,0) node[below]{$1$}--(1,1)--(0,1) node[left]{$1$} (2,0) node[below]{$2$}--(2,2)--(0,2)node[left]{$2$} (4,0)node[below]{$4$}--(4,2);
+\draw[tealnote,thick,dashed,<->] (1.75,1.75)--(3.0625,1.75);
+\node at (3.46,1.18){$y=\sqrt x$};
+\foreach \x/\y in {1/1,2/2,4/2}\fill(\x,\y)circle(1.3pt);
+\end{tikzpicture}
+\end{NWFigure}
+\NWSolution{9.}{配方} 原函数为 $\tfrac12\arctan((x+2)/2)$，在 $+\infty$ 和 $0$ 处的极限依次为 $\pi/4,\pi/8$，相减即得。
+\NWSolution{10.}{几何级数} 设分母为 $1+x^m$，其中 $m$ 为正整数。公比为 $-x^m$，故 $|x|<1$ 时
+\[
+ \frac{1}{1+x^m}=1-x^m+x^{2m}-x^{3m}+\cdots.
+\]
+按 $m=3$ 得速查表中的级数。若上标是 $2$，结果为 $\sum_{n=0}^\infty(-1)^nx^{2n}$。两者乘回各自分母后都只剩 $1$。当 $x=\pm1$ 时，通项的绝对值恒为 $1$，级数发散。
+
+\newpage
+\NWPart{三、计算题}{每题 10 分}
+\NWSolution{11.}{过直线的切平面} 直线上一点为 $P=(6,3,1/2)$，方向为 $(2,1,-1)$。所求平面法向量可写成 $(a,b,2a+b)$，代入 $P$ 得平面方程
+\[
+ ax+by+(2a+b)z=\tfrac72(2a+b).
+\]
+将椭球上点改写为 $(x,\sqrt2 y,\sqrt3 z)$，由柯西不等式及等号条件，平面相切当且仅当
+\[
+ \tfrac{49}4(2a+b)^2=21\bigl(a^2+\tfrac{b^2}2+\tfrac{(2a+b)^2}3\bigr),
+ \qquad b(4a-b)=0.
+\]
+两种情况都需 $a\ne0$，归一化为 $a=1$ 后得
+\[
+ \boxed{x+2z=7},\qquad \boxed{x+4y+6z=21}.
+\]
+\NWStep{验算}切点依次为 $(3,0,2),(1,2,2)$，都在椭球上，所对应的梯度分别为法向量的 $6$ 倍、$2$ 倍。代入 $P+t(2,1,-1)$ 可核两平面都含整条直线。
+\NWSolution{12.}{固定和后估计乘积} 令 $s=x+y\in[0,6]$，则 $x,y\ge0$。对 $x/2,x/2,y$ 用算术几何平均不等式，
+\[
+ 0\le x^2 y\le 4s^3/27,\qquad s>0\text{ 时上界在 }(x,y)=(2s/3,s/3)\text{ 取到}.
+\]
+故对每个 $s$，$f$ 介于 $0$ 与 $g(s)=4s^3(4-s)/27$ 之间，且都可达到。因 $g'(s)=16s^2(3-s)/27$，比较 $g(0)=0,g(3)=4,g(6)=-64$ 得
+\[
+ \boxed{f_{\min}=f(4,2)=-64,\qquad f_{\max}=f(2,1)=4}.
+\]
+\NWStep{验算}内部满足 $f_x=xy(8-3x-2y)=0,f_y=x^2(4-x-2y)=0$ 的只有 $(2,1)$。斜边上 $f=-2x^2(6-x)$ 于 $x=4$ 最小。
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{13.}{双锥对称性} 取 $R>0$，按双锥内部 $x^2+y^2\le z^2$。含 $z^{2019}$ 的一项关于 $z$ 为奇函数，积分为零。余项按 $z^2$ 计算。球坐标的极角在 $[0,\pi/4]\cup[3\pi/4,\pi]$，于是
+\[
+ I=4\pi\int_0^R \rho^4\,\mathrm{d}\rho\int_0^{\pi/4}\cos^2\phi\sin\phi\,\mathrm{d}\phi
+ =\boxed{\frac{4\pi R^5}{15}\left(1-\frac{\sqrt2}{4}\right)}.
+\]
+\NWStep{验算}固定 $z\ge0$ 时截面半径为 $\min(z,\sqrt{R^2-z^2})$，在 $R/\sqrt2$ 分段。$2\pi\int_0^R z^2\min(z^2,R^2-z^2)\,\mathrm{d} z$ 给出同值。
+\NWTip{上标异读}{若第一项为奇次幂，它的贡献亦为零。若第二项上标是偶数 $m$，其贡献为 $2\pi\int_0^R z^m[1-\cos(\min(z^2,R^2-z^2))]\,\mathrm{d} z$，这是对每个圆截面用极坐标积分所得。}
+\begin{NWFigure}{过 $z$ 轴的截面。上下两块同时参与积分，横向虚线通过球面与锥面相交的位置。}
+\begin{tikzpicture}[scale=1.4,>=Stealth,font=\small]
+\fill[tealnote!14] (0,0)--(45:1.8)arc(45:135:1.8)--cycle (0,0)--(225:1.8)arc(225:315:1.8)--cycle;
+\draw[ink] (0,0)circle(1.8);
+\draw[->] (-2.1,0)--(2.18,0)node[right]{$x$};
+\draw[->] (0,-2.05)--(0,2.16)node[above]{$z$};
+\draw[ink,thick] (45:2.18)--(225:2.18) (135:2.18)--(315:2.18);
+\draw[dashed] (135:1.8)--(45:1.8)--(2,1.2728)node[right]{$z=R/\sqrt2$}
+ (225:1.8)--(315:1.8)--(2,-1.2728)node[right]{$z=-R/\sqrt2$};
+\node[below left] at (0,1.8){$R$};
+\draw[->,tealnote] (0,.75)arc(90:45:.75);
+\node at (.4,.93){$\frac{\pi}{4}$};
+\end{tikzpicture}
+\end{NWFigure}
+\NWSolution{14.}{几何级数求导} $|t|<1$ 时，对 $\sum_{n=0}^\infty t^n=1/(1-t)$ 逐项求导，再乘以 $t$ 得
+\[
+ \sum_{n=1}^\infty nt^n=\frac{t}{(1-t)^2}.
+\]
+代入 $t=1/2$ 得 $\boxed{2}$。\NWStep{验算}记原和为 $S$，错位相减 $S-S/2=\sum_{n=1}^\infty 2^{-n}=1$。
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{15.}{二重特征根} 令 $y=\mathrm{e}^{-x}v$，两次使用 $(D+1)(\mathrm{e}^{-x}v)=\mathrm{e}^{-x}v'$，得到 $v''=x$。积分两次即
+\[
+ \boxed{y=\mathrm{e}^{-x}\left(\frac{x^3}6+C_1x+C_2\right)}.
+\]
+三次项的二阶导数恰为 $x$，余两项给出两个独立的齐次解。
+\NWSolution{16.}{开弧补线} 原微分式为 $\,\mathrm{d}(x^3y+\cos y)+x\,\mathrm{d} y$。第一项给出 $\cos2-1$。第二项沿 $y$ 轴从 $(0,2)$ 补回原点时积分为零。按正向格林公式，$\oint x\,\mathrm{d} y$ 是大圆四分之一盘扣去小圆上半盘的面积。因此
+\[
+ \boxed{I=\cos2-1+\pi-\frac{\pi}2=\cos2-1+\frac{\pi}2}.
+\]
+\begin{NWFigure}{先沿小圆上半弧向右，再沿大圆逆时针走四分之一圈。虚线箭头指向原点。}
+\begin{tikzpicture}[scale=1.43,>=Stealth,thick]
+\fill[tealnote!8] (0,0) arc(180:0:1) arc(0:90:2)--cycle;
+\draw[->,thin] (-.23,0)--(2.55,0) node[right]{$x$};
+\draw[->,thin] (0,-.2)--(0,0) (0,2)--(0,2.42) node[above]{$y$};
+\draw[ink,->] (0,0) arc(180:80:1);
+\draw[ink] (1,0)++(80:1) arc(80:0:1);
+\draw[ink,->] (2,0) arc(0:50:2);
+\draw[ink] (50:2) arc(50:90:2);
+\draw[tealnote,dashed,->,ultra thick] (0,2)--(0,0);
+\node[left] at (0,2) {$(0,2)$};
+\node[above right] at (2,0) {$(2,0)$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$};
+\node at (1,.45) {\small 小圆};
+\node at (.8,1.38) {\small 积分域};
+\end{tikzpicture}
+\end{NWFigure}
+\NWStep{验算}小弧取 $x=1+\cos t,y=\sin t$，$t:\pi\to0$，$\int x\,\mathrm{d} y=-\pi/2$。大弧取 $x=2\cos t,y=2\sin t$，$t:0\to\pi/2$，$\int x\,\mathrm{d} y=\pi$。相加与上式一致。
+\end{document}

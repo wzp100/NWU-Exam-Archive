@@ -1,8 +1,8 @@
-"""检查新版卷首、空缺状态、链接与新旧模板隔离。"""
+"""检查正式卷的 v2 模板、卷首信息和链接。"""
 import unittest
 from pathlib import Path
 
-from archive import records, title
+from archive import ROOT, check_template, records, title
 
 
 class TemplateTest(unittest.TestCase):
@@ -11,14 +11,42 @@ class TemplateTest(unittest.TestCase):
         cls.rows = records()
 
     def header(self, kind='paper', **changes):
-        row = dict(self.rows[0], layout='v2')
+        row = self.rows[0].copy()
         row.update(changes)
         return title(row, kind, Path(row[kind]))
 
-    def test_does_not_change_legacy_title(self):
-        original = next(r for r in self.rows if r['id'] == 'dsp-23')
-        row = {k: v for k, v in original.items() if k != 'layout'}
-        self.assertNotIn(r'\NWSetup', title(row, 'paper', Path(row['paper'])))
+    def test_reject_missing_and_non_v2_layouts(self):
+        row = {k: v for k, v in self.rows[0].items() if k != 'layout'}
+        for changes in ({}, {'layout': None}, {'layout': 'v1'}, {'layout': 'v3'}):
+            for kind in ('paper', 'answer'):
+                with self.subTest(changes=changes, kind=kind), self.assertRaisesRegex(ValueError, 'v2'):
+                    title(dict(row, **changes), kind, Path('exams/example'))
+
+    def test_starter_templates_at_both_depths(self):
+        for kind in ('paper', 'answer'):
+            source = (ROOT / 'templates' / f'{kind}.tex').read_text(encoding='utf-8')
+            for folder in ('exams/a/b/c/d/e', 'exams/a/b/c/d/e/f'):
+                with self.subTest(kind=kind, folder=folder):
+                    check_template(Path(folder), source)
+
+    def test_reject_inactive_or_wrong_inputs(self):
+        folder = Path('exams/a/b/c/d/e')
+        style = r'\input{../../../../../../common/exam-v2.tex}'
+        header = r'\input{archive.tex}'
+        source = '\\documentclass{ctexart}\n' + style + '\n\\begin{document}\n' + header
+        check_template(folder, source)
+        for invalid in ('%' + style, style.replace('exam-v2', 'exam-layout'),
+                        style.replace('../', '', 1), r'\iffalse' + style + r'\fi',
+                        style.replace('exam-v2', 'exam- v2'),
+                        r'\IfFileExists{../../../../../../common/exam-v2.tex}{}{}'):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'exam-v2'):
+                check_template(folder, source.replace(style, invalid))
+        with self.assertRaisesRegex(ValueError, '混用'):
+            old = style.replace('exam-v2', 'exam-layout')
+            check_template(folder, source.replace(style, style + '\n' + old))
+        for invalid in ('%' + header, '正文\n' + header):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'archive.tex'):
+                check_template(folder, source.replace(header, invalid))
 
     def test_no_variant_and_no_school_on_original(self):
         h = self.header(exam='期中', variant='未列卷别', examInfo={'school': '原卷未列'})
@@ -36,6 +64,14 @@ class TemplateTest(unittest.TestCase):
         self.assertIn('出题院系栏留空', h)
         self.assertIn('原图未显示出题人', h)
         self.assertIn('出题日期字迹模糊', h)
+
+    def test_uncertain_years_and_missing_term(self):
+        h = self.header(year='学年待核', term=None, yearCandidates=['2012–2013', '2022–2023'],
+                        dept='汇编未列', author='汇编未列', date='汇编未列')
+        self.assertIn('{学年待核　学期未列}', h)
+        self.assertIn('2012–2013、2022–2023', h)
+        self.assertIn('汇编未列出题院系、出题人、出题日期', h)
+        self.assertNotIn('None', h)
 
     def test_roles_and_dates(self):
         info = dict(mode='闭卷', minutes=120, points=100, copies='原卷留空', examDate='2024-01-02')
@@ -76,9 +112,10 @@ class TemplateTest(unittest.TestCase):
                 if not row.get(kind):
                     continue
                 folder = Path(row[kind])
-                text = title(dict(row, layout='v2'), kind, folder)
+                text = title(row, kind, folder)
                 self.assertIn(r'\NWSetup{' + kind + '}', text)
-                self.assertIn('../' * len(folder.parts) + 'common/gitee-project.png', text)
+                self.assertNotIn('.png', text)
+                self.assertIn(r'\NWTitle{https://gitee.com/', text)
                 self.assertIn(row['course'], text)
                 self.assertEqual('非官方' in text, kind == 'answer')
 

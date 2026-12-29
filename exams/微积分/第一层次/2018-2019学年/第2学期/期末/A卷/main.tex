@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\NWInstruction{请将答案全部填写在答题卡相应的位置，计算题写出必要的步骤。}
+\NWNote{校名开头被遮。原卷考试日期为 2019 年 7 月，日栏未填。}
+\begingroup\small
+\NWPart{一、单项选择题}{每题 4 分，共 20 分}
+\NWItem{1.} 设非零向量 $\vec a$ 和 $\vec b$ 满足 $|\vec a+\vec b|=|\vec a-\vec b|$，则\NWPick。
+\NWFour{$\vec a-\vec b=0$}{$\vec a\times\vec b=0$}{$\vec a\cdot\vec b=0$}{$\vec a+\vec b=0$}
+\NWItem{2.} 设 $f(x,y)=\begin{cases}\dfrac{xy}{\sqrt{x^2+y^2}},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),\end{cases}$ 则 $f(x,y)$ 在原点处下列说法错误的是\NWPick。
+\NWTwo{连续}{偏导数存在}{任意方向方向导数存在}{可微}
+\NWItem{3.} 设 $y_1,y_2$ 是一阶非齐次线性方程 $y'+p(x)y=q(x)$ 的两个特解，若存在常数 $\lambda,\mu$ 使得 $\lambda y_1+\mu y_2$ 是该方程的解，且 $\lambda y_1-\mu y_2$ 是该方程对应的齐次方程的解，则\NWPick。
+\NWFour{$\lambda=\frac12,\mu=\frac12$}{$\lambda=-\frac12,\mu=-\frac12$}{$\lambda=\frac23,\mu=\frac13$}{$\lambda=\frac23,\mu=\frac23$}
+\NWItem{4.} 设 $u_n=\dfrac{a_n+|a_n|}2,\ v_n=\dfrac{a_n-|a_n|}2,\ n=1,2,\cdots$，则下列命题正确的是\NWPick。
+\begin{enumerate}[label=\Alph*.,topsep=1pt,itemsep=2pt,leftmargin=2.3em]
+\item 若 $\sum_{n=1}^\infty a_n$ 条件收敛，则 $\sum_{n=1}^\infty u_n$ 和 $\sum_{n=1}^\infty v_n$ 都收敛
+\item 若 $\sum_{n=1}^\infty a_n$ 绝对收敛，则 $\sum_{n=1}^\infty u_n$ 和 $\sum_{n=1}^\infty v_n$ 都收敛
+\item 若 $\sum_{n=1}^\infty a_n$ 条件收敛，则 $\sum_{n=1}^\infty u_n$ 和 $\sum_{n=1}^\infty v_n$ 的敛散性都不定
+\item 若 $\sum_{n=1}^\infty a_n$ 绝对收敛，则 $\sum_{n=1}^\infty u_n$ 和 $\sum_{n=1}^\infty v_n$ 的敛散性都不定
+\end{enumerate}
+\NWItem{5.} 设函数 $f(x)=\begin{cases}-1,&-\pi<x\le0,\\1+x^2,&0<x\le\pi,\end{cases}$ 则其傅里叶级数在点 $x=\pi$ 处收敛于\NWPick。
+\NWFour{$1+\pi^2$}{$-\frac12\pi^2$}{$\frac12\pi^2$}{$-1$}
+\par\endgroup
+\newpage
+\NWPart{二、填空题}{每题 4 分，共 20 分}
+\NWNote{合订第 2、3 页的上标较模糊。第 6 题暂读作 $z$。第 10 题上标近似第 16 题中 $x^3$ 的上标，暂排作 $3$，亦可能是 $2$。}
+\vspace{3mm}
+\NWItem{6.} 函数 $w=(xy)^z$ 的梯度为\NWBlank[70mm]。
+\vspace{3mm}
+\NWItem{7.} 方程 $(1-x)y'+y=x$ 的通解为\NWBlank[65mm]。
+\vspace{3mm}
+\NWItem{8.} 交换累次积分的次序 $\displaystyle\int_1^2\,\mathrm{d} x\int_{\sqrt x}^x\sin\frac{\pi x}{2y}\,\mathrm{d} y+\int_2^4\,\mathrm{d} x\int_{\sqrt x}^2\sin\frac{\pi x}{2y}\,\mathrm{d} y=$\NWBlank[40mm]。
+\vspace{3mm}
+\NWItem{9.} $\displaystyle\int_0^{+\infty}\frac1{x^2+4x+8}\,\mathrm{d} x=$\NWBlank。
+\vspace{3mm}
+\NWItem{10.} 函数 $f(x)=\dfrac1{1+x^3}$ 展开为 $x$ 的幂级数为\NWBlank[49mm]。
+
+\NWPart{三、计算题}{每小题 10 分}
+\NWItem{11.} 求椭球面 $x^2+2y^2+3z^2=21$ 上某点处的切平面 $\Pi$ 的方程，使得平面 $\Pi$ 过已知直线 $L$，其中 $L$ 的方程为 $L\colon\dfrac{x-6}2=\dfrac{y-3}1=\dfrac{2z-1}{-2}$。
+\newpage
+\NWContinue{三、计算题}
+\NWItem{12.} 求二元函数 $f(x,y)=x^2y(4-x-y)$ 在闭区域 $D$ 上的最小值与最大值，其中 $D$ 由 $x$ 轴、$y$ 轴和直线 $x+y=6$ 所围成。
+\NWSpace{83mm}
+\NWItem{13.} 计算三重积分 $\displaystyle\iiint_V\bigl(z^2+z^{2019}\sin(x^2+y^2)\bigr)\,\mathrm{d} V$，其中积分区域 $V$ 由 $z^2=x^2+y^2$ 的内部及 $x^2+y^2+z^2\le R^2$ 所确定。
+\NWNote{合订第 3 页第 13 题两个 $z$ 的上标按残存字形暂读作 $2$ 和 $2019$，仍待清晰原图核对。}
+\newpage
+\NWContinue{三、计算题}
+\NWItem{14.} 求级数 $\displaystyle\sum_{n=1}^\infty\frac n{2^n}$ 的和。
+\NWSpace{52mm}
+\NWItem{15.} 求微分方程 $y''+2y'+y=x\mathrm{e}^{-x}$ 的通解。
+\NWSpace{52mm}
+\NWItem{16.} 已知 $C$ 是第一象限中从原点 $(0,0)$ 沿圆周 $x^2+y^2=2x$ 到点 $(2,0)$，再沿圆周 $x^2+y^2=4$ 到点 $(0,2)$ 的曲线段。计算曲线积分
+\[
+ \int_C 3x^2y\,\mathrm{d} x+(x^3+x-\sin y)\,\mathrm{d} y.
+\]
+\end{document}

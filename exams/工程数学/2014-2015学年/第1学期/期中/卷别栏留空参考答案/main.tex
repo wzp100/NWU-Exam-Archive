@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、选择题}{每小题 3 分，共 15 分}
+\NWQuick{5}{1&2&3&4&5}{A&D&B&D&B}
+\NWSolution{1.}{线性性与换列} 记 $c_j=(a_{1j},a_{2j})^{\mathsf T}$，题设给出 $|c_1,c_2|=m,\ |c_3,c_1|=n$。按第二列拆分后，后一项还需换列一次，所以
+\[
+ |c_1,c_2+c_3|=|c_1,c_2|+|c_1,c_3|=m-n.
+\]
+若 $c_3=c_2$，则 $n=-m$，所得 $2m$ 也与第二列倍乘相符。
+\NWSolution{2.}{逆矩阵} 由 $ABC=E$ 知三者都可逆，且 $BC=A^{-1}$，故 $BCA=E$。取两个不可交换的可逆矩阵 $A,B$，令 $C=B^{-1}A^{-1}$，其余三式均不成立。可取 $A=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$、$B=\bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$ 逐项验证。
+\NWSolution{3.}{逆序数} 每对都是逆序对，共 $\binom n2=n(n-1)/2$ 个，也等于 $(n-1)+(n-2)+\cdots+1$。
+\NWSolution{4.}{伴随矩阵} 因为秩为 $2$，全部三阶子式为零，所以伴随矩阵为零矩阵，其秩为 $0$。
+\NWSolution{5.}{秩与自由变量} $AB$ 为 $m$ 阶矩阵。若 $m>n$，则 $R(AB)\le n<m$，故必有非零解。若 $n>m$，可取 $A=(E_m,0),B=A^{\mathsf T}$ 使 $AB=E_m$，也可取 $A=0$，故不能断言。
+\newpage
+\NWPart{二、填空题}{每小题 3 分，共 15 分}
+\NWQuick{5}{6&7&8&9&10}{$\begin{bmatrix}5&1&9\\1&-1&5\end{bmatrix}$&$(3E-A)/4$&$-1/3$&$2$&$k\ne0$}
+\NWSolution{6.}{逐项相加} 按暂读矩阵，
+\[
+ 3A+2B=\begin{bmatrix}3+2&-3+4&3+6\\3-2&3-4&-3+8\end{bmatrix}
+ =\begin{bmatrix}5&1&9\\1&-1&5\end{bmatrix}.
+\]
+\NWSolution{7.}{构造逆矩阵} $A^2=A+2E$，故 $(A+2E)(3E-A)=A-A^2+6E=4E$，两因子可交换，逆矩阵为 $(3E-A)/4$。
+\NWSolution{8.}{行列式倍乘} 因 $A^*=3A^{-1}$，得 $|5A^{-1}-2A^*|=|-A^{-1}|=(-1)^3/3=-1/3$。
+\NWSolution{9.}{可逆左乘} 按第二行展开得 $\det B=2(3+2)=10\ne0$，左乘 $B$ 不改变 $A$ 的秩，故为 $2$。
+\NWSolution{10.}{三角矩阵} 按暂读矩阵，行列式是对角元乘积 $(-1)k\cdot4=-4k$，非零等价于 $k\ne0$。只要上三角部分仍全为零，对角线下方的数字不影响本题结论。
+\NWPart{三、计算题}{每小题 10 分，共 70 分}
+\NWSolution{11.}{公因子与消元} 将其余三行都加到第一行，提出第一行公因子 $6$ 后，第一行全为 $1$。其他三行各减新的第一行，即得上三角行列式，所以 $D=6\cdot2^3=\boxed{48}$。矩阵 $2E+J$（$J$ 为全一矩阵）特征值也正是 $6,2,2,2$。
+\NWSolution{12.}{置换矩阵} 右侧乘的矩阵 $P$ 交换第二、三列，且 $P^2=E$。故将等式右端再交换第二、三列即得
+\[
+ X=\begin{bmatrix}1&3&-4\\2&-1&0\\1&0&-2\end{bmatrix}.
+\]
+再交换一次即还原原式右端。
+\NWSolution{13.}{行相关与非零子式} $R_3=R_1-2R_2$，故秩至多为 $2$。左上二阶子式 $\begin{vmatrix}3&1\\1&-1\end{vmatrix}=-4\ne0$，故秩为 $\boxed2$，该子式为所求之一。
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{14.}{参数方程组} 记 $s=x_1+x_2+x_3$。三式分别为 $\lambda x_i+s=b_i$，其中 $b=(0,3,\lambda)^{\mathsf T}$。相加即 $(\lambda+3)s=\lambda+3$。
+\NWSolution{（1）}{无解} 当 $\lambda=0$ 时，前两式同时要求 $s=0$ 和 $s=3$，矛盾。
+\NWSolution{（2）}{唯一解} 当 $\lambda\ne0,-3$ 时，$s=1$，再逐式解出 $x_i$。唯一解为
+$(-1/\lambda,\,2/\lambda,\,1-1/\lambda)^{\mathsf T}$，三个分量之和恰为 $1$。
+\NWSolution{（3）}{无穷多解} 当 $\lambda=-3$ 时，$s$ 任意。令 $t=s/3$，得通解
+$(t,t-1,t+1)^{\mathsf T}$，$t\in\mathbb R$。代回左端依次得 $0,3,-3$。
+\NWStep{验算}系数矩阵 $\lambda E+J$ 的行列式为 $\lambda^2(\lambda+3)$，使行列式为零的两种情形均已处理。
+\NWSolution{15.}{主元消去} 作 $R_2+2R_1,\ R_3-2R_1,\ R_4-3R_1$ 分别替换后三行，得
+\[
+ \begin{bmatrix}
+ 1&-2&-1&0&2\\0&0&0&6&-2\\0&3&2&2&-1\\0&9&6&3&-2
+ \end{bmatrix}
+ \longrightarrow
+ \begin{bmatrix}
+ 1&0&1/3&0&16/9\\0&1&2/3&0&-1/9\\0&0&0&1&-1/3\\0&0&0&0&0
+ \end{bmatrix}.
+\]
+其中 $R_4-3R_3+R_2/2=0$。先把第二行除以 $6$，再从第三行减去新第二行的两倍后除以 $3$，用它消去第一行第二项，最后交换第二、三行。核对主元列为 $1,2,4$。
+\NWSolution{16.}{乘法顺序} $(A+B)(A-B)-(A^2-B^2)=BA-AB$。左端为零当且仅当 $AB=BA$，即得两个方向。
+\NWSolution{17.}{必要性与构造解} 四式相加，左端消去，必有 $\sum b_i=0$。反过来，若和为零，任取 $x_1=t$，依次令 $x_2=t-b_1,\ x_3=t-b_1-b_2,\ x_4=t-b_1-b_2-b_3$。前三式成立，第四式左端为 $-(b_1+b_2+b_3)=b_4$，故条件充分。
+\end{document}

@@ -54,7 +54,24 @@ def check(page, url):
     page.click('#all')
     page.click('#grid')
     page.select_option('#year',rows[0]['year'])
-    assert page.locator('article').count() == sum(r['year']==rows[0]['year'] for r in rows)
+    assert page.locator('article').count() == sum(
+        rows[0]['year'] in [r['year'], *r.get('yearCandidates', [])] for r in rows)
+    uncertain = next((r for r in rows if r.get('yearCandidates') and not r.get('answer')), None)
+    if uncertain:
+        for year in uncertain['yearCandidates']:
+            page.select_option('#year', year)
+            card = page.locator('article').filter(has=page.locator(f'.bookmark[data-id="{uncertain["id"]}"]'))
+            assert '学年待核' in card.locator('.meta').inner_text()
+            assert card.locator('.actions a').count() == 1
+        card.locator('.actions a').click()
+        page.wait_for_selector('#pane-paper iframe')
+        assert page.locator('#modes a').count() == 1
+        assert '学期未列' in page.locator('.reader-title small').inner_text()
+        page.click('#info')
+        assert all(y in page.locator('#description').inner_text() for y in uncertain['yearCandidates'])
+        page.keyboard.press('Escape')
+        page.click('#back')
+        page.wait_for_selector('article')
     page.click('#reset')
     for variant in sorted({r['variant'] for r in rows}):
         expected = variant + ' 卷' if len(variant) == 1 else variant

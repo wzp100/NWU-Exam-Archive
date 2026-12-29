@@ -6,9 +6,24 @@ MISSING = {
     '原图未显示': '原图未显示', '未显示': '原件未显示', '原件未显示': '原件未显示',
     '出题院系未显示': '原件未显示', '未列出': '原卷未列', '原卷未列': '原卷未列',
     '原卷留空': '原卷留空', '原卷栏空白': '原卷留空', '出题院系栏留空': '原卷留空',
-    '原件模糊': '原件模糊',
+    '原件模糊': '原件模糊', '汇编未列': '汇编未列',
 }
 FIELDS = {'mode', 'minutes', 'points', 'parts', 'copies', 'examDate', 'school', 'shortCourse'}
+
+
+def term_label(row, space=''):
+    if row['term'] is None:
+        return '学期未列'
+    return f"第{space}{row['term']}{space}学期"
+
+
+def year_label(row, space=' '):
+    return '学年待核' if row['year'] == '学年待核' else row['year'] + space + '学年'
+
+
+def catalog_year(row):
+    years = row.get('yearCandidates')
+    return row['year'] + ('（' + '、'.join(years) + '）' if years else '')
 
 
 def check_info(row):
@@ -25,7 +40,7 @@ def check_info(row):
     if 'examDate' in info:
         if date.fromisoformat(info['examDate']).isoformat() != info['examDate']:
             raise ValueError('考试日期请使用 YYYY-MM-DD')
-    if info.get('school', '西北大学') not in ('西北大学', '原卷未列', '原图未显示'):
+    if info.get('school', '西北大学') not in ('西北大学', '原卷未列', '原图未显示', '汇编未列'):
         raise ValueError('校属尚未确认的卷不能直接归档')
     return info
 
@@ -64,6 +79,8 @@ def fields(row, info, kind):
         notes.append(row['variant'])
     if info.get('school', '西北大学') != '西北大学':
         notes.append(info['school'] + '校名')
+    if row.get('yearCandidates'):
+        notes.append('汇编所标学年有' + '、'.join(row['yearCandidates']) + '，归属待核')
 
     # 只剩一个字段时靠左。只有长日期时也不强行分栏。
     if not left:
@@ -82,12 +99,12 @@ def fields(row, info, kind):
     return '%\n   '.join(lines)
 
 
-def masthead(row, kind, label, url, project_url, project_file):
+def masthead(row, kind, label, url, project_url):
     info = check_info(row)
     exam = {'期中': '期中考试', '期末': '期末考试'}.get(row['exam'], row['exam'])
     if re.fullmatch('[A-Z]', row['variant']):
         exam += f"（{row['variant']} 卷）"
-    period = f"{row['year']} 学年　第 {row['term']} 学期"
+    period = year_label(row) + '　' + term_label(row, ' ')
     school = '西北大学' if info.get('school', '西北大学') == '西北大学' else '西北大学试卷存档计划'
     conditions = [exam]
     for field, form in [('mode', '{}'), ('minutes', '{} 分钟'), ('points', '满分 {} 分'),
@@ -106,7 +123,7 @@ def masthead(row, kind, label, url, project_url, project_file):
     short = info.get('shortCourse', row['course'])
     return rf"""% 由 scripts/archive.py 生成，修改 catalog.json 后重新生成。
 \NWSetup{{{kind}}}{{{row['course']}}}{{{school}}}{{{period}}}{{{exam}}}{{{label}}}{{{short}}}
-\NWTitle{{{url}}}{{{project_url}}}{{{project_file}}}%
+\NWTitle{{{url}}}{{{project_url}}}%
   {{{line}}}%
   {{{details}}}%
   {{{credit}}}

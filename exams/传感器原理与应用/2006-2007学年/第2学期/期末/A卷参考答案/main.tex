@@ -1,0 +1,194 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/sensor-circuits.tex}
+
+\begin{document}
+\input{archive.tex}
+\small\linespread{.96}\selectfont
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\NWPart{一、简答}{49 分}
+\NWNote{原卷学年末位受折痕影响，结合卷头 2006 和出题日期暂按 2006–2007 学年归档。}
+\NWSolution{1.}{金属电阻温度计}（10 分）
+“热电效应”通常指热与电之间的耦合现象，例如两种导体接点存在温差时产生热电势。题目随后问温度系数和电阻测量，主问按金属热电阻的电阻温度效应解。
+
+金属温度升高时晶格振动加强，电子散射增加，普通金属的电阻率一般上升。设 $\Delta t=t-t_0$，在标定温区可写成
+\[
+ R(t)=R_0(1+A\Delta t+B\Delta t^2+\cdots),\qquad
+ \alpha_R=\frac{1}{R}\frac{\mathrm dR}{\mathrm dt}
+ \simeq\frac{A+2B\Delta t}{1+A\Delta t+B\Delta t^2}.
+\]
+$\alpha_R(t_0)=A$。由 $R=\rho L/S$ 可知，温度系数由电阻率、长度及截面的相对变化率共同决定，主要受材料种类、纯度、加工应力和温区影响。
+
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.93,transform shape]
+ \draw(0,.2)--(0,3.08)--(5.67,3.08)--(5.67,.2)--cycle;
+ \draw[fill=white](0,1.64)circle(.51);\draw[->](0,1.23)--(0,2.05);\node[left]at(-.52,1.64){$I$};
+ \Rh{2.63}{3.08}{r_1}\Rh{2.63}{.2}{r_2}\Rvl{5.67}{1.64}{R(t)}
+ \draw(5.67,3.08)node[dot]{}--(11.16,3.08)--(11.16,.2)--(5.67,.2)node[dot]{};
+ \Rh{8.20}{3.08}{r_3}\Rh{8.20}{.2}{r_4}
+ \draw[fill=white](11.16,1.64)circle(.51);\node at(11.16,1.64){V};
+ \node at(8.20,1.64){高阻测量};
+ \node at(2.63,1.64){恒流激励};
+\end{tikzpicture}
+\end{center}
+四线接法中电压引线几乎无电流，故 $R=U/I$。可将电流反向取差 $R=(U_{+}-U_{-})/(2I)$，抵消固定热电势。例 $I=1$ mA、$R=100\,\Omega$ 时读出 $0.100$ V，即使每条电流线有 $1\,\Omega$，也不会多读出 2 mV。还需控制激励以减小自热。
+
+\NWSolution{2.}{正压电效应与电荷放大}（12 分）
+正压电效应指外力改变压电材料的极化强度，在相对表面出现等量异号电荷。短路且以机械应力为唯一激励时，用六分量应力记号，
+\[
+ \Delta P_i=\sum_{j=1}^{6}d_{ij}\sigma_j,\quad i=1,2,3,\qquad
+ Q=dF
+\]
+上式中电荷以流入放大器反相端为正，压电系数单位为 C/N。最后一式适用于单向均匀受力、电极覆盖受力面，$d$ 是相应方向的有效压电系数。
+\newpage
+\NWContinue{一、简答}
+\NWStep{第 2 题的等效电路和放大电路}
+\par\smallskip{\centering
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.90,transform shape]
+ \draw(.4,0)--(.4,2.11)--(8.05,2.11) (.4,0)--(6.33,0);
+ \Gr{2.77}{0}
+ \draw[fill=white](.4,1.05)circle(.37);\draw[->](.4,.78)--(.4,1.32);\node[left]at(0,1.05){$\dot Q$};
+ \foreach\x in{1.95,4.20,6.33}{\draw(\x,2.11)node[dot]{}--(\x,0)node[dot]{};}
+ \Cv{1.95}{1.05}{C_p}\Cv{4.20}{1.05}{C_c+C_i}\Rv{6.33}{1.05}{R_e}
+ \Op{8.05}{1.76}{}
+ \draw(8.05,1.41)--(7.65,1.41)--(7.65,.97);\Gr{7.65}{.97}
+ \draw(7.35,2.11)node[dot]{}--(7.35,3.62)--(10.34,3.62)--(10.34,1.76)node[dot]{};
+ \draw(7.35,2.88)node[dot]{}--(10.34,2.88)node[dot]{};
+ \Rh{8.76}{3.62}{R_f}\Ch{8.76}{2.88}{}\node[right]at(9.04,3.16){$C_f$};
+ \draw(9.70,1.76)--(11.63,1.76)node[port]{}node[right]{$u_o$};
+\end{tikzpicture}
+\par}\smallskip
+
+等效源电流 $\dot Q=d\dot F$ 与晶片电容 $C_p$、漏电阻 $R_p$ 并联，另计电缆和输入电容 $C_c,C_i$ 及输入电阻 $R_i$。图中 $R_e=R_p\parallel R_i$。理想电荷放大器反相端为虚地，电流流经反馈支路，
+\[
+ \frac{\underline U_o}{\underline F}
+ =-\frac{j\omega d R_f}{1+j\omega R_f C_f},\qquad
+ |U_{om}|=\frac{\omega |d|R_f F_0}{\sqrt{1+(\omega R_f C_f)^2}} .
+\]
+令 $x=\omega R_f C_f$，以 $F_0$ 表示被遮挡下标对应的正弦力幅值，则稳态 $u_o=-dF_0(x^2\sin\omega t+x\cos\omega t)/[C_f(1+x^2)]$，可直接代回 $C_f\dot u_o+u_o/R_f=-d\dot F$。当 $x\gg1$ 时 $u_o\simeq-dF/C_f$。当 $\omega\to0$ 时输出趋零。
+
+
+\NWSolution{3.}{外光电效应与充气光电管}（15 分）
+光子被吸收后电子克服逸出功 $W$ 从表面飞出，$E_{\max}=h\nu-W$。透光窗让光照到光阴极 K，阳极 A 吸引光电子。低压惰性气体中，电子碰撞电离可产生额外电荷。工作在稳定的非自持放电区，固定偏压、气体条件与光谱时，设 $M$ 为气体倍增因子，$S_K$ 为光阴极灵敏度，$\Phi$ 为入射光通量。扣除暗电流后，光电流近似为 $I\simeq M S_K\Phi$，需用标准光源校准。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.88,transform shape]
+ \draw[rounded corners=10pt](0,.1)rectangle(6.01,3.21);
+ \draw[line width=1.3pt](.75,.87)--(.75,2.55);
+ \draw[thick](4.71,1.10)--(4.71,2.23);
+ \node at(.75,2.87){K};\node at(4.71,2.62){A};
+ \foreach\y in {1.19,1.64,2.09}{\draw[->](-1,\y)--(.60,\y);}
+ \node at(-.64,2.44){$h\nu$};
+ \draw[->](1.21,1.66)--(2.76,1.66);
+ \draw(3.04,1.66)circle(.25);\node at(3.04,1.66){$+$};
+ \foreach\y in{1.29,1.98}{\draw[->](3.33,1.66)--(4.56,\y);}
+ \node at(3.08,.58){充气管内碰撞电离};
+ \draw(7.76,.24)--(7.76,2.91)--(12.94,2.91)--(12.94,.24)--cycle;
+ \CellV{12.94}{1.61}{$E$}
+ \Rh{10.22}{2.91}{R_L}
+ \draw[fill=white](7.76,1.57)circle(.91);
+ \draw(7.76,.24)--(7.76,1.04) (7.76,2.91)--(7.76,2.03) (7.29,2.03)--(8.23,2.03);
+ \draw(7.28,1.29)parabola bend(7.76,1.04)(8.24,1.29);
+ \foreach\x in{0,.29}{\draw[->](6.32+\x,2.44)--(7.24+\x,1.39);}
+ \node[right]at(8.58,1.89){A};\node[right]at(8.58,1.14){K};
+ \draw(8.85,2.91)node[dot]{}--(8.85,3.51)node[port]{}node[above]{$-$}
+ (11.59,2.91)node[dot]{}--(11.59,3.51)node[port]{}node[above]{$+$};
+ \node at(10.22,3.67){$u_o$};
+\end{tikzpicture}
+\end{center}
+负载压降 $u_o=IR_L$，光强增大则压降增大。光谱的长波极限为 $\lambda_0=hc/W$，短波端及实际有效波段受窗口透射率、阴极材料和量子效率限制。例 $W=2.0$ eV 时，$\lambda_0\simeq1240/2=620$ nm。题中未给材料，不能直接断定一个通用波段。
+
+\NWSolution{4.}{霍尔效应}（12 分）
+载流子在垂直磁场中受洛伦兹力横向偏转，横向积累电荷形成电场。稳态下 $q_s(\boldsymbol E_H+\boldsymbol v\times\boldsymbol B)=0$。在单一载流子、均匀薄片近似下，若电流沿 $x$、磁场沿 $z$，有
+\[
+ E_y=R_H J_x B_z,\quad R_H=\frac{1}{nq_s},\quad
+ U_H=V(-y)-V(+y)=\frac{R_H I B\cos\theta}{d}.
+\]
+这里 $d$ 是片厚，$\theta$ 是场与法线的夹角，$q_s$ 是含符号电荷，$n$ 为载流子浓度。设片宽为 $w$，则 $J_x=I/(wd)$，故 $E_y w$ 正好是上式的横向电压。反转电流或磁场一次，电压反号。电流灵敏系数 $K_H=R_H/d$，减薄或选用低载流子浓度材料可提高其绝对值。应兼顾输入电阻、温漂和自热。增大偏置电流虽增大幅值，并不改变理想 $K_H$。实际输出还受几何形状、接触尺寸、温度和零场失调影响。
+
+\newpage
+\NWPart{二、电路原理分析、计算与设计}{51 分}
+\NWSolution{1.}{热电偶冷端补偿}（6 分）
+取桥下端为参考，$R_a$ 为实际接入值，冷端温度为 $t_c$。毫伏表内阻很大时，
+\[
+ V_a=E\frac{R_T(t_c)}{R_1+R_T(t_c)},\qquad
+ V_b=E\frac{R_3}{R_2+R_a+R_3}.
+\]
+选定基准温度 $t_r$，调 $R_a$ 至 $V_a(t_r)=V_b$。令 $R_T$ 与冷端等温，选择热电偶接线极性使补偿电压与冷端损失同向相加，再匹配斜率
+\[
+ \left.\frac{\mathrm d(V_a-V_b)}{\mathrm dt_c}\right|_{t_r}
+ =\left.\frac{ER_1 R'_T}{(R_1+R_T)^2}\right|_{t_r}
+ \simeq S_{AB}(t_r).
+\]
+此时毫伏表读数为 $E_{AB}(t_h,t_c)+V_a-V_b\simeq E_{AB}(t_h,t_r)$，查分度表可得热端温度。这里 $t_h$ 是热端温度，$S_{AB}$ 为热电偶的微分热电势。若使用负温度系数元件，桥差取反。冷端恰在 $t_r$ 时补偿量为零。原题没有给出元件参数，所以不能保证全温区恰好抵消。
+
+\NWSolution{2.}{光控照明}（6 分）
+按图 2 暂编号，设运放输入电流可忽略。光敏电阻在上臂，$V_-\simeq E R_a/(R_{\rm CdS}+R_a)$。令 $V_r=ER_2/(R_1+R_2)$、$R_s=R_5+(R_1\parallel R_2)$，由同相端节点电流方程得
+\[
+ V_+=\frac{R_{10}V_r+R_s V_A}{R_{10}+R_s}.
+\]
+$V_A$ 是比较器输出。入暗时光敏电阻增大，$V_-$ 降到低阈值以下，$V_A$ 变高，经 D 使 NPN 管 VT$_1$ 导通，将 PNP 管 VT$_2$ 的基极拉低，灯亮。天亮后 $V_-$ 升至高阈值以上，输出变低，D 截止，下拉使 VT$_1$ 截止，VT$_2$ 基极被上拉，灯灭。$R_{10}$ 是正反馈，产生回差。极暗 $V_-\to0$、极亮 $V_-\to E$，与动作方向一致。
+\NWStep{阈值验算}作为示例，取 $E=5$ V，$R_1=R_2=1\,\mathrm{k}\Omega$，$R_5=4.7\,\mathrm{k}\Omega$，$R_{10}=47\,\mathrm{k}\Omega$，比较器输出分别取 0 和 5 V。低、高阈值分别约为 $2.25$ V 和 $2.75$ V。入暗时越过前者开灯，转亮时越过后者关灯。若输入只在两个阈值之间小幅波动，状态保持不变。
+\NWTip{下标核对}{原图二极管连接到第一只管的基极。判断动作时先沿支路辨认节点，再代入编号。图中未给电阻数值，上面的取值仅用于检验切换方向。}
+
+
+\newpage
+\NWContinue{二、电路原理分析、计算与设计}
+\NWSolution{3.}{全桥、差动放大与温度补偿}（19 分）\par
+\NWSolution{（1）}{全桥与应力}　取左上、右下桥臂为 $R_1=R_4=R(1+x)$，另两个为 $R_2=R_3=R(1-x)$，使每支路的两个变化方向相反、两支路中点变化方向也相反。近似忽略基极负载，桥压 $U_b=V_{CC}-V_{D1}$，则
+\[
+ V_a=U_b(1-x)/2,\qquad V_b=U_b(1+x)/2,\qquad v_d=V_b-V_a=U_bx .
+\]
+若 $T$ 为轴向应力、$Y$ 为弹性模量、$K$ 为应变灵敏系数，则 $x=K T/Y$。计入几何变化和纵向压阻系数，有 $K/Y=(1+2\nu_p)/Y+\pi_l$。若只保留压阻项，$x\simeq\pi_l T$。
+
+\NWStep{差动级}　取图上输出端减下端，即右集电极减左集电极。设两管匹配、两集电极电阻均为 $R_c$，温度用 $\Theta$ 表示，热电压 $U_T=k\Theta/q$。零输入时总尾电流近似为
+\[
+ I_\Sigma=\frac{U_b/2-V_{BE}-V_{D2}}{R_5}>0 .
+\]
+当两管处于放大区，忽略基极电流且尾电流近似恒定时，$I_{C1}/I_{C2}=\exp(v_d/U_T)$。由电流之和及比值求出电流差，
+\[
+ V_o=R_c I_\Sigma \tanh\frac{v_d}{2U_T}
+ \ \underset{|v_d|\ll 2U_T}{\simeq}\
+ \boxed{\frac{R_c I_\Sigma U_b K}{2U_TY}\,T}.
+\]
+取 $K>0$、拉应力为正。正应力使左基极电压高，左集电极电压低，所以按图上端减下端输出为正。交换受力桥臂或输出极性则反号。零应力输出为零，且大信号绝对值不超过 $R_c I_\Sigma$（未计饱和）。
+
+\NWSolution{（2）}{温度补偿条件}　四臂同温、同初值、同温度系数时，公共 $R(\Theta)$ 在分压中消去，匹配差动级又抵消共模变化。为使灵敏度在工作点也与温度一阶无关，还须令
+\[
+ \frac{R_c'}{R_c}+\frac{U_b'}{U_b}+
+ \frac{U_b'/2-V_{BE}'-V_{D2}'}{U_b/2-V_{BE}-V_{D2}}
+ -\frac{R_5'}{R_5}+\frac{(K/Y)'}{K/Y}-\frac1\Theta=0 .
+\]
+撇号指按绝对温度求导。稳压供电时 $U_b'=-V_{D1}'$，二极管和管结的正向压降一般随温度上升而减小，可用其正向压降温度特性及 $R_5$ 的温度系数修调上式。例在 300 K，若 $R_c$、$R_5$、$K/Y$ 均近似不变，则 $U_b I_\Sigma$ 的相对温度系数应为 $1/300\ \mathrm K^{-1}$。仅凭两只二极管不能断言全温区完全补偿。
+
+\newpage
+\NWContinue{二、电路原理分析、计算与设计}
+\NWSolution{4.}{太阳能自动洒水}（19 分）
+\NWStep{时间约定}主解按入夜后浇水半小时设计。也可能要求入夜后等半小时再开始，后一种接法见下。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.91,transform shape]
+ \node[box](pv)at(0,3.36){太阳能板};
+ \node[box](bat)at(3.21,3.36){防反流、充电\\电池及稳压};
+ \node[box](clk)at(6.42,3.36){带后备电源\\日历时钟};
+ \node[box](sum)at(9.63,3.36){非冬季允许\\每日标志复位};
+ \node[box](led)at(0,1.43){光敏分压};
+ \node[box](cmp)at(3.21,1.43){回差比较\\持续判暗};
+ \node[box](edge)at(6.42,1.43){入夜边沿\\当日未触发};
+ \node[box](cnt)at(9.63,1.43){启动锁存\\计满 1800 s};
+ \node[box](pump)at(12.84,1.43){开关驱动\\水泵或阀};
+ \foreach\a/\b in{pv/bat,bat/clk,clk/sum,led/cmp,cmp/edge,edge/cnt,cnt/pump,sum/cnt}{\draw[->](\a)--(\b);}
+ \draw[->](sum.south west)--(edge.north east);
+ \draw[->](bat.north)--++(0,.45)-|(pump.north);
+\end{tikzpicture}
+\end{center}
+\NWSolution{（1）}{供电}白天由太阳能板通过防反流充电控制器给蓄电池充电。夜间电池给控制电路和水泵或电磁阀供电。感性负载的开关驱动应有续流通路。若负载的电功率为 $P$ W，电池至负载的效率为 $\eta$，每晚至少需 $P\times0.5/\eta$ Wh，再计入控制器耗电、充电损耗及阴雨天余量。
+
+\NWSolution{（2）}{每天一次}光敏分压接有回差的比较器，经过持续时间判定后得到昼夜信号。正午复位“本夜已浇”标志。由明转暗且非冬季、标志未置位时启动，随即置位并保存标志。用 1 Hz 脉冲计满 $30\times60=1800$ 次后停机。白天立即停机，午夜不复位。短暂车灯照射后再变暗不会重新启动。
+
+\NWSolution{（3）}{冬季闭锁}带后备电源的日历时钟按当地冬季起止日控制允许信号。冬季禁止触发，运行中进入禁用期则停泵。低温开关可另外串入使能端。只测光照无法判断季节，只测气温也可能在冬季暖日误启动。
+
+\NWTip{另一种时间约定}{若“延时半小时”指等待时间，入夜时先锁存本夜触发并计时 1800 秒。计时结束后复核夜间和季节信号，条件仍满足才开泵。题目未另给浇水时长，可另设定时器或定量开关停泵。}
+\NWStep{动作验算}按主解设两天均在 19 时转暗、次日 6 时转明。每晚 19 时至 19 时 30 分运行，21 时短暂照亮再变暗不启动。两夜共运行 3600 秒，改成冬季后相同光照序列下运行时间为零。
+\end{document}

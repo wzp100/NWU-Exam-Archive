@@ -1,0 +1,169 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、基本概念}{六项定义}
+\NWSolution{1.}{自动控制}控制装置按预定规律自动操纵被控对象，在无需人直接参与调节的条件下，使被控量达到或跟随给定目标。
+\NWSolution{2.}{梅逊公式}信号流图从源点到汇点的增益为
+\[
+T=\frac{\sum_kP_k\Delta_k}{\Delta},\qquad
+\Delta=1-\sum_i L_i+\sum_{i<j} L_i L_j-\sum_{i<j<l}L_i L_j L_l+\cdots.
+\]
+$P_k$ 是第 $k$ 条前向通路增益，$L_i$ 为回路增益。每个乘积只取彼此不接触的回路。$\Delta_k$ 在去掉所有与通路 $k$ 接触的回路后重算。
+\NWSolution{3.}{静态误差系数}记开环环路传函为 $L(s)$，则 $K_p=\lim_{s\to0}L(s)$，$K_v=\lim_{s\to0}sL(s)$，$K_a=\lim_{s\to0}s^2L(s)$。在单位负反馈、闭环稳定且可用终值定理时，对单位阶跃、斜坡及 $t^2/2$ 输入的稳态误差依次为 $1/(1+K_p),1/K_v,1/K_a$。
+\NWSolution{4.}{奈氏判据}沿顺时针包围右半平面的边界，令 $P$ 为 $L$ 在内部的极点数，$N$ 为像曲线绕 $-1$ 的顺时针净圈数，则闭环右半平面极点数 $Z=P+N$。稳定要求 $Z=0$ 且无虚轴闭环极点。虚轴开环极点需绕开。
+\NWSolution{5.}{超前校正}例如 $G_c(s)=K_c(1+aTs)/(1+Ts)$，$a>1$，$T>0$。零点比极点更靠近原点，在交越频率附近提供正相位，改善相位裕量或响应速度。
+\NWSolution{6.}{有源校正}用需要独立供电的运算放大器等有源元件构成校正网络，可同时提供增益和期望的极零点，设计时还须检验带宽与饱和约束。
+\newpage
+\NWPart{二、填空题}{答案与说明}
+\begin{NWQuickList}
+1 & 稳定性，准确性（精度）\\
+2 & $1/2$\\
+3 & $(2k+1)180^\circ,\ k\in\mathbb Z$\\
+4 & 增加合适的开环零点（或采用超前校正）\\
+5 & 调整时间，最大超调量\\
+6 & 反馈校正，顺馈校正，按扰动补偿，按输入补偿（分类见下）\\
+\end{NWQuickList}
+
+\NWSolution{1.}{性能要求}稳定性是正常工作的前提。准确性看稳态偏差，快速性看过渡过程。
+\NWSolution{2.}{标准二阶系统}将分母除以 25 得 $s^2+0.2s+0.04$，与 $s^2+2\xi\omega_n s+\omega_n^2$ 比较，得 $\omega_n=0.2\,\mathrm{rad/s}$，故 $\xi=0.2/(2\times0.2)=0.5$。
+\NWSolution{3.}{根轨迹的幅角条件}负反馈闭环特征方程为 $1+G(s)H(s)=0$。正增益下，轨迹上的点使环路传递函数取负实数，幅角为 $\pi$ 的奇数倍。
+\NWSolution{4.}{零点的影响}在期望主导极点附近补足相角，可使主导极点左移，缩短调整时间。零点位置要按幅角条件选取，并非任意加零点都有效。
+\NWSolution{5.}{动态指标}调整时间要求此后一直处在允许误差带内，超调量用峰值超出终值的部分与终值之比表示。题中两空的次序可以互换。
+\NWSolution{6.}{校正通路}反馈校正通过局部回路回送信号，顺馈校正是沿前向通道跨接支路。其余两项按可测扰动或给定输入加补偿通道，构成复合控制。教材有时将局部反馈称为并联校正。现有题面没有指定教材分类，此处按信号的来源和方向区分。
+\NWPart{三、结构图化简}{两个输入分别置零}
+\NWSolution{1.}{列节点方程}第一处比较点对 $C,G_nN$ 均取负号，第二处对 $K_nN$ 取正号，故
+\[
+E=R-C-G_nN,\qquad
+C=\frac{K_3}{Ts+1}\left[\frac{K_1K_2}s E+K_nN\right].
+\]
+移项并令 $D(s)=Ts^2+s+K_1K_2K_3$，得
+\[
+\boxed{\left.\frac CR\right|_{N=0}=\frac{K_1K_2K_3}{D(s)}},\qquad
+\boxed{\left.\frac CN\right|_{R=0}=\frac{K_3(K_ns-K_1K_2G_n)}{D(s)}} .
+\]
+\NWSolution{2.}{干扰不变性}当 $K_1K_2K_3\ne0$，取 $G_n(s)=K_ns/(K_1K_2)$。代回后，第二比较点收到的两项干扰为 $-K_nN$ 和 $+K_nN$，正好抵消。该式含理想微分，实际装置通常只能在有限频带内逼近。
+\newpage
+\NWPart{四、单位阶跃}{调整时间按相对终值计算}
+\NWSolution{1.}{一阶指数过程}把反馈系数记为 $b>0$，则
+\[
+\frac{C(s)}{R(s)}=\frac{100}{s+100b},\quad
+c(t)=\frac1b(1-\eu^{-100bt}),\qquad
+\frac{|c(\infty)-c(t)|}{c(\infty)}=\eu^{-100bt}.
+\]
+原图 $b=0.1$，终值 10，时间常数 $0.1\,\mathrm s$。允许误差为 $\delta$ 时，$t_s=-\ln\delta/(100b)$。
+\NWSolution{2.}{反求反馈系数}由 $t_s\le0.1\,\mathrm s$ 得 $b\ge-\ln\delta/10$。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule 误差带 & 原系统 $t_s$ & 满足新指标的 $b$ \\ \midrule
+$5\%$ & $(\ln20)/10\approx0.29957\,\mathrm s$ & $b\ge(\ln20)/10$\\
+$2\%$ & $(\ln50)/10\approx0.39120\,\mathrm s$ & $b\ge(\ln50)/10$\\ \bottomrule
+\end{tabular}
+\end{center}
+代入 $t=0.1\,\mathrm s$，临界系数分别使残差为 $1/20,1/50$。若要求严格小于则取严格不等号，若要求恰为 $0.1\,\mathrm s$ 则取等号。若比较号方向相反，则相应反转上表的不等号，并保留 $b>0$。常用三倍、四倍时间常数近似给 $b=0.3,0.4$。
+\NWPart{五、稳定域}{区分分子常数与标准化开环增益}
+\NWSolution{1.}{劳斯判据}分子常数记为 $K_1$，按时间常数形式提取分母常数 100 后，开环增益 $K=K_1/100$。闭环多项式为 $s^3+20\xi s^2+100s+K_1$。劳斯表首列为
+\[
+1,\quad20\xi,\quad \frac{2000\xi-K_1}{20\xi},\quad K_1 .
+\]
+全为正等价于 $\boxed{\xi>0,\ 0<K_1<2000\xi}$，即 $0<K<20\xi$。若把分子直接记作 $K$，则 $0<K<2000\xi$。
+\NWSolution{2.}{移轴}置 $z=s+1$。要求 $\Re s<-1$ 等价于 $\Re z<0$，代入 $\xi=2$ 有
+\[
+(z-1)^3+40(z-1)^2+100(z-1)+K_1
+=z^3+37z^2+23z+(K_1-61).
+\]
+须有 $0<K_1-61<37\times23=851$。故
+$\boxed{61<K_1<912}$，即 $\boxed{0.61<K<9.12}$。
+下界对应 $z=0$，上界对应 $(z+37)(z^2+23)$，两端都有极点落在边界直线上，均须排除。若以 $K$ 直接表示分子，本问为 $61<K<912$。
+\newpage
+\NWPart{六、根轨迹与频率特性}{按常规正增益 $K>0$，图中箭头指示增大方向}
+\NWSolution{1.}{根轨迹}闭环特征方程 $s(s+3)^2+9K=0$。开环极点为 $0,-3,-3$，无有限零点。实轴段是 $(-\infty,-3)$ 和 $(-3,0)$。渐近线交点 $-2$，方向 $60^\circ,180^\circ,300^\circ$。
+\[
+K=-s(s+3)^2/9,\quad \frac{\ddt K}{\ddt s}=-(s+3)(s+1)/3.
+\]
+$-3$ 是二重出发点，向左、向右各一支。两条相向分支在 $s=-1$、$K=4/9$ 分离。代入 $s=x+\iu y$，虚部给出非实分支 $y^2=3(x+1)(x+3),\ x\ge-1$。因此穿过 $\pm3\iu$ 时 $K=6$，此时方程为 $(s+6)(s^2+9)=0$，稳定段 $0<K<6$。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.25cm,y=.91cm]
+\draw[axis](-6.3,0)--(2.4,0)node[right]{$\Re s$};
+\draw[axis](0,-5.6)--(0,5.65)node[above]{$\Im s$};
+\foreach \yy in {-1,1} {
+\draw[dashed,gray](-2,0)--(1.06,{\yy*5.3});
+\draw[sig,sflow] plot[domain=0:5.2,samples=65]( {-2+sqrt(1+\x*\x/3)}, {\yy*\x});
+\fill(0,{\yy*3})circle(1.35pt)node[left=4pt,fill=white,inner sep=1pt]{$\ifnum\yy=-1 -\fi 3\iu$};
+}
+\draw[sig,sflow](-3,0)--(-6,0);
+\draw[sig,sflow](-3,0)--(-1,0);
+\draw[sig,sflow](0,0)--(-1,0);
+\node at(-3,0){$\times$};\node at(0,0){$\times$};
+\node[below]at(-3,-.2){$-3$（二重）};
+\node[below]at(-2,-.53){$-2$};
+\fill(-1,0)circle(1.3pt)node[above right=1pt]{$-1$};
+\node[below right]at(0,0){$0$};
+\node[right]at(1.15,4.55){$K\nearrow$};
+\node[left]at(-3,3.4){虚线为渐近线};
+\end{tikzpicture}
+\end{center}
+\newpage
+\NWContinue{六、根轨迹与频率特性}
+\NWSolution{2.}{幅相特性}令 $u=\omega T,\ A=KT^2$，则
+\[
+G(\iu\omega)=A\left[-\frac1{u^2(1+u^2)}+\iu\frac1{u(1+u^2)}\right].
+\]
+正频率支在第二象限，$u=1$ 时为 $A(-1+\iu)/2$，$u\to\infty$ 时从正虚轴一侧趋近原点。负频率支为其共轭。
+\begin{center}
+\begin{tikzpicture}[x=1.83cm,y=1.27cm,font=\small]
+\draw[axis](-5.65,0)--(1,0)node[right]{$\Re G/A$};
+\draw[axis](0,-2.35)--(0,2.4)node[above]{$\Im G/A$};
+\draw[sig,sflow] plot[domain=.407:2.55,samples=120]({-1/(\x*\x*(1+\x*\x))},{1/(\x*(1+\x*\x))});
+\draw[sig,sflow] plot[domain=2.55:.407,samples=120]({-1/(\x*\x*(1+\x*\x))},{-1/(\x*(1+\x*\x))});
+\fill(-.5,.5)circle(1.3pt)node[above=3pt]{$u=1$};
+\fill(-.5,-.5)circle(1.3pt)node[below=3pt]{$u=-1$};
+\node[right]at(-5.1,2.59){$0^+\to+\infty$};
+\node[right]at(-5.1,-2.59){$-\infty\to0^-$};
+\node[below right]at(0,0){$0$};
+\end{tikzpicture}
+\end{center}
+\NWStep{补足绕行段}上图只绘制了实频率部分。在 $s$ 平面从 $-\iu\varepsilon$ 经右侧小半圆到 $+\iu\varepsilon$，$G\sim K/s^2$ 补出大圆。小半圆两端分别在负实轴下方和上方，沿弧展开的相位由略大于 $\pi$ 降至略小于 $-\pi$，穿过 $-1$ 左侧的负实射线两次。有限频率支均不与这条射线相交，故净顺时针两圈。按第 1 大题的绕数方向，$P=0$，$N=2$，故 $Z=2$。闭环有两个右半平面极点，\textbf{不稳定}。
+\[
+ s=\varepsilon\mathrm e^{\mathrm j\theta},\qquad
+ \arg G=-2\theta-\arg(1+T\varepsilon\mathrm e^{\mathrm j\theta}),
+ \quad -\tfrac\pi2\le\theta\le\tfrac\pi2 .
+\]
+在两端，展开相角分别为 $\pi+\arctan(T\varepsilon)$ 和 $-\pi-\arctan(T\varepsilon)$。小弧半径足够小时，像点的模大于 1，两次经过负实轴都在 $-1$ 的左边。
+\NWStep{独立验算}由 $Ts^3+s^2+K$ 的劳斯首列 $T,1,-TK,K$ 也得两次变号。
+\newpage
+\NWContinue{六、根轨迹与频率特性}
+\NWSolution{3.}{对数频率特性}记 $u=\omega T>0,A=KT^2$。由 $|1+\mathrm j u|=\sqrt{1+u^2}$，取对数幅值和连续展开的相位，得
+\[
+L=20\lg A-40\lg u-20\lg(1+u^2),\qquad
+\phi=-180^\circ-2\arctan u .
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.7cm,y=.029cm,font=\small]
+\draw[axis](-2,0)--(2.3,0)node[right]{$\lg u$};
+\draw[axis](-2,-166)--(-2,105)node[right]{$L-20\lg A\ (\mathrm{dB})$};
+\foreach \x in {-1,0,1,2}{\draw(\x,3)--(\x,-3)node[above=2pt]{$\x$};}
+\draw[gray,dashed](-2,80)--(0,0)--(2,-160);
+\draw[sig]plot[domain=-2:2,samples=75] (\x,{-40*\x-20*ln(1+10^(2*\x))/ln(10)});
+\foreach \y in {-120,-80,-40,0,40,80}\draw(-2.03,\y)--(-1.97,\y)node[left=2pt]{$\y$};
+\node[above]at(-.86,52){$-40$}; \node[right]at(1.23,-90){$-80$};
+\draw[axis](-2,-372)--(-2,-149)node[left]{$\phi$};
+\foreach \y in {-180,-270,-360}{\draw[dashed,gray](-2,\y)node[left,ink]{$\y^\circ$}--(2,\y);}
+\draw[sig] plot[domain=-2:2,samples=90](\x,{-180-2*atan(10^\x)});
+\draw[dotted](0,-6)--(0,-270);
+\fill[ink] (0,-6.02)circle(1.5pt) (0,-270)circle(1.5pt);
+\foreach \x in {-1,0,1,2} \node[below] at (\x,-360) {$\x$};
+\node[right] at (2,-360){$\lg u$};
+\end{tikzpicture}
+\end{center}
+图中幅频曲线扣除了 $20\lg A$ 的常数偏移，虚线给出渐近线。转折点 $\omega=1/T$ 处幅值比渐近线低 $6.02\,\mathrm{dB}$，相位 $-270^\circ$。两段斜率分别为 $-40,-80\,\mathrm{dB/dec}$。任意 $A>0$ 只有一次零分贝交越，且该处相位已低于 $-180^\circ$，相位裕度 $-2\arctan u_c<0$。对这种单调双积分系统闭环\textbf{不稳定}。闭环特征多项式为 $T^2s^4+2Ts^3+s^2+K$，劳斯首列 $T^2,2T,1,-2TK,K$ 验得两次变号。
+\end{document}

@@ -1,0 +1,14 @@
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\ocInputs}{\begin{scope}[font=\small]
+ \foreach\y/\n in {4.20/A,2.80/B,1.40/C,0/D}{\node[left]at(-.09,\y+.34){$\n$};}
+ \foreach\t in{.6,1.6,...,7.6}{\draw[dashed,thin](\t,4.20)--(\t,.0);}
+ \draw(0,4.20)--(.60,4.2);
+ \foreach\t in{.6,2.6,4.6,6.6}{\draw(\t,4.20)--(\t,4.95)--(\t+1,4.95)--(\t+1,4.20);}
+ \foreach\t in{1.6,3.6,5.6}{\draw(\t,4.20)--(\t+1,4.20);}
+ \draw(7.60,4.20)--(8.52,4.20);
+ \draw(0,3.55)--(.94,3.55)--(.94,2.80)--(3.95,2.80)--(3.95,3.55)--(7.26,3.55)--(7.26,2.80)--(8.52,2.80);
+ \draw(0,1.40)--(1.6,1.40)--(1.6,2.15)--(3.6,2.15)--(3.6,1.40)--(5.6,1.40)--(5.6,2.15)--(7.6,2.15)--(7.6,1.40)--(8.52,1.40);
+ \draw(0,.75)--(.60,.75)--(.60,0)--(2.6,0)--(2.6,.75)--(4.60,.75)--(4.60,0)--(6.60,0)--(6.60,.75)--(8.52,.75);
+ \draw[thin,->](0,5.23)--(8.7,5.23)node[right]{$t$};
+\end{scope}}

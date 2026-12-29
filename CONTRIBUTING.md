@@ -26,7 +26,7 @@
 1. Fork 后从最新 `main` 建分支。一个 PR 聚焦一套试卷或一组相关修订，附关联 Issue。
 2. 在 `exams/课程名/学年/第1学期/期末/A卷/` 建 `main.tex`，解析放在同级的 `A卷参考答案/`。有课程层次时在课程下再加一层。历史目录沿用原名。
 3. 在 [catalog.json](catalog.json) 增加记录，复制相近学科的抬头结构。在正文开头调用 `\input{archive.tex}`，导言区加载 `graphicx,xcolor,hyperref`。答案暂缺时将 `answer` 设为 `null`。详细字段、排版及验算见 [AGENTS.md](AGENTS.md)。
-4. 配置 Python 3.10+、TeX Live 和 Poppler，在仓库根目录执行以下命令。将示例 ID 替换为自己的记录 ID。
+4. 配置 Python 3.10+、含 `qrcode` 的 TeX Live 和 Poppler，在仓库根目录执行以下命令。将示例 ID 替换为自己的记录 ID。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -35,7 +35,7 @@ python scripts/archive.py --check --verify
 git diff --check
 ```
 
-5. 打开生成的 PDF，逐页与原件对照。提交源码、必要图件、生成的抬头与 PDF 专属二维码（公共项目码位于 `common/gitee-project.png`）、中文命名 PDF、目录及 README。不要提交本机的 `main.pdf`、日志或缓存。PR 中附核对记录与仍有疑问的题号。普通贡献者无需修改 Wiki，也无需任何发布密钥。
+5. 打开生成的 PDF，逐页与原件对照。提交源码、必要图件、生成的抬头、中文命名 PDF、目录及 README。不要提交本机的 `main.pdf`、日志或缓存。PR 中附核对记录与仍有疑问的题号。普通贡献者无需修改 Wiki，也无需任何发布密钥。
 
 ## 导出试卷和参考答案
 

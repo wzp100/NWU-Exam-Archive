@@ -1,0 +1,92 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、选择题}{每题 3 分，共 15 分}
+\NWQuick{5}{1&2&3（前）&3（后）&4}{D&D&A&D&A}
+\NWNote{原卷科目栏仅见“数”字，课名据同源考题集暂定。两道第 3 题按卷面次序区分。}
+\NWSolution{1.}{线性表示} 已知等式移项后，$\beta$ 的系数为 $1$，所以扩充向量组必相关。若原向量组线性无关，表示唯一，排除 C。此时 $\beta=0$ 只能用全零系数表示，排除 A。若 $\beta\ne0$，系数不能全为零，排除 B。
+\NWSolution{2.}{多线性} 后三列各有因子 $2$，第一列为 $\alpha+\beta$，故 $|A+B|=2^3(|A|+|B|)=8(4+1)=40$。
+\NWSolution{3（前）}{投影矩阵} $P=\alpha\alpha^T$ 沿 $\alpha$ 方向特征值为 $1$，在正交补上为 $0$。故 $E+cP$ 仅在 $1+c=0$ 时不可逆，此时 $(E-P)\alpha=0$。
+\NWSolution{3（后）}{实二次型唯一性} 按等式对所有 $x$ 成立、要求选充分条件理解。由 $x^T(A-B)x=0$，分别令 $x=e_i,e_i+e_j$，得 $A-B$ 为斜对称矩阵。若 $A,B$ 都对称，则差又对称，只能为零。取 $A=E_2,B=E_2+\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 及交换两者的例子，可排除其余三项。若只给某个固定 $x$，连 D 也不充分，例如 $x=e_1,A=E_2,B=\operatorname{diag}(1,2)$。
+\NWSolution{4.}{不放回抽样} 第二次的球在五个球中等可能。分第一次新旧复算为 $(3/5)(2/4)+(2/5)(3/4)=3/5$。
+\newpage
+\NWPart{二、填空题}{每题 3 分，共 15 分}
+\NWQuick{5}{1&2&3&4&5}{$x=0,y=1$&$4$&$0.3$&$c(1+\mathrm{e}^{-2\lambda})=2$&$0.314$}
+\NWSolution{1.}{相似不变量} 由行列式相等得 $-2=-2y$，由迹相等得 $2+x=1+y$，故 $y=1,x=0$。此时 $A$ 的右下块由 $(1,\pm1)^T$ 对角化为 $1,-1$。
+\NWSolution{2.}{伴随矩阵的秩} $A$ 的所有三阶子式为零，故 $A^*=O$，解空间是全空间，维数 $4$。
+\NWSolution{3.}{事件差} $A\cup B=(A\overline B)\cup B$ 且两部分互斥，故所求为 $0.6-0.3=0.3$。另验 $P(AB)=0.4+0.3-0.6=0.1$。
+\NWSolution{4.}{只取偶数的概率分布} 由非负性与归一性，
+\[
+ 1=\sum_{j=0}^{\infty}c\frac{\lambda^{2j}\mathrm{e}^{-\lambda}}{(2j)!}
+ =c\mathrm{e}^{-\lambda}\cosh\lambda=\tfrac c2(1+\mathrm{e}^{-2\lambda}).
+\]
+故 $c=2/(1+\mathrm{e}^{-2\lambda})$。对实数 $\lambda$ 各偶次幂都非负，若约定泊松参数则另取 $\lambda>0$。$\lambda=0$ 按 $0^0=1$ 的幂级数约定给出 $X=0$ 的退化分布。
+\NWSolution{5.}{串并联} 电路接通要求 $A$ 正常且 $B,C$ 不同时损坏。断路概率是 $1-0.7(1-0.2\times0.1)=0.314$，也等于 $0.3+0.7\times0.02$。
+
+\newpage
+\NWPart{三、计算与证明题}{70 分}
+\NWSolution{1.}{循环左移与逆序矩阵} 先讨论 $n\ge2$。从最后一行向上，依次将第 $i$ 行减去第 $i-1$ 行（$i=n,\ldots,2$）。所得第 $i$ 行除第 $n-i+2$ 列为 $1-n$ 外，其他元素均为 $1$。把第 $2$ 至第 $n$ 列全部加到第一列，第一列化为 $(n(n+1)/2,0,\ldots,0)^T$。
+设 $m=n-1$，$J$ 为 $m$ 阶全 $1$ 阵，$R$ 为反序置换矩阵。按第一列展开，
+\[
+ D_n=\frac{n(n+1)}2\det(J-nR).
+\]
+因 $(J-nR)R=J-nE$，且 $\det R=(-1)^{m(m-1)/2}$，而 $J$ 在全 $1$ 向量方向和其正交补上分别乘以 $m$ 和 $0$，故
+\[
+ \det(J-nR)=(-1)^{m(m-1)/2}(m-n)(-n)^{m-1}.
+\]
+化简得
+\[
+ \boxed{D_n=(-1)^{n(n-1)/2}\frac{(n+1)n^{n-1}}2}.
+\]
+\NWStep{验算}$n=1$ 时原式为 $1$，仍适用，$n=2,3,4$ 直接计算依次得 $-3,-18,160$。
+\NWSolution{2.}{解矩阵方程} 设 $H=E-A=\begin{pmatrix}0&0&-1\\-2&0&0\\3&-2&6\end{pmatrix}$，$\det H=-4$。令 $Hx=b$，则
+\[
+ x_3=-b_1,\quad x_1=-b_2/2,\quad x_2=(3x_1+6x_3-b_3)/2 .
+\]
+故
+\[
+ \boxed{(E-A)^{-1}=\begin{pmatrix}0&-1/2&0\\-3&-3/4&-1/2\\-1&0&0\end{pmatrix}}.
+\]
+\NWStep{验算}若记结果各行为 $r_i$，则 $-r_3,-2r_1,3r_1-2r_2+6r_3$ 正是单位阵三行。
+\NWSolution{3.}{解出最后一个系数} 由条件存在 $c_i$ 使 $\beta=\sum_{i=1}^r c_i\alpha_i$。若 $c_r=0$，则 $\beta$ 已由前 $r-1$ 个向量表示，与已知矛盾。因此 $c_r\ne0$，且
+\[
+ \alpha_r=\frac1{c_r}\left(\beta-\sum_{i=1}^{r-1}c_i\alpha_i\right).
+\]
+这给出了所求线性表示，未要求原向量组线性无关。
+\newpage
+\NWContinue{三、计算与证明题}
+\NWSolution{4.}{秩与解空间维数} 秩应为 $4-2=2$。前两行前两列的子式为 $1$，前三列的三阶子式是 $-(t-1)^2$，故必须 $t=1$。此时第三行等于首行减第二行，秩确为 $2$。由 $x_2+x_3+x_4=0$ 及 $x_1+x_2+x_4=0$ 得
+\[
+ \boxed{x=s(1,-1,1,0)^T+u(0,-1,0,1)^T,\qquad s,u\in\mathbb{R}}.
+\]
+两向量代入都满足三式，末两分量独立。
+\NWSolution{5.}{零化多项式} 原题中有“个”字。以下同时说明特征值的取值和不同特征值的个数。若 $Av=\lambda v$ 且 $v\ne0$，则 $(A^2-3A+2E)v=(\lambda-1)(\lambda-2)v=0$，故 $\lambda$ 只能为 $1$ 或 $2$。由 $(A-E)(A-2E)=O$ 可知两个因子至少有一个不可逆，故不同特征值的个数确为一个或两个。取单位阵及 $\operatorname{diag}(1,2)$ 可分别实现。
+\NWSolution{6.}{实对称矩阵正交对角化} 混合项的系数应平分到两个对称位置，得
+\[
+ H=\begin{pmatrix}11&8&2\\8&5&-10\\2&-10&2\end{pmatrix},\qquad
+ \det(\lambda E-H)=(\lambda-18)(\lambda-9)(\lambda+9).
+\]
+解 $(H-\lambda E)v=0$，依次可取 $(-2,-2,1)^T,(2,-1,2)^T,(-1,2,2)^T$。三者两两正交且模长均为 $3$，故
+\[
+ x=Qy,\quad Q=\tfrac13\begin{pmatrix}-2&2&-1\\-2&-1&2\\1&2&2\end{pmatrix},
+ \qquad\boxed{f=18y_1^2+9y_2^2-9y_3^2}.
+\]
+直接验算 $HQ=Q\operatorname{diag}(18,9,-9)$，且 $18+9-9=18$ 与原迹一致。
+\newpage
+\NWContinue{三、计算与证明题}
+\NWSolution{7.}{条件概率} $A,B$ 互斥，故 $A\subseteq\overline B$，而 $P(\overline B)=1-P(B)>0$。于是 $P(A\mid\overline B)=P(A\overline B)/P(\overline B)=P(A)/(1-P(B))$。
+\NWSolution{8.}{全概率} 按甲袋移入白球或红球分解，所求为
+\[
+ \frac n{n+m}\frac{N+1}{N+M+1}+\frac m{n+m}\frac N{N+M+1}
+ =\boxed{\frac{N+n/(n+m)}{N+M+1}}.
+\]
+分子正是乙袋移入后白球数的期望。若甲袋全白，即回到 $(N+1)/(N+M+1)$。
+\NWSolution{9.}{二项分布与泊松近似} 假定各车独立且每辆至多记一次，令 $p=10^{-4}$，则 $X\sim B(1000,p)$。用总概率减去零次和一次的概率，得
+\[
+ P(X\ge2)=1-(1-p)^{1000}-1000p(1-p)^{999}\approx\boxed{0.00467477}.
+\]
+用参数 $0.1$ 的泊松分布近似得 $1-1.1\mathrm{e}^{-0.1}\approx0.00467884$。若不假定独立，各车的边际概率不足以确定答案。举例来说，若千车的出事事件完全同步，所求变为 $0.0001$。
+\end{document}

@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\NWField{总分}{16mm}
+\NWNote{原卷学期栏有涂改，按上方手写的“一”暂录。照录卷头科目“高频电路实验”。照片右缘有裁切，方括号中为据上下文补读的字。}
+\NWPart{一、填空题}{20 分}
+\begin{enumerate}[itemsep=8mm]
+\item 具备 TG（Tracking Generator）的频谱分析仪可以作为一台\NWBlank[20mm]仪，用于测量[高]频器件或电路模块的\NWBlank[40mm]。
+\item 正常工作状态，丙类谐振功率放大器的集电极电流 $i_c$ 的波形为\NWBlank[36mm]，波形可描绘为\NWBlank[36mm]（注：画图）。当丙类谐振功率放大器工作在欠压状态，其[集]电极[电]流 $i_c$ 的波形可描绘为\NWBlank[40mm]（注：画图）。
+\NWSpace{17mm}
+\item 高频电子线路实验电路原理图中的常见的电气符号 \begin{tikzpicture}[baseline=-.5ex,scale=.52,semithick]
+\draw(0,-1)--(0,-.35)(-.36,-.35)--(0,.15)--(.36,-.35)--cycle
+(-.38,.15)--(.38,.15)(-.38,.29)--(.38,.29)(0,.29)--(0,.91);
+\end{tikzpicture} 表示\NWBlank[39mm]。
+\item 实验五（正弦波振荡器）中电路末级的射极跟随器的作用是\NWBlank[35mm]。
+\item 二极管包络检波器实现 AM 信号的解调过程中，容易产生\NWBlank 失真和\NWBlank 失真现[象]。
+\item 作为线性频率变换电路，晶体三极管混频器中的三极管需工作在\NWBlank 状[态]。
+\end{enumerate}
+\newpage
+\NWPart{二、操作题}{80 分}
+\begin{enumerate}
+\item 利用信号发生器 SDG1062x 产生 AM 信号，载波信号为 $5\,\mathrm{V_{pp}}$ 的 $450\,\mathrm{kHz}$ 正[弦波]，低频调制信号为 800 Hz 的正弦波，调制度 $M_a=80\%$。
+\begin{enumerate}[label=（\arabic*）]
+\item 使用示波器定量测量并绘制上述信号。
+\item 使用频谱分析仪定量测量并绘制上述信号。
+\end{enumerate}
+\NWSpace{73mm}
+\item 利用实验室现有实验设备搭建实验平台，采用“点测法”测量实验箱上的“双调谐回路谐振放[大]器”的幅频特性。
+\begin{enumerate}[label=（\arabic*）]
+\item 记录测量数据，并根据测量数据绘制幅频特性曲线。\NWSpace{56mm}
+\item 分析双调谐回路谐振放大器相对于单管单调谐放大器的优点。
+\end{enumerate}
+\end{enumerate}
+\end{document}

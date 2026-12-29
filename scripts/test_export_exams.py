@@ -30,6 +30,11 @@ class ExportTest(unittest.TestCase):
         self.dest = self.root / '中文 试卷.1'
         self.package = self.root / '中文 试卷.1.zip'
 
+    def test_uncertain_school_year(self):
+        row = dict(ROW, year='学年待核', term=None, yearCandidates=['2012–2013', '2022–2023'])
+        names = export.mapping([row])
+        self.assertIn('课程 学年待核（2012-2013、2022-2023） 学期未列 期末 A卷 试卷.pdf', names)
+
     def test_mapping(self):
         missing = dict(ROW, variant='卷别未显示', year='2023-2024')
         files = export.mapping([ROW, missing, dict(ROW, answer=None)])

@@ -47,10 +47,31 @@
   \setcounter{nwsolution}{0}%
   \ifNWAnswer\pdfbookmark[1]{#2　参考答案}{nw.answer.root}\fi
   \pagestyle{nwnext}\thispagestyle{nwfirst}}
-\newcommand{\NWCode}[3]{%
+\usepackage[nolink]{qrcode}
+% .aux 中的 UTF-8 续字节可能是活动字符（如软连字符 U+00AD）。
+\makeatletter
+\appto\qr@verbatimcatcodes{%
+  \catcode94=7\relax
+  \@tempcnta=128\relax
+  \loop\catcode\@tempcnta=12\relax\advance\@tempcnta by 1\relax
+  \ifnum\@tempcnta<256\repeat}
+\makeatother
+\ExplSyntaxOn
+% 从可点击链接还原 UTF-8 字节，避免长中文路径经百分号转义后使二维码过密。
+\cs_new_protected:Npn \NWQR #1
+  {
+    \group_begin:
+      \cs_set:Npn \% { \c_percent_str }
+      \cs_set:Npn \_ { \c_underscore_str }
+      \exp_args:NNe \str_set_convert:Nnnn \l_tmpa_str {#1} {utf8/url} {utf8}
+      \qrcode[padding,level=M]{\l_tmpa_str}
+    \group_end:
+  }
+\ExplSyntaxOff
+\newcommand{\NWCode}[2]{%
   \begin{minipage}[c]{23mm}\centering
-  \href{#1}{\includegraphics[width=22.5mm]{#2}}\par
-  \vspace{-3pt}{\scriptsize\color{nwgray}#3}\end{minipage}}
+  \href{#1}{\XeTeXLinkBox{\raisebox{\depth}[22.5mm][0pt]{\resizebox{22.5mm}{!}{\NWQR{#1}}}}}\par
+  \vspace{-3pt}{\scriptsize\color{nwgray}#2}\end{minipage}}
 % 左栏预留长院系和多人署名。右栏起点与二维码区域的左缘对齐。
 \newcommand{\NWPrintBlank}{\leavevmode\raisebox{-.35ex}{\color{nwgray!60}\rule{20mm}{.4pt}}}
 \newcommand{\NWMetaCell}[2]{%
@@ -62,7 +83,7 @@
   \parbox[t]{49mm}{\NWMetaCell{#3}{#4}}\par}
 \newcommand{\NWMetaFull}[2]{\noindent\parbox[t]{\linewidth}{\NWMetaCell{#1}{#2}}\par}
 \newcommand{\NWMetaNote}[1]{{\footnotesize\raggedright\color{nwgray}#1\par}}
-\newcommand{\NWTitle}[6]{%
+\newcommand{\NWTitle}[5]{%
   \noindent\begin{minipage}[c]{\dimexpr\linewidth-52mm\relax}
   \raggedright
   {\small\heiti\color{ink}\NWSchool\enspace{\color{tealnote}\rule[-1.5pt]{.7pt}{9pt}}\enspace\NWPeriod\par}
@@ -70,14 +91,14 @@
   {\fontsize{21pt}{26pt}\selectfont\heiti\color{ink}\NWCourse
     \ifNWAnswer\hspace{.5em}\mbox{\large\color{tealnote}参考答案}\fi\par}
   \vspace{4pt}
-  {\small\heiti\color{ink}#4\par}
+  {\small\heiti\color{ink}#3\par}
   \end{minipage}\hfill
-  \NWCode{#1}{gitee-qr.png}{\NWLabel\ PDF}\hspace{1.5mm}%
-  \NWCode{#2}{#3}{项目主页}\par
+  \NWCode{#1}{\NWLabel\ PDF}\hspace{1.5mm}%
+  \NWCode{#2}{项目主页}\par
   \vspace{5pt}\NWRule{ink}{1pt}\vspace{6pt}%
   \begingroup\small\setlength{\parskip}{2.5pt}%
-    #5%
-    \ifNWAnswer #6\fi
+    #4%
+    \ifNWAnswer #5\fi
   \endgroup
   \vspace{5pt}\NWRule{ink!35}{.45pt}\nobreak\smallskip}
 % 标签由调用方按原卷填写。续题和不规则题号不自动改序。

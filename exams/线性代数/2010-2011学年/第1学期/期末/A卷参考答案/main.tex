@@ -1,0 +1,111 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{每小题 3 分，共 15 分}
+\NWQuick{5}{1&2&3&4&5}{$3$&上标待核&$\frac15\begin{pmatrix}1&-3\\1&2\end{pmatrix}$&$1$&相关}
+\NWNote{第 2 题仅作有条件的推导，其余按重排试卷中的印字和暂读符号解答。}
+\NWSolution{1.}{余子式与代数余子式} 第二行的符号依次为 $-,+,-$。因此 $D=(-2)(-4)+3(-1)+1(-2)=8-3-2=3$。
+\NWSolution{2.}{保留待辨上标} 令 $p=|A|,\ q=|B|$。对每个待辨因子，用 $e_i$ 表示该运算对行列式引入的指数。三阶阵的转置对应 $1$，逆对应 $-1$，伴随对应 $2$，普通整数次幂对应该整数。由乘法性可确定
+\[
+ D=2^3pq\cdot p^{e_1}(pq)^{e_2}p^{e_3}(2^3q)^{e_4}
+ =2^{3(1+e_4)}p^{1+e_1+e_2+e_3}q^{1+e_2+e_4}.
+\]
+取 $A=B=E$，也应仅剩标量因子 $2^{3(1+e_4)}$。缺少上标时不能确定唯一数值。
+\NWTip{方框的含义}{以第四处为例，若是转置，则 $|(2B)^{\mathsf T}|=8q$。若是逆，则 $|(2B)^{-1}|=1/(8q)$。若是伴随，则 $|(2B)^*|=(8q)^2$。这几种读法给出的结果不同，现有照片不足以选定其中一种。}
+\NWSolution{3.}{二阶求逆} 行列式为 $2+3=5$，对角元互换，另外两项变号后除以 $5$。直接相乘 $A\begin{pmatrix}1&-3\\1&2\end{pmatrix}=5E$。
+\NWSolution{4.}{二阶子式} 前两行第 1、3 列构成子式 $k-1$。秩为 $1$ 要求其为零，反过来 $k=1$ 时矩阵全为一，确有秩 $1$。
+\NWSolution{5.}{非平凡关系} 给零向量的系数取 $1$，其余系数取 $0$，得到非平凡的零线性组合，故相关。
+\newpage
+\NWPart{二、选择题}{每小题 3 分，共 21 分}
+\NWQuick{7}{1&2&3&4&5&6&7}{4&1&1&4&4&4&4}
+\NWNote{表中数字为原题带圈的选项序号。第 2、4 至 7 题有笔迹压字，速查表按重排试卷中的读法给出。}
+\NWSolution{1.}{伴随矩阵} 对 $AA^*=aE_n$ 取行列式，因 $a\ne0$ 可约去，得 $|A^*|=a^{n-1}$。
+\NWSolution{2.}{转置} $(AA^{\mathsf T})^{\mathsf T}=AA^{\mathsf T}$，故第一项必对称。取 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，则 $A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}$，其转置以及后两项均不对称。此反例用的是第三项中的转置及第四项中的减号，若原印符号有异需重判。
+\NWSolution{3.}{循环置换} $ABC=E$ 说明三个矩阵都可逆，且 $BC=A^{-1}$，故 $BCA=E$。取 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，$B=\operatorname{diag}(1,2)$，$C=B^{-1}A^{-1}$。因 $AB\ne BA$，有 $BAC\ne E$，它的两个循环置换 $ACB$ 和 $CBA$ 也不等于 $E$。
+\NWSolution{4.}{核与像} 若 $A$ 或 $B$ 可逆，便推出另一矩阵为零，与题设矛盾。故两个矩阵都奇异，$0$ 是共同特征值。又 $\operatorname{im}B\subseteq\ker A$，于是
+\[
+ R(B)\le\dim\ker A=n-R(A).
+\]
+例如 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix},B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ 时，$AB=O$ 而 $BA=B\ne O$，秩的和为 $2=n$。因此第三项若是严格小于号不成立，若原字为 $\le$，则第三、四项同时成立。
+\NWSolution{5.}{列秩} 仅有零解等价于对各列的零线性组合只有系数全为零这一种，即列向量组线性无关，$R(A)=n$。若题面实际为“有非零解”，则列相关和 $R(A)<n$ 同时成立，方阵时还等价于 $|A|=0$。
+\NWSolution{6.}{特征向量基} 若 $P^{-1}AP$ 为对角阵，$P$ 的各列就是一组特征向量基。反过来，用 $n$ 个线性无关的特征向量作列即得可逆 $P$。向量互不相同不保证无关，实对称和特征值互异都只是充分条件。
+\NWSolution{7.}{反例} 第四项不正确。取非零向量 $v$，向量组 $v,2v$ 线性相关但不含零向量。第一项只需把部分组的关系用零系数补齐，第二项因向量数大于维数，第三项由秩的定义成立。
+\newpage
+\NWPart{三、计算证明题}{每小题 8 分，共 48 分}
+\NWSolution{1.}{同行列求和} 对 $n\ge2$，把其余各列加到第一列，提出公因式 $x+(n-1)a$。第一列变为全一列，其余各行分别减去第一行，得到上三角式。因此
+\[
+ D_n=\boxed{[x+(n-1)a](x-a)^{n-1}}.
+\]
+全程没有除以可能为零的因子。$n=1$ 时直接得 $D_1=x$。另看特征值，矩阵为 $(x-a)E+aJ$，$J$ 全为 $1$，在全一向量和其正交补上分别有特征值 $n,0$，乘积核查一致。
+\NWSolution{2.}{右乘逆矩阵} 整理为 $X(E-B)=-6B$，其中
+\[
+ E-B=\begin{pmatrix}0&1&0\\-2&0&0\\0&0&3\end{pmatrix},\qquad
+ (E-B)^{-1}=\begin{pmatrix}0&-1/2&0\\1&0&0\\0&0&1/3\end{pmatrix}.
+\]
+由于 $|E-B|=6$，唯一解为
+\[
+ X=-6B(E-B)^{-1}=\boxed{\begin{pmatrix}6&3&0\\-6&6&0\\0&0&4\end{pmatrix}} .
+\]
+回代得 $XB=X+6B=\begin{pmatrix}12&-3&0\\6&12&0\\0&0&-8\end{pmatrix}$。
+\newpage
+\NWContinue{三、计算证明题}
+\NWSolution{3.}{一个特解与基础解系}令 $e_1,\ldots,e_n$ 为标准基，最后一项系数为 $1$，故 $e_n$ 是一个特解。任取 $x_j=t_j$（$j<n$），解得
+\[
+ x_n=1-\sum_{j=1}^{n-1}(n+1-j)t_j,\qquad
+ \boxed{x=e_n+\sum_{j=1}^{n-1}t_j\big[e_j-(n+1-j)e_n\big]}.
+\]
+各括号内向量代入左方均为零，且前 $n-1$ 个分量构成单位阵。它们线性无关，个数等于 $n-1$，所以给出了全部解。$n=1$ 时退化为 $x_1=1$。
+\NWSolution{4.}{正交投影与矩阵幂}对 $(1,1)^{\mathsf T}$ 和 $(1,-1)^{\mathsf T}$，$A$ 的特征值分别为 $1,3$。这两个向量正交，把列向量沿二者分解，得
+\[
+ A^m=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+ +\frac{3^m}{2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+ \quad\Longrightarrow\quad
+ A^{10}=\boxed{\begin{pmatrix}29525&-29524\\-29524&29525\end{pmatrix}}.
+\]
+回验每行和为 $1$，对角项减非对角项为 $59049=3^{10}$，两组特征关系同时成立。若原幂次有异，直接用上式。
+\NWSolution{5.}{主元列和线性组合}依序记列为 $\alpha_1,\ldots,\alpha_5$。以首行消去第三、四行首项，取第二行为主行再消第二列，可得
+\[
+ A\sim\begin{pmatrix}
+ 1&1&2&2&1\\0&2&1&5&-1\\
+ 0&0&0&0&0\\0&0&-2&2&-2
+ \end{pmatrix}
+ \sim\begin{pmatrix}
+ 1&0&0&1&0\\0&1&0&3&-1\\0&0&1&-1&1\\0&0&0&0&0
+ \end{pmatrix}.
+\]
+取原矩阵前三列为一个最大无关组，其余列为
+\[
+ \boxed{\alpha_4=\alpha_1+3\alpha_2-\alpha_3,\qquad
+ \alpha_5=-\alpha_2+\alpha_3}.
+\]
+回代两式分别得到 $(2,5,-1,4)^{\mathsf T}$ 和 $(1,-1,3,-1)^{\mathsf T}$。前三列取第 1、2、4 行的子式为 $-4\ne0$。也可以选第 1、2、4 列，此时 $\alpha_3=\alpha_1+3\alpha_2-\alpha_4$，$\alpha_5=\alpha_1+2\alpha_2-\alpha_4$。
+\newpage
+\NWContinue{三、计算证明题}
+\NWSolution{6.}{伴随矩阵的特征值}由 $|A|=1\cdot2\cdot(-3)=-6$ 知 $A$ 可逆，$A^*=|A|A^{-1}=-6A^{-1}$。若 $Av=\lambda v$，则
+\[
+ (A^*+3A+2E)v=(-6/\lambda+3\lambda+2)v .
+\]
+$A$ 有三个不同特征值，特征向量构成一组基。分别代入 $1,2,-3$，得到新矩阵在该基下的对角元 $-1,5,-5$，故
+\[
+ \boxed{|A^*+3A+2E|=(-1)\cdot5\cdot(-5)=25}.
+\]
+\NWTip{行列式的常见误算}{可另取与 $A$ 相似的对角矩阵 $\operatorname{diag}(1,2,-3)$，其伴随矩阵为 $\operatorname{diag}(-6,-3,2)$，再相加得到同一结果。原页手写计算按行列式对矩阵加法展开，这种分配律一般不成立。}
+\NWPart{四、证明题}{每小题 8 分，共 16 分}
+\NWSolution{1.}{向量组与生成空间}\par\NWSolution{（1）}{秩不变}由 $R(\alpha_2,\alpha_3,\alpha_4)=3$，这三个向量线性无关，故前两个也无关，$R(\alpha_2,\alpha_3)=2$。增添 $\alpha_1$ 后秩仍为 $2$，张成空间不能增大，故 $\alpha_1$ 属于 $\alpha_2,\alpha_3$ 的张成空间。
+
+\NWSolution{（2）}{反证}第一问已经表明
+\[
+ \operatorname{span}\{\alpha_1,\alpha_2,\alpha_3\}
+ =\operatorname{span}\{\alpha_2,\alpha_3\}.
+\]
+若 $\alpha_4$ 属于左边，也必属于右边，则 $\alpha_2,\alpha_3,\alpha_4$ 线性相关，与题设矛盾。
+\NWSolution{2.}{正交性与行列式}正交性给出 $AA^{\mathsf T}=E$，故
+\[
+ |A+E|=|A(E+A^{\mathsf T})|
+ =|A|\,|E+A^{\mathsf T}|=-|E+A|.
+\]
+于是 $|A+E|=0$。存在非零向量 $v$ 满足 $(A+E)v=0$，即 $Av=-v$，从而 $-1$ 为特征值。此证对奇、偶阶均适用。
+\end{document}

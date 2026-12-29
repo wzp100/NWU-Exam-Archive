@@ -1,0 +1,193 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{wire/.style={thick,>=Stealth,font=\small}}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+\begin{document}
+\input{archive.tex}
+\begingroup\small\setlength{\parskip}{1pt}\NWPart{一、单项选择题}{按空格次序}
+\NWQuick{5}{1（1）&1（2）&2&3&4}{A&B&C（有条件）&B&A}
+\NWSolution{1.}{最小模式}8086 的 $M/\overline{IO}$ 为高时访问内存，低时访问 I/O 端口。\mx{IN AL,DX} 是从 DX 指定的端口读一字节，故选 A、B。$\overline{DEN}$ 控制数据收发器，ALE 锁存地址，均不能独自区分这两类访问。
+\NWSolution{2.}{汇编期和运行期}按允许文本等价的传统汇编语境，命题意图应为 C。若汇编器试图按数值表达式求值，原写法可能报错。将操作数用尖括号括起，写成 \mx{PB8 EQU <DS:[BP+8]>} 可强制按字符串处理。可对照 \href{https://msarchive.pcjs.org/mspl13/masm/qaprog/}{Microsoft QuickAssembler 2.01 编程手册第 11.1.3 节}。若只允许机器指令而排除伪指令，四项均不合适。
+\par
+A 中 SI 和 DI 不能组成 8086 的基址加变址寻址。B 的十进制 1000 超出字节范围，不能无损写入。D 中 SI 的内容运行时才知道，不能用 \mx{OFFSET} 在汇编期求出。
+\NWSolution{3.}{伪指令}例如 \mx{EQU} 只建立符号关系。宏调用展开的语句可能生成机器码，不能据此选宏指令。
+\NWSolution{4.}{统一地址空间}内存和外设共用访存指令及读写控制信号，由地址译码选中不同对象。例如一个地址段可划给显示缓冲区。
+
+
+\NWPart{二、判断并改错}{每题 4 分}
+\NWQuick{5}{1&2&3&4&5}{错&错（一般情形）&对&错&对（传统接口）}
+\NWSolution{1.}{栈顶操作}改成后进先出。先压入 A 再压入 B，先弹出的是 B。
+\NWSolution{2.}{中断采样}常规 8086 指令须先执行完，再于允许中断的指令边界响应有效的可屏蔽请求，且要求 IF=1。不要把请求的到达时间当成响应时间。带 REP 的串指令在两次迭代间有可中断点。
+\NWSolution{3.}{单段程序}如小型 COM 程序的代码、数据和栈可共用一段，靠偏移分区。
+\NWSolution{4.}{逻辑地址别名}物理地址不变时，逻辑地址可以不同。实模式下 1000H:0010H 和 1001H:0000H 都指向物理地址 10010H。
+\NWSolution{5.}{接口边界}按课程中的 UART，CPU 通过并行总线读写数据寄存器，移位寄存器承担串并转换，外设侧逐位收发。若推广到通过串行总线挂接的接口芯片，CPU 侧就不一定是并行的。
+
+
+\par\endgroup
+\newpage
+\NWPart{三、填空题}{每空 1 分}
+\begin{NWQuickList}
+1&实地址方式、保护方式、虚拟 8086 方式\\
+2&指令预取、一级译码、二级译码、执行、写回\\
+3&无条件传送、查询传送、中断传送、直接存储器访问（DMA）\\
+4&基本输入输出（方式 0）、选通输入输出（方式 1）、双向总线（方式 2）\\
+5&同步、异步\\
+6&寄存器间接（DX）、100H（十进制 256）\\
+7&1A3D5H\\
+\end{NWQuickList}
+\NWSolution{1.}{工作方式}复位处于实地址方式。保护方式支持权限检查与虚拟存储，虚拟 8086 方式是其下运行 8086 程序的环境。
+\NWSolution{2.}{五级流水}预取后分两级译码，再执行和写回。分级让不同指令的不同步骤重叠，不意味着每条指令都恰好用五个时钟。
+\NWSolution{3.}{控制主体}程序控制可细分为无条件和查询两类。若把二者合为程序控制，四空也可按程序控制、中断、DMA、I/O 处理机作答。
+\NWSolution{4.}{8255A}方式 0 无专用握手，方式 1 占用部分 C 口位作握手，方式 2 仅可选在 A 口。
+\NWSolution{5.}{串行传输}同步传输依靠共同或可恢复的时钟，异步传输常按起始位、数据位、可选校验位和停止位组织字符。
+\NWSolution{6.}{端口位宽}直接端口号只有 8 位，恰好覆盖 $0\sim255$。DX 是 16 位，能指定全部 65536 个端口。
+\NWSolution{7.}{字节编址}$1020\mathrm H\times10\mathrm H+\mathrm{A1CBH}=1\mathrm{A3CBH}$。5 字占 10 个字节，即 0AH。末字占地址 1A3D3H 和 1A3D4H，下一个空单元为 \textbf{1A3D5H}。
+
+
+\newpage
+\NWPart{四、简答题}{每题 6 分}
+\NWSolution{1.}{80486 地址转换}保护方式下先分段，再按是否开启分页选择地址转换路径。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+\foreach \x/\t in {0/{段选择子},4.0/{段描述符},8.0/{段基址}}{
+ \node[draw,minimum width=2.4cm,minimum height=.8cm] at(\x,0){\t};}
+\draw[->](1.21,0)--node[above]{查表}(2.79,0);
+\draw[->](5.21,0)--node[above]{取出}(6.79,0);
+\node[draw,minimum width=2.4cm,minimum height=.8cm](off) at(11,0){偏移量};
+\node[draw,circle,inner sep=2pt](plus)at(8,-1.15){$+$};
+\draw[->](8,-.4)--(plus);\draw[->](off) |- (plus);
+\node[draw](lin)at(5.6,-1.15){线性地址};\draw[->](plus)--(lin);
+\node[draw](pag)at(2.55,-1.15){页目录、页表};
+\node[draw](phy)at(-.43,-1.15){物理地址};
+\draw[->](lin)--node[above]{开}(pag);\draw[->](pag)--(phy);
+\draw[->](lin.south)--++(0,-.55)-|node[below,pos=.25]{关分页，直通}(phy.south);
+\end{tikzpicture}
+\end{center}
+保护方式先按段选择子在 GDT 或 LDT 中定位描述符，检查类型、特权和段限，取段基址加偏移得线性地址。开分页时，32 位线性地址按 $10+10+12$ 位拆分，以 CR3 指向的页目录为起点查两级表，页框基址加页内偏移得到物理地址。末 12 位不变，作为校验。实地址方式用段值左移 4 位再加偏移，见三、7。
+
+
+\NWSolution{2.}{8237A 的功能及初始化}
+8237A 是四通道 DMA 控制器。外设提出请求后，控制器按优先级仲裁，向 CPU 请求总线。获得总线后，它输出地址和读写信号，在内存与外设间搬运数据，每次更新当前地址及计数。计数终止或收到外部结束信号后结束传送。初始化可按以下次序完成。
+\begin{enumerate}[itemsep=2pt]
+\item 主清除，屏蔽待编程通道。写命令寄存器，设定优先级、请求极性及控制器工作条件。
+\item 清低高字节触发器，先低后高写该通道的初始地址。若系统有外部页寄存器，还须设置高位地址。
+\item 再次清触发器，先低后高写 $N-1$。例如搬运 256 字节写 00FFH，从 0000H 减到 FFFFH 时恰好完成第 256 次。
+\item 写方式字，选通道、工作方式、地址增减、是否自动初始化和方向。DMA 写是外设到内存，DMA 读是内存到外设。核对后解除屏蔽，等待请求。
+\end{enumerate}
+
+\newpage
+\NWContinue{四、简答题}
+\NWSolution{3.}{有符号比较与条件转移}
+两数均为正，比较得到 $2233\mathrm H-5566\mathrm H\equiv\mathrm{CCCDH}\pmod{2^{16}}$，故 ZF=0、SF=1、OF=0。\mx{JG} 需要 ZF=0 且 SF=OF，本题不跳转，先执行交换，再对新的 AX 取补。
+\[
+ \boxed{\mathrm{AX}=\mathrm{AA9AH},\quad \mathrm{BX}=2233\mathrm H}.
+\]
+代回可得 $\mathrm{AA9AH}+5566\mathrm H=10000\mathrm H$，低 16 位为零。
+
+\begin{center}\begin{tabular}{lccc}
+\toprule 执行后 & AX & BX & 说明\\\midrule
+\mx{CMP AX,BX} & 2233H & 5566H & 只改标志，不写结果\\
+\mx{JG NEXT} & 2233H & 5566H & 有符号大于不成立\\
+\mx{XCHG AX,BX} & 5566H & 2233H & 两寄存器交换\\
+\mx{NEG AX} & AA9AH & 2233H & 取负并截取低 16 位\\\bottomrule
+\end{tabular}\end{center}
+\NWPart{五、程序设计}{以下均为独立的 8086 程序段}
+\NWSolution{1.}{移到 CF 后带进位加}
+\begin{lstlisting}
+        XOR DL,DL
+        MOV CX,16
+SCAN:   SHL AX,1
+        ADC DL,0
+        LOOP SCAN
+\end{lstlisting}
+每轮原 AX 最高位进入 CF，\mx{ADC} 只给 DL 加这一个位。16 轮不重不漏。结果范围为 $0\sim16$，例如 FFFFH 得 16，0000H 得 0。此段会改变 AX，需要保留时在段前后压栈和出栈。
+
+\newpage
+\NWContinue{五、程序设计}
+\NWSolution{2.}{先取最高、最低分，再按十进制显示}
+设 DS 已指向数据段，栈可用，30 个无符号字节从 MARK 连续存放。题中的 HIGH、LOW 也是 MASM 运算符，下面用 HIGH1、LOW1 表示指定的两个字节结果单元。
+\begin{lstlisting}
+        MOV SI,OFFSET MARK
+        MOV BH,[SI]
+        MOV BL,BH
+        MOV CX,29
+NEXTM:  INC SI
+        MOV AL,[SI]
+        CMP AL,BH
+        JBE CHKMIN
+        MOV BH,AL
+CHKMIN:  CMP AL,BL
+        JAE AGAIN
+        MOV BL,AL
+AGAIN:  LOOP NEXTM
+        MOV [HIGH1],BH
+        MOV [LOW1],BL
+\end{lstlisting}
+
+\par 约定在 DOS 环境下用 21H 号中断的 02H 功能逐个输出字符。以下先读左列，再读右列。\par
+\noindent\begin{minipage}[t]{.46\linewidth}
+{\heiti 主程序后半段}
+\begin{lstlisting}
+        MOV AL,[HIGH1]
+        CALL PUTDEC
+        MOV DL,20H
+        MOV AH,02H
+        INT 21H
+        MOV AL,[LOW1]
+        CALL PUTDEC
+        JMP DONE2
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{.51\linewidth}
+{\heiti 十进制输出子程序}
+\begin{lstlisting}
+PUTDEC: XOR CX,CX
+        MOV BL,10
+SPLIT:  XOR AH,AH
+        DIV BL
+        PUSH AX
+        INC CX
+        TEST AL,AL
+        JNZ SPLIT
+SHOW:   POP DX
+        MOV DL,DH
+        ADD DL,30H
+        MOV AH,02H
+        INT 21H
+        LOOP SHOW
+        RET
+DONE2:  NOP
+\end{lstlisting}
+\end{minipage}\par
+第一个成绩同时初始化两端值，每轮结束 BH、BL 分别等于已读数列的最大、最小值。第 29 轮读到 MARK+29，正好处理 30 人。显示时 AX 除以 10，商在 AL、余数在 AH，压栈后反序弹出余数，即先输出最高位。即使输入是 0 也会压栈一次。例如，100、0、其余均为 75，输出 \mx{100 0}。
+
+\newpage
+\NWContinue{五、程序设计}
+\NWSolution{3.}{端口方向、反相器和循环次数}
+按连续端口编址，A、B、C 和控制口分别为 100H、101H、102H、103H。只用 B 口作方式 0 输出，未用的口均设为输入，控制字取 $1001\,1001_2=99\mathrm H$。PB 位为 1 时反相器输出低，经电阻、LED 向其灌电流，对应灯亮。
+\begin{lstlisting}
+        MOV DX,103H
+        MOV AL,99H
+        OUT DX,AL
+        MOV DX,101H
+        MOV AL,01H
+        OUT DX,AL
+        MOV CX,64
+MOVE1:  PUSH AX
+        PUSH DX
+        PUSH CX
+        CALL DELAY1S
+        POP CX
+        POP DX
+        POP AX
+        ROL AL,1
+        OUT DX,AL
+        LOOP MOVE1
+\end{lstlisting}
+第 $k$ 次移位后的码为 $2^{k\bmod8}$。从初始 01H，经 02H、04H、08H、10H、20H、40H、80H，第 8 次回到 01H。总共 $8\times8=64$ 次延时、64 次移位，连同初态写灯码 65 次，最后停在 $D_0$。
+\NWTip{保持循环状态}{假定栈已就绪，延时子程序能正常返回。调用前后保存并恢复 AX、DX、CX，分别保护灯码、输出端口和剩余次数。若板上只译码偶地址等特殊接线，需按地址线重算 B 口，不能只由控制口推断。}
+\end{document}

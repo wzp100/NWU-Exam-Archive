@@ -1,0 +1,122 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote}}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{20 分}
+\begin{NWQuickList}
+1 & 扫频，幅频特性曲线\\
+2 & 余弦脉冲（尖顶余弦的一段），波形见下图\\
+3 & 变容二极管\\
+4 & 缓冲隔离，减轻负载变化对振荡器的影响\\
+5 & 惰性，负峰切割（底部切割）\\
+6 & 非线性\\
+\end{NWQuickList}
+\begingroup\small
+\NWSolution{1.}{跟踪源}跟踪源输出频率与频谱分析仪当前扫描频率同步，先做直通归一化，再将被测网络串入信号通路，比较各频率下输出与输入之比。此法可测标量传输幅度，不能直接给出相位。
+\NWSolution{2.}{导通角}丙类管每个周期的导通角 $2\theta_c<\pi$。在理想折线模型下，以峰顶为相位原点，欠压时
+\[
+ i_c(\psi)=I_{\max}\,\frac{\max(\cos\psi-\cos\theta_c,0)}{1-\cos\theta_c}
+\]
+按 $2\pi$ 周期延拓。下图取 $\theta_c=\pi/3$，纵轴以 $I_{\max}$ 归一化。左为连续几个周期，右为欠压时单个脉冲。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.36cm,y=1.65cm]
+\draw[axis](-2,0)--(15.4,0)node[right]{$\omega t$};\draw[axis](-1.7,0)--(-1.7,1.38)node[above]{$i_c/I_{\max}$};
+\draw[dotted](-1.7,1)node[left]{1}--(12.566,1);
+\draw[sig,domain=-1.32:14,samples=264]plot(\x,{max(2*cos(\x r)-1,0)});
+\foreach \x/\lbl in {0/0,6.283/{2\pi},12.566/{4\pi}}\node[below]at(\x,0){$\lbl$};
+\end{scope}
+\begin{scope}[shift={(10.3,0)},x=1.46cm,y=1.65cm]
+\draw[axis](-1.76,0)--(1.81,0)node[right]{$\psi$};\draw[axis](0,0)--(0,1.38)node[above]{$i_c/I_{\max}$};
+\draw[dotted](-1.37,1)node[left]{1}--(0,1);
+\draw[sig,domain=-1.52:1.52,samples=106]plot(\x,{max(2*cos(\x r)-1,0)});
+\node[below]at(-1.047,0){$-\theta_c$};\node[below]at(1.047,0){$\theta_c$};\node[below]at(0,0){$0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+欠压状态峰部不凹陷，过压时因饱和而下凹。参见 \href{https://elelab.snnu.edu.cn/\_\_local/A/39/DB/FADCA9A08B1F3116CD1129F6942\_D9F874E8\_30BE47.pdf}{《高频电子技术实验说明书》PDF 第 77 页}。
+\NWSolution{3.}{调谐}变容管利用反偏结电容随偏压变化的特性调谐。\NWSolution{4.}{缓冲隔离}射极跟随器输入阻抗高、输出阻抗低，电压增益接近 1，适合隔离振荡回路和外负载。
+\NWSolution{5.}{包络检波}放电时间常数过大，输出跟不上下降的包络，发生惰性失真。交直流等效负载不同且调制度偏大，可使负峰切割。\NWSolution{6.}{混频}混频要依靠器件非线性产生和、差频，选出所需分量后才近似线性搬移信号频谱。
+
+\endgroup
+\newpage
+\NWPart{二、操作题}{80 分}
+\NWTip{数据说明}{按理想波形及电路模型给出预期结果。未提供实验原始读数，图线为理论示意，测量栏供实际操作时填写。}
+\NWSolution{1.}{正弦波调幅信号的定量测量}原题的 $5\,\mathrm{V_{pp}}$ 指未调制载波。
+\NWStep{（1）时域读数}选正弦载波、内调幅，载波 $450$ kHz、$5$ V 峰峰值，调制波为 $800$ Hz 正弦波，深度 80\%。确认发生器负载设定和实际端接相符。按负载上的电压，取峰值归一化的调制波 $q(t)$，取 $q(t)=\cos(2\pi\cdot800t)$，令 $t=0$ 对应正峰，
+\[
+ u(t)=2.5[1+0.8q(t)]\cos(2\pi\cdot450000t)\ \mathrm V,\qquad T_m=1.25\ \mathrm{ms}.
+\]
+示波器补偿探头后，以调制同步信号触发。显示两三个包络周期，缩短时基核对 $T_c=2.222\,\mu\mathrm s$。包络上边界的最大、最小值分别为 $2.5(1\pm0.8)$，即 $4.5$ V、$0.5$ V。对应的局部峰峰值为 $9$ V、$1$ V。
+\begin{NWFigure}{左图为两个调制周期的上下包络，右图放大起始 $6.67\,\mu\mathrm s$。两图共用电压刻度。}
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=2.9cm,y=.365cm]
+\draw[axis](-.07,0)--(2.64,0)node[below,at end,yshift=-1mm]{$t/\mathrm{ms}$};
+\draw[axis](0,-5.3)--(0,5.45)node[above]{$u/\mathrm V$};
+\foreach \v in {-1,1}\draw[ink,thick,dashed,domain=0:2.5,samples=145]plot(\x,{\v*2.5*(1+0.8*cos(288*\x))});
+\foreach \xx in {0.625,1.25,1.875,2.5}\draw[dotted](\xx,0)--(\xx,-5.05)node[below]{\scriptsize$\xx$};
+\foreach \yy in {-4.5,0,4.5}\node[left]at(0,\yy){$\yy$};
+\draw[ink,<-](.625,0.5)--(.625,3.48)node[above]{$0.5$};
+\end{scope}
+\begin{scope}[shift={(9.6,0)},x=.73cm,y=.365cm]
+\draw[axis](0,0)--(7.22,0)node[below,yshift=-1mm]{$t/\mu\mathrm s$};
+\draw[axis](0,-5.3)--(0,5.45)node[above]{$u/\mathrm V$};
+\draw[sig,domain=0:6.66667,samples=150]plot(\x,{2.5*(1+0.8*cos(.288*\x))*cos(162*\x)});
+\foreach \xx in {2.22,4.44,6.67}\draw[dotted](\xx,4.5)--(\xx,-5.05)node[below]{\scriptsize$\xx$};
+\foreach \yy in {-4.5,0,4.5}\node[left]at(0,\yy){$\yy$};
+\end{scope}
+\end{tikzpicture}
+\end{NWFigure}
+反算调制度 $(9-1)/(9+1)=0.8$。每个调制周期对应 $562.5$ 个载波周期。
+\NWStep{（2）频域读数}用合适的衰减和匹配接入频谱分析仪，先核对输入限值。中心频率置 450 kHz，分辨率带宽取明显小于 800 Hz。标记载波和边线，补偿外接衰减后按单边峰值作图。
+积化和差得 $449.2$ 和 $450.8$ kHz 两条边线，单边峰值 $2.5\times0.8/2=1$ V，均为 $20\lg(0.8/2)=-7.96$ dBc。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.92cm]
+\draw[axis](-6.2,0)--(6.17,0)node[right]{$f/\mathrm{kHz}$};
+\draw[axis](-5.98,-.19)--(-5.98,2.9)node[above]{$U_{\rm p}/\mathrm V$};
+\foreach \xx/\lbl/\val in {-3.2/449.2/1,0/450/2.5,3.2/450.8/1}{
+\draw[sig](\xx,0)node[below]{\scriptsize $\lbl$}--(\xx,\val)node[above]{\scriptsize $\val$};\fill[tealnote](\xx,\val)circle(1pt);}
+\end{tikzpicture}
+\end{center}
+载波峰值仍为 2.5 V。量得边载比应为调制度的一半，双边带宽为 1.6 kHz。
+\newpage
+\NWContinue{二、操作题}
+\NWSolution{2.}{双调谐放大器点测}
+在小信号线性区测量。
+\NWStep{（1）点测步骤}用幅度恒定的小正弦信号驱动放大器，同时测输入端与输出端交流幅度。先粗扫定位峰值及两个边缘，再在通带边缘和中心附近加密频点。各点保持输入幅度、偏置和输出负载一致，避免削顶。用同一幅值口径取
+\[
+ A(f)=U_o(f)/U_i(f),\quad G_{\rm rel}(f)=20\lg\frac{A(f)}{A_{\max}}.
+\]
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$f$ / MHz & $U_i$ / mV & $U_o$ / mV & $A(f)$ & $G_{\rm rel}$ / dB\\\midrule
+\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]\\
+\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]\\
+\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]\\
+\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]\\
+\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]\\
+\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]\\
+\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]&\NWBlank[17mm]\\
+\bottomrule
+\end{tabular}
+\end{center}
+按频率从小到大描点，找峰值以下 3 dB 的两外侧频率 $f_L,f_H$，取 $B_{0.7}=f_H-f_L$。若用 $K_{0.1}=B_{0.1}/B_{0.7}$ 衡量矩形系数，$B_{0.1}$ 取幅值降到峰值 $0.1$ 时的带宽。
+\NWStep{幅频曲线}原题未附任何实测数值，下面给出可供比对的理想响应，虚实线的横轴均按各自的半功率半带宽标度。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.58cm,y=2.5cm]
+\draw[axis](-3.13,0)--(3.45,0)node[right]{归一化失谐 $x$};
+\draw[axis](-3,0)--(-3,1.27)node[right]{$A/A_{\max}$};
+\draw[dotted](-3,.707)node[left]{$0.707$}--(3,.707);
+\draw[sig,domain=-2.97:2.97,samples=131]plot(\x,{1/sqrt(1+abs(\x)^4)});
+\draw[ink,dashed,domain=-2.97:2.97,samples=131]plot(\x,{1/sqrt(1+abs(\x)^2)});
+\foreach \k in {-1,0,1}\draw[dotted](\k,0)node[below]{$\k$}--(\k,{1/sqrt(1+abs(\k)^2)});
+\draw[ink,dashed](1.27,1.19)--(1.79,1.19)node[right]{单调谐};
+\draw[sig](1.27,.98)--(1.79,.98)node[right]{双调谐};
+\end{tikzpicture}
+\end{center}
+示意曲线按相同半功率带宽归一，单调谐取 $1/\sqrt{1+x^2}$，临界耦合双调谐取 $1/\sqrt{1+x^4}$。在 $|x|=1$ 两者同为 $1/\sqrt2$，可核对标线。
+\NWStep{（2）选择性}双调谐适当耦合时顶部更平坦、过渡带更陡，能同时兼顾通带宽度与带外抑制。在上述理想模型下，$K_{0.1}$ 分别为 $\sqrt{99}$ 和 $99^{1/4}$，即 $9.95$ 和 $3.15$，双调谐更接近 1。若耦合过强出现双峰，还须检查通带中心的凹陷，不能只看两侧截止点。
+\end{document}

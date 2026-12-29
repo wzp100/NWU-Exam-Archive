@@ -1,0 +1,64 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\hfill\NWField{总分}{18mm}
+\NWPart{一、选择题}{$3$ 分 $\times5=15$ 分}
+\NWItem{1.} 如果向量 $\beta$ 可由向量组 $\alpha_1,\alpha_2,\ldots,\alpha_s$ 线性表示，则\NWPick。
+\begin{enumerate}[label=\Alph*.,leftmargin=2em,topsep=2pt,itemsep=1pt]
+\item 存在一组不全为零的数 $k_1,k_2,\ldots,k_s$，使等式 $\beta=k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s$ 成立
+\item 存在一组全为零的数 $k_1,k_2,\ldots,k_s$，使等式 $\beta=k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s$ 成立
+\item 对 $\beta$ 的线性表示式不唯一
+\item 向量组 $\beta,\alpha_1,\alpha_2,\ldots,\alpha_s$ 线性相关
+\end{enumerate}
+\NWItem{2.} 设四阶矩阵 $A=[\alpha,\gamma_2,\gamma_3,\gamma_4],\ B=[\beta,\gamma_2,\gamma_3,\gamma_4]$，其中 $\alpha,\beta,\gamma_2,\gamma_3$ 和 $\gamma_4$ 均为 $4$ 维列向量，且已知行列式 $|A|=4,\ |B|=1$，则行列式 $|A+B|=$\NWPick。
+\NWFour{$5$}{$4$}{$50$}{$40$}
+\NWItem{3.} 设 $\alpha$ 为 $n$ 维单位列向量，$E$ 为 $n$ 阶单位矩阵，则\NWPick。
+\NWTwo{$E-\alpha\alpha^T$ 不可逆}{$E+\alpha\alpha^T$ 不可逆}{$E+2\alpha\alpha^T$ 不可逆}{$E-2\alpha\alpha^T$ 不可逆}
+\NWItem{3.} 设 $A,B$ 均为 $n$ 阶方阵，$x=(x_1,x_2,\dots,x_n)^T$，且 $x^TAx=x^TBx$，则 $A=B$ 的条件是\NWPick。
+\NWTwo{秩$(A)=$秩$(B)$}{$A^T=A$}{$B^T=B$}{$A^T=A$ 且 $B^T=B$}
+\NWItem{4.} 袋中有 $5$ 个球（$3$ 个新，$2$ 个旧），每次取一个，无放回地抽取两次，则第二次取到新球的概率是\NWPick。
+\NWFour{$3/5$}{$3/4$}{$2/4$}{$3/10$}
+\NWNote{原卷科目栏仅有“数”字。据《工程数学历年考题》中同一文件暂定课名。选择题题号原为 $1,2,3,3,4$，保留原样。答案按先后区分两道第 3 题。}
+\newpage
+\NWPart{二、填空题}{$3$ 分 $\times5=15$ 分}
+\NWItem{1.} 已知矩阵 $A=\begin{bmatrix}2&0&0\\0&0&1\\0&1&x\end{bmatrix}$ 与 $B=\begin{bmatrix}2&0&0\\0&y&0\\0&0&-1\end{bmatrix}$ 相似，则 $x=$\NWBlank[18mm]，$y=$\NWBlank[18mm]。
+\NWItem{2.} 设 $A$ 为 $4$ 阶方阵，且秩$(A)=2$，则齐次线性方程组 $A^*x=0$（$A^*$ 是 $A$ 的伴随矩阵）的基础解系所包含的线性无关解向量的个数为\NWBlank。
+\NWItem{3.} 设随机事件 $A,B$ 及其和事件 $A\cup B$ 的概率分别是 $0.4,0.3$，和 $0.6$，若 $\overline B$ 表示 $B$ 的对立事件，则积事件 $A\overline B$ 的概率 $P(A\overline B)=$\NWBlank[20mm]。
+\NWItem{4.} $P(X=k)=c\lambda^k\mathrm{e}^{-\lambda}/k!\ (k=0,2,4,\ldots)$ 是随机变量 $X$ 的概率分布，则 $\lambda,c$ 一定满足\NWBlank[34mm]。
+\NWItem{5.} 电路由元件 $A$ 与两个并联的元件 $B,C$ 串联而成，若 $A,B,C$ 损坏与否相互独立，且它们损坏的概率依次为 $0.3,0.2,0.1$，则电路断路的概率是\NWBlank[20mm]。
+
+\NWPart{三、计算与证明题}{70 分}
+\NWItem{1.} 计算 $n$ 阶行列式（8 分）
+\[
+ \begin{vmatrix}1&2&3&\cdots&n-1&n\\
+ 2&3&4&\cdots&n&1\\
+ \vdots&\vdots&\vdots&&\vdots&\vdots\\
+ n-1&n&1&\cdots&n-3&n-2\\
+ n&1&2&\cdots&n-2&n-1
+ \end{vmatrix}.
+\]
+\newpage
+\NWContinue{三、计算与证明题}
+\NWItem{2.} 已知 $A=\begin{bmatrix}1&0&1\\2&1&0\\-3&2&-5\end{bmatrix}$，求 $(E-A)^{-1}$。（8 分）
+\NWSpace{76mm}
+\NWItem{3.} 设 $\alpha_1,\alpha_2,\ldots,\alpha_r,\beta$ 都是 $n$ 维向量，$\beta$ 可由 $\alpha_1,\alpha_2,\ldots,\alpha_r$ 线性表示，但 $\beta$ 不能由 $\alpha_1,\alpha_2,\ldots,\alpha_{r-1}$ 线性表示。证明$\alpha_r$ 可由 $\alpha_1,\alpha_2,\ldots,\alpha_{r-1},\beta$ 线性表示。（8 分）
+\newpage
+\NWContinue{三、计算与证明题}
+\NWItem{4.} 设 $A=\begin{bmatrix}1&2&1&2\\0&1&t&t\\1&t&0&1\end{bmatrix}$，且方程组 $Ax=0$ 的解空间的维数为 $2$，求 $Ax=0$ 的通解。（8 分）
+\NWSpace{50mm}
+\NWItem{5.} 假设 $A$ 满足 $A^2-3A+2E=0$，证明其特征值只能取 $1$ 或 $2$ 个。（8 分）
+\NWNote{原句末有“个”字，照录。}
+\NWSpace{43mm}
+\NWItem{6.} 已知二次型 $f(x_1,x_2,x_3)=11x_1^2+5x_2^2+2x_3^2+16x_1x_2+4x_1x_3-20x_2x_3$，通过正交变换化为标准形。（10 分）
+\newpage
+\NWContinue{三、计算与证明题}
+\NWItem{7.} 设事件 $A$ 与 $B$ 互斥，且 $0<P(B)<1$，则 $P(A\mid\overline B)=\dfrac{P(A)}{1-P(B)}$。（5 分）
+\NWSpace{63mm}
+\NWItem{8.} 设有甲、乙两袋，甲袋中装有 $n$ 个白球、$m$ 个红球，乙袋中装有 $N$ 个白球、$M$ 个红球。从甲袋中任取一个球放入乙袋，再从乙袋中任取一个球，问取到白球的概率是多少？（7 分）
+\NWSpace{62mm}
+\NWItem{9.} 一繁忙汽车站，有大量汽车通过，设每辆车在一天的某段时间内出事故的概率为 $0.0001$，在某天的该段时间内有 $1000$ 辆汽车通过，问出事故的次数不小于 $2$ 的概率是多少？（8 分）
+\end{document}

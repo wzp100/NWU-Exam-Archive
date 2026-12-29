@@ -18,7 +18,7 @@
 | 字段 | 填写方式 |
 | --- | --- |
 | id | 稳定且唯一的小写英文、数字、短横线组合，首字符为字母，供构建、Pages 深链与历史书签使用 |
-| course / year / term | 课程含层次，学年如 2025–2026，学期用数字 1 或 2 |
+| course / year / term | 课程含层次，学年如 2025–2026，学期用数字 1 或 2，原件未列时用 null。学年相互冲突时用“学年待核”，yearCandidates 列出投稿标注的各学年 |
 | exam / variant | 期中、期末等，卷别只写 A 或 B 等原有标记，未显示时明确标注 |
 | dept / author / date | 出题院系、所有可辨认的印刷出题人、出题日期 YYYY-MM-DD 或缺失原因 |
 | topics / note | 考点摘要、开闭卷、考试日期、印数、缺页、分数差异和来源说明 |
@@ -29,7 +29,7 @@
 
 ## 3. 重制卷与答案的排版
 
-1. 用 XeLaTeX、ctexart、A4、11pt、fontset=fandol，页边距约 20–25 mm。导言区加载 amsmath、amssymb、graphicx、xcolor、TikZ 和 hyperref。正文第一项用 `\input{archive.tex}`。脚本生成统一卷首、可点击二维码、试卷信息和答案署名。严禁手改生成文件。参考 [试卷](exams/数字信号处理/2024-2025学年/第1学期/期末/A卷/main.tex) 和 [图解答案](exams/数字信号处理/2023-2024学年/第1学期/期末/A卷参考答案/main.tex)。
+1. 用 XeLaTeX、ctexart、A4、11pt、fontset=fandol，页边距约 20–25 mm。导言区加载 amsmath、amssymb、graphicx、xcolor、TikZ 和 hyperref。正文第一项用 `\input{archive.tex}`。脚本生成统一卷首、试卷信息和答案署名。通用排版需求优先使用成熟的 TeX 宏包，课程专用宏包按需加载。严禁手改生成文件。参考 [试卷](exams/数字信号处理/2024-2025学年/第1学期/期末/A卷/main.tex) 和 [图解答案](exams/数字信号处理/2023-2024学年/第1学期/期末/A卷参考答案/main.tex)。
 2. 题号、选项顺序、求和上下限、单位、分值、符号与原件一致。题干和参考答案分文件，试卷不得泄露答案。保留原卷作答空间。原卷疑误用独立校注标明，分别写清原文和采用的解释。分值不合计时保留原数。
 3. 新增答案按大题、小题顺序书写，每题带关键词。客观题先给速查表，再逐题解释。计算题写清已知量、正方向、近似模型、关键公式、代入化简、单位、结果、验算。证明题逐步说明条件的用途。多种约定影响结果时并列给出。区分原答案与自行推导，明确非官方身份和真实署名。
 4. 正文用黑色，标题用深蓝 #183951，关键词用棕色 #86511C，知识点或易错提示用青绿 #006459 配浅底。用实线、虚线、箭头、文字区分含义，黑白打印也应清晰。题图随题，图例随图，避免仅有一行或一张图占一页。
@@ -46,11 +46,11 @@ python scripts/archive.py --check --verify
 git diff --check
 ```
 
-- 构建程序同步 README 标记区、每卷 archive.tex、gitee-qr.png 与共用的 common/gitee-project.png，两次运行 XeLaTeX。未指定 ID 时编译所有正式卷。命名 PDF 依次拼接 exams 以下各级目录，用短横线分隔。只同步目录和抬头可运行 `python scripts/archive.py`，随后必须重编受影响的 PDF。
-- PDF 卷首左码为对应 Gitee main 分支 PDF 直链，试卷和答案各自独立。右码为 Gitee 仓库首页，仅在 common 下保存一份共用 PNG。必须从成品按左右顺序反读，确认两处点击目标。路径变更时检查旧链接影响。发布后核对远端 PDF 可用。
+- 构建程序同步 README 标记区、CATALOG.md 和每卷 archive.tex，两次运行 XeLaTeX。未指定 ID 时编译所有正式卷。命名 PDF 依次拼接 exams 以下各级目录，用短横线分隔。只同步目录和抬头可运行 `python scripts/archive.py`，随后必须重编受影响的 PDF。
+- PDF 卷首左码为对应 Gitee main 分支 PDF 直链，试卷和答案各自独立。右码为 Gitee 仓库首页。两码由 qrcode 宏包在编译时生成，无需提交二维码图片。必须从成品按左右顺序反读，确认两处点击目标。路径变更时检查旧链接影响。发布后核对远端 PDF 可用。
 - 编译成功后仍需逐页渲染并目检，例如 `pdftoppm -png -scale-to 1400 输入.pdf 临时目录/page`。检查缺字、公式、图例、重叠、截断、异常空白、页眉、题图同页及最终页数。发现错误先修源码再生成，禁止只改 PDF。
 - 每道计算或关键结论至少做一次独立校验，例如直接代入、边界检查、数值求和或枚举。记录未能确认的材料。旧卷仅改版式时不擅自改变原意。
-- 只暂存本次指定文件。提交命名 PDF、源码、必要图件、生成抬头和二维码、元数据及 README。禁止提交 main.pdf、编译缓存或未审查的导入目录。再运行 `git diff --cached --check` 和 `git diff --cached --stat`。
+- 只暂存本次指定文件。提交命名 PDF、源码、必要图件、生成抬头、元数据及 README。禁止提交 main.pdf、编译缓存或未审查的导入目录。再运行 `git diff --cached --check` 和 `git diff --cached --stat`。
 
 ## 5. 投稿、CI 和发布
 

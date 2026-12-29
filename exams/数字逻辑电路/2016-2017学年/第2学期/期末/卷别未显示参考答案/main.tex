@@ -1,0 +1,232 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\input{../../../../../../common/oc-inputs.tex}
+\newcommand{\cellSixOne}[3]{\begin{scope}[shift={(#1,#2)},font=\footnotesize]
+ \draw(0,0)rectangle(4.28,3.22) (0,.36)--(.21,.52)--(0,.68);
+ \node at(.54,.74){CP};\node at(2.14,1.76){\textbf{74LS161}};
+ \node[left]at(4.19,2.12){CO};\node[right]at(.09,2.12){ET};
+ \node[right]at(.09,1.30){EP};
+ \node at(2.14,1.25){#3};
+ \foreach \x/\y in {.66/3,1.65/2,2.64/1,3.63/0}{\node at(\x,2.98){$Q_\y$};\node at(\x,.24){$D_\y$};}
+ \node at(1.21,.75){$\overline R_D$};\node at(3.15,.75){$\overline{\mathrm{LD}}$};
+ \draw(1.15,.5)--(1.15,0) (3.15,.5)--(3.15,0);
+ \Nout{1.15}{-.09}\Nout{3.15}{-.09}
+\end{scope}}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、完成以下小题}{每题 5 分，共 25 分}
+\begin{center}
+\begin{tabular}{cl}\toprule
+题号 & 结果或要点\\\midrule
+1 & $A\bar C+\bar A B+\bar B C$\\
+2 & $(\bar C+\bar D)(A+\bar B+D)(\bar A+\bar B+\bar D)$\\
+3 & $\bar B\bar D+CD+AC$\\
+4 & $Y=\overline{AB+CD}$，共四段低电平\\
+5 & 保持同一采样值，避免转换期间输入变化造成误码\\\bottomrule
+\end{tabular}
+\end{center}
+
+\NWSolution{1.}{最简与或式}　$F=(A\oplus C)+(B\oplus C)$，仅当 $A=B=C$ 时为 0，故 1 项为 $m_1$ 至 $m_6$。分别以 $(4,6),(2,3),(1,5)$ 三对相邻格合并，得
+\[
+ \boxed{F=A\bar C+\bar A B+\bar B C}.
+\]
+任意四格圈都包含 000 或 111，故一个乘积项至多覆盖两个 1，所取三项最简。
+
+\NWSolution{2.}{最简或与式}　先圈出 $F$ 的 0，即 $\overline F$ 的 1。排除给定最小项后只剩 $3,4,6,7,11,13,15$。对应的分组为
+\[
+ \{3,7,11,15\}\to CD,\quad\{4,6\}\to\bar A B\bar D,\quad
+ \{13,15\}\to ABD.
+\]
+其中 $3,4,13$ 各自只能由一个最大圈覆盖，因此三圈均不可省。对 $\bar F$ 用德摩根律得
+\[\boxed{F=(\bar C+\bar D)(A+\bar B+D)(\bar A+\bar B+\bar D)}.\]例如 $m_5$ 的三项和因子都为 1。
+
+\NWSolution{3.}{利用无关项}　令 $m_0,m_{10},m_{15}$ 参与合并，$m_5$ 无需使用。
+\begin{center}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$ & 00 & 01 & 11 & 10\\\hline
+00&$-$&0&1&1\\
+01&0&$-$&1&0\\
+11&0&0&$-$&1\\
+10&1&0&1&$-$
+\end{tabular}
+\qquad
+\begin{tabular}{cc}
+分组&乘积项\\\hline
+$0,2,8,10$&$\bar B\bar D$\\
+$3,7,11,15$&$CD$\\
+$10,11,14,15$&$AC$
+\end{tabular}
+\end{center}
+所以 $\boxed{F=\bar B\bar D+CD+AC}$。$m_8,m_7,m_{14}$ 所在的三个圈不可互相代替，未包含任何指定为 0 的格。
+
+\newpage
+\NWContinue{一、完成以下小题}
+\NWSolution{4.}{OC 门线与}　两只集电极开路与非门共用上拉电阻。只要 $AB=1$ 或 $CD=1$，至少一只管导通，输出低。于是 $Y=\overline{AB}\,\overline{CD}=\overline{AB+CD}$。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.30cm,y=.59cm]\ocInputs
+\node[left]at(-.09,-1.07){$Y$};
+ \foreach\t in{.60,2.60,3.60,4.60,5.60,6.60,7.60}{\draw[dotted,thin](\t,0)--(\t,-1.40);}
+ \draw[dotted,thin](.94,2.8)--(.94,-1.40);
+ \draw[very thick](0,-.65)--(.60,-.65)--(.60,-1.40)--(.94,-1.40)--(.94,-.65)--(2.60,-.65)--(2.60,-1.40)--(3.60,-1.40)--(3.60,-.65)--(4.60,-.65)--(4.60,-1.40)--(5.60,-1.40)--(5.60,-.65)--(6.60,-.65)--(6.60,-1.40)--(7.60,-1.40)--(7.60,-.65)--(8.52,-.65);
+\end{tikzpicture}
+\end{center}
+第一段低电平在 A 的第一次上升沿开始，到 B 紧接着的下降沿结束。最后一段中 B 提前下降，仍有 $CD=1$，直到 C 下降才恢复高电平。
+
+\NWSolution{5.}{采样保持}　转换需要一定时间。例如逐次逼近时，不同比特按次序比较。若输入在此期间改变，各位可能不对应同一时刻的电压。先采样再保持，使各次比较共用同一电平。保持期间的下垂和建立误差应限制在允许的量化误差内。
+\NWPart{二、74LS138 译码与组合逻辑}{15 分}
+\NWSolution{二}{低有效的译码输出}
+对地址 $ABC$，片选 $S_1=1,S_2=S_3=0$，电路已使能。另用 $L_i=\overline{m_i}$ 表示译码器的第 $i$ 根输出线，以区别于外部的 $Y_1,Y_2$。高位地址为 A。按图上、下两只与非门的引线分别得
+\[
+ \begin{aligned}
+ Y_1&=\overline{L_0L_2L_4L_7}=\sum m(0,2,4,7)
+     =\overline{AB}\,\bar C+ABC=\overline{AB\oplus C},\\
+ Y_2&=\overline{L_3L_5L_7L_6}=\sum m(3,5,6,7)
+     =AB+AC+BC .
+ \end{aligned}
+\]
+\begin{center}
+\begin{tabular}{ccccccl}\toprule
+A&B&C&低电平线&$Y_1$&$Y_2$&检验\\\midrule
+0&0&0&$L_0$&1&0&$AB=C$\\
+0&0&1&$L_1$&0&0&两门均未选中\\
+0&1&0&$L_2$&1&0&$AB=C$\\
+0&1&1&$L_3$&0&1&两个 1\\
+1&0&0&$L_4$&1&0&$AB=C$\\
+1&0&1&$L_5$&0&1&两个 1\\
+1&1&0&$L_6$&0&1&两个 1\\
+1&1&1&$L_7$&1&1&两门均选中\\\bottomrule
+\end{tabular}
+\end{center}
+$Y_1$ 判断 $AB$ 与 C 是否相等，$Y_2$ 实现三输入多数表决。另有等价解释，$Y_2$ 是一位全加器的进位位。
+\NWTip{读图}{上门最上方引线接的是第 0 线，图中第 1 线只剩一个小圆。因此 $Y_1$ 在 000 时为 1，不是全加器的和位。只有将第 0 线改接第 1 线时才会得到 $A\oplus B\oplus C$。}
+
+\newpage
+\NWPart{三、用 8 选 1 实现函数发生器}{20 分}
+\NWSolution{三}{按 $X$ 分解}
+取地址端 $A_2A_1A_0=G_1G_0X$，使能有效。用 $Y=\bar X Y|_{X=0}+XY|_{X=1}$ 读出端口取值。
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$G_1G_0$ & 功能 & $X=0$ & $X=1$ & 端口\\\midrule
+00&$X+Z$&$Z$&1&$D_0,D_1$\\
+01&$XZ$&0&$Z$&$D_2,D_3$\\
+10&$X\oplus Z$&$Z$&$\bar Z$&$D_4,D_5$\\
+11&$\overline{X\oplus Z}$&$\bar Z$&$Z$&$D_6,D_7$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[wire]
+ \draw(0,0)rectangle(9.82,2.51);
+ \foreach \n/\v in{0/Z,1/1,2/0,3/Z,4/Z,5/\bar Z,6/\bar Z,7/Z}{
+  \node at(.68+1.21*\n,2.21){$D_{\n}$};
+  \draw(.68+1.21*\n,2.51)--++(0,.57)node[above]{$\v$};}
+ \foreach\n/\v in{0/X,1/G_0,2/G_1}{
+  \node at(.67,.39+.57*\n){$A_\n$};\draw(0,.39+.57*\n)--++(-.74,0)node[left]{$\v$};}
+ \node at(5.15,1.21){8 选 1（使能）};
+ \draw(9.82,1.21)--++(.88,0)node[right]{$Y$};
+\end{tikzpicture}
+\end{center}
+两处 $\bar Z$ 共用一只非门。举例，$G_1G_0X=110$ 时输出 $\bar Z$，与 $X=0$ 时的同或值相同。若最后一行的横线是对 $XZ$ 整体取反，则 $\overline{XZ}+XZ=1$，相应的 $D_6,D_7$ 应均接 1。
+\newpage
+\NWPart{四、移位寄存器型计数器}{20 分}
+\NWSolution{四}{按 $Q_1Q_2Q_3$ 排列}
+两个向左输出的门分别给出 $\overline{Q_2+Q_3}$ 和 $Q_2\oplus Q_3$，送入或门。两位同时为 1 时两者才同时为 0。故
+\[
+ D_1=\overline{Q_2+Q_3}+(Q_2\oplus Q_3)=\overline{Q_2Q_3},
+ \quad D_2=Q_1,\quad D_3=Q_2,\qquad Y=Q_2Q_3.
+\]
+\begin{center}
+\begin{tikzpicture}[wire,st/.style={draw,circle,minimum size=10mm},x=2.05cm]
+ \foreach\x/\lbl in{0/000,1/100,2/110,3/111,4/011,5/001}{\node[st](n\lbl)at(\x,0){\lbl};}
+ \node[st](n010)at(0,1.54){010};\node[st](n101)at(1.0,1.54){101};
+ \foreach\s/\t in{000/100,100/110,110/111,111/011,011/001,010/101,101/110}{\draw[->](n\s)--(n\t);}
+ \draw[->](n001.south)--++(0,-.42)-|(n100.south);
+\end{tikzpicture}
+\end{center}
+$100\to110\to111\to011\to001\to100$ 共五个不同状态，故为\textbf{五进制}。其余三个状态在至多两拍后全部入环，\textbf{能够自启动}。从 100 开始输出为循环的 00110。
+\NWStep{逐态校验}　用 $Q_i^+=D_i$ 逐行代入，不以上电后的初值代替全部状态。
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+现态 & $\overline{Q_2+Q_3}$ & $Q_2\oplus Q_3$ & 次态 & $Y$\\\midrule
+000&1&0&100&0\\
+001&0&1&100&0\\
+010&0&1&101&0\\
+011&0&0&001&1\\
+100&1&0&110&0\\
+101&0&1&110&0\\
+110&0&1&111&0\\
+111&0&0&011&1\\\bottomrule
+\end{tabular}
+\end{center}
+\NWTip{读图}{或非门的反相圈在左侧，因此门的信号方向是从右向左。图中没有把两条输入线在交叉处短接。}
+
+\newpage
+
+\NWPart{五、两片 74LS161 组成模 24 计数器}{20 分}
+\NWTip{器件资料补充}{原卷引用的表 1 未拍到。下表按 \href{https://www.ti.com/product/SN74LS161A}{Texas Instruments 的 SN74LS161A 说明}整理，只作功能对照。$C,L$ 分别表示清零与装载引脚的实际电平，星号表示任意，$P,T$ 分别是 EP、ET。}
+\begin{center}
+\begin{tabular}{cccccll}\toprule
+$C$ & $L$ & CP & $P$ & $T$ & 下一输出 & 动作\\\midrule
+0 & $*$ & $*$ & $*$ & $*$ & 0000 & 异步清零\\
+1 & 0 & $\uparrow$ & $*$ & $*$ & $D_3D_2D_1D_0$ & 同步装载\\
+1 & 1 & $\uparrow$ & 1 & 1 & $(Q+1)\bmod16$ & 加一\\
+1 & 1 & $\uparrow$ & 0 & $*$ & $Q$ & 保持\\
+1 & 1 & $\uparrow$ & $*$ & 0 & $Q$ & 保持\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{五}{共用时钟与级联}
+令 $q_7\ldots q_0$ 表示高、低两片输出的拼接，$N=\sum_{i=0}^7 2^i q_i$。两片共用同一上升沿时钟。两片 EP 和低片 ET 接 1，低片进位 $\mathrm{CO}=q_3q_2q_1q_0$ 接高片 ET，故低位为 1111 时高位在下一个上升沿加 1。两片的并行输入均接 0000，控制端接法见下。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \cellSixOne{1.25}{2.04}{低四位 L}
+ \cellSixOne{8.14}{2.04}{高四位 H}
+ \draw(.50,4.16)node[left]{1}--(1.25,4.16)
+ (.50,3.34)node[left]{1}--(1.25,3.34)
+ (5.53,4.16)--(8.14,4.16)
+ (7.38,3.34)node[left]{1}--(8.14,3.34);
+ \draw(.52,2.56)--(1.25,2.56)
+ (7.38,2.56)--(8.14,2.56)
+ (.52,2.56)--(.52,.03)node[dot]{}--(7.38,.03)--(7.38,2.56)
+ (.52,.03)--(-.18,.03)node[left]{CP};
+ \foreach \x/\name/\tag in {1.25/L/0,8.14/H/4}{
+  \foreach \u/\n in {.66/3,1.65/2,2.64/1,3.63/0}{
+   \pgfmathtruncatemacro{\idx}{\tag+\n}
+   \draw(\x+\u,5.26)--++(0,.46)node[above]{$q_{\idx}$};
+   \draw(\x+\u,2.04)--++(0,-.56)node[below]{0};}
+  \draw(\x+1.15,1.86)--++(0,-1.13)node[below]{$C$};
+  \draw(\x+3.15,1.86)--++(0,-1.13)node[below]{$L$};}
+\end{tikzpicture}
+\par\small 同名标号直接相连，$C$ 是低有效异步清零输入，$L$ 是低有效同步置数输入。
+\end{center}
+\newpage
+\NWContinue{五、两片 74LS161 组成模 24 计数器}
+\NWSolution{方法一}{同步置零}　令 $C=1$。对于 $23=(00010111)_2$，用非门和与非门实现
+\[
+  L=\overline{\bar q_7\bar q_6\bar q_5 q_4\bar q_3 q_2 q_1 q_0}.
+\]
+状态 23 使 $L=0$。本拍保持 23，下一上升沿两片同时装入 0。
+\begin{center}
+\begin{tikzpicture}[wire,>=Stealth,st/.style={draw,circle,minimum size=10mm}]
+ \foreach \x/\v in{0/0,2/1,4/2,8/21,10/22,12/23}{\node[st](n\v)at(\x,0){\v};}
+ \node(n7)at(6,0){$\cdots$};
+ \foreach \a/\b in{0/1,1/2,2/7,7/21,21/22,22/23}{\draw[->](n\a)--(n\b);}
+ \draw[->](n23.south)--++(0,-.76)-|node[pos=.25,below]{下一上升沿装入 0}(n0.south);
+\end{tikzpicture}
+\end{center}
+\NWSolution{方法二}{异步清零}　令 $L=1$。对于 $24=(00011000)_2$，实现
+\[
+ C=\overline{\bar q_7\bar q_6\bar q_5 q_4 q_3\bar q_2\bar q_1\bar q_0}.
+\]
+由 23 计到 24 时立刻触发清零，24 只存在于传播延时内，不能作为稳定状态计入模数。
+\begin{center}
+\begin{tikzpicture}[wire,>=Stealth,st/.style={draw,circle,minimum size=10mm}]
+ \foreach \x/\v in{0/0,2/1,6/21,8/22,10/23}{\node[st](n\v)at(\x,0){\v};}
+ \node(n7)at(4,0){$\cdots$};\node[st,dashed](n24)at(12,0){24};
+ \foreach \a/\b in{0/1,1/7,7/21,21/22,22/23,23/24}{\draw[->](n\a)--(n\b);}
+ \draw[->,dashed](n24.south)--++(0,-.76)-|node[pos=.25,below]{异步清零，无需再来一个时钟}(n0.south);
+\end{tikzpicture}
+\end{center}
+两种方法稳定状态都是 $0,\ldots,23$，共有 24 个。验算跨片边界 $15\to16$ 时，高位由 0 变 1、低位回零。在实际电路中异步译码需考虑毛刺及清零脉冲宽度。
+\NWTip{时序区别}{同步方案在 23 预先发出装载请求，若等到 24 才请求，周期将变成 25 拍。异步方案在 24 直接复位，图中虚线圈表示瞬态。}
+\end{document}

@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+\begin{document}
+\input{archive.tex}
+\hfill\NWField{总分}{20mm}
+\NWInstruction{所有答题内容均答在答题纸上，写清题号，试卷上答题无效。}
+\NWNote{原件页脚为“第 1 页（共 2 页）”。现存双栏扫描含下列五大题，共 100 分，未见单独的第 2 页。}
+\NWPart{一、单项选择题}{每小题 2 分，共 20 分}
+\begingroup\small\begin{enumerate}[itemsep=3pt]
+\item $-1$ 在计算机中表示为\NWPick{}。
+\NWFour{01H}{81H}{FEH}{FFH}
+\item 微机的三总线结构不包括\NWPick{}。
+\NWFour{存储总线}{地址总线}{控制总线}{数据总线}
+\item 80486CPU 中完成将指令指定的逻辑地址变换为线性地址的部件是\NWPick{}。
+\NWFour{总线接口部件}{执行部件}{段部件}{分页部件}
+\item 下列不属于运算状态标志位的是\NWPick{}。
+\NWFour{AF}{DF}{CF}{PF}
+\item 下列指令正确的是\NWPick{}。
+\NWTwo{\mx{IN AL, DX}}{\mx{MOV [SI], [DI]}}{\mx{MOV DS, 1000H}}{\mx{AND AL, BX}}
+\item 微机中，存储器是以\NWPick{}为单元。
+\NWFour{位}{字节}{字}{双字}
+\item 数据的输入/输出指的是\NWPick{}进行数据交换。
+\NWTwo{CPU 与存储器}{CPU 与外设}{存储器与外设}{存储器间执行返回指令}
+\item 如果采用两级 8237 级联方式，最多可以构成\NWPick{}个 DMA 通道。
+\NWFour{16}{4}{8}{2}
+\item 下列中断源中，优先级最高的是\NWPick{}。
+\NWFour{单步中断}{NMI}{INTR}{INT n}
+\item 利用 8253 通道 1 产生方波，若 CLK1 接 $1\,\mathrm{MHz}$ 时钟，要求产生频率为 $1\,\mathrm{kHz}$ 的方波，则其计数初值为\NWPick{}。
+\NWFour{4000}{2000}{1000}{500}
+\end{enumerate}\endgroup
+
+\newpage
+\NWPart{二、填空题}{每空 1 分，共 10 分}
+\begin{enumerate}[itemsep=4mm]
+\item 微机的基本组成包括\NWBlank、\NWBlank、\NWBlank、输入设备和输出设备。
+\item 80486CPU 有\NWBlank、虚拟 8086 方式、\NWBlank 三种工作方式。
+\item 将 AL 寄存器的低 4 位置 1 的指令为\NWBlank[4cm]。
+\item I/O 端口的编址方式有\NWBlank 方式和\NWBlank 方式。
+\item 计算机通信的两种基本方式为\NWBlank 通信和\NWBlank 通信。
+\end{enumerate}
+
+\NWPart{三、简答与分析题}{每小题 5 分，共 25 分}
+\begin{enumerate}[itemsep=14mm]
+\item 汇编语言源程序中变量和标号的区别是什么？各有哪几种类型？
+\item 指出下列指令中源操作数的寻址方式并给出其物理地址的表达式。
+\par（1）\mx{MOV AL, [1000H]}\qquad （2）\mx{MOV AL, 10H[BX+SI]}
+\item 32 位微机的内存为何要进行分页管理？
+\item DMA 传送方式的特点？
+\item 在 8086 系统中如何由中断类型码得到中断服务程序入口地址？
+\end{enumerate}
+
+\newpage
+\NWPart{四、程序设计题}{共 30 分}
+\begin{enumerate}[itemsep=62mm]
+\item 分别用比较指令和测试指令编程实现判断 AL 寄存器中非零整数是正整数还是负整数，若为正整数则令 $\mathrm{AH}=1$，若为负整数则令 $\mathrm{AH}=-1$。（10 分）
+\item 编程实现将 AL 寄存器中的无符号数转换成对应的 ASCII 码存放在 DATA1 开始的内存单元中。例如 AL 中为 0FFH（即 255），则转换为 35H、35H、32H 存放在 DATA1 开始的内存单元中。（10 分）
+\item 编程找出内存 BUF 单元中存放的 10 个有符号字节数中的最大数和最小数，分别存入 BH 和 BL 寄存器中。（10 分）
+\end{enumerate}
+
+\newpage
+\NWPart{五、接口设计题}{15 分}
+8255A 的 A 口和 B 口工作在方式 0，A 口为输入端口，接有 4 个开关，B 口为输出端口，接有 1 个数码管，其硬件连接电路如图 1 所示。
+\begin{enumerate}
+\item 分析 8255A 四个端口地址（5 分）。
+\item 试编写汇编语言程序实现数码管显示开关所指示的数字（例如，开关状态为 1111，则数码管显示 F）。（10 分）
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,x=.78cm,y=1cm,font=\footnotesize]
+ \draw(0,4.2)rectangle(2.70,9.66);\node[rotate=90] at(1.94,6.91){74LS138};
+ \foreach\h/\a/\b in {9.16/{A_{15}}/{G_1},8.35/{A_6}/{\overline G_{2A}},7.54/{M/\overline{IO}}/{\overline G_{2B}},6.35/{A_5}/C,5.54/{A_4}/B,4.73/{A_3}/A}{
+ \draw(-.69,\h)node[left]{$\a$}--(0,\h)node[right]{$\b$};}
+ \draw (2.70,6.18)--(3.32,6.18) (2.70,4.75)--(3.32,4.75);
+ \node at(3.08,5.56){$\vdots$};
+ \draw(4.20,6.93)rectangle(5.02,8.07);\node at(4.61,7.5){\&};
+ \Nout{4.11}{7.22}\Nout{4.11}{7.78}\Nout{5.11}{7.5}
+ \draw(2.70,7.22)--(4.02,7.22)node[midway,below]{$\overline Y_4$}
+ (3.47,7.78)node[left]{$A_0$}--(4.02,7.78)
+ (5.20,7.5)--(6.72,7.50)node[right]{$\overline{CS}$};
+ \draw(6.72,0)rectangle(10.48,11.03);
+ \node at(8.59,5.56){8255A};
+ \foreach\h/\a/\b in{10.30/{A_2}/{A_1},9.44/{A_1}/{A_0}}{
+ \draw(5.60,\h)node[left]{$\a$}--(6.72,\h)node[right]{$\b$};}
+ \foreach\h/\a in{3.32/{\overline{RD}},2.54/{\overline{WR}},1.76/{RESET}}{
+ \draw[->](5.85,\h)node[left]{$\a$}--(6.72,\h)node[right]{$\a$};}
+ \draw[<->,very thick](5.85,.81)node[left]{DB}--(6.72,.81);
+ \foreach\k in{0,1,2,3}{
+   \pgfmathsetmacro{\x}{10.91+.54*\k}
+   \pgfmathsetmacro{\y}{10.50-.77*\k}
+   \draw(\x,12.60)node[dot]{}--(\x,12.18)
+     (\x-.12,12.18)rectangle(\x+.12,11.55);
+   \ifcase\k
+      \draw(\x,11.55)--(\x,\y)node[dot]{};
+   \or
+      \draw(\x,11.55)--(\x,10.63)to[vjump](\x,10.37)--(\x,\y)node[dot]{};
+   \or
+      \draw(\x,11.55)--(\x,10.63)to[vjump](\x,10.37)--(\x,9.86)to[vjump](\x,9.60)--(\x,\y)node[dot]{};
+   \or
+      \draw(\x,11.55)--(\x,10.63)to[vjump](\x,10.37)--(\x,9.86)to[vjump](\x,9.60)--(\x,9.09)to[vjump](\x,8.83)--(\x,\y)node[dot]{};
+   \fi
+   \draw(10.48,\y)node[left]{$\mathrm{PA}_{\k}$}--(13.02,\y)node[port]{}
+     (13.02,\y)--(13.69,\y+.27) (13.88,\y)node[port]{}--(14.62,\y)node[dot]{};
+ }
+ \draw(10.91,12.60)--(13.69,12.60)node[port]{}node[right]{$+5\,\mathrm V$};
+ \draw (14.62,10.5)--(14.62,7.83) (14.39,7.83)--(14.85,7.83)
+ (14.47,7.69)--(14.77,7.69) (14.54,7.55)--(14.70,7.55);
+ \node[right]at(14.66,9.37){K};
+ \foreach\k/\s in{0/a,1/b,2/c,3/d,4/e,5/f,6/g,7/{DP}}{
+  \pgfmathsetmacro{\y}{6.97-.896*\k}
+  \draw(10.48,\y)node[left]{$\mathrm{PB}_{\k}$}--(11.02,\y)
+   (11.02,\y-.245)rectangle(11.56,\y+.245);
+  \node at(11.29,\y){1};\Nout{11.65}{\y}
+  \draw(11.74,\y)--(12.26,\y) (12.86,\y)--(13.87,\y)
+   (12.26,\y-.24)--(12.26,\y+.24)
+   (12.26,\y)--(12.86,\y+.24)--(12.86,\y-.24)--cycle;
+  \node[above]at(13.30,\y){$\s$};
+  \draw(13.87,\y-.114)rectangle(14.59,\y+.114)
+   (14.59,\y)--(15.21,\y)node[dot]{};
+ }
+ \draw(15.21,6.97)--(15.21,.24)node[below]{$+5\,\mathrm V$};
+\end{tikzpicture}\hspace{2mm}%
+\begin{tikzpicture}[wire,x=.59cm,y=.65cm]
+ \draw[ultra thick](.18,3.92)--(1.82,3.92)node[midway,above]{$a$}
+ (2,3.74)--(2,2.14)node[midway,right]{$b$}
+ (2,1.78)--(2,.18)node[midway,right]{$c$}
+ (.18,0)--(1.82,0)node[midway,below]{$d$}
+ (0,1.78)--(0,.18)node[midway,left]{$e$}
+ (0,3.74)--(0,2.14)node[midway,left]{$f$}
+ (.18,1.96)--(1.82,1.96)node[midway,above]{$g$};
+\end{tikzpicture}
+\par{\small 图 1\quad 8255A 硬件连接图}
+\end{center}
+\end{document}

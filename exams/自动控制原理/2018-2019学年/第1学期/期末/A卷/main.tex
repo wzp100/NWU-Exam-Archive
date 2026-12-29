@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\begin{document}
+\input{archive.tex}
+\hfill\NWField{总分}{18mm}
+\NWPart{一、基本概念简答题}{每题 4 分，共 24 分}
+\begin{enumerate}[itemsep=4.4mm]
+\item 自动控制。
+\item 梅逊公式。
+\item 静态误差系数。
+\item 奈氏判据。
+\item 相位超前校正。
+\item 有源校正。
+\end{enumerate}
+\NWSpace{4mm}
+\NWPart{二、填空题}{每空 2 分，共 22 分}
+\begin{enumerate}[itemsep=4pt]
+\item 自动控制系统的性能要求可以概括为三个方面，\NWBlank、\NWBlank 和快速性。
+\item 设系统的传递函数为 $G(s)=\dfrac1{25s^2+5s+1}$，则系统的阻尼比为\NWBlank。
+\item 根轨迹上的点应满足的幅角条件为 $\angle G(s)H(s)=$\NWBlank[35mm]。
+\item 根轨迹方法中欲改善系统动态性能，一般采用\NWBlank[36mm]方法。
+\item 时域动态指标主要有上升时间、峰值时间、\NWBlank 和\NWBlank。
+\item 控制系统校正的方式包括串联校正、\NWBlank[32mm]、\NWBlank[32mm]、\newline\NWBlank[42mm] 和\NWBlank[42mm]。
+\end{enumerate}
+\NWNote{第 1、4、6 小题原件有笔迹遮住横线，依可见题干及原总分保留 11 处空格。}
+\newpage
+\NWPart{三、已知系统的动态结构如图 1，求}{每小题 6 分}
+\begin{enumerate}
+\item 传递函数 $C(s)/R(s)$、$C(s)/N(s)$。\mbox{（6 分）}
+\item 若要消除干扰对系统的影响 $[C(s)/N(s)=0]$，问 $G_n(s)=\text{？}$\mbox{（6 分）}
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[sum](p) at(1,0){$\times$}; \node[sum](u)at(8,0){$\times$};
+\node[box](a)at(2.8,0){$K_1$}; \node[box](b)at(5,0){$\dfrac{K_2}s$};
+\node[box](c)at(10.1,0){$\dfrac{K_3}{Ts+1}$};
+\node[box](g)at(5,2.55){$G_n(s)$};\node[box](h)at(8,1.25){$K_n$};
+\draw[axis](-.55,0)node[left]{$R(s)$}--(p);
+\draw[axis](p)--(a);\draw[axis](a)--(b);\draw[axis](b)--(u);
+\draw[axis](u)--(c);\draw[axis](c)--(12.6,0)node[above]{$C(s)$};
+\draw[axis](11.85,0)node[dot]{}--(11.85,-1.25)-|(p)node[pos=.92,right]{$-$};
+\draw[axis](8,3.23)node[right]{$N(s)$}--(8,2.55)node[dot]{}--(h);
+\draw[axis](8,2.55)--(g);\draw[axis](g)-|(p)node[pos=.948,right]{$-$};
+\draw[axis](h)--(u);
+\end{tikzpicture}
+
+图 1
+\end{center}
+\NWSpace{35mm}
+\NWPart{四、一阶系统的结构如图 2 所示}{共 8 分}
+试求该系统单位阶跃响应的调整时间。（4 分）
+
+如果要求 $t_s\le0.1\,\mathrm s$，试问系统的反馈系数应取何值？（4 分）
+\begin{center}
+\begin{tikzpicture}
+\node[sum](p)at(1,0){$\times$};
+\node[box](g)at(4,0){$\dfrac{100}s$};
+\node[box](h)at(4,-1.28){$0.1$};
+\draw[axis](-.4,0)node[above]{$R(s)$}--(p);
+\draw[axis](p)--(g);\draw[axis](g)--(8.15,0)node[above]{$C(s)$};
+\draw[axis](6.8,0)node[dot]{}|-(h);
+\draw[axis](h)-|(p)node[pos=.91,right]{$-$};
+\end{tikzpicture}
+
+图 2
+\end{center}
+\NWNote{第 2 行的比较号失焦，按不超过 $0.1\,\mathrm s$ 辨读。}
+\NWSpace{18mm}
+\newpage
+\NWPart{五、单位负反馈系统}{共 12 分}
+已知单位负反馈系统开环传递函数为
+\[
+G(s)=\frac{K_1}{s(s^2+20\xi s+100)} .
+\]
+\begin{enumerate}
+\item 试求系统稳定时，开环增益 $K$、阻尼比 $\xi$ 的取值范围。\mbox{（6 分）}\NWSpace{62mm}
+\item 取 $\xi=2$，并保证系统极点全部位于 $s=-1$ 垂线之左，试确定此时开环增益 $K$ 的取值范围。\mbox{（6 分）}\NWSpace{75mm}
+\end{enumerate}
+\NWNote{分子 $K$ 的小下标暂按 1 辨读，两个小问均印作 $K$。}
+\newpage
+\NWPart{六、根轨迹与频率特性}{共 22 分}
+\begin{enumerate}
+\item 已知系统的开环传递函数 $G(s)H(s)=\dfrac{K}{s(\tfrac13s+1)^2}$，绘制 $K$ 变化时的闭环根轨迹图。（7 分）\NWSpace{66mm}
+\item 单位负反馈系统开环传递函数 $G(s)=\dfrac{K}{s^2(Ts+1)}$，其中 $T>0$，绘制其幅相特性图，并用奈氏稳定判据判断系统的稳定性。（7 分）\NWSpace{66mm}
+\item 单位负反馈系统开环传递函数 $G(s)=\dfrac{K}{s^2(Ts+1)^2}$，其中 $T>0$，绘制其对数频率特性图，并用对数频率稳定判据判断系统的稳定性。（8 分）\NWSpace{20mm}
+\end{enumerate}
+\end{document}

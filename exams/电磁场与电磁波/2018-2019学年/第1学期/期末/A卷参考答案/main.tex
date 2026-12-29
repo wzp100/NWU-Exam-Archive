@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{速查}
+\begin{NWQuickList}
+1&电荷，能量\\2&散度（通量），旋度（涡旋）\\
+3&$\displaystyle\oint_S\vec E\cdot\ddt\vec S=Q_{\rm in}/\varepsilon_0$，$\displaystyle\oint_C\vec E\cdot\ddt\vec l=0$\\
+4&$(\cos x+\sin y)\vec a_z$，$(\vec a_x\cos y+\vec a_y\sin x)/\mu$（均匀媒质）\\
+5&求解区域，边界条件\\
+6&垂直于 $z$ 轴，$3/2$\\
+7&电偶极子，极化电荷（束缚电荷）\\
+8&趋肤深度，$1/\alpha$\\
+9&色散，变慢（固定 $\mu,\varepsilon$）\\
+10&磁畴，剩磁\\
+\end{NWQuickList}
+
+\NWSolution{1.}{电路近似}电荷连续性方程对节点积分，无净积累时流入与流出相等。静电场保守，绕回路单位电荷的净功为零。有时变磁通时应把感应电动势计入回路。
+
+\NWSolution{2.}{通量与环量}散度定理和斯托克斯定理分别把闭面通量、闭路环量变成散度体积分、旋度通量。
+\NWSolution{3.}{真空静电场}真空静电场满足 $\nabla\cdot\vec E=\rho/\varepsilon_0$、$\nabla\times\vec E=0$，积分即得表中两式。
+
+\NWSolution{4.}{矢量磁位}求旋度得 $B_z=\partial_x A_y-\partial_y A_x=\cos x+\sin y$，其余为零。再用 $\vec J=\nabla\times(\vec B/\mu)$，即 $(\partial_y B_z,-\partial_x B_z,0)/\mu$。$B_z$ 不依赖 $z$，满足 $\nabla\cdot\vec B=0$。真空时取 $\mu=\mu_0$。
+\newpage
+\NWContinue{一、填空题}
+
+\NWSolution{5.}{镜像}虚构电荷应不改变求解区域内的真实源和原边界条件，这样由唯一性定理保证等效。
+
+\NWSolution{6.}{方向性}电基本振子的远区功率方向图为 $\sin^2\theta$，在 $\theta=\pi/2$ 最大。其球面平均为 $\frac12\int_0^\pi\sin^3\theta\ddt\theta=2/3$，故方向系数为 $1/(2/3)=1.5$。
+
+\NWSolution{7.}{极化与束缚电荷}极化强度 $\vec P$ 给出面束缚电荷 $\vec P\cdot\vec n$ 及体束缚电荷 $-\nabla\cdot\vec P$，均匀极化时后者可为零。
+\NWSolution{8.}{趋肤深度}幅度按 $\eu^{-\alpha z}$ 衰减，令指数为 $-1$ 得趋肤深度。
+
+\NWSolution{9.}{相速}固定 $\mu,\varepsilon$ 时，电导率增大会使 $\beta$ 增大、$v_p=\omega/\beta$ 减小。这是因为 $\beta^2=\tfrac12\omega^2\mu\varepsilon[1+\sqrt{1+(\sigma/\omega\varepsilon)^2}]$。若同时改变材料的介电常数和磁导率，不能单凭有耗断言更慢。
+\NWSolution{10.}{磁化}外场使磁畴有序，去掉外场后仍有未消失的磁化。
+\medskip
+\NWPart{二、简答、分析题}{时变场、极化与边界}
+
+\NWSolution{1.}{电磁波的产生}在无源、均匀、无损区域，由
+\[
+ \nabla\times\vec E=-\mu\partial_t\vec H,\qquad
+ \nabla\times\vec H=\varepsilon\partial_t\vec E,\qquad
+ \nabla\cdot\vec E=\nabla\cdot\vec H=0
+\]
+对前两式再取旋度，得 $\nabla^2\vec E=\mu\varepsilon\partial_t^2\vec E$，磁场同理。时变电场产生磁场，时变磁场又产生电场，扰动以 $1/\sqrt{\mu\varepsilon}$ 传播。通常由随时间变化的电流或加速电荷激发，持续传播并不要求沿程有源。
+
+\NWSolution{2.}{损耗正切}$\tan\delta=\sigma/(\omega\varepsilon)$ 是传导电流和位移电流幅度比。为 0 是理想介质，远小于 1 是低损耗介质，与 1 同量级是一般有耗媒质，远大于 1 是良导体。$\sigma\to\infty$ 对应理想导体极限。分类随频率而变。
+
+\newpage
+\NWContinue{二、简答、分析题}
+\NWSolution{3.}{极化}在固定点观察电场矢量端点随时间描出的轨迹，按直线、圆或椭圆分类。用 $\eu^{\iu\omega t}$ 约定，沿传播方向看去顺时针为右旋。也可检验 $\vec k\cdot(\vec E\times\partial_t\vec E)$ 的符号，正为右旋。
+\begin{enumerate}[label=（\arabic*）]
+\item 令 $u=\omega t-5z+\pi/4$，实场为 $9(\cos u\,\vec a_x-\sin u\,\vec a_y)$。两分量等幅正交，沿 $+z$ 传播，电场由 $+x$ 转向 $-y$，故为左旋圆极化。
+\item 令 $u=t-0.7y$，则 $(E_x/4)^2+(E_z/5)^2=1$。电场由 $+x$ 转向 $-z$，$\,\vec a_x\times(-\vec a_z)=\vec a_y$ 与传播方向一致，故为右旋椭圆极化，长轴沿 $z$。
+\end{enumerate}
+
+\begin{NWFigure}{从 $+x$ 方向的端点开始，箭头指示随时间增加时端点的运动。两图纵轴分别取 $E_y$ 与 $E_z$。}
+\begin{tikzpicture}[x=.32cm,y=.32cm,>=Latex,font=\small]
+\begin{scope}[xshift=-3cm]
+\draw[->](-6,0)--(6.8,0) node[right]{$E_x$};
+\draw[->](0,-5.5)--(0,6)node[above]{$E_y$};
+\draw[ink,thick] (0,0) circle[radius=4.5];
+\draw[tealnote,very thick,->](4.5,0)arc(0:-53:4.5);
+\fill(4.5,0)circle(1.6pt)node[above right]{$9$};
+\node[above right]at(0,4.5){$9$};
+\node at(0,-6.75){（1）沿 $+z$ 传播};
+\end{scope}
+\begin{scope}[xshift=3cm]
+\draw[->](-6,0)--(6.8,0)node[right]{$E_x$};
+\draw[->](0,-5.5)--(0,6)node[above]{$E_z$};
+\draw[ink,thick](0,0)ellipse[x radius=4,y radius=5];
+\draw[tealnote,very thick,->](4,0)arc(0:-53:4 and 5);
+\fill(4,0)circle(1.6pt)node[above right]{$4$};
+\node[above right]at(0,5){$5$};
+\node at(0,-6.75){（2）沿 $+y$ 传播};
+\end{scope}
+\end{tikzpicture}
+\end{NWFigure}
+\NWSolution{4.}{电基本振子}远区 $kr\gg1$ 时，仅保留 $1/r$ 项。沿 $z$ 的电流元产生 $E_\theta,H_\varphi$，二者同相、正交，且与径向垂直，$E_\theta/H_\varphi=\eta$。局部近似均匀平面波，场幅随 $\sin\theta/r$ 变化，平均能流沿径向且按 $1/r^2$ 衰减。
+
+\NWSolution{5.}{反射与折射}入射方向与界面法线成非零锐角称为斜入射。入射、反射、折射波矢与法线共面，反射角等于入射角，沿界面相位匹配给出 $\beta_1\sin\theta_i=\beta_2\sin\theta_t$，即 $n_1\sin\theta_i=n_2\sin\theta_t$，角均自法线量起。
+
+\NWSolution{6.}{边界条件}不同媒质交界面两侧的场分量受 Maxwell 积分方程约束。令法线从 1 指向 2。无自由面电荷、面电流时，
+\[
+ \vec n\times(\vec E_2-\vec E_1)=0,\quad \vec n\times(\vec H_2-\vec H_1)=0,\quad
+ \vec n\cdot(\vec D_2-\vec D_1)=0,\quad \vec n\cdot(\vec B_2-\vec B_1)=0.
+\]
+有自由面电荷或面电流时，第三式右端改为 $\rho_s$，第二式为 $\vec J_s$。
+\newpage
+\NWPart{三、计算题}{介质分界面与平面波}
+\NWSolution{1.}{同心球壳与串联电容}
+记阴影层 $r_1<r<r_2$ 的介电常数为 $\varepsilon_s=\kappa\varepsilon_0$。内球带正电 $Q$，径向电位移 $D_r=Q/(4\pi r^2)$。从内到外分段积分，有
+\[
+ U=\frac{Q}{4\pi}\left[
+ \frac{1/r_1-1/r_2}{\varepsilon_s}+\frac{1/r_2-1/r_3}{\varepsilon_0}\right].
+\]
+代入 3、6、9 mm 并换算为米，
+\[
+ C=\frac QU=\frac{4\pi\varepsilon_0}{(1000/18)(3/\kappa+1)}
+ =\boxed{\frac{2\kappa}{\kappa+3}\,\mathrm{pF}} .
+\]
+取 $\kappa=1$ 得 $0.5$ pF，同单一介质球电容公式一致。若 $\kappa\to\infty$，内层电压降趋于零，只剩外层电容 2 pF。阴影层参数未读出，不能指定唯一数值。
+\NWSolution{2.}{介质分界面与法向投影}
+界面方程 $y/6+z/8=1$。取单位法向 $\vec n=(4\vec a_y+3\vec a_z)/5$，则
+\[
+ \vec E_1\cdot\vec n=20\times0.8+30\times0.6=34\,\mathrm{V/m}.
+\]
+无自由面电荷时切向电场不变，法向电场乘 $\varepsilon_1/\varepsilon_2=1/2$。故
+\[
+ \vec E_2=\vec E_1+\left(\frac{\varepsilon_1}{\varepsilon_2}-1\right)
+ 34\vec n=\boxed{(15\vec a_x+6.4\vec a_y+19.8\vec a_z)\,\mathrm{V/m}} .
+\]
+验证 $\vec E_2\cdot\vec n=17$，$5\times17=2.5\times34$。场差平行法线，切向连续。
+\begin{NWFigure}{法向量取向媒质 1 的一侧。两侧的切向分量相等，法向分量按介电常数反比变化。}
+\begin{tikzpicture}[x=1.25cm,y=.97cm,>=Latex,font=\small]
+\draw[ink,thick](-3,0)--(3.4,0)node[right]{界面};
+\node at(-2.15,1.55){媒质 1};
+\node at(-2.15,-.55){媒质 2};
+\draw[->](0,-.7)--(0,3.95)node[above]{$\vec n$};
+\draw[->,very thick,tealnote](0,0)--(2,3.4)node[above]{$\vec E_1$};
+\draw[->,very thick,key](0,0)--(2,1.7)node[right]{$\vec E_2$};
+\draw[dashed](0,3.4)node[left]{$34$}--(2,3.4)--(2,0)node[below]{切向投影};
+\draw[dashed](0,1.7)node[left]{$17$}--(2,1.7);
+\end{tikzpicture}
+\end{NWFigure}
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{3.}{海水中的平面波}
+\NWStep{（1）传播参数}采用 $\eu^{\iu\omega t}$、空间因子 $\eu^{-\gamma y}$。由 $\omega=10^5\pi$ 和题给常数得 $\sigma/(\omega\varepsilon)=18000$，可用良导体近似。以下直接取实部为正的平方根。
+\[
+\begin{aligned}
+ \gamma&=\sqrt{\iu\omega\mu(\sigma+\iu\omega\varepsilon)}
+   =(0.888552+\iu0.888601)\,\mathrm{m^{-1}},\\
+ \eta&=\iu\omega\mu/\gamma=(0.222150+\iu0.222138)\,\Omega
+       =0.314159\angle44.9984^\circ\,\Omega .
+\end{aligned}
+\]
+即 $\alpha=0.888552\,\mathrm{Np/m}$，$\beta=0.888601\,\mathrm{rad/m}$。由此
+\[
+ v_p=\omega/\beta=3.5354\times10^5\,\mathrm{m/s},\quad
+ \lambda=2\pi/\beta=7.0709\,\mathrm m,\quad \delta=1/\alpha=1.1254\,\mathrm m .
+\]
+核对 $\gamma\eta=\iu\omega\mu$，且 $\alpha,\beta$ 都约为 $\sqrt{\omega\mu\sigma/2}=0.88858\,\mathrm{m^{-1}}$。
+
+\NWStep{（2）位置}$0.1\eu^{-\alpha y}=0.01$，所以 $y=\ln10/\alpha=\boxed{2.5914\,\mathrm m}$，约为 2.303 个趋肤深度。
+\NWStep{（3）瞬时场}令 $\psi=10^5\pi t-0.888601y-\pi/3$。按 $\vec H$ 沿 $x$ 读，因相量满足 $\tilde{\vec E}=\eta\tilde{\vec H}\times\vec a_y$，故
+\[
+\begin{aligned}
+ \vec H(y,t)&=0.1\eu^{-0.888552y}\sin\psi\,\vec a_x\quad\mathrm{A/m},\\
+ \vec E(y,t)&=0.031416\eu^{-0.888552y}\sin(\psi+0.78537)\,\vec a_z\quad\mathrm{V/m}.
+\end{aligned}
+\]
+代入 $y=0$ 恢复题给磁场。$\vec a_z\times\vec a_x=\vec a_y$，平均能流方向正确。若磁场原下标是其他横向单位向量 $\vec u$，把上两式方向依次换成 $\vec u$、$\vec u\times\vec a_y$ 即可。例如若原下标为 $z$，电场方向应取 $-\vec a_x$。
+\begin{NWFigure}{场强包络。由 $0.1$ 降至 $0.01\,\mathrm{A/m}$ 约需传播 $2.59\,\mathrm{m}$。}
+\begin{tikzpicture}[x=2.1cm,y=4.7cm,>=Latex,font=\small]
+\draw[->](0,0)--(5.4,0)node[right]{$y/\mathrm m$};
+\draw[->](0,0)--(0,1.16)node[above]{$H_m/(\mathrm{A/m})$};
+\draw[ink,very thick]plot[domain=0:5,samples=80](\x,{exp(-.888552*\x)});
+\draw[dashed](0,.36788)node[left]{$0.1/\mathrm e$}--(1.1254,.36788)--(1.1254,0)node[below]{$\delta$};
+\draw[dashed](0,.1)node[left]{$0.01$}--(2.5914,.1)--(2.5914,0)node[below]{$2.5914$};
+\node[left] at (0,1){$0.1$};
+\fill (1.1254,.36788) circle(1.6pt) (2.5914,.1) circle(1.6pt);
+\end{tikzpicture}
+\end{NWFigure}
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{4.}{全反射与布儒斯特角}
+折射率 $n_1=2,n_2=1$，角均从法线量起。
+\begin{enumerate}[label=（\arabic*）]
+\item 临界角 $\theta_c=\arcsin(n_2/n_1)=30^\circ$。取 $30^\circ<\theta_i<90^\circ$ 产生全反射，临界点对应沿界面的折射。
+\item 圆极化波可分解成两个等幅正交分量。令平行入射面的分量反射系数为零，剩下垂直分量即线极化。两侧磁导率相同，$\theta_B=\arctan(n_2/n_1)=\boxed{26.565^\circ}$，小于临界角。
+\end{enumerate}
+\NWTip{相位复核}{若把全反射区的相位差转换也计入，应再检验相位条件。令 $m=n_2/n_1=1/2$，$u=\sin^2\theta_i$。由两种极化的菲涅耳系数得到 $\tan(|\Delta\phi|/2)=\sqrt{(u-m^2)(1-u)}/u$。平方后关于 $1/u$ 为开口向下的二次式，在 $u=2m^2/(1+m^2)$ 取最大值。所以相差最大绝对值为 $2\arctan[(2^2-1)/(2\cdot2)]\approx73.74^\circ$，不能抵消原有的 $90^\circ$ 相差。}
+\NWSolution{5.}{垂直入射与能流守恒}
+\NWStep{（1）相位常数}由 $\beta_i=(\omega/c)\sqrt{\varepsilon_{ri}\mu_{ri}}$，$c=3\times10^8\,\mathrm{m/s}$，得 $\beta_1=10/3,\ \beta_2=10$ rad/m。\NWStep{（2）反射系数}由 $\eta_i=\sqrt{\mu_i/\varepsilon_i}$ 得 $\eta_1=60\pi\,\Omega,\ \eta_2=80\pi\,\Omega$，所以
+\[
+ \Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}=\frac17,\qquad T_E=1+\Gamma=\frac87 .
+\]
+\NWStep{（3）总场}入射初相取零，相量按峰值，$z<0$ 时 $\vec E_1(z)=2.4(\eu^{-\iu10z/3}+\eu^{\iu10z/3}/7)\vec a_x$。瞬时值为
+\[
+\begin{aligned}
+ \vec E_1(z,t)&=2.4[\cos(\omega t-10z/3)+\tfrac17\cos(\omega t+10z/3)]\vec a_x\quad\mathrm{V/m},\\
+ \vec E_2(z,t)&=\tfrac{19.2}{7}\cos(\omega t-10z)\vec a_x\quad\mathrm{V/m}.
+\end{aligned}
+\]
+界面两侧电场相等，功率比 $|\Gamma|^2+(\eta_1/\eta_2)|T_E|^2=1/49+48/49=1$。
+\end{document}

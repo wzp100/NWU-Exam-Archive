@@ -1,0 +1,79 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{6}{>{\centering\arraybackslash}X|}}
+\hline 题号 & 一 & 二 & 三 & 四 & 总分\\\hline
+分数 & & & & & \\[2mm]\hline
+签名 & & & & & \\[2mm]\hline
+\end{tabularx}
+\end{center}
+\NWNote{原卷考试日期栏可见 2011 年，月、日处有笔迹。}
+\NWPart{一、填空题}{每小题 4 分，共 20 分}
+\NWItem{1.} 按自然数从小到大为标准次序，则排列 $54321$ 的逆序数为\NWBlank。
+\NWItem{2.} 已知 4 阶行列式 $D$ 的第 2 列元素为 $-2,3,1,2$，其对应的余子式为 $4,-1,2,-1$，则行列式 $D=$\NWBlank。
+\NWItem{3.} 设 $A=\begin{pmatrix}2&0&0\\3&1&2\\1&-1&4\end{pmatrix}$，则 $|A^*|=$\NWBlank。
+\NWItem{4.} 若向量组 $\alpha_1=\begin{pmatrix}1\\t+1\\0\end{pmatrix}$，
+$\alpha_2=\begin{pmatrix}1\\2\\0\end{pmatrix}$，
+$\alpha_3=\begin{pmatrix}0\\0\\t^2+1\end{pmatrix}$ 线性相关，则 $t=$\NWBlank。
+\NWItem{5.} 设 $n$ 阶矩阵 $A$ 的各行元素之和均为 $0$，且 $R(A)=n-1$，则齐次方程 $Ax=0$ 的通解为\NWBlank[52mm]。
+\NWPart{二、单项选择题}{每小题 4 分，共 20 分}
+\NWItem{6.} 设 $A,B$ 都是 $n$ 阶非零矩阵，且 $AB=O$，则 $A,B$ 的秩\NWPick。
+\NWTwo{必有一个等于零}{都小于 $n$}{一个小于 $n$，一个等于 $n$}{都等于 $n$}
+\NWItem{7.} 若 $\alpha_1,\alpha_2,\alpha_3$ 是 $Ax=0$ 的基础解系，则向量组\NWPick 也可作 $Ax=0$ 的基础解系。
+\NWTwo{$\alpha_1+\alpha_2,\alpha_3-\alpha_2,\alpha_3$}{$\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_1+2\alpha_2+\alpha_3$}{$\alpha_3,\alpha_1+\alpha_3,\alpha_1-\alpha_3$}{$\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3-\alpha_1$}
+\NWNote{原图第 1 面第 7 题选项下标模糊，以上为暂读，尤其 A 项第二个向量与 C 项待核。}
+\newpage
+\NWContinue{二、单项选择题}
+\NWItem{8.} $n$ 阶矩阵 $A$ 具有 $n$ 个不同的特征值是矩阵 $A$ 与对角矩阵相似的\NWPick。
+\NWTwo{充要条件}{充分但非必要条件}{必要但非充分条件}{既非充分也非必要条件}
+\NWItem{9.} 设 $A$ 为 $m\times n$ 型矩阵，那么齐次方程组 $Ax=0$ 仅有零解的充要条件是\NWPick。
+\NWTwo{$A$ 的列向量组线性无关}{$A$ 的列向量组线性相关}{$A$ 的行向量组线性无关}{$A$ 的行向量组线性相关}
+\NWItem{10.} 设 $A,B$ 都是 $n$ 阶矩阵，$A\ne O$ 且 $AB=O$，则\NWPick。
+\NWTwo{$B=O$}{$|A|=0$ 或 $|B|=0$}{$BA=O$}{$(A-B)^2=A^2+B^2$}
+\NWPart{三、计算题}{共 5 小题，满分 50 分}
+\NWItem{11.} 计算
+\[
+ D_n=\begin{vmatrix}
+ a&&\cdots&1\\
+ &\ddots&&\\
+ &&\ddots&\\
+ 1&&\cdots&a
+ \end{vmatrix},
+\]
+其中对角线上元素都是 $a$，未写出的元素都是 $0$。
+\NWSpace{28mm}
+\NWItem{12.} 设 3 阶方阵 $A,B$ 满足关系式 $AB=A+2B$，其中
+$A=\begin{pmatrix}4&2&3\\1&1&0\\-1&2&3\end{pmatrix}$，求矩阵 $B$。
+\newpage
+\NWContinue{三、计算题}
+\NWItem{13.} 设 $A=\begin{pmatrix}
+ k&1&1&1\\1&k&1&1\\1&1&k&1\\1&1&1&k
+\end{pmatrix}$，且 $R(A)=3$，求 $k$ 的值。
+\NWSpace{20mm}
+\NWItem{14.} 求方程组
+\[
+ \begin{cases}
+ x_1+x_2=5,\\
+ 2x_1+x_2+x_3+2x_4=1,\\
+ 5x_1+3x_2+2x_3+2x_4=3
+ \end{cases}
+\]
+的通解。
+\NWNote{原图第 2 面第 14 题首行右端有笔迹遮挡，暂记为 $5$，原印数字待核。}
+\NWSpace{22mm}
+\NWItem{15.} 设 3 阶矩阵 $A$ 的特征值为 $\lambda_1=1,\ \lambda_2=0,\ \lambda_3=-1$，对应的特征向量分别为
+\[
+ p_1=\begin{pmatrix}1\\2\\2\end{pmatrix},\quad
+ p_2=\begin{pmatrix}2\\-2\\1\end{pmatrix},\quad
+ p_3=\begin{pmatrix}-2\\-1\\2\end{pmatrix},
+\]
+求 $A$。
+\NWSpace{18mm}
+\NWPart{四、证明题}{共 1 小题，满分 10 分}
+\NWItem{16.} 设 $A=(\alpha_1,\alpha_2,\ldots,\alpha_n)$ 是 $m\times n$ 矩阵，$B$ 是 $n$ 阶方阵，且 $|B|\ne0$。证明 $R(AB)=R(A)$。
+\end{document}

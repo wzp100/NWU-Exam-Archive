@@ -1,0 +1,98 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\MCirc}[1]{\textcircled{\scriptsize #1}}
+\newcommand{\MCfour}[4]{\par\nobreak\smallskip\begin{tabularx}{\linewidth}{@{}XXXX@{}}\MCirc1~#1&\MCirc2~#2&\MCirc3~#3&\MCirc4~#4\end{tabularx}\par}
+\newcommand{\MCpair}[4]{\par\nobreak\smallskip\begin{tabularx}{\linewidth}{@{}XX@{}}\MCirc1~#1&\MCirc2~#2\\\MCirc3~#3&\MCirc4~#4\end{tabularx}\par}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\NWNote{正面与续面据题序、分值和同一批照片的拍摄顺序配对，续面从第三大题第 3 题起。部分字迹被遮，以下按可辨印字暂排。}
+\NWPart{一、填空题}{每小题 3 分，共 15 分}
+\vspace{3mm}
+\NWItem{1.} 已知 3 阶行列式 $D$ 的第 2 行元素 $-2,3,1$ 的余子式依次为 $4,-1,2$，则行列式 $D=$\NWBlank[20mm]。
+\vspace{3mm}
+\NWItem{2.} 设 $A,B$ 均为 3 阶可逆阵，则行列式
+\[
+ \left|2ABA^{\square_1}(AB)^{\square_2} A^{\square_3}(2B)^{\square_4}\right|=\NWBlank[41mm].
+\]
+\NWNote{正面第 2 题曝光较亮且有书写覆盖，四处上标无法完整分辨。带序号的方框表示待辨位置，序号为编校时所加。}
+\vspace{3mm}
+\NWItem{3.} 设 $A=\begin{pmatrix}2&3\\-1&1\end{pmatrix}$，则 $A^{-1}=$\NWBlank[42mm]。
+\vspace{3mm}
+\NWItem{4.} 设 $A=\begin{pmatrix}k&1&1\\1&k&1\\1&1&k\end{pmatrix}$，且秩 $(A)=1$，则 $k=$\NWBlank。
+\vspace{3mm}
+\NWItem{5.} 含零向量的向量组必线性\NWBlank。
+\newpage
+\NWPart{二、选择题}{每小题 3 分，共 21 分}
+\vspace{3mm}
+\NWItem{1.} 设矩阵 $A$ 的行列式 $|A|=a\ne0$，则 $|A^*|=$\NWPick。
+\MCfour{$a$}{$1/a$}{$a^n$}{$a^{n-1}$}
+\vspace{3mm}
+\NWItem{2.} 设 $A$ 为 $n$ 阶非对称方阵，则下列矩阵为对称的是\NWPick。
+\MCfour{$AA^{\mathsf T}$}{$(A^2)^{\mathsf T}$}{$2A^{\mathsf T}$}{$A^{\mathsf T}-A$}
+\vspace{3mm}
+\NWItem{3.} 设 $A,B,C$ 为同阶方阵，且 $ABC=E$，则下列各式正确的是\NWPick。
+\MCfour{$BCA=E$}{$ACB=E$}{$BAC=E$}{$CBA=E$}
+\vspace{3mm}
+\NWItem{4.} 设 $A,B$ 都是 $n$ 阶非零阵，且 $AB=O$，则\NWPick。
+\MCpair{$BA=O$}{$A=O$ 或 $B=O$}{$R(A)+R(B)<n$}{$0$ 是 $A,B$ 的特征值}
+\vspace{3mm}
+\NWItem{5.} $n$ 元齐次线性方程组 $Ax=0$ 仅有零解的充要条件是\NWPick。
+\MCpair{$A$ 的列向量组线性相关}{$R(A)<n$}{$|A|=0$}{$A$ 的列向量组线性无关}
+\vspace{3mm}
+\NWItem{6.} $n$ 阶矩阵 $A$ 可对角化的充要条件是\NWPick。
+\MCpair{$A$ 为实对称阵}{$A$ 有 $n$ 个互不相同的特征向量}{$A$ 有 $n$ 个互不相同的特征值}{$A$ 有 $n$ 个线性无关的特征向量}
+\vspace{3mm}
+\NWItem{7.} 下列关于向量组的性质中哪个是不正确的\NWPick。
+\begin{enumerate}[label=\protect\MCirc{\arabic*}]
+\item 向量组 $A$ 的部分组线性相关，则向量组 $A$ 线性相关。
+\item $r+2$ 个 $r$ 维向量必线性相关。
+\item 线性相关的向量组的秩必小于其所含的向量个数。
+\item 线性相关的向量组必含有零向量。
+\end{enumerate}
+\NWNote{正面第 2 题部分上标、第 4 题第三项的不等号、第 5 题“仅有零解”、第 6 题第四项和第 7 题末项被圈写，依残存印字暂读。}
+\newpage
+\NWPart{三、计算证明题}{每小题 8 分，共 48 分}
+\NWItem{1.} 计算 $n$ 阶行列式
+\[
+ D_n=\begin{vmatrix}x&a&\cdots&a\\a&x&\cdots&a\\
+ \vdots&\vdots&\ddots&\vdots\\a&a&\cdots&x\end{vmatrix}.
+\]
+\NWSpace{44mm}
+\NWItem{2.} 解矩阵方程 $X+6B=XB$，其中
+\[
+ B=\begin{bmatrix}1&-1&0\\2&1&0\\0&0&-2\end{bmatrix}.
+\]
+\NWSpace{48mm}
+\NWItem{3.} 求方程 $nx_1+(n-1)x_2+\cdots+x_n=1$ 的通解。
+\newpage
+\NWContinue{三、计算证明题}
+\NWItem{4.} 设 $A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$，求 $A^{10}$。
+\NWNote{续面第 4 题幂次较小，暂读为 10。}
+
+\NWSpace{45mm}
+\NWItem{5.} 设
+\[
+ A=\begin{pmatrix}
+ 1&1&2&2&1\\
+ 0&2&1&5&-1\\
+ 2&0&3&-1&3\\
+ 1&1&0&4&-1
+ \end{pmatrix},
+\]
+求 $A$ 的列向量组的一个最大无关组，并把不属于最大无关组的列向量由最大无关组线性表示。
+\NWSpace{50mm}
+\NWItem{6.} 已知 3 阶矩阵 $A$ 的特征值为 $1,2,-3$，求 $|A^*+3A+2E|$。
+\NWNote{续面第 6 题中 $A$ 的上标部分被圈写，依星号笔画暂读为伴随矩阵。}
+\newpage
+\NWPart{四、证明题}{每小题 8 分，共 16 分}
+\NWItem{1.} 已知 $R(\alpha_1,\alpha_2,\alpha_3)=2,\ R(\alpha_2,\alpha_3,\alpha_4)=3$。证明
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.7em]
+\item $\alpha_1$ 能用 $\alpha_2,\alpha_3$ 线性表示。
+\item $\alpha_4$ 不能用 $\alpha_1,\alpha_2,\alpha_3$ 线性表示。
+\end{enumerate}
+\NWSpace{80mm}
+\NWItem{2.} 设 $A$ 为正交阵，且 $|A|=-1$。证明 $\lambda=-1$ 是 $A$ 的特征值。
+\end{document}

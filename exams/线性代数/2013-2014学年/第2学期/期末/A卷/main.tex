@@ -1,0 +1,72 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\NWStudents
+\NWField{总分}{16mm}\hfill\textbf{注意}\quad 所有试题的答案均写在答题纸上。
+\NWPart{一、选择题}{共 5 小题，每小题 3 分，满分 15 分}
+每小题给出的四个选项中，只有一项符合题目要求。
+\NWItem{1.} 设行列式 $\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}=m$，
+$\begin{vmatrix}a_{13}&a_{11}\\a_{23}&a_{21}\end{vmatrix}=n$，则行列式
+$\begin{vmatrix}a_{11}&a_{12}+a_{13}\\a_{21}&a_{22}+a_{23}\end{vmatrix}=$\NWPick。
+\NWFour{$m-n$}{$-(m+n)$}{$n-m$}{$m+n$}
+\NWSpace{5mm}
+\NWItem{2.} 设 $n$ 阶方阵 $A,B$ 的乘积的行列式 $|AB|=5$，则\NWPick。
+\NWTwo{方阵 $A$ 的列向量线性相关}{方阵 $A$ 的列向量线性无关}{$R(A)=5$}{$R(A)<n$}
+\NWSpace{5mm}
+\NWItem{3.} 设 $A$ 是方阵，如有矩阵关系式 $AB=AC$，则必有\NWPick。
+\NWTwo{$A=O$}{$B\ne C$ 时 $A=O$}{$A\ne O$ 时 $B=C$}{$|A|\ne0$ 时 $B=C$}
+\NWSpace{5mm}
+\NWItem{4.} 设 $A$ 为 3 阶方阵，$R(A)=1$，则\NWPick。
+\NWFour{$R(A^*)=3$}{$R(A^*)=2$}{$R(A^*)=1$}{$R(A^*)=0$}
+\NWSpace{5mm}
+\NWItem{5.} 设 $Ax=b$ 是一非齐次线性方程组，$\eta_1,\eta_2$ 是其任意 2 个解，则下列结论错误的是\NWPick。
+\NWTwo{$\eta_1+\eta_2$ 是 $Ax=0$ 的一个解}{$\frac12\eta_1+\frac12\eta_2$ 是 $Ax=b$ 的一个解}{$\eta_1-\eta_2$ 是 $Ax=0$ 的一个解}{$2\eta_1-\eta_2$ 是 $Ax=b$ 的一个解}
+\newpage
+\NWPart{二、填空题}{共 5 小题，每小题 3 分，满分 15 分}
+\NWItem{6.} 设 $A=\begin{bmatrix}1&0&0\\0&1&1\\0&1&2\end{bmatrix},\
+B=\begin{bmatrix}1&0&0\\0&2&0\\0&0&2\end{bmatrix}$，则 $AB=$\NWBlank[38mm]。
+\NWItem{7.} 设 $A$ 为 $n$ 阶矩阵，且 $A^2-A-2E=O$，则 $(A+2E)^{-1}=$\NWBlank。
+\NWItem{8.} 设 $A$ 为 $3\times4$ 阶矩阵，且 $R(A)=2$，
+$B=\begin{bmatrix}1&0&2\\0&2&0\\-1&0&3\end{bmatrix}$，则 $R(BA)=$\NWBlank。
+\NWItem{9.} 设 $\lambda_1,\lambda_2$ 是对称阵 $A$ 的两个不同的特征值，$p_1,p_2$ 是对应的特征向量，则 $(p_1,p_2)=$\NWBlank[18mm]。
+\NWItem{10.} 若二次型 $f(x)=x^{\mathsf T}Ax$ 为正定二次型，则矩阵 $A$ 的特征值\NWBlank[36mm]。
+\NWPart{三、计算证明题}{共 7 小题，每小题 10 分，满分 70 分}
+\NWItem{11.} 计算 4 阶行列式
+$\begin{vmatrix}
+1&-1&1&x-1\\1&-1&x+1&-1\\1&x-1&1&-1\\x+1&-1&1&-1
+\end{vmatrix}$。
+\NWSpace{9mm}
+\NWItem{12.} 求解矩阵方程
+$\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix}X=\begin{bmatrix}3&-2&-1\\2&0&-1\\1&-4&0\end{bmatrix}$。
+\NWSpace{9mm}
+\NWItem{13.} 已知向量组 $\alpha_1=\begin{bmatrix}1\\1\\2\\3\end{bmatrix},\
+\alpha_2=\begin{bmatrix}1\\-1\\1\\1\end{bmatrix},\
+\alpha_3=\begin{bmatrix}1\\3\\3\\5\end{bmatrix}$，求向量组的秩。
+\NWSpace{9mm}
+\newpage
+\NWContinue{三、计算证明题}
+\NWItem{14.} 讨论 $\lambda$ 取何值时，非齐次线性方程组
+\[
+ \begin{cases}
+ x_1+x_2+(1-\lambda)x_3=0,\\
+ x_1+(1+\lambda)x_2+x_3=\lambda,\\
+ (1+\lambda)x_1+x_2+x_3=\lambda^2
+ \end{cases}
+\]
+（1）有唯一解；（2）无解；（3）有无穷多解。
+\NWNote{原图第 1 页右栏首行 $x_2$ 前符号较浅，末行右端被笔迹覆盖，按 $+x_2$ 和 $\lambda^2$ 暂录。}
+\NWItem{15.} 用初等行变换将矩阵
+$\begin{bmatrix}1&-2&-1&0&2\\-2&4&2&6&-6\\2&-1&0&2&3\\3&3&3&3&4\end{bmatrix}$
+化为行最简形矩阵。
+\NWNote{第 15 题第二至四列多处被圈改。此处按原图第 1 页右栏残存的印刷笔画暂录。}
+\NWSpace{5mm}
+\NWItem{16.} 用配方法将二次型
+$f(x_1,x_2,x_3)=x_1^2+2x_2^2+5x_3^2+2x_1x_2+2x_1x_3+6x_2x_3$
+化为标准形，并写出所用的可逆线性变换。
+\NWSpace{9mm}
+\NWItem{17.} 设 $A$ 是 $n$ 阶方阵，$E$ 是 $n$ 阶单位阵，$A+E$ 可逆，令 $B=(E-A)(E+A)^{-1}$，证明：
+$(E+B)(E+A)=2E$。
+\end{document}

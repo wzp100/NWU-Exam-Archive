@@ -1,0 +1,203 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\tikzset{wire/.style={thick,>=Stealth,font=\small}}
+
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{每空 1 分}
+\begin{NWQuickList}
+1&二、十\\
+2&后进先出\\
+3&保护、虚拟 8086\\
+4&30 条专用地址线（寻址宽度 32 位）、$2^{32}$、$2^{16}$、32\\
+5&$2^{20}$、$2^{32}$\\
+6&17678H\\
+7&计数结束中断、频率发生器、方波发生器\\
+\end{NWQuickList}
+\NWSolution{1.}{二进制编码的十进制数}如 8421 BCD 中十进制 25 表示为 $0010\,0101$，每四位编码一个十进制数位。
+\NWSolution{2.}{栈顶}先压入 A 后压入 B，第一次弹出的是 B，体现后进先出。
+\NWSolution{3.}{处理器方式}复位后为实地址方式，可转入保护方式。虚拟 8086 方式用于在保护环境中运行 8086 程序。
+\NWSolution{4.}{位宽与引脚数}按寻址能力通常答 32 位，可访 $2^{32}$ B 即 4 GiB。按题中“条”的硬件含义，80486 有 30 条专用地址线 $A_{31}\sim A_2$，最低两位的选择由 4 条字节使能线完成，即 $2^{30}\times4=2^{32}$。I/O 端口号 16 位，故共有 $2^{16}$ B。本机字长 32 位。参见 \href{https://www.bitsavers.org/components/intel/80486/486DX2_Data_Sheet_Feb92.pdf}{Intel486 DX2 数据手册第 6.2.2 节}。
+\NWSolution{5.}{实际容量上限}8086 的物理地址宽 20 位，故为 1 MiB。80486 的 4 GiB 是物理寻址上限，并不表示必须装这么多内存。
+\NWSolution{6.}{实模式物理地址}$1200\mathrm H\times10\mathrm H+5678\mathrm H=12000\mathrm H+5678\mathrm H=17678\mathrm H$。反查所得偏移正好是 5678H。
+\NWSolution{7.}{8253 模式号}三空对应方式 0、2、3。方式 0 计满后 OUT 置高，方式 2 周期性给出一拍低脉冲，方式 3 周期地产生近似等宽高低电平。
+\newpage
+\NWPart{二、阅读程序后填空}{每小题 6 分}
+\begin{NWQuickList}
+1&AL=6BH，CF=0，ZF=0，SF=0，AF=1。\\
+2&80H、JZ、0FFH、EXIT、0。第 4 空与末行暂读标号一致。\\
+3&将 AL 的原始无符号值乘以十，16 位结果送 AX。\\
+\end{NWQuickList}
+\NWSolution{1.}{异或和减法}
+\[
+ \mathtt{A3H}\oplus\mathtt{29H}=\mathtt{8AH},\qquad
+ \mathtt{8AH}-\mathtt{1FH}=\mathtt{6BH}=0110\,1011_2.
+\]
+无符号数 $138\ge31$，所以 CF=0。结果非零且最高位为 0，ZF=SF=0。低半字节 $A<F$，减法需借位，故 AF=1。若按有符号数理解，$-118-31=-149$ 越界，OF=1，截为低 8 位正好是 107，即 6BH。
+
+\NWSolution{2.}{测试最高位}
+\begin{lstlisting}
+        TEST DL,80H
+        JZ   KKK
+        MOV  AL,0FFH
+        JMP  EXIT
+KKK:    MOV  AL,0
+EXIT:   JMP  $
+\end{lstlisting}
+TEST 保持 DL 不变。最高位为 0 时结果为零，跳至 KKK 清 AL。最高位为 1 时顺序执行，AL 置 FFH，然后跳过清零句。验证 DL=7FH、80H 时分别得到 00H、FFH。
+\NWTip{核对}{另一组等价填法为 80H、JNZ、0、EXIT、0FFH。若把 JZ 与后一组的两处赋值搭配，输出恰好反向。}
+
+\NWSolution{3.}{移位乘十}
+令原始 AL 的无符号值为 $x$。清 AH 后 $AX=x$，左移一次得 $2x$ 并复制到 BX，再左移两次得 $8x$，最后 $AX=8x+2x=10x$。最大值 $2550=09F6\mathrm H$ 未超 16 位。若原 AH 非零，原 AX 的高字节被丢弃，所以不能说成“原 AX 乘十”。
+
+\newpage
+\NWPart{三、简答题}{每小题 5 分}
+\NWSolution{1.}{80486 的组成}
+总线接口部件管理外部访存和 I/O 事务。片内高速缓存减少外部取数次数。预取和译码部件组织指令流水，整数执行部件包含寄存器与运算逻辑。存储管理部件包括分段、分页以及地址转换缓存。经典 486DX 还集成浮点运算部件，不能据此推断所有 486 变型都启用浮点单元。
+
+\NWSolution{2.}{实地址方式数据寻址}
+立即寻址把常数放在指令内，寄存器寻址直接指定寄存器。内存寻址有直接、寄存器间接、相对寄存器、基址变址和相对基址变址等。以 16 位有效地址为例，
+\[
+ EA=\mathrm{base}+\mathrm{index}+\mathrm{disp}\pmod {2^{16}},
+\]
+基址可用 BX、BP，变址可用 SI、DI，各分量按编码选取。含 BP 默认 SS，其余普通数据默认 DS。物理地址依实模式规则将段值左移四位后加偏移。80486 还可用地址大小前缀选用 32 位基址、比例变址和位移组合，仍须满足实模式段界限。
+
+\NWSolution{3.}{分页}
+程序使用连续的线性空间，物理内存以页框分配，连续的线性页不必位于相邻页框。页表还记录存在、读写、特权等属性。经典 80486 使用 4 KiB 页，将 32 位线性地址拆为以下三部分。
+\begin{center}
+\begin{tikzpicture}[wire,x=.409cm,y=1cm]
+ \foreach\x/\s/\t/\u in{0/10/{页目录索引 $i$}/{31\sim22},10/10/{页表索引 $j$}/{21\sim12},20/12/{页内偏移 $d$}/{11\sim0}}{
+  \draw(\x,0)rectangle(\x+\s,1);
+  \node at(\x+.5*\s,.5){\t};\node at(\x+.5*\s,1.36){$\u$};}
+\end{tikzpicture}
+\end{center}
+CR3 给出页目录物理基址。以 $4i$ 为偏移读页目录项，取其高 20 位给出的页表物理基址。再以 $4j$ 读页表项，得到物理页框基址 $P$。项存在且权限检查通过时物理地址为 $P+d$，否则可触发缺页异常。例如线性地址 00403005H 拆成 $i=1,j=3,d=5$，若映射到物理页框 001AB000H，则物理地址为 001AB005H。页内偏移未变。
+
+\newpage
+\NWContinue{三、简答题}
+\NWSolution{4.}{8237A}
+8237A 提供四个 DMA 通道。它接受外设请求、按优先级仲裁、申请总线、产生读写信号和地址、更新地址及计数，并报告终结计数。
+\begin{enumerate}[itemsep=3pt]
+\item 复位控制器或屏蔽目标通道，设定命令字与优先级方式，防止写参数时误启动。
+\item 清低高字节触发器，向地址寄存器先写低字节再写高字节。外接页寄存器按系统连接另设。
+\item 同样将 $N-1$ 写入计数寄存器。以 256 个字节为例，写 FFH、00H，末次由 0 下溢终止。
+\item 写方式寄存器，选择通道、传送方向、地址增减、是否自动预置和工作方式。开启控制器并解除目标通道屏蔽，等待 DREQ 或发软件请求。
+\end{enumerate}
+
+\NWSolution{5.}{保护模式中断入口}
+类型码 $n$ 选择 IDT 的第 $n$ 项。IDTR 中保存表基址和界限，每个门描述符 8 字节，检查 $8n+7$ 不超过表界限后，从 $\mathrm{IDTR.base}+8n$ 读取描述符。若为中断门或陷阱门，则
+\begin{enumerate}[itemsep=3pt]
+\item 检查门类型、存在性，并按触发方式作权限检查。由描述符取目标代码段选择子和偏移，32 位门须拼合偏移的高、低两半。
+\item 用选择子定位 GDT 或 LDT 中的目标代码段描述符，核查权限、段界限等。必要时从任务状态段取新栈，保存原状态。
+\item 装入 CS 与 EIP。段基址加入口偏移得到线性地址，若启用分页再转换为物理地址。若门类型是任务门，则按其中的 TSS 选择子切换任务。
+\end{enumerate}
+\NWTip{核对}{例如 $n=20\mathrm H$，门相对表首的偏移为 100H。实模式按每个向量四字节定位的办法不能用于此处。}
+
+
+\newpage
+\NWPart{四、编程题}{每小题 10 分}
+\NWSolution{1.}{有符号字节降序}
+以下程序片段独立，设 DS 指向相应数据段。若左值大于等于右值则保留原序，否则交换。按有符号数比较须用 JGE。
+\begin{lstlisting}
+        MOV BL,9
+PASS:   MOV SI,OFFSET BLOCK
+        XOR CH,CH
+        MOV CL,BL
+PAIR:   MOV AL,[SI]
+        CMP AL,[SI+1]
+        JGE KEEP
+        XCHG AL,[SI+1]
+        MOV [SI],AL
+KEEP:   INC SI
+        LOOP PAIR
+        DEC BL
+        JNZ PASS
+\end{lstlisting}
+每趟把未排部分的最小值移到末尾，共 9 趟，比较 45 次。首趟末次读取 BLOCK+9。取 7FH、80H、FFH 测试，大小次序应为 7FH、FFH、80H，即 $127,-1,-128$。
+
+\NWSolution{2.}{平均值}
+累加和最大为 $10\times255=2550$，故用 AX 累加。每一个读到的字节都要零扩展。DIV 的除数为 8 位时，被除数是 AX，商在 AL、余数在 AH。
+\begin{lstlisting}
+        MOV SI,OFFSET BUF
+        MOV CX,10
+        XOR AX,AX
+        XOR BX,BX
+SUM10:  MOV BL,[SI]
+        ADD AX,BX
+        INC SI
+        LOOP SUM10
+        MOV BL,10
+        DIV BL
+        MOV [AVE],AL
+\end{lstlisting}
+全部为 FFH 时，商恰为 255，仍可用字节存放。数据 $0,\dots,9$ 的和为 45，所得商为 4、余数为 5。这里按 AVE 存一个字节取整数部分。若明确要求四舍五入，可在除法前给和加 5。不能在 DIV 前清 AH，否则会丢失和的高字节。
+
+\newpage
+\NWContinue{四、编程题}
+\NWSolution{3.}{统计奇数}
+奇数最低位为 1。共 8 个数，计数只在 0 至 8 之间，加 30H 就得到对应的十进制字符。以 DOS 21H 中断的 02H 功能为例。
+\begin{lstlisting}
+        MOV SI,OFFSET BLOCK
+        MOV CX,8
+        XOR DL,DL
+COUNT:  TEST BYTE PTR [SI],1
+        JZ SKIP
+        INC DL
+SKIP:   INC SI
+        LOOP COUNT
+        ADD DL,30H
+        MOV AH,02H
+        INT 21H
+\end{lstlisting}
+数据 $0,\ldots,7$ 中有 1、3、5、7 四个奇数，最后 DL=34H。80H 为偶数，FFH 为奇数，判定与最高位无关。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule 输入的 8 个字节 & 真正的奇数个数 & 加 30H 后的 DL & 显示字符\\\midrule
+全部为 00H & 0 & 30H & 0\\
+从 00H 递增到 07H & 4 & 34H & 4\\
+全部为 FFH & 8 & 38H & 8\\\bottomrule
+\end{tabular}
+\end{center}
+\NWTip{程序不改原数据}{每轮只测试当前字节的最低位，条件不满足就跳过自增。第 $i$ 轮结束时，DL 恰为前 $i$ 个字节的奇数个数，SI 已指向下一字节。8 轮访问范围恰为 BLOCK 至 BLOCK+7。}
+
+\newpage
+\NWPart{五、接口电路设计题}{12 分}
+\NWSolution{1.}{地址译码与方式 1 握手}
+$G$ 为 1、两个低有效使能为 0 且选中 $\overline Y_0$，要求 $A_{15}=1$，$A_{14}\sim A_3$ 全 0。又因 $\overline{CS}=\overline Y_0+A_0$，须 $A_0=0$。$A_2A_1$ 依次给出四种组合，
+\[
+ \boxed{PA=8000\mathrm H,\quad PB=8002\mathrm H,\quad PC=8004\mathrm H,\quad CTRL=8006\mathrm H}.
+\]
+PA 为方式 1 选通输出，PC7 为低有效的输出缓冲满信号，PC6 为低有效应答输入，PC4 设为输入，依图中残字暂按 BUSY 高电平表示忙。未用的 B 组设方式 0 输入。控制字为 $1\,01\,0\,1\,0\,1\,1=AB\mathrm H$。读 C 口时同时要求 PC7 为 1、PC4 为 0，故掩码为 90H，比较值为 80H。
+\begin{lstlisting}
+        MOV DX,8006H
+        MOV AL,0ABH
+        OUT DX,AL
+        MOV SI,OFFSET BUF
+        MOV CX,30
+READY:  MOV DX,8004H
+        IN  AL,DX
+        AND AL,90H
+        CMP AL,80H
+        JNE READY
+        MOV DX,8000H
+        MOV AL,[SI]
+        OUT DX,AL
+        INC SI
+        LOOP READY
+\end{lstlisting}
+\NWTip{核对}{只有输出缓冲空且不忙时才写一次 PA。写后 PC7 变低，外设应答后回高。读 C 口状态不能简单把 D6 当作 PC6 实际引脚电平。地址从 BUF 到 BUF+29，正好 30 字节。若需确认末字节已被接收，可再等一次就绪。依据见 \href{https://www.bitsavers.org/components/intel/_dataBooks/1979_Intel_Peripheral_Design_Handbook.pdf}{Intel 外设设计手册中 8255A 方式 1 输出说明}。}
+
+
+\NWStep{电平复核}按图中接线，状态字第 7、4 位的组合与是否允许写出如下。
+\begin{center}\begin{tabular}{cccc}
+\toprule PC7 & PC4 & 状态字与 90H 相与 & 动作\\\midrule
+0 & 0 & 00H & 等待应答\\
+0 & 1 & 10H & 等待应答和解除忙\\
+1 & 0 & 80H & 写出一字节\\
+1 & 1 & 90H & 等待解除忙\\\bottomrule
+\end{tabular}\end{center}
+若原接线的 PC4 实为低电平表示忙，应保留掩码 90H，把比较值改为 90H。若此处另有信号定义，则要按实际握手时序重写判定。
+\end{document}

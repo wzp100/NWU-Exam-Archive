@@ -16,16 +16,20 @@ class VariantTest(unittest.TestCase):
         row = dict(id='example', course='示例', year='2024–2025', term=2, exam='期中',
                    variant='卷别未显示', dept='出题院系未显示', author='原图未显示',
                    date='原图未显示', topics='概率', note='卷头未注明卷别。',
-                   paper='exams/示例/卷别未显示', answer=None)
+                   paper='exams/示例/卷别未显示', answer=None, layout='v2')
         self.assertEqual(heading(row), '2024–2025 学年 第2学期 期中 （卷别未显示）')
-        self.assertIn(heading(row), title(row, 'paper', Path(row['paper'])))
+        header = title(row, 'paper', Path(row['paper']))
+        self.assertIn('{2024–2025 学年　第 2 学期}{期中考试}', header)
+        self.assertIn('卷别未显示', header)
         catalog = table([row])
         self.assertEqual(catalog.count('（卷别未显示）'), 2)
         self.assertNotIn('卷别未显示 卷', catalog)
 
         row['variant'] = '未列卷别'
         self.assertEqual(heading(row), '2024–2025 学年 第2学期 期中考试')
-        self.assertIn(heading(row), title(row, 'paper', Path(row['paper'])))
+        header = title(row, 'paper', Path(row['paper']))
+        self.assertIn('{期中考试}', header)
+        self.assertNotIn('未列卷别', header)
         self.assertEqual(table([row]).count('期中考试'), 2)
         self.assertNotIn('（未列卷别）', table([row]))
         row['variant'] = 'B'

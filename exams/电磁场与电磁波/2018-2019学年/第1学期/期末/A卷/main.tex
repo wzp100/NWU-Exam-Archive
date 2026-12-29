@@ -1,0 +1,99 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,ink}}
+
+\begin{document}
+\input{archive.tex}
+\hfill\NWField{总分}{20mm}
+\par\textbf{注意}\quad 1．所有题目均在答题纸上完成。\quad
+2．$\varepsilon_0=\dfrac{10^{-9}}{36\pi}\,\mathrm{F/m}$，$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。
+\NWPart{一、填空题}{每空 1 分，共 20 分}
+\begin{enumerate}[itemsep=4pt]
+\item 利用电磁场理论分析电路理论可知，基尔霍夫电流定律是\NWBlank 守恒的体现，而基尔霍夫电压定律是\NWBlank 守恒的体现。
+\item 若一个矢量穿过某一闭合曲面的通量不等于 0，说明该曲面围成的体积内必有产生矢量场的\NWBlank 源。若一个矢量沿某一闭合曲线的环量不等于 0，说明该曲线围成的面积内必有产生矢量场的\NWBlank 源。
+\item 真空中静电场基本方程的积分形式是\NWBlank[4cm] 和\NWBlank[4cm]。
+\item 恒定磁场中，已知矢量磁位 $\vec A=\vec a_x\cos y+\vec a_y\sin x$，则相应的磁感应强度为\NWBlank[3.25cm]，产生这个磁场的传导电流密度为\NWBlank[4cm]。
+\item 利用镜像法求解静电场的边值问题，镜像电荷必须位于\NWBlank 之外，并且镜像电荷的引入不能改变原来的\NWBlank。
+\item 电偶极子的辐射场具有方向性，沿 $z$ 轴放置电偶极子在\NWBlank 的方向上辐射场最大，其方向系数等于\NWBlank。
+\item 电介质在外电场作用下发生极化现象，电介质中会出现有序排列的\NWBlank，电介质表面和内部出现\NWBlank。
+\item 一均匀平面波由空气垂直入射到导体表面，则其场量衰减为表面值的 $1/\mathrm e$ 时的传播距离称为该导体的\NWBlank，其值等于\NWBlank。（设 $\gamma=\alpha+\iu\beta$）
+\item 在有耗媒质中，相速和频率有关的现象称为\NWBlank，当电磁波由无耗媒质进入有耗媒质传播时，相速会\NWBlank。（填“变快”或“变慢”）
+\item 在外磁场的作用下，铁磁性材料会产生强烈的磁化效应，是因为其中有许多小天然磁化区，称为\NWBlank。撤去外磁场后，其对外仍呈现磁性，称为\NWBlank。
+\end{enumerate}
+\newpage
+\NWPart{二、简答、分析题}{每题 5 分，共 30 分}
+\begin{enumerate}[itemsep=3pt]
+\item Maxwell 方程组是一切宏观电磁现象的理论基础，试结合方程组分析电磁波产生的条件。
+\item 工程上 $\sigma/(\omega\varepsilon)$ 称为损耗正切，一般按其大小可将媒质分为几类？
+\item 为了有效的接收空间电磁波，发射天线与接收天线必须有相同的极化。说明什么是电磁波的极化？并根据电场强度的表达式判断下列波的极化类型，注明旋向或象限。
+\[
+\begin{aligned}
+ (1)\quad\vec E&=9\eu^{\iu\pi/4}\eu^{-\iu5z}\vec a_x-9\eu^{-\iu\pi/4}\eu^{-\iu5z}\vec a_y,\\
+ (2)\quad\vec E&=4\cos(t-0.7y)\vec a_x-5\sin(t-0.7y)\vec a_z.
+\end{aligned}
+\]
+\item 电基本振子是最基本的电磁辐射单元，对其产生电磁场的分析计算是线天线工程计算的基础。试简要分析电基本振子远区辐射场的主要性质。
+\item 什么是电磁波的斜入射？写出电磁波斜入射到两种媒质的分界面上所满足的反射和折射定律。
+\item 电磁场的求解问题，必须结合一定的边界条件来求解偏微分方程，说明什么是电磁场的边界条件？并写出电场和磁场在两种理想介质表面的边界条件。
+\end{enumerate}
+\NWPart{三、计算题}{共 50 分}
+\begin{minipage}[t]{.66\linewidth}
+\textbf{1．}（8 分）电容器是重要的电路元件，其容纳电荷的能力由电容来表示。如图 1 示，两薄同心金属球壳之间充满两种理想介质，$r_1=3\,\mathrm{mm}$，$r_2=6\,\mathrm{mm}$，$r_3=9\,\mathrm{mm}$，求系统电容。
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering\vspace{-4mm}
+\begin{tikzpicture}[scale=.76,font=\small]
+\path[even odd rule,pattern=north east lines,pattern color=gray] (0,0)circle(1.65) (0,0)circle(.88);
+\foreach \r in {.88,1.65,2.44}{\draw[ink,thick](0,0)circle(\r);}
+\draw[->](0,0)--(90:.88)node[midway,left]{$r_1$};
+\draw[->](0,0)--(58:1.65)node[pos=.70,right,fill=white,inner sep=.5pt]{$r_2$};
+\draw[->](0,0)--(13:2.44)node[pos=.83,below]{$r_3$};
+\node at(0,-2.00){$\varepsilon_0$};
+\end{tikzpicture}\par 图 1
+\end{minipage}
+\par\NWNote{合订第 1 页图 1 阴影层的介电常数无法从现图辨认。按题干三处半径补标 $r_2$。}\medskip
+\begin{minipage}[t]{.66\linewidth}
+\textbf{2．}（10 分）如图 2 示，空间某一边界面过点 $(0,6,0)$ 和 $(0,0,8)$，在 $x$ 方向无限延伸。媒质 1（$\varepsilon_{r1}=2.5$）中电场强度为
+\[
+ \vec E_1=15\vec a_x+20\vec a_y+30\vec a_z\quad(\mathrm{V/m}).
+\]
+求媒质 2（$\varepsilon_{r2}=5$）中的电场强度 $\vec E_2$。
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering\vspace{-3mm}
+\begin{tikzpicture}[x=.46cm,y=.46cm,font=\small]
+\draw[axis](0,0)node[below left]{0}--(8,0)node[right]{$y$};
+\draw[axis](0,0)--(0,9.5)node[above]{$z$};
+\draw[sig](0,8) node[left,text=black]{8}--(6,0)node[below,text=black]{6};
+\node at(4.6,6.6){媒质 1};\node at(2.3,1.5){媒质 2};
+\end{tikzpicture}\par 图 2
+\end{minipage}
+\medskip
+\newpage
+\NWContinue{三、计算题}
+\textbf{3．}（12 分）一均匀平面波在海水中沿 $+y$ 传播。已知海水 $\varepsilon_r=80$，$\mu_r=1$，$\sigma=4\,\mathrm{S/m}$。其磁场强度在 $y=0$ 处为
+\[
+ \vec H(0,t)=0.1\sin(10^5\pi t-\pi/3)\vec a_x\quad(\mathrm{A/m}).
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 求衰减系数、相位常数、本质阻抗、相速、波长和趋肤深度。
+\item 求出 $\vec H$ 的振幅为 $0.01\,\mathrm{A/m}$ 时的位置。
+\item 写出 $\vec E(y,t)$ 和 $\vec H(y,t)$ 的表达式。
+\end{enumerate}
+\NWNote{第 1 页右栏磁场单位向量下标模糊，暂读 $x$。}
+\NWSpace{22mm}
+\textbf{4．}（8 分）均匀平面波从 $\varepsilon=4\varepsilon_0,\ \mu=\mu_0$ 的理想介质斜入射到与空气的分界面上。试求
+\begin{enumerate}[label=（\arabic*）]
+\item 希望在分界面上产生全反射，应该采用多大的入射角？
+\item 若入射波是圆极化波，而希望反射波成为单一的线极化波，应该以什么入射角入射？
+\end{enumerate}
+\NWSpace{32mm}
+\textbf{5．}（12 分）已知 $z<0$ 的区域中媒质 1 的 $\varepsilon_{r1}=4,\ \mu_{r1}=1,\ \sigma_1=0$，$z>0$ 的区域中媒质 2 的 $\varepsilon_{r2}=9,\ \mu_{r2}=4,\ \sigma_2=0$。角频率 $\omega=5\times10^8\,\mathrm{rad/s}$ 的均匀平面波从媒质 1 垂直入射到分界面上。设入射波是沿 $x$ 轴方向的线极化波，入射波电场振幅为 $2.4\,\mathrm{V/m}$，试求
+\begin{enumerate}[label=（\arabic*）]
+\item 相位常数 $\beta_1$ 和 $\beta_2$。
+\item 反射系数 $\Gamma$。
+\item 媒质 1 和 2 中的电场 $\vec E_1(z)$、$\vec E_2(z,t)$。
+\end{enumerate}
+\end{document}
