@@ -1,0 +1,74 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{第一张卷头“学年第”后被裁，期末据合订文件名。第二张题号左缘缺印，按栏分组，选做说明照录。}
+\hfill\NWField{总分}{13mm}
+\NWPart{一、选择填空题}{24 分，每空 2 分}
+\begin{enumerate}[itemsep=2pt]
+\item 时分多路 PCM 系统中，国际上广泛采用的两种对数压缩率是\NWBlank 和\NWBlank。
+\item 增量调制系统中有两类量化噪声，分别是\NWBlank[37mm]和\NWBlank[37mm]。
+\item 比较以下几种二进制数字调制系统，\NWPick 系统的误码率最低。
+\NWFour{非相干 ASK}{相干 DPSK}{相干 PSK}{非相干 FSK}
+\item 多径传播中，对信号传输影响最大的是\NWPick。
+\NWFour{相频畸变}{瑞利衰落}{谐波失真}{频率选择性衰落}
+\item 基带信道中，信道中传输哪种电波形，在接收端能直接提取位定时信息\NWPick。
+\NWFour{单极性不归零}{单极性归零}{双极性不归零}{双极性归零}
+\item 在码元速率相同的情况下，多进制 ASK 系统比二进制系统的传信率\NWPick。
+\NWFour{大}{小}{一样}{不\fbox{缺字}}
+\item 设数据序列是速率为 $1\,\mathrm{kb/s}$ 的独立等概二进制序列，若将此信号调制为 2ASK，已调信号的主瓣带宽为\NWPick kHz。
+\NWFour{0.5}{1}{2}{4}
+\item PAM 信号是\NWPick 信号。
+\NWFour{数字信号}{模拟信号}{连续信号}{不能确定}
+\item 对于一个均值为 0 的平稳的高斯随机过程，经过线性系统后，其输出过程的统计特征\NWBlank[14mm]。
+\item 数字信号和模拟信号的本质区别是\NWBlank[78mm]。
+\end{enumerate}
+\newpage\NWPart{二、简答计算题}{36 分，每小题 6 分，共 6 小题}
+\begin{enumerate}
+\item 对于电话语音信号进行非均匀量化有什么优点？\NWSpace{15mm}
+\item 已知二进制信息序列 $\{a_n\}=1011000010100001101$，写出其相应的 AMI 码和 HDB3 码。\NWSpace{15mm}
+\end{enumerate}
+{\small\heiti 原图右栏（题号重新起算）}
+\begin{enumerate}[itemsep=3pt]
+\item 简述 Nyquist 第一准则的意义。\NWSpace{21mm}
+\item 什么是眼图？如何获取它？通过眼图我们可以获得什么信息？\NWSpace{21mm}
+\item 什么是频域均衡？什么是时域均衡？衡量时域均衡器均衡效果的指标是什么？\NWSpace{21mm}
+\item 何谓 MSK？简述 MSK 的优点。\NWSpace{21mm}
+\item 增量调制系统中有哪些量化噪声？\NWSpace{25mm}
+\end{enumerate}
+\textbf{原注}\quad 电信和通信专业 4、5 选作一题。
+\newpage\NWPart{三、综合计算题}{40 分}
+\begin{enumerate}
+\item 设有 32 路音频信号，每路信号的频带都限制在 4 kHz 以下，采用时分复用方式对此 32 路信号 PCM 编码（设帧结构中没有其他辅助信号），脉冲宽度为 $\tau$，占空比为 1。试求
+\begin{enumerate}[label=\arabic*）,nosep]
+\item 传输此 PCM 信号所需的奈奎斯特带宽。
+\item 若采用 A 律 13 折线进行量化编码，总输出的比特速率 $R_b$ 为多少 kbit/s？
+\item 计算 32 路采用 A 律编码时，PCM 信号第一零点带宽。
+\end{enumerate}
+\NWSpace{24mm}
+\item （电工专业 1、2 题中可选作一题，电信和通信不做此题）
+
+在 A 律 PCM 系统中，当（归一化）输入信号的抽样值分别为 $0.18$、$0.6$ 和 $-0.8$ 时，
+\begin{enumerate}[label=（\arabic*）,nosep]
+\item 编码器输出的二进制码组是多少？并计算量化误差。
+\item 写出对应与该 7 位码（不包括极性码）的均匀量化 11 位码。
+\end{enumerate}
+\NWSpace{25mm}
+\item 采用二进制移频键控的方式在有效带宽为 2400 Hz 的信道上传送二进制数字信号。已知 2FSK 信号的两个频率为 $f_1=980\,\mathrm{Hz},f_2=1580\,\mathrm{Hz}$，码元速率 $R_B=300$ 波特，传输信道输出端的信噪比为 6 dB。试求
+\begin{enumerate}[label=\arabic*）,nosep]
+\item 2FSK 信号的第一个零点带宽。
+\item 画出系统接收端采用包络检波法解调时的原理框图。
+\item 求出采用包络检波法解调时系统的误码率。
+\end{enumerate}
+\end{enumerate}
+\NWNote{第二张综合第 2 题最后一个样值末位断印，上下部均见左侧笔画，暂读 8，亦可能为 3。第一张选择 6 的 D 项末字遮挡，第 7 题 D 项数字按残笔读 4。}
+\end{document}

@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\ChoiceLong}[4]{\par\nobreak A．#1\par\nobreak B．#2\par\nobreak C．#3\par\nobreak D．#4}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{按实验序号重排，九项共 75 分。原件第 2 页霍尔数据表后是否有续页待核。}
+\hfill\NWField{总分}{17mm}
+\NWInstruction{所有答案必须写在试卷相应位置处，写在其它位置一律无效。严守考试纪律，凡有任何违纪行为者本科目记零分。}
+
+\NWPart{实验一　刚体的转动惯量测量实验}{6 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{填空题}　刚体的转动惯量测量实验中，经测量转动惯量实验仪空载时，系统绕对称轴旋转的转动惯量为 $I_1$，放上待测圆环后，所测转动惯量为 $I_2$。则待测圆环的转动惯量 $I$ 为\NWBlank。
+实验中要计算圆环绕中心轴转动惯量的理论值 $I_{\text{理论}}$ 进行对比。计算公式为
+$I=\frac12 m(r_{\text{内}}^2+r_{\text{外}}^2)$。用游标卡尺测量圆环的内直径为 210.70\,mm，外直径测量结果如图所示（游标上“1”后面第二格对齐），读数应为\NWBlank\,mm。若该圆环的质量为 465.45\,g，则该圆环的 $I_{\text{理论}}=$\NWBlank\,$\mathrm{kg\cdot m^2}$（小数点后保留两位）。
+\begin{center}
+\begin{tikzpicture}[x=.32cm,y=1cm,>=Stealth,font=\small]
+\draw (-4,0) rectangle (33,1.3);
+\foreach \j in {-4,...,33}{\pgfmathsetmacro{\tall}{mod(\j+10,10)==0?.85:(mod(\j+10,5)==0?.62:.43)}
+\draw (\j,0)--(\j,\tall);}
+\foreach \j/\v in {0/24,10/25,20/26,30/27}{\node at (\j,1.08){\v};}
+\draw[fill=black!5] (-3.5,0) rectangle (33,-1.22);
+\foreach \j in {0,...,33}{\pgfmathsetmacro{\tall}{mod(\j,5)==0?.58:.35}
+\draw ({.14+.98*\j},0)--++(0,-\tall);}
+\foreach \j in {0,...,6}{\node at ({.14+4.9*\j},-.87){\j};}
+\draw[-{Stealth},thick] (5.9,1.55) node[above]{对齐位}--(7,.44);
+\node[below] at (23,-1.22){$0.02\,\mathrm{mm}$};
+\end{tikzpicture}\end{center}
+\NWPart{实验二　弹簧振子运动规律的研究实验}{10 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{计算题}　弹簧简谐振动实验中，为了测量塔式弹簧的劲度系数，实验中依次悬挂 0 至 7\,g 砝码，焦利氏秤相应的读数（弹簧伸长位置）如表所示。
+\begin{center}\small\begin{tabular}{lrrrrrrrr}\toprule
+$M/\mathrm g$&0&1&2&3&4&5&6&7\\
+$x_i/\mathrm{mm}$&4.0&13.0&22.5&31.8&41.0&50.5&60.3&69.1\\\bottomrule
+\end{tabular}\end{center}
+请用逐差法计算每悬挂 4\,g 砝码弹簧的平均伸长量、该伸长量的 A 类不确定度（即平均值的标准误差，信概率 68.3\%）、B 类不确定度（$\Delta_{\text{仪}}=0.1\,\mathrm{mm}$），并正确表示该弹簧的劲度系数结果（平均值 $\pm$ 不确定度，用 N/m 作单位）。
+\newpage
+\NWPart{实验三　声速测量实验}{10 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{填空题 1}　声波按照频率可以分为次声波、可闻声波和超声波。本实验采用频率为 $4\times10^4\,\mathrm{Hz}$ 的声波属于上述三类中的\NWBlank。选用此类声波进行该实验的主要原因是\underline{\hspace{42mm}}。
+
+\par\textbf{填空题 2}　利用“行波法”测量声速时，用示波器分别监测了声源信号 $S_1$ 与探测信号 $S_2$，改变探测端位置，其中一列信号基本不变，该信号是\NWBlank（选填 $S_1$ 或 $S_2$）。采用示波器观测两信号李萨如图形，若两相邻“正斜线”、“反斜线”对应的位置分别为 38.859\,mm 和 43.221\,mm，则声波波长为\NWBlank\,mm，声速为\NWBlank\,m/s。
+\NWSpace{12mm}
+\NWPart{实验四　等厚干涉及其应用实验}{8 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{简答题 1}　用钠光灯观测牛顿环装置产生的等厚干涉图样，其主要现象是什么（要求简答三方面信息，颜色、形状和疏密结构特点）？
+\NWSpace{28mm}
+\par\textbf{简答题 2}　实验中，测量平凸透镜曲率半径采用了公式
+$R=\dfrac{D_m^2-D_n^2}{4(m-n)\lambda}$，而没有直接利用 $R=\dfrac{r_k^2}{k\lambda}$ 的主要原因是什么？
+\NWSpace{29mm}
+\NWPart{实验五　单缝夫琅禾费衍射及光强分布的测量实验}{8 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{填空题}　单峰衍射实验中，观测到的条纹特点为条纹间距\NWBlank（选填相等、中间窄两侧宽），条纹亮度\NWBlank（选填均等、中间亮两侧暗），若狭缝宽度变大，则条纹间距\NWBlank（选填变宽、不变、变窄）。若某同学在实验中对第三级暗纹位置进行测量后，$-3$ 级对应 21.000\,mm，$+3$ 级对应 1.500\,mm。根据理论推导的狭缝宽度公式 $a=\dfrac{k\lambda l}{x_k}$（其中 $l=57.65\,\mathrm{cm}$，$\lambda=650\,\mathrm{nm}$），则该同学使用的狭缝宽度为\NWBlank\,mm。
+\NWNote{原件第 1 页印作“单峰”，结合实验名称作“单缝”理解。}
+\newpage
+\NWPart{实验六　光电效应和普朗克常数的测量实验}{8 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{填空题}　光电效应实验中，采用汞灯作为光源，为了得到准单色光，采用的光学器件是\NWBlank（选填偏振片、滤光片、增透片）。
+
+\par\textbf{简答题}　请简述什么是光电效应，并说明光电流的大小与哪几个主要因素有关。
+\NWSpace{30mm}
+\NWPart{实验七　惠斯通电桥测量电阻实验}{7 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{单选题}　利用惠斯通电桥测量电阻时，判断电桥是否平衡的方法是（\quad ）
+\ChoiceLong{检流计指向“0”点，说明电桥已达到平衡状态}{接通电源开关，若按下、松开检流计开关 G，指针不动，说明电桥已达到平衡}{ $R_0$ 的示值与被测电阻参考值相等时，说明电桥已达到平衡}{以上说法都不对}
+
+\par\textbf{填空题}　利用惠斯通电桥测量电阻时，先将灵敏度调到较低，调节 $R_0$ 使检流计为零，再将灵敏度增大时，看到的现象是\NWBlank。对于一般的箱式电桥，$R_0$ 为一四钮电阻箱，测量时应选择合适的比率臂倍率 $K$，使测量结果的有效数字位数达到\NWBlank 位。
+\NWSpace{9mm}
+\NWPart{实验八　示波器的应用实验}{9 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{单选题}　下列周期性的信号中，可直接用示波器观测是（\quad ）
+\NWFour{电压信号}{机械振动信号}{光信号}{热信号}
+\par\begingroup\raggedright\textbf{填空题}　下图为某同学在使用示波器时所看到的现象。图 a 为示波器屏幕显示的信号形状，图 b 为示波器面板上“扫描时间选择开关（\textsf{TIME/DIV}）”指示情况，图 c 为“Y 轴灵敏度选择 V/DIV”指示情况。“扫描微调”和“Y 轴灵敏度选择微调”旋钮均已顺时针扭到底。\par 屏幕上所示信号的周期是\NWBlank[15mm]。若振动最低点为零电位，则该信号的振幅是\NWBlank[15mm]。若想在示波器上观察李萨如图，则应将“扫描时间选择开关（\textsf{TIME/DIV}）”调到\NWBlank[16mm] 挡。\par\endgroup
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\begin{scope}[x=.8cm,y=.66cm]
+\draw[step=1] (0,-2) grid (6,3);
+\foreach \i in {0,.2,...,6}\draw (\i,-.08)--(\i,.08);
+\foreach \i in {-2,-1.8,...,3}\draw (2.92,\i)--(3.08,\i);
+\draw[line width=1.1pt,ink] (0,0)--(2,2)--(4,0)--(6,2);
+\node at (3,-2.49){a};
+\end{scope}
+\foreach \p/\label in {7.9/b,12.45/c}{
+\begin{scope}[xshift=\p cm,yshift=.2cm]
+\draw[thick] (318:1.64) arc(-42:228:1.64);
+\draw (0,0) circle(.56);
+\draw[fill=ink!15] (134:1.12)--(46:.18)--(226:.18)--cycle;
+\draw[fill=white] (0,0) circle(.18);
+\node at (0,-1.85){\label};
+\end{scope}}
+\begin{scope}[xshift=7.9cm,yshift=.2cm]
+\node at (0,1.98){TIME/DIV};
+\foreach \i/\a in {0.1/70,0.5/100,2/134,10/159,50/192}{\node[fill=white,inner sep=1pt] at (\a:1.36){\i};}
+\node[fill=white,inner sep=1pt] at (139:1.72){ms};
+\node[fill=white,inner sep=1pt] at (0:1.64){$\mu$s};
+\node[fill=white,inner sep=1pt] at (228:1.64){s};
+\node at (270:1.48){x-y};
+\end{scope}
+\begin{scope}[xshift=12.45cm,yshift=.2cm]
+\node at (0,1.98){VOLTS/DIV};
+\foreach \i/\a in {0.1/70,0.2/100,0.5/134,1/159,2/192,5/225}{\node[fill=white,inner sep=1pt] at (\a:1.36){\i};}
+\node[fill=white,inner sep=1pt] at (139:1.72){V};
+\node[fill=white,inner sep=1pt] at (0:1.64){mV};
+\end{scope}
+\end{tikzpicture}\end{center}
+\newpage
+\NWPart{实验九　霍尔效应及其应用实验}{9 分\quad\NWField{本实验得分}{13mm}}
+\par\textbf{单选题}　在下列物理量的测量中没有用到霍尔效应原理的是（\quad ）
+\NWTwo{磁场}{半导体霍尔元件的灵敏度}{半导体载流子的浓度}{半导体的电导率}
+\par\textbf{作图计算题}　下表是某同学在测量霍尔元件灵敏度时所得到的数据，测量时取 $I_M=0.6\,\mathrm A$，实验仪上电磁铁的规格为 $3.00\,\mathrm{kGS/A}$。
+\begin{center}\small\begin{tabular}{crrrrc}\toprule
+$I_s$&$V_1$（mV）&$V_2$（mV）&$V_3$（mV）&$V_4$（mV）&$V_H$\\
+（mA）&$+I_s,+B$&$+I_s,-B$&$-I_s,-B$&$-I_s,+B$&\\\midrule
+1.00&2.91&$-3.04$&3.04&$-2.91$&\\
+1.50&4.37&$-4.57$&4.57&$-4.37$&\\
+2.00&5.82&$-6.08$&6.08&$-5.82$&\\
+2.50&7.29&$-7.62$&7.62&$-7.29$&\\
+3.00&8.74&$-9.14$&9.14&$-8.74$&\\
+4.00&11.63&$-12.16$&12.16&$-11.63$&\\\bottomrule
+\end{tabular}\end{center}
+\NWNote{原件题面止于上表，下方方格纸为整理时补加。}
+\begin{center}\begin{tikzpicture}\draw[xstep=.2,ystep=.2,black!13] (0,0) grid (14,8);\draw[step=1,black!36] (0,0) grid (14,8);\end{tikzpicture}\end{center}
+\end{document}

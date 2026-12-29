@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+\newcommand{\ME}{\mathrm{e}}
+
+
+\begin{document}
+\input{archive.tex}
+\NWNote{原题头为“西北大学 2022 级数学分析期中考试题”。2022 级指年级，原卷未列学年和学期。}
+{\small\NWField{学号}{30mm}\hfill\NWField{姓名}{32mm}\hfill\NWField{班级}{32mm}}
+\NWPart{一、求极限}{每题 5 分，共 20 分}
+\NWItem{1.} $\displaystyle\lim_{n\to\infty}\sqrt[n]{3^n+5^n+7^n}$
+\NWSpace{13mm}
+\NWItem{2.} $\displaystyle\lim_{n\to\infty}\frac{n\sqrt n}{\sqrt1+\sqrt2+\cdots+\sqrt n}$
+\NWSpace{13mm}
+\NWItem{3.} $\displaystyle\lim_{x\to\infty}\left(\frac{x+1}{x+5}\right)^x$
+\NWSpace{13mm}
+\NWItem{4.} $\displaystyle\lim_{x\to0}\frac{\ME^{-x^2/2}-1}{\sin 2x\ln(1+3x)}$
+\NWNote{原件第 1 页第 4 小题指数内的分母较淡，按 $2$ 转录。}
+\NWSpace{13mm}
+\NWPart{二}{10 分}
+设集合 $E_1=\left\{\dfrac n{2n+1}\bigm|n=1,2,\ldots\right\}$，$E_2=\left\{\left(1+\dfrac1n\right)^{n+1}\bigm|n=1,2,\ldots\right\}$。分别求 $E_1,E_2$ 的上下确界。
+\NWSpace{19mm}
+\NWPart{三}{10 分}
+设 $f(x)=\dfrac{x}{1-\ME^{\frac{x}{x-1}}}$，求 $f(x)$ 的间断点，并判断其类型。
+\newpage
+\NWPart{四}{10 分}
+设 $f(x)=\dfrac{x+1}{x+2}\sin\dfrac1x,\ x\in(0,1)$，证明 $\displaystyle\lim_{x\to0+0}f(x)$ 不存在。
+\NWSpace{21mm}
+\NWPart{五、利用极限的定义证明}{每小题 5 分，共 10 分}
+\[
+ \text{1. }\lim_{n\to\infty}\frac{n^2+n-5}{3n^2-2n+1}=\frac13
+ \qquad\qquad
+ \text{2. }\lim_{x\to2}\sqrt{2+x+3x^2}=4
+\]
+\NWSpace{21mm}
+\NWPart{六}{10 分}
+设 $\displaystyle\lim_{x\to+\infty}(a\sin x+b\cos x)$ 存在，证明 $a=b=0$。
+\NWSpace{21mm}
+\NWPart{七}{10 分}
+设 $f(x)$ 在 $(a,b)$ 上单增且有上界，证明：$\displaystyle\lim_{x\to b-0} f(x)=A$，其中 $A=\sup\{f(x)\mid x\in(a,b)\}$。
+\NWSpace{21mm}
+\NWPart{八}{10 分}
+设 $a_n=1+\dfrac12+\cdots+\dfrac1n-\ln n$，证明 $\displaystyle\lim_{n\to\infty}a_n$ 存在。
+\NWSpace{21mm}
+\NWPart{九}{10 分}
+设数列 $\displaystyle a_n=\frac{\sin1}{1^2}+\frac{\sin2}{2^2}+\cdots+\frac{\sin n}{n^2},\ n=1,2,\ldots$，利用柯西收敛准则证明 $\displaystyle\lim_{n\to\infty}a_n$ 存在。
+\end{document}

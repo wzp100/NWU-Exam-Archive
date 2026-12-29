@@ -1,0 +1,123 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+
+\begin{document}
+\input{archive.tex}
+\begingroup\small\input{../../../../../../common/exam-dense.tex}
+\NWNote{期末据合订文件名。第二大题分左右栏编号。第三大题第 2 题末项按 $-0.8$ 和 $-0.3$ 分别计算。}
+\NWPart{一、选择填空题}{速查}
+\begin{center}
+\begin{tabularx}{.97\linewidth}{@{}cX@{}}\toprule
+题号&填入内容\\\midrule
+1&A 律、$\mu$ 律（次序不限）\\
+2&一般量化噪声、过载量化噪声（次序不限）\\
+3 至 8&C、D、B、A、C、B\\
+9&仍为高斯过程。稳定线性时不变系统下仍零均值、平稳。\\
+10&信息参量的允许取值是离散的还是连续的。\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\NWSolution{1.}{对数压扩} A 律和 $\mu$ 律均在发送端压缩、接收端扩张。原文“压缩率”按压缩律作答。
+\NWSolution{2.}{增量调制} 缓变时阶梯在输入附近起伏，形成一般量化噪声。陡变时阶梯追不上输入，形成过载量化噪声。
+\NWSolution{3.}{二进制误码率} 在等概、相同平均比特能量和白高斯噪声下，相干 2PSK 采用反极性信号，欧氏距离最大，$P_e=Q(\sqrt{2E_b/N_0})$。差分解码还可能传播相邻判错。
+\NWSolution{4.}{多径时延} 各径相叠的幅相随频率而变，可能出现谱零点，导致波形失真和码间串扰。题目按宽带信号的频率选择性衰落理解。窄带平坦衰落的严重程度另取决于场景。
+\NWSolution{5.}{位定时} 单极性归零矩形脉冲有非零均值，且在码元频率处的脉冲频谱不为零，可直接滤出时钟分量。全宽不归零矩形脉冲该处为零，等概双极性码的均值为零。
+\NWSolution{6.}{传信率} 独立等概 $M$ 进制、码元速率相同时，$R_b=R_B\log_2 M$。$M>2$ 时大于二进制的 $R_B$。D 项末字不清，不影响 A 的比较。
+\NWSolution{7.}{主瓣} 矩形不归零二进制信号有 $R_B=1000\,\mathrm{Bd}$。2ASK 正频率主瓣的首零点为 $f_c\pm R_B$，两者之差 $2R_B=2\,\mathrm{kHz}$。
+\NWSolution{8.}{PAM} 这里按模拟抽样的脉冲幅度调制理解，样值时刻离散，幅度仍可连续变化。若另限定有限电平，则属于数字 $M$-PAM。
+\NWSolution{9.}{线性变换} 高斯随机变量的线性组合仍为高斯变量。若系统稳定且时不变，稳态输出均值为零，功率谱为 $S_y(f)=|H(f)|^2S_x(f)$，自相关只与时差有关。单有线性不能保证平稳。
+\NWSolution{10.}{信号分类} 数字信号用离散取值集合表示信息，模拟信号允许信息参量连续取值。时间上离散本身不足以判为数字信号，第 8 题即为例子。
+
+\endgroup\newpage\begingroup\setlength{\parskip}{0pt}\linespread{1.10}\selectfont\NWPart{二、简答计算题}{每小题 6 分}
+\NWSolution{左栏 1.}{语音非均匀量化}
+语音小幅值出现较多。小幅度区间采用细步长，大幅度区间采用粗步长。由近似量化噪声功率 $\Delta^2/12$ 可见，减小低幅度区间的步长能改善小信号的量化信噪比，扩大满足给定信噪比的动态范围。在相同性能要求下还可减少编码位数。
+\NWSolution{左栏 2.}{线路编码}\par
+规定首个 1 用正脉冲。下表中 $+$、$-$ 表示 $\pm1$，$B$ 为补偿脉冲，$V$ 为破坏交替规则的脉冲。
+\begin{center}\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l*{19}{c}@{}}\toprule
+序号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19\\
+信息&1&0&1&1&0&0&0&0&1&0&1&0&0&0&0&1&1&0&1\\\midrule
+AMI&$+$&0&$-$&$+$&0&0&0&0&$-$&0&$+$&0&0&0&0&$-$&$+$&0&$-$\\
+HDB3&$+$&0&$-$&$+$&0&0&0&$V^+$&$-$&0&$+$&$B^-$&0&0&$V^-$&$+$&$-$&0&$+$\\\bottomrule
+\end{tabular}
+\end{center}
+第 5 至 8 位前有 3 个有效脉冲，用 $000V^+$。第 12 至 15 位前自上个 $V$ 后有 2 个，用 $B^-00V^-$。两个 $V$ 交替，最大连零数为 3。把两组替换恢复为四个零，再把普通非零码取绝对值，得到原 19 位序列。整体反极性也正确。
+\NWSolution{右栏 1.}{Nyquist 第一准则}记收发总冲激响应为 $g(t)$，码元间隔为 $T$。无噪声下，无码间串扰要求在判决时刻满足
+\[
+g(kT)=\begin{cases}1,&k=0,\\0,&k\ne0,\end{cases}
+\qquad \sum_{m=-\infty}^{\infty}G(f-m/T)=T
+\]
+（已归一化主抽样值）。代入 $y(nT)=\sum_k a_k g((n-k)T)$ 得 $y(nT)=a_n$。准则约束抽样点，抽样点之间的波形允许重叠。
+\NWSolution{右栏 2.}{眼图}以恢复时钟触发，把基带接收波形按一个或几个码元周期截段、重叠显示。眼睛张开最大处适宜抽样，竖向开度体现噪声容限，横向开度体现定时容限，交叉区展宽反映定时抖动，轨迹分散也可提示码间干扰。
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=.82cm,font=\small]
+\draw[axis](-1.25,0)--(1.45,0)node[right]{$t/T$};
+\draw[ink,dashed](0,-1.55)--(0,1.50)node[above]{建议抽样点};
+\foreach \d in {-.085,.085}{
+ \draw[sig,domain=-1:1,samples=70]plot(\x,{cos(180*\x)+\d});
+ \draw[sig,domain=-1:1,samples=70]plot(\x,{-cos(180*\x)+\d});
+ \draw[ink](-1,{1+\d})--(1,{1+\d}) (-1,{-1+\d})--(1,{-1+\d});
+}
+\draw[<->,thick,key] (.08,-.88)--node[right,fill=white,inner sep=1pt]{开度}(.08,.88);
+
+\node[below=6pt] at (-.5,0) {$-\frac12$};
+\node[below=6pt] at (.5,0) {$\frac12$};
+\node at(0,-1.83){眼图示意，虚线为定时参考};
+\end{tikzpicture}
+\end{center}
+\NWSolution{右栏 3.}{均衡准则}频域均衡使总传递函数在有效频带内逼近常幅、线性相位。时域均衡直接调节抽头，使总响应在抽样点接近单位冲激序列。可用峰值畸变 $D=\sum_{k\ne0}|g(kT)|/|g(0)|$ 或均方误差 $E[(a_n-y_n)^2]$ 衡量。前者控制最坏串扰，后者兼顾平均噪声影响。
+\NWSolution{右栏 4.}{MSK}最小频移键控是调制指数 $h=1/2$ 的连续相位二进制 FSK，两个频率间隔 $1/(2T_b)$。恒包络、相位连续、带外旁瓣较低，适合非线性功率放大。
+\NWSolution{右栏 5.}{增量调制}一般量化噪声和过载量化噪声。阶梯高度为 $\Delta$、抽样间隔为 $T_s$ 时最大跟踪斜率为 $\Delta/T_s$。提高 $\Delta$ 可减小过载，但会增加缓变区的起伏。
+\newpage
+\endgroup\NWPart{三、综合计算题}{40 分}
+\NWSolution{1.}{32 路 PCM 时分复用}
+\NWStep{1）奈奎斯特带宽}二进制且占空比为 1，有 $T_b=\tau$。理想无码间干扰所需的最小低通带宽 $B_N=1/(2\tau)=R_b/2$。每路按最低抽样率 $f_s=2\times4=8\,\mathrm{kHz}$，每样值若有 $m$ 位，则 $B_N=32f_sm/2=128m\,\mathrm{kHz}$。用后问的 $m=8$ 时为 $1024\,\mathrm{kHz}$。
+\NWStep{2）A 律码率}每样值 1 位极性、3 位段号、4 位段内码，无辅助位，每帧 $32\times8=256$ 位。$R_b=256\times8000=\boxed{2048\,\mathrm{kbit/s}}$。
+\NWStep{3）第一零点}矩形脉冲的频谱因子为 $\sin(\pi f\tau)/(\pi f\tau)$，故单边首零点为 $1/\tau=\boxed{2048\,\mathrm{kHz}}$。它是最小奈奎斯特带宽的 2 倍。由每帧时长 $125\,\mu\mathrm s$ 除以 256 也可得 $\tau\approx0.4883\,\mu\mathrm s$。
+\NWSolution{2.}{A 律 13 折线编码，保留选做题}
+以 $2048$ 为归一化满幅，取 $u=2048|x|$。正为 1、负为 0，段起点 $L$，步长 $d$，段内序号 $j=\lfloor(u-L)/d\rfloor$。按自然码列出，不作线路位翻转。令 $q=L+jd$，中点幅度为 $v=q+d/2$，$\hat x=\operatorname{sgn}(x)v/2048$。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrcrrr@{}}\toprule
+$x$&$u$&$L$&$d$&$j$&极性、段号、段内码&$q$&$v$&$x-\hat x$\\\midrule
+$0.18$&368.64&256&16&7&$1\,101\,0111$&368&376&$-0.00359375$\\
+$0.6$&1228.8&1024&64&3&$1\,111\,0011$&1216&1248&$-0.009375$\\
+$-0.8$&1638.4&1024&64&9&$0\,111\,1001$&1600&1632&$-0.003125$\\\bottomrule
+\end{tabular}
+\end{center}
+不含极性的 11 位线性码按译码中点 $v$ 依次为
+\[
+ 00101111000,\quad 10011100000,\quad 11001100000.
+\]
+若按量化区间下沿 $q$ 书写，则为 $00101110000,\ 10011000000,\ 11001000000$。三项误差的绝对值都未超过半步长 $d/4096$。
+\NWTip{核对}{若末项为 $-0.3$，则 $u=614.4=512+3\times32+6.4$，编码 $0\,110\,0011$，$q=608$，$v=624$。中点码 $01001110000$，下沿码 $01001100000$，$x-\hat x=0.0046875$。}
+\newpage\NWContinue{三、综合计算题}
+\NWSolution{3.}{2FSK 首零点、包络检测与误码率}
+\NWStep{1）频带}每支正频谱的首零点在 $f_i\pm R_B$，最外端为 $680$ 和 $1880\,\mathrm{Hz}$，总宽 $1580-980+2\times300=\boxed{1200\,\mathrm{Hz}}$。
+\NWStep{2）接收机}两支分别取包络，在同一码元的判决时刻比较大小，取包络较大的支路对应的码元。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\coordinate (i) at(0,0);
+\draw(-1.2,0)node[left]{$r(t)$}--(i)node[dot]{};
+\node[box] (c) at(8.95,0){抽样比较};
+\foreach \j/\y/\f in {1/.65/980,2/-.65/1580}{
+ \node[box] (f\j) at(2.28,\y) {带通，$\f$ Hz};
+ \node[box] (e\j) at(5.27,\y) {包络检波};
+ \draw[->](i)|-(f\j);\draw[->](f\j)--(e\j);
+ \draw[->](e\j.east)--node[pos=.46,above=1pt]{$U_{\j}$}([yshift=\y*3mm]c.west);
+}
+\draw[->](c)--++(1.45,0)node[right]{输出};
+\draw[->](8.95,-1.25)node[below]{定时}--(c.south);
+\end{tikzpicture}
+\end{center}
+\NWStep{3）误码率}在等概、白噪声、两支噪声独立的教材模型下，若各带通支路等效噪声带宽取 $2R_B=600\,\mathrm{Hz}$，信号全通过，支路信噪比为 $r=10^{6/10}(2400/600)\approx15.924$。非相干正交检测得 $P_e=\tfrac12\exp(-r/2)\approx\boxed{1.742\times10^{-4}}$。
+若把 6 dB 直接理解为支路信噪比，则 $P_e\approx0.06831$。若采用理想正交积分接收，用 $E_b/N_0=10^{6/10}(2400/300)$ 代替 $r$，则约 $6.07\times10^{-8}$。信道输出信噪比、支路信噪比和比特能量比须按相应带宽换算。
+\end{document}
