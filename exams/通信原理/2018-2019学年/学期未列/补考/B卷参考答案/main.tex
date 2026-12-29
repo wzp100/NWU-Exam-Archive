@@ -1,0 +1,98 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{补考据整理稿，学期被裁。第一大题按校读题面作答，四选一的第 4 题和三、2 的信噪比口径分别讨论。}
+\NWPart{一、选择和填空}{逐项速查}
+\begin{tabularx}{\linewidth}{@{}rXrX@{}}
+\toprule
+1&A，误码率、信息速率&2&C，时间间隔\\
+3&D，$400\,\mathrm{Bd}$&4&A（多电平），无限定时 D\\
+5&A，2DPSK 较大&6&C，2 kHz\\
+7&B，码元末端&8&随参（电离层反射）\\
+9&11010011&10&外同步与自同步\\
+11&相关脉冲的远侧尾项相消&12&各径的多普勒频移不同\\
+13&压扩非均匀量化&14&数字信号\\
+15&颗粒噪声、过载噪声&&\\\bottomrule
+\end{tabularx}
+\NWSolution{1.}{指标}差错比例衡量可靠性，单位时间内传输的信息量反映有效性。\NWSolution{2.}{平稳性}严平稳时任意共同时间平移不改变联合分布，所以 $F_1$ 与时刻无关，$F_2$ 的时间参数可取 $t_2-t_1$。仅有宽平稳条件不足以保证分布平稳。
+\NWSolution{3.}{进制转换}每个十六进制码元携带 $\log_2 16=4$ bit，故 $1600/4=400$ 波特，逆算 $400\times4=1600$。\NWSolution{4.}{最小距离}相同平均符号能量的多电平 PAM 中，$d_{\min}^2=12E_s/(M^2-1)$，进制增加使点距缩小、出错增多。若不限定信号集、带宽及检测方法，单凭信噪比不能普遍断定大小。
+\NWSolution{5.}{相位判决}按常见的二进制差分相移与相干相移比较。令 $\gamma=E_b/N_0$，差分检测误码率为 $\eu^{-\gamma}/2$，相干 BPSK 为 $Q(\sqrt{2\gamma})$，前者在 $\gamma>0$ 时较大。整理稿记作 SDPSK 和 SPSK，按印刷卷的二进制调相校正。\NWSolution{6.}{主瓣}矩形二进制码元 $T_b=1\,\mathrm{ms}$，载波两旁首零点分别距载频 $1/T_b$，主瓣宽 $2/T_b$。
+\NWSolution{7.}{抽样时刻}相关器需在一个符号的完整观测结束后取样，此时匹配滤波器达到设计峰值。\newpage\NWContinue{一、选择和填空}
+\NWSolution{8.}{随参信道}电离层高度、电子密度随时间变化，反射路径时延与衰耗随之变化。
+\NWSolution{9.}{差分编码}按 $b_k=b_{k-1}\oplus a_k$，以 1 为初值依次为 $1,1,0,1,0,0,1,1$。相邻异或可复原绝对码。\NWSolution{10.}{位同步}外同步单送导频，自同步可用非线性变换与窄带提取时钟或用早迟门反馈校时。
+\NWSolution{11.}{尾部}第一类部分响应将相邻两个抽样函数相加，$\sin(\pi u)/(\pi u)+\sin[\pi(u-1)]/[\pi(u-1)]$ 的 $1/u$ 项相消，包络按 $1/u^2$ 衰减。\NWSolution{12.}{频移}不同方向的移动路径产生不同频移，叠加后频谱展宽。
+\NWSolution{13.}{量化}小信号段缩小量化步长，可降低约为 $\Delta^2/12$ 的量化噪声功率。\NWSolution{14.}{离散化}抽样使时间离散，量化使幅度离散。\NWSolution{15.}{增量调制}增量调制中缓变段会在目标上下摆动，陡变段超过最大跟踪斜率时发生过载。
+\NWPart{二、简答}{同步、复接与判决}
+\NWSolution{1.}{同步层次}采用相干解调的接收机需恢复同频同相载波。按符号间隔抽样判决的数字系统需要位同步。群同步码应有尖锐的自相关主峰、低旁瓣，与普通数据片段相混淆的概率小，还应兼顾开销和捕获速度。
+\NWSolution{2.}{时分复接}采样率取 $2\times4000=8000\,\mathrm{Hz}$，每路 $8\times8000=64\,\mathrm{kbit/s}$。每帧 32 个八位时隙，线路速率 $32\times64=2048\,\mathrm{kbit/s}$。30 路话音净荷共 $1920\,\mathrm{kbit/s}$，其余 $128\,\mathrm{kbit/s}$ 供同步与信令使用。
+\NWSolution{3.}{似然比}令 $p_i(r)$ 是发送 $s_i$ 后的观测密度，先验概率为 $P_i$。等差错代价下，选后验概率最大者可逐点减小出错概率。二元时比较
+\[
+ \frac{p_1(r)}{p_0(r)}\mathop{\gtrless}_{0}^{1}\frac{P_0}{P_1}.
+\]
+这就是最小差错概率准则的似然比实现。若等先验，门限为 1，即选条件密度较大者，通常称最大似然准则。一般的似然比检验也可按代价或虚警约束另设门限。
+\newpage\NWContinue{二、简答}
+\NWSolution{4.}{调制波形}每码元含 $4800/2400=2$ 个周期。2ASK 令 1 发送单位余弦，0 不发。2PSK 令 1 相位为 0，0 相位为 $\pi$。
+\begin{center}
+\begin{tikzpicture}[x=1.37cm,y=.62cm,font=\small]
+\foreach \i in {0,...,9}{\draw[gray,dashed](\i,1.17)--(\i,-4.03);\node[below]at(\i,-4.02){\i};}
+\foreach \y/\t in {0/2ASK,-3/2PSK}{\draw[axis](-.12,\y) node[left]{\t}--(9.4,\y);}
+\foreach \i/\v in {0/1,1/0,2/1,3/0,4/1,5/1,6/1,7/0,8/1}{
+ \node at(\i+.5,1.65){\v};
+ \draw[sig,domain=0:1,samples=64]plot({\i+\x},{\v*cos(720*\x)});
+ \draw[ink,thick,domain=0:1,samples=64]plot({\i+\x},{-3+(2*\v-1)*cos(720*\x)});}
+\node[right]at(9,-4.46){$t/T_b$};
+\end{tikzpicture}
+\end{center}
+\NWPart{三、综合计算题}{30 分}
+\NWSolution{1.}{A 律编码 · 10 分}\par
+幅值 948 位于 $[512,1024)$，段码 110，步长 $(1024-512)/16=32$。由 $948=512+13\times32+20$，段内码 1101，负极性码 0，折叠码组为 $\boxed{0\,110\,1101}$（不加传输翻转）。
+\[
+ \hat x=-(928+16)=-944,\qquad x-\hat x=-4.
+\]
+误差绝对值 $4<16$。若计算编码器下沿残差，取 $-928$ 得 $-20$。对应的无符号 11 位线性幅度码，中点 $944$ 为 $01110110000$，下沿 $928$ 为 $01110100000$。若直接问原幅度 $948$，则为 $01110110100$。
+\NWSolution{2.}{基带线码与 2FSK · 20 分}\par
+\NWStep{（1）逐位编码}首个传号码取正。AMI 遇 1 改变极性，遇 0 保持零电平。HDB$_3$ 的首个四连零前有 1 个传号，置 $000V$。第二块前有 2 个传号，置 $B00V$。
+\begin{center}\small
+\begin{tabular}{@{}l*{9}{c}@{}}\toprule
+位置&1&2&3&4&5&6&7&8&9\\
+信码&1&0&0&0&0&0&1&0&1\\
+AMI&$+$&0&0&0&0&0&$-$&0&$+$\\
+HDB$_3$&$+$&0&0&0&$V^+$&0&$-$&0&$+$\\\midrule
+位置&10&11&12&13&14&15&16&17&18\\
+信码&0&0&0&0&1&1&0&1&1\\
+AMI&0&0&0&0&$-$&$+$&0&$-$&$+$\\
+HDB$_3$&$B^-$&0&0&$V^-$&$+$&$-$&0&$+$&$-$\\\bottomrule
+\end{tabular}
+\end{center}
+检验时两次破坏脉冲异号。把两块替换成 0000 后恢复原 18 位序列。
+\newpage\NWContinue{三、综合计算题}
+\NWStep{2.（2）A．零点带宽}矩形码元下每个支路的主瓣半宽 $R_B=500\,\mathrm{Hz}$，最外首零点为 $1000-500=500$ 与 $3000+500=3500\,\mathrm{Hz}$。总宽 $3000\,\mathrm{Hz}$，小于信道宽度 4000 Hz，仍须正确对准中心频率。两频率在一个码元内分别完成 2、6 周，满足正交条件。
+\NWStep{B．误码率}取等概二进制、加性白高斯噪声、理想正交非相干接收，单边噪声谱密度 $N_0$。若题设 4 在整个 4000 Hz 信道内测得，$S/(N_0B)=4$，故
+\[
+ \gamma_b=\frac{S}{R_BN_0}=\frac{4\times4000}{500}=32,\quad
+ P_e=\tfrac12 \eu^{-\gamma_b/2}=\tfrac12\eu^{-16}\approx5.63\times10^{-8}.
+\]
+\NWTip{核对}{要区分噪声带宽。若教材用宽 $2R_B$ 的矩形支路带通近似包络检波，支路比为 $r=4\times4000/(2\times500)=16$，按该近似 $P_e=\eu^{-r/2}/2\approx1.68\times10^{-4}$。若题中 4 已直接指 $E_b/N_0$，才有 $\eu^{-2}/2$。}
+\NWStep{2.（3）组成框图}发送端由二进制码控制开关，接收端对同一码元的两路包络比较大小。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[box](f1)at(0,.65){$1\,\mathrm{kHz}$};\node[box](f2)at(0,-.65){$3\,\mathrm{kHz}$};
+\node[box](sw) at(2,0){选频开关};\node[box](ch)at(4.1,0){信道};
+\node[box](c)at(11.2,0){比较判决};
+\foreach \i/\y/\f in {1/.68/1,2/-.68/3}{
+\node[box](bp\i)at(6.6,\y){$\f\,\mathrm{kHz}$ 带通};
+\node[box](de\i)at(9,\y){包络检波};
+\draw[->](f\i.east)--([yshift=\y*2mm]sw.west);\draw[->](ch.east)--++(.22,0)|-(bp\i);\draw[->](bp\i)--(de\i);\draw[->](de\i.east)--([yshift=\y*2mm]c.west);}
+\draw[->](sw)--(ch);\draw[->](11.2,-1.25)node[below]{定时}--(c.south);\draw[->](2,1.42) node[above]{信码}--(sw);
+\draw[->](c)--++(1.1,0)node[right]{输出};
+\end{tikzpicture}
+\end{center}
+\end{document}

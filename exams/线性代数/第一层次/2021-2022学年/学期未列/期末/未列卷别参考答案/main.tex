@@ -1,0 +1,104 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+
+\begin{document}
+\input{archive.tex}
+\input{../../../../../../../common/exam-dense.tex}
+\NWNote{同一文件所附答案未署名。第五题补充奇异矩阵情形，第六题并列基变换与坐标变换的两种约定。}
+\NWPart{一、填空题}{每空 3 分}
+\begin{center}\renewcommand\arraystretch{1.34}
+\begin{tabular}{cl@{\qquad}cl}\toprule
+1&$4$&5&$\begin{pmatrix}s&t\\-s&-t\end{pmatrix}$，$s,t$ 任意\\
+2&$-5$&6&$2$\\
+3&$(A+3E)/4$&7&$-1$\\
+4&$a,b,c$ 两两不同&8&$t>2$\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{按列展开} 将第二列改为全 $1$ 不影响该列代数余子式。新第二列减去第一列后仅第 $3$ 行为 $-1$，故
+\[
+ A_{12}+A_{22}+A_{32}+A_{42}
+ =(-1)(-1)^{3+2}\begin{vmatrix}1&0&0\\1&2&1\\1&0&2\end{vmatrix}=4 .
+\]
+逐项计算所得的四个代数余子式依次为 $6,8,-4,-6$。
+\NWSolution{2.}{迹的循环性} $\beta^T\alpha=\operatorname{tr}(\alpha\beta^T)=1-6+0=-5$。可取 $\alpha=(1,2,0)^T,\beta=(1,-3,2)^T$ 直接验内积。
+\NWSolution{3.}{构造逆矩阵} 两因子可交换，且 $(A+E)(A+3E)=A^2+4A+3E=4E$，故 $(A+E)^{-1}=(A+3E)/4$。
+\NWSolution{4.}{范德蒙德行列式} 将三个向量作行排列，行列式为 $(b-a)(c-a)(c-b)$。非零当且仅当三个数两两不同。若有相等值则出现重复行。
+\NWSolution{5.}{按列求零空间} 由 $(A-E)B=O$，$A-E$ 是二阶全 $1$ 阵，故 $B$ 的每一列分量和都为零。反之上述任意 $s,t$ 都使 $AB=B$。
+\NWSolution{6.}{极大无关组} $\beta_3=\beta_1-\beta_2,\ \beta_4=2\beta_1-\beta_2$。比较 $\alpha_2,\alpha_3$ 的系数可知 $\beta_1,\beta_2$ 线性无关，故维数为 $2$。
+\NWSolution{7.}{伴随矩阵} $-2$ 为 $A$ 的特征值。因 $|A|=2$，$A^*=2A^{-1}$，在对应特征向量上特征值为 $2/(-2)=-1$。
+\NWSolution{8.}{顺序主子式} 对称矩阵 $\begin{pmatrix}t&1&-1\\1&2&1\\-1&1&2\end{pmatrix}$ 的顺序主子式依次为 $t,2t-1,3(t-2)$，全正等价于 $t>2$。边界 $t=2$ 时 $(1,-1,1)^T$ 是零向量以外的零空间元素，可排除等号。
+\newpage
+\NWPart{二、行列式}{秩一更新}
+设 $u=(1,2,\ldots,n)^T$，则所求为 $\det(E+uu^T)$。沿 $u$ 方向有 $(E+uu^T)u=(1+u^Tu)u$。在正交补上有 $(E+uu^T)v=v$。这两部分维数和为 $n$，故
+\[
+ \boxed{D=1+u^Tu=1+\frac{n(n+1)(2n+1)}6}.
+\]
+验算时按列多线性展开，选两列以上来自 $uu^T$ 的项都因列相关为零。只选第 $j$ 列来自 $uu^T$ 时贡献 $j^2$，未选时贡献 $1$。
+\NWPart{三、求矩阵}{伴随矩阵}
+原式等价于 $(A-2E)(XA^*+E)=O$。由
+\[
+ \det(A-2E)=\begin{vmatrix}1&1\\1&2\end{vmatrix}=1,\qquad\det A=11
+\]
+知可左消 $A-2E$，且 $(A^*)^{-1}=A/11$。因此
+\[
+ \boxed{X=-\frac1{11}\begin{pmatrix}3&1\\1&4\end{pmatrix}} .
+\]
+此时 $XA^*=-E$，原式左右两边均为零矩阵。
+\NWPart{四、线性方程组}{先分离参数，再分类}
+第二式减第三式得 $bx_2=2$，代入第三式得 $x_1=-2x_3$。连同第一式，等价条件为
+\[
+ bx_2=2,\qquad x_1=-2x_3,\qquad (1-2a)x_3=2-2x_2 .
+\]
+\begin{itemize}
+\item $b=0$ 时第一条矛盾，\textbf{无解}。
+\item $b\ne0,\ a\ne1/2$ 时 \textbf{唯一解}，$x_2=2/b,\ x_3=(2-4/b)/(1-2a),\ x_1=-2x_3$。
+\item $b\ne0,\ a=1/2$ 时必须有 $x_2=1$。若 $b\ne2$ 则 \textbf{无解}。若 $b=2$ 则 \textbf{无穷多解}，
+\[
+ \boxed{x=(0,1,0)^T+s(-2,0,1)^T,\quad s\in\mathbb R}.
+\]
+\end{itemize}
+系数行列式 $b(2a-1)$ 恰在唯一解分支非零。无穷多解分支中将 $(-2s,1,s)$ 代回三式分别得到 $2,6,4$。
+\newpage
+\NWPart{五、伴随矩阵的特征向量}{同时处理奇异矩阵}
+直接按代数余子式求伴随矩阵并乘给定列向量，得
+\[
+ A^*\bm x=
+ \begin{pmatrix}
+ 3b-a^2&2a-3&a-2b\\
+ a-6&4&4-2a\\
+ 2a-b&1-2a&2b-2
+ \end{pmatrix}\begin{pmatrix}1\\-1\\2\end{pmatrix}
+ =\begin{pmatrix}3-a^2-b\\-3a-2\\4a+3b-5\end{pmatrix}.
+\]
+若其等于 $\lambda(1,-1,2)^T$，由第二分量 $\lambda=3a+2$，再由第一、三分量分别得 $b=1-3a-a^2$ 和 $3b=2a+9$。消去 $b$ 即 $(a+3)(3a+2)=0$。故
+\[
+ \boxed{(a,b)=(-3,1)\quad\text{或}\quad(-2/3,23/9)}.
+\]
+\NWTip{原解漏解}{配套解只处理了 $\det A\ne0$。第一组 $\det A=-35$，$A^*\bm x=-7\bm x$。第二组 $\det A=0$，直接代入得 $A^*\bm x=0$，仍满足特征向量定义。不能先用 $A^{-1}$ 排除第二组。}
+\NWPart{六、两组基}{列坐标与过渡矩阵}
+将两组基向量作列，记所得矩阵为 $U,V$。按 $V=UP$ 约定，
+\[
+ P=U^{-1}V=\begin{pmatrix}2&1&1\\-1&1&0\\0&-1&1\end{pmatrix},
+ \qquad P^{-1}=\frac14\begin{pmatrix}1&-2&-1\\1&2&-1\\1&2&3\end{pmatrix}.
+\]
+由 $Ux=Vy$ 得 $x=Py$，即从坐标 $x$ 到坐标 $y$ 的矩阵为 $P^{-1}$。要求 $y=Cx$，故
+\[
+ (E-PC)x=\begin{pmatrix}1&-1&-1\\0&0&0\\0&1&0\end{pmatrix}x=0
+ \ \Longrightarrow\quad x=s(1,0,1)^T,\quad y=s(0,0,1)^T .
+\]
+于是 $\boxed{\alpha=s(2,1,1)^T,\ s\ne0}$。验算 $\alpha_1+\alpha_3=\beta_3$。
+\newpage
+\NWPart{七、正交变换}{秩与迹}
+原二次型矩阵 $H=\begin{pmatrix}1&-1&1\\-1&a&b\\1&b&1\end{pmatrix}$ 与 $\operatorname{diag}(3,0,0)$ 正交相似，故秩为 $1$。第二行必为第一行的相反数，得 $\boxed{a=1,b=-1}$，迹也正好为 $3$。此时 $f=(x_1-x_2+x_3)^2$。取
+\[
+ x=Qy,\qquad Q=\left(\frac{(1,-1,1)^T}{\sqrt3},\
+ \frac{(1,1,0)^T}{\sqrt2},\ \frac{(-1,1,2)^T}{\sqrt6}\right).
+\]
+三列两两正交且长度为 $1$，代入得 $x_1-x_2+x_3=\sqrt3y_1$，即 $f=3y_1^2$。
+\NWTip{正交化校对}{若从 $(-1,0,1)^T$ 减去它在 $(1,1,0)^T$ 上的投影，应得 $(-1/2,1/2,1)^T$。归一化后即为上述第三列。}
+\NWPart{八、列向量组等价}{子空间包含}
+令 $U,V$ 分别为 $A,B$ 的列空间。拼接矩阵的列空间恰为 $U+V$。已知 $\dim U=\dim V=\dim(U+V)$，又 $U,V$ 都包含于 $U+V$，有限维下必有 $U=U+V=V$。故两组列向量可互相线性表示，等价。
+\NWStep{等价的矩阵表述}
+$B$ 的每一列都落在 $A$ 的列空间内，可逐列取系数拼成 $X\in\mathbb R^{n\times p}$，使 $B=AX$。同理存在 $Y\in\mathbb R^{p\times n}$ 使 $A=BY$。这也表明列数不同并不妨碍两组向量等价。
+\end{document}

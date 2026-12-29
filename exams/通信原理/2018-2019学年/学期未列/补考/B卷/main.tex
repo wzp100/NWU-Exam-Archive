@@ -1,0 +1,77 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{原卷第 1 页卷头右侧被裁，学期未见。“补考”据整理稿，原卷可辨 B 卷。}
+{\small 原卷 2 页\hfill 总分\NWBlank}
+\NWPart{一、选择填空题}{30 分，每空 2 分}
+\begingroup\setlength{\parskip}{0pt}
+\begin{enumerate}[itemsep=4pt]
+\item 在现有数字通信系统中，其可靠性和有效性可用下面哪对指标来表示\NWPick？
+\NWTwo{误码率和信息速率}{误码率和误信率}{码速率和信息速率}{均不〔右缘缺字〕}
+\item 平稳随机过程的统计特性不随时间的推移而不同，其一维分布与时间无关，二维分布只与\NWPick 有关。
+\NWFour{时间起点}{时间终点}{时间间隔}{都不对}
+\item 已知二进制信号的传输速率为 $1600\,\mathrm{b/s}$，变换成 16 进制数字信号时，码速率为\NWPick。
+\NWFour{50}{100}{200}{400}
+\item 在信噪比相同的情况下，多进制系统比二进制系统的误码率\NWPick。
+\NWFour{大}{小}{一样}{不定}
+\item 若发送信号的比特能量相同，信道中加性白噪声的功率谱密度相同，2DPSK 误码率比 2PSK\NWPick。
+\NWFour{大}{小}{一样}{不定}
+\item 设数据序列是速率为 $1\,\mathrm{kbit/s}$ 的独立等概二进制序列，若将此信号调制为 2ASK，则已调信号的主瓣带宽为\NWPick kHz。
+\NWFour{0.5}{1}{2}{4}
+\item 在二进制最佳接收机中，其判决器的抽样时刻在\NWPick 地方。
+\NWFour{码的中间}{码的末端}{码的前端}{码的任何位置}
+\item 调制信道分为恒参和随参信道，短波电离层反射信道属于\NWBlank 信道。
+\item 已知绝对码序列为 00111010，其相对码序列为\NWBlank（参考码为 1）。
+\item 在数字通信系统中，提取位同步的方法有\NWBlank[5cm]。
+\end{enumerate}
+\newpage
+\NWContinue{一、选择填空题}
+\begin{enumerate}[start=11,itemsep=4pt]
+\item 采用部分响应技术可提高频带利用率，并使冲击响应尾巴衰减速度加快，这是由于\NWBlank[18mm]。
+\item 信号在随参信道中传输时，产生频率弥散的主要原因是\NWBlank[4cm]。
+\item 改善小信号的量化信噪比，通常可采用\NWBlank 技术。
+\item 在时间上及幅度上均离散的信号，称为\NWBlank 信号。
+\item 简单增量调制中所产生的两种量化噪声是\NWBlank[5cm]。
+\end{enumerate}
+\endgroup
+\NWNote{第 1 题 D 项右端缺失。第 5、6 题右缘按印刷件和整理稿合读。另一份同卷印刷图可辨第 8 题“短波”和第 9 题括号内的“1”。参考码的说明取自整理稿。}
+\NWPart{二、简答题}{40 分，每小题 10 分，共 4 小题}
+\begin{enumerate}
+\item 请说明什么样的系统需要载波同步，什么样的系统需要位同步，群同步码需要具有什么样的特点？
+\NWSpace{20mm}
+\item PCM30/32 中，每路话音信号的带宽为 $4\,\mathrm{kHz}$，采用奈奎斯特速率抽样，8 位编码，求每路的抽样速率和系统的信息传输速率。
+\NWSpace{20mm}
+\item 什么是最小差错概率准则？什么是似然比准则？什么是最大似然比准则？
+\NWSpace{20mm}
+\item 已知信息代码为 101011101，已知码速率为 2400 波特，载波频率为 $4800\,\mathrm{Hz}$，分别画出 2ASK、2PSK 的波形图。
+\NWSpace{23mm}
+\end{enumerate}
+\newpage\NWPart{三、综合计算题}{30 分}
+\begin{enumerate}
+\item （10 分）语音信号 $m(t)$ 采用 13 折线 A 律进行编码。若 $m(t)$ 的一个抽样脉冲值为 $-948$ 量化单位，采用折叠二进制编码方式。
+\begin{enumerate}
+\item 试求此时编码器输出的 PCM 码组和量化误差。
+\item 写出该码组对应的均匀量化 11 位码。
+\end{enumerate}
+\NWSpace{38mm}
+\item （20 分）已知二进制信息序列 $\{a_n\}=100000101000011011$，传码率 $R_B=500$ 波特。
+\begin{enumerate}
+\item 求出其相应的 AMI 码和 HDB$_3$ 码。
+\item 若采用 2FSK 的方式在有效带宽为 4000 Hz 的传输信道上传送二进制信息序列。设 $f_1=1000\,\mathrm{Hz}$，$f_2=3000\,\mathrm{Hz}$，信道输出信噪比为 4。
+\begin{enumerate}[label=\Alph*.]
+\item 求 2FSK 信号的零点带宽。
+\item 求采用包络检波法解调时系统的误码率。
+\end{enumerate}
+\item 画出该系统框图。\NWSpace{35mm}
+\end{enumerate}
+\end{enumerate}
+\NWNote{原卷第 1 页和第 2 页分别见合订件第 6、4 页。整理稿标作 2018 补考，漏记一、3 的 16 进制转换条件，按印刷卷恢复。}
+\end{document}

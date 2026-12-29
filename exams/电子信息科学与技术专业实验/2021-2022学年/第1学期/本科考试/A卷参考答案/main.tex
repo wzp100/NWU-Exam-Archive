@@ -1,0 +1,162 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage{listings}
+\lstset{language=Verilog,basicstyle=\small\ttfamily,keywordstyle=\color{ink}\bfseries,commentstyle=\color{tealnote},numberstyle=\scriptsize\color{gray},tabsize=2,showstringspaces=false,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+
+\newcommand{\gap}[1]{\underline{\hspace{6.3pt}（#1）\hspace{6.3pt}}}
+\newcommand{\pinsource}{见 \href{https://www.terasic.com.tw/wiki/images/f/f2/DE2\_115\_manual.pdf}{Terasic DE2-115 手册}表 4-1、4-3。LED 为高电平点亮，红灯所在 I/O 标准为 2.5 V。滑动开关的 I/O 标准按 JP7 实际设置。约束前应核对随板工程的引脚表。}
+\newcommand{\pinsteps}{在 Quartus II 建立对应开发板器件的工程，编译分析顶层端口。在 Pin Planner 中按上表设置 Location 和 I/O Standard。完成全编译，检查无引脚冲突，用 USB-Blaster 经 JTAG 下载生成的 \texttt{.sof}。逐一拨动开关，稳定后检查输出。}
+
+\newcommand{\mimoref}{\href{https://www.zte.com.cn/china/about/magazine/zte-communications/2011/2/cn\_653/225103.html}{《自适应多天线技术》}}
+\newcommand{\niref}{\href{https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z000000kEjvSAE}{NI 关于 MAX 自检的说明}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{本解析仅覆盖原件可见的 60 分。第三大题原标 22 分，仅见第 1 题 10 分。}
+\begingroup\small\setlength{\parskip}{0pt}
+\NWPart{一、填空速查}{20 空，每空 1 分}
+\begin{center}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{.99\linewidth}{cXcX}\toprule
+空号&答案&空号&答案\\\midrule
+1&原理图输入&11&加法\\
+2&硬件描述语言输入&12&单位延时\\
+3&运动矢量&13&反向传播\\
+4&预测误差（残差）&14&单端\\
+5&三步搜索（TSS）&15&差分\\
+6&菱形搜索（DS）&16&归一化\\
+7&空间分集&17&自检（Self-Test）\\
+8&空间复用&18&带通\\
+9&和（线性叠加）&19&带阻\\
+10&高&20&NI-DAQmx\\\bottomrule
+\end{tabularx}
+\end{center}
+\NWPart{一、逐题说明}{}
+
+\NWSolution{1.}{硬件设计}　原理图以元件和连线描述，HDL 可用 Verilog 或 VHDL 等描述组合和时序逻辑。
+\NWSolution{2.}{运动补偿}　设解码端有相同的参考帧 $R$，运动矢量 $\boldsymbol v$ 给出预测位置。当前块 $B(\boldsymbol p)=R(\boldsymbol p+\boldsymbol v)+e(\boldsymbol p)$。残差 $e$ 也须无损保存才可完全恢复；对残差量化则只能近似恢复。
+\NWSolution{3.}{快速块匹配}　三步搜索逐步缩小搜索步长，菱形搜索用大、小菱形模板寻找匹配点。二者一般可减少候选点，但不保证取得穷尽搜索的全局最小值。题目未限定唯一算法组合。
+\NWSolution{4.}{MIMO}　发射和接收两端都用多根天线。空间分集利用不同衰落路径提高可靠性，空间复用同时传送独立数据流，容量增益与信道矩阵的秩有关。此处按技术分类作答，若按天线配置分则是多天线发射与多天线接收。参见\mimoref。
+\NWSolution{5.}{正交展开}　若函数集完备，$x=\sum_k c_k\phi_k$，其中 $c_k=\langle x,\phi_k\rangle/\|\phi_k\|^2$，每项即一个投影分量。
+\NWSolution{6.}{均方误差}　按正交投影取系数，增加谐波项不会增加均方误差。间断点附近仍可能出现吉布斯振荡，不能保证每个采样点误差都减小。
+\newpage\NWContinue{一、逐题说明}
+\NWSolution{7.}{滤波器结构}　如 $y[n]=b_0 x[n]+b_1x[n-1]$ 用到乘常数、相加、延迟一拍。
+\NWSolution{8.}{误差反传}　前向得到输出，反向用链式法则求梯度，按损失下降方向更新参数。
+\NWSolution{9.}{接线}　单端对公共参考测量，差分每路测正、负两端之差。若两线都叠加相同噪声，理想差分可消去它。
+\NWSolution{10.}{量纲}　对非恒定特征用训练集的 $z=(x-x_{\min})/(x_{\max}-x_{\min})$，恒定列可置零。测试集复用训练尺度，超出训练范围时可能越界。
+\NWSolution{11.}{设备检查}　原印“IN”据同页第 13 题及产品名称按 NI 理解。在 MAX 选设备运行自检；要进一步观察实际读数可用测试面板。参见 \niref。
+\NWSolution{12.}{通带位置}　带通保留中间一段，带阻衰减该段。全通幅度恒定，可改变相位。
+\NWSolution{13.}{驱动与开发环境}　NI-DAQmx 提供设备访问及采样时钟、通道、读写等 VI。MAX 用于管理配置，LabVIEW 是编程环境。
+
+\endgroup
+
+\NWPart{二、简答题}{每小题 6 分，共 30 分}
+\NWSolution{1.}{小波压缩}\par
+对行、列分别用低通和高通滤波后抽取，得到 LL、LH、HL、HH 四个子带。再分解 LL，可同时表示粗尺度轮廓与细尺度边缘。小波基兼具空间和频率定位能力，许多自然图像的能量集中在少量系数中。对重要系数精细量化，对小系数粗量化或置零，再对大量零及非零值作熵编码。可从粗到细渐进重建；整幅变换还可减轻固定小块独立编码造成的块边界。小波变换本身只是可逆的表示变换，压缩主要来自量化和编码。
+
+\newpage\NWContinue{二、简答题}
+\NWSolution{2.}{3-8 译码器硬件测试}\par
+约定 $A$ 为最高位，$C$ 为最低位，译码高有效，板载资源可按下表绑定。
+\begin{center}
+\begin{tabular}{cll}\toprule
+顶层端口&板载器件&封装位置（加前缀 \texttt{PIN\_}）\\\midrule
+A、B、C&SW[2]、SW[1]、SW[0]&AC27、AC28、AB28\\
+Out[0] 至 Out[3]&LEDR[0] 至 LEDR[3]&G19、F19、E19、F21\\
+Out[4] 至 Out[7]&LEDR[4] 至 LEDR[7]&F18、E18、J19、H19\\\bottomrule
+\end{tabular}
+\end{center}
+\pinsource
+
+\pinsteps
+\begin{center}
+\begin{tabular}{c*{8}{c}}\toprule
+ABC&000&001&010&011&100&101&110&111\\
+亮灯编号&0&1&2&3&4&5&6&7\\\bottomrule
+\end{tabular}
+\end{center}
+例如 $101_2=5$，仅 Out[5] 为高，故只亮 LEDR[5]。若逻辑低有效，则相应编号的灯是唯一熄灭的灯。若设计把 A 作为最低位，应对调 A、C 绑定或相应调整期望表。
+
+\NWSolution{3.}{模板法车牌识别}\par
+\begin{enumerate}[itemsep=2pt]
+\item \NWStep{采集和预处理}　获得车辆图像，校正照明，按需灰度化、降噪和增强对比度。
+\item \NWStep{定位}　利用牌照颜色、密集竖直边缘和连通区域的长宽比筛选候选框，裁出车牌。
+\item \NWStep{校正与分割}　校正倾斜和透视，二值化后清除外框和孤立噪点。利用垂直投影的谷值或连通域边界分成单字符。
+\item \NWStep{识别}　字符对齐，缩放至统一网格。对图像 $X$ 与同尺寸模板 $T_j$ 计算 $d_j=\sum_{u,v}(X_{uv}-T_{j,uv})^2$，选距离最小的类别。完全重合时 $d_j=0$。
+\item \NWStep{组合与复核}　按字符位置的合法类别及车牌格式校验。若首选和次选得分过近，保留候选或提示复核，避免强行判读。
+\end{enumerate}
+
+\newpage
+\NWContinue{二、简答题}
+\NWSolution{4.}{FIR 与 IIR 比较}\par
+\begin{center}
+\renewcommand{\arraystretch}{1.33}
+\begin{tabularx}{.99\linewidth}{lXX}\toprule
+项目&FIR&IIR\\\midrule
+结构&有限长冲激响应。典型非递归结构只需输入延迟线。&无限长冲激响应。差分方程还含过去的输出，存在反馈。\\
+所需阶数&过渡带越窄，通常要求越高的阶数。&借助极点，通常可用较低阶数实现相近的幅频曲线。\\
+乘法量&$N$ 阶直接型每样本一般 $N+1$ 次。对称系数可把相应输入相加后共用乘法器。&分子 $M$ 阶、分母 $N$ 阶且 $a_0=1$ 时一般为 $M+1+N$ 次。满足同一指标时总量常较小。\\
+相位&实系数满足对称或反对称可实现严格广义线性相位。&一般为非线性相位，常规因果稳定、非平凡的 IIR 不能实现严格线性相位。\\
+设计方法&窗函数法、频率采样法、等波纹逼近。&巴特沃斯、切比雪夫等模拟原型，再作双线性变换或脉冲响应不变变换。\\
+估计阶数&例如 Kaiser 窗近似 $N\approx(A_s-8)/(2.285\Delta\omega)$，其中过渡宽度用弧度/采样。&按通阻带边缘及容限由原型公式求最小阶数，双线性变换时先预畸变。\\
+稳定性&有限系数的非递归 FIR 必为 BIBO 稳定。&因果系统须核约简后所有极点严格在单位圆内。\\\bottomrule
+\end{tabularx}
+\end{center}
+例如 20 阶对称 FIR 有 21 个抽头，可先把对称位置两两相加，再用 11 个独立系数相乘。表中按每样本乘法次数计，硬件可通过分时复用改变物理乘法单元数量。
+
+\NWSolution{5.}{JPEG 压缩框图}\par
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,font=\small,box/.style={draw,rounded corners=2pt,minimum height=8.4mm,minimum width=42mm,align=center}]
+\node[box](in)at(0,0){读入 RGB 图像};
+\node[box](y)at(5,0){转 YCbCr\\按需色度降采样};
+\node[box](blk)at(10,0){边缘补齐，分 $8\times8$ 块\\8 位样值减 128};
+\node[box](dct)at(10,-1.65){二维 DCT};
+\node[box](quant)at(5,-1.65){按表量化并取整};
+\node[box](zig)at(0,-1.65){Z 字形扫描};
+\node[box](dc)at(0,-3.36){DC 按分量作差分\\AC 作零游程编码};
+\node[box](code)at(5,-3.36){Huffman 编码\\附加幅度位};
+\node[box](out)at(10,-3.36){组织标记、表及扫描数据\\写出 JPEG 文件};
+\foreach\a/\b in{in/y,y/blk,blk/dct,dct/quant,quant/zig,zig/dc,dc/code,code/out}{\draw[->](\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+逐块重复变换到编码阶段。量化是主要有损环节。例如一块灰度值均为 128，平移后全零，DCT 和量化后仍为零，AC 部分直接发块结束符即可。
+
+\newpage
+\NWPart{三、设计题}{可见 10 分}
+\NWSolution{1.}{模 16 或 64 的计数器}\par
+\NWStep{状态与控制}　用 6 个触发器覆盖 $0\sim63$，约定 \texttt{sel64}=0 时模 16，为 1 时模 64，\texttt{rst} 为同步高有效清零。模值选择用一个条件运算符完成，终值取模数减 1。
+\begin{lstlisting}
+module mod_counter (
+    input wire clk,
+    input wire rst,
+    input wire sel64,
+    output reg [5:0] q
+);
+    wire [5:0] last;
+    assign last = sel64 ? 6'd63 : 6'd15;
+
+    always @(posedge clk) begin
+        if (rst || (q >= last))
+            q <= 6'd0;
+        else
+            q <= q + 6'd1;
+    end
+endmodule
+\end{lstlisting}
+\NWStep{周期校验}　复位后模 16 的序列为 $0,1,\ldots,15,0$，模 64 为 $0,1,\ldots,63,0$，分别经历 16 和 64 次上升沿回到零。终值也占一拍，若把终值设为 16，实际会多计一拍。
+
+\NWStep{切换边界}　使用“大于等于”可处理从模 64 缩到模 16 时计数已越界的情况。如当前为 37，切小后下一拍归零；当前为 14 则下一拍到 15，再归零。反向切换时，若当前为 15 且已选模 64，下拍到 16。约定选择信号在采样沿前已稳定，板上异步开关应先同步。
+
+\begin{center}
+\begin{tikzpicture}[thick,font=\small,>=Stealth]
+\foreach \y/\m/\last/\p in {2/16/15/14,0/64/63/62}{
+\node[left]at(0,\y){模 \m};
+\foreach \x/\t in {1/0,3/1,7/\p,9/\last}{\node[draw,circle,minimum size=8mm](n\x)at(\x,\y){\t};}
+\node(n5)at(5,\y){$\cdots$};
+\foreach\a/\b in{1/3,3/5,5/7,7/9}{\draw[->](n\a)--(n\b);}
+\draw[->](n9.south)--++(0,-.55)-|(n1.south);
+}
+\end{tikzpicture}
+\end{center}
+
+\end{document}
