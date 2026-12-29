@@ -1,0 +1,109 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{三、3 的指数及四、3 的系数不清，先保留参数，再代入原图暂读值。}
+\begingroup\setlength{\parskip}{0pt}\linespread{1.12}\selectfont
+\NWPart{一、简答题}{基本概念}
+\NWSolution{1.}{移位和因果}记系统为 $\mathcal T$。若 $\mathcal T[f(t-t_0)]=y(t-t_0)$ 对一切输入和时移均成立，则时不变。若到 $t_0$ 为止相同的两输入在 $t_0$ 给相同输出，则系统因果。对 LTI 系统等价于 $t<0$ 时 $h(t)=0$。
+\NWSolution{2.}{周期频谱}常见分段光滑连续周期信号的谱线离散，位于基频的整数倍，复系数模随谐波次数趋于无穷而趋零。实信号还满足 $C_{-n}=C_n^*$。
+\NWSolution{3.}{采样与恢复}通常的低通等间隔冲激采样中，原谱须带限至 $f_m$，各谱副本不能重叠，故 $f_s\ge2f_m$。若边界有谱线，取严格大于。重建低通只通过原谱，通带增益为 $T_s=1/f_s$。
+\NWSolution{4.}{双边收敛域}右边信号收敛域从某条竖线向右延伸，边界另判。有理式取最右极点以右。有限时长绝对可积信号在整个有限 $s$ 平面收敛，因为有限区间内指数因子有界。
+\NWSolution{5.}{不可实现性}理想低通在 $|\omega|<\omega_c$ 有 $H(\iu\omega)=K\eu^{-\iu\omega t_d}$，带外为零，故 $h(t)=K\sin[\omega_c(t-t_d)]/[\pi(t-t_d)]$。任意有限延时均留下负时间的尾部，非因果，且绝对值积分发散。
+\NWPart{二、填空题}{速查}
+\begin{NWQuickList}
+1&$2\,\mathrm{s}$，$\pi\,\mathrm{rad/s}$\\
+2&$0$，$\eu/2$\\
+3&$\frac1{2\pi}(F_1*F_2)(\iu\omega)$，$\eu^{\pm\iu5\omega t_0}F_1(\iu\omega)$\\
+4&$400\,\mathrm{Hz}$，$40\,\mathrm{Hz}$\\
+5&$(s+2)/[(s+2)^2+\omega_c^2]$，$\Re s>-2$\\
+\end{NWQuickList}
+\NWTip{核对}{约定 $F(\iu\omega)=\int_{-\infty}^{\infty}f(t)\eu^{-\iu\omega t}\ddt t$，逆变换含 $1/(2\pi)$。}
+\NWSolution{1.}{周期}$2,3,5$ 互素，基波角频率为 $\pi$，最小正周期 $2\pi/\pi=2$。
+\NWSolution{2.}{冲激抽样}第一个积分取 $\sin 0=0$。第二个用 $\delta(2t+2)=\delta(t+1)/2$，代入 $(-1)^2-1+1=1$。
+\NWSolution{3.}{频域卷积与时移}将 $f_1$ 写成逆变换，交换积分得到 $\frac1{2\pi}\int F_1(\iu\lambda)F_2[\iu(\omega-\lambda)]\ddt\lambda$。另令 $v=t\pm5t_0$，变换核提出同号指数因子。
+\NWSolution{4.}{尺度与带宽}$f(at+b)$ 的带宽乘 $|a|$，平移不展宽，故临界采样率分别为 $2\times200$ 与 $2\times20$。\NWSolution{5.}{阻尼与收敛域}将余弦分解，得 $\tfrac12[1/(s+2-\iu\omega_c)+1/(s+2+\iu\omega_c)]$，两项均在 $\Re s>-2$ 收敛。
+\endgroup\newpage
+\NWPart{三、计算题}{卷积、时域框图和系统性质}
+\NWSolution{1.}{冲激移位}卷积中的移位冲激等价于平移原信号，故
+\[
+ f_1*f_2=u(t+2)-u(t-2).
+\]
+在 $-2<t<2$ 为 1，其余开区间为零。边界按阶跃约定。面积 $4$ 与脉宽相符。
+\NWSolution{2.}{两积分器实现}取 $\dot x_1=f-5x_1-6x_2,\ \dot x_2=x_1,\ y=x_1+2x_2$，下图按零状态实现。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[sum](s)at(0,0){$+$};\node[box](i)at(1.7,0){$\int$};\node[dot](a)at(3.1,0){};
+\node[box](j)at(5,0){$\int$};\node[dot](b)at(6.3,0){};\node[sum](o)at(8.4,0){$+$};
+\draw[axis](-1.35,0)node[left]{$f$}--(s);\draw[axis](s)--(i);\draw[axis](i)--node[above]{$x_1$}(a);
+\draw[axis](a)--(j);\draw[axis](j)--node[above]{$x_2$}(b);\draw[axis](b)--node[above]{$2$}(o);\draw[axis](o)--(9.65,0)node[right]{$y$};
+\draw[axis](a)--(3.1,1)--node[above]{$1$}(8.4,1)--(o);
+\draw[axis](a)--(3.1,-.93)--node[below]{$-5$}(0,-.93)--(s);
+\draw[axis](b)--(6.3,-1.78)--node[below]{$-6$}(-.9,-1.78)--(-.9,-.73)--(s);
+\end{tikzpicture}
+\end{center}
+消元得到 $x_2''+5x_2'+6x_2=f$ 及 $y=x_2'+2x_2$，从而满足原方程。零状态下 $H=(s+2)/[(s+2)(s+3)]=1/(s+3)$。约掉 $-2$ 模态的简式只保证零状态传递，不能用它随意代替给定二阶初态模型。若要求复现任意初态，可用 $\dot z_1=-5z_1+z_2+f,\ \dot z_2=-6z_1+2f,\ y=z_1$ 的转置结构，取 $z_2(0^-)=y'(0^-)+5y(0^-)-f(0^-)$。
+\NWSolution{3.}{双边拉氏变换}将右端衰减率先记为 $a$。左右两侧积分分别给出
+\[
+ -\int_{-\infty}^{0}\eu^{(2-s)t}\ddt t=\frac1{s-2}\ (\Re s<2),
+ \qquad \int_0^\infty\eu^{-(s+a)t}\ddt t=\frac1{s+a}\ (\Re s>-a).
+\]
+所以按 $a=3$，$F(s)=1/(s-2)+1/(s+3)$，收敛域为 $-3<\Re s<2$。令 $s=0$ 得 $-1/2+1/3$，与原信号的有向面积相符。
+\NWSolution{4.}{线性与因果}令 $m(t)=\sin(t+1)$。$m(t)[af_1+bf_2]=am(t)f_1+bm(t)f_2$，故线性。只用当前输入，故无记忆、因果。时移输入时乘子仍是 $m(t)$，整体移位时则为 $m(t-t_0)$，通常不同，因此原题所称 LTI 中的时不变性与公式冲突。
+\newpage\NWPart{四、综合题}{每题 10 分，共 30 分}
+\NWSolution{1.}{流图约消与时域模态}
+设第一个积分器前为 $W$，则 $X_i=W/s^i$，$W=F-3X_1-2X_2,\ Y=X_2+2X_3$，故
+\[
+ H(s)=\frac{s^{-2}+2s^{-3}}{1+3s^{-1}+2s^{-2}}
+ =\frac{s+2}{s(s+1)(s+2)}=\frac1{s(s+1)}.
+\]
+$-2$ 处相消，最简式无有限零点，极点 $0,-1$。因果冲激响应 $h(t)=(1-\eu^{-t})u(t)$ 含常量和衰减项，趋于 1，非绝对可积。单位阶跃响应为 $(t-1+\eu^{-t})u(t)$，无界，因此非 BIBO 稳定。
+\NWSolution{2.}{串联 RLC 的零状态电容电压}
+以流入电容上极板的电流为正，$i=C\dot u_c$。基尔霍夫电压定律给出
+\[
+ u_s=Ri+L\dot i+u_c=RC\dot u_c+LC\ddot u_c+u_c.
+\]
+零初态时，由 $R=4\,\Omega,\ L=1\,\mathrm H,\ C=1/3\,\mathrm F$，
+\[
+ \frac{U_c}{U_s}=\frac1{LCs^2+RCs+1}=\frac3{(s+1)(s+3)},\qquad U_s=\frac1{s+2}.
+\]
+展开成部分分式，
+\[
+ U_c=\frac{3/2}{s+1}-\frac3{s+2}+\frac{3/2}{s+3},\qquad
+ \boxed{u_c(t)=\tfrac32\eu^{-t}(1-\eu^{-t})^2u(t)\ \mathrm V}.
+\]
+\NWTip{核对}{初值和初始斜率均为零，故电容电压与电感电流在合闸处连续。稳态随输入衰减至零。代入 $u_c''+4u_c'+3u_c$ 仅余 $3\eu^{-2t}$，与激励一致。}
+\NWSolution{3.}{给定初态的完全响应}
+将右端写为 $b f(t)$，$F(s)=1/(s+4)$。从 $0^-$ 取单边变换，
+\[
+ (s^2+3s+2)Y=(s+3)y(0^-)+y'(0^-)+\frac{b}{s+4}
+ =2s+5+\frac b{s+4}.
+\]
+\NWStep{零输入}从初态项得到
+\[
+ Y_x=\frac{2s+5}{(s+1)(s+2)}=\frac3{s+1}-\frac1{s+2}.
+\]
+\NWStep{零状态}按三个单极点展式，
+\[
+ Y_f=\frac{b}{(s+1)(s+2)(s+4)}
+ =b\left(\frac{1/3}{s+1}-\frac{1/2}{s+2}+\frac{1/6}{s+4}\right).
+\]
+两者相加，$t\ge0$ 时
+\[
+ y(t)=(3+b/3)\eu^{-t}-(1+b/2)\eu^{-2t}+(b/6)\eu^{-4t}.
+\]
+按照片读作 $b=6$ 时有
+\[
+ \boxed{y(t)=5\eu^{-t}-4\eu^{-2t}+\eu^{-4t}\quad(t\ge0)} .
+\]
+\NWStep{验算}$y(0^+)=5-4+1=2$，$y'(0^+)=-5+8-4=-1$。前两项代入微分算子消失，末项留下 $(16-12+2)\eu^{-4t}=6\eu^{-4t}$。
+\end{document}

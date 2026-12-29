@@ -1,0 +1,147 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{投影第 10 题第（2）问的求和下限模糊，分别按从零开始与从负无穷开始讨论。}
+\NWPart{数字信号处理期中测试}{第 1 至 10 题}
+\NWSolution{1.}{等间隔采样}
+取 $x(n)=x_a(nT)$，$\Omega_s=2\pi/T$。将 $x_a(t)$ 与冲激串相乘，得到 $x_s(t)=\sum_n x_a(nT)\delta(t-nT)$。时域乘积对应频域卷积，故
+\[
+ X_s(\iu\Omega)=\frac1T\sum_{k\in\mathbb Z}X_a(\iu(\Omega-k\Omega_s))
+ =X(\eu^{\iu\Omega T}).
+\]
+写作数字角频率 $\omega=\Omega T$，则 $X(\eu^{\iu\omega})=T^{-1}\sum_k X_a(\iu(\omega-2\pi k)/T)$，周期 $2\pi$。
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.05cm,font=\small]
+\foreach \y/\name in {0/{X_s(\iu\Omega)},2.4/{X_a(\iu\Omega)}}{
+ \draw[axis](-4.5,\y)--(4.8,\y)node[right]{$\Omega$};
+ \draw[axis](0,\y-.2)--(0,\y+1.66)node[right]{$\name$};
+}
+\draw[sig](-1,2.4)--(0,3.4)--(1,2.4);
+\node[left]at(0,3.38){1};
+\foreach \x/\n in {-1/{-\Omega_m},1/{\Omega_m}} \node[below]at(\x,2.4){$\n$};
+\foreach \x/\n in {-3/{-\Omega_s},0/0,3/{\Omega_s}}{
+ \draw[sig](\x-1,0)--(\x,1.25)--(\x+1,0);
+ \node[below]at(\x,0){$\n$};
+}
+\node[left]at(0,1.28){$1/T$};
+\end{tikzpicture}
+\end{center}
+图为三角形带限谱示例，竖轴分别标定。若 $\Omega_s>2\Omega_m$，相邻副本不交叠，取主带并恢复增益可重建。若采样率不足，重叠区域会发生混叠。
+\NWSolution{2.}{三种变换}
+$X(z)=\sum_n x(n)z^{-n}$ 在 ROC 含单位圆时取 $z=\eu^{\iu\omega}$，得到 DTFT。若 $x(n)$ 只在 $0\le n<N$ 可能非零，则 $N$ 点 DFT 是该 DTFT 在 $\omega_k=2\pi k/N$ 处的等距采样。对绝对可和序列，在频域取这 $N$ 个样值后作 IDFT，得到时域按 $N$ 周期折叠之和。
+\NWSolution{3.}{系统判据}
+\NWStep{定义}截至任意时刻 $n_0$ 完全相同的两组输入，若在 $n_0$ 处输出也必相同，则系统因果。即 $y(n)$ 只依赖现在与过去的输入。
+\NWStep{冲激响应与收敛域}对零状态 LTI 系统，$y(n)=\sum_k h(k)x(n-k)$，故因果当且仅当 $h(k)=0$（$k<0$）。有理系统函数约去公因子后，ROC 须是最外极点之外并包含无穷远点，排除正次 $z$ 项引入超前。
+\NWStep{稳定性}BIBO 稳定要求任一有界输入都产生有界输出。对 LTI 系统等价于 $\sum_k|h(k)|<\infty$，即 ROC 含整个单位圆。充分性由 $|y(n)|\le\|x\|_\infty\sum_k|h(k)|$ 得到，必要性可取输入逐项抵消 $h(k)$ 的相位。因果有理系统因而要求化简后极点都严格位于单位圆内。
+\newpage
+\NWSolution{4.}{零极点与频率响应}
+若 ROC 包含单位圆，化简后写 $H(z)=K\prod_i(z-z_i)/\prod_i(z-p_i)$。让考察点 $P=\eu^{\iu\omega}$ 沿单位圆逆时针转动，
+\[
+ |H(P)|=|K|\frac{\prod_i|P-z_i|}{\prod_i|P-p_i|},\quad
+ \arg H(P)=\arg K+\sum_i\arg(P-z_i)-\sum_i\arg(P-p_i).
+\]
+靠近零点常有谷，靠近极点常有峰，单位圆上的零点使对应频率的响应为零。原点因子不改变幅值，但会改变相位。作定性图时先标出 $0,\pi$ 及接近各零极点角度的点，再用距离比较各处响应。
+\begin{center}
+\begin{tikzpicture}[scale=1.78,font=\small]
+\draw[axis](-1.5,0)--(1.55,0)node[right]{$\Re z$};
+\draw[axis](0,-1.22)--(0,1.45)node[above]{$\Im z$};
+\draw[ink](0,0)circle(1);
+\node[dot,label=right:{$P$}](p)at(55:1){};
+\node[draw,circle,inner sep=2.2pt,label=above:{$z_i$}](z)at(-.66,.25){};
+\node[inner sep=0pt,label=below:{$p_i$}](q)at(.66,-.11){$\boldsymbol\times$};
+\draw[sig,->](z)--(p);\draw[densely dashed,key,thick,->](q)--(p);
+\draw[->](0,0)--(p);\draw[->](.35,0)arc(0:55:.35)node[midway,right]{$\omega$};
+\end{tikzpicture}
+\end{center}
+以 $H(z)=z/(z-a),\ 0<a<1$ 为例，考察点离正实轴上的极点越近，幅值越大。直流时为 $1/(1-a)$，$\omega=\pi$ 时为 $1/(1+a)$，与低通趋势一致。
+\NWSolution{5.}{两种卷积}
+线性卷积按区间外补零相乘累加，长度至多 $L+M-1$。$N$ 点圆周卷积按模 $N$ 取下标，等于把线性卷积每隔 $N$ 点折叠相加。将始于 0 的两序列补零到 $N\ge L+M-1$，结果无时域混叠，前 $L+M-1$ 点就是线性卷积。
+写成公式，$y_l(n)=\sum_k x(k)h(n-k)$，而 $y_c(n)=\sum_{k=0}^{N-1}x(k)h((n-k)\bmod N)$，后式使用补零后的序列。例如两序列都是 $\{1,1\}$ 时，线性卷积为 $\{1,2,1\}$，2 点圆周卷积却为 $\{2,2\}$。
+\newpage
+\NWSolution{6.}{右边指数序列}由 $u(n)$ 截取 $n\ge0$ 的项，求几何和。
+\[
+ X(z)=\sum_{n=0}^{\infty}2^{-n}z^{-n}=\boxed{\frac1{1-\tfrac12 z^{-1}}},
+ \qquad |z|>\tfrac12 .
+\]
+公比 $\tfrac12 z^{-1}$ 的模必须小于 1。取 $z=1$ 得 2，与时域几何和一致。
+\NWSolution{7.}{逆 $z$ 变换}
+令 $q=z^{-1}$，则
+\[
+ X(z)=\frac{1-2q}{(1-q/2)(1+q/2)}
+      =\frac{-3/2}{1-q/2}+\frac{5/2}{1+q/2}.
+\]
+由于 $|z|<1/2$，两项都须取左边展开。由 $1/(1-pq)\leftrightarrow-p^nu(-n-1)$，
+\[
+ \boxed{x(n)=\left[\tfrac32(1/2)^n-\tfrac52(-1/2)^n\right]u(-n-1)} .
+\]
+核验 $x(-1)=3+5=8$，而原式 $X(z)=(z^2-2z)/(z^2-1/4)$ 在 $z=0$ 附近的首项为 $8z$，与之相符。
+\begin{NWFigure}{第 6、7 题的收敛域。浅色为收敛部分，虚线圆周不包含在内。叉为极点，空心圆为零点。}
+\begin{tikzpicture}[x=1.95cm,y=1.95cm,font=\small]
+\foreach \dx/\n in {0/6,3.75/7}{
+\begin{scope}[shift={(\dx,0)}]
+\ifnum\n=6
+ \fill[tealnote!10,even odd rule](-1.3,-.82)rectangle(1.32,.85)(0,0)circle(.5);
+ \node[above]at(0,.9){第 6 题\quad $|z|>1/2$};
+\else
+ \fill[tealnote!14](0,0)circle(.5);
+ \node[above]at(0,.9){第 7 题\quad $|z|<1/2$};
+ \node[key,inner sep=0pt]at(-.5,0){$\boldsymbol{\times}$};
+ \node[below]at(-.56,-.03){$-\frac12$};
+ \node[above right]at(.63,.14){另有零点 $2$};
+\fi
+\draw[densely dashed,ink](0,0)circle(.5);
+\draw[axis](-1.3,0)--(1.35,0)node[below]{$\Re z$};
+\draw[axis](0,-.82)--(0,.86)node[right]{$\Im z$};
+\node[key,inner sep=0pt]at(.5,0){$\boldsymbol{\times}$};
+\node[below]at(.58,-.03){$\frac12$};
+\node[draw=ink,circle,fill=white,inner sep=1.9pt] at (0,0){};
+\node[below right]at(0,0){$0$};
+\end{scope}}
+\end{tikzpicture}
+\end{NWFigure}
+\NWSolution{8.}{有限长卷积}
+
+由 $h(n)=\delta(n)+\delta(n-1)$，得 $y_l(n)=x(n)+x(n-1)$。补零平移后相加，
+\[
+\begin{array}{c|rrrrr}
+ n&0&1&2&3&4\\\hline
+ x(n)&4&3&2&1&0\\
+ x(n-1)&0&4&3&2&1\\\hline
+ y_l(n)&4&7&5&3&1
+\end{array}
+\]
+4 点循环卷积把 $y_l(4)$ 加回第 0 项，故 $y_c=\boxed{\{5,7,5,3\}}$。两种结果的总和都是 $10\times2=20$。
+
+\newpage
+\NWSolution{9.}{系统函数和零极点}
+令初始条件为零，差分式的 $z$ 变换为 $(1+3z^{-1}+2z^{-2})Y(z)=X(z)$，故
+\[
+ H(z)=\boxed{\frac{1}{1+3z^{-1}+2z^{-2}}}
+  =\frac{z^2}{(z+1)(z+2)}.
+\]
+原点为二重零点，$-1,-2$ 为单极点。
+\begin{center}
+\begin{tikzpicture}[scale=2.04,font=\small]
+\draw[axis](-2.45,0)--(2.3,0)node[below]{$\Re z$};
+\draw[axis](0,-1.2)--(0,1.26)node[right]{$\Im z$};
+\draw[densely dashed,ink](0,0)circle(1) node[below right,xshift=1.7mm,yshift=-2.04cm]{$|z|=1$};
+\node[key,inner sep=0pt]at(-1,0){$\boldsymbol{\times}$};\node[above left,xshift=-.5mm]at(-1,0){$-1$};
+\node[key,inner sep=0pt]at(-2,0){$\boldsymbol{\times}$};\node[above]at(-2,0){$-2$};
+\node[draw=tealnote,fill=white,thick,circle,inner sep=2.25pt]at(0,0){};\node[below right]at(0,0){$0\ (2)$};
+\node[anchor=west]at(1.2,1){$\times$ 极点};
+\node[anchor=west]at(1.2,.68){$\circ$ 零点};
+
+\end{tikzpicture}
+\end{center}
+题未指定因果性。若取因果实现，ROC 为 $|z|>2$。另一极点 $-1$ 正好在单位圆上，不论取哪种 ROC，均不可能 BIBO 稳定。按因果递推测试 $h(0)=1,h(1)=-3$，与原式相符。
+\NWSolution{10.}{系统性质}
+\NWStep{（1）时间反转}若 $T[x(n)]=x(-n)$，则 $T[ax_1+bx_2]=ax_1(-n)+bx_2(-n)$，故线性。输入右移 $k$ 后的输出是 $x(-n-k)$，原输出右移则是 $x(-n+k)$。取 $x=\delta,k=1$ 可见冲激分别在 $-1$ 与 1，故时变。
+\NWStep{（2）固定起点累加}对 $y(n)=\sum_{m=0}^n x(m)$，求和对输入线性。固定下限 0 时，先移位一位得 $\sum_{m=-1}^{n-1}x(m)$，先求和再移位得 $\sum_{m=0}^{n-1}x(m)$，在 $n\ge1$ 相差 $x(-1)$。故对全体双边输入为线性时变。
+\NWTip{下限的另一种读法}{若为 $m=-\infty$，则 $y(n)=\sum_{m=-\infty}^n x(m)=(x*u)(n)$，在级数收敛的输入范围内线性且时不变。若限于负时刻补零的因果输入，固定起点的写法也能实现该卷积，并且与向右移位可交换。}
+\end{document}

@@ -1,0 +1,113 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt}}
+
+\begin{document}
+\input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
+\NWNote{一、3 和三、2 的矩形序列下标暂读为 5 和 4。下标改变时按一般长度 $L$ 的式子计算。}
+\NWPart{一、二　选择与判断}{答案速查}
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+题号&1&2&3&4&5\\\midrule
+一、选择&C&A&D（按 $R_5$）&C&B\\
+二、判断&错&对（需存在）&对&错&错\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{一、1.}{时频离散性}对通常绝对可和、离散非周期序列，DTFT 是连续频率的函数。指数 $\eu^{-\iu(\omega+2\pi)n}=\eu^{-\iu\omega n}$，故以 $2\pi$ 为周期。
+\NWSolution{一、2.}{稳定性}$|z|=1$ 时 $|z^{-n}|=1$，ROC 包含单位圆等价于 $\sum_n|h(n)|<\infty$，正是 LTI 系统稳定条件。
+\NWSolution{一、3.}{直流}对 $L\le8$，$R_L$ 的 8 点 DFT 直流值是 8 项之和 $L$。按 $R_5$ 得 5。若下标实际为 4，则直流值为 4。
+\NWSolution{一、4.}{左移}循环读下标 $1,2,3,0$，首项绕回末位，结果为 $\{2,3,4,1\}$。
+\NWSolution{一、5.}{端点约束}对称且偶长度的 II 型在 $\omega=\pi$ 时成对的镜像项符号相反，必有 $H(\eu^{\iu\pi})=0$。反对称且奇长度的 III 型在 $0,\pi$ 均为零。I 型无强制端点零，IV 型只要求直流为零。因此若高通要求在 $\pi$ 处有非零增益，不能用 II、III 型。
+\NWSolution{二、1.}{反例}$y(n)=x^2(n)$ 与时移可交换，但 $T[2x]=4T[x]$，不满足线性。
+\NWSolution{二、2.}{单位圆}$X(z)=\sum_n x(n)z^{-n}$ 在单位圆上存在时，令 $z=\eu^{\iu\omega}$ 即 DTFT。若将命题理解为任何序列都能直接代入则不成立，例如 $2^nu(n)$ 不具备这一条件。
+\NWSolution{二、3.}{周期序列}周期 $N$ 的序列可以展开为 $N$ 个 $\eu^{\iu2\pi kn/N}$ 的线性组合，每个周期内的频谱是位于谐波频率的离散谱线。
+\NWSolution{二、4.}{非线性映射}双线性变换以 $\Omega=(2/T)\tan(\omega/2)$ 把主值频带与整个虚轴一一对应，产生频率扭曲，但不会导致频谱副本相叠。
+\NWSolution{二、5.}{窗长与波纹}固定窗型时，增大长度主要缩窄主瓣，阻带波纹主要由相对旁瓣水平决定，不能只靠增加 $N$ 任意调节。若想减小阻带泄漏、提高阻带衰减，应另选低旁瓣窗并复核过渡带。
+\newpage
+\NWPart{三、填空题}{答案速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&2 个采样间隔（原题印 s）\\
+2&$1+z^{-1}+z^{-2}+z^{-3}$，$0<|z|\le\infty$\\
+3&$N+M-1$\\
+4&10 级，$30720\,\mu\mathrm{s}$\\
+5&直接型、级联型、并联型\\
+6&$(a+bz^{-1})/(1-cz^{-1}-dz^{-2})$\\\bottomrule
+\end{tabularx}
+\NWSolution{1.}{周期}$\cos(3\pi n)=(-1)^n$，最小正周期为 2。若实际采样间隔为 $T_s$ 秒，则物理周期为 $2T_s$ 秒。仅当 $T_s=1\,\mathrm s$ 才是 2 秒。
+\NWSolution{2.}{有限长变换}$R_L$ 的变换为 $\sum_{k=0}^{L-1}z^{-k}=(1-z^{-L})/(1-z^{-1})$，$z=1$ 的可去点取值 $L$。当 $L>1$ 时只有 $z=0$ 被排除。这里暂取 $L=4$。
+\NWSolution{3.}{支撑范围}零起点两序列相卷积末项下标 $(N-1)+(M-1)$，连同第 0 项共 $N+M-1$ 项。
+\NWSolution{4.}{FFT 时间}1024 点基 2 FFT 共 10 级，每级 512 个蝶形。每个蝶形计一次复乘、两次复加，需 $4+2=6\,\mu\mathrm s$。总数 5120 个，合 $5120\times6=30720\,\mu\mathrm{s}$。
+\NWSolution{5.}{结构}直接型直接由差分式连接，级联型将传递函数因式相乘，并联型按部分分式相加。
+\NWSolution{6.}{读图}令延时链入口为 $w$，则 $w(n)=x(n)+cw(n-1)+dw(n-2)$，$y(n)=aw(n)+bw(n-1)$。在零初态下变换并消去 $W$ 得表中系统函数。令反馈为零即退化为两抽头 FIR。
+\NWPart{四、计算题}{共 5 题}
+\NWSolution{1.}{系统性质 · 实序列}
+\NWStep{（1）加常数}零输入时输出 5，是非线性。两种移位顺序均得到 $2x(n-k)+5$，为时不变系统。
+\NWStep{（2）乘时间下标}对输入满足叠加，故线性。移位输入后为 $nx(n-k)$，对输出移位则是 $(n-k)x(n-k)$，取 $k=1$ 和常数输入可见不同。故为时变系统。两个系统均非 LTI。
+\newpage
+\NWSolution{2.}{卷积 · 移位相加与周期折叠}
+由 $h(n)=\delta(n)+\delta(n-1)$，得 $y_l(n)=x(n)+x(n-1)$。补零平移后相加，
+\[
+\begin{array}{c|rrrrr}
+ n&0&1&2&3&4\\\hline
+ x(n)&4&3&2&1&0\\
+ x(n-1)&0&4&3&2&1\\\hline
+ y_l(n)&4&7&5&3&1
+\end{array}
+\]
+4 点循环卷积把 $y_l(4)$ 加回第 0 项，故 $y_c=\boxed{\{5,7,5,3\}}$。两种结果的总和都是 $10\times2=20$。
+\NWSolution{3.}{实对称冲激响应 · 因果、稳定与线性相位}
+\NWStep{（1）因果与稳定}按 LTI 系统，$h(n)$ 只在 $0\le n\le4$ 非零，故因果，且 $\sum|h(n)|=1+2+3+2+1=9<\infty$，故稳定。
+\NWStep{（2）分类}长度 5 为奇数，系数满足 $h(n)=h(4-n)$，所以是 I 型线性相位 FIR。验证
+\[
+ H(\eu^{\iu\omega})=\eu^{-2\iu\omega}(3+4\cos\omega+2\cos2\omega)
+  =\eu^{-2\iu\omega}(1+2\cos\omega)^2.
+\]
+除频响零点外，群延迟恒为 2 个采样间隔。
+\NWSolution{4.}{双边系统 · 冲激响应与频响}
+\NWStep{（1）逆变换}按 $\tfrac12<|z|<2$，对极点 $1/2$ 用右边展开，对极点 2 用左边展开。设 $q=z^{-1}$，
+\[
+ H(z)=\frac1{1-\tfrac12 q}-\frac1{1-2q}
+ \ \Longrightarrow\
+ h(n)=2^{-n}u(n)+2^nu(-n-1)=\boxed{2^{-|n|}}.
+\]
+正、负两边各为几何级数，绝对和为 $1+2\sum_{n=1}^\infty2^{-n}=3$。
+\NWStep{（2）频率响应}ROC 含单位圆，在 $z=\eu^{\iu\omega}$ 上求值，
+\[
+ H(\eu^{\iu\omega})=\frac{-3\eu^{-\iu\omega}}{2-5\eu^{-\iu\omega}+2\eu^{-2\iu\omega}}
+  =\boxed{\frac{3}{5-4\cos\omega}} .
+\]
+该频响实偶，$H(1)=3,\ H(-1)=1/3$，与双边实偶的冲激响应一致。
+\newpage
+\NWSolution{5.}{双线性变换 · 原型右半平面极点}
+\NWStep{（1）代换}原模拟分母为 $(s-2)(s-3)$，两个极点都是正实数。$T=2$，故 $s=(z-1)/(z+1)$，于是
+\[
+ 2s-5=-\frac{3z+7}{z+1},\quad
+ s-2=-\frac{z+3}{z+1},\quad
+ s-3=-\frac{2(z+2)}{z+1}.
+\]
+代入后得
+\[
+ H(z)=\boxed{-\frac{(z+1)(3z+7)}{2(z+3)(z+2)}}
+ =-\frac{3+10z^{-1}+7z^{-2}}{2+10z^{-1}+12z^{-2}}.
+\]
+\NWStep{（2）根的位置}零点在 $-1,-7/3$，极点在 $-3,-2$。图中虚线为单位圆。
+\begin{center}
+\begin{tikzpicture}[scale=2.28,font=\small]
+\draw[axis](-3.7,0)--(2.3,0)node[below]{$\Re z$};
+\draw[axis](0,-1.2)--(0,1.26)node[right]{$\Im z$};
+\draw[densely dashed,ink](0,0)circle(1) node[below right,xshift=1.7mm,yshift=-2.28cm]{$|z|=1$};
+\node[key,inner sep=0pt]at(-3,0){$\boldsymbol{\times}$};\node[above]at(-3,0){$-3$};
+\node[key,inner sep=0pt]at(-2,0){$\boldsymbol{\times}$};\node[above]at(-2,0){$-2$};
+\node[draw=tealnote,fill=white,thick,circle,inner sep=2.25pt]at(-1,0){};\node[below right]at(-1,0){$-1$};
+\node[draw=tealnote,fill=white,thick,circle,inner sep=2.25pt]at(-2.3333333333333335,0){};\node[below]at(-2.3333333333333335,0){$-7/3$};
+\node[anchor=west]at(1.2,1){$\times$ 极点};
+\node[anchor=west]at(1.2,.68){$\circ$ 零点};
+
+\end{tikzpicture}
+\end{center}
+\NWTip{验算}{用 $z=(1+s)/(1-s)$ 直接映射 $s=2,3$，得 $-3,-2$，均在单位圆外。取因果实现时不稳定，这是原题分母带负号的结果。核对直流 $H(z)|_{z=1}=-5/6=H(s)|_{s=0}$。}
+\end{document}

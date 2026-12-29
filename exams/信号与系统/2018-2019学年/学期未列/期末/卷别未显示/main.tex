@@ -1,0 +1,83 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{学年、期末据合订目录。文件名标第 2 学期，卷头未拍全，校名和学期待核。}
+\NWPart{一、简答题}{共 5 题，分值被裁}
+\begin{enumerate}[itemsep=10pt]
+\item 什么是时不变、因果系统？
+\NWSpace{9mm}
+\item 简述周期信号频谱的特点。
+\NWSpace{9mm}
+\item 假设能够从采样信号 $f_s(t)$ 中恢复原信号 $f(t)$，那么采样过程需要满足哪些条件？
+\NWSpace{9mm}
+\item 假设一个右边信号和一个时限信号的拉普拉斯变换存在，那么其各自收敛域有什么特点？
+\NWSpace{9mm}
+\item 简述理想低通滤波器的频域条件，并说明其不可实现的原因是什么？
+\end{enumerate}
+\NWSpace{10mm}\NWPart{二、填空题}{共 10 空，每空 2 分，共 20 分}
+\begin{enumerate}[itemsep=10pt]
+\item 周期信号 $\cos(2\pi t)+\cos(3\pi t)+\cos(5\pi t)$ 的基波周期 $T=$\NWBlank[16mm]，基波角频率 $\omega=$\NWBlank[16mm]。
+\item 积分 $\displaystyle\int_{-\infty}^{\infty}\delta(t)\sin(\omega_0t)\ddt t=$\NWBlank；$\displaystyle\int_{-\infty}^{\infty}\delta(2t+2)\eu^{t^2+t+1}\ddt t=$\NWBlank。
+\item 若 $f_1(t)$ 和 $f_2(t)$ 的傅立叶变换分别为 $F_1(\iu\omega)$ 和 $F_2(\iu\omega)$，则 $f(t)=f_1(t)f_2(t)$ 的傅立叶变换为\NWBlank[37mm]；$f_1(t\pm5t_0)$ 的傅立叶变换为\NWBlank[40mm]。
+\item 已知带限信号 $f(t)$ 的最高频率为 100 Hz，则对信号 $f(2t)$ 进行时域采样的最小采样频率 $f_s=$\NWBlank；对信号 $f(t/5-1)$ 进行时域采样的最小采样频率 $f_s=$\NWBlank。
+\item 已知 $f(t)=\eu^{-2t}\cos(\omega_ct)u(t)$，则其拉普拉斯变换为\NWBlank[34mm]，收敛域为\NWBlank[19mm]。
+\end{enumerate}
+\newpage
+\NWPart{三、计算题}{共 4 题，每题 5 分，共 20 分}
+\begin{enumerate}[itemsep=10pt]
+\item 若 $f_1(t)=u(t)$，$f_2(t)=\delta(t+2)-\delta(t-2)$，计算线性卷积 $f_1(t)*f_2(t)$。
+\NWSpace{30mm}
+\item 已知某 LTI 系统的微分方程为 $y''(t)+5y'(t)+6y(t)=f'(t)+2f(t)$，画出该系统的时域框图。
+\NWSpace{30mm}
+\item 求信号 $f(t)=-\eu^{2t}u(-t)+\eu^{-3t}u(t)$ 的拉普拉斯变换 $F(s)$，并注明收敛域。
+\NWSpace{30mm}
+\item 已知某连续 LTI 系统的输入 $f(t)$ 与输出 $y(t)$ 关系为 $y(t)=\sin(t+1)f(t)$，判断该系统的线性和因果性。
+\NWSpace{20mm}\end{enumerate}
+\NWNote{三、3 右侧指数在合订件第 3 页按 $-3t$ 转写。三、4 的 LTI 称呼按原卷保留，以给定关系为准。}
+\newpage
+\NWPart{四、综合题}{共 3 题，每题 10 分，共 30 分}
+\begin{enumerate}
+\item 已知某连续系统的信号流图如图 1 所示，求该系统的系统函数 $H(s)$，并分析其零极点分布与系统时域特性的关系。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.95cm,y=1cm]
+\foreach \idx in {0,...,5} \node[dot](u\idx)at(\idx,0){};
+\node[left]at(u0){$F(s)$};\node[right]at(u5){$Y(s)$};
+\draw[sflow](u0)--node[above]{$1$}(u1);
+\draw[sflow](u1)--node[above]{$s^{-1}$}(u2);
+\draw[sflow](u2)--node[above]{$s^{-1}$}(u3);
+\draw[sflow](u3)--node[above]{$s^{-1}$}(u4);
+\draw[sflow](u4)--node[above]{$2$}(u5);
+\draw[sflow](u2)..controls +(-0.47,-0.88) and +(0.47,-0.88)..node[pos=0.52,below]{$-3$}(u1);
+\draw[sflow](u3)..controls +(-0.47,-1.95) and +(0.47,-1.95)..node[pos=0.52,below]{$-2$}(u1);
+\draw[sflow](u3)..controls +(0.47,1.56) and +(-0.47,1.56)..node[pos=0.52,above]{$1$}(u5);
+\end{tikzpicture}\\图 1
+\end{center}
+\NWSpace{23mm}
+\item 电路如图 2 所示，已知 $R=4\,\Omega,\ L=1\,\mathrm H,\ C=\frac13\,\mathrm F,\ u_s(t)=\eu^{-2t}u(t)\,\mathrm V$，若以 $u_c(t)$ 为输出，求其零状态响应。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[thick](0,0)--(0,.71) (0,1.39)--(0,2.1)--(1.05,2.1) (1.05,1.93) rectangle(2.05,2.27);
+\draw[thick](0,1.05)circle(.34);
+\node at(1.55,2.78){$R$};\node[left]at(-.45,1.05){$u_s(t)$};\node at(-.51,1.62){$+$};\node at(-.51,.51){$-$};
+\draw[thick](2.05,2.1)--(2.8,2.1) arc(180:0:.19)arc(180:0:.19)arc(180:0:.19)arc(180:0:.19)--(5.3,2.1)--(5.3,1.17)
+(4.92,1.17)--(5.68,1.17)(4.92,.97)--(5.68,.97)(5.3,.97)--(5.3,0)--(0,0);
+\node at(3.56,2.76){$L$};\node at(4.53,1.07){$C$};\node[right]at(5.83,1.07){$u_c(t)$};
+
+\end{tikzpicture}\\图 2
+\end{center}
+\NWSpace{25mm}
+\item 描述某 LTI 系统的微分方程为 $y''(t)+3y'(t)+2y(t)=6f(t)$，已知初始状态 $y(0_-)=2,\ y'(0_-)=-1$，激励 $f(t)=\eu^{-4t}u(t)$，求该 LTI 系统的完全响应 $y(t)$。
+\NWSpace{29mm}
+\end{enumerate}
+\NWNote{四、3 等号右侧数字笔画与等号、字母相接，按合订件第 4 页可见的 6 读。}
+\end{document}

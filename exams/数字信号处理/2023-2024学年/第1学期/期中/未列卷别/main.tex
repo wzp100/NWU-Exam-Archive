@@ -1,0 +1,39 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+
+
+\begin{document}
+\input{archive.tex}
+\NWNote{据课堂投影第 1 幅整理。画面未列校名，校属待核，未列分值及考试日期。}
+\NWPart{数字信号处理期中测试}{共 10 题}
+\NWItem{1.}简述序列傅里叶变换（DTFT）、Z 变换（ZT）、离散傅里叶变换（DFT）三者的关系。
+\NWSpace{26mm}
+\NWItem{2.}简述时域离散系统判断其因果性和稳定性的时域和频域方法有哪些？
+\NWSpace{29mm}
+\NWItem{3.}简述线性卷积和循环卷积（圆周卷积）的区别，并说明两类卷积相等的条件。
+\NWSpace{29mm}
+\NWItem{4.}以 4 点 FFT 为例，画出时域抽取法 FFT 的蝶形运算图，并计算复数乘法与加法次数。
+\NWSpace{33mm}
+\NWItem{5.}简述 IIR 与 FIR 系统的网络结构有哪些？并说明 IIR 各网络结构的优缺点。
+\NWSpace{23mm}
+\newpage
+\NWContinue{数字信号处理期中测试}
+\NWItem{6.}已知序列 $x(n)=2^{-n}u(n)$，求序列 $x(n)$ 的 $z$ 变换 $X(z)$ 和相应的收敛域。
+\NWSpace{27mm}
+\NWItem{7.}已知 $X(z)=\dfrac{1-2z^{-1}}{1-\tfrac14 z^{-2}}$，$|z|<\dfrac12$，计算 $X(z)$ 的逆 $z$ 变换 $x(n)$。
+\NWSpace{29mm}
+\NWItem{8.}有限长序列 $x(n)=4\delta(n)+3\delta(n-1)+2\delta(n-2)+\delta(n-3)$，$h(n)=\delta(n)+\delta(n-1)$。[求] $x(n)$ 与 $h(n)$ 的线性卷积及 4 点循环卷积。
+\NWSpace{34mm}
+\NWItem{9.}[某线性]时不变系统差分方程为 $y(n)+3y(n-1)+2y(n-2)=x(n)$。
+\begin{enumerate}
+\item 求该系统[的系统函数] $H(z)$。
+\item 画出 $H(z)$ 的零极点图。
+\end{enumerate}
+\NWSpace{33mm}
+\NWItem{10.}[判断下列系]统是否为线性时不变系统。
+\[
+ (1)\quad y(n)=x(-n),\qquad (2)\quad y(n)=\sum_{m=0}^n x(m).
+\]
+\NWNote{原文档第 1 幅图第 8 至 10 题的部分行首被遮挡。方括号内依据可见残字、公式及同文档第 2 幅图的对应问法暂补。}\NWNote{第 10 题（2）求和下限失焦，暂按 $m=0$ 排。}
+\end{document}

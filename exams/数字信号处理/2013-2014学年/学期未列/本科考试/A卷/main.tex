@@ -1,0 +1,86 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt}}
+
+\begin{document}
+\input{archive.tex}
+\input{../../../../../../common/exam-dense.tex}
+\NWNote{原卷未列学期，卷脚三位出题人的姓名字迹较小，均为暂读。}
+{\small 西北大学本科考试\quad \NWField{姓名}{15mm}\quad\NWField{学号}{19mm}\quad\NWField{班级专业}{18mm}\hfill \NWField{总分}{12mm}}
+\par\textbf{答题说明}\quad 所有试题答案需在答题纸上作答，否则无效。试卷及答题纸上均需正确填写姓名、学号和班级专业等个人信息。
+\NWPart{一、单项选择题}{共 5 题，每题 4 分，共 20 分\quad\NWField{得分}{11mm}}
+\begin{enumerate}[itemsep=2pt]
+\item 对于时域离散傅里叶变换（DTFT）而言，其信号时域和频域下的特点描述正确的是\NWPick。
+\NWTwo{时域离散非周期，频域连续非周期}{时域连续周期，频域离散非周期}{时域离散非周期，频域连续周期}{时域连续非周期，频域离散周期}
+\item 一个线性时不变系统稳定的充分必要条件是其系统函数 $H(z)$ 的收敛域包含\NWPick。
+\NWFour{单位圆}{原点}{实轴}{虚轴}
+\item 序列 $x(n)=R_5(n)$，其 8 点 DFT 记为 $X(k),k=0,1,\ldots,7$，则 $X(0)=$\NWPick。
+\NWFour{2}{3}{4}{5}
+\item 已知长度为 4 的序列 $x(n)=\{1,2,3,4\}$，将序列 $x(n)$ 圆周左移 1 位后序列为
+\NWFour{$\{0,1,2,3\}$}{$\{2,3,4,0\}$}{$\{2,3,4,1\}$}{$\{4,1,2,3\}$}
+\item 线性相位 FIR 滤波器主要有以下四类
+\par（I）$h(n)$ 偶对称，长度 $N$ 为奇数\qquad （II）$h(n)$ 偶对称，长度 $N$ 为偶数
+\par（III）$h(n)$ 奇对称，长度 $N$ 为奇数\qquad （IV）$h(n)$ 奇对称，长度 $N$ 为偶数
+\par 则其中不能用于设计高通滤波器的是\NWPick。
+\NWFour{I、II}{II、III}{III、IV}{I、IV}
+\end{enumerate}
+\NWPart{二、判断题}{共 5 题，每题 2 分，共 10 分\quad\NWField{得分}{11mm}}
+\begin{enumerate}[itemsep=2pt]
+\item 时不变系统必然是线性系统。\NWPick
+\item DTFT 就是序列 $z$ 变换在单位圆上的取值。\NWPick
+\item 周期序列的频谱是离散谱。\NWPick
+\item 双线性变换法是非线性变换，所以用它设计 IIR 滤波器不能克服频率混叠现象。\NWPick
+\item 用窗函数法设计 FIR 低通滤波器时，可以通过增加截取长度 $N$ 来任意减小阻带衰减。\NWPick
+\end{enumerate}
+\NWNote{一、3 与三、2 矩形序列的下标较小，据合订文件中的嵌图暂读为 5、4。}
+\newpage
+\NWPart{三、填空题}{共 10 空，每空 2 分，共 20 分\quad\NWField{得分}{11mm}}
+\begin{enumerate}[itemsep=15pt]
+\item 序列 $x(n)=\cos(3\pi n)$ 的周期 $T=$\NWBlank s。
+\item 序列 $R_4(n)$ 的 Z 变换为\NWBlank[4cm]，其收敛域为\NWBlank。
+\item 设两个有限长序列的长度分别为 $N$ 和 $M$，则它们线性卷积的结果序列长度为\NWBlank。
+\item 如果某计算机的速度为平均每次复数乘需要 $4\,\mu\mathrm{s}$，每次复数加需要 $1\,\mu\mathrm{s}$，则在此计算机上计算 $2^{10}$ 点的基 2 FFT 需要\NWBlank 级蝶形运算，总的运算时间是\NWBlank $\mu\mathrm{s}$。
+\item IIR 滤波器的基本网络结构有\NWBlank、\NWBlank 和\NWBlank 三种。
+\item 如右图所示信号流图的系统函数为 $H(z)=$\NWBlank[5cm]。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,]
+\coordinate(i)at(-4,0);\coordinate(a)at(-2.3,0);\coordinate(b)at(0,0);\coordinate(c)at(2.3,0);\coordinate(o)at(4,0);
+\coordinate(d)at(-2.3,-1);\coordinate(e)at(0,-1);\coordinate(f)at(2.3,-1);
+\coordinate(g)at(-2.3,-2);\coordinate(h)at(0,-2);\coordinate(l)at(2.3,-2);
+\foreach \so/\ta in {i/a,a/b,c/o,g/d,d/a,f/c} \draw[axis](\so)--(\ta);
+\foreach \so/\ta in {b/e,e/h} \draw[axis](\so)--node[right]{$z^{-1}$}(\ta);
+\draw[axis](b)--node[above]{$a$}(c);
+\draw[axis](e)--node[above]{$b$}(f);
+\draw[axis](e)--node[above]{$c$}(d);
+\draw[axis](h)--node[above]{$d$}(g);
+
+
+\foreach \so in {i,a,b,c,d,e,h,o,f,g} \node[dot]at(\so){};
+\node[left]at(i){$x(n)$};\node[right]at(o){$y(n)$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\NWNote{第 1 题 s 为原印单位。第 6 题原图在题干右侧，移至下方。图中四个增益按前馈 $a,b$ 和反馈 $c,d$ 重绘。}
+\newpage
+\NWPart{四、计算题}{共 5 题，每题 10 分，共 50 分\quad\NWField{得分}{11mm}}
+\begin{enumerate}[itemsep=7pt]
+\item 判断下列系统是否为线性时不变系统，并说明理由。（假定 $x(n)$ 为实序列）
+\par（1）$y(n)=2x(n)+5$，\qquad（2）$y(n)=nx(n)$。
+\NWSpace{24mm}
+\item 有限长序列 $x(n)=4\delta(n)+3\delta(n-1)+2\delta(n-2)+\delta(n-3)$，$h(n)=\delta(n)+\delta(n-1)$，求 $x(n)$ 与 $h(n)$ 的线性卷积及 4 点循环卷积。
+\NWSpace{24mm}
+\item 一个系统的单位脉冲响应 $h(n)=\delta(n)+2\delta(n-1)+3\delta(n-2)+2\delta(n-3)+\delta(n-4)$。
+\par（1）试判断该系统是否为因果系统、稳定系统？并说明判断依据。
+\par（2）试判断该系统是否为线性相位系统？如果是线性相位系统，该系统为第几类线性相位系统？
+\NWSpace{24mm}
+\item 已知线性时不变系统函数为 $H(z)=\dfrac{-3z^{-1}}{2-5z^{-1}+2z^{-2}}$，$\dfrac12<|z|<2$。
+\par（1）求系统的单位冲激响应 $h(n)$。\quad（2）求系统的频率响应 $H(\eu^{\iu\omega})$。
+\NWSpace{24mm}
+\item 二阶连续时间滤波器的系统函数为 $H(s)=\dfrac{2s-5}{s^2-5s+6}$，假设采样周期为 $T=2\,\mathrm{s}$。
+\par（1）用双线性变换法将 $H(s)$ 转换为数字滤波器的系统函数 $H(z)$。
+\par（2）求该数字滤波器系统的零、极点，并画出零极点分布图。
+\end{enumerate}
+\end{document}
