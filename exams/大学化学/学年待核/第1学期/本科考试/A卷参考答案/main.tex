@@ -1,0 +1,170 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage[version=4]{mhchem}
+\newcommand{\mys}{\mathrm{mol}\cdot\mathrm{dm}^{-3}}
+\newcommand{\kjm}{\mathrm{kJ}\cdot\mathrm{mol}^{-1}}
+\newcommand{\rxnH}{\Delta_{\mathrm r}H^{\theta}}
+
+\newcommand{\Ans}[1]{{\color{tealnote}#1}}
+\newcommand{\chemref}[1]{{\color{ink}#1}}
+\newcommand{\chemLinkA}{\href{https://goldbook.iupac.org/terms/view/A00446}{\chemref{简单阿伦尼乌斯方程}}}
+\newcommand{\chemLinkB}{\href{https://web.mit.edu/5.03/www/readings/n\_versus\_p/n\_versus\_p.pdf\#page=2}{\chemref{麻省理工学院氮、磷比较}}}
+\newcommand{\chemLinkC}{\href{https://alpha.chem.umb.edu/chemistry/ch370/CH370\_Lectures/Lecture\%20Documents/Ch08\_2\_Descriptive\_Groups\_1\_2.pdf\#page=12}{\chemref{聚合链结构}}}
+\newcommand{\chemLinkD}{\href{https://openstax.org/books/chemistry-atoms-first-2e/pages/g-standard-thermodynamic-properties-for-selected-substances}{\chemref{标准热力学表}}}
+\newcommand{\chemLinkE}{\href{https://www.chem.tamu.edu/rgroup/marcetta/chem362/lectures/Lecture\%205\%202020.pdf\#page=11}{\chemref{得州农工大学卤化氢物性表}}}
+\newcommand{\chemLinkF}{\href{https://www.ccri.edu/chemistry/courses/chem\_1100/terezakis/labs/CHEM-1100\_Exp\_3\%2C\_Group\_B\_Cation\_Analysis.pdf\#page=2}{\chemref{蓝色过氧配合物}}}
+\newcommand{\chemLinkG}{\href{https://chem.libretexts.org/Bookshelves/Inorganic\_Chemistry/Supplemental\_Modules\_and\_Websites\_\%28Inorganic\_Chemistry\%29/Descriptive\_Chemistry/Elements\_Organized\_by\_Block/1\_s-Block\_Elements/Group\_\_1\%3A\_The\_Alkali\_Metals/2Reactions\_of\_the\_Group\_1\_Elements/Reactions\_of\_Group\_1\_Elements\_with\_Water}{\chemref{电势与速率}}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{学年原印“20xx–20xx”。二、9 和三、3 的化学式疑误，二、10 的不同物态见各题解析。}
+\NWPart{一、是非题}{每空 2 分，共 10 分}
+\begin{center}
+\begin{tabular}{r*{5}{c}}\toprule
+题号&1&2&3&4&5\\
+判断&$\times$&$\times$&$\times$&$\times$&$\times$\\\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\setlength{\parskip}{8pt}
+\NWSolution{1.}{氧化态}$\ce{Fe + Cu^2+ -> Fe^2+ + Cu}$ 与 $\ce{2Fe^3+ + Cu -> 2Fe^2+ + Cu^2+}$ 可以同时成立，两个过程采用不同的铁电对。
+
+\NWSolution{2.}{模型范围}$K^\theta$ 一般随温度而变。按\chemLinkA{}，在一定温区将 $E_{\mathrm a}$ 视作常数。若采用局部斜率 $E_{\mathrm a}=RT^2\mathrm d\ln k/\mathrm dT$ 定义的表观活化能，它可以随温度变。此处按基础模型判错。
+
+\NWSolution{3.}{反例}\ce{SiO2} 是共价网络晶体，熔点高。一个反例即可否定全称判断。
+
+\NWSolution{4.}{缓冲容量}外来酸消耗 $\mathrm{Ac^-}$，外来碱消耗 $\mathrm{HAc}$。现有前者少，按相同酸碱当量比较，可中和外来酸的储备较小。
+
+\NWSolution{5.}{瞬时偶极}极性分子也有电子云的瞬时涨落，因而也存在色散作用。
+
+\endgroup
+\newpage
+\NWPart{二、选择题}{每题 2 分，共 20 分，星号见下文}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&A&A&B&B&D&C&C&B*&A*&A、D*\\\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\setlength{\parskip}{8pt}
+\NWSolution{1.}{晶格}\ce{SiC} 是三维共价网络，破坏晶体需克服很强的共价作用。常压高温还会分解或升华，按本题所用耐高温次序选 A。
+
+\NWSolution{2.}{乙酸缓冲}HAC 指乙酸。$[\ce{H+}]\simeq1.8\times10^{-5}\times0.050/0.025=3.6\times10^{-5}\,\mys$，得 $\mathrm{pH}\simeq4.44$。酸多于盐，pH 应小于 $\mathrm pK_\mathrm a$。
+
+\NWSolution{3.}{能量分布}升温使越过同一能垒的分子比例增大。总分子数及能垒无需改变。
+
+\NWSolution{4.}{平衡常数}同一反应在给定标准态下 $K^\theta=\exp[-\Delta_{\mathrm r}G^\theta/(RT)]$。其余选项影响组成或达到平衡所需时间。
+
+\NWSolution{5.}{放电}锌溶解、铜析出，$Q=a(\ce{Zn^2+})/a(\ce{Cu^2+})$ 增大，$E=E^\theta-(RT/2F)\ln Q$ 下降。题意取放电尚未结束。
+
+\NWSolution{6.}{同离子效应}盐增加 $\mathrm{Ac^-}$，抑制乙酸电离，$[\ce{H+}]$ 降低。恒温下酸常数不变。
+
+\NWSolution{7.}{价态保护}$\ce{Fe + 2Fe^3+ -> 3Fe^2+}$，使被氧化的亚铁离子得以恢复。
+
+\NWSolution{8.}{结构模型}按课内模型 \ce{PH3} 有三键一孤对，属不等性 $\mathrm{sp^3}$。实测键角约 $93^\circ$，成键以 $3\mathrm p$ 为主，见\chemLinkB{}。
+
+\NWSolution{9.}{酚羟基}原 A、B、C 均印作 $\ce{C6H6}$ 再接取代基。按 $\ce{C6H5-OH}$ 理解 A，纯物质可形成常规分子间氢键。醚没有羟基。
+
+\NWSolution{10.}{相态}按孤立单体和入门分子间力模型，直线形 \ce{BeCl2} 和正四面体 \ce{SiCl4} 都无永久偶极。若只考虑通常条件下的分子物质，选 D，固体 \ce{BeCl2} 有\chemLinkC{}。B、C 均为极性分子。
+
+\endgroup
+\newpage
+\NWPart{三、填空题}{每空 1 分，共 20 分}
+\begin{NWQuickList}
+1 & $\ce{C6H12O6}>\ce{CH3COOH}>\ce{NaCl}>\ce{H2SO4}$（稀溶液近似）\\
+2 & $d>c>e>a>b$\\
+3 & $\ce{Fe^2+}$，$\ce{H2}$（硫酸钠水溶液，铁阳极未钝化）\\
+4 & $3\mathrm d^5\,4\mathrm s^2$，$3\mathrm d^9$\\
+5 & $\ce{HI}>\ce{HF}>\ce{HBr}>\ce{HCl}$\\
+6 & 二氯化二（乙二胺）合铜(II)，六氟合铂(IV)酸钾\\
+7 & $\ce{Cr2O7^2- + 3H2O2 + 8H+ -> 2Cr^3+ + 3O2 ^ + 7H2O}$（酸性，最终反应）\\
+8 & 66.7\\
+9 & $<$，$>$，$<$，$<$，$>$，$<$，$>$，$<$，$<$\\
+\end{NWQuickList}
+
+
+\NWSolution{1.}{依数性}由 $\Delta T_{\mathrm f}=iK_{\mathrm f}b$，等质量摩尔浓度下有效粒子数越多，凝固点越低。按稀溶液近似，葡萄糖不电离，乙酸微弱电离，氯化钠解离为两种离子，硫酸第二步还有部分电离。由高到低为\Ans{$\ce{C6H12O6}>\ce{CH3COOH}>\ce{NaCl}>\ce{H2SO4}$}。
+
+\NWSolution{2.}{标准熵}\Ans{$d>c>e>a>b$}。气相的可及微观状态多于液相，液溴大于这几种晶体。晶体中先按每摩尔粒子数及结构比较，再按同族质量判断钾大于钠，这是经验估计。另查\chemLinkD{}复核，五者依次约为 $245.5,152.2,82.6,64.7,51.3\,\mathrm{J\,mol^{-1}K^{-1}}$。
+
+\NWSolution{3.}{活性阳极}卷面印 \ce{NaSO4}，按硫酸钠 \ce{Na2SO4} 水溶液、铁极未钝化处理。阳极 $\ce{Fe -> Fe^2+ + 2e-}$，阴极 $\ce{2H2O + 2e- -> H2 ^ + 2OH-}$。填\Ans{\ce{Fe^2+}、\ce{H2}}。后续可能生成 \ce{Fe(OH)2}，应区分电极产物与溶液反应。
+
+\NWSolution{4.}{电子排布}\Ans{$\ce{Mn}\colon 3\mathrm d^5\,4\mathrm s^2$，$\ce{Cu^2+}\colon 3\mathrm d^9$}。铜从 $3\mathrm d^{10}4\mathrm s^1$ 先失去 $4\mathrm s$ 电子，再失去一个 $3\mathrm d$ 电子。加上氩芯后分别有 25、27 个电子。
+
+\newpage\NWContinue{三、填空题}
+\NWSolution{5.}{熔点}\Ans{$\ce{HI}>\ce{HF}>\ce{HBr}>\ce{HCl}$}。约为 $-50.8$、$-83.1$、$-86.8$、$-114.2\,^\circ\mathrm C$。HF 的氢键提高熔点，但这道题比较固液相变，不能套用沸点顺序。可核对 \chemLinkE{}。
+
+\NWSolution{6.}{配合物}\Ans{二氯化二（乙二胺）合铜(II)、六氟合铂(IV)酸钾}。en 为中性双齿配体。后者配阴离子带 $-2$ 电荷，中心离子价数为 $6-2=4$。
+
+\NWSolution{7.}{反应介质}题目没有注明酸度。按通常酸性水溶液的最终氧化还原反应，两个 Cr 各得 3 电子，三分子过氧化氢共失 6 电子，
+\[
+\ce{Cr2O7^2- + 3H2O2 + 8H+ -> 2Cr^3+ + 3O2 ^ + 7H2O}.
+\]
+若考查\chemLinkF{}的短暂生成，则另有 $\ce{Cr2O7^2- + 4H2O2 + 2H+ -> 2CrO5 + 5H2O}$。两式对应不同阶段。题面若不作介质和阶段假定，不能唯一指定产物。
+
+\NWSolution{8.}{凝固点降低}用溶剂质量 $0.200\,\mathrm{kg}$，$b=5.58/1.86=3.00\,\mathrm{mol\,kg^{-1}}$。溶质 $0.600\,\mathrm{mol}$，摩尔质量 $40/0.600=66.7\,\mathrm{g\,mol^{-1}}$，相对分子质量为 \Ans{66.7}（无单位）。
+
+\NWSolution{9.}{大小比较}按原序填写
+\[
+\begin{array}{c|ccccccccc}
+\text{题号}&1&2&3&4&5&6&7&8&9\\ \hline
+\text{符号}&<&>&<&<&>&<&>&<&<
+\end{array}
+\]
+（1）氨的孤对压缩键角。（2）\ce{SnCl2} 固态结合强于分子晶体 \ce{SnCl4}。（3）“变型性”按变形性理解，\ce{Ag+} 的满 d 壳层较易极化。（4）O 得电子倾向较强。（5）等电子离子中 S 核电荷较小、半径较大。（6）\ce{HClO2} 多一个非羟基氧，且 Cl 电负性较大。（7）气相运动较自由。（8）碳酸氢钙易转为碳酸钙、水和二氧化碳。（9）碘离子较易失电子。
+\newpage
+\NWPart{四、简答题}{每题 4 分，共 20 分}
+\NWSolution{1.}{熔化条件}\Ans{\ce{SiO2} 远高于 \ce{CO2}}。前者的三维网络熔化时需重排大量 Si—O 键，后者为分子晶体，分子间作用弱。严格说，常压下干冰直接升华，比较熔点须在能出现液态 \ce{CO2} 的压力下。
+
+\NWSolution{2.}{锂与水}\chemLinkG{}\quad 标准电势反映给定状态下的热力学趋势。小半径的 \ce{Li+} 水合稳定，水溶液中 \ce{Li+/Li} 的标准还原电势特别低。反应快慢还取决于从金属晶格中移出原子、失去电子等步骤的能垒。Li 的原子化和第一电离所需能量较高，熔点也较高，较不易像 Na、K 那样受热熔融、更新接触面。因此同样条件下 Li 与水的表观反应较缓。
+
+\NWSolution{3.}{杂化和孤对}\ce{BF3} 的 B 有三个成键电子域，无孤对，按 $\mathrm{sp^2}$ 杂化成平面三角形，键角为 $120^\circ$。\ce{NCl3} 的 N 有三个成键电子域和一对孤对，按不等性 $\mathrm{sp^3}$ 杂化，电子域近四面体，分子为三角锥形。
+
+\NWSolution{4.}{第一电离能}B 和 Al 的价层为 $n\mathrm s^2 n\mathrm p^1$。相对左边的 Be、Mg，新占的 p 轨道能量高、穿透弱，移去首个 p 电子后还保留满 s 亚层。相对右边的 C、Si，二者有效核电荷较小，对同层 p 电子的束缚较弱。因此各低于两侧近邻。
+
+\NWSolution{5.}{化学键}\chemref{静电与轨道}\quad 理想离子间库仑势只与电荷和距离有关，四周的异号离子都能参与吸引，配位数受尺寸及同号排斥等限制。典型局域共价键要求有合适的价轨道和电子配对，可用轨道数有限，表现为饱和性。轨道取向影响重叠程度，因而常有方向性。
+
+\NWPart{五、计算题}{第 1、2 题各 6 分，第 3、4 题各 9 分}
+\NWSolution{1.}{盖斯定律}以 1 mol 石墨转化为金刚石为正向。第一式加第二式的逆式，氧气和二氧化碳消去。
+\[
+ \rxnH=[-393.5-(-395.4)]\,\kjm=\boxed{+1.9\,\kjm}.
+\]
+正号表示吸热。再加金刚石的燃烧焓应得 $1.9-395.4=-393.5\,\kjm$，与第一式一致。
+
+\NWSolution{2.}{一元弱酸}先按强碱定量中和。原酸 $5.00$ mmol、碱 $2.00$ mmol，剩 $\mathrm{HA}$ 为 $3.00$ mmol，生成 $\mathrm{A^-}$ 为 $2.00$ mmol。稀释后分析浓度分别为 $0.0300$、$0.0200\,\mys$。忽略活度系数差异，
+\[
+K_{\mathrm a}\simeq 10^{-5.25}\frac{0.0200}{0.0300}=\boxed{3.75\times 10^{-6}}.
+\]
+回代 $-\lg K_{\mathrm a}+\lg(2/3)\simeq5.25$。若计入继续电离，令 $h=10^{-5.25}$，以 $\mys$ 为浓度单位。电荷守恒给 $[\mathrm{A^-}]=0.0200+h-10^{-14}/h$，酸的总浓度为 $0.0500$。在 $25\,^\circ\mathrm C$ 下计算得 $3.7507\times10^{-6}$，近似成立。
+
+\newpage
+\NWContinue{五、计算题}
+\NWSolution{3.}{电势与酸度}电势越大，相应氧化态的氧化性越强。标准条件下 $\ce{MnO4-}>\ce{Br2}>\ce{I2}$，最强者是 \Ans{\ce{MnO4-}}。题设指定还原产物为 \ce{Mn^2+}，半反应为
+\[
+ \ce{MnO4- + 8H+ + 5e- -> Mn^2+ + 4H2O}.
+\]
+取 $298.15\,\mathrm K$，除氢离子外活度均为 1，水取纯液体。能斯特方程给出
+\[
+ E/\mathrm V=1.507-\frac{0.05916}{5}
+ \lg\frac{a(\ce{Mn^2+})}{a(\ce{MnO4-})a^8(\ce{H+})}
+ =1.507-\frac{0.05916\times 8}{5}\times 5.00=1.034 .
+\]
+故 $1.066>1.034>0.5355$，改为\Ans{$\ce{Br2}>\ce{MnO4-}>\ce{I2}$}。令 pH 为 0 可回到原电势。此处是给定电对的形式比较，若实际生成 \ce{MnO2}，需另用相应电对。
+
+\NWSolution{4.}{反应进度}按密闭刚性容器、理想气体且无惰性气体处理。若只有“密闭”而容积未知且可变，压力不足以单独决定反应进度。反应按题给系数正向进行，气体计量数变化为 $-1$，设反应进度为 $\xi$。
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+物质的量（mol）&\ce{SO2}&\ce{O2}&\ce{SO3}&合计\\\midrule
+起始&8.0&4.0&0&12.0\\
+变化&$-2\xi$&$-\xi$&$+2\xi$&$-\xi$\\
+平衡&1.6&0.80&6.4&8.8\\\bottomrule
+\end{tabular}
+\end{center}
+恒温恒容下有 $n_{\rm eq}=12.0\times220/300=8.8\,\mathrm{mol}$，所以 $\xi=3.2\,\mathrm{mol}$。由 $p_i=n_iRT/V$，每摩尔对应 $300/12.0=25\,\mathrm{kPa}$，三种平衡分压依次为 $40,20,160\,\mathrm{kPa}$，相加得到 $220\,\mathrm{kPa}$。取 $p^\theta=100\,\mathrm{kPa}$，
+\[
+ K^\theta=\frac{(p_{\ce{SO3}}/p^\theta)^2}{(p_{\ce{SO2}}/p^\theta)^2(p_{\ce{O2}}/p^\theta)}
+ =\frac{1.6^2}{0.40^2\times0.20}=\boxed{80},\qquad
+ \alpha_{\ce{SO2}}=\frac{2\times3.2}{8.0}=\boxed{80\%}.
+\]
+\NWTip{注意}{分压要先除以标准压力。$K^\theta$ 无量纲。若将反应系数全部减半，所得常数为 $\sqrt{80}$，与题面写法不同。}
+\end{document}

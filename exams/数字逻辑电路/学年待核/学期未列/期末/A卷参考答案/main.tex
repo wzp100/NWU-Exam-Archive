@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node[above]at(.85,1.29){FF$_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\gt}[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.44,-.45) rectangle (.44,.45);\node at(0,0){$#3$};
+ \ifnum#4=1 \Nout{.53}{0}\else \draw(.44,0)--(.62,0);\fi
+\end{scope}}
+
+\newcommand{\MonoInput}[1]{
+ \draw[->](-.30,0)--(7.50,0)node[right]{$t$};
+ \draw[->](0,-.22)--(0,3.05)node[left]{$u_I$};
+ \foreach \y/\l in {.80/2,1.60/4}{\draw[dashed](0,\y)node[left]{\l}--(6.92,\y);}
+ \draw[thick,domain=0:6.75,samples=120,smooth]plot(\x,{1.20-1.20*cos(120*\x)});
+ \draw[->](0,-3.02)--(7.50,-3.02)node[right]{$t$};
+ \draw[->](0,-3.24)--(0,-.54)node[left]{$u_O$};
+ \ifnum#1=1
+ \foreach \u in {.91226,3.91226}{
+   \draw[densely dashed](\u,1.60)--(\u,-3.02);
+   \draw[densely dashed](\u+1.50,.8)--(\u+1.50,-3.02);}
+ \node[left]at(0,-1.08){H};\node[left,xshift=-1pt]at(0,-3.02){L};
+ \draw[very thick](0,-1.08)--(.91226,-1.08)--(.91226,-3.02)--(2.41226,-3.02)--(2.41226,-1.08)
+ --(3.91226,-1.08)--(3.91226,-3.02)--(5.41226,-3.02)--(5.41226,-1.08)--(6.75,-1.08);
+ \fi}
+\newcommand{\schmitt}[1]{\begin{center}
+ \begin{tikzpicture}[wire,font=\small,x=.94cm,y=.89cm]
+ \draw(0,-1.23)rectangle(2.62,1.43);
+ \foreach \x/\y/\l in {.85/1.16/8,1.77/1.16/4,.85/-.96/1,1.77/-.96/5,.22/.52/2,.22/-.34/6,2.37/.09/3}
+ \node at(\x,\y){\l};
+ \draw(.85,1.43)--(.85,2.25)--(2.95,2.25)node[right]{6 V} (1.77,1.43)--(1.77,2.25)node[dot]{};
+ \draw(0,.52)--(-.65,.52)--(-.65,-.34)--(0,-.34)
+ (-.65,.09)node[dot]{}--(-1.49,.09)node[port]{}node[left]{$u_I$};
+ \draw(2.62,.09)--(3.47,.09)node[port]{}node[right]{$u_O$};
+ \draw(.85,-1.23)--(.85,-2.70)--(1.77,-2.70)node[dot]{}--(1.77,-2.11) (1.77,-1.23)--(1.77,-1.93);
+ \draw(1.45,-1.93)--(2.09,-1.93) (1.45,-2.11)--(2.09,-2.11)node[right]{$0.01\,\mu\mathrm F$};\Gr{1.77}{-2.70}
+ \begin{scope}[shift={(6.05,0)}]\MonoInput{0}\end{scope}
+ \end{tikzpicture}\FF{#1}
+\end{center}}
+\newcommand{\tabOneSixOne}[1]{
+ \begin{center}\small
+ \textbf{表 #1\quad 74LS161 功能表}\par\smallskip
+ \begin{tabular}{cccccl}\toprule
+ CP & $\overline R_D$ & $\overline{\rm LD}$ & EP$\cdot$ET & $Q_3Q_2Q_1Q_0$ & 工作状态\\\midrule
+ $\times$ & 0 & $\times$ & $\times$ & 0000 & 异步清零\\
+ $\uparrow$ & $\times$ & 0 & $\times$ & $D_3D_2D_1D_0$ & 同步置数\\
+ $\uparrow$ & 1 & 1 & 0 & \multicolumn{2}{c}{保持}\\
+ $\uparrow$ & 1 & 1 & 1 & \multicolumn{2}{c}{计数}\\\bottomrule
+ \end{tabular}
+ \end{center}}
+\newcommand{\cellSixOne}[3]{\begin{scope}[shift={(#1,#2)},font=\footnotesize]
+ \draw(0,0)rectangle(4.28,3.22) (0,.36)--(.21,.52)--(0,.68);
+ \node at(.54,.74){CP};\node at(2.14,1.76){\textbf{74LS161}};
+ \node[left]at(4.19,2.12){CO};\node[right]at(.09,2.12){ET};
+ \node[right]at(.09,1.30){EP};
+ \node at(2.14,1.25){#3};
+ \foreach \x/\y in {.66/3,1.65/2,2.64/1,3.63/0}{\node at(\x,2.98){$Q_\y$};\node at(\x,.24){$D_\y$};}
+ \node at(1.21,.75){$\overline R_D$};\node at(3.15,.75){$\overline{\mathrm{LD}}$};
+ \draw(1.15,.5)--(1.15,0) (3.15,.5)--(3.15,0);
+ \Nout{1.15}{-.09}\Nout{3.15}{-.09}
+\end{scope}}
+
+\newcommand{\MuxData}{\href{https://www.ti.com/lit/ds/symlink/sn74ls151.pdf}{TI 的 74LS151 功能表（第 2 页）}}
+\newcommand{\CounterData}{\href{https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf}{74LS161A 数据手册}}
+\newcommand{\ShiftData}{\href{https://www.ti.com/lit/ds/symlink/sn74ls194a.pdf}{74LS194A 功能表}}
+\newcommand{\TimerData}{\href{https://www.ti.com/lit/ds/symlink/ne555.pdf}{NE555 数据手册}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{卷头被裁，校属、学年及学期待核。第四题表 1 的清零条件及第五题图 4 的输出极性见各题说明。}
+\begingroup\small\input{../../../../../../common/exam-dense.tex}
+\NWPart{一、小题速查}{每题 5 分}
+\begin{center}\small
+\begin{tabular}{cccc}\toprule
+1&2&3&4\\\midrule
+$F=0$&$Y=\bar A+\bar B\bar D$&4 V、2 V，输出从高开始&4.06 V，20 mV/LSB\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{互补与吸收}利用乘法交换律，先把最外两因式相乘，
+\[
+ A\overline B(\overline A+B)=A\overline A\,\overline B+AB\overline B=0 .
+\]
+故 $F=0$，中间长反线内如何展开均不影响此结果。也可检查唯一使首因式为 1 的 $A=1,B=0$ 恰使末因式为 0。
+
+\NWSolution{2.}{无关项化简}按 $ABCD$ 从高位到低位编号，$-$ 表示无关项。
+\begin{center}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$&00&01&11&10\\\hline
+00&$-$&$-$&1&$-$\\
+01&$-$&1&1&1\\
+11&0&0&0&0\\
+10&$-$&0&0&1
+\end{tabular}
+\end{center}
+上两行组成八格，得 $\bar A$。四角圈为 $\{0,2,8,10\}$，得 $\bar B\bar D$。于是
+$\boxed{Y=\bar A+\bar B\bar D}$。两项均不能再删，$m_5$ 和 $m_{10}$ 分别只受其中一项覆盖。代回 9、11、12、13、14、15 都为 0。
+
+\NWSolution{3.}{555 施密特触发器}按 TI 的\TimerData{}，本题控制端只作旁路，三等分电阻串提供两个参考电压。输入从低电平上升，超过 $V_{T+}=2V_{\rm CC}/3=4\,\mathrm V$ 时复位，脚 3 转低。输入下降，低于 $V_{T-}=V_{\rm CC}/3=2\,\mathrm V$ 时置位，脚 3 转高。两阈值之间保持前值，回差为 2 V。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.45cm,y=.62cm]
+ \MonoInput{1}
+\end{tikzpicture}
+\end{center}
+起点 $u_I<2\,\mathrm V$，输出必为高。每个完整周期翻转两次，末尾仅上升到两阈值之间，不再翻转。虚线对齐相应越阈时刻。
+
+\NWSolution{4.}{D/A 量化步长}按仅最低位为 1、零码输出为零的理想单极性转换。码值 $N=128+64+8+2+1=203$，于是
+\[
+ V_o=N\cdot0.02\ \mathrm V=\boxed{4.06\,\mathrm V}.
+\]
+绝对分辨率为 0.02 V，满码电压 $255\times0.02=5.10$ V，相对满码为 $1/255\simeq0.3922\%$。若以量化级总数或理想量程为基准，则记 $1/256\simeq0.3906\%$。验算 $4.06/5.10=203/255$。
+\newpage
+
+\linespread{1.13}\selectfont\NWPart{二、受控的三进制加减计数器}{20 分，下降沿触发}
+图中第一只门为异或后取反。两触发器同接 CLK。由各门连线可得
+\[
+ \begin{array}{ll}
+ J_0=\overline{X\oplus Q_1}, & K_0=\overline{XQ_1},\\
+ J_1=X\oplus Q_0, & K_1=\overline{\bar X Q_0}.
+ \end{array}
+ \qquad Y=XQ_1+\bar XQ_0.
+\]
+代入 $Q^+=J\bar Q+\bar KQ$，以 $Q_1Q_0$ 排列状态。$X=0$ 时 $Q_0^+=\bar Q_1\bar Q_0,\ Q_1^+=Q_0$；$X=1$ 时 $Q_0^+=Q_1,\ Q_1^+=\bar Q_0\bar Q_1$。表内为次态及改变前的输出。
+\begin{center}
+\begin{tabular}{ccc}\toprule
+现态 & $X=0$ & $X=1$\\\midrule
+00&01/0&10/0\\
+01&10/1&00/0\\
+10&00/0&01/1\\
+11&10/1&01/1\\\bottomrule
+\end{tabular}
+\quad
+\begin{tikzpicture}[>=Stealth,baseline=.0cm,font=\small,
+ every node/.style={inner sep=2pt},state/.style={draw,circle,minimum size=9mm}]
+ \node[state](a)at(0,.10){00};\node[state](b)at(3.44,2.20){01};
+ \node[state](c)at(3.44,-2.00){10};\node[state](d)at(6.67,.10){11};
+ \draw[->](a)to[bend left=18]node[above]{0/0}(b);
+ \draw[->](b)to[bend left=8]node[below,yshift=-2pt]{1/0}(a);
+ \draw[->](b)to[bend right=15]node[left]{0/1}(c);
+ \draw[->](c)to[bend right=15]node[right]{1/1}(b);
+ \draw[->](c)to[bend left=18]node[below]{0/0}(a);
+ \draw[->](a)to[bend left=8]node[above,yshift=2pt]{1/0}(c);
+ \draw[->](d)--node[above]{1/1}(b);
+ \draw[->](d)--node[below]{0/1}(c);
+ \node at(5.49,.10){$X/Y$};
+\end{tikzpicture}
+\end{center}
+从 11 出发，无论输入如何，一拍进入正常环且不能返回，故能自启动。$X=0$ 对应 $0\to1\to2\to0$，$X=1$ 反向计数。输出是随方向选择的现态位，不能直接当作从 2 回 0 的进位。
+
+\NWPart{三、用 8 选 1 产生四种函数}{20 分，按地址展开}
+取 $(A_2,A_1,A_0)=(G_1,G_0,A)$，将未作为地址的 $B$ 当成数据变量。最后一行先用吸收律 $A+\bar A B=A+B$。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$G_1G_0$&目标函数&$A=0$&$A=1$&对应端口\\\midrule
+00&$AB$&0&$B$&$D_0,D_1$\\
+01&$\bar A$&1&0&$D_2,D_3$\\
+10&$A\oplus B$&$B$&$\bar B$&$D_4,D_5$\\
+11&$A+B$&$B$&1&$D_6,D_7$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[wire]
+ \draw(0,0)rectangle(9.82,2.51);
+ \foreach \n/\v in{0/0,1/B,2/1,3/0,4/B,5/\bar B,6/B,7/1}{
+  \node at(.68+1.21*\n,2.21){$D_{\n}$};
+  \draw(.68+1.21*\n,2.51)--++(0,.57)node[above]{$\v$};}
+ \foreach\n/\v in{0/A,1/G_0,2/G_1}{
+  \node at(.67,.39+.57*\n){$A_\n$};\draw(0,.39+.57*\n)--++(-.74,0)node[left]{$\v$};}
+ \node at(5.15,1.21){8 选 1（使能）};
+ \draw(9.82,1.21)--++(.88,0)node[right]{$Y$};
+\end{tikzpicture}
+\end{center}
+$D_5$ 用一只非门产生，其余端口只接常量或 $B$。上表各格分别代入 $B=0,1$，覆盖全部 16 种输入。如地址 101 选 $D_5$，此时 $1\oplus B=\bar B$。
+\newpage
+\NWPart{四、两片 74LS161 组成模 59 计数器}{20 分，同步置数与异步清零}
+令 $q_7\ldots q_0$ 表示高、低两片输出的拼接，$N=\sum_{i=0}^7 2^i q_i$。两片共用同一上升沿时钟。低四位使能为 1，进位 CO 接高四位的 ET，故低位为 1111 时高位在下一个上升沿加 1。两片的并行输入均接 0000，控制端接法见下。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \cellSixOne{1.25}{2.04}{低四位 L}
+ \cellSixOne{8.14}{2.04}{高四位 H}
+ \draw(.50,4.16)node[left]{1}--(1.25,4.16)
+ (.50,3.34)node[left]{1}--(1.25,3.34)
+ (5.53,4.16)--(8.14,4.16)
+ (7.38,3.34)node[left]{1}--(8.14,3.34);
+ \draw(.52,2.56)--(1.25,2.56)
+ (7.38,2.56)--(8.14,2.56)
+ (.52,2.56)--(.52,.03)node[dot]{}--(7.38,.03)--(7.38,2.56)
+ (.52,.03)--(-.18,.03)node[left]{CP};
+ \foreach \x/\name/\tag in {1.25/L/0,8.14/H/4}{
+  \foreach \u/\n in {.66/3,1.65/2,2.64/1,3.63/0}{
+   \pgfmathtruncatemacro{\idx}{\tag+\n}
+   \draw(\x+\u,5.26)--++(0,.46)node[above]{$q_{\idx}$};
+   \draw(\x+\u,2.04)--++(0,-.56)node[below]{0};}
+  \draw(\x+1.15,1.86)--++(0,-1.13)node[below]{$C$};
+  \draw(\x+3.15,1.86)--++(0,-1.13)node[below]{$L$};}
+\end{tikzpicture}
+\par\small 同名标号直接相连，$C$ 是低有效异步清零输入，$L$ 是低有效同步置数输入。
+\end{center}
+\NWStep{方法一，同步置零}令 $C=1$。对于 $58=(00111010)_2$，用非门和与非门实现
+\[
+  L=\overline{\bar q_7\bar q_6q_5q_4q_3\bar q_2 q_1\bar q_0}.
+\]
+状态 58 使 $L=0$。本拍保持 58，下一上升沿两片同时装入 0。
+\begin{center}
+\begin{tikzpicture}[wire,>=Stealth,st/.style={draw,circle,minimum size=10mm}]
+ \foreach \x/\v in{0/0,2/1,4/2,8/56,10/57,12/58}{\node[st](n\v)at(\x,0){\v};}
+ \node(n7)at(6,0){$\cdots$};
+ \foreach \a/\b in{0/1,1/2,2/7,7/56,56/57,57/58}{\draw[->](n\a)--(n\b);}
+ \draw[->](n58.south)--++(0,-.76)-|node[pos=.25,below]{下一上升沿装入 0}(n0.south);
+\end{tikzpicture}
+\end{center}
+\NWStep{方法二，异步清零}令 $L=1$。对于 $59=(00111011)_2$，实现
+\[
+ C=\overline{\bar q_7\bar q_6q_5q_4q_3\bar q_2q_1q_0}.
+\]
+由 58 计到 59 时立刻触发清零，59 只存在于传播延时内，不能作为稳定状态计入模数。
+\begin{center}
+\begin{tikzpicture}[wire,>=Stealth,st/.style={draw,circle,minimum size=10mm}]
+ \foreach \x/\v in{0/0,2/1,6/56,8/57,10/58}{\node[st](n\v)at(\x,0){\v};}
+ \node(n7)at(4,0){$\cdots$};\node[st,dashed](n59)at(12,0){59};
+ \foreach \a/\b in{0/1,1/7,7/56,56/57,57/58,58/59}{\draw[->](n\a)--(n\b);}
+ \draw[->,dashed](n59.south)--++(0,-.76)-|node[pos=.25,below]{异步清零，无需再来一个时钟}(n0.south);
+\end{tikzpicture}
+\end{center}
+两种方法稳定状态都是 $0,\ldots,58$，共有 59 个。验算跨片边界 $15\to16$ 时，高位由 0 变 1、低位回零。在实际电路中异步译码需考虑毛刺及清零脉冲宽度。
+\NWTip{校注}{原表同步置数一行将清零端列作任意。按 TI 的\CounterData{}，异步清零优先，只有清零端为 1 才能在有效时钟沿置数。}
+\newpage
+\NWPart{五、反馈移位序列发生器}{20 分，先核数据选择器极性}
+取 $N=(Q_3Q_2Q_1Q_0)_2$ 记状态，$Y=Q_3$。按 TI 的\ShiftData{}，图中 $S_1S_0=01$，清零无效，每次 CP 上升沿把 $D_{\rm SR}$ 送入 $Q_0$，原 $Q_0,Q_1,Q_2$ 分别进入 $Q_1,Q_2,Q_3$。令反馈位为 $w$，则
+\[
+ N^+=2(N\bmod8)+w,\qquad k=(A_2A_1A_0)_2=N\bmod8 .
+\]
+沿图 4 的地线、常 1 线、$Y$ 和反相器的输出来读数，
+\[
+ (D_0,\ldots,D_7)=(1,0,\bar Y,Y,0,\bar Y,1,0).
+\]
+\NWStep{极性判断}题图数据选择器的输出写作 $W$，其外部信号 $Y$ 实际来自寄存器。按\MuxData，使能时 $W$ 为反相输出，故 $w=\overline{D_k}$。若课堂方框把唯一无圈输出 $W$ 定义成直通数据，则取 $w=D_k$。下表列出两种解释的全部状态转移，数字均为十进制状态号。
+\begin{center}
+\begin{tabular}{c|cccccccc}
+$N$&0&1&2&3&4&5&6&7\\\hline
+$Y$&0&0&0&0&0&0&0&0\\
+反相次态&0&3&4&7&9&10&12&15\\
+同相次态&1&2&5&6&8&11&13&14\\\midrule
+$N$&8&9&10&11&12&13&14&15\\\hline
+$Y$&1&1&1&1&1&1&1&1\\
+反相次态&0&3&5&6&9&11&12&15\\
+同相次态&1&2&4&7&8&10&13&14\\
+\end{tabular}
+\end{center}
+\NWStep{按芯片端名}初态 0000 选 $D_0=1$，$W=0$，故下一拍仍为 0000。输出 $\boxed{Y=0000\ldots}$。其余状态虽不可从初态到达，也列在下图中。
+\begin{center}
+\begin{tikzpicture}[wire,>=Stealth,st/.style={circle,draw,minimum size=7mm,inner sep=1pt}]
+ \foreach \x/\y/\u in{0/0/8,1.55/0/0,3.62/0/5,4.78/0/10,0/1.53/13,1.55/1.53/11,3.1/1.53/6,4.65/1.53/12,6.2/1.53/9,7.75/1.53/3,9.3/1.53/7,10.85/1.53/15,4.65/2.76/14,6.2/0/4,7.75/2.76/1,7.75/0/2}{
+ \node[st](n\u)at(\x,\y){\u};}
+ \foreach \u/\v in {8/0,13/11,11/6,6/12,12/9,9/3,3/7,7/15,14/12,4/9,1/3,2/4}{\draw[->](n\u)--(n\v);}
+ \draw[->](n0)edge[loop right](n0);\draw[->](n15)edge[loop right](n15);
+ \draw[->](n5)to[bend left=24](n10);\draw[->](n10)to[bend left=24](n5);
+\end{tikzpicture}
+\end{center}
+\NWStep{若按无圈同相输出}由 0000 起先经过一拍，进入十状态环。
+\begin{center}
+\begin{tikzpicture}[wire,>=Stealth,st/.style={circle,draw,minimum size=7mm,inner sep=1pt},x=1.47cm]
+ \foreach \x/\y/\u in{0/1.46/0,1/1.46/1,2/1.46/2,3/1.46/5,4/1.46/11,5/1.46/7,5/0/14,4/0/13,3/0/10,2/0/4,1/0/8,2/2.69/9,4/-1.16/6,5/-1.16/3,0/0/12,6/0/15}{
+ \node[st](n\u)at(\x,\y){\u};}
+ \foreach \u/\v in {0/1,1/2,2/5,5/11,11/7,7/14,14/13,13/10,10/4,4/8,8/1,9/2,6/13,3/6,12/8,15/14}{\draw[->](n\u)--(n\v);}
+\end{tikzpicture}
+\end{center}
+从每个状态读取最高位，含初态的输出为 $0\,\overline{0001011101}$，上划线表示循环。验算 $11=(1011)_2$ 时选 $D_3=Y=1$，直通时次态为 $0111$，反相时次态为 $0110$，与表相符。
+\endgroup
+\end{document}

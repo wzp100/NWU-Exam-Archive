@@ -1,0 +1,216 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node[above]at(.85,1.29){FF$_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\gt}[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.44,-.45) rectangle (.44,.45);\node at(0,0){$#3$};
+ \ifnum#4=1 \Nout{.53}{0}\else \draw(.44,0)--(.62,0);\fi
+\end{scope}}
+
+\newcommand{\MonoInput}[1]{
+ \draw[->](-.30,0)--(7.50,0)node[right]{$t$};
+ \draw[->](0,-.22)--(0,3.05)node[left]{$u_I$};
+ \foreach \y/\l in {.80/2,1.60/4}{\draw[dashed](0,\y)node[left]{\l}--(6.92,\y);}
+ \draw[thick,domain=0:6.75,samples=120,smooth]plot(\x,{1.20-1.20*cos(120*\x)});
+ \draw[->](0,-3.02)--(7.50,-3.02)node[right]{$t$};
+ \draw[->](0,-3.24)--(0,-.54)node[left]{$u_O$};
+ \ifnum#1=1
+ \foreach \u in {.91226,3.91226}{
+   \draw[densely dashed](\u,1.60)--(\u,-3.02);
+   \draw[densely dashed](\u+1.50,.8)--(\u+1.50,-3.02);}
+ \node[left]at(0,-1.08){H};\node[left,xshift=-1pt]at(0,-3.02){L};
+ \draw[very thick](0,-1.08)--(.91226,-1.08)--(.91226,-3.02)--(2.41226,-3.02)--(2.41226,-1.08)
+ --(3.91226,-1.08)--(3.91226,-3.02)--(5.41226,-3.02)--(5.41226,-1.08)--(6.75,-1.08);
+ \fi}
+\newcommand{\schmitt}[1]{\begin{center}
+ \begin{tikzpicture}[wire,font=\small,x=.94cm,y=.89cm]
+ \draw(0,-1.23)rectangle(2.62,1.43);
+ \foreach \x/\y/\l in {.85/1.16/8,1.77/1.16/4,.85/-.96/1,1.77/-.96/5,.22/.52/2,.22/-.34/6,2.37/.09/3}
+ \node at(\x,\y){\l};
+ \draw(.85,1.43)--(.85,2.25)--(2.95,2.25)node[right]{6 V} (1.77,1.43)--(1.77,2.25)node[dot]{};
+ \draw(0,.52)--(-.65,.52)--(-.65,-.34)--(0,-.34)
+ (-.65,.09)node[dot]{}--(-1.49,.09)node[port]{}node[left]{$u_I$};
+ \draw(2.62,.09)--(3.47,.09)node[port]{}node[right]{$u_O$};
+ \draw(.85,-1.23)--(.85,-2.70)--(1.77,-2.70)node[dot]{}--(1.77,-2.11) (1.77,-1.23)--(1.77,-1.93);
+ \draw(1.45,-1.93)--(2.09,-1.93) (1.45,-2.11)--(2.09,-2.11)node[right]{$0.01\,\mu\mathrm F$};\Gr{1.77}{-2.70}
+ \begin{scope}[shift={(6.05,0)}]\MonoInput{0}\end{scope}
+ \end{tikzpicture}\FF{#1}
+\end{center}}
+\newcommand{\tabOneSixOne}[1]{
+ \begin{center}\small
+ \textbf{表 #1\quad 74LS161 功能表}\par\smallskip
+ \begin{tabular}{cccccl}\toprule
+ CP & $\overline R_D$ & $\overline{\rm LD}$ & EP$\cdot$ET & $Q_3Q_2Q_1Q_0$ & 工作状态\\\midrule
+ $\times$ & 0 & $\times$ & $\times$ & 0000 & 异步清零\\
+ $\uparrow$ & $\times$ & 0 & $\times$ & $D_3D_2D_1D_0$ & 同步置数\\
+ $\uparrow$ & 1 & 1 & 0 & \multicolumn{2}{c}{保持}\\
+ $\uparrow$ & 1 & 1 & 1 & \multicolumn{2}{c}{计数}\\\bottomrule
+ \end{tabular}
+ \end{center}}
+\newcommand{\cellSixOne}[3]{\begin{scope}[shift={(#1,#2)},font=\footnotesize]
+ \draw(0,0)rectangle(4.28,3.22) (0,.36)--(.21,.52)--(0,.68);
+ \node at(.54,.74){CP};\node at(2.14,1.76){\textbf{74LS161}};
+ \node[left]at(4.19,2.12){CO};\node[right]at(.09,2.12){ET};
+ \node[right]at(.09,1.30){EP};
+ \node at(2.14,1.25){#3};
+ \foreach \x/\y in {.66/3,1.65/2,2.64/1,3.63/0}{\node at(\x,2.98){$Q_\y$};\node at(\x,.24){$D_\y$};}
+ \node at(1.21,.75){$\overline R_D$};\node at(3.15,.75){$\overline{\mathrm{LD}}$};
+ \draw(1.15,.5)--(1.15,0) (3.15,.5)--(3.15,0);
+ \Nout{1.15}{-.09}\Nout{3.15}{-.09}
+\end{scope}}
+
+\begin{document}
+\input{archive.tex}
+\begingroup\input{../../../../../../common/exam-dense.tex}
+\NWNote{卷头被裁，校属、学年及学期待核。课程、出题人和出题日期与同包西北大学 B 卷一致，期末据整理稿。}
+\NWPart{一、完成以下小题}{原印 “5　4=20 分”}
+\NWItem{1.}化简逻辑函数 $F$ 为最简与或式。
+\[
+ F=A\overline B\bigl(\overline A CD+\overline{AD+\overline B\,\overline C}\bigr)(\overline A+B)
+\]
+\NWSpace{9mm}
+
+\NWItem{2.}化简具有无关项的逻辑函数 $Y$ 为最简与或式。
+\[
+ Y=\sum m(3,5,6,7,10)+\sum d(0,1,2,4,8)
+\]
+\NWSpace{10mm}
+
+\NWItem{3.}555 定时器构成的施密特触发器电路如图 1 所示，试计算阈值 $V_{T+}$ 和 $V_{T-}$ 的值，并根据输入波形 $u_I$ 画出输出波形 $u_O$（要求时间上对应）。
+\schmitt{1}
+\NWSpace{4mm}
+
+\NWItem{4.}8 位 D/A 转换电路，当输入代码的最低有效位为 1 时，输出电压为 $0.02\,\mathrm V$，计算当输入代码为 11001011 时，输出电压 $V_o$ 的值？该转换电路的分辨率为多少？
+\NWSpace{10mm}
+\endgroup\newpage
+\NWPart{二、时序电路分析}{20 分}
+分析图 2 的时序电路，画出电路的状态转换图，检查电路是否自启动，说明电路实现的功能。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,x=.94cm]
+ \ffJK{3.54}{3.55}{0}\ffJK{9.36}{3.55}{1}
+ \draw(-.55,4.64)node[left]{$X$}--(1.68,4.64);
+ \draw(1.34,4.64)node[dot]{}--(1.34,5.74)--(12.13,5.74);
+ \draw(1.34,4.64)--(1.34,2.94)--(1.68,2.94);
+ \draw(.89,4.16)--(1.20,4.16)to[jump](1.48,4.16)--(1.68,4.16);
+ \draw(.89,4.16)--(.89,1.74)--(11.47,1.74)--(11.47,4.40)node[dot]{}--(11.47,5.26)--(12.13,5.26);
+ \draw(.89,2.46)node[dot]{}--(1.68,2.46);
+ \gt{2.12}{4.4}{=1}{1}\gt{2.12}{2.7}{\&}{1}
+ \draw(2.74,4.40)--(3.54,4.40) (2.74,2.70)--(3.54,2.70);
+ \draw(5.24,4.40)--(6.31,4.40)node[dot]{}--(6.31,4.16)--(7.55,4.16);
+ \draw(6.83,5.74)node[dot]{}--(6.83,4.64)--(7.55,4.64);
+ \draw(6.31,4.16)node[dot]{}--(6.31,2.94)node[dot]{}--(7.55,2.94);
+ \draw(6.31,2.94)--(6.31,1.90)to[vjump](6.31,1.58)--(6.31,1.15)--(12.13,1.15);
+ \draw(.21,4.64)node[dot]{}--(.21,4.07);
+ \draw(-.11,4.07)--(.21,3.52)--(.53,4.07)--cycle;\Nout{.21}{3.43}
+ \draw(.21,3.34)--(.21,.67)--(12.13,.67);
+ \draw(6.99,.67)node[dot]{}--(6.99,1.00)to[vjump](6.99,1.30)--(6.99,1.59)to[vjump](6.99,1.89)--(6.99,2.46)--(7.55,2.46);
+ \gt{7.99}{4.4}{=1}{0}\gt{7.99}{2.7}{\&}{1}
+ \draw(8.61,4.4)--(9.36,4.4) (8.61,2.7)--(9.36,2.7) (11.06,4.40)--(11.47,4.40);
+ \gt{12.57}{5.50}{\&}{1}\gt{12.57}{.91}{\&}{1}
+ \draw(13.19,5.50)--(13.49,5.50)--(13.49,3.46)--(13.83,3.46);
+ \draw(13.19,.91)--(13.49,.91)--(13.49,2.98)--(13.83,2.98);
+ \gt{14.27}{3.22}{\&}{1}
+ \draw(14.89,3.22)--(15.22,3.22)node[right]{$Y$};
+ \draw(-.03,.08)node[left]{CLK}--(8.86,.08);
+ \draw(3.06,.08)node[dot]{}--(3.06,.52)to[vjump](3.06,.82)--(3.06,1.59)to[vjump](3.06,1.89)--(3.06,2.55)to[vjump](3.06,2.85)--(3.06,3.55)--(3.36,3.55);
+ \draw(8.86,.08)--(8.86,.52)to[vjump](8.86,.82)--(8.86,1.00)to[vjump](8.86,1.30)--(8.86,1.59)to[vjump](8.86,1.89)--(8.86,2.55)to[vjump](8.86,2.85)--(8.86,3.55)--(9.18,3.55);
+\end{tikzpicture}
+\FF{2}
+\end{center}
+\NWSpace{22mm}
+\NWPart{三、数据选择器设计}{20 分}
+用 8 选 1 数据选择器设计一个函数发生器，相应的功能表及 8 选 1 数据选择器逻辑图见图 3 所示。
+\begin{center}
+\begin{tabular}{cc|l}
+$G_1$&$G_0$&$Y$\\\hline
+0&0&$AB$\\
+0&1&$A'$\\
+1&0&$A\oplus B$\\
+1&1&$A+A'B$
+\end{tabular}
+\qquad
+\begin{tikzpicture}[wire,baseline=1.06cm]
+ \draw(0,0)rectangle(8.5,2.98);
+ \foreach \n in {0,...,7}{\node at(.55+1.06*\n,2.63){$D_{\n}$};}
+ \foreach \n in {0,1,2}{\node at(.55,.35+.76*\n){$A_{\n}$};}
+ \node at(4.42,1.52){8 选 1 数据选择器};\node at(4.42,.35){$Y$};
+\end{tikzpicture}
+\FF{3}
+\end{center}
+\NWSpace{25mm}
+\newpage
+\NWPart{四、设计模 59 计数器}{20 分}
+试利用两片 74LS161 采用两种方法设计一个模 59 的计数器，分别画出状态转换示意图。74LS161 功能表如表 1 所示。
+\tabOneSixOne{1}
+\NWNote{表 1 同步置数行的清零端原印为 $\times$，照录。}
+\bigskip
+\foreach \i in {一,二}{
+\noindent\begin{tikzpicture}
+\draw[ink!40] (0,0) rectangle (16.38,7.32);
+\node[anchor=north west,font=\small\heiti,text=ink] at (.12,7.24){方法\i};
+\end{tikzpicture}\par\medskip}
+
+\newpage
+\NWPart{五、移位寄存器与数据选择器}{20 分}
+图 4 是由 8 选 1 数据选择器和双向移位寄存器构成的电路，寄存器初始状态 0000。试分析电路基本功能，列出它的状态转换图，并求出电路的输出序列信号 $Y$？74LS194 的功能表如表 2 所示。
+\begin{center}
+\small\textbf{表 2\quad 74LS194 功能表}\par\smallskip
+\begin{tabular}{cccl}\toprule
+$\overline R_D$&$S_1$&$S_0$&工作状态\\\midrule
+0&$\times$&$\times$&置 0\\
+1&0&0&保持\\
+1&0&1&右移\\
+1&1&0&左移\\
+1&1&1&并行输入\\\bottomrule
+\end{tabular}
+
+\bigskip
+\begin{tikzpicture}[wire,font=\small]
+ \draw(2.65,4.51)rectangle(7.36,10.29);
+ \node at(3.01,7.58){$W$};
+ \node at(4.91,9.97){$\overline S$};\Nout{4.91}{10.38}
+ \node[align=center]at(4.89,7.06){CT54/74\\LS151};
+ \foreach\n in{0,...,7}{\node at(6.91,9.73-.61*\n){$D_\n$};}
+ \draw(4.91,10.47)--(4.91,10.98)node[dot]{}--(9.71,10.98)--(9.71,5.46);
+ \draw(4.91,10.98)--(4.13,10.98);\Gr{4.13}{10.98}
+ \draw(10.90,10.77)node[above]{1}--(10.90,6.07);
+ \draw(7.36,9.73)--(9.56,9.73)to[jump](9.86,9.73)--(10.90,9.73)node[dot]{};
+ \draw(7.36,9.12)--(9.71,9.12)node[dot]{};
+ \draw(7.36,8.51)--(9.56,8.51)to[jump](9.86,8.51)--(10.75,8.51)to[jump](11.05,8.51)--(12.13,8.51)--(12.13,5.57);
+ \draw(7.36,7.90)--(8.55,7.90)--(8.55,3.85)node[dot]{};
+ \draw(7.36,7.29)--(8.40,7.29)to[jump](8.70,7.29)--(9.71,7.29)node[dot]{};
+ \draw(7.36,6.68)--(8.40,6.68)to[jump](8.70,6.68)--(9.56,6.68)to[jump](9.86,6.68)--(10.75,6.68)to[jump](11.05,6.68)--(12.13,6.68)node[dot]{};
+ \draw(7.36,6.07)--(8.40,6.07)to[jump](8.70,6.07)--(9.56,6.07)to[jump](9.86,6.07)--(10.90,6.07);
+ \draw(7.36,5.46)--(8.40,5.46)to[jump](8.70,5.46)--(9.71,5.46);
+ \draw(11.62,4.54)rectangle(12.64,5.39);\node at(12.13,4.96){1};\Nout{12.13}{5.48}
+ \draw(12.13,4.54)--(12.13,3.85)node[dot]{};
+ \draw(1.55,.28)rectangle(9.27,3.19);
+ \foreach\n in{0,1,2}{
+  \node at(3.63+1.26*\n,4.83){$A_\n$};\draw(3.63+1.26*\n,4.51)--(3.63+1.26*\n,3.19);}
+ \foreach\n in{0,...,3}{
+  \node at(3.63+1.26*\n,2.89){$Q_\n$};\node at(3.63+1.26*\n,.58){$D_\n$};
+  \draw(3.63+1.26*\n,.28)--(3.63+1.26*\n,-.15);}
+ \draw(7.41,3.19)--(7.41,3.85)--(13.12,3.85)node[right]{$Y$};
+ \draw(2.65,7.58)--(.54,7.58)--(.54,2.33)--(1.55,2.33);
+ \node[right]at(1.55,2.33){$D_{\rm SR}$};\node[right]at(1.55,1.68){$D_{\rm SL}$};
+ \draw(.98,1.68)--(1.55,1.68) (.2,1.02)--(1.55,1.02) (1.55,.86)--(1.81,1.02)--(1.55,1.18);
+ \node[right]at(1.91,1.02){CP};\node at(5.76,1.68){CT54/74LS194};
+ \node[left]at(9.21,2.38){$S_1$};\node[left]at(9.21,1.68){$S_0$};\node[left]at(9.21,1.02){$\overline R_D$};
+ \draw(9.27,2.38)--(11.36,2.38);\Gr{11.36}{2.38}
+ \draw(9.27,1.68)--(10.33,1.68)node[right]{1} (9.45,1.02)--(10.33,1.02)node[right]{1};\Nout{9.36}{1.02}
+\end{tikzpicture}
+\FF{4}
+\end{center}
+\NWNote{原图数据选择器的输出标作 $W$，端口未画反相圈。}
+\NWSpace{25mm}
+\end{document}

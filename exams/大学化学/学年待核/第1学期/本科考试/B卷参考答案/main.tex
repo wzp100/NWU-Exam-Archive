@@ -1,0 +1,185 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage[version=4]{mhchem}
+\newcommand{\mys}{\mathrm{mol}\cdot\mathrm{dm}^{-3}}
+\newcommand{\kjm}{\mathrm{kJ}\cdot\mathrm{mol}^{-1}}
+\newcommand{\frmG}{\Delta_{\mathrm f}G^{\theta}}
+
+\newcommand{\Ans}[1]{{\color{tealnote}#1}}
+\newcommand{\chemref}[1]{{\color{ink}#1}}
+\newcommand{\chemLinkA}{\href{https://publikationen.bibliothek.kit.edu/270009020/3811447\#page=32}{\chemref{卡尔斯鲁厄理工学院氯化物表 2}}}
+\newcommand{\chemLinkB}{\href{https://www.chem.tamu.edu/rgroup/marcetta/chem362/lectures/Lecture\%205\%202020.pdf\#page=11}{\chemref{得州农工大学卤化氢物性表}}}
+\newcommand{\chemLinkC}{\href{https://demolab.chem.wisc.edu/transition-metals-and-coordination-compounds/}{\chemref{威斯康星大学演示记录}}}
+\newcommand{\chemLinkD}{\href{https://chem.libretexts.org/Bookshelves/Inorganic\_Chemistry/Supplemental\_Modules\_and\_Websites\_\%28Inorganic\_Chemistry\%29/Descriptive\_Chemistry/Elements\_Organized\_by\_Block/1\_s-Block\_Elements/Group\_\_1\%3A\_The\_Alkali\_Metals/2Reactions\_of\_the\_Group\_1\_Elements/Reactions\_of\_Group\_1\_Elements\_with\_Water}{\chemref{电势与速率}}}
+\newcommand{\chemLinkE}{\href{https://goldbook.iupac.org/terms/view/A00446}{\chemref{阿伦尼乌斯模型}}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{学年原印“20xx–20xx”。二、7 按原印选项逐一判断。三、3 及五、1 的符号释读见解析。}
+\NWPart{一、是非题}{每空 2 分，共 10 分}
+\begin{center}
+\begin{tabular}{r*{5}{c}}\toprule
+题号&1&2&3&4&5\\
+判断&$\times$&$\surd$&$\times$&$\times$&$\times$\\\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\setlength{\parskip}{8pt}
+\NWSolution{1.}{反应级数}总反应的级数由实验速率方程决定。只有基元反应才可以直接从基元步骤的化学计量数写出相应的质量作用式。
+
+\NWSolution{2.}{两性}$\ce{H2O + HCl -> H3O+ + Cl-}$ 中水接受质子，$\ce{H2O + NH3 <=> OH- + NH4+}$ 中水给出质子。
+
+\NWSolution{3.}{计量比}按理想纯水且忽略副反应，$\ce{PbI2}$ 有 $K_{\rm sp}=s(2s)^2$，得 $s\simeq6.30\times 10^{-4}$。$\ce{CaCO3}$ 则有 $K_{\rm sp}=s^2$，得 $s\simeq3.16\times10^{-5}$，单位均为 $\mys$，相差约 20 倍。
+
+\NWSolution{4.}{主量子数}氢原子在非相对论库仑势模型中 $E_n=-13.6\,\mathrm{eV}/n^2$，故 $E_{4\mathrm s}=-0.850\,\mathrm{eV}>E_{3\mathrm d}\simeq-1.51\,\mathrm{eV}$。
+
+\NWSolution{5.}{物性反例}无水 \ce{CaCl2} 和 \ce{SrCl2} 熔点约为 $772$ 和 $873\,^\circ\mathrm C$，即有上升的反例。见\chemLinkA{}。
+
+\endgroup
+\newpage
+\NWPart{二、选择题}{每题 2 分，共 20 分，星号见下文}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&C&D&C&C&B*&C&无*&D&A&C\\\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\setlength{\parskip}{8pt}
+\NWSolution{1.}{平衡移动}“合”按“和”理解。正向放热，气体计量数由 2 减到 1.5。降温和等温压缩都有利于提高平衡转化率，题目未问反应快慢。
+
+\NWSolution{2.}{成键轨道}按杂化轨道模型，N 有三键一孤对，取 $\mathrm{sp^3}$，与 F 的 $2\mathrm p$ 轨道沿键轴重叠形成 $\sigma$ 键。
+
+\NWSolution{3.}{同离子效应}\ce{NaF} 引入 \ce{F-}，抑制 \ce{HF} 电离，氢离子浓度下降，pH 上升。温度不变则解离常数不变。
+
+\NWSolution{4.}{弱碱近似}稀释至两倍体积，浓度为 $c/2$。设 $x=[\ce{OH-}]$，由 $K_{\mathrm b}=x^2/(c/2-x)$ 且 $x\ll c/2$ 得 $x\simeq\sqrt{K_{\mathrm b}c/2}$。
+
+\NWSolution{5.}{压缩条件}等温减容使各分压同乘 $\lambda>1$，反应商乘 $\lambda^{-1}$，低于平衡值，向右移动。若定容充入惰性气体，总压虽增，平衡不动。A 把反应商当作常数，C 漏掉正向速率变化，D 误认为催化剂能移动平衡。
+
+\NWSolution{6.}{还原性保护}$\ce{Sn + Sn^4+ -> 2Sn^2+}$，锡粒还原已经氧化的锡(IV)，维持锡(II)。
+
+\NWSolution{7.}{逐项核对}单体 \ce{BeCl2} 为直线形，按 $\mathrm{sp}$。按教材近似，\ce{PH3} 是三键一孤对，\ce{SiF4} 为四键，\ce{H2O} 是两键两孤对，三者都按四电子域处理。\ce{PH3} 实际成键接近纯 p，也非 $\mathrm{sp^2}$。原题四项均不满足。若原意为 $\mathrm{sp}$，则选 A。这一改读未经原件证实。
+
+\NWSolution{8.}{氢键供体}乙醇和硝酸有羟基，氨有 N—H。二甲醚虽有氧孤对，纯物质缺少常规氢键供体，和水混合后可作受体。
+
+\NWSolution{9.}{原子晶体}\ce{SiC} 有连续三维共价网络。其余均不属于本题所称原子晶体。
+
+\NWSolution{10.}{渗透压}稀溶液中 $\Pi V\simeq(m/M)RT$。相同质量浓度下大分子粒子数少，沸点与凝固点改变微弱，渗透压法灵敏且可在常温下测量。
+
+\endgroup
+\newpage
+\NWPart{三、填空题}{每空 1 分，共 20 分}
+\begin{NWQuickList}
+1 & 正，负，正\\
+2 & 给出质子者，接受质子者，$\ce{NH3}$，$\ce{NH3}$\\
+3 & $\ce{Fe^2+}$，$\ce{H2}$（硫酸钠水溶液，铁阳极未钝化）\\
+4 & $3\mathrm d^9$，$3\mathrm d^5\,4\mathrm s^1$\\
+5 & $\ce{HI}>\ce{HF}>\ce{HBr}>\ce{HCl}$\\
+6 & 二氯化六氨合钴(II)，六氟合硅(IV)酸\\
+7 & $\ce{2MnO4- + 5H2S + 6H+ -> 2Mn^2+ + 5S v + 8H2O}$（硫为单质）\\
+8 & Ar\\
+9 & $\approx$，$>$，$<$，$<$\\
+\end{NWQuickList}
+
+
+\NWSolution{1.}{熵变}依次为 \Ans{正、负、正}。少量食盐溶于水时离子分散对熵的贡献超过水合的有序化效应。吸附使氧分子失去部分平动自由。\ce{2C(s) + O2(g) -> 2CO(g)} 中气体由 1 mol 增至 2 mol。
+
+\NWSolution{2.}{质子转移}填\Ans{能给出质子的物质、能接受质子的物质、\ce{NH3}、\ce{NH3}}。\ce{NH4+} 减去一个质子与 \ce{NH2-} 加上一个质子都得到氨，原子数和电荷均相符。
+
+\NWSolution{3.}{活性阳极}卷面印 \ce{NaSO4}，按硫酸钠 \ce{Na2SO4} 水溶液、铁极未钝化处理。阳极 $\ce{Fe -> Fe^2+ + 2e-}$，阴极 $\ce{2H2O + 2e- -> H2 ^ + 2OH-}$。填\Ans{\ce{Fe^2+}、\ce{H2}}。后续可能生成 \ce{Fe(OH)2}，应区分电极产物与溶液反应。
+
+\NWSolution{4.}{电子排布}\Ans{$\ce{Cu^2+}\colon 3\mathrm d^9$，$\ce{Cr}\colon 3\mathrm d^5\,4\mathrm s^1$}。Cu 从基态 $3\mathrm d^{10}4\mathrm s^1$ 先失去 $4\mathrm s$ 电子，再失去一个 $3\mathrm d$ 电子。Cr 采用 d 亚层半满的基态排布，核外电子总数为 $18+5+1=24$。
+
+\newpage\NWContinue{三、填空题}
+\NWSolution{5.}{熔点}\Ans{$\ce{HI}>\ce{HF}>\ce{HBr}>\ce{HCl}$}。约为 $-50.8$、$-83.1$、$-86.8$、$-114.2\,^\circ\mathrm C$。HF 的氢键提高熔点，但这道题比较固液相变，不能套用沸点顺序。可核对 \chemLinkB{}。
+
+\NWSolution{6.}{配合物}\Ans{二氯化六氨合钴(II)、六氟合硅(IV)酸（氟硅酸）}。六个氨均为中性，故第一式 Co 为 $+2$ 价。第二式配阴离子电荷为 $-2$，故 Si 为 $+4$ 价。
+
+\NWSolution{7.}{酸性氧化还原}按通入 \ce{H2S} 至生成单质硫的常见条件，一分子 \ce{H2S} 失 2 个电子，一个高锰酸根得 5 个电子。最小公倍数为 10，得
+\[
+\ce{2MnO4- + 5H2S + 6H+ -> 2Mn^2+ + 5S v + 8H2O}.
+\]
+两侧电荷均为 $+4$。若酸化剂为硫酸，分子式可写成
+\[
+\ce{2KMnO4 + 5H2S + 3H2SO4 -> K2SO4 + 2MnSO4 + 5S v + 8H2O}.
+\]
+
+\NWSolution{8.}{量子数}$n=3,l=1$ 指 $3\mathrm p$。中性原子基态的价层以 $3\mathrm p^6$ 结束，排布为 $[\mathrm{Ne}]3\mathrm s^2\,3\mathrm p^6$，共 18 个电子，填 \Ans{Ar}。
+
+\NWSolution{9.}{性质比较}依次为 \Ans{$\approx$、$>$、$<$、$<$}。
+\begin{enumerate}[label=（\arabic*）]
+\item \ce{CCl4}、\ce{CH4} 都是正四面体，平衡键角约为 $109.5^\circ$。
+\item 阴离子相同，\ce{Na+} 比 \ce{K+} 小，\ce{NaCl} 晶格作用较强，实测熔点也较高。
+\item 冰的结构有序，熔化后可及的微观状态增多。
+\item \ce{Ca^2+} 对碳酸根的极化作用较强，\ce{CaCO3} 较易受热分解为氧化钙和二氧化碳。
+\end{enumerate}
+\newpage
+\NWPart{四、简答题}{每题 4 分，共 20 分}
+\NWSolution{1.}{电子域与构型}\ce{CH4} 中 C 以四个等性 $\mathrm{sp^3}$ 轨道各成一个 $\sigma$ 键，无孤对，分子为正四面体。\ce{PCl3} 中 P 按不等性 $\mathrm{sp^3}$ 杂化处理，三对成键电子与一对孤对占据四个方向，原子组成三角锥，键角小于正四面体角。
+
+\NWSolution{2.}{氯含氧酸}按氯从 $+1,+3,+5$ 到 $+7$ 价，酸性由弱到强为
+\[
+ \ce{HClO}<\ce{HClO2}<\ce{HClO3}<\ce{HClO4}.
+\]
+中心原子相同，非羟基氧越多，吸电子作用越强，O—H 键越易解离。共轭碱中的负电荷也可在更多氧原子上离域。水中强酸有拉平效应。
+
+\NWSolution{3.}{化学键}\chemref{静电与轨道}\quad 理想离子间库仑势只与电荷和距离有关，四周的异号离子都能参与吸引，配位数受尺寸及同号排斥等限制。典型局域共价键要求有合适的价轨道和电子配对，可用轨道数有限，表现为饱和性。轨道取向影响重叠程度，因而常有方向性。
+
+\NWSolution{4.}{介质与还原产物}\ce{SO3^2-} 中 S 从 $+4$ 到 $+6$，每个亚硫酸根失 2 个电子。三种情况下每个 Mn 依次得 5、3、1 个电子，据此确定配比。各式分别达到 10、6、2 个电子的转移平衡。
+
+\Ans{酸性}\quad 紫色褪去，生成近无色或浅粉色的 \ce{Mn^2+}。
+\[
+\ce{2MnO4- + 5SO3^2- + 6H+ -> 2Mn^2+ + 5SO4^2- + 3H2O}
+\]
+\Ans{中性或弱碱性}\quad 紫色消退，有棕褐色 \ce{MnO2} 沉淀。
+\[
+\ce{2MnO4- + 3SO3^2- + H2O -> 2MnO2 v + 3SO4^2- + 2OH-}
+\]
+\Ans{强碱性}\quad 紫色转为绿色，形成锰酸根。
+\[
+\ce{2MnO4- + SO3^2- + 2OH- -> 2MnO4^2- + SO4^2- + H2O}
+\]
+\NWTip{注意}{原题只写“碱性”。生成稳定绿色锰酸根要有足够强的碱性，较弱时可能出现棕褐色沉淀。参见\chemLinkC{}。}
+
+\NWSolution{5.}{锂与水}\chemLinkD{}\quad 标准电势反映给定状态下的热力学趋势。小半径的 \ce{Li+} 水合稳定，水溶液中 \ce{Li+/Li} 的标准还原电势特别低。反应快慢还取决于从金属晶格中移出原子、失去电子等步骤的能垒。Li 的原子化和第一电离所需能量较高，熔点也较高，较不易像 Na、K 那样受热熔融、更新接触面。因此同样条件下 Li 与水的表观反应较缓。
+
+\newpage
+\NWPart{五、计算题}{第 1、3 题各 6 分，第 2、4 题各 9 分}
+\NWSolution{1.}{生成吉布斯能}题面两处给定量均写成 $\frmG$，第二式含化合物作反应物，不能按由单质生成 1 mol 物质来理解。两数均按所列反应的标准反应吉布斯能使用。第一式乘 2 加第二式，消去 4 mol \ce{Fe2O3} 得
+\[
+ \ce{9Fe(s) + 6O2(g) -> 3Fe3O4(s)}.
+\]
+故每生成 1 mol \ce{Fe3O4(s)}，
+\[
+ \frmG=\frac{2(-1484.4)-77.7}{3}\,\kjm=\boxed{-1015.5\,\kjm}.
+\]
+反算 $3(-1015.5)-4(-1484.4/2)=-77.7$，与第二式一致。
+
+\NWSolution{2.}{电势与酸度}电势越大，相应氧化态的氧化性越强。标准条件下 $\ce{MnO4-}>\ce{Br2}>\ce{I2}$，最强者是 \Ans{\ce{MnO4-}}。题设指定还原产物为 \ce{Mn^2+}，半反应为
+\[
+ \ce{MnO4- + 8H+ + 5e- -> Mn^2+ + 4H2O}.
+\]
+取 $298.15\,\mathrm K$，除氢离子外活度均为 1，水取纯液体。能斯特方程给出
+\[
+ E/\mathrm V=1.507-\frac{0.05916}{5}
+ \lg\frac{a(\ce{Mn^2+})}{a(\ce{MnO4-})a^8(\ce{H+})}
+ =1.507-\frac{0.05916\times 8}{5}\times 5.00=1.034 .
+\]
+故 $1.066>1.034>0.5355$，改为\Ans{$\ce{Br2}>\ce{MnO4-}>\ce{I2}$}。令 pH 为 0 可回到原电势。此处是给定电对的形式比较，若实际生成 \ce{MnO2}，需另用相应电对。
+
+\NWSolution{3.}{一元弱酸}先按强碱定量中和。原酸 $5.00$ mmol、碱 $2.00$ mmol，剩 $\mathrm{HA}$ 为 $3.00$ mmol，生成 $\mathrm{A^-}$ 为 $2.00$ mmol。稀释后分析浓度分别为 $0.0300$、$0.0200\,\mys$。忽略活度系数差异，
+\[
+K_{\mathrm a}\simeq 10^{-5.25}\frac{0.0200}{0.0300}=\boxed{3.75\times 10^{-6}}.
+\]
+回代 $-\lg K_{\mathrm a}+\lg(2/3)\simeq5.25$。若计入继续电离，令 $h=10^{-5.25}$，以 $\mys$ 为浓度单位。电荷守恒给 $[\mathrm{A^-}]=0.0200+h-10^{-14}/h$，酸的总浓度为 $0.0500$。在 $25\,^\circ\mathrm C$ 下计算得 $3.7507\times10^{-6}$，近似成立。
+
+\NWSolution{4.}{表观活化能}相同终点下 $k\propto1/t$，同一温区按\chemLinkE{}取指前因子和活化能近似不变。$R=8.314\,\mathrm{J\,mol^{-1}K^{-1}}$，以开尔文温度代入，
+\[
+ \ln\frac{k_{301}}{k_{278}}=\ln\frac{48}{4}
+ =\frac{E_{\mathrm a}}R\left(\frac1{278}-\frac1{301}\right)
+ \ \Rightarrow\ E_{\mathrm a}=\frac{R\ln12}{1/278-1/301}=\boxed{75.2\,\kjm}.
+\]
+\[
+ \frac{k_{298}}{k_{288}}=\exp\left[\frac{E_{\mathrm a}}R\left(\frac1{288}-\frac1{298}\right)\right]\simeq \boxed{2.87}.
+\]
+故速率变为原来的约 2.87 倍，达到相同变酸程度所需时间约变为原来的 $1/2.87=34.9\%$。用第一组温度回代得 $k_{301}/k_{278}\simeq12$，方向与升温加快一致。
+\end{document}

@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{合订件第 2 页，期末据来源题名。原图失焦，部分简答题被批注遮挡，省略号表示文字缺失。}
+\hfill\NWField{总分}{13mm}
+\NWInstruction{注意事项中可辨“答题纸上完成”。}提示
+$\varepsilon_0=\dfrac{10^{-9}}{36\pi}\,\mathrm{F/m}$，$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。
+\NWPart{一、填空题}{每空 1 分，共 20 分}
+\begin{enumerate}[itemsep=6pt]
+\item 介电常数为 $\varepsilon$ 的均匀线性介质中，电荷密度为 $\rho$，则空间中……\NWBlank[16mm]，$\nabla\cdot\vec D=$\NWBlank。
+\item 已知自由空间一均匀平面波，其磁感应强度为 $\vec B=\cdots\cos(\omega t+\beta z)$，则电场强度的方向为\NWBlank，坡印廷矢量的方向为\NWBlank。
+\item 在静电场中，线性介质是指介质的参数不随场的\NWBlank 而改变，各向同性的介质是指介质的特性不随场的\NWBlank 而变化。
+\item 沿 $z$ 轴放置电偶极子方向图的 3 dB 波束宽度为\NWBlank 度，方向性系数为\NWBlank。
+\item 损耗媒质中的平面波有 $\vec E=\vec E_0\eu^{-(\alpha+\iu\beta)z}$，则其中 $\alpha$ 称为\NWBlank，$\beta$ 称为\NWBlank。
+\item 镜像法的理论依据是\NWBlank。一个点电荷位于夹角为 $90^\circ$ 的两个相交接地平面之间，其镜像电荷有\NWBlank 个。
+\item 波速随频率变化的现象称为波的色散。色散波相速\NWBlank 无限大无耗媒质中的光速，群速\NWBlank 无限大无耗媒质中的光速。（选填“大于、等于或小于”）
+\item 矩形波导中 TM 波的最低次模是\NWBlank，主模是\NWBlank。
+\item 在理想导体与理想介质的分界面上，电场强度的切向分量等于\NWBlank，磁场强度只存在\NWBlank 分量。（后空选填“切向或法向”）
+\item 均匀平面波是指等相位面为\NWBlank，且在其上各点的场强\NWBlank 的电磁波。
+\end{enumerate}
+\NWNote{原图左栏第 1 题首空前的算符、第 2 题振幅及向量下标被遮挡。第 2 题相位、第 4 题波束宽度和第 7 题比较对象据可见部分转录。}
+\newpage\NWPart{二、简答题}{共 35 分}
+\textbf{1．}（5 分）为什么规则金属波导中不能传输 TEM 波？
+\NWSpace{23mm}
+\NWNote{合订件第 2 页右上失焦且有覆盖字迹。以下仅列可辨片段，不能据批注反推完整原题。}
+\begin{enumerate}[start=2,itemsep=6pt]
+\item ……（题干无法辨认）
+\item 电磁波……极化……如何……下列……（其后两式无法可靠辨认）
+\item 什么是……（余文无法辨认）
+\item 静电场……基本……（其余被遮挡）
+\item ……天线的基本功能……（下文模糊）
+\end{enumerate}
+\NWPart{三、计算题}{共 45 分}
+\begin{minipage}[t]{.67\linewidth}
+\textbf{1．}（10 分）如图 1 所示，空间某一边界面过点 $(3,0,0)$ 和 $(0,4,0)$，在 $z$ 方向无限延伸。媒质 1（$\varepsilon_{r1}=2.5$）中的电场强度
+\[
+ \vec E_1=15\vec a_x+30\vec a_y+20\vec a_z\quad\mathrm{V/m}.
+\]
+求媒质 2（$\varepsilon_{r2}=5$）中的 $\vec E_2$。
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\centering\vspace{-2mm}
+\begin{tikzpicture}[scale=.87,font=\small]
+\draw[axis](0,0)node[below left]{$O$}--(4.25,0)node[right]{$x$};
+\draw[axis](0,0)--(0,4.7)node[above]{$y$};
+\draw[ink,thick](0,4)node[left]{4}--(3,0)node[below]{3};
+\draw[sig,->](2,1.333)--++(1.12,.84)node[right]{$D_n$};
+\draw[sig,->](2,1.333)--++(.63,-.84)node[right]{$D_t$};
+\draw[ink,->](2,1.333)--++(1.75,0)node[right]{$D$};
+\node at(2.4,3.3){媒质 1};\node at(.85,.6){媒质 2};
+\end{tikzpicture}\par 图 1
+\end{minipage}
+\par\NWNote{图 1 箭头似标 $D_n,D_t,D$，下标不清。示意分解方向，不按数值比例。第 1 题介电常数暂读 2.5、5，第 2 题两处波长均按原图辨作 cm。}
+\NWSpace{31mm}
+\newpage\NWContinue{三、计算题}
+\textbf{2．}（10 分）自由空间中，某均匀平面波波长为 12 cm。当该平面波进入到某无耗媒质时，波长变为 8 cm，且已知此时 $|\vec E|=50\,\mathrm{V/m}$，$|\vec H|=0.1\,\mathrm{A/m}$。求（1）电磁波的频率，（2）无耗媒质的 $\mu_r,\varepsilon_r$。
+\NWSpace{37mm}
+\textbf{3．}（10 分）矩形波导截面尺寸为 $a\times b=23\,\mathrm{mm}\times10\,\mathrm{mm}$，波导内充满空气，信号源频率为 10 GHz。试求（1）波导中可以传播的模式，（2）该模式的相移常数、波导波长、相速及波阻抗。
+\NWSpace{37mm}
+\textbf{4．}（15 分）理想介质（$\varepsilon_{r1}=2,\mu_{r1}=2$）中的线极化波 $\vec E=10\cos(10^9 t-kz)\vec a_x$，垂直入射到 $z=0$ 的理想导体表面上。求（1）介质的波数 $k$ 和本质阻抗 $\eta$，（2）写出反射波电场和磁场的复数表达式，（3）写出介质中总电场和总磁场的瞬时值表达式，（4）理想导体表面的感应电流密度。
+\NWNote{原图右栏第 4 题角频率的指数失焦，暂读为 9。}
+\end{document}

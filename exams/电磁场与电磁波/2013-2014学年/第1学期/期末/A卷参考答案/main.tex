@@ -1,0 +1,126 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{合订件第 2 页局部失焦。简答第 2、4 题保留缺项，其余疑读按可辨条件讨论。}
+\begingroup\small\input{../../../../../../common/exam-dense.tex}
+\NWPart{一、填空题}{速查，带条件的答案见下}
+\begin{tabularx}{\linewidth}{@{}rXrX@{}}\toprule
+1&$\rho/\varepsilon$（若问 $\nabla\cdot\vec E$），$\rho$&
+2&$\vec B\times(-\vec a_z)$ 所指，$-\vec a_z$\\
+3&强度，方向&4&$90^\circ$，$1.5$\\
+5&衰减常数，相位常数&6&唯一性定理，3\\
+7&大于，小于（波导色散）&8&$\mathrm{TM}_{11}$，$\mathrm{TE}_{10}$\\
+9&0，切向&10&平面，相同\\\bottomrule
+\end{tabularx}
+\NWSolution{1.}{高斯定理}自由体电荷密度为 $\rho$，$\nabla\cdot\vec D=\rho$，若 $\varepsilon$ 是空间常数，则 $\nabla\cdot\vec E=\rho/\varepsilon$。若首空原为电势的泊松方程，则是 $\nabla^2\varphi=-\rho/\varepsilon$。
+\NWSolution{2.}{传播方向}令 $\omega t+\beta z$ 不变，得 $\ddt z/\ddt t=-\omega/\beta$。平面波有 $\vec E=c\vec B\times\hat k$，正峰处 $\vec B$ 若沿 $+x$，则 $\vec E$ 沿 $+y$。$\vec E\times\vec H$ 沿传播方向，与相位判定一致。若相位为 $\omega t-\beta z$，则 $\hat k=+\vec a_z$，同一磁感应强度方向对应的电场反向。
+\NWSolution{3.}{介质的响应}线性时材料参数与激励大小无关，各向同性时与方向无关。介质仍可不均匀。
+\NWSolution{4.}{电偶极子}辐射功率正比于 $\sin^2\theta$，半功率点在 $45^\circ,135^\circ$，相差 $90^\circ$。对球面取平均得 $\frac12\int_0^\pi\sin^3\theta\ddt\theta=2/3$，峰值比平均值为 $3/2$。
+\NWSolution{5.}{复传播常数}振幅按 $\eu^{-\alpha z}$ 变化，每米相位滞后 $\beta$ 弧度，二者单位分别是 Np/m、rad/m。
+\NWSolution{6.}{直角镜像}依次关于两平面各作一个 $-q$ 镜像，再关于两面连续反射得到一个 $+q$。每面都能配成等量异号对，电位处处为零，唯一性保证等效。
+\NWSolution{7.}{波导色散}设填充介质本身无色散、波速为 $v$。由 $\beta^2=\omega^2/v^2-k_c^2$ 得 $v_p=\omega/\beta>v$，$v_g=\ddt\omega/\ddt\beta=v^2/v_p<v$。仅凭一般材料色散不能确定大小。
+\NWSolution{8.}{截止条件}TM 模的两个指标都必须为正，TE 模允许其一为零。约定长边 $a>b$，$\sqrt{(m/a)^2+(n/b)^2}$ 最小的非零组合是 $(1,0)$。
+\NWSolution{9.}{理想导体边界}理想导体内无时变场，切向电场、法向磁感应强度连续，故外侧 $E_t=H_n=0$。\NWSolution{10.}{均匀平面波}同一波面上的 $\vec E,\vec H$ 大小、方向和相位处处相同。
+\endgroup\newpage
+\NWPart{二、简答题}{可辨部分和适用条件}
+\NWSolution{1.}{单导体波导}设规则空心金属波导的横截面单连通，壁为等势面。若存在 TEM 波，则 $E_z=H_z=0$。由法拉第定律及高斯定理，
+\[
+ \nabla_t\times\vec E_t=0,\qquad \nabla_t\cdot\vec E_t=0.
+\]
+故 $\vec E_t=-\nabla_t\phi$，$\nabla_t^2\phi=0$。整个边界仅有一个电位常数，由唯一性定理内部电位也恒定，$\vec E_t=0$。再由 Maxwell 方程得时变磁场也为零，只有平凡解。若截面有两个互不连通的导体，例如同轴线，可施加非零电位差，上述证明便不适用。
+\NWSolution{2.}{待核}照片没有留下足够信息来确定问题及给分点。
+\NWSolution{3.}{极化判别方法}若题意为判别两个平面波的极化，先在垂直于传播方向的平面取正交基 $\vec a,\vec b$，令 $\vec a\times\vec b=\hat k$。固定一点，观察电场端点轨迹。写成
+\[
+ \vec E=A\cos u\,\vec a+B\cos(u+\Delta)\vec b,\qquad u=\omega t+\phi.
+\]
+单分量或 $\Delta$ 为 $\pi$ 的整数倍时为线极化。$A=B>0$ 且 $\Delta=\pm\pi/2$ 时为圆极化，其余一般为椭圆。沿传播方向看，$\hat k\cdot(\vec E\times\partial_t\vec E)=-\omega AB\sin\Delta$ 为正时右旋，为负时左旋。题给两式未能辨明，不能指定各自的类型。
+\NWSolution{4.}{待核}文字大部分失焦，无法据残留问句给出唯一解答。
+\NWSolution{5.}{静电场基本关系}若问静电场的基本方程，由闭面电通量定理及静电场保守性得
+\[
+ \oint_S\vec D\cdot\ddt\vec S=Q_f,\qquad
+ \oint_C\vec E\cdot\ddt\vec l=0.
+\]
+由散度定理与斯托克斯定理，微分形式为 $\nabla\cdot\vec D=\rho_f$ 和 $\nabla\times\vec E=0$。静电场有散无旋，电位差与路径无关。不能确认原题是否另有要求。
+\NWSolution{6.}{天线的功能}发射天线把传输线上的导行波转换为自由空间中的辐射波，接收天线把来波感应为端口的电压、电流。方向性决定不同方位的辐射或接收强弱，极化匹配与阻抗匹配影响可用功率。该答复仅对应残留的“基本功能”。
+\newpage
+\NWPart{三、计算题}{共 45 分}
+\NWSolution{1.}{介质分界面 · 投影法与边界条件}
+取界面方程 $x/3+y/4=1$，单位法向 $\vec n=(4\vec a_x+3\vec a_y)/5$。则
+\[
+ E_{1n}=\vec E_1\cdot\vec n=30,\qquad
+ \vec E_{1t}=\vec E_1-30\vec n=-9\vec a_x+12\vec a_y+20\vec a_z .
+\]
+图示 $D$ 的分解只说明法线与切线方向。各向同性介质中 $\vec D=\varepsilon\vec E$，故两矢量的投影方向相同。设界面无自由电荷，令 $r=\varepsilon_{r1}/\varepsilon_{r2}$。切向电场和法向电位移连续，故
+\[
+ \vec E_2=(24r-9)\vec a_x+(18r+12)\vec a_y+20\vec a_z\quad \mathrm{V/m}.
+\]
+暂读 $r=2.5/5$ 得 $\boxed{\vec E_2=(3\vec a_x+21\vec a_y+20\vec a_z)\,\mathrm{V/m}}$。代回得 $E_{2n}=15$，$5\times15=2.5\times30$。若介电常数另有数值，只须更换 $r$。若另给自由面电荷密度 $\sigma_f$，因 $\vec n$ 从媒质 2 指向 1，还需减去 $(\sigma_f/\varepsilon_2)\vec n$。
+\NWSolution{2.}{无耗介质 · 频率、折射率和阻抗}
+\NWStep{（1）频率}过固定界面频率不变，$f=c/\lambda_0=3\times10^8/0.12=\boxed{2.5\,\mathrm{GHz}}$。由 $\lambda_0 f=0.12\times 2.5\times 10^9=3\times10^8\,\mathrm{m/s}$ 复核单位。
+\NWStep{（2）相对介电、磁参数}由相速度之比与场幅之比得
+\[
+ \sqrt{\mu_r\varepsilon_r}=\frac{\lambda_0}{\lambda}=1.5,\qquad
+ \sqrt{\frac{\mu_r}{\varepsilon_r}}=\frac{|\vec E|}{\eta_0|\vec H|}=\frac{500}{120\pi}.
+\]
+两式相乘或相除得 $\mu_r=6.25/\pi\approx1.9894,\ \varepsilon_r=0.36\pi\approx1.1310$。乘积为 2.25，且 $v_p=c/1.5=2\times10^8\,\mathrm{m/s}=f\lambda$。
+\NWSolution{3.}{矩形波导 · 截止频率与单模工作}
+\NWStep{（1）模式}$f_{c,mn}=(c/2)\sqrt{(m/a)^2+(n/b)^2}$。$\mathrm{TE}_{10}$ 截止频率 6.522 GHz，$\mathrm{TE}_{20}$、$\mathrm{TE}_{01}$ 分别为 13.043、15 GHz，TM 最低模还要更高。所以仅 $\mathrm{TE}_{10}$ 传播。
+\NWStep{（2）传播量}令 $s=\sqrt{1-(f_{c,10}/f)^2}$，空气波长 $\lambda_0=30$ mm。由色散式和 TE 模横向场之比得
+\[
+\begin{aligned}
+ \beta&=(2\pi/\lambda_0)s=158.77\,\mathrm{rad/m},&
+ \lambda_g&=\lambda_0/s=39.574\,\mathrm{mm},\\
+ v_p&=c/s=3.9574\times10^8\,\mathrm{m/s},&
+ Z_{\rm TE}&=\omega\mu_0/\beta=497.30\,\Omega.
+\end{aligned}
+\]
+核对 $\beta\lambda_g=2\pi$，$v_p=f\lambda_g>c$，而群速 $c^2/v_p<c$。
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{4.}{理想导体反射 · 行波相量、驻波与表面电流}
+\NWStep{（1）参数}介质在 $z<0$，导体在 $z>0$。保留角频率 $\omega$，因 $\varepsilon_r=\mu_r=2$，
+\[
+ k=\frac{2\omega}{c},\qquad \eta=\eta_0\sqrt{\frac{\mu_r}{\varepsilon_r}}=120\pi\,\Omega.
+\]
+取 $\omega=10^9\,\mathrm{rad/s}$ 时有 $k=20/3\,\mathrm{rad/m}$。若原式为 $10^p t-kz$，则取 $k=2\times10^p/c$，以下各式保留 $\omega=10^p$。
+\NWStep{（2）反射相量}采用 $\eu^{\iu\omega t}$ 及峰值相量。导体表面总切向电场为零，故电场反射系数为 $-1$。磁场由相应传播方向决定，$\vec H=\hat k\times\vec E/\eta$。于是
+\[
+\begin{aligned}
+ \vec E_i&=10\eu^{-\iu kz}\vec a_x,& \vec H_i&=(10/\eta)\eu^{-\iu kz}\vec a_y,\\
+ \vec E_r&=-10\eu^{\iu kz}\vec a_x,& \vec H_r&=(10/\eta)\eu^{\iu kz}\vec a_y .
+\end{aligned}
+\]
+电场单位为 V/m，磁场单位为 A/m。反射波传播方向变号，故反射磁场的方向系数与入射磁场相同。
+\NWStep{（3）合成驻波}叠加得 $\vec E=-20\iu\sin(kz)\vec a_x$，$\vec H=(20/\eta)\cos(kz)\vec a_y$。乘时间因子取实部得
+\[
+\begin{aligned}
+ \vec E(z,t)&=20\sin(kz)\sin(\omega t)\vec a_x\quad\mathrm{V/m},\\
+ \vec H(z,t)&=\frac{1}{6\pi}\cos(kz)\cos(\omega t)\vec a_y\quad\mathrm{A/m}.
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=1.2cm,font=\small]
+\draw[axis](-3.45,0)--(.55,0)node[right]{$z$};
+\draw[axis](0,-.15)--(0,1.4)node[above]{归一化幅度};
+\foreach \x/\label in {-3/{-3\lambda/4},-2/{-\lambda/2},-1/{-\lambda/4},0/0}
+ \draw(\x,.06)--(\x,-.06)node[below]{$\label$};
+\draw[sig,domain=-3.2:0,samples=145]plot(\x,{abs(sin(90*\x))});
+\draw[key,dashed,thick,domain=-3.2:0,samples=145]plot(\x,{abs(cos(90*\x))});
+\node[tealnote]at(-3,1.28){电场（实线）};
+\node[key]at(-1.7,1.28){磁场（虚线）};
+\end{tikzpicture}
+\end{center}
+\NWStep{（4）导体表面电流}从导体指向介质的法线为 $-\vec a_z$，故
+\[
+ \vec J_s=(-\vec a_z)\times\vec H(0,t)
+   =\boxed{\frac{1}{6\pi}\cos(\omega t)\vec a_x\quad\mathrm{A/m}} .
+\]
+\NWTip{验算}{在 $z=0$ 电场为零，磁场是入射幅度的两倍。在两场均非零振幅处，电场和磁场在时间上相差四分之一周期，平均能流为零，与理想导体全反射一致。}
+\end{document}
