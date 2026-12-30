@@ -1,0 +1,227 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../common/exam-v2.tex}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}
+\sisetup{per-mode=reciprocal,inter-unit-product=\ensuremath{{}\cdot{}}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{据两页投稿原卷独立推导。单选第 8 题有疑字，第 13 题按原文无法唯一选错，详见题解。}
+
+\NWPart{一、单项选择题}{每小题 2 分，共 30 分}
+\NWQuick{15}{1&2&3&4&5&6&7&8&9&10&11&12&13&14&15}{B&B&C&D&C&C&C&D&A&A&C&C&待核&A&A}
+
+\NWSolution{1.}{B\quad 量子数}
+$3\mathrm p$ 要求 $n=3$、$l=1$，故 $m_l$ 可取 $-1,0,1$，$m_s$ 可取 $\pm\tfrac12$。B 的 $(3,1,-1,\tfrac12)$ 合法。A、C 对应 $\mathrm d$ 亚层，D 的 $l=3$ 超出 $n-1$。
+
+\NWSolution{2.}{B\quad 铜的基态}
+中性铜原子共 29 个电子。扣除氩芯的 18 个电子，余下 11 个在基态排成 $3\mathrm d^{10}4\mathrm s^1$，可查\href{https://physics.nist.gov/PhysRefData/Handbook/Tables/coppertable1.htm}{\textcolor{ink}{NIST 铜原子能级资料}}。A 的电子总数也对，但排布的能量较高。
+
+\NWSolution{3.}{C\quad 中心原子的杂化}
+\ce{BF3} 中 B 形成三个 $\sigma$ 键且无孤电子对，呈平面三角形，对应 $\mathrm{sp^2}$。按电子域计数，多重键只算一个域，故乙炔和二氧化碳中的 C 均为 $\mathrm{sp}$，乙烷中的 C 为 $\mathrm{sp^3}$。
+
+\NWSolution{4.}{D\quad 分子间作用力}
+水和乙醇都有永久偶极，能产生取向力，也能极化邻近分子产生诱导力。两者均有色散力，且可通过羟基氢与另一分子氧上的孤电子对形成氢键。
+
+\NWSolution{5.}{C\quad 凝固点降低}
+稀溶液的凝固点降低值为 $\Delta T_{\mathrm f}=iK_{\mathrm f}b$。同一溶剂、相同质量摩尔浓度下，葡萄糖的 $i\approx1$，\ce{NaCl} 解离使 $i$ 接近 2。因此盐水的凝固点更低，蒸气压更低，沸点更高。
+
+\NWSolution{6.}{C\quad 渗透压法}
+蛋白质摩尔质量大，在给定质量浓度 $\rho$ 下，其物质的量浓度小，沸点和凝固点变化很难测准。用能截留蛋白质的半透膜测渗透压 $\Pi$，把 $\Pi/\rho$ 对 $\rho$ 外推至零浓度，截距为 $RT/M$，可求摩尔质量 $M$。
+
+\NWSolution{7.}{C\quad 一级反应}
+$v=-\mathrm dc/\mathrm dt=kc$，浓度加倍时速率加倍。由 $[k]=[v]/[c]$ 可知 $k$ 的量纲为时间的倒数，与浓度所用单位无关。
+
+\NWSolution{8.}{D\quad 状态函数}
+原卷第 1 页印作“不用属于”，按“不属于”理解。内能 $U$、熵 $S$、焓 $H$ 的变化只由初末态决定。功 $W$ 取决于过程，例如相同初末体积间沿不同外压路径膨胀，$\int p_{\rm ext}\,\mathrm dV$ 可不同。
+
+\NWSolution{9.}{A\quad 电负性}
+第三周期从 \ce{Na} 到 \ce{S} 再到 \ce{Cl}，电负性增大。\ce{Ca} 是易失电子的碱土金属，电负性也小于 \ce{Cl}。四者中氯吸引成键电子的能力最强。
+
+\newpage
+\NWContinue{一、单项选择题}
+
+\NWSolution{10.}{A\quad 活化分子比例}
+按碰撞理论，在分子总数相同、活化能为正且近似不变时，升温使能量达到反应要求的分子比例增大，有效碰撞增多。由 $k=A\exp[-E_{\mathrm a}/(RT)]$ 也可看出，升温能使 $k$ 增大，无需改变活化能。
+
+\NWSolution{11.}{C\quad 酶催化}
+酶提供活化能较低的反应途径，能加快正、逆两个方向的反应。反应物与产物的标准吉布斯能差不变，同温下平衡常数不变，反应可更快达到平衡。
+
+\NWSolution{12.}{C\quad 轨道重叠}
+按普通化学中常见主族元素的成键模型，沿核间轴“头碰头”形成 $\sigma$ 键，侧向“肩并肩”形成 $\pi$ 键。在可比条件下，前者的重叠通常较大，键也较强，故 C 把大小说反了。A 按常见多重键中先有 $\sigma$ 骨架、再有 $\pi$ 键理解。
+
+\NWSolution{13.}{待核\quad 自发方向与标准反应吉布斯能}
+原卷第 1 页要求选出错误说法。按常用定义，A、B、C 均成立，D 在未限制体系组成时也成立。
+
+\NWStep{逐项判断}
+A 对应热力学第三定律中完美晶体在 \qty{0}{\kelvin} 的熵基准。B 中指定单质就是生成反应的参照物，由其自身生成自身的焓变和吉布斯能变均为零。C 按“有利于吸热方向的平衡移动”理解，吸热反应满足
+\[
+\frac{\mathrm d\ln K}{\mathrm dT}=\frac{\Delta_{\mathrm r} H_{\mathrm m}^\theta}{RT^2}>0,
+\]
+所以升温使该反应的平衡常数增大。
+
+\NWStep{D 的条件}
+恒温恒压、只做体积功时，用实际组成下的反应吉布斯能判断正向自发性。以活度构成反应商 $Q$，由平衡时 $Q=K$ 得
+\[
+\Delta_{\mathrm r}G_{\mathrm m}
+=\Delta_{\mathrm r}G_{\mathrm m}^{\theta}+RT\ln Q
+=RT\ln(Q/K).
+\]
+例如 $K=10$ 时，$\Delta_{\mathrm r}G_{\mathrm m}^{\theta}=-RT\ln 10<0$。若 $Q=100$，则 $\Delta_{\mathrm r}G_{\mathrm m}=RT\ln 10>0$，此时正反应不能自发进行。
+
+\NWTip{两种读法}{按原文未限定 $Q$，没有唯一错误项。若题意另限定 $Q=1$，实际反应吉布斯能等于标准值，负值即判正向自发，此时可选 D。}
+
+\NWSolution{14.}{A\quad 标准态}
+\href{https://chemistry.coe.edu/piper/posts/groves-thermo-kinetics/lecture\_slides/Enthalpy\_CHEM361A.pdf}{\textcolor{ink}{标准态的定义（参见讲义第 14 页）}}没有固定温度。\qty{298.15}{\kelvin} 是常用列表温度。B、D 按理想气体的标准分压、力学平衡时纯凝聚态的标准压力理解，均用 $p^\theta=\qty{100}{\kilo\pascal}$。C 按浓度标度的标准浓度理解，实际溶液达到 \qty{1}{\mole\per\litre} 并不保证活度为 1。
+
+\NWSolution{15.}{A\quad 等温压缩}
+按理想气体、改变体积来改变压强理解。若各分压瞬间同乘 $\alpha$，则 $Q_p$ 乘以 $\alpha^{\Delta n_{\rm g}}$，其中 $\Delta n_{\rm g}$ 为气体产物与反应物的计量数之和的差，固体碳不计。A、B、C、D 依次为 $0,-2,-1,+1$，仅 A 的 $Q_p$ 保持等于 $K_p$。若恒温恒容充入惰性气体，四组的反应气体分压均不变，不能据此单选。
+
+\newpage
+\NWPart{二、填空题}{每空 1 分，共 15 分}
+\begin{NWQuickList}
+1 & 升高，降低\\
+2 & 小于零，大于零，大于零\\
+3 & 32\\
+4 & 总体减小\\
+5 & 配位共价键（配位键）\\
+6 & 各化学键的极性，分子的空间构型\\
+7 & 渗透\\
+8 & $v=k c_{\mathrm A}c_{\mathrm B}^2$，三\\
+9 & 碰撞能量足够，碰撞取向合适\\
+\end{NWQuickList}
+
+\NWSolution{1.}{有效核电荷}
+其余电子的屏蔽削弱原子核对所考察电子的吸引，使电子能量升高。电子钻穿到内层区域时受到的屏蔽较小，与核的吸引较强，能量降低。
+
+\NWSolution{2.}{吸热溶解的熵变}
+按硝酸铵在未饱和溶液中自发溶解、比较同温同压初末态理解，$\Delta G<0$。溶液变冷表明溶解从周围吸热，$\Delta H>0$。因此
+\[
+\Delta S=\frac{\Delta H-\Delta G}{T}>0 .
+\]
+若已达饱和平衡，继续溶解的驱动力为零，不能再沿用自发溶解的判断。
+
+\NWSolution{3.}{电子层容量}
+$n=4$ 时，$l=0,1,2,3$，各有 $2l+1$ 个轨道，每个轨道至多容纳两个自旋相反的电子，合计 $2(1+3+5+7)=32$。代入 $2n^2$ 也得 32。
+
+\NWSolution{4.}{周期律}
+同周期主族元素的价电子进入同一主电子层，增加的同层电子对核电荷的屏蔽不完全，有效核电荷总体增大，价电子层收缩，原子半径总体减小。
+
+\NWSolution{5.}{成键电子的来源}
+形成配位键时，一方提供共用电子对，另一方提供空轨道。例如在反应 \mbox{\ce{NH3 + H+ -> NH4+}} 中，氮提供孤电子对，质子接受这对电子。
+
+\NWSolution{6.}{偶极矩的矢量合成}
+各键的极性决定键偶极矩的大小和指向，空间构型决定它们如何叠加。例如 \ce{CO2} 的两个极性键共线反向，偶极矩抵消。水分子呈折线形，两个键偶极矩不能抵消。
+
+\NWSolution{7.}{渗透失水}
+土壤溶液中尿素过多会降低外界水势。按细胞膜具有选择透过性理解，当外界水势低于根细胞水势时，水向外渗透，细胞失水，植株萎蔫。
+
+\NWSolution{8.}{基元反应的级数}
+正向基元步骤一次消耗一个 A 和两个 B，质量作用定律给出 $v=k c_{\mathrm A}c_{\mathrm B}^2$，级数为 $1+2=3$。保持 A 的浓度不变，将 B 浓度加倍，速率变为 4 倍。若有逆过程，净速率还应减去逆反应速率。
+
+\NWSolution{9.}{有效碰撞}
+碰撞双方须有足够的能量越过能垒，还须以合适的相对取向接近，使相应位置能够断键和成键。仅增加碰撞次数不能保证每次碰撞都能发生反应。
+
+\newpage
+\NWPart{三、简答题}{每题 5 分，共 30 分}
+
+\NWSolution{1.}{电离能与电子层}
+基态 \ce{Na}、\ce{Mg} 的价层电子排布分别为 $3\mathrm s^1$、$3\mathrm s^2$。第一次电离都从 $3\mathrm s$ 亚层移去电子，镁的有效核电荷较大，束缚较强，所以 $I_1(\ce{Na})<I_1(\ce{Mg})$。
+
+第一次电离后，\ce{Na+} 已具有氖的闭壳层结构，第二次电离须从内层 $2\mathrm p$ 移去电子。\ce{Mg+} 仍有一个 $3\mathrm s$ 电子，离核较远，受到内层电子的屏蔽，移去较容易。因此 $I_2(\ce{Na})$ 远大于 $I_2(\ce{Mg})$。
+
+\NWSolution{2.}{晶体中四面体的连接方式}
+常见的石英晶体中，每个 Si 连四个 O，每个 O 桥连两个 Si，四面体共用顶点形成三维共价网络。按每个 Si 分摊 $4/2=2$ 个 O，得到化学式 \ce{SiO2}。熔化需要破坏和重排许多强的硅氧键，熔点很高。
+
+\ce{SiCl4} 晶体由一个个独立的正四面体分子组成。四个键偶极矩彼此抵消，分子间以色散力为主。熔化主要克服分子间作用力，分子内部的硅氯键仍可保留，故熔点低。
+
+\NWSolution{3.}{氮的价层量子数}
+氮原子有 7 个电子，除去 $1\mathrm s^2$ 芯层，价层排布为 $2\mathrm s^2 2\mathrm p^3$。按 $(n,l,m_l,m_s)$ 排列，五个价电子的一组取值为
+\[
+\begin{array}{ccl}
+\toprule
+\text{亚层}&\text{电子数}&(n,l,m_l,m_s)\\ \midrule
+2\mathrm s &2&(2,0,0,+\tfrac12),\quad(2,0,0,-\tfrac12)\\
+2\mathrm p &3&(2,1,-1,+\tfrac12),\quad(2,1,0,+\tfrac12),\quad(2,1,+1,+\tfrac12)\\
+\bottomrule
+\end{array}
+\]
+泡利原理要求同轨道两电子自旋相反。按洪特规则，三个 $\mathrm p$ 电子先分占三个简并轨道且自旋平行，三者的 $m_s$ 也可同时取 $-\tfrac12$。
+
+\NWSolution{4.}{胶体稳定与聚沉}
+以带电溶胶为例，胶粒小，布朗运动使其不易沉降。胶粒表面带同种电荷，双电层重叠产生排斥，表面溶剂化层又阻碍紧密接触，因而胶粒碰撞后不易黏结，能维持相对稳定。
+
+加入足量电解质可压缩双电层、削弱排斥。也可与带相反电荷的溶胶按适当比例混合，降低胶粒的净电荷。粒子间吸引占优势时会形成较大的聚集体，进而沉降。
+
+\NWSolution{5.}{平衡浓度的影响因素}
+在封闭体系中，外界条件不变，达到平衡后正逆反应速率相等，浓度不再随时间变化，微观反应仍在进行。
+
+同温下改变起始浓度一般会改变平衡浓度，但平衡常数不变。例如定容理想体系 $\mathrm A\rightleftharpoons\mathrm B$ 中，设 $c_0$ 为两者起始浓度之和，则 $c_{\mathrm B,eq}=Kc_0/(1+K)$。改变 $c_0$ 会改变平衡浓度，保持总量不变而只改初始比例则不影响最终平衡。温度改变通常会改变 $K$，升温有利于吸热方向。
+
+\NWSolution{6.}{三种加速方式}
+三者的作用不同。由 $v=kc_{\mathrm A}^m c_{\mathrm B}^n$ 看，增加正级数反应物的浓度，可增多单位体积、单位时间内的碰撞，温度不变时 $k$ 不变。升温主要使能越过能垒的分子比例增大，正活化能反应的 $k$ 增大。催化剂则提供能垒较低的反应路径，同温下即可加快反应。
+
+\newpage
+\NWPart{四、计算题}{共 25 分}
+
+\NWSolution{1.}{酶催化反应的速率比（12 分）}
+正常体温下记速率为 $v_1$，发热时为 $v_2$。按题意忽略酶活性变化，假设反应物浓度不变，且在这段温区内指前因子 $A$ 和活化能 $E_{\mathrm a}$ 可视为常量。将温度换为热力学温度，活化能与气体常数使用一致的能量单位。
+\[
+ T_1=\qty{310.15}{\kelvin},\quad T_2=\qty{313.15}{\kelvin},\quad
+ E_{\mathrm a}=\qty{5.00e4}{\joule\per\mole},\quad R=\qty{8.314}{\joule\per\mole\per\kelvin}.
+\]
+
+\NWStep{两温度相除}
+由\href{https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch22/activate.html}{\textcolor{ink}{阿伦尼乌斯方程}} $k=A\exp[-E_{\mathrm a}/(RT)]$，相同浓度下速率之比等于速率常数之比，取自然对数可消去 $A$。
+\[
+\ln\frac{v_2}{v_1}=\ln\frac{k_2}{k_1}
+=\frac{E_{\mathrm a}}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)
+=\frac{5.00\times 10^4}{8.314}\frac{3}{310.15\times313.15}
+\approx 0.18576 .
+\]
+因此 $v_2/v_1\approx\exp(0.18576)\approx\boxed{1.20}$，发热时速率约为正常体温时的 $1.20$ 倍，即增加约 $20\%$。
+
+\NWStep{验算}
+$E_{\mathrm a}/R$ 的单位为 K，乘温度倒数之差后无量纲。$T_2>T_1$ 时指数为正，速率比应大于 1。交换两温度得 $v_1/v_2\approx0.830$，两者相乘约为 1。
+
+\NWSolution{2.}{甲醇分解的自发方向（13 分）}
+按原卷写出的正方向，以消耗一摩尔液态甲醇为基准，
+\[
+\ce{CH3OH(l) -> CH4(g) + 1/2 O2(g)} .
+\]
+用生成物的计量加权和减去反应物的计量加权和。氧气是指定单质，标准摩尔生成焓为零，标准摩尔熵仍要计入。
+\[
+\begin{aligned}
+\Delta_{\mathrm r}H_{\mathrm m}^{\theta}
+&=-74.6+\tfrac12\times0-(-239.2)
+=\qty{164.6}{\kilo\joule\per\mole},\\
+\Delta_{\mathrm r}S_{\mathrm m}^{\theta}
+&=186.3+\tfrac12\times205.2-127
+=\qty{161.9}{\joule\per\mole\per\kelvin}.
+\end{aligned}
+\]
+题表中甲醇的熵只写到个位，以上保留计算中间位，最终结果取近似值。
+
+\NWStep{（1）标准状态下的方向}
+标准状态取 $Q=1$。把熵的单位换成 \unit{\kilo\joule\per\mole\per\kelvin} 后，在 \qty{298.15}{\kelvin} 有
+\[
+\Delta_{\mathrm r}G_{\mathrm m}^{\theta}
+=\Delta_{\mathrm r}H_{\mathrm m}^{\theta}-T\Delta_{\mathrm r}S_{\mathrm m}^{\theta}
+=(164.6-298.15\times0.1619)\,\unit{\kilo\joule\per\mole}
+\approx\qty{116.3}{\kilo\joule\per\mole}>0 .
+\]
+按三位有效数字约为 \qty{116}{\kilo\joule\per\mole}，故给定标准状态下不能正向自发分解。
+
+\NWStep{（2）温度界限}
+仅按题表估算，忽略热容差和相变，令标准反应焓、熵均不随温度改变。因 $\Delta_{\mathrm r}S_{\mathrm m}^{\theta}>0$，要使 $\Delta_{\mathrm r}G_{\mathrm m}^{\theta}<0$，必须满足
+\[
+ T>\frac{\Delta_{\mathrm r}H_{\mathrm m}^{\theta}}{\Delta_{\mathrm r}S_{\mathrm m}^{\theta}}
+ =\frac{164600}{161.9}\,\unit{\kelvin}
+ \approx\qty{1016.7}{\kelvin}\approx\boxed{\qty{1.02e3}{\kelvin}} .
+\]
+临界点对应平衡。代回验算，\qty{1000}{\kelvin} 时得 \qty{2.7}{\kilo\joule\per\mole}，\qty{1050}{\kelvin} 时约为 \mbox{\qty{-5.4}{\kilo\joule\per\mole}}，符号在区间内改变。
+
+\NWTip{估算范围}{\href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561\&Mask=4}{\textcolor{ink}{NIST 甲醇相变数据}}给出的正常沸点约为 \qty{338}{\kelvin}，远低于上式的温度界限。在标准压力下，液态甲醇不能稳定存在到这一温度。实际判断须按相态重新选取数据并考虑相变和热容，题表不足以确定真实的转变温度。}
+
+\end{document}

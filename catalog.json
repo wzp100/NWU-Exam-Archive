@@ -3156,9 +3156,9 @@
       "mode": "闭卷",
       "copies": "原卷留空"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/普通化学/2026-2027学年/第1学期/期中/A卷",
-    "answer": null,
+    "answer": "exams/普通化学/2026-2027学年/第1学期/期中/A卷参考答案",
     "layout": "v2"
   },
   {
@@ -3313,9 +3313,9 @@
     "examInfo": {
       "school": "原图未显示"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/思想道德与法治/学年待核/学期未列/题页节录/B卷",
-    "answer": null,
+    "answer": "exams/思想道德与法治/学年待核/学期未列/题页节录/B卷参考答案",
     "layout": "v2"
   },
   {
