@@ -1,0 +1,105 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{填空第 3 题需要在正则区间内作答，证明第 2 题假设区间向右无界。}
+\NWPart{一、填空题}{每题 5 分，共 20 分}
+\begin{NWQuickList}
+1 & $x+g(y)$，$x\ne0$\\
+2 & $(t^2/2,\ t^3/6)^T$\\
+3 & $t\mathrm{e}^t+C_1\mathrm{e}^t+C_2\mathrm{e}^{-t^2}$（取方程正则区间）\\
+4 & $\mathrm{e}^{2021t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$\\
+\end{NWQuickList}
+\NWSolution{1.}{恰当微分} 乘以积分因子后，$\mathop{}\!\mathrm{d} x$ 的系数是 $y+\mathrm{e}^x/x^2$，故 $N_x=1$。积分得表中形式，其中 $g$ 是任意适当光滑函数。
+\NWSolution{2.}{逐次逼近} 记题给矩阵为 $A$，从 $x^{(0)}=0$ 开始。按
+\[
+ x^{(j+1)}(t)=\int_0^t[Ax^{(j)}(s)+(s,0)^T]\mathop{}\!\mathrm{d} s
+\]
+得 $x^{(1)}=(t^2/2,0)^T$，代回后被积向量为 $(s,s^2/2)^T$，故第二次结果如表，初值为零。可验第二次迭代的导数正是上式被积向量。
+\NWSolution{3.}{非齐次解之差} 第三解减第一解给 $3\mathrm{e}^t$，第二解减第一解给 $2\mathrm{e}^t+2\mathrm{e}^{-t^2}$，故齐次解空间由 $\mathrm{e}^t,\mathrm{e}^{-t^2}$ 张成。从第一解减 $2\mathrm{e}^t$ 得非齐次特解 $t\mathrm{e}^t$。验算时，三个原解对应 $(C_1,C_2)=(2,0),(4,2),(5,0)$。
+\NWTip{注意}{这组齐次解的伏朗斯基行列式为 $-(2t+1)\mathrm{e}^{t-t^2}$。在 $t=-1/2$ 为零，因此三个解不能共同来自一个在该点正则且系数连续的二阶线性方程。应在不含此点的正则区间理解。}
+\NWSolution{4.}{若尔当块} 系数阵为 $2021E+N$，$N_{12}=1$，其余元为零。$N^2=O$，故矩阵指数为 $\mathrm{e}^{2021t}(E+tN)$，初值为 $E$ 且导数为系数阵左乘此矩阵。
+\NWPart{二、通解}{每题 10 分，共 50 分}
+\NWSolution{1.}{利用 $x+y$} 令 $u=x+y\ne0$，则 $u'=1+u^{-2}$。分离得
+\[
+ x=\int\frac{u^2}{1+u^2}\mathop{}\!\mathrm{d} u=u-\arctan u+C,\qquad
+ \boxed{y-\arctan(x+y)=C_1}.
+\]
+验算时，求导得 $y'=(1+y')/[1+(x+y)^2]$，整理即回到原式。
+\NWSolution{2.}{化为线性方程} 令 $v=y^2$，则 $(1+x)v'-2v=-2x$。在 $x\ne-1$ 上
+\[
+ \left(\frac{v}{(1+x)^2}\right)'=-\frac{2x}{(1+x)^3},
+ \qquad\boxed{y^2=2x+1+C(1+x)^2}.
+\]
+按实可微分支取值。验算时，$yy'=1+C(1+x)$，代入 $x-y^2+(1+x)yy'$ 确为零。若将微分式按参数曲线理解，还应列出直线 $x=-1$。它不是函数 $y(x)$ 的图像。
+\NWSolution{3.}{受迫振动} 特征根为 $\pm\mathrm i$，齐次通解为 $C_1\cos t+C_2\sin t$。$\sin t$ 与齐次解共振，注意
+\[
+ (D^2+1)(t\cos t)=-2\sin t,\qquad
+ (D^2+1)\cos2t=-3\cos2t,\qquad D=\mathrm{d}/\mathop{}\!\mathrm{d} t.
+\]
+按线性叠加得到下式，代回可验。
+\[
+ \boxed{x=C_1\cos t+C_2\sin t-\tfrac t2\cos t+\tfrac13\cos2t}.
+\]
+\NWSolution{4.}{欧拉方程} 在不含 $0$ 的区间取 $y=|x|^r$，齐次特征方程为 $r(r-1)-4r+6=(r-2)(r-3)=0$。代 $y_p=cx$ 得 $2cx=x$，所以
+\[
+ \boxed{y=C_1x^2+C_2x^3+x/2}.
+\]
+两齐次解的伏朗斯基行列式为 $x^4$，在所取区间非零。若要求跨越 $0$ 的 $C^2$ 解，两侧 $C_1$ 须相同，而 $C_2$ 可分侧取值，且原点 $y(0)=0$。
+\NWSolution{5.}{常系数系统} 沿第一列展开 $\det(\lambda E-A)$ 得 $(\lambda-1)\lambda(\lambda-2)$。解三个特征方程，可取
+\[
+ v_0=(-3,1,1)^T,\quad v_1=(1,0,0)^T,\quad v_2=(1,1,-1)^T .
+\]
+逐列验算 $Av_j=jv_j$，不同特征值的向量独立，故
+\[
+ \boxed{x=C_0v_0+C_1\mathrm{e}^t v_1+C_2\mathrm{e}^{2t}v_2}.
+\]
+\NWPart{三、证明题}{共 20 分}
+\NWSolution{1.}{变上限积分核} 记 $W=x_1x_2'-x_1'x_2$。因给定基本解组且系数连续，$W$ 在 $I$ 上处处非零。令
+\[
+ K(t,s)=\frac{x_2(t)x_1(s)-x_1(t)x_2(s)}{W(s)}.
+\]
+固定 $s$ 时，$K$ 对 $t$ 满足对应齐次方程，且 $K(t,t)=0,\ K_t(t,t)=1$。由变上限求导，
+\[
+ \varphi'=\int_{t_0}^t K_t(t,s)f(s)\mathop{}\!\mathrm{d} s,\qquad
+ \varphi''=f(t)+\int_{t_0}^t K_{tt}(t,s)f(s)\mathop{}\!\mathrm{d} s.
+\]
+故代回左边所有积分项相消，余项为 $f(t)$。另外 $\varphi(t_0)=\varphi'(t_0)=0$。
+\NWSolution{2.}{齐次解衰减} 按区间 $I$ 向右无界理解。两解之差 $u=\varphi_1-\varphi_2$ 满足 $u''+4u'+5u=0$，特征根为 $-2\pm\mathrm i$。因此
+\[
+ u=\mathrm{e}^{-2t}(C_1\cos t+C_2\sin t),\qquad
+ |u|\le\mathrm{e}^{-2t}(|C_1|+|C_2|)\to0.
+\]
+这里不需 $f(t)$ 自身趋于零。
+\NWPart{四、解答题}{积分方程}
+对积分方程求导两次，得
+\[
+ f'(x)=\mathrm{e}^x+\int_0^x f(t)\mathop{}\!\mathrm{d} t,\quad
+ f''-f=\mathrm{e}^x,\qquad f(0)=f'(0)=1.
+\]
+齐次特征根为 $\pm1$，而 $(D^2-1)(x\mathrm{e}^x)=2\mathrm{e}^x$。故 $f=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}+x\mathrm{e}^x/2$，由初值解出 $C_1=3/4,C_2=1/4$，即
+\[
+ \boxed{f(x)=\left(\tfrac34+\tfrac x2\right)\mathrm{e}^x+\tfrac14\mathrm{e}^{-x}}.
+\]
+将结果代回原式，两边之差的二阶导数恒为零，差及其一阶导数在原点都为零，故两边恒等。
+\NWPart{五、附加题}{闭球上的压缩映射}
+\NWStep{巴拿赫不动点定理}\quad 在非空完备度量空间 $(X,d)$ 上，若 $T:X\to X$ 且存在 $0\le q<1$，使任意 $u,v\in X$ 都满足 $d(Tu,Tv)\le qd(u,v)$，则 $T$ 有唯一不动点，任意初值的迭代都收敛到该点。
+
+令 $X=C^1[0,1]$，取范数 $\|u\|=\max(\|u\|_\infty,\|u'\|_\infty)$。这是完备空间。若函数和导数分别一致收敛到 $u,v$，对积分恒等式取极限可得 $u(t)=u(0)+\int_0^t v(s)\mathop{}\!\mathrm{d} s$，即 $u'=v$。
+在非空完备闭球 $K=\{u:\|u\|\le1/3\}$ 上定义
+\[
+ (Tu)(t)=\int_0^t u(s)^2\mathop{}\!\mathrm{d} s .
+\]
+对 $u\in K$，有 $\|(Tu)'\|_\infty\le1/9$ 且 $\|Tu\|_\infty\le1/9$，故 $T(K)\subset K$。又
+\[
+ \|Tu-Tv\|\le\|u^2-v^2\|_\infty\le\tfrac23\|u-v\|.
+\]
+不动点定理保证 $K$ 中仅有一个解，直接验证为 $x\equiv0$。
+
+还需排除 $K$ 外的解。若某解曾达到 $|x|=1/3$，取首次达到的时刻 $\tau\le1$，就有 $|x(\tau)|\le\int_0^\tau(1/3)^2\mathop{}\!\mathrm{d} t\le1/9$，矛盾。故解始终满足 $|x|<1/3$，从而 $|x'|\le1/9$，所有解都在 $K$ 中，得证。
+\end{document}

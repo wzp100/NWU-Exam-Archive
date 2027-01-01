@@ -1,0 +1,103 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{填空第 2 题按有限初始点解答。填空第 3 题和证明第 2 题混用的自变量统一记为 $t$。}
+\NWPart{一、填空题}{每题 4 分，共 20 分}
+\begin{NWQuickList}
+1 & $M=y^3/3+g(x)$\\
+2 & $(-\infty,+\infty)$，以 $x_0\in\mathbb{R}$ 理解\\
+3 & $y_1+C_1(y_2-y_1)+C_2(y_3-y_1)$\\
+4 & $x'=v,\ v'=\mathrm{e}^t-t^2x$\\
+5 & $(t-t^3/6,\ 1-t^2/2)^T$\\
+\end{NWQuickList}
+\NWSolution{1.}{恰当条件} $M_y=(xy^2)_x=y^2$，对 $y$ 积分即得。原函数 $xy^3/3+\int g(x)\mathop{}\!\mathrm{d} x$ 对 $x,y$ 求偏导可验。
+\NWSolution{2.}{最大存在区间} $y_0=0,1$ 分别有常数解 $0,1$。若 $0<y_0<1$，分离变量，
+\[
+ \frac{\mathrm{d}}{\mathop{}\!\mathrm{d} x}\ln\frac{1-y}y=\mathrm{e}^{x^2},\qquad
+ y(x)=\frac1{1+\dfrac{1-y_0}{y_0}\exp\left(\int_{x_0}^x\mathrm{e}^{s^2}\mathop{}\!\mathrm{d} s\right)}.
+\]
+对任意有限 $x$，分母均大于 $1$。代入 $x=x_0$ 恢复初值。右端局部利普希茨，解唯一。原文的 $x_0=\pm\infty$ 不是通常柯西初值点，若把它读成极限条件则不能沿用普通初值唯一性。
+\NWSolution{3.}{非齐次解之差} 统一记自变量为 $t$。两差 $y_2-y_1,y_3-y_1$ 为齐次解，其线性组合若为零，就得到三个原函数的线性关系，只能两系数全零。故两差构成基本解组。加上特解 $y_1$ 即为全部解。
+\NWSolution{4.}{引入速度变量} 取 $v=x'$，则 $v'=x''=\mathrm{e}^t-t^2x$。消去 $v$ 即回到原方程。
+\NWSolution{5.}{逐步逼近} 令 $A$ 为题给系数阵，从 $x^{(0)}=(0,1)^T$ 起，按 $x^{(j+1)}(t)=x^{(0)}+\int_0^tAx^{(j)}(s)\mathop{}\!\mathrm{d} s$，前两次为 $(t,1)^T,(t,1-t^2/2)^T$，第三次即表中结果。真解为 $(\sin t,\cos t)^T$，其三阶截断与迭代结果相合。
+\NWPart{二、通解}{每题 10 分，共 50 分}
+\NWSolution{1.}{平移齐次化} 令 $X=x+1,\ Y=y+2$。原式要求 $X\ne Y$。当 $Y\ne0$ 时反解，令 $v=X/Y$，得
+\[
+ \frac{\mathop{}\!\mathrm{d} X}{\mathop{}\!\mathrm{d} Y}=-\frac{(v-1)^2}2,\qquad
+ Y\frac{\mathop{}\!\mathrm{d} v}{\mathop{}\!\mathrm{d} Y}=-\frac{v^2+1}2.
+\]
+分离积分得 $\boxed{2\arctan\dfrac{x+1}{y+2}+\ln|y+2|=C}$，另有 $\boxed{y=-2}$，后者要排除 $x=-1$。前式求导给出 $(X-Y)^2y'=-2Y^2$，验证无误。
+\NWSolution{2.}{积分因子} 当 $y\ne0$ 时乘以 $1/y^2$，左端为
+\[
+ (x+1/y)\mathop{}\!\mathrm{d} x+(1-x/y^2)\mathop{}\!\mathrm{d} y
+ =\mathop{}\!\mathrm{d}\left(\tfrac12x^2+x/y+y\right).
+\]
+故 $\boxed{x^2/2+x/y+y=C}$。另有 $\boxed{y=0}$。验算只需将上式微分再乘以 $y^2$。在原点两微分系数同时为零。乘 $y$ 后得 $x^2y/2+x+y^2-Cy=0$。在原点对 $x$ 的偏导为 $1$，故可局部解出 $x=x(y)$，且 $x'(0)=C$。若 $C\ne0$，此分支也可写成 $y=y(x)$，若 $C=0$ 则为竖直切线。
+\NWSolution{3.}{共振项} 特征根为 $\pm\mathrm i$，齐次通解为 $C_1\cos t+C_2\sin t$。$\sin t$ 与齐次解共振，注意
+\[
+ (D^2+1)(t\cos t)=-2\sin t,\qquad
+ (D^2+1)\cos2t=-3\cos2t,\qquad D=\mathrm{d}/\mathop{}\!\mathrm{d} t.
+\]
+按线性叠加得到下式，代回可验。
+\[
+ \boxed{x=C_1\cos t+C_2\sin t-\tfrac t2\cos t+\tfrac13\cos2t}.
+\]
+\NWSolution{4.}{欧拉方程} $t\ne0$ 时令 $x=|t|^r$，特征方程 $r(r-1)+r-1=0$。故
+\[
+ \boxed{x=C_1t+C_2/t}.
+\]
+代入两项均满足，伏朗斯基行列式为 $-2/t\ne0$。若要跨 $0$ 可微，则 $C_2=0$ 且两侧斜率一致。
+\NWSolution{5.}{特征分解} 由右下二阶块得 $\det(\lambda E-A)=(\lambda-1)(\lambda^2-4)$。可选
+\[
+ v_1=(1,0,0)^T,\qquad v_2=(-2,3,1)^T,\qquad v_{-2}=(2,-1,1)^T .
+\]
+相乘得 $Av_1=v_1,\ Av_2=(-4,6,2)^T,\ Av_{-2}=(-4,2,-2)^T$。三个特征值互异，故
+\[
+ \boxed{x=C_1\mathrm{e}^t v_1+C_2\mathrm{e}^{2t}v_2+C_3\mathrm{e}^{-2t}v_{-2}} .
+\]
+\NWPart{三、证明题}{共 20 分}
+\NWSolution{1.}{指定初值} 取 $t_0\in I$，令 $e_j$ 为第 $j$ 个标准基向量。由连续系数线性方程组的存在唯一性，各初值问题 $u_j'=A(t)u_j,\ u_j(t_0)=e_j$ 在 $I$ 上都有唯一解。这里不会在 $I$ 内部有限时刻爆破，因为在任一含 $t_0$ 的紧子区间上，若 $\|A\|\le M$，积分估计给出 $\|u_j(t)\|\le\exp(M|t-t_0|)$。若 $\sum c_j u_j\equiv0$，代入 $t_0$ 得 $\sum c_j e_j=0$，所以 $c_j=0$。故有 $n$ 个线性无关的解。
+\NWSolution{2.}{已知一个解降阶} 统一自变量为 $t$。取 $x_1(t_0)\ne0$，在 $x_1$ 无零点的区间令 $y=x_1v$。代入并消掉原解满足的项，得
+\[
+ x_1v''+(2x_1'+px_1)v'=0,\quad
+ x_2(t)=x_1(t)\int_{t_0}^t\frac{\exp(-\int_{t_0}^s p(u)\mathop{}\!\mathrm{d} u)}{x_1(s)^2}\mathop{}\!\mathrm{d} s.
+\]
+验算 $W(x_1,x_2)=\exp(-\int_{t_0}^t p)\ne0$，故通解为 $C_1x_1+C_2x_2$。若 $x_1$ 另有零点，积分式限于局部，用 $x_2(t_0)=0,\ x_2'(t_0)=1/x_1(t_0)$ 对应的线性初值问题在 $I$ 上唯一延拓，伏朗斯基行列式仍非零。
+\NWPart{四、应用题}{二次阻力}
+取竖直向下为正方向，初位置为 $s(0)=0$，重力加速度 $g$ 恒定，设阻力系数 $k>0$。下降速度 $v\ge0$ 时，重力向下，阻力向上，运动方程为
+\[
+ m v'=mg-kv^2,\qquad v(0)=0.
+\]
+令极限速度 $V=\sqrt{mg/k}$，时间常量 $\tau=V/g$，积分 $v'/(1-v^2/V^2)=g$ 得
+\[
+ \operatorname{artanh}(v/V)=t/\tau,\qquad
+ \boxed{v(t)=V\tanh(t/\tau),\quad
+ s(t)=\frac m k\ln\cosh(t/\tau)} .
+\]
+速度单位为米每秒，位移为米（取国际单位制）。由 $(\ln\cosh u)'=\tanh u$ 有 $s'=v$，且 $v'(0)=g$，$v(\infty)=V$ 与受力平衡相符。$k\to0$ 时 $s\to gt^2/2$，回到自由落体。
+\NWPart{五、附加题}{压缩映射}
+\NWStep{巴拿赫不动点定理}\quad 在非空完备度量空间 $(X,d)$ 上，若 $T:X\to X$ 且存在 $0\le q<1$，使任意 $u,v\in X$ 都满足 $d(Tu,Tv)\le qd(u,v)$，则 $T$ 有唯一不动点，任意初值的迭代都收敛到该点。
+
+\NWStep{积分算子}\quad 按 $f$ 在 $[0,1]\times\mathbb{R}$ 上连续、对 $y$ 有统一利普希茨常数 $L$ 理解。$X=C([0,1])$ 在题给距离下完备，因为一致柯西列逐点收敛且一致收敛，极限仍连续。定义
+\[
+ (Tu)(x)=y_0+\int_0^x f(t,u(t))\mathop{}\!\mathrm{d} t .
+\]
+由连续性 $Tu\in X$。不动点必连续可微，求导并代入 $x=0$ 即得原初值问题。反之对微分方程积分可知任何解都是不动点。
+
+\NWStep{高次迭代压缩}\quad 从利普希茨不等式出发，由积分归纳得
+\[
+ |T^mu(x)-T^mv(x)|\le\frac{(Lx)^m}{m!}\rho(u,v).
+\]
+对 $m=1$ 由一次积分立即得到。若 $m$ 成立，再乘 $L$ 并从 $0$ 积到 $x$，即得 $m+1$ 的估计。取充分大的 $m$ 使 $L^m/m!<1$，则 $T^m$ 为压缩映射，有唯一不动点 $u_*$。由
+\[
+ T^m(Tu_*)=T(T^mu_*)=Tu_*,
+\]
+唯一性迫使 $Tu_*=u_*$。任何 $T$ 的不动点也是 $T^m$ 的不动点，故解唯一。
+\NWTip{注意}{不能直接假定 $L<1$。若只给出局部利普希茨条件，一般不能据此保证整个区间上的存在性，例如 $y'=y^2,\ y(0)=1$ 的解在 $x=1$ 发散。}
+\end{document}

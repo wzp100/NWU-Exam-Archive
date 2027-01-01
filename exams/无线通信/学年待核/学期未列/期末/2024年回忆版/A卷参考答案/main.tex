@@ -1,0 +1,85 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\NWNote{按回忆稿保留两个“三”。选择填空第 4、5、7 题的用语有多种理解。计算题按两组高度分别作答，并说明双线近似的适用范围。}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、选择填空}{速查，题意分支见下}
+\begin{enumerate}[itemsep=1pt]
+\item B，约 6 dB。
+\item 传播路径受建筑、地形等遮挡引起的局部平均功率起伏；对数正态。
+\item $3\pi/4$，即 $135^\circ$。
+\item A 或 C，取决于“关键技术”的含义。
+\item 按传播机制，直射、反射、绕射、散射。
+\item IMEI。
+\item 按 GSM 的基本通信链路，移动台 MS、基站子系统 BSS、网络交换子系统 NSS；空中接口 Um。
+\item 快衰落、慢衰落。
+\item 小区分裂、扇区化。
+\end{enumerate}
+\NWSolution{1、2}{大尺度效应}自由空间损耗含 $20\lg d$，距离加倍增加 $20\lg2=6.0206$ dB。阴影衰落在线性功率域常按对数正态建模，转成 dB 后为正态。
+\NWSolution{3、4}{调制与多址}$\pi/4$-DQPSK 相邻符号的相位增量为 $\pm\pi/4,\pm3\pi/4$。CDMA 的扩频和功率控制分别用于码域分离与减轻远近效应。“软容量”描述干扰限制下可接纳用户数随服务质量变化的性质。CDMA 也可实行同频复用，若“频率再利用”特指传统固定簇分频规划，选 C 有其依据。未见官方答案，不宜强定唯一选项。
+\NWSolution{5—7}{术语范围}若第 5 题按收发工作方式提问，也有单工、半双工、准双工、全双工的划分。IMEI 标识设备，IMSI 标识用户。第 7 题的 GMS 结合接口用语解作 GSM。若按网络侧三子系统划分，则为 BSS、NSS 和操作维护子系统 OSS。Um 连接移动台与基站，另有 BSS 与 NSS 间的 A 接口。
+\NWSolution{8、9}{时变与容量}符号时间相对相干时间长时，一个符号内信道已显著变化，属快衰落；相反为慢衰落。小区分裂增加单位面积可复用资源，扇区化以方向性降低同频干扰，结合复用规划可提升容量。
+\NWPart{二、名词解释}{四项}
+\NWSolution{1}{多普勒效应}收发相对运动让接收载频偏移。规定靠近为正，单径频移 $f_D=v\cos\theta/\lambda$，$\theta$ 为速度与指向来波源方向的夹角。
+\NWSolution{2}{分集技术}在时间、频率、空间等维度获取衰落相关性小的同一信息副本，通过选择或加权合并，降低各支路同时深衰落的概率。
+\NWSolution{3}{越区切换}移动台在通信过程中因信号、质量或负载变化，将业务连接从当前小区或信道转交给另一个小区或信道。
+\NWSolution{4}{多载波调制}把高速串行数据分成低速并行子流，分配给多条子载波调制传输。每支路符号时间更长，适当选取子载波间隔能降低频率选择性衰落的影响。
+\NWPart{三、简答}{无线信道、接入技术与调制}
+\NWSolution{1}{平坦和选择性衰落}比较信号带宽 $B_s$ 和信道相干带宽 $B_c$。$B_s\ll B_c$ 时，各频率分量近似经历同一复增益，称平坦衰落。$B_s$ 与 $B_c$ 相当或更大时，各分量衰落不同，称频率选择性衰落。两者描述信道的频率选择性，来自多径的不同到达时延。时延扩展越大，相干带宽越小，越容易发生码间干扰。
+\NWSolution{2}{多址接入}让多个用户共享有限通信资源，同时使接收端可以识别用户。无冲突接入通过预分配或调度实现。FDMA 分配互不重叠的频带，TDMA 分配不重叠的时隙，正交 CDMA 在同步条件下分配正交码，SDMA 依靠可分离的空间方向。频带保护、定时同步、码间正交或足够空间隔离是相应的实现条件。
+\NWSolution{3}{直扩与跳频}DS/SS 用高速伪随机码扩宽数据谱，接收端以同步码相关解扩。所需信号聚回窄带，非相关窄带干扰扩散后仅一小部分落入判决带内。FH/SS 按共同跳频序列改变载频，使固定频段干扰只影响部分跳次，再用交织、编码缓解错误。前者依靠相关处理增益，后者依靠频率分散和选择。
+\NWSolution{4}{MSK 与 GMSK}二者均为调制指数 $1/2$ 的连续相位、恒包络调制。MSK 采用最小频移，GMSK 在调频前先用高斯低通平滑数据，降低相位变化的高频成分，使旁瓣和邻道泄漏减小。较小的带宽时间积可进一步收窄频谱，同时增加脉冲记忆和检测难度。
+\NWSolution{5}{举例}无线通信便于移动接入、部署灵活，也受限于共享频谱、多径、遮挡和终端能耗。以采用 OFDM 的无线局域网为例，发端将编码后的数据映射到正交子载波，用逆离散傅里叶变换合成时域符号并加循环前缀。接收端同步后去前缀、变换并逐子载波均衡。足够长的循环前缀可抑制多径引起的符号间干扰，代价是额外开销，并需控制频偏和峰均功率比。
+\newpage
+\NWPart{三、计算}{双线模型与自由空间模型}
+\NWStep{共同参数}用 $c=3\times10^8$ m/s 得 $\lambda=c/f_c=0.15$ m。采用第一菲涅耳区边界定义及双线远距近似式，所有长度以米代入，
+\[
+ d_c=\frac{4h_th_r}{\lambda},\qquad
+ L_2(d)=10\lg\frac{d^4}{h_t^2h_r^2}=40\lg d-20\lg(h_th_r)\quad(\mathrm{dB}).
+\]
+路径差 $\sqrt{d^2+(h_t+h_r)^2}-\sqrt{d^2+(h_t-h_r)^2}\simeq 2h_th_r/d$。取路径差为 $\lambda/2$ 得上述 $d_c$。两条损耗渐近线的交点则为 $4\pi h_th_r/\lambda$，定义不同。
+\NWSolution{（1）}{室外}取 $h_th_r=30$ m$^2$，得 $d_c=4\times30/0.15=800$ m。代入
+\[
+ L_2(800)=40\lg800-20\lg30=86.5812\ \mathrm{dB}.
+\]
+\NWSolution{（2）}{室内}取 $h_th_r=6$ m$^2$，得 $d_c=4\times6/0.15=160$ m，
+\[
+ L_2(160)=40\lg160-20\lg6=72.6018\ \mathrm{dB}.
+\]
+\par
+\NWSolution{（3）}{3 km 处}单位天线增益时，自由空间接收功率比为 $P_r/P_t=[\lambda/(4\pi d)]^2$，故
+\[
+ L_{\rm FS}(3000)=20\lg\frac{4\pi\times3000}{0.15}=108.005\ \mathrm{dB}.
+\]
+若沿用室外高度，则 $L_2=40\lg3000-20\lg30=109.542$ dB。若沿用室内高度，按纯数学模型外推，$L_2=40\lg3000-20\lg6=123.522$ dB。
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+参数 & 双线损耗 / dB & 自由空间损耗 / dB & 两者之差 / dB\\\midrule
+室外 $10$ m、$3$ m &109.54&108.00&1.54\\
+室内 $3$ m、$2$ m &123.52&108.00&15.52\\\bottomrule
+\end{tabular}
+\end{center}
+\NWStep{为何有差别}自由空间仅有直达波，远场功率随 $d^{-2}$ 下降。双线模型还计入地面反射。远处路径差约为 $2h_th_r/d$，若反射系数近于 $-1$，两路电场部分相消，合成电场比单一路径多出一个近似 $1/d$ 的因子，功率于是近似随 $d^{-4}$ 下降。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.71cm,font=\small]
+\draw[thick](-.65,0)--(10.7,0)node[right]{反射面};
+\draw[thick](0,0)--(0,3.2)node[above]{发送端};\draw[thick](10,0)--(10,1.65)node[above]{接收端};
+\draw[sig,->](0,3.2)--node[above,sloped]{直达波}(10,1.65);
+\draw[ink,dashed,thick,->](0,3.2)--node[below,sloped]{反射路径}(6.6,0)--(10,1.65);
+\draw[<->](-.44,0)--node[left]{$h_t$}(-.44,3.2);\draw[<->](10.47,0)--node[right]{$h_r$}(10.47,1.65);
+\draw[<->](0,-.52)--node[below]{$d$}(10,-.52);
+\end{tikzpicture}
+\end{center}
+\NWStep{临界距离的误差}若取地面反射系数 $-1$，近似等幅合成时有
+\[
+ \frac{P_r}{P_t}\simeq\left[\frac{\lambda}{4\pi d}\,2\sin\!\left(\frac{2\pi h_th_r}{\lambda d}\right)\right]^2 .
+\]
+正弦内的角很小时，才有上面的 $d^{-4}$ 功率律。在 $d_c$ 处此角为 $\pi/2$，若保留正弦项，两种高度的损耗应分别为 $90.50$、$76.52$ dB。按相同算法，3 km 处分别为 $109.80$、$123.53$ dB。实际反射系数未给，不能据此断定实测损耗。
+\NWStep{验算}远距近似下高度乘积之比为 5，故两组损耗差 $20\lg5=13.98$ dB。室内参数外推只作比较。
+\end{document}

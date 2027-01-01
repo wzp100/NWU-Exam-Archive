@@ -1,0 +1,99 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{选择第 1 题视自变量的约定而定。第 3 题按选项给出的函数族判断。}
+\NWPart{一、单项选择题}{每小题 4 分，共 20 分}
+\NWQuick{5}{1&2&3&4&5}{(b) 反解&(b)&(c)&(d)&(b)}
+\NWSolution{1.}{自变量的选择} 对 (b) 在 $y\ne0$ 的可反解区间交换自、因变量，得 $\mathop{}\!\mathrm{d} x/\mathop{}\!\mathrm{d} y-yx=\mathrm{e}^{-y}/y$，是关于 $x(y)$ 的一阶线性方程。若严格要求方程本身对 $y(x)$ 线性，四项都不合，且反解时会漏去 $y=0$ 特解。
+\NWSolution{2.}{正交切线} 由 $x\mathop{}\!\mathrm{d} x+y\mathop{}\!\mathrm{d} y=0$ 知 $x^2+y^2$ 为常数。代入 $(0,1)$ 得 $1$，半径处处与圆的切线垂直。
+\NWSolution{3.}{变上限积分} 在 $x\ne0$ 处乘以 $x$ 得 $\int_0^x f(t)\mathop{}\!\mathrm{d} t=xf(x)/2+x$，求导得 $xf'=f-2$，所以 $f=2+Cx$，代回左右均为 $2+Cx/2$。零点处直接得 $f(0)=2$。若定义域横跨零点又未要求该点可导，两侧斜率可以不同。若要求可导，才必须相同。
+\NWSolution{4.}{特征根} $r^5+2r^3+r=r(r^2+1)^2$，有单根 $0$ 和二重根 $\pm\mathrm i$。实通解由常数项加上正、余弦分别乘不超过一次的多项式组成，恰有五个自由常数。
+\NWSolution{5.}{消元} 由 $y=-x'$ 得 $x''+x=0$，且 $x(0)=1,\ x'(0)=0$。故 $x=\cos t,y=\sin t$，代入第一式为 $-\cos t+2\cos t-\cos t=0$。
+\NWPart{二、填空题}{每小题 4 分，共 20 分}
+\begin{NWQuickList}
+1 & $N=\tfrac23x^3y+g(y)$\\
+2 & $y=(C_1+C_2x+C_3x^2+C_4x^3)\mathrm{e}^{-x}$\\
+3 & 无关（非退化区间）\\
+4 & $\displaystyle\varphi_2(x)=\frac{x^3+1}3-\frac19\left(\frac{x^7+1}7+\frac{x^4-1}2+x+1\right)$\\
+5 & $\displaystyle X'=\begin{pmatrix}2&1\\0&2\end{pmatrix}X$\\
+\end{NWQuickList}
+\NWSolution{1.}{恰当条件} $N_x=(x^2y^2)_y=2x^2y$，对 $x$ 积分即得。原函数为 $x^3y^2/3+\int g(y)\mathop{}\!\mathrm{d} y$。
+\NWSolution{2.}{重根} 代 $y=\mathrm{e}^{-x}v$ 后常系数特征多项式由 $p(D)$ 变为 $p(D-1)$。它湮灭 $x^3$，故常数至三次项系数全为零，即 $-1$ 是原四阶方程的四重根。
+\NWSolution{3.}{多项式恒等} 线性组合若在一段区间恒为零，就有无穷多零点，故每个系数都为零。
+\NWSolution{4.}{皮卡迭代} 从 $\varphi_0=0$ 出发，$\varphi_1(x)=\int_{-1}^x t^2\mathop{}\!\mathrm{d} t=(x^3+1)/3$。再将 $\varphi_1$ 代入 $\int_{-1}^x[t^2-\varphi_1(t)^2]\mathop{}\!\mathrm{d} t$ 得表中结果，代 $x=-1$ 为零。
+\NWSolution{5.}{系数矩阵} $A=\Phi'\Phi^{-1}$。由 $\Phi=\mathrm{e}^{2t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$ 得 $A=2E+\begin{pmatrix}0&1\\0&0\end{pmatrix}$，可逐列相乘检查。
+
+\NWPart{三、计算题}{共 50 分}
+\NWSolution{1.}{整体换元} 令 $u=\sin y$，则 $u'+u=-x-\sin x$。乘以 $\mathrm{e}^x$ 积分，
+\[
+ \boxed{\sin y=1-x+\tfrac12(\cos x-\sin x)+C\mathrm{e}^{-x}} .
+\]
+取满足原式的实可微分支。右式求导再加原式得 $-x-\sin x$，还原即验。
+\NWSolution{2.}{反解与零解} 当 $y\ne0$ 时，$\mathop{}\!\mathrm{d} x/\mathop{}\!\mathrm{d} y=x/y+y^2$，故 $(x/y)'=y$（对 $y$ 求导）。从而
+\[
+ \boxed{x=\tfrac12y^3+Cy},\qquad\boxed{y\equiv0}.
+\]
+前式中 $\mathop{}\!\mathrm{d} x/\mathop{}\!\mathrm{d} y=3y^2/2+C=(x+y^3)/y$。两类解均限于 $x+y^3\ne0$ 的区间。此域右端光滑，非零解不穿过零解。
+\NWSolution{3.}{共振项} 特征根为 $\pm\mathrm i$，齐次通解为 $C_1\cos t+C_2\sin t$。$\sin t$ 与齐次解共振，注意
+\[
+ (D^2+1)(t\cos t)=-2\sin t,\qquad
+ (D^2+1)\cos2t=-3\cos2t,\qquad D=\mathrm{d}/\mathop{}\!\mathrm{d} t.
+\]
+按线性叠加得到下式，代回可验。
+\[
+ \boxed{x=C_1\cos t+C_2\sin t-\tfrac t2\cos t+\tfrac13\cos2t}.
+\]
+\NWSolution{4.}{特征向量} 矩阵 $A=\begin{pmatrix}1&2\\-1&4\end{pmatrix}$ 的特征多项式为 $(r-2)(r-3)$。直接验算两个等式 $A(2,1)^T=2(2,1)^T,\ A(1,1)^T=3(1,1)^T$，且两列行列式为 $1$，故
+\[
+ \boxed{(y,z)^T=C_1\mathrm{e}^{2x}(2,1)^T+C_2\mathrm{e}^{3x}(1,1)^T}.
+\]
+\NWSolution{5.}{欧拉方程} 令 $s=\ln x,\ Y(s)=y(\mathrm{e}^s)$，则 $xy'=Y',x^2y''=Y''-Y'$，故 $Y''-3Y'+2Y=s\mathrm{e}^s$。齐次特征根为 $1,2$。令 $Y_p=\mathrm{e}^s v$，则 $v''-v'=s$，取 $v=-s^2/2-s$ 可验。于是
+\[
+ \boxed{y=C_1x+C_2x^2-x\bigl[(\ln x)^2/2+\ln x\bigr]},\qquad x>0.
+\]
+\NWSolution{6.}{积分方程与初值} 对积分方程求导两次，得
+\[
+ f'(x)=\mathrm{e}^x+\int_0^x f(t)\mathop{}\!\mathrm{d} t,\quad
+ f''-f=\mathrm{e}^x,\qquad f(0)=f'(0)=1.
+\]
+齐次特征根为 $\pm1$，而 $(D^2-1)(x\mathrm{e}^x)=2\mathrm{e}^x$。故 $f=C_1\mathrm{e}^x+C_2\mathrm{e}^{-x}+x\mathrm{e}^x/2$，由初值解出 $C_1=3/4,C_2=1/4$，即
+\[
+ \boxed{f(x)=\left(\tfrac34+\tfrac x2\right)\mathrm{e}^x+\tfrac14\mathrm{e}^{-x}}.
+\]
+将结果代回原式，两边之差的二阶导数恒为零，差及其一阶导数在原点都为零，故两边恒等。
+\NWPart{四、证明题}{基解矩阵之间的关系}
+在共同定义区间上，两基解矩阵始终可逆。定义 $B(t)=\Phi(t)^{-1}\Psi(t)$。对 $\Phi^{-1}\Phi=E$ 求导得 $(\Phi^{-1})'=-\Phi^{-1}\Phi'\Phi^{-1}$，因此
+\[
+ B'=-\Phi^{-1}A\Phi\Phi^{-1}\Psi+\Phi^{-1}A\Psi=O.
+\]
+故 $B(t)$ 为常数矩阵。任选同一区间内 $t_0$，有
+\[
+ B=\Phi(t_0)^{-1}\Psi(t_0),\qquad
+ \det B=\frac{\det\Psi(t_0)}{\det\Phi(t_0)}\ne0,\qquad\Psi(t)=\Phi(t)B.
+\]
+\NWPart{五、附加题}{固定区间上的存在唯一性}
+\NWStep{巴拿赫不动点定理}\quad 在非空完备度量空间 $(X,d)$ 上，若 $T:X\to X$ 且存在 $0\le q<1$，使任意 $u,v\in X$ 都满足 $d(Tu,Tv)\le qd(u,v)$，则 $T$ 有唯一不动点，任意初值的迭代都收敛到该点。
+
+\NWStep{积分算子}\quad 按 $f$ 在 $[0,1]\times\mathbb{R}$ 上连续、对 $y$ 有统一利普希茨常数 $L$ 理解。$X=C([0,1])$ 在题给距离下完备，因为一致柯西列逐点收敛且一致收敛，极限仍连续。定义
+\[
+ (Tu)(x)=y_0+\int_0^x f(t,u(t))\mathop{}\!\mathrm{d} t .
+\]
+由连续性 $Tu\in X$。不动点必连续可微，求导并代入 $x=0$ 即得原初值问题。反之对微分方程积分可知任何解都是不动点。
+
+\NWStep{高次迭代压缩}\quad 从利普希茨不等式出发，由积分归纳得
+\[
+ |T^mu(x)-T^mv(x)|\le\frac{(Lx)^m}{m!}\rho(u,v).
+\]
+对 $m=1$ 由一次积分立即得到。若 $m$ 成立，再乘 $L$ 并从 $0$ 积到 $x$，即得 $m+1$ 的估计。取充分大的 $m$ 使 $L^m/m!<1$，则 $T^m$ 为压缩映射，有唯一不动点 $u_*$。由
+\[
+ T^m(Tu_*)=T(T^mu_*)=Tu_*,
+\]
+唯一性迫使 $Tu_*=u_*$。任何 $T$ 的不动点也是 $T^m$ 的不动点，故解唯一。
+\NWTip{注意}{不能直接假定 $L<1$。若只给出局部利普希茨条件，一般不能据此保证整个区间上的存在性，例如 $y'=y^2,\ y(0)=1$ 的解在 $x=1$ 发散。}
+\end{document}

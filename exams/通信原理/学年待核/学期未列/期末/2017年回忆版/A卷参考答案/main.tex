@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\NWNote{选择题依手抄稿的选项顺序。第 2 题有两个可行答案，第 8 题的题干和选项不相配。}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、选择题}{速查与辨析}
+\begin{center}
+\begin{tabular}{@{}r*{10}{c}@{}}\toprule 题号&1&2&3&4&5&6&7&8&9&10\\
+建议&D&C、D&A&D&B&A&C&待核&A&C\\\bottomrule\end{tabular}
+\end{center}
+\NWSolution{1}{多径}多条路径的复矢量随频率相长或相消，若相干带宽小于信号带宽，带内深陷会扭曲波形，产生码间串扰。这里按宽带传输对波形的影响选 D。未限定带宽时，平坦瑞利衰落也会造成严重差错。
+\NWSolution{2}{最佳门限}等先验、等代价、等方差高斯噪声下，最优门限为两个判决样值的中点。双极性信号的有效样值为 $\pm A$，中点均为 0。归零码须在非零脉冲区抽样，故 C、D 均可。单极性有效样值 $0,A$ 的中点为 $A/2$。
+\NWSolution{3}{预编码}相关编码故意引入受控相关。以第一类为例，$b_k=a_k\oplus b_{k-1}$，$c_k=b_k+b_{k-1}$。按单极性二进制电平记数，直接计算 $c_k\bmod 2=a_k$，接收端无须反馈上一次判决，因此不会因反馈而连续出错。
+\NWSolution{4}{带宽}矩形码元宽 $T$ 时，ASK、PSK、DPSK 的正频主瓣约宽 $2/T$，FSK 的两频率间隔另占 $|f_1-f_0|$。接收方式不改变发射谱。
+\NWSolution{5、6}{抽样}曲顶抽样只将模拟信号乘以周期门脉冲，幅值仍连续可取，尚未量化。各路按抽样定理抽样后将样值错时排列即可共用同一信道。
+\NWSolution{7、8}{同步}相干检波需同频同相参考载波。频分复用依靠各路在频域分开并以滤波器选出，题列四种同步没有普遍正确的一项。若本意是时分复用的帧定位，应选 B。若专指相干解调各个子载波，才需要 C。
+\NWSolution{9、10}{信息与检测}独立等概时每符号信息量 $\log_2 M$，故信息速率是二进制的 $\log_2 M$ 倍，增加 $R_B(\log_2 M-1)$ bit/s。白噪声下，由柯西不等式，$H(f)=K S^*(f)\mathrm{e}^{-\mathrm{j}2\pi f t_0}$ 可使 $t_0$ 瞬时信噪比最大，这正是匹配滤波器。
+\NWPart{二、填空题}{速查}
+\begin{enumerate}[itemsep=1pt]
+\item $+\;0\;-\;B^+\;0\;0\;V^+\;0\;0\;-\;0\;+\;-\;0\;0\;0\;V^-\;+\;-$。
+\item $aH(0)$。\quad 3.\ $20$ kHz。\quad 4.\ 等先验、等差错代价。\quad 5.\ 增大步长或抽样频率。
+\end{enumerate}
+\NWPart{二、填空题解析}{极性替换、线性系统和量化}
+\NWSolution{1}{HDB$_3$}首个传号取正。第 4--7 位四连零，之前有两个传号，故替换为 $B^+00V^+$。第 14--17 位四连零，距上个 $V$ 有三个传号，故作 $000V^-$。两个 $V$ 异号，逆替换后恢复原 19 位。
+\NWSolution{2、3}{直流增益与频谱}交换期望与卷积积分，$\mathrm E[y(t)]=\int h(\tau)a\,\mathrm{d}\tau=aH(0)$。二进制码元速率为 $10\,\mathrm{kBd}$，矩形包络在载波两侧各 $10\,\mathrm{kHz}$ 处首次为零，故总宽 $20\,\mathrm{kHz}$。
+\NWSolution{4、5}{门限与斜率}等差错代价下似然比门限为 $P_0/P_1$，等先验时为 1，直接选条件密度较大者。更一般地，只需先验与损失共同决定的门限等于 1。增量调制每 $T_s$ 变化一个步长 $\Delta$，应满足 $\Delta f_s\ge\max |m'(t)|$。提高采样率或在陡变处自适应增大步长可防过载。
+\NWPart{三、简答题}{指标、传输极限与失真}
+\NWSolution{1}{有效性与可靠性}前者常用信息速率 $R_b$、频带利用率 $R_b/B$ 或 $R_B/B$，后者用误码元率、误比特率。进制改变时要分清两种差错率。
+\NWSolution{2}{容量}在给定信道约束下，允许足够长编码且能使差错率任意小的传输速率上确界称为信道容量。带宽 $B$、信号功率 $S$、单边白噪声谱密度 $N_0$ 时，
+\[
+ C=B\log_2\!\left(1+\frac{S}{N_0 B}\right)\quad\mathrm{bit/s}.
+\]
+带宽与功率可在一定范围内互换。固定 $S$，令 $B\to\infty$，以 $\ln(1+x)\sim x$ 校验极限为 $S/(N_0\ln2)$。超过容量不能任意可靠地传输。
+\NWSolution{3}{码间串扰}设总脉冲响应 $g$，第 $k$ 个样值含 $\sum_{\ell\ne k}a_\ell g((k-\ell)T)$，即其余码元的干扰。带限畸变、多径、定时偏差都可能破坏零交点。设计满足 $g(nT)=g(0)\delta[n]$ 的收发成形，配合信道均衡、准确位同步。
+\NWSolution{4}{电话语音}用 A 律或 $\mu$ 律压扩实现非均匀量化。语音的弱幅值出现频繁，弱信号段步长小可降低约为 $\Delta^2/12$ 的噪声功率，大信号段步长较大以换取动态范围。
+\newpage
+\NWPart{四、计算题}{A 律 PCM 与差分调相}
+\NWSolution{1.}{A 律 PCM 的分段与译码中点}
+\NWStep{（1）编码}采用 13 折线码、正极性 1，不作线路翻转。$666\in[512,1024)$，段码 110，步长 $(1024-512)/16=32$。$666=512+4\times32+26$，故段内码 0100，码组为 $\boxed{1\,110\,0100}$。相对编码下沿，残差为 $666-640=26$。
+\NWStep{（2）线性码}下沿 $640=512+128$ 对应 $01010000000$。按译码重构值转换则是 $656$ 对应 $01010010000$。原始幅度 $666$ 的直接二进制值为 $01010011010$，其低位细节不能从 PCM 码组恢复。
+\NWStep{（3）译码}中点 $640+32/2=656$，误差按输入减重构值为 $+10$，绝对值小于半步长 16。若（1）按中点定义量化误差，则同为 $+10$。若取重构值减输入，误差符号相反。
+\NWSolution{2.}{差分调相消除载波相位模糊}
+\NWStep{（1）相位模糊}2PSK 的载波恢复若相差 $\pi$，相干判决器极性翻转，整串比特会反相。普通 2ASK 按有无载波或幅度区分，2FSK 按频率区分，采用包络或能量比较时整体翻相不交换两个符号。相干 ASK 仍须保证参考相位正确。若已知相位参考，则 2PSK 也不会有这一问题。
+\NWStep{（2）方案}取 $b_{-1}=0$，$b_k=a_k\oplus b_{k-1}$，得 $10001001100$。发射相位 $\pi b_k$，图取每码元两周。延迟相乘并滤除二倍频后，$u=\tfrac12\cos[\pi(b_k-b_{k-1})]$，正判 0、负判 1，共同载波翻相抵消。这里假定 $f_cT_b$ 为整数并先发参考码元。非整周时需补偿延迟引起的载波相移。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.9cm]
+\node[box](c) at(0,0){差分编码};\node[box](ps) at(2.35,0){2PSK};
+\node[box](bp) at(4.65,0){带通};\node[sum](m) at(7,0){$\times$};
+\node[box](delay) at(5.66,-1.08){延迟 $T_b$};
+\node[box](lp) at(8.55,0){低通};\node[box](dec) at(10.8,0){抽样判决};
+\draw[->](-1.7,0)node[left]{$a_k$}--(c);\draw[->](c)--node[above]{$b_k$}(ps);
+\draw[->](ps)--node[above]{信道}(bp);
+\draw[->](bp)--node[above]{$r$}(m);\node[dot]at(5.64,0){};
+\draw[->](5.64,0)--++(0,-.58)-|(delay.north);\draw[->](delay.east)--++(.03,0)-|node[pos=.15,below]{$r_d$}(m);
+\draw[->](m)--node[above]{$p$}(lp);\draw[->](lp)--node[above]{$u$}(dec);
+\draw[->](dec)--++(1.35,0)node[right]{$\hat a_k$};
+\end{tikzpicture}
+\par\smallskip
+\begin{tikzpicture}[x=1.08cm,y=.59cm,font=\small]
+\foreach \i in {0,...,11} {
+ \draw[gray!75,dashed](\i,2.3)--(\i,-10.98);
+ \node[below] at(\i,-10.98){\i};}
+\foreach \y/\t in {2.05/a_k,1.18/b_k,-.24/r,-2.75/r_d,-5.26/p,-7.77/u,-10.28/\hat a_k}{
+ \node[left] at(-.18,\y){$\t$};}
+\foreach \y in {-.24,-2.75,-5.26,-7.77,-10.28}{\draw[axis](-.1,\y)--(11.45,\y);}
+\foreach \i/\v/\b/\d in {0/1/1/0,1/1/0/1,2/0/0/0,3/0/0/0,4/1/1/0,5/1/0/1,6/0/0/0,7/1/1/0,8/0/1/1,9/1/0/1,10/0/0/0}{
+ \node at(\i+.5,2.05){\v};\node at(\i+.5,1.18){\b};
+ \draw[sig,domain=0:1,samples=54]plot({\i+\x},{-.24+(1-2*\b)*cos(720*\x)});
+ \draw[thick,ink,domain=0:1,samples=54]plot({\i+\x},{-2.75+(1-2*\d)*cos(720*\x)});
+ \draw[thick,domain=0:1,samples=64]plot({\i+\x},{-5.26+(1-2*\v)*cos(720*\x)^2});
+ \draw[sig](\i,{-7.77+.5-\v})--++(1,0) node[pos=.5,dot]{};
+ \draw[thick,ink](\i,{-10.28+\v})--++(1,0);}
+\node[right]at(11,-11.29){$t/T_b$};
+\end{tikzpicture}
+\end{center}
+\NWTip{提示}{无噪声示意。纵向依次为信码、相对码、带通输出、延迟支路、乘积、低通输出和判决结果。幅度归一化，低通输出正负电平为 $\pm1/2$，圆点表示抽样。反算 $b_k\oplus b_{k-1}$ 得 11001101010。}
+\end{document}
