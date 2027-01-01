@@ -1,0 +1,322 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\ttt}[1]{\texttt{\detokenize{#1}}}
+\tikzset{
+  ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  leaf/.style={rectangle,rounded corners=1pt,draw=ink,fill=tealnote!5,inner sep=1pt,minimum size=6.4mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt},
+  arc/.style={-{Stealth[length=2.1mm]},line width=.58pt},
+  thread/.style={-{Stealth[length=1.8mm]},dashed,color=tealnote},
+  edgeval/.style={font=\scriptsize,fill=white,inner sep=1pt}
+}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、简答题}{每题 5 分}
+\NWSolution{1.}{假溢出}数组队列只向高下标移动，队尾到达数组边界时，即使前面已有出队空位也无法再按原方式入队。例如容量 5，五项入队、两项出队后尚有三项，队尾已越过最后下标。可改用循环队列，头尾按模 $M$ 前进。若保留一格，空为 $front=rear$，满为 $(rear+1)\bmod M=front$，有效容量 $M-1$。另设计数器也可使用全部 $M$ 格。
+
+\NWSolution{2.}{折半查找}关键字按相同的比较规则有序，存储结构允许按下标随机访问。前一条件使中值比较能排除一侧，后一条件使取中点只需常数时间。
+
+\NWSolution{3.}{稳定性}常规\textbf{简单选择排序}不稳定。给相等的 2 分别标上来源，初始 $[2_a,2_b,1]$，首轮用最小的 1 与首项交换得 $[1,2_b,2_a]$，两个 2 的相对次序颠倒。直接插入只后移严格较大项、冒泡只交换严格逆序项时都稳定。
+
+\NWSolution{4.}{标志数组}从未访问顶点出发，标记已发现的顶点，递归下降或入队前先检查标志。每个顶点只处理一次，环不会引起无限重复。结束后扫描标志还能确定有无未覆盖的顶点。
+
+\NWPart{二、选择题}{星号说明题面或选项存在歧义}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&D&D$^*$&A$^*$&D&C&D&B&B&B&B\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{插在前驱之后}保存的 $p$ 已指向原后继，令 $q$ 指向 $s$，再令 $s$ 指向 $p$ 即得到 $q\to s\to p$。
+
+\NWSolution{2.}{主导项}$T(n)=0.3n+0.2\log_2n+0.4-0.7/n$，除以 $n$ 后趋于 0.3，故为 $\Theta(n)$。按最简同阶形式选 D。C 与 D 实为同阶，A、B 也都是较松的上界。
+
+\NWSolution{3.}{最少与保证}六个顶点的树有 5 条边，故有可能连通的最小数为 5。若问对任意简单图都能保证连通，最多可有五点完全图加孤点共 10 条边仍不连通，门槛应为 11，原选项无此值。因为任选一个大小为 $k$ 的连通分量，边数至多 $\binom k2+\binom{6-k}2\le10$，其中 $1\le k\le5$。若允许平行边，单凭边数没有这样的保证。
+
+\NWSolution{4.}{表头}取到的是第一个元素。例如 $(a,b)$ 的表头为原子 $a$，$((a),b)$ 的表头为子表 $(a)$。
+
+\NWSolution{5.}{度数方程}设度为 1 的结点有 $x$ 个，则总边数既为 $6+2+x$，也为 $2+1+x+n_0-1$。得 $n_0=6$。
+
+\NWSolution{6.}{划分轨迹}第一趟把首项 25 放在第 4 位，左侧比它小，右侧比它大。第二趟在两段内以 20、47 为枢轴，分别归到第 2、7 位，第三趟将 35 定位在第 6 位，序列有序。逐趟按首元素为枢轴、两端交替填空的快速排序复算，三行都相符。
+
+\NWSolution{7.}{局部选择}建小根堆后连续取十次堆顶即可，建堆后只取前十的时间为 $O(n+10\log n)$。也可用容量 10 的大根堆扫描全部记录，遇到小于堆顶的值就替换堆顶并下筛。“最快”按常见教材的部分排序理解，具体耗时取决于实现和输入。
+
+\NWSolution{8.}{表头}每个顶点都有一个表头，即使邻接链为空也保留表头。
+
+\NWSolution{9.}{哈夫曼树}叶子有 $m$ 个，每个有两个空指针。非叶结点均有两个孩子，故共 $2m$ 个空指针。
+
+\NWSolution{10.}{压缩地址}下标从 0 开始，第 5 行前有 $1+2+3+4+5=15$ 项，行内偏移为 4，相差 19 字节。
+
+\newpage
+\NWPart{三、填空题}{每空 2 分，树高按层数计}
+\begin{NWQuickList}
+1& 顺序存储、链式存储\\
+2& $1,4,2,3$\\
+3、4& $3$，等于\\
+5& \ttt{top1+1==top2}\\
+6、7& $2^{h-1}$、$2^h-1$，8、8\\
+\end{NWQuickList}
+\NWSolution{1.}{存储}\textbf{顺序存储、链式存储}。前者靠相邻位置表示逻辑关系，后者靠指针或链接表示关系。
+
+\NWSolution{2.}{拓扑序}填 \textbf{$1,4,2,3$}。存在有向链 $1\to4\to2\to3$，其余边 $(1,2)$、$(4,3)$ 也由前指向后。
+
+\NWSolution{3.}{二叉排序树}取根为第 1 层，填 \textbf{3}。先放 19，再接右孩子 22 和左孩子 01。38 接 22 的右边，10 接 01 的右边。按边数计高度则为 2。
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=1.07cm]
+\node[ds] (n19) at (2,0) {19};
+\node[ds] (n1) at (0.55,-1) {01};
+\node[ds] (n22) at (3.45,-1) {22};
+\node[ds] (n10) at (1.45,-2) {10};
+\node[ds] (n38) at (4.35,-2) {38};
+\draw (n19) -- (n1);
+\draw (n19) -- (n22);
+\draw (n1) -- (n10);
+\draw (n22) -- (n38);
+
+\end{tikzpicture}
+\end{center}
+
+\NWSolution{4.}{邻接矩阵}填 \textbf{等于}。无向图满足 $A_{ij}=A_{ji}$，第 $i$ 行和第 $i$ 列逐项相同。
+
+\NWSolution{5.}{栈满}\textbf{\ttt{top1+1==top2}}，两个栈顶下标相邻时没有空隙。初始空位数 $n-(-1)-1=n$ 也符合。
+
+\NWSolution{6.}{完全二叉树}填 \textbf{$2^{h-1}$、$2^h-1$}。前 $h-1$ 层结点数为 $2^{h-1}-1$，最底层至少 1 项、至多 $2^{h-1}$ 项。若按边数计高，则界限改为 $2^h$ 和 $2^{h+1}-1$。
+
+\NWSolution{7.}{冒泡比较}填 \textbf{8、8}。9 个关键字首趟检查 8 对相邻项。每趟至少确定一个极值位置，故至多 8 趟即可完成。若从左向右升序冒泡，初始末位的 10 每趟只向左移一位，恰好需要 8 趟。
+
+\NWPart{四、计算题}{每题 5 分}
+\NWSolution{1.}{广义表头尾链表}
+每个双格左边为表头，右边为表尾。箭头表示指针，$\varnothing$ 是空表。方框中小写字母代表原子结点。最左上格的空表也是顶层第一个元素，不能将其省略。
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.95cm,>=Stealth]
+\newcommand{\cellpair}[4]{\draw[ink] (#1,#2) rectangle ++(1.6,.62);
+\draw[ink] (#1+.8,#2)--++(0,.62);
+\node at (#1+.4,#2+.31){#3};\node at (#1+1.2,#2+.31){#4};}
+\cellpair{0}{0}{$\varnothing$}{$\cdot$}
+\cellpair{3}{0}{$\cdot$}{$\cdot$}
+\cellpair{6}{0}{$\cdot$}{$\varnothing$}
+\cellpair{3}{-1.25}{$\cdot$}{$\varnothing$}
+\cellpair{6}{-1.25}{$\cdot$}{$\cdot$}
+\cellpair{9}{-1.25}{$\cdot$}{$\varnothing$}
+\cellpair{9}{-2.5}{$\cdot$}{$\cdot$}
+\cellpair{12}{-2.5}{$\cdot$}{$\cdot$}
+\cellpair{15}{-2.5}{$\cdot$}{$\varnothing$}
+\draw[->] (-1.1,.31) node[left]{LS} -- (0,.31);
+\foreach \x/\y in {1/0,4/0,7/-1.25,10/-2.5,13/-2.5}
+\draw[->] (\x+.26,\y+.31)--(\x+2,\y+.31);
+\foreach \x/\y in {3/0,6/0,9/-1.25}
+\draw[->] (\x+.4,\y+.25)--(\x+.4,\y-.63);
+\foreach \x/\y/\v in {3/-1.25/e,6/-1.25/a,9/-2.5/b,12/-2.5/c,15/-2.5/d}
+{\node[leaf] (atom\v) at (\x+.4,\y-1) {\v};
+\draw[->] (\x+.4,\y+.25)--(atom\v);}
+\end{tikzpicture}
+\end{center}
+\newpage
+\NWContinue{四、计算题}
+\NWSolution{2.}{Prim 算法　5 分}从 3 出发，每次取已选顶点集合与外部顶点之间权值最小的边。下图粗实线为一种解，虚线为未选边。
+\begin{center}
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[x=1.14cm,y=1.14cm]
+\node[ds] (n1) at (2,0) {1};
+\node[ds] (n2) at (0,-1.4) {2};
+\node[ds] (n3) at (2,-2.65) {3};
+\node[ds] (n4) at (4,-1.4) {4};
+\node[ds] (n5) at (0,-4.1) {5};
+\node[ds] (n6) at (4,-4.1) {6};
+
+\draw[densely dashed,gray] (n1) -- node[val] {3} (n2);
+\draw[very thick,ink] (n1) -- node[val] {2} (n3);
+\draw[densely dashed,gray] (n1) -- node[val] {6} (n4);
+\draw[very thick,ink] (n2) -- node[val] {3} (n3);
+\draw[densely dashed,gray] (n2) -- node[val] {6} (n5);
+\draw[densely dashed,gray] (n3) -- node[val] {6} (n4);
+\draw[very thick,ink] (n3) -- node[val] {4} (n5);
+\draw[densely dashed,gray] (n3) -- node[val] {5} (n6);
+\draw[very thick,ink] (n4) -- node[val] {1} (n6);
+\draw[very thick,ink] (n5) -- node[val] {1} (n6);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.50\linewidth}\centering
+\begin{tabular}{ccc}\toprule
+加入边&边权&当前顶点集\\\midrule
+$(3,1)$&2&$3,1$\\
+$(3,2)$&3&$3,1,2$\\
+$(3,5)$&4&$3,1,2,5$\\
+$(5,6)$&1&$3,1,2,5,6$\\
+$(6,4)$&1&$3,1,2,5,6,4$\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+最小权值为 \textbf{$2+3+4+1+1=11$}。第二步可选 $(1,2)$ 代替 $(3,2)$。枚举 10 条边中所有 5 边组合，有 121 个连通方案，其中只有这两棵树总权为 11。
+
+\NWSolution{3.}{散列表　5 分}取不超过表长的最大素数 $p=7$。初址为 $1,1,6,5,0,1,6$。冲突的 15 依次探查 $1,2$，22 依次探查 $1,2,3$，6 依次探查 $6,7$。线性探查在整个长度 10 的表中循环。
+\begin{center}
+\begin{tabular}{|*{10}{c|}}\hline
+\makebox[9mm]{0}&\makebox[9mm]{1}&\makebox[9mm]{2}&\makebox[9mm]{3}&\makebox[9mm]{4}&\makebox[9mm]{5}&\makebox[9mm]{6}&\makebox[9mm]{7}&\makebox[9mm]{8}&\makebox[9mm]{9}\\\hline
+\rule{0pt}{5mm}63&36&15&22&--&40&13&6&--&--\\\hline
+\end{tabular}
+\end{center}
+成功 ASL 为 $(1+2+1+1+1+3+2)/7=$\textbf{$11/7$}。失败按 7 个余数初址等概率、探查空槽也计 1 次，分别为 $5,4,3,2,1,4,3$，故为 \textbf{$22/7$}。若只计非空关键字比较，失败为 $15/7$。若另设全 10 个表址均可等概率起查，则多出 $2,1,1$，计空槽为 $26/10$，这与模 7 的实际初址分布不同。
+
+\NWSolution{4.}{哈夫曼树　5 分}每次将最小两项合并。图中方框为原权，圆圈为合并权。
+\begin{center}
+\begin{tikzpicture}[x=0.96cm,y=0.96cm]
+\node[leaf] (nf) at (0,-2.3) {12};
+\node[leaf] (nc) at (1.55,-3.45) {6};
+\node[leaf] (nd) at (3.1,-3.45) {7};
+\node[ds] (ncd) at (2.325,-2.3) {13};
+\node[ds] (nfcd) at (1.1625,-1.15) {25};
+\node[leaf] (ng) at (4.65,-2.3) {18};
+\node[leaf] (na) at (6.2,-4.6) {4};
+\node[leaf] (nb) at (7.75,-4.6) {5};
+\node[ds] (nab) at (6.975,-3.45) {9};
+\node[leaf] (ne) at (9.3,-3.45) {10};
+\node[ds] (nabe) at (8.1375,-2.3) {19};
+\node[ds] (ngabe) at (6.3937,-1.15) {37};
+\node[ds] (nfcdgabe) at (3.7781,0) {62};
+\draw (ncd) -- node[edgeval] {0} (nc);
+\draw (ncd) -- node[edgeval] {1} (nd);
+\draw (nfcd) -- node[edgeval] {0} (nf);
+\draw (nfcd) -- node[edgeval] {1} (ncd);
+\draw (nab) -- node[edgeval] {0} (na);
+\draw (nab) -- node[edgeval] {1} (nb);
+\draw (nabe) -- node[edgeval] {0} (nab);
+\draw (nabe) -- node[edgeval] {1} (ne);
+\draw (ngabe) -- node[edgeval] {0} (ng);
+\draw (ngabe) -- node[edgeval] {1} (nabe);
+\draw (nfcdgabe) -- node[edgeval] {0} (nfcd);
+\draw (nfcdgabe) -- node[edgeval] {1} (ngabe);
+
+\end{tikzpicture}
+\end{center}
+由内部权值之和得 \textbf{$\mathrm{WPL}=9+13+19+25+37+62=165$}。按叶深核对，$4(4+5)+3(6+7+10)+2(12+18)=165$。
+
+\newpage
+\NWContinue{四、计算题}
+\NWSolution{5.}{还原二叉树并加前序线索　5 分}后序末尾 A 为根，中序分成 CBED 和 HGIJF。左段后序 CEDB 确定根 B，右段后序 HJIGF 确定根 F。递归分段得图。普通实线为孩子，虚线示出空域改作线索的指向。右表给出全部指针，标志 0 表示孩子，1 表示线索，末结点后继为空。
+\begin{center}
+\begin{minipage}{.50\linewidth}\centering
+\begin{tikzpicture}[x=1.02cm,y=1.12cm]
+\node[ds] (nA) at (3.2,0) {A};
+\node[ds] (nB) at (1.5,-1.2) {B};
+\node[ds] (nC) at (0.4,-2.4) {C};
+\node[ds] (nD) at (2.6,-2.4) {D};
+\node[ds] (nE) at (1.6,-3.6) {E};
+\node[ds] (nF) at (5.1,-1.2) {F};
+\node[ds] (nG) at (4.2,-2.4) {G};
+\node[ds] (nH) at (3.4,-3.6) {H};
+\node[ds] (nI) at (5.1,-3.6) {I};
+\node[ds] (nJ) at (6,-4.8) {J};
+\draw (nA) -- (nB);
+\draw (nA) -- (nF);
+\draw (nB) -- (nC);
+\draw (nB) -- (nD);
+\draw (nD) -- (nE);
+\draw (nF) -- (nG);
+\draw (nG) -- (nH);
+\draw (nG) -- (nI);
+\draw (nI) -- (nJ);
+\draw[thread] (nC) to[bend left=41] (nB);
+\draw[thread] (nC) -- (nD);
+\draw[thread] (nD) to[bend left=35] (nE);
+\draw[thread] (nE) to[bend left=32] (nD);
+\draw[thread] (nF) to[bend left=34] (nG);
+\draw[thread] (nH) to[bend left=33] (nG);
+\draw[thread] (nH) to[bend left=15] (nI);
+\draw[thread] (nI) to[bend left=15] (nH);
+\draw[thread] (nJ) to[bend left=38] (nI);
+\draw[thread] (nJ)--++(.8,0) node[right] {$\varnothing$};
+\draw[thread,rounded corners=9pt] (nE.south) -- (1.6,-5.55) -- (7.5,-5.55) -- (7.5,-1.2) -- (nF.east);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\begin{tabular}{ccccc}\toprule
+结点&左标&左指&右指&右标\\\midrule
+A&0&B&F&0\\
+B&0&C&D&0\\
+C&1&B&D&1\\
+D&0&E&E&1\\
+E&1&D&F&1\\
+F&0&G&G&1\\
+G&0&H&I&0\\
+H&1&G&I&1\\
+I&1&H&J&0\\
+J&1&I&$\varnothing$&1\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+先序是 \textbf{A B C D E F G H I J}。按此顺序将空左域指向前驱、空右域指向后继，非空孩子指针保持不变。共有 $10+1=11$ 个线索域，含最后的空后继。去掉线索复读得中序 CBEDAHGIJF、后序 CEDBHJIGFA，均吻合。
+
+\NWSolution{6.}{小根堆　5 分}初始不是堆。根 12 大于左孩子 7，违反小根堆条件，又小于右孩子 18，违反大根堆条件。从下标 $\lfloor9/2\rfloor=4$ 开始向前下筛，每步和更小的孩子比较。
+\begin{center}
+\begin{tabular}{c|rrrrrrrrr}\toprule
+起始下标&1&2&3&4&5&6&7&8&9\\\midrule
+4&12&7&18&6&17&29&34&13&8\\
+3&12&7&18&6&17&29&34&13&8\\
+2&12&6&18&7&17&29&34&13&8\\
+1&6&7&18&8&17&29&34&13&12\\\bottomrule
+\end{tabular}
+
+\begin{tikzpicture}[x=1.16cm,y=1.16cm]
+\node[ds] (n6) at (3.2,0) {6};
+\node[ds] (n7) at (1.4,-1) {7};
+\node[ds] (n18) at (5,-1) {18};
+\node[ds] (n8) at (0.35,-2) {8};
+\node[ds] (n17) at (2.45,-2) {17};
+\node[ds] (n29) at (4,-2) {29};
+\node[ds] (n34) at (6,-2) {34};
+\node[ds] (n13) at (-0.35,-3) {13};
+\node[ds] (n12) at (1.05,-3) {12};
+\draw (n6) -- (n7);
+\draw (n6) -- (n18);
+\draw (n7) -- (n8);
+\draw (n7) -- (n17);
+\draw (n18) -- (n29);
+\draw (n18) -- (n34);
+\draw (n8) -- (n13);
+\draw (n8) -- (n12);
+
+\end{tikzpicture}
+\end{center}
+最终下筛路径 $1\to2\to4\to9$，每个父结点均不大于它的任一孩子。
+
+\newpage
+\NWPart{五、算法设计题}{每题 10 分，C17}
+\NWSolution{1.}{顺序表稳定删除}读下标 $i$ 扫描全部元素，写下标 $w$ 始终指向保留区末端的下一格。无序表不能在遇到大元素时提前停止。以下把“介于”按开区间理解，端点保留。
+\begin{Code}
+#include <stddef.h>
+typedef struct { int *a; size_t n; } Seq;
+void erase_between(Seq *L, int x, int y) {
+    if (x > y) { int t=x; x=y; y=t; }
+    size_t w=0;
+    for (size_t i=0; i<L->n; ++i) {
+        int v=L->a[i];
+        if (v <= x || v >= y) L->a[w++]=v;
+    }
+    L->n=w;
+}
+\end{Code}
+进入每轮前，前 $w$ 项恰好是原表前 $i$ 项中应保留的元素，且原次序不变。读完本项再决定是否写入，由 $w\le i$ 可知不会覆盖未读项。结束时更新长度，时间 $\Theta(n)$，额外空间 $O(1)$，即使全部元素被删除也成立。
+\NWTip{提示}{$x=y$ 时开区间为空，原表不变。若要求删除闭区间 $[x,y]$，保留测试改为 \ttt{v < x || v > y}。例 $[4,1,2,5,3]$，取 $x=2,y=4$，开区间结果为 $[4,1,2,5]$，闭区间为 $[1,5]$。}
+
+\NWSolution{2.}{二叉树相等}两树相等要求形状相同，对应结点值相同。先比较两空和一空的边界，非空时依次检查根、左子树和右子树。
+\begin{Code}
+typedef struct Tree {
+    int data;
+    struct Tree *left, *right;
+} Tree;
+int equal(const Tree *a, const Tree *b) {
+    if (!a || !b) return a==b;
+    return a->data==b->data &&
+           equal(a->left,b->left) && equal(a->right,b->right);
+}
+\end{Code}
+两空返回真，恰有一个为空返回假。非空时两个子问题各减少至少一个结点，按树高归纳，两次递归分别判定左右子树相等，结合根值即可判定整树。出现差别即短路。两树同为 $n$ 个结点且相等时访问全部结点，时间 $\Theta(n)$，调用栈空间 $O(h)$，其中 $h$ 是树高。根值相同，唯一孩子一左一右的两树应返回假。
+\end{document}

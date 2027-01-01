@@ -1,0 +1,182 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\NWPart{一、选择填空}{速查，每空 3 分}
+\begin{center}
+\begin{tabular}{c*{5}{c}}
+\toprule
+题号 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+选项 & d、b & c、d、e & b（见说明） & a、c & c、b \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.55em,itemsep=1.5mm]
+ \item \K{伏安特性} 一般二极管有单向导电性。稳压管利用反向击穿区电流发生明显变化时压降变化很小的特性稳压。
+ \item \K{共射负载线} 最佳 $Q$ 点使最大对称不失真输出电压最大。静态电流偏高时先到饱和边界，偏低时先到截止边界。
+ \item \K{效率定义} 一般工作点有 $\eta=P_o/P_V$，$P_o$ 为输出信号平均功率，$P_V$ 为电源供给的平均功率。四个选项中 b 对应按最大输出功率测试、分母也在同一条件测量的情形。若按任意工作点的一般定义，则本题没有完全准确的选项。
+ \item \K{反馈组态} 为尽量少取传感器电流，宜提高输入电阻，选串联混合。前者稳定输出电压，后者稳定输出电流，取样方式分别为电压、电流。
+ \item \K{比较与积分} 比较器把正弦波按阈值分成两种电平。去除直流分量后的对称矩形波经积分，每半周的斜率恒定且反向，得到三角波。
+\end{enumerate}
+\newpage
+\NWPart{二、限幅特性与波形}{10 分，阈值含管压降}
+按图 1 两电源上端分别为 $+1$、$-1\,\mathrm V$ 读图。$D_1$ 正向导通时 $u_o=1+0.7=1.7\,\mathrm V$，$D_2$ 正向导通时 $u_o=-1-0.7=-1.7\,\mathrm V$。两管都不导通时电阻无压降，以伏计
+\[
+ u_o=\begin{cases}-1.7,&u_i<-1.7,\\ u_i,&-1.7\le u_i\le1.7,\\ 1.7,&u_i>1.7.\end{cases}
+\]
+峰值处导通管电流为 $(5-1.7)/2=1.65\,\mathrm{mA}$，符合正向导通假设。置 $\theta=\arcsin(1.7/5)\simeq19.88^\circ$，两段平台为 $[\theta,\pi-\theta]$ 和 $[\pi+\theta,2\pi-\theta]$。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+ \begin{scope}[x=.58cm,y=.81cm]
+  \draw[->](-4.9,0)--(5.3,0)node[below]{$u_i/\mathrm V$};
+  \draw[->](0,-2.61)--(0,3.15)node[above]{$u_o/\mathrm V$};
+  \draw[very thick](-4.53,-1.7)--(-1.7,-1.7)--(1.7,1.7)--(4.53,1.7);
+  \draw[dashed](0,-1.7)node[right]{$-1.7$}--(-1.7,-1.7)--(-1.7,0)node[above]{$-1.7$}
+  (0,1.7)node[left]{$1.7$}--(1.7,1.7)--(1.7,0)node[below]{$1.7$};
+  \node[below right]at(0,0){0};
+ \end{scope}
+ \begin{scope}[shift={(4.87,0)},x=.020cm,y=.81cm]
+  \draw[->](0,0)--(380,0)node[right]{$\omega t$};
+  \draw[->](0,-2.61)--(0,3.15)node[above]{$u_o/\mathrm V$};
+  \draw[very thick,domain=0:360,samples=363]plot(\x,{max(-1.7,min(1.7,5*sin(\x)))});
+  \draw[dotted](0,1.7)node[left]{$1.7$}--(20,1.7)--(20,0)node[below]{$\theta$}
+  (0,-1.7)node[left]{$-1.7$}--(340,-1.7)--(340,0);
+  \node[below left]at(0,0){0};
+  \node[below left]at(180,0){$\pi$};\node[above left]at(360,0){$2\pi$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\NWTip{提示}{右侧电池被圈画覆盖。若更清原件显示该电源也以上端为正，设右支路电源上端电位为 $E_2$，只需将下限改为 $E_2-0.7\,\mathrm V$，此时为 $+0.3\,\mathrm V$。}
+\newpage
+\NWPart{三、共射放大器}{}
+\NWSolution{1.}{静态工作点}考虑基极电流。
+各电容直流开路，$R_L$ 不参与偏置。基极回路 $V_{CC}=I_B R_b+U_{BE}+I_E R_e$，故
+\[
+\begin{aligned}
+ I_{BQ}&=\frac{12-0.7}{300+81\times1}\,\mathrm{mA}
+ =29.659\,\mu\mathrm A,\\
+ I_{CQ}&=80 I_{BQ}=\boxed{2.3727\,\mathrm{mA}},\qquad
+ I_{EQ}=81 I_{BQ}=2.4024\,\mathrm{mA},\\
+ U_{CEQ}&=V_{CC}-I_{CQ}R_c-I_{EQ}R_e=12-2.3727\times3-2.4024
+ =\boxed{2.4795\,\mathrm V}.
+\end{aligned}
+\]
+反查各极电位 $U_C=4.8819\,\mathrm V>U_B=3.1024\,\mathrm V>U_E=2.4024\,\mathrm V$，放大区假设成立。
+
+\NWSolution{2.}{中频参数}交流负载与信号源内阻。
+中频近似三个电容短路，发射极交流接地。取晶体管输出电阻为无穷大，$R'_c=R_c\parallel R_L=1.5\,\mathrm{k}\Omega$，于是
+\[
+\begin{aligned}
+ R_i&=R_b\parallel r_{be}=\frac{300}{301}\,\mathrm{k}\Omega=\boxed{0.99668\,\mathrm{k}\Omega},
+ &R_o&=\boxed{R_c=3\,\mathrm{k}\Omega},\\
+ A_u&=-\frac{\beta R'_c}{r_{be}}=\boxed{-120},
+ &A_{us}&=A_u\frac{R_i}{R_s+R_i}=\boxed{-39.91}.
+\end{aligned}
+\]
+$R_o$ 应在取下 $R_L$、独立信号源置零后测量。以输入 $1\,\mathrm{mV}$ 检查，$i_b=1\,\mu\mathrm A$，集电极电流增量 $80\,\mu\mathrm A$，乘 $1.5\,\mathrm{k}\Omega$ 得输出反相 $120\,\mathrm{mV}$。
+
+\NWSolution{3.}{最大不失真输出}取两边摆幅的较小值。
+因 $C_e$ 旁路发射极，截止时集电极电压可上升约 $I_{CQ}R'_c=3.559\,\mathrm V$，饱和时可下降 $U_{CEQ}-U_{CES}$。故正弦输出有
+\[
+ U_{om}=\min\{3.559\,\mathrm V,\,2.4795\,\mathrm V-U_{CES}\},\qquad
+ U_{o,\max}=U_{om}/\sqrt 2 .
+\]
+以 $U_{CES}=0.2\,\mathrm V$ 为例，受饱和限制，$\boxed{U_{om}=2.280\,\mathrm V,\quad U_{o,\max}=1.612\,\mathrm V}$。若取 $0.3\,\mathrm V$，对应为 $2.180$ 和 $1.541\,\mathrm V$。忽略饱和压降则为 $2.480$ 和 $1.753\,\mathrm V$。题中 $0.7\,\mathrm V$ 是发射结正向压降，不能当作饱和管压降直接扣减。
+
+
+\NWPart{四、跟随器与求和器}{10 分，先读电源极性}
+$A_1$、$A_2$ 反相端与各自输出相连，均为电压跟随器。$V_1$ 的长极板接地，$V_2$ 的短极板接地，因而
+\[
+ \boxed{u_{o1}=-3\,\mathrm V},\qquad \boxed{u_{o2}=4\,\mathrm V}.
+\]
+$A_3$ 的同相输入端由 $R_4$、$R_5$ 分压，$u_+=3\times30/(15+30)=2\,\mathrm V$。由 $u_-=u_+$，反相输入端列式
+\[
+ \frac{u_{o1}-2}{R_1}+\frac{u_{o2}-2}{R_2}+\frac{u_o-2}{R_3}=0.
+\]
+三只电阻均按 $30\,\mathrm{k}\Omega$，故 $\boxed{u_o=3\times2-(-3)-4=5\,\mathrm V}$。三支路压差按流入节点为正依次为 $-5$、$2$、$3\,\mathrm V$，代数和为零。若 $V_1$ 实为上正下负，则 $u_{o1}=+3\,\mathrm V$，$u_o=-1\,\mathrm V$。若 $R_1$ 读数有变化，依上式取 $u_o=2+(2-u_{o1})R_3/R_1+(2-u_{o2})R_3/R_2$。
+
+\newpage
+\NWPart{五、差动放大器}{}
+\NWSolution{1.}{差模与共模增益}按信号源端定义。
+$T_3$ 栅源相接，故 $u_{GS}=0$。记其工作点附近的漏源微分电阻为 $r_t$。以下先按 $r_{be}=1\,\mathrm{k}\Omega$ 读图。$R_s=1\,\mathrm{k}\Omega$ 已包含在从信号源到基极的回路中，输出取自右管集电极。
+\[
+ U_{sd}=U_{s1}-U_{s2}=0.02\,\mathrm V,\qquad
+ U_{sc}=(U_{s1}+U_{s2})/2=1.04\,\mathrm V.
+\]
+纯差模输入时，共发射极点相当于交流地。右管基极电流为 $-U_{sd}/[2(R_s+r_{be})]$，集电极电压再反相一次，于是
+\[
+ \boxed{A_{ud}=\frac{\beta R_c}{2(R_s+r_{be})}=+125}.
+\]
+纯共模输入时两发射极电流增量相同，共发射极电压增量为 $2(\beta+1)i_b r_t$。每侧都有 $u_{sc}=i_b(R_s+r_{be})+2(\beta+1)i_b r_t$，所以
+\[
+ \boxed{A_{uc}=-\frac{\beta R_c}{R_s+r_{be}+2(\beta+1)r_t}},\qquad
+ U_o=\left|0.02 A_{ud}+1.04 A_{uc}\right|\,\mathrm V .
+\]
+两路同频同相，应先把带符号的分量相加，再求有效值大小。若以两基极间电压为输入，去掉上述公式中的 $R_s$，差模增益变为 250，此时不能直接再乘源端的 $0.02\,\mathrm V$。
+
+\NWSolution{2.}{尾管工作区和输出}按负电源的两种读数核对。
+按图 4（b）折线近似，$u_{GS}=0$ 对应的曲线从原点升到约 $(5\,\mathrm V,1\,\mathrm{mA})$，随后为恒流段。静态输入为零，$T_1$、$T_2$ 各分一半尾电流 $I_T$。可由
+\[
+ U_{DSQ}=V_{EE}-0.3\,\mathrm V-\frac{I_T R_s}{2(\beta+1)}
+\]
+判断工作区，式中 $V_{EE}$ 为负电源电压的绝对值。
+\begin{itemize}[leftmargin=2em,itemsep=2mm]
+ \item 若负电源为 $-4\,\mathrm V$，直线段 $r_t\simeq5\,\mathrm{k}\Omega$，由 $I_T=U_{DSQ}/r_t$ 得 $I_T\simeq0.739\,\mathrm{mA}$，$U_{DSQ}\simeq3.70\,\mathrm V$，确在直线段。故
+ \[
+ A_{uc}\simeq-\frac{500}{2+202\times5}=-0.4941,\qquad
+ \boxed{U_o\simeq|2.50-0.4941\times1.04|=1.986\,\mathrm V}.
+ \]
+ \item 若负电源为 $-6\,\mathrm V$，则 $I_T\simeq1\,\mathrm{mA}$，$U_{DSQ}\simeq5.695\,\mathrm V$，位于恒流段。取 $r_t\to\infty$，得 $\boxed{A_{uc}\simeq0,\quad U_o\simeq2.50\,\mathrm V}$。
+\end{itemize}
+\NWTip{提示}{以上为静态点附近的线性计算。两种读数下，按静态电流估算的截止侧峰值余量 $R_c\beta I_T/[2(\beta+1)]$ 约为 $1.83$、$2.48\,\mathrm V$，均小于上述线性结果的峰值。实际大信号会失真，共模摆幅也可能使尾管离开静态点所在的折线段。仅有小信号参数时，不能保证实测有效值等于这些线性结果。}
+若小下标实际为基区体电阻 $r_{bb'}$，室温下应先取 $r_{be}\simeq r_{bb'}+26\,\mathrm{mV}/I_{BQ}$，其中 $I_{BQ}=I_T/[2(\beta+1)]$。两种负电源对应约 $8.10$ 和 $6.25\,\mathrm{k}\Omega$，按同式分别得 $U_o\simeq0.039$ 和 $0.689\,\mathrm V$。
+\newpage
+\NWPart{六、方波和三角波}{10 分，滞回比较与反相积分}
+$A_1$ 及双向稳压管使 $u_{o1}$ 在 $\pm U_z$ 两个电平间切换。比较器反相端接地，翻转时同相端恰为零，$u_o/R_1+u_{o1}/R_2=0$。故三角波的峰值为
+\[
+ U_T=\frac{R_1}{R_2}U_z.
+\]
+$A_2$ 为反相积分器，$du_o/dt=-u_{o1}/(RC)$。高电平时从 $+U_T$ 降至 $-U_T$。低电平时斜率变正，返回 $+U_T$。按每半周期走过的电压差计算
+\[
+ \frac{T}{2}=\frac{2U_T}{U_z/(RC)},\qquad
+ \boxed{T=4\frac{R_1}{R_2}RC,\qquad f_o=f_{o1}=\frac{R_2}{4R_1RC}} .
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,x=2.55cm,y=.85cm]
+ \foreach\t in{1,...,4}{\draw[densely dashed,gray](\t,1.05)--(\t,-4.3);}
+ \foreach\y/\lbl/\amp in{0/u_{o1}/U_z,-3.25/u_o/U_T}{
+  \begin{scope}[shift={(0,\y)}]
+  \draw[->](0,0)--(4.5,0)node[right]{$t$};\draw[->](0,-1.36)--(0,1.42)node[above]{$\lbl$};
+  \node[left]at(0,1){$+\amp$};\node[left]at(0,-1){$-\amp$};\node[left]at(0,0){0};
+  \end{scope}}
+ \draw[very thick](0,1)--(1,1)--(1,-1)--(2,-1)--(2,1)--(3,1)--(3,-1)--(4,-1)--(4,1)--(4.21,1);
+ \draw[very thick](0,-2.25)--(1,-4.25)--(2,-2.25)--(3,-4.25)--(4,-2.25)--(4.21,-2.67);
+ \foreach\x/\lbl in{1/\tfrac{T}{2},2/T,3/\tfrac{3T}{2},4/2T}{\node[below right]at(\x,0){$\lbl$};}
+\end{tikzpicture}
+\end{center}
+检查 $R_1=R_2$ 时，每半周期跨越 $2U_z$，对应的时间为 $2RC$，与上式吻合。推导要求积分器的输出摆幅能达到两个阈值。
+
+\NWPart{七、稳压电路}{10 分，先假设稳压，再验电流}
+取稳压值 $6\,\mathrm V$，暂将题给的 $10\,\mathrm{mA}$ 视为最低工作电流。由额定功耗得最大允许电流 $I_{z,\max}=200\,\mathrm{mW}/(6\,\mathrm V)=33.33\,\mathrm{mA}$。若稳压，限流支路总电流 $I=(U_I-6\,\mathrm V)/R$，稳压管电流 $I_z=I-6\,\mathrm V/R_L$。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.55em,itemsep=1.1mm]
+\item \K{正常负载} $I=28\,\mathrm{mA}$，负载分走 $6\,\mathrm{mA}$，$I_z=22\,\mathrm{mA}$，工作条件满足，$\boxed{U_o\simeq6\,\mathrm V}$。
+\item \K{重载} 若稳压，负载需要 $60\,\mathrm{mA}>28\,\mathrm{mA}$，故假设不成立。稳压管未击穿，按串联分压计算，有
+\[
+ \boxed{U_o=20\times100/(500+100)=10/3\,\mathrm V}<6\,\mathrm V.
+\]
+\item \K{开路} 全部 $28\,\mathrm{mA}$ 通过稳压管，功耗为 $168\,\mathrm{mW}<200\,\mathrm{mW}$，仍能维持 $\boxed{U_o\simeq6\,\mathrm V}$。
+\item \K{低输入电压} 即使空载，若输出为 $6\,\mathrm V$，也只能提供 $(7-6)/500=2\,\mathrm{mA}$，低于题给稳定电流。若 $R_L<3\,\mathrm{k}\Omega$，连 $6\,\mathrm V/R_L$ 所需电流都不够。故\Ans{无法保证稳压}。若 $10\,\mathrm{mA}$ 仅为标称测试电流，准确的低电流输出还须查击穿区曲线。
+\end{enumerate}
+\end{document}

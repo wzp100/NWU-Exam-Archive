@@ -1,0 +1,156 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\NWNote{原稿仅为回忆版。第一题图未列器件名称，按正温度系数（PTC）热敏电阻的典型曲线解释。第二大题第 2 题的标题与电路存在疑点，分情况讨论。}
+\NWPart{一、原理与特性}{}
+\NWSolution{1.}{PTC 热敏电阻的静态伏安曲线}自热、负微分电阻。
+按图中每格一个数量级读图。取横、纵坐标分别为 $\log U,\log I$，欧姆定律给出
+$\log I=\log U-\log R$，等阻线斜率 $+1$。功率 $P=UI$ 给出 $\log I=\log P-\log U$，等功率线斜率 $-1$。例如 $U=10\,\mathrm V$、$I=0.1\,\mathrm A$ 是 $100\,\Omega$ 与 $1\,\mathrm W$ 的交点。$10\,\Omega$ 线在 $10\,\mathrm V$ 处对应 $1\,\mathrm A$，故纵轴顶端的“10”与其余刻度不符，下文暂读作 $10^0=1$。
+\begin{enumerate}[label=\textbf{\Alph*.},nosep,leftmargin=2em]
+\item AB 电功率小，温升低，阻值接近环境温度下的冷态值，$I$ 大致正比于 $U$。
+\item BC 发热使温度进入电阻陡升区，升压引起的相对阻值增幅大于相对电压增幅，越过电流峰值后 $\mathrm dI/\mathrm dU<0$。此时 $U/I$ 仍为正。
+\item CD 电阻保持较高，电流很小并缓慢下降，体现限流作用。若温升几乎固定，热平衡给出 $UI\simeq G_\theta(T-T_a)$，可作近恒功率估计。原示意线比等功率线平缓，不能当作严格恒功率。
+\end{enumerate}
+
+\NWSolution{2.}{光线传感器}光电转换。
+以光电二极管为例，光子被吸收后产生电子与空穴，结区电场分离载流子，形成光电流。同一光谱且未饱和时 $I_{\rm ph}\simeq S_\lambda P_{\rm opt}$。下图将光电流按箭头注入虚地点，运放以反馈电阻将它变为电压，忽略暗电流时 $u_o=-R_f I_{\rm ph}$。遮光使输出幅值减小。
+\par{\centering
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.88]
+ \node[box]at(-1.2,1.65){光源};
+ \draw[->](.04,1.79)--(1.18,1.22);\draw[->](.04,1.43)--(1.18,.86);
+ \draw(1.7,.12)--(1.7,1.96)--(3.72,1.96);
+ \DioV{1.70}{.95}{-90}{}\Gr{1.7}{.12}
+ \draw[->](2.35,.41)--(2.35,1.38)node[midway,right]{$I_{\rm ph}$};
+ \Op{3.72}{1.61}{}
+ \draw(3.72,1.26)--(3.42,1.26)--(3.42,.72);\Gr{3.42}{.72}
+ \draw(5.37,1.61)--(6.55,1.61)node[port]{}node[right]{$u_o$};
+ \draw(3.04,1.96)node[dot]{}--(3.04,2.86)--(5.97,2.86)--(5.97,1.61)node[dot]{};
+ \Rh{4.5}{2.86}{R_f}
+ \node[align=left,anchor=west] at(7.35,1.7){例如 $I_{\rm ph}=5\,\mu\mathrm A$，\\$R_f=100\,\mathrm{k}\Omega$ 时\\$u_o=-0.50\,\mathrm V$。};
+\end{tikzpicture}\par}
+
+\NWSolution{3.}{正压电效应及电荷放大器}机械量到电荷量。
+极化后的陶瓷受力发生形变，极化强度改变，电极表面出现等量异号电荷。取指定正方向，沿极化方向加载时 $q=d_{33}F$。卸载或反向加载时电荷变化方向反转。将上一图的二极管换成压电片的等效电流源，在 $R_f$ 上并联 $C_f$，得
+\[
+ U_o(s)=-\frac{sR_f}{1+sR_fC_f}\,Q(s)
+ \simeq-\frac{Q(s)}{C_f}\quad(\omega R_f C_f\gg1).
+\]
+\par{\centering
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.88]
+ \draw(.6,.32)--(.6,1.99)--(4.48,1.99) (1.98,1.99)node[dot]{}--(1.98,.32)--(.6,.32);
+ \Gr{1.27}{.32}\draw[fill=white](.6,1.16)circle(.37);
+ \draw[->](.6,.89)--(.6,1.43);\node[left]at(.19,1.16){$\dot q$};
+ \Cv{1.98}{1.16}{C_p}
+ \Op{4.48}{1.64}{}
+ \draw(4.48,1.29)--(4.07,1.29)--(4.07,.84);\Gr{4.07}{.84}
+ \draw(3.51,1.99)node[dot]{}--(3.51,3.47)--(6.78,3.47)--(6.78,1.64)node[dot]{};
+ \draw(3.51,2.68)node[dot]{}--(6.78,2.68)node[dot]{};
+ \Rh{5.13}{3.47}{R_f}
+ \Ch{5.13}{2.68}{}\node[right]at(5.28,2.98){$C_f$};
+ \draw(6.13,1.64)--(7.52,1.64)node[port]{}node[right]{$u_o$};
+ \node[align=left,anchor=west]at(8.47,1.86){例 $q=20\,\mathrm{pC}$，$C_f=100\,\mathrm{pF}$，\\阶跃瞬间 $u_o=-0.20\,\mathrm V$。\\其后按 $R_f C_f$ 逐渐衰减，\\不宜用来测长期静力。};
+\end{tikzpicture}\par}
+\newpage
+\NWSolution{4.}{霍尔元件}灵敏度与电阻。
+在电流、磁场和输出方向互相垂直的单载流子模型中，设电流沿长边，宽 $w$，厚 $h$，磁场垂直片面，则 $E_H=v_dB,\ I=nqv_dwh$。故
+$|U_H|=E_Hw=IB/(nqh)$。保持偏置电流时，减薄可提高灵敏度。金属的载流子浓度太大，霍尔电压很小。常用半导体中电子迁移率较高，n 型有利于获得较小电阻和较高的电压驱动灵敏度。p 型也能产生霍尔电势，极性相反。厚度减半时电流驱动输出加倍，电阻和焦耳热亦增，实际需限制偏置。
+
+\NWSolution{5.}{全桥温度补偿}零点与灵敏度须分别处理。
+设温度相同的四臂受压后按对角成对变化，左边上、下臂分别为 $R(1-\epsilon),R(1+\epsilon)$，右边相反。激励电压为 $E_b$ 时，两中点电位之差为 $E_b\epsilon$。公共因子 $R(T)$ 会约掉，所以等温时零点漂移可抵消。若 $\epsilon=k(T)p$，灵敏度 $E_b k$ 仍随温度变化。
+
+例如桥输入电阻 $R_B$ 的相对温度系数 $\alpha>0$，$k$ 的相对温度系数 $\beta<0$。在恒压源 $E$ 与桥之间串接低温漂电阻 $R_s$，则
+\[
+ E_b=E\frac{R_B}{R_s+R_B},\qquad
+ \frac{\mathrm d\ln(E_b k)}{\mathrm dT}
+ =\frac{\alpha R_s}{R_s+R_B}+\beta .
+\]
+令一阶项为零得 $R_s=-\beta R_B/(\alpha+\beta)$，需 $\alpha>-\beta>0$。例如 $\alpha=0.2\%/\mathrm K,\ \beta=-0.1\%/\mathrm K$ 时取 $R_s=R_B(T_0)$。升温 1 K 后，假定两者线性变化，倍数为
+$2(1.002)(0.999)/2.002\simeq 0.999998$。代价是初始桥压减半。
+
+\NWPart{二、电路分析}{}
+\NWSolution{1.}{多张进纸检测}透射光、门控振荡、继电器。
+图中没有给出被测物。以检测重叠进纸为例，VD$_1$ 发光，纸张在发射管与光敏管 VT$_1$ 之间通过。$R_{P1}$ 调发光强度，$R_{P2}$ 调接收级工作点。未饱和时 $U_A\simeq U_Z-I_C R_{P2,\rm eff}$。用实际纸样校准，使单张和多张的 $U_A$ 分居 D$_1$ 翻转电平两侧。D$_1$、D$_2$ 分别作反相器。
+\begin{center}
+\begin{tabular}{cccccccl}
+\toprule
+纸张 & 光电流 & A & D$_1$ & D$_2$ & VT$_3$ & K & D$_3$、D$_4$\\
+\midrule
+单张 & 大 & 低 & 高 & 低 & 截止 & 释放 & 禁振，扬声器静音\\
+多张 & 小 & 高 & 低 & 高 & 导通 & 吸合 & 振荡，经 VT$_2$ 发声\\
+\bottomrule
+\end{tabular}
+\end{center}
+使能为低时，与非门 D$_3$ 恒为高，D$_4$ 低，核对了静音状态。使能为高时两门和 RC 反馈构成振荡器。K 可用图外常闭触点切断进纸控制。VD$_3$ 在 VT$_3$ 关断时给线圈续流，$R_1$ 与 VD$_2$ 组成限流稳压支路。污渍或深色纸也会压低透射光，需按纸种重新校准。
+
+\newpage
+\NWSolution{2.}{温度比较与 555 振荡}区分附图解说和内部电路。
+$R_1$ 给 IC1 内稳压支路限流，$R_{P1}$ 的滑端给 2 脚设定比较电位，$C_4$ 滤波。$R_2$ 上拉输出，VT$_1$ 反相并控制 IC2 的低有效复位端。$R_3$ 在 VT$_1$ 截止时把 4 脚上拉。
+
+\K{先核后级}　若 IC1 的 1 脚为高，VT$_1$ 导通，555 的 4 脚为低，强制复位。若 1 脚为低，VT$_1$ 截止，4 脚为高，允许振荡。输出经 $C_2$ 隔直后驱动 BL。
+
+\K{再核触发方向}　若只按“降温报警”的标题反推，需要降温时 1 脚变低，升温时变高。但对照\href{https://www.eepw.com.cn/article/7687.htm}{《集成温度传感器 $\mu$PC616 及其应用》}，典型接法中感温压降从 3 脚往同相端量，约为 $10\,\mathrm{mV/K}$。以 4 脚为地，
+\[
+ U_+\simeq6.85-0.010T\quad (T\text{ 以 K 计}),\qquad U_-=U_2 .
+\]
+因此低温时 $U_+>U_2$，1 脚高，禁止振荡。高温时 $U_+<U_2$，1 脚低，允许振荡。用 $T=300\,\mathrm K$ 检验，$U_+=3.85\,\mathrm V$，原图 $100\,\mathrm{mV/K}$ 会要求 30 V 压降，已超过 6.85 V。设定阈值为 $T_*=(6.85-U_2)/0.010$（电压以 V 计，温度以 K 计）。按该内部图，要实现降温报警，可在比较输出与 VT$_1$ 之间增加一级反相。
+
+\K{频率}　$C_1$ 在电源电压的 $1/3$ 和 $2/3$ 之间充放电。高、低电平时长分别为
+\[
+ t_H=(R_4+R_5)C_1\ln2=76.25\,\mathrm{ms},\quad
+ t_L=R_5C_1\ln2=69.31\,\mathrm{ms}.
+\]
+按图 $f=1/(t_H+t_L)\simeq6.87\,\mathrm{Hz}$，占空比 $11/21$。输出边沿可产生断续声，不能据此认定有连续音频。若设计要求约 687 Hz，可将 $C_1$ 改为 10 nF，并另配适合 $8\,\Omega$ 的驱动级。
+
+\NWPart{三、压电陶瓷声振报警器}{信号调理、阈值、定时}
+\par{\centering
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \node[box](p)at(0,0){压电片};
+ \node[box](a)at(3.0,0){电荷放大\\带通};
+ \node[box](r)at(6.0,0){整流包络\\迟滞比较};
+ \node[box](m)at(9.0,0){负脉冲\\555 单稳态};
+ \node[box](b)at(12.0,0){音乐模块\\功放与扬声器};
+ \draw[->](p)--(a);\draw[->](a)--(r);\draw[->](r)--(m);\draw[->](m)--(b);
+\end{tikzpicture}\par}
+把压电陶瓷片固定在易感受脚步振动处。采用第一大题第 3 题的电荷放大器，单电源时将同相端和压电片参考端接中点基准。对输出交流量限带、整流，包络超过上阈值时给 555 的 2 脚一个低于 $V_{\rm CC}/3$ 的短脉冲，包络回落到下阈值后才允许再次触发。
+
+\K{单稳态接线示例}　2 脚平时上拉，6、7 脚共接 $R_4,C_3$ 中点。4、8 脚接正电源，1 脚接地，5 脚旁路。触发后 3 脚高，启动音乐模块。$C_3$ 从零充至 $2V_{\rm CC}/3$ 时复位，7 脚放电，无新触发便静音。定时 $t=R_4 C_3\ln3$，若选 $1\,\mathrm M\Omega$、$100\,\mu\mathrm F$ 约为 110 s。若需约 1 s，可选 $91\,\mathrm{k}\Omega$、$10\,\mu\mathrm F$。7 脚提供定时电容放电通路，2 脚的上拉保证空闲时不会误触发。仅测声振会受杂音影响，若须辨别人经过，可把被动红外检测信号与声振信号作符合判决，并隔离扬声器振动以免自激。
+
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \draw(0,3.77)--(7.74,3.77)node[right]{$+V_{\rm CC}$} (0,0)--(8.03,0);\Gr{7.74}{0}
+ \draw(2.15,.62)rectangle(5.19,2.64);
+ \node at(3.67,1.63){555};
+ \foreach \x/\y/\a in {2.38/1.66/2,2.95/2.41/4,4.21/2.41/8,2.95/.85/5,4.21/.85/1,4.96/2.22/3,4.96/1.66/6,4.96/1.09/7}
+ \node[draw,circle,inner sep=.8pt]at(\x,\y){\a};
+ \draw(0,3.77)--(0,1.66)node[dot]{}--(2.15,1.66) (0,1.66)--(-1.22,1.66)node[port]{}node[left]{负脉冲};
+ \Rv{0}{2.48}{R_{\rm pu}}
+ \draw(2.95,3.77)node[dot]{}--(2.95,2.64) (4.21,3.77)node[dot]{}--(4.21,2.64) (2.95,.62)--(2.95,0)node[dot]{} (4.21,.62)--(4.21,0)node[dot]{};
+ \Cv{2.95}{.31}{}\node[left]at(2.59,.34){10 nF};
+ \draw[->](5.19,2.22)--(6.61,2.22)to[jump](6.95,2.22)--(8.29,2.22)node[right]{驱动级};
+ \draw(6.78,3.77)node[dot]{}--(6.78,0)node[dot]{};
+ \Rv{6.78}{3.16}{R_4}\Cv{6.78}{.79}{C_3}
+ \draw(5.19,1.09)--(5.97,1.09)--(5.97,1.66)node[dot]{}--(5.19,1.66) (5.97,1.66)--(6.78,1.66)node[dot]{};
+\end{tikzpicture}
+\end{center}
+\end{document}

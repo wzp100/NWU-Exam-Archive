@@ -1,0 +1,284 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CS}[3]{\draw[fill=white](#1,#2)circle(.40);\draw[->](#1,#2+.27)--(#1,#2-.26);\node[right]at(#1+.43,#2){$#3$};}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\setlength{\parskip}{2pt}
+\NWPart{一、简答题}{}
+\NWSolution{1.}{二极管}正向指数、反向饱和、击穿及微变电阻。
+以阳极对阴极电压为 $u_D$，阳极流向阴极的电流为正。结温一定、未击穿且注入不强时，
+\[
+ i_D\simeq I_S\bigl(\exp(u_D/(nU_T))-1\bigr),\qquad U_T=kT/q .
+\]
+正偏时电流随电压迅速上升。反偏而未击穿时仅有很小的反向电流，接近 $-I_S$。反压达到击穿电压附近时反向电流陡增，应限流。图示拐点为近似，硅管的 $0.7\,\mathrm V$ 只对应一类常用工作条件。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.96cm,y=.95cm]
+ \draw[->](-2.5,0)--(2.04,0)node[right]{$u_D$};
+ \draw[->](0,-1.14)--(0,1.73)node[above]{$i_D$};
+ \draw[very thick](-1.98,-1.07)..controls(-1.97,-.14)and(-1.84,-.12)..(-1.60,-.12)--(-.36,-.12)..controls(.24,-.1)and(.75,.04)..(.98,.51)..controls(1.10,.75)and(1.12,1.1)..(1.17,1.6);
+ \node[above]at(-1.9,.01){$-U_{\rm BR}$};\node[below]at(-.90,-.14){$-I_S$};
+ \fill(.98,.51)circle(1.5pt)node[left]{$Q$};\draw[dashed](.63,-.20)--(1.36,1.29);
+ \draw(3.28,.89)node[port]{}--(4.93,.89)node[port]{};
+ \node at(4.12,1.51){理想正向};
+ \draw(3.28,-.57)node[port]{}--(4.93,-.57)node[port]{};
+ \draw[fill=white,draw=none](4.01,-.64)rectangle(4.2,-.5);
+ \draw(4.01,-.93)--(4.01,-.21) (4.20,-.78)--(4.20,-.36);
+ \node at(4.12,.04){恒压降 $U_F$};
+ \draw(6.60,.89)node[port]{}--(9.85,.89)node[port]{};
+ \draw[white,line width=2pt](7.18,.89)--(7.37,.89);\draw(7.18,.53)--(7.18,1.25) (7.37,.68)--(7.37,1.10);
+ \Rh{8.91}{.89}{r_f}\node[above]at(7.21,1.22){$U_\gamma$};
+ \draw(6.60,-.57)node[port]{}--(9.85,-.57)node[port]{};\Rh{8.19}{-.57}{r_d}
+ \node at(10.84,.89){折线};\node at(10.84,-.57){微变};
+\end{tikzpicture}
+\end{center}
+前三个等效图只画导通时的支路，左为阳极，右为阴极。截止时均用开路。
+\begin{enumerate}[label=\arabic*) ,nosep,leftmargin=1.65em]
+\item 当压降相对信号可忽略，按理想开关处理，导通即短路，适合判定通断和整流方向。
+\item 分析一般限幅、整流和偏置时，导通用恒压降 $U_F$。大范围内还要反映斜率时用折线模型 $u_D=U_\gamma+i_Dr_f$，将电压源和正向电阻串联。
+\item 先确定偏置点 $Q$，对小幅交流量用切线电阻 $r_d=(\mathrm di_D/\mathrm du_D)_Q^{-1}\simeq nU_T/I_{DQ}$，适于求增量或纹波。这个电阻不能用来求直流工作点。
+\end{enumerate}
+
+\newpage
+\NWSolution{2.}{三类失真}实线为失真后的波形，虚线为预期波形。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.96cm,y=.95cm]
+ \foreach \x/\t in {0/饱和失真,5.16/截止失真,10.32/交越失真}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[->](-.08,0)--(4.37,0)node[right]{$t$};\draw[->](0,-1.04)--(0,1.17)node[above]{$u_o$};
+ \draw[dashed,domain=0:4,samples=140]plot(\x,{-.95*sin(90*\x)});
+ \node at(2,-1.30){\t};
+ \end{scope}}
+ \draw[very thick,domain=0:4,samples=140]plot(\x,{max(-.52,-.95*sin(90*\x))});
+ \draw[very thick,domain=0:4,samples=140]plot(\x+5.16,{min(.52,-.95*sin(90*\x))});
+ \draw[very thick,domain=0:4,samples=140]plot(\x+10.32,{max(0,-.95*sin(90*\x)-.23)+min(0,-.95*sin(90*\x)+.23)});
+\end{tikzpicture}
+\end{center}
+前两图采用 NPN 共射级的集电极输出，去掉静态电平后作图。输入正半周使 $i_C$ 增大、$u_{CE}$ 减小，若 Q 点偏向饱和或幅度过大，$u_{CE}$ 降至饱和值附近，输出下削平。减小基极偏置电流，或减小输入幅度。反向半周若 $i_C$ 减小到零，集电极电位不能继续升高，输出上削平。应增大静态偏置电流，或减小输入。选择 Q 点要同时检查交流负载线两端的摆幅。
+
+交越失真出现在乙类互补推挽级。输入过零附近两管均未充分导通，输出形成死区。可用二极管串或 $U_{BE}$ 倍增电路给两基极提供约两个发射结压降，改为有少量静态电流的甲乙类，并使偏置随温度跟踪。
+\NWSolution{3.}{由电位辨认三极}发射结正偏、集电结反偏。
+先按电位排序，放大区基极居中。若已知是硅管，找出与基极相差约 $0.6$ 至 $0.8\,\mathrm V$ 的发射极。例中三脚依次为 $1.7,6.0,1.0\,\mathrm V$，则 $B,C,E$ 依次为第一、二、三脚，满足 $V_C>V_B>V_E$，为 NPN。若为 $3.3,1.0,4.0\,\mathrm V$，同样次序的三脚满足 $V_E>V_B>V_C$，为 PNP。若两个相邻压差都可作正向压降，仅凭排序不能消除歧义，还需管型或偏置回路。
+
+\NWSolution{4.}{级间耦合}直流联系、通频带、集成可行性。
+\begin{center}
+\begin{tabularx}{.99\linewidth}{@{}lXX@{}}\toprule
+方式&长处&局限\\\midrule
+阻容耦合&电容隔直，各级可分别设静态点，结构简单&不能传递直流，低频衰减，大电容难做入芯片\\
+直接耦合&可传直流、缓变信号，便于集成&各级静态电位相互制约，前级零漂随信号一起被放大\\
+变压器耦合&隔直，可变换阻抗、变换相位，适合功率匹配&体积和成本较高，高低频响应均受限，难以集成\\
+光电耦合&电气隔离，能抑制地电位差引入的干扰，可传递慢变信号&转换比有分散性，线性度和带宽受器件限制\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\NWSolution{5.}{复合管}区分同型达林顿连接和异型互补连接。
+第一管的输出电流应能按第二管基极电流的方向流动，二者在预定极性下都应能工作于放大区。下图左管为 $T_1$，右管为 $T_2$，外部管型由 $T_1$ 决定，$B$ 取 $B_1$。
+\begin{center}
+\begin{tikzpicture}[wire,font=\scriptsize]
+\foreach \off/\dir/\labeltxt in {0/1/NPN+NPN,3.97/-1/PNP+PNP}{
+ \begin{scope}[shift={(\off,0)}]
+ \draw(0,2.04) node[port]{}node[left]{$B$}--(.64,2.04);
+ \draw[very thick](.64,1.68)--(.64,2.4) (2.03,.66)--(2.03,1.38);
+ \draw(.64,2.22)--(1.19,2.59)--(1.19,3.03)--(2.58,3.03)node[dot]{}--(2.58,3.39)node[port]{}node[above]{$C$};
+ \draw(1.19,1.49)--(1.19,1.02)--(2.03,1.02) (2.03,1.20)--(2.58,1.57)--(2.58,3.03)
+ (2.58,.47)--(2.58,.02) node[port]{}node[below]{$E$};
+ \ifnum\dir=1 \draw[->](.64,1.86)--(1.19,1.49);\draw[->](2.03,.84)--(2.58,.47);
+ \else \draw[->](1.19,1.49)--(.64,1.86);\draw[->](2.58,.47)--(2.03,.84);\fi
+ \node at(1.37,-.75){\labeltxt};
+ \end{scope}}
+\foreach \off/\dir/\labeltxt in {7.94/1/NPN+PNP,11.91/-1/PNP+NPN}{
+ \begin{scope}[shift={(\off,0)}]
+ \draw(0,1.17)node[port]{}node[left]{$B$}--(.64,1.17);
+ \draw[very thick](.64,.81)--(.64,1.53)(2.03,1.84)--(2.03,2.56);
+ \draw(.64,1.35)--(1.19,1.72)--(1.19,2.20)--(2.03,2.20)
+ (2.58,2.75)--(2.58,3.39)node[port]{}node[above]{$C$}
+ (2.03,2.02)--(2.58,1.65)--(2.58,.30)node[dot]{}--(2.58,.02)node[port]{}node[below]{$E$}
+ (1.19,.62)--(1.19,.30)--(2.58,.30);
+ \ifnum\dir=1 \draw[->](.64,.99)--(1.19,.62);\draw[->](2.58,2.75)--(2.03,2.38);
+ \else \draw[->](1.19,.62)--(.64,.99);\draw[->](2.03,2.38)--(2.58,2.75);\fi
+ \node at(1.37,-.75){\labeltxt};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+同型时 $I_{B2}=I_{E1}$，外集电流为 $I_{C1}+I_{C2}$，故 $\beta_\Sigma=\beta_1+\beta_2+\beta_1\beta_2$。异型时按电流大小有 $I_{B2}=I_{C1}$，外集电流为 $I_{E2}$，故 $\beta_\Sigma=\beta_1(1+\beta_2)$。大电流增益可减小运放输入级对信号源的负载，亦可提高中间级增益或输出级驱动能力，互补连接还可实现所需等效管型。
+
+\newpage
+\NWPart{二、分析计算题}{}
+\NWSolution{1.}{偏置二极管限幅}以高阻负载和恒压降模型为例。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.96cm,y=.95cm]
+ \foreach \x/\dir/\pol/\lab in {0/-90/+/上限幅,4.47/90/-/下限幅}{
+  \begin{scope}[shift={(\x,0)}]
+   \draw(0,2.21)node[port]{}node[left]{$u_i$}--(3.16,2.21)node[port]{}node[right]{$u_o$};
+   \Rh{.94}{2.21}{R}
+   \draw(2.12,2.21)node[dot]{}--(2.12,.46)node[port]{}node[below]{$\pol 2.0\,\mathrm V$};
+   \DioV{2.12}{1.33}{\dir}{D}
+   \node at(1.48,-.34){\lab};
+  \end{scope}}
+ \begin{scope}[shift={(9.61,1.15)}]
+  \draw[->](-.05,0)--(5.19,0)node[right]{$\omega t$};\draw[->](0,-1.54)--(0,1.67)node[above]{$u/\mathrm V$};
+  \foreach \y in {-5,5,2.7,-2.7}{\draw(-.09,.26*\y)node[left]{$\y$}--(.07,.26*\y);}
+  \draw[very thick,domain=0:4.8,samples=200]plot(\x,{min(.702,1.3*sin(75*\x))});
+  \draw[dash dot,domain=0:4.8,samples=200]plot(\x,{max(-.702,1.3*sin(75*\x))});
+  \draw[dashed,domain=0:4.8,samples=200]plot(\x,{1.3*sin(75*\x)});
+  \node[below]at(2.36,0){$\pi$};\node[below]at(4.98,0){$2\pi$};
+  \draw[thin,dotted](0,.702)--(2.06,.702) (0,-.702)--(4.40,-.702);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+两路均在输入与输出之间串联限流电阻，例如 $R=1\,\mathrm{k}\Omega$。图中虚线为 $u_i$，实线为上限幅输出，点划线为下限幅输出，未削去的区段与输入重合。上限幅二极管阳极接输出、阴极接 $+2.0\,\mathrm V$，输入升到 $2.0+0.7=2.7\,\mathrm V$ 后导通。下限幅要把管子和偏置源同时反接，即阳极接 $-2.0\,\mathrm V$，阴极接输出。
+\[
+ \boxed{u_{o,\text{上}}=\min(5\sin\omega t,2.7)\,\mathrm V},\qquad
+ \boxed{u_{o,\text{下}}=\max(5\sin\omega t,-2.7)\,\mathrm V}.
+\]
+令 $\theta=\arcsin(2.7/5)$，则一周期内上平段为 $[\theta,\pi-\theta]$，下平段为 $[\pi+\theta,2\pi-\theta]$。未限幅的一侧分别到 $-5$ 和 $+5\,\mathrm V$。峰值二极管电流为 $(5-2.7)/1=2.3\,\mathrm{mA}$，方向均为阳极到阴极。
+\newpage
+\NWSolution{2.}{图 1 的固定偏置共射级}电容隔直通交，忽略晶体管反向传输和输出电导。
+\K{（1）直流通路与 Q 点。}接入直流时 $C_1,C_2$ 断开，信号源、负载均不参与偏置。下图左侧为直流通路。右侧为中频交流小信号图，直流电源接交流地。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.96cm,y=.95cm]
+ \draw(0,1.04)--(0,3.70)--(2.95,3.70)node[port]{}node[right]{$12\,\mathrm V$};
+ \draw(0,1.04)--(1.06,1.04)(2.06,1.86)--(2.06,3.70)node[dot]{};\tNPN{2.06}{1.04}{1}
+ \Gr{2.06}{.22}
+ \Rvl{0}{2.64}{R_b}\Rv{2.06}{2.74}{R_c}
+ \node[right]at(2.10,1.10){$T$};
+ \node at(1.08,-.44){直流通路};
+ \begin{scope}[shift={(5.05,0)}]
+ \draw(0,0)--(0,2.82)--(4.13,2.82)--(4.13,0)
+ (0,0)--(9.68,0)--(9.68,2.82)--(5.49,2.82)--(5.49,0)node[dot]{};
+ \draw(2.37,2.82)node[dot]{}node[above]{$u_i$}--(2.37,0)node[dot]{};
+ \draw(7.82,2.82)node[dot]{}--(7.82,0)node[dot]{};
+ \draw[->](2.84,3.04)--(3.92,3.04)node[midway,above]{$i_b$};
+ \draw[->](1.66,3.44)--(2.29,3.44)node[midway,above]{$i_i$};
+ \Rh{.93}{2.82}{R_s}\Rv{2.37}{1.41}{R_b}\Rvl{4.13}{1.41}{r_{be}}
+ \CS{5.49}{1.41}{\beta i_b}
+ \Rv{7.82}{1.41}{R_c}\Rv{9.68}{1.41}{R_L}
+ \draw[fill=white](0,1.36)circle(.35);\node at(0,1.36){$\sim$};\node[left]at(-.35,1.36){$u_s$};
+ \node[left]at(-.27,1.82){$+$};\node[left]at(-.27,.90){$-$};
+ \node[above]at(9.68,2.82){$u_o$};\Gr{5.49}{0}
+ \node at(4.62,-.44){交流等效电路};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\[
+ \begin{aligned}
+ I_{BQ}&=(V_{CC}-U_{BEQ})/R_b=(12-0.7)/300=0.03767\,\mathrm{mA},\\
+ I_{CQ}&=\beta I_{BQ}=1.8833\,\mathrm{mA},\qquad I_{EQ}=(1+\beta)I_{BQ}=1.921\,\mathrm{mA},\\
+ U_{CEQ}&=V_{CC}-I_{CQ}R_c=12-1.8833\times 3=\boxed{6.35\,\mathrm V}.
+ \end{aligned}
+\]
+$V_C=6.35\,\mathrm V>V_B=0.7\,\mathrm V>V_E=0$，集电结反偏，假设自洽。
+
+\K{（2）中频参数。}取室温 $U_T\simeq26\,\mathrm{mV}$，$C_1$、$C_2$ 均视为短路。即使右下 $C_3$ 原意是串联电容，按题设交流短路也不影响结论。
+\[
+ \begin{aligned}
+ r_{be}&=r'_{bb}+(1+\beta)U_T/I_{EQ}=300+51\times26/1.921\simeq990.27\,\Omega,\\
+ R_i&=R_b\parallel r_{be}\simeq\boxed{0.987\,\mathrm{k}\Omega},\qquad
+ R_o=R_c=\boxed{3\,\mathrm{k}\Omega},\\
+ A_u&=\frac{-\beta i_b(R_c\parallel R_L)}{i_b r_{be}}
+ =-\frac{50\times1.5}{0.99027}\simeq\boxed{-75.74}.
+ \end{aligned}
+\]
+求 $R_o$ 时拆去 $R_L$、令信号源为零，此时 $i_b=0$。若以图中 $u_s$ 为输入，须计入分压，$A_{us}=A_uR_i/(R_s+R_i)\simeq-37.62$。检验时取 $u_i=1\,\mathrm{mV}$，得 $i_b\simeq1.010\,\mu\mathrm A$，$R_c$ 与 $R_L$ 各承担约 $25.25\,\mu\mathrm A$ 增量，故 $u_o\simeq-75.74\,\mathrm{mV}$。
+
+\K{（3）稳定工作点。}改用基极分压偏置，发射极串 $R_E$ 到地，按 $V_B\simeq I_{EQ}R_E+U_{BEQ}$ 选分压比和足够低的分压器内阻。温升使 $I_E$ 增大时，$V_E$ 升高，$U_{BE}$ 回落，形成直流负反馈。要保留中频增益可在 $R_E$ 上并旁路电容，改动后应重核 $U_{CEQ}$ 和摆幅。
+
+\NWSolution{3.}{图 2 的共基与共集级}输出端试探法。
+$C_1$ 使 $B_1$ 交流接地，$C_2$ 把信号送到 $E_1$，并未接入基极分压点。$C_3$ 令第一管集电极与 $B_2$ 同点，$C_4$ 从 $E_2$ 取输出。图中用小写字母加序号表示管脚。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.96cm,y=.95cm]
+ \draw(0,0)node[port]{}node[left]{$u_i=e_1$}--(4.08,0)--(4.08,2.44)node[above]{$c_1$}--(8.06,2.44)node[above]{$b_2$}--(8.06,0)--(13.23,0)node[port]{}node[right]{$u_o=e_2$};
+ \draw(.48,0)node[dot]{}--(.48,2.44) (2.40,0)node[dot]{}--(2.40,2.44)node[above=3.5mm]{$b_1$};
+ \draw(5.54,2.44)node[dot]{}--(5.54,0) (6.84,2.44)node[dot]{}--(6.84,0);
+ \draw(9.50,0)node[dot]{}--(9.50,2.44)node[above=3.5mm]{$c_2$} (12.26,0)node[dot]{}--(12.26,2.44);
+ \foreach \x in {.48,2.40,9.50,12.26}{\draw(\x,2.44)--(\x,2.63)++(-.23,0)--++(.46,0);}
+ \Gr{5.54}{0}\Gr{6.84}{0}
+ \Rv{.48}{1.25}{R_4}\Rvl{2.40}{1.25}{r_{be1}}\CS{4.08}{1.22}{}
+ \node[left]at(3.68,1.22){$\beta_1 i_{b1}$};\Rvl{5.54}{1.25}{R_3}\Rvl{6.84}{1.25}{R_5}
+ \Rvl{8.06}{1.25}{r_{be2}}\CS{9.50}{1.22}{\beta_2i_{b2}}\Rv{12.26}{1.25}{R_6}
+ \draw[->](2.12,2.26)--(2.12,1.80) node[midway,left]{$i_{b1}$};
+ \draw[->](7.82,2.26)--(7.82,1.80) node[midway,left]{$i_{b2}$};
+\end{tikzpicture}
+\end{center}
+令 $u_i=0$，有 $i_{b1}=0$，忽略两管输出电导，则 $B_2$ 对地的驱动内阻 $R_g=R_3\parallel R_5$。从射极加电压 $u_x$，流向基极回路的电流大小为 $u_x/(r_{be2}+R_g)$，射极电流为其 $1+\beta_2$ 倍，另有 $R_6$ 分流。故
+\[
+ \frac{i_x}{u_x}=\frac1{R_6}+\frac{1+\beta_2}{r_{be2}+R_g},\quad
+ \boxed{R_o=R_6\parallel\frac{r_{be2}+(R_3\parallel R_5)}{1+\beta_2}}.
+\]
+若计入 $r_{ce1},r_{ce2}$，在理想电压输入置零时，令 $R_g$ 再并 $r_{ce1}$，最终 $R_o$ 再并 $r_{ce2}$。当 $R_g\to0$ 时退化为基极交流接地的跟随级输出电阻。
+\newpage
+\NWSolution{4.}{图 3 的双端差分电路}静态偏置、差模与共模半电路。
+设 $R_{b1}=R_{b2}=R_b$，$R_{c1}=R_{c2}=R_c$，两管有相同的 $\beta,r_{be}$，忽略反向传输和输出电导。$V_{EE}$ 表示负电源电压的绝对值。输入取 $u_{Id}=u_{I1}-u_{I2}$，输出为左正右负 $u_{Od}=u_{C1}-u_{C2}$。
+
+\K{（1）由射极静态电流反求电阻。}按通常对称偏置，信号源两端对地的直流电位均取零，基极有直流回路。设 $I_{EQ}$ 是每支的电流而非总尾电流，则
+\[
+ I_{BQ}=\frac{I_{EQ}}{1+\beta},\quad I_{CQ}=\frac{\beta I_{EQ}}{1+\beta},\quad
+ V_{BQ}=-I_{BQ}R_b,\quad V_{EQ}=-I_{BQ}R_b-U_{BEQ}.
+\]
+共用尾电阻流过 $2I_{EQ}$，静态集电极电位为 $V_{CC}-I_{CQ}R_c$，故
+\[
+ \boxed{\begin{aligned}
+ R_e&=\frac{V_{EE}-U_{BEQ}-I_{BQ}R_b}{2I_{EQ}},\\
+ U_{CEQ1}=U_{CEQ2}&=V_{CC}-I_{CQ}R_c+U_{BEQ}+I_{BQ}R_b .
+ \end{aligned}}
+\]
+若 $I_{BQ}R_b$ 可忽略且 $\beta\gg1$，近似为 $(V_{EE}-U_{BEQ})/(2I_{EQ})$ 与 $V_{CC}-I_{EQ}R_c+U_{BEQ}$。把两式代回回路应有
+$V_{CC}+V_{EE}=I_{CQ}R_c+U_{CEQ}+2I_{EQ}R_e$。
+
+\NWTip{提示}{图 3 在差模源右侧另画接地端，未画出该端与信号源的直流连接。若只接完全浮置的两端源，两基极电流之和必须为零，不能建立题设的正静态电流。若实际两输入端直流电位同为 $V_0$，则以上 $V_{EQ}$ 和 $R_e$ 的分子各加 $V_0$，$U_{CEQ}$ 减 $V_0$。}
+
+\K{（2）差模、共模和端口参数。}记 $H=R_b+r_{be}$，$R_d'=R_c\parallel(R_L/2)$，
+$u_{Ic}=(u_{I1}+u_{I2})/2$。图中每种只画左半边，标出的地均是交流地。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.96cm,y=.95cm]
+ \foreach \dx/\mode/\ori in {0/差模/0,7.82/共模/1}{
+ \begin{scope}[shift={(\dx,0)}]
+ \tNPN{3.55}{1.94}{1}
+ \draw(0,1.94)node[port]{}--(2.55,1.94)(3.55,2.76)--(3.55,4.56)--(3.89,4.56);
+ \draw(3.55,4.56)--(3.21,4.56);\Rh{1.65}{1.94}{R_b}\Rvl{3.55}{3.91}{R_c}
+ \draw(3.55,2.96)node[dot]{}--(6.02,2.96)node[port]{}node[right]{$u_{C1}$};
+ \ifnum\ori=0
+ \node[above]at(.29,1.94){$u_{Id}/2$};
+ \draw(5.25,2.96)node[dot]{}--(5.25,4.56)++(-.34,0)--++(.68,0);
+ \Rv{5.25}{3.91}{R_L/2}
+ \Gr{3.55}{1.12}\node[right]at(3.92,1.06){虚地};
+ \else
+ \node[above]at(.22,1.94){$u_{Ic}$};
+ \draw(3.55,1.12)--(3.55,-.06);\Rvl{3.55}{.56}{2R_e}\Gr{3.55}{-.06}
+ \node at(5.64,3.78){$i_L=0$};
+ \fi
+ \node at(.84,.55){\mode};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+差模时两发射极增量电流之和为零，公共点 E 交流接地。$u_{C1}=-u_{C2}$，从左半支看，负载电流 $i_L=(u_{C1}-u_{C2})/R_L=u_{C1}/(R_L/2)$。因此
+\[
+ i_{b1}=-i_{b2}=\frac{u_{Id}}{2H},\qquad
+ u_{C1}=-\beta R_d'i_{b1},\quad
+ \boxed{A_{ud}=-\frac{\beta R_d'}{H},\quad R_{id}=2H,\quad R_{od}=2R_c}.
+\]
+差模输入电流取从左端流入，故 $i_L/i_{b1}=-2\beta R_d'/R_L$。测 $R_{od}$ 要取下跨接负载，两集电极之间经过交流地串联两个 $R_c$。若 $R_L\to\infty$，差模增益回到空载值 $-\beta R_c/H$。
+
+共模时两管同向等量变化，每半边的等效射极电阻为 $2R_e$，$R_L$ 上无压差。令 $J=H+2(1+\beta)R_e$，则每侧输入电阻为 $J$，并接输入时为 $J/2$。每个集电极对地共模增益均为 $-\beta R_c/J$，双端相减后 $A_{uc}=0$，理想对称时双端共模抑制比无穷大。
+
+\K{（3）改进单端输出。}仍保留跨接负载、只观察左集电极，则 $A_{ud1}=A_{ud}/2$，$K_{\rm CMRR,1}=R_d'J/(2R_cH)$。把尾电阻改成恒流源，保持静态电流 $2I_{EQ}$，并让恒流源的交流输出电阻趋于无穷大，便可使共模增益趋零，同时保留差模增益。若把负载改为单端对地，应重新计算负载等效值，增大尾电流源输出电阻的原则不变。
+\end{document}

@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\mx}[1]{\texttt{#1}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\linespread{1.05}\selectfont
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\NWPart{1．微机系统的组成}{10 分，整机与软件}
+\K{硬件}\quad 微处理器执行指令并控制各部件工作，存储器保存程序和数据，接口负责与键盘、显示器等外设交换数据并协调时序。地址总线用于选择单元，数据总线传送信息，控制总线给出读写等信号。
+
+\K{软件}\quad 系统软件管理硬件与运行环境，提供资源管理和基本输入输出服务。应用软件调用这些功能完成计算、编辑等任务。若按带通信功能的系统分类，还可单列网络硬件和通信软件。
+
+\NWPart{2．80486 的基本组成}{10 分，取指、执行与存储管理}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+部件&功能\\\midrule
+总线接口&组织处理器和外部存储器、I/O 端口之间的传送，处理总线控制与时序。\\
+片内高速缓存&保留常用指令和数据，命中时减少外部访问。\\
+预取与译码&提前取得指令字节，将指令译为控制信息，并配合地址计算。\\
+整数执行部件&寄存器保存操作数和结果，运算逻辑部件完成算术、逻辑、移位等操作。\\
+分段、分页部件&分段把逻辑地址变成线性地址并检查权限，开分页时分页部件再映射到物理地址。\\
+浮点单元&在 486DX 等型号上执行浮点算术等运算，486SX 不提供可用的片内浮点单元。\\\bottomrule
+\end{tabularx}
+\end{center}
+例如相加指令涉及取指、译码、取得操作数、运算及写回。遇到内存操作，还需地址转换和相应的缓存或外部总线访问。
+
+\NWPart{3．16 位寻址}{10 分，数据、控制转移及端口}
+\K{数据寻址}\quad 立即数如 \mx{MOV AX,1}，寄存器如 \mx{MOV AX,BX}。存储器寻址还可按下列有效地址形式细分。
+\begin{center}
+\begin{tabular}{lll}\toprule
+类型&源操作数示例&偏移地址\\\midrule
+直接&\mx{[0123H]}&0123H\\
+寄存器间接&\mx{[BX]}&BX\\
+寄存器相对&\mx{[SI+8]}&SI 加 8\\
+基址变址&\mx{[BX+DI]}&BX 加 DI\\
+相对基址变址&\mx{[BP+SI+6]}&BP 加 SI 加 6\\\bottomrule
+\end{tabular}
+\end{center}
+以下按 16 位地址大小说明，未使用地址大小覆盖前缀。有效地址计算只取低 16 位。基址只能取 BX、BP，变址只能取 SI、DI。普通访存含 BP 时默认 SS，其他通常默认 DS。隐含操作数和串指令由指令本身指定相应寄存器。
+
+\K{其他寻址}\quad 控制转移有段内、段间及直接、间接之分，如短跳转用相对下一条指令的位移，\mx{JMP BX} 用寄存器给出新 IP。I/O 端口可由立即端口号直接指定，也可用 DX 间接指定。
+
+\NWPart{4．指出错误}{10 分，8086 指令约束}
+\begin{tabularx}{\linewidth}{@{}cXl@{}}\toprule
+号&错误原因&一种改法\\\midrule
+1&DI 是 16 位，BL 是 8 位。若要把 BL 零扩展送 DI，可用 AX 中转。&\shortstack[l]{\mx{MOV AL,BL}\\\mx{XOR AH,AH}\\\mx{MOV DI,AX}}\\
+2&MOV 不能有两个显式内存操作数。按字节解释，借 AL 暂存。&\shortstack[l]{\mx{MOV AL,[DI]}\\\mx{MOV [BX],AL}}\\
+3&SI、DI 都是变址，16 位有效地址不能直接把两者相加。&\shortstack[l]{\mx{MOV BX,SI}\\\mx{ADD AX,[BX+DI]}}\\
+4&立即数不能直接加载到 DS。&\shortstack[l]{\mx{MOV AX,1234H}\\\mx{MOV DS,AX}}\\
+5&字节输出指令的源为 AL。&\shortstack[l]{\mx{MOV AL,BL}\\\mx{OUT DX,AL}}\\\bottomrule
+\end{tabularx}
+\par\smallskip
+以上各题互相独立，假定临时寄存器可改。第 2 题若按字传送，两处 AL 均改为 AX。
+
+\lstset{basicstyle=\footnotesize\ttfamily}
+\NWPart{5．三种方法求 9 倍积}{20 分，结果按小端写入 ANS}
+以下程序各自独立，假定 DS 已正确设置，ANS、answer 作为字变量，各占连续两个可写单元。先按 AL 存无符号数 $x$ 处理。$9\times255=2295=08\mathrm{F7H}$，需保存 16 位结果。
+\par\noindent\begin{minipage}[t]{.295\linewidth}
+\K{方法一　乘法}
+\begin{lstlisting}
+MOV BL,9
+MUL BL
+MOV [ANS],AX
+\end{lstlisting}
+字节相乘直接得到 AX。
+\end{minipage}\hfill
+\begin{minipage}[t]{.315\linewidth}
+\K{方法二　移位}
+\begin{lstlisting}
+XOR AH,AH
+MOV BX,AX
+SHL AX,1
+SHL AX,1
+SHL AX,1
+ADD AX,BX
+MOV [ANS],AX
+\end{lstlisting}
+保留 $x$，先求 $8x$ 再加 $x$。
+\end{minipage}\hfill
+\begin{minipage}[t]{.315\linewidth}
+\K{方法三　累加}
+\begin{lstlisting}
+MOV BL,AL
+XOR BH,BH
+XOR AX,AX
+MOV CX,9
+L1: ADD AX,BX
+    LOOP L1
+MOV [ANS],AX
+\end{lstlisting}
+循环恰好 9 次。
+\end{minipage}
+
+\K{检验与有符号情形}\quad $x=0$ 时三法均得零，$x=255$ 时 ANS 和 ANS+1 分别为 F7H、08H。若 AL 是带符号数，方法一改 \mx{IMUL BL}，方法二用 \mx{CBW} 代替清 AH，方法三先执行 \mx{CBW}、\mx{MOV BX,AX} 代替前两行。例如 FFH 表示 $-1$，结果应为 FFF7H。
+
+\newpage
+\NWPart{6．十个字节求平均值}{20 分，零扩展后累加，再做字节除法}
+\begin{lstlisting}
+        MOV SI,OFFSET BUF
+        MOV CX,10
+        XOR AX,AX
+        XOR BX,BX
+SUM1:   MOV BL,[SI]
+        ADD AX,BX
+        INC SI
+        LOOP SUM1
+        MOV BL,10
+        DIV BL
+        MOV [answer],AX
+\end{lstlisting}
+BH 始终为 0，每次只读一个字节并把它扩为 16 位。总和 $S\le2550$，商 $q\le255$，故 \mx{DIV BL} 将商放 AL、余数 $r$ 放 AH，不会除法溢出。按小端存字，answer 得 $q$，answer+1 得 $r$。复查 $10q+r=S$ 且 $0\le r<10$。若输入 1 至 10，$S=55$，两个单元都为 5。
+
+\NWPart{7．奇偶计数}{20 分，检查最低位}
+按题中出现次序，PNUM 存奇数个数，ONUM 存偶数个数，两者各占一字节。若另约定变量名含义相反，交换末两条的目标。
+\begin{lstlisting}
+        MOV SI,OFFSET BUF
+        MOV CX,10
+        XOR BX,BX
+SCAN1:  TEST BYTE PTR [SI],1
+        JZ EVEN1
+        INC BL
+        JMP NEXT1
+EVEN1:  INC BH
+NEXT1:  INC SI
+        LOOP SCAN1
+        MOV [PNUM],BL
+        MOV [ONUM],BH
+\end{lstlisting}
+最低位为 1 才是奇数，故 \mx{TEST} 后 ZF＝0 进入 BL 分支。每次只增加一个计数，末值必有 $\mathrm{BL}+\mathrm{BH}=10$。输入全是 FFH 时应为 10、0，全是 FEH 时应为 0、10。题目要求十个数，循环初值应写十进制 10 或 0AH，不能写 10H。
+\end{document}

@@ -1,0 +1,180 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\usetikzlibrary{shapes.geometric}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\NWNote{按 C17 的宿主环境作答。原卷多处使用 \texttt{void main()}，程序输出按将入口改成 \texttt{int main(void)}、其余语句照旧的情况分析。选择第 3 题原式不合法，填空第 3 题有未定义行为。}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、单项选择题}{原题需补充条件的项目用星号标出}
+\begin{center}
+\small\begin{tabular}{@{}r*{15}{c}@{}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+选项&A&D&无$^*$&C&B&B&B&C&B&C&C$^*$&C&C&C&C\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{词法}标识符首字符可用下划线，后续可接数字或字母。这里把 \texttt{\_1a} 用作块内局部变量名，避开文件作用域的保留名称。B 以数字开头，C 是关键词，D 含小数点。
+
+\NWSolution{2.}{指数}E 后须给带可选符号的十进制整数，3.5 不符合要求。B 在语法上为负号作用于十六进制长整数常量。
+
+\NWSolution{3.}{条件表达式}原语句在标准 C 中没有合法选项。按 C 的语法，条件运算符的第三操作数不能直接写赋值式。将其解释成对整个条件表达式赋值也不合法。给第三操作数补括号，写作 \texttt{a=x>0 ? 4*x : (x=10);}，因 x 为 2，执行真分支，a 得 8，x 仍为 2，按这一修改才选 B。
+
+\NWSolution{4.}{短路}先计算 ++y，得到 3，逻辑或已经为真，不执行右边的两个自增。依次为 2、3、0。
+
+\NWSolution{5.}{逗号}第一次赋值后 a 为 12，第二项没有改写 a，末项是 $12+5=17$。
+
+\NWSolution{6.}{条件选择}正数取本身，其余取相反数。默认绝对值可用 int 表示，机器最小负数若无可表示的正数对应值则需扩展类型。
+
+\NWSolution{7.}{逐位相乘}余数依次为 5、2、3，乘积为 $5\times 2\times 3=30$。
+
+\NWSolution{8.}{逻辑非}A 计算 $1\bmod 5=1$，B 和 D 都为真，只有非零数的逻辑非为 0。
+
+\NWSolution{9.}{先用后增}第一次以 2 作除数，整除得 5，b 自增为 3。第二次整除得 1，b 为 4，循环结束。
+
+\NWSolution{10.}{二维下标}第二行初始化为 3、4、0，第一个元素是 3。
+
+\NWSolution{11.}{完整定义}按函数体内未初始化的普通数组定义选 C。B 的行数空缺，在这里类型不完整。若用作函数形参，首维可以省略。若位于文件作用域，B 还可作为暂定定义，直到翻译单元末尾仍未补全时按一行处理。
+
+\newpage
+\NWContinue{一、单项选择题}
+\NWSolution{12.}{控制表达式}\texttt{switch} 的控制表达式须具有整数类型，候选中只有 C 的两种类型均满足。\texttt{char} 会发生整数提升。
+
+\NWSolution{13.}{预处理指令}\texttt{\#include} 引入指定文件，A 定义宏，B 是函数调用形式，D 是跳转语句。
+
+\NWSolution{14.}{双重循环}i 从 5 递减到 1，每轮 j 取 0、1、2、3，总次数 $5\times4=20$。
+
+\NWSolution{15.}{累加}k 从 2 到 4，故 $s=1+2+3+4=10$。
+
+\NWPart{二、填空题}{每题 2 分}
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+1&2&3&4&5\\\midrule
+\texttt{main()}&1&未定义行为&4&22\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{程序入口}普通宿主环境从调用 main 开始执行 C 程序。
+
+\NWSolution{2.}{逻辑与}13、5 均为真，逻辑与结果是 1，随后换行。
+
+\NWSolution{3.}{同一对象的修改}按 C 语言，\texttt{a+=a*=15;} 中对 a 的修改与外层所需读取没有满足顺序要求，行为未定义。右结合只规定语法分组。若题意是先乘 15，再将这一结果加到自己，应拆成两句 \texttt{a*=15; a+=a;}，这样得到 90。若改成先记录原值再乘 15，最后加上原值，结果为 $45+3=48$。两种改写都不能给原式指定输出。参看 \href{https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf}{C11 委员会草案 N1570 第 6.5 节第 2 段}。
+
+\NWSolution{4.}{商与余数}$13=3\times4+1$，相加为 $1+3=4$。
+
+\NWSolution{5.}{行列下标}第二行第三项为 13，第三行第四项为 9，和为 22。
+
+\NWPart{三、程序输出}{每题 5 分}
+\NWSolution{1.}{入口条件}输出 \textbf{35}。第一次检查 $35<20$ 为假，循环体一次也不执行。
+
+\NWSolution{2.}{除二取余}余数按低位在先的顺序存为 $1,0,1,0,1$，随后逆序打印 \textbf{\texttt{10101}}。用位权复核 $16+4+1=21$。
+
+\NWSolution{3.}{偶数步长}$i=0,2,4$，所以 $a=6$，$b=1+3+5=9$。第二条打印的是 $b-8$。
+\begin{Code}
+a=6
+b=1
+\end{Code}
+
+
+\NWPart{四、程序填充题}{每空 2 分}
+\begin{center}\begin{tabular}{ccccc}\toprule
+（1）&（2）&（3）&（4）&（5）\\\midrule
+\texttt{N 20}&\texttt{i>=0}&\texttt{\&a[i]}&\texttt{i<N}&\texttt{a[i]}\\\bottomrule
+\end{tabular}\end{center}
+宏定义处不加分号。\texttt{scanf} 需要变量地址，第（3）空也可填 \texttt{a+i}。第 $j$ 个输入写在下标 $20-j$，$j$ 从 1 开始。顺序输出数组时，最后输入的数先打印。输入 0 至 19，输出 19 至 0，各项后有制表符，最后换行。
+
+\newpage
+\NWPart{五、综合题}{共 35 分}
+\NWSolution{1.}{成绩排序（15 分）}读入 50 个分数并累加。降序插入排序每轮将当前成绩插入前面已经有序的部分，首位就是最高分。和除以人数得到平均分，示例统一保留两位小数。插入时只后移较小成绩，故相同成绩次序不变。时间复杂度最坏为 $O(n^2)$，原地排序额外空间为 $O(1)$。
+\begin{Code}
+#include <stdio.h>
+#define N 50
+int main(void) {
+    double score[N], sum=0;
+    for (int i=0;i<N;++i) {
+        if (scanf("%lf",&score[i])!=1) return 1;
+        sum+=score[i];
+    }
+    for (int i=1;i<N;++i) {
+        double v=score[i];
+        int j=i;
+        while (j>0 && score[j-1]<v) {
+            score[j]=score[j-1]; --j;
+        }
+        score[j]=v;
+    }
+    for (int i=0;i<N;++i) printf("%.2f%c",score[i],i+1<N?' ':'\n');
+    printf("max=%.2f\navg=%.2f\n",score[0],sum/N);
+    return 0;
+}
+\end{Code}
+
+输入 1 至 50，降序表起于 50、止于 1，最高分 50，平均分为 $(1+50)/2=25.50$。若全为 50，最高分和均分都为 50。
+
+\medskip
+\NWSolution{2.}{指令计算器（程序 15 分）}按题序先输入一组整数，反复读取针对这组数的运算指令，直到井号或输入结束。除法按实数结果，按 32 位 \texttt{int} 输入，先转为至少 64 位的 \texttt{long long} 再做加减乘运算，以免中间结果溢出。
+\begin{Code}
+#include <stdio.h>
+int main(void) {
+    int x,y;
+    char cmd;
+    if (scanf("%d%d",&x,&y)!=2) return 1;
+    while (scanf(" %c",&cmd)==1 && cmd!='#') {
+        switch (cmd) {
+        case 'a': case 'A': printf("%lld\n",(long long)x+y); break;
+        case 'b': case 'B': printf("%lld\n",(long long)x-y); break;
+        case 'c': case 'C': printf("%lld\n",(long long)x*y); break;
+        case 'd': case 'D':
+            if (y==0) puts("division by zero");
+            else printf("%.10g\n",(double)x/y);
+            break;
+        default: puts("invalid command");
+        }
+    }
+    return 0;
+}
+\end{Code}
+
+\newpage
+\NWPart{五、综合题（续）}{第 2 题流程图，5 分}
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,node distance=6mm,
+ op/.style={draw,rounded corners=1mm,minimum height=7mm,minimum width=22mm,align=center},
+ branch/.style={draw,diamond,aspect=3,inner sep=1.4pt,align=center},
+ endp/.style={draw,rounded corners=3.5mm,minimum height=7mm,minimum width=16mm}]
+\node[endp](s) at (-4.9,0){开始};
+\node[op](read) at (-2.8,0){读 $x,y$};
+\node[op](cmd) at (0,0){读指令};
+\node[branch](endq) at (3.48,0){结束或 \#？};
+\node[endp](end) at (6.57,0){结束};
+\draw[->](s)--(read);\draw[->](read)--(cmd);\draw[->](cmd)--(endq);
+\draw[->](endq)--node[above]{是}(end);
+\node[branch](op) at (3.48,-1.65){指令类型};
+\draw[->](endq)--node[right]{否}(op);
+\draw (op.south)--(3.48,-2.55) (-4.9,-2.55)--(6,-2.55);
+\foreach \x/\name/\lab/\val in {-4.9/a/a 或 A/{$x+y$},-2.3/b/b 或 B/{$x-y$},.3/c/c 或 C/{$x y$},3.05/d/d 或 D/{$x/y$ 或零除提示},6/e/其他/指令无效}{
+ \node[op,minimum width=18mm](\name) at (\x,-3.73){\val};
+ \draw[->] (\x,-2.55)--node[pos=.45,right,font=\scriptsize]{\lab}(\name.north);
+ \draw (\name.south)--(\x,-4.5);
+}
+\draw (-4.9,-4.5)--(6,-4.5);
+\node[op](out) at (0,-5.35){输出本次结果或提示};
+\draw[->] (0,-4.5)--(out);
+\draw[->] (out.west)--(-6.53,-5.35)--(-6.53,.87)--(0,.87)--(cmd.north);
+\end{tikzpicture}
+\end{center}
+\NWStep{指令检查}\quad 菱形表示判断，回边只回到读指令处。D 或 d 的分支需先判断分母是否为 0，非零才执行除法。读字符时在格式指令前加空格，以越过换行。
+
+\begin{center}
+\begin{tabularx}{.93\linewidth}{@{}lX@{}}\toprule
+输入&按顺序逐行输出\\\midrule
+\texttt{7 2 aBcD\#}&9、5、14、3.5\\
+\texttt{1 0 d?A\#}&\texttt{division by zero}、\texttt{invalid command}、1\\
+\texttt{7 2 \#d}&立即结束，无输出\\\bottomrule
+\end{tabularx}
+\end{center}
+\NWTip{提示}{若课程约定采用整数除法，可在检查除数后用 \texttt{(long long)x/y}，此时 $7/2$ 得 3。两种约定不影响其余指令和循环结束条件。}
+\end{document}

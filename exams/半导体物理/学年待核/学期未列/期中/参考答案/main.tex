@@ -1,0 +1,177 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\linespread{1.12}\selectfont
+\NWPart{1．回旋共振}{由吸收峰测回旋质量}
+令 $q>0$ 为元电荷，载流子电荷取 $Q=\pm q$。以下回旋频率公式采用国际单位制。将样品放在静磁场 $\bm B$ 中，加载垂直于磁场的交变电场。无散射的各向同性抛物线能带中，横向速度不断转向，平行磁场的速度分量保持不变。由
+\[
+ m_c^*v_\perp^2/r=qv_\perp B,\qquad
+ \omega_c=v_\perp/r=qB/m_c^*
+\]
+可知，当与回旋同向的交变电场分量满足 $\omega=\omega_c$ 时，每周期都能有效传递能量，出现吸收峰。实验中可固定频率 $f$ 扫描磁场，也可固定磁场扫描频率，由共振场 $B_r$ 得
+$\boxed{m_c^*=q B_r/(2\pi f)}$。散射会使谱峰展宽，通常希望 $\omega_c\tau\gg1$。电子和空穴旋向相反，测量时可利用圆偏振区分。
+
+引入有效质量后，把晶格作用包含在能带曲率中。对单带波包，忽略带间跃迁，
+\[
+ \bm v=\hbar^{-1}\nabla_{\bm k}E,\qquad
+ \hbar\dot{\bm k}=\bm F_{\rm ext},\qquad
+ \dot v_i=\sum_j(m^{*-1})_{ij}F_j,\quad
+ (m^{*-1})_{ij}=\frac1{\hbar^2}\frac{\partial^2 E}{\partial k_i\partial k_j}.
+\]
+球形抛物线带边可直接用 $m^*\dot{\bm v}=Q(\bm{\mathcal E}+\bm v\times\bm B)$。椭球主轴质量为 $m_x,m_y,m_z$ 时，取 $\bm B\parallel z$，联立 $m_x\dot v_x=QBv_y,\ m_y\dot v_y=-QBv_x$ 得 $m_c^*=\sqrt{m_xm_y}$。令 $m_x=m_y$ 即回到前式，故不能在各向异性材料中把一次共振的结果当成全部方向的质量。
+
+\NWPart{2．两类载流子与导电}{漂移方向和电流方向}
+导带中的电子带 $-q$。接近满带时，扣掉一个价带电子产生的净电流可等效为带 $+q$ 的空穴运动。价带顶电子曲率为负，对应的空穴质量为正。满带内各电子的速度贡献抵消，空带没有电子，两者都不能单独产生通常的带内导电。
+
+弱电场下 $\bm v_n=-\mu_n\bm{\mathcal E}$，$\bm v_p=+\mu_p\bm{\mathcal E}$，因电荷也异号，两种漂移电流同向相加。若浓度不均，还存在扩散电流。
+\[
+ \boxed{\bm J=q(n\mu_n+p\mu_p)\bm{\mathcal E}
+            +qD_n\nabla n-qD_p\nabla p}.
+\]
+扩散粒子流从高浓度指向低浓度，乘各自的电荷后给出式中相反的符号。热激发可同时产生电子和空穴，电离施主或受主还能使其中一种载流子占优势。
+
+\newpage
+\NWPart{3．GaAs 的能带}{沿 $L$、$\Gamma$、$X$ 的示意，曲线不按比例}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,x=1cm,y=1cm]
+ \draw[->](0,0)--(8.31,0)node[right]{$k$};\draw[->](0,0)--(0,4.75)node[left]{$E$};
+ \foreach \x/\t in {.46/L,3.93/\Gamma,7.46/X}{
+  \draw[densely dotted](\x,0)--(\x,4.46);\node[below]at(\x,0){$\t$};}
+ \draw[very thick](.46,3.41)..controls(1.04,3.41)and(1.26,4.38)..(2.09,4.38)..controls(3.45,4.38)and(3.47,2.87)..(3.93,2.87)..controls(4.37,2.87)and(4.55,4.55)..(5.86,4.55)..controls(6.67,4.55)and(6.73,3.78)..(7.46,3.78);
+ \node[left]at(3.65,2.95){$E_C$};
+ \draw[thick](.46,.62)..controls(1.4,.83)and(2.43,1.43)..(3.93,1.43)..controls(5.42,1.43)and(6.1,.88)..(7.46,.79);
+ \draw[thick,dashed](2.10,.27)..controls(3.21,.63)and(3.22,1.43)..(3.93,1.43)..controls(4.63,1.43)and(4.76,.47)..(5.87,.23);
+ \draw[thick,dash dot](2.64,.13)..controls(3.19,.52)and(3.42,.95)..(3.93,.95)..controls(4.44,.95)and(4.69,.50)..(5.2,.13);
+ \draw[<->](3.93,1.46)--(3.93,2.84)node[midway,right]{$E_g$};
+ \node[left]at(3.66,1.73){$E_V$};
+ \node at(1.43,1.39){重空穴};\node at(6.46,.38){轻空穴};
+ \node at(4.02,.51){分裂带};
+ \draw[->](10.14,1.93)--(13.89,1.93)node[right]{$k_x$};
+ \draw[->](12.00,.34)--(12.00,3.79)node[right]{$k_y$};
+ \foreach \r in {.55,1.01,1.41}{\draw[thick](12,1.93)circle(\r);}
+ \node at(12.00,4.32){$\Gamma$ 谷等能面截线};
+ \node[below right]at(12,1.93){$\Gamma$};
+\end{tikzpicture}
+\end{center}
+常温常压下，导带最低点和价带最高点同在布里渊区中心 $\Gamma$，是直接带隙半导体。近带边的 $\Gamma$ 导带近似各向同性抛物线，等能面近球面。$L$、$X$ 还有较高的卫星谷，等能面近似为椭球。价带顶有重、轻空穴支，等能面可有翘曲，下方为自旋轨道分裂带。
+
+按\href{https://www.ioffe.ru/SVA/NSM/Semicond/GaAs/bandstr.html}{约费研究所 GaAs 参数表}，$300\,\mathrm K$ 下 $E_g\simeq1.424\,\mathrm{eV}$，$L$、$X$ 谷分别比 $\Gamma$ 谷高约 $0.29$、$0.48\,\mathrm{eV}$。直接带间跃迁无需借助声子补足较大的波矢差。图中实线与虚线价带分别示意重空穴、轻空穴带，点划线为分裂带。
+
+\newpage
+\NWPart{4．本征、n 型与改型}{热平衡，以下定量关系取非简并近似}
+理想本征半导体没有能影响载流子统计的掺杂或缺陷，带间热激发每次产生一对电子和空穴，故 $n_0=p_0=n_i$。由
+\[
+ n_0=N_Ce^{-(E_C-E_F)/kT},\quad p_0=N_Ve^{-(E_F-E_V)/kT},\quad
+ n_0p_0=N_CN_Ve^{-E_g/kT}=n_i^2
+\]
+令前两式相等，得 $E_F=E_i=(E_C+E_V)/2+(kT/2)\ln(N_V/N_C)$。它在禁带中部附近，只有 $N_C=N_V$ 时恰在正中。
+
+n 型以电子为多数载流子。施主电离后放出电子，满足 $n_0>p_0$，即 $n_0>n_i>p_0$，有 $E_F=E_i+kT\ln(n_0/n_i)>E_i$，向导带移动。样品整体仍电中性。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.93cm,>=Stealth,font=\small]
+ \foreach \dx/\y/\labeltxt in {0/1.53/本征,5.18/2.25/n 型,10.36/.79/p 型}{
+ \begin{scope}[shift={(\dx,0)}]
+ \draw[->](0,0)--(0,3.1)node[above]{$E$};
+ \draw[thick](.25,2.81)--(3.70,2.81)node[right]{$E_C$};
+ \draw[thick](.25,.22)--(3.70,.22)node[right]{$E_V$};
+ \draw[densely dashed](.25,1.53)--(3.70,1.53)node[right]{$E_i$};
+ \draw[very thick](.25,\y)--(3.26,\y)node[midway,above]{$E_F$};
+ \node at(1.97,-.20){\labeltxt};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+引入受主，受主从价带得到电子而留下空穴。本征材料中只要电离受主占优势就变为 p 型。原已为 n 型时，必须先补偿原施主，继续掺至 $N_A^->N_D^+$。由
+$p_0-n_0=N_A^--N_D^+$ 可知此时 $p_0>n_0$，$E_F<E_i$。恰好相等时电子和空穴等浓度，但仍有带电杂质，不能据此判作纯净晶体。
+
+\NWPart{5．只有受主的电中性方程}{完整形式与各温区化简}
+设受主浓度 $N_A$、能级 $E_A$，$\Delta_A=E_A-E_V>0$。约定 $g_A$ 出现在分母指数项前，常见浅受主可取 $g_A=4$。受主占有电子后带负电，因此
+\[
+ \boxed{p_0=n_0+N_A^-,\quad N_A^-=\frac{N_A}{1+g_Ae^{(E_A-E_F)/kT}}}.
+\]
+为便于核对，代入第 4 题的分布式，记 $p_1=N_Ve^{-\Delta_A/kT}$，可写成
+$p_0=n_i^2/p_0+N_A/(1+g_Ap_0/p_1)$。
+
+\NWStep{低温弱电离区。}本征激发可忽略，$p_0\simeq N_A^-\ll N_A$。去掉分母中的 1，得
+\[
+ p_0^2\simeq N_Ap_1/g_A,\qquad
+ \boxed{p_0\simeq\sqrt{N_AN_V/g_A}\,e^{-\Delta_A/(2kT)}},\quad
+ E_F\simeq\frac{E_A+E_V}{2}+\frac{kT}{2}\ln\frac{g_A N_V}{N_A}.
+\]
+从低温过渡到强电离时，若仍能忽略本征激发，保留分母的 1 即得
+$g_Ap_0^2+p_1p_0-N_Ap_1=0$，应取正根。
+
+\NWStep{强电离区。}受主几乎全部电离且本征激发仍小，$p_0-n_0\simeq N_A$，$p_0\gg n_0$，故
+\[
+ \boxed{p_0\simeq N_A,\qquad E_F-E_V\simeq kT\ln(N_V/N_A),\qquad
+ n_0\simeq\frac{n_i^2}{N_A}=\frac{N_CN_V}{N_A}e^{-E_g/kT}}.
+\]
+$N_V\propto T^{3/2}$，一般非简并条件下 $N_V\gg N_A$，故 $E_F-E_V$ 随温度增加，费米能级逐渐靠近本征能级。题问的 $n_0$ 是少子浓度，随 $T$ 迅速上升。近似不变的是多子浓度 $p_0$。
+
+\NWStep{向本征导电过渡。}受主仍全电离，但不再能略去 $n_0$。由 $p_0-n_0=N_A$ 和 $p_0n_0=n_i^2$ 得
+\[
+ \boxed{p_0=\frac{\sqrt{N_A^2+4n_i^2}+N_A}{2},\qquad
+ n_0=\frac{\sqrt{N_A^2+4n_i^2}-N_A}{2}}.
+\]
+两根的差、积分别正好等于 $N_A,n_i^2$。取 $n_i\ll N_A$ 回到上面的强电离结果，取 $n_i\gg N_A$ 两者都趋近 $n_i$，$E_F$ 趋近 $E_i$。
+
+\newpage
+\NWPart{6．简并与非简并}{价带顶附近能否采用玻尔兹曼近似}
+电子占据概率遵循费米分布。若导带电子和价带空穴的占有概率都很小，可用玻尔兹曼近似，这时为非简并半导体。若相关带边已有明显的量子态占据效应，必须按费米统计计算，称为简并。
+
+对 p 型，重点比较 $E_F$ 与 $E_V$。价带顶的空穴占据概率为
+\[
+ 1-f(E_V)=\frac1{1+\exp[(E_F-E_V)/kT]}.
+\]
+设 $x=(E_F-E_V)/kT$，用 $e^{-x}$ 代替右侧时相对误差为 $e^{-x}$。故 $x\gtrsim3$ 时误差约不超过 $5\%$，通常可判为非简并，此时有 $p_0\ll N_V$。当 $E_F$ 逼近价带顶至几个 $kT$ 以内时应核查简并效应。若 $E_F\le E_V$，价带顶空穴占有率已不小于 $1/2$，显然不能再用玻尔兹曼式。习题中也有取 $2kT$ 作近似分界的口径，这是精度约定。
+
+\NWPart{7．p 型电导率随温度变化}{载流子数与迁移率共同决定}
+\[
+ \sigma=q(p_0\mu_p+n_0\mu_n),\qquad
+ \frac1{\mu_p}\simeq\frac1{\mu_{p,\mathrm{ion}}}+\frac1{\mu_{p,\mathrm{ph}}}.
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+ \draw[->](0,0)--(13.63,0)node[right]{$T$};\draw[->](0,0)--(0,3.07)node[left]{$\sigma$};
+ \draw[dashed](3.91,0)--(3.91,2.93)(9.65,0)--(9.65,2.93);
+ \draw[very thick](.14,.09)..controls(2.02,.09)and(2.11,1.26)..(3.86,1.93)..controls(6.12,2.81)and(7.43,1.06)..(9.43,.98)..controls(11.45,.92)and(11.74,1.42)..(13.22,2.76);
+ \node at(1.89,2.74){低温电离};
+ \node at(6.81,2.74){多子浓度近似饱和};
+ \node at(11.41,2.74){本征激发};
+ \node at(2.14,.41){$p_0$ 增加};
+ \node at(6.71,.64){$\mu_p$ 降低};
+ \node at(11.73,.48){$n_i$ 激增};
+\end{tikzpicture}
+\end{center}
+低温冻析时大多数受主尚未电离，升温后 $p_0$ 快速增加，电导率通常上升。进入强电离区，$p_0\simeq N_A$，电导率的变化主要由迁移率决定。电离杂质散射占主导时，升温可使迁移率增加。晶格散射逐渐占主导后，迁移率随温度升高而减小，电导率往往下降。高温时 $n_0,p_0$ 均趋近迅速增长的 $n_i$，浓度效应超过迁移率降低的影响，电导率重新上升。图只示意一般趋势，峰谷位置及是否明显与掺杂量和散射机制有关。
+
+\newpage
+\NWPart{8．两块掺硼硅}{受主多的样品，少子少、费米能级低}
+按室温普通非简并、浅杂质全部电离处理。令 $D_j=N_{Aj}-N_D>0$，掺磷前取 $N_D=0$。同温下两块硅的 $n_i,N_V$ 相同。由电中性和质量作用定律，
+\[
+ p_j=\frac{D_j+\sqrt{D_j^2+4n_i^2}}2,\qquad
+ n_j=n_i^2/p_j,\qquad E_{Fj}-E_V=kT\ln(N_V/p_j).
+\]
+\NWStep{（1）} $p_j$ 随 $D_j$ 单调增加，故 $p_1>p_2,\ n_1<n_2$，样品 1 的少子浓度低。
+\par\NWStep{（2）} $E_{F1}-E_{F2}=kT\ln(p_2/p_1)<0$，故样品 1 的 $E_F$ 更靠近价带顶。
+\par\NWStep{（3）} 掺磷后两者仍为 p 型，施主补偿部分受主，两者的 $p_j$ 都减小，$E_F$ 都上移，靠近 $E_i$。若净受主浓度远大于 $n_i$，上移量约为 $kT\ln[N_{Aj}/(N_{Aj}-N_D)]$。加入相同浓度的磷时，样品 2 上移较多。
+
+\NWPart{9．Si 在 GaAs 中的双性掺杂}{按室温全电离条件求解}
+\NWStep{（1）} 依据\href{https://www.tf.uni-kiel.de/matwis/amat/semi_en/kap_5/backbone/r5_1_3.html}{基尔大学化合物半导体掺杂讲义}，IV 族 Si 占 III 族 Ga 位为施主，占 V 族 As 位为受主。故
+\[
+ N_D=0.70\times10^{15}=7\times10^{14}\,\mathrm{cm^{-3}},\quad
+ N_A=0.30\times10^{15}=3\times10^{14}\,\mathrm{cm^{-3}}.
+\]
+\NWStep{（2）} 电离后 $n_0-p_0=N_D-N_A=D=4\times10^{14}\,\mathrm{cm^{-3}}$，为 n 型。由 $n_0p_0=n_i^2$ 得
+\[
+ \boxed{n_0=\frac{D+\sqrt{D^2+4n_i^2}}2\simeq4\times10^{14}\,\mathrm{cm^{-3}},\qquad p_0=\frac{n_i^2}{n_0}} .
+\]
+题面未给 $n_i$。按第 3 题引用的 GaAs 表，$300\,\mathrm K$ 取 $n_i=2.1\times10^6\,\mathrm{cm^{-3}}$，则 $p_0\simeq1.10\times10^{-2}\,\mathrm{cm^{-3}}$。回代 $n_0p_0\simeq4.41\times10^{12}\,\mathrm{cm^{-6}}$。若课堂数据不同，以符号式换算，不能用硅的本征浓度。
+\end{document}

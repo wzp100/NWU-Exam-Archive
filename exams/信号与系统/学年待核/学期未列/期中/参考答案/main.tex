@@ -1,0 +1,78 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWTip{提示}{约定 $F(\mathrm{j}\omega)=\int_{-\infty}^{\infty}f(t)\mathrm{e}^{-\mathrm{j}\omega t}\,\mathrm{d} t$，逆变换含 $1/(2\pi)$，$\operatorname{Sa}(x)=\sin x/x$，在 0 处取连续极限 1。}
+\NWPart{1．截断正弦的二阶导数}{检查两个断点}
+任意分段光滑函数 $p(t)$ 在 $t_0$ 有跳变时，其广义导数除分段导数外，还要加 $[p(t_0^+)-p(t_0^-)]\delta(t-t_0)$。
+原函数在 0 和 $\pi$ 处连续为零，故 $f'(t)=\cos(t)[u(t)-u(t-\pi)]$。$f'$ 在 0 处跳变量为 $1-0=1$，在 $\pi$ 处跳变量为 $0-(-1)=1$，所以
+\[
+ f''(t)=-f(t)+\delta(t)+\delta(t-\pi),\qquad
+ \boxed{f_1(t)=\delta(t)+\delta(t-\pi)} .
+\]
+验算全轴积分 $\int f''=0$，$\int f=2$，右侧两单位冲激的面积也为 2。
+\NWPart{2．调制系统}{分别判断四种性质}
+\begin{enumerate}[itemsep=5pt]
+\item \textbf{线性。}乘数仅依赖时间，$(af_1+bf_2)\cos(2\pi t)=aT[f_1]+bT[f_2]$。
+\item \textbf{时变。}先移位再过系统得 $f(t-t_0)\cos(2\pi t)$，输出移位得 $f(t-t_0)\cos(2\pi(t-t_0))$。取 $f=1,t_0=1/2$ 二者互为相反数。
+\item \textbf{因果。}此刻输出只依赖此刻输入，系统无记忆。
+\item \textbf{稳定。}若 $|f(t)|\le M$，则 $|y_f(t)|\le M$，满足 BIBO 稳定。
+\end{enumerate}
+\NWPart{3．由阶跃响应求冲激响应}{广义求导}
+由 $g=h*u$ 及 $u'=\delta$ 可得 $h=g'$。第一项在 0 处的跳变量为 1。第二项在 $\pi$ 处从 0 跳到 $-1$，在 $2\pi$ 处从 1 跳到 0，跳变量均为 $-1$。所以
+\[
+ \begin{aligned}
+ h(t)={}&\delta(t)-\delta(t-\pi)-\delta(t-2\pi)\\
+ &-\mathrm{e}^{-t}(\cos t+\sin t)u(t)\\
+ &-\sin t\,[u(t-\pi)-u(t-2\pi)] .
+ \end{aligned}
+\]
+检验从 $-\infty$ 积到任意 $t$，第一项及衰减正弦部分恢复 $\mathrm{e}^{-t}\cos t\,u(t)$，另两冲激及截断正弦部分在 $\pi<t<2\pi$ 为 $-1+\int_\pi^t(-\sin v)\,\mathrm{d} v=\cos t$，在 $t>2\pi$ 回到零。
+\newpage
+\NWPart{4．复合系统}{级联卷积，并联相加}
+上支路为 $h_1$，下支路按 $h_2,h_1,h_3$ 级联，两端以正号相加。按给定公式 $h_3=-\delta$，
+\[
+ h(t)=h_1+h_2*h_1*h_3=\boxed{u(t)-u(t-1)} .
+\]
+除端点取值约定外，该响应在 $0<t<1$ 为 1，其余为 0。在拉普拉斯域核算 $H(s)=1/s+\mathrm{e}^{-s}(1/s)(-1)=(1-\mathrm{e}^{-s})/s$，与宽 1 的矩形脉冲一致。若 $h_3$ 真是延时器，须另给延时量。假设其为 $\delta(t-\tau_3)$，则改得 $u(t)+u(t-1-\tau_3)$。
+\NWPart{5．门函数频谱}{单点取值不影响积分，原点取极限}
+\[
+ G_\tau(\mathrm{j}\omega)=\int_{-\tau/2}^{\tau/2}\mathrm{e}^{-\mathrm{j}\omega t}\,\mathrm{d} t
+  =\frac{2\sin(\omega\tau/2)}{\omega}
+  =\boxed{\tau\operatorname{Sa}(\omega\tau/2)} .
+\]
+\begin{center}
+\begin{tikzpicture}[x=0.94cm,y=0.59cm,font=\small]
+\draw[axis](-5.28,0)--(5.42,0)node[right]{$\omega\tau/(2\pi)$};
+\draw[axis](0,-1.37)--(0,4.34)node[above]{$G_\tau(\mathrm{j}\omega)$};
+\draw[sig,domain=-5.05:-.01,samples=321]plot(\x,{3.45*sin(180*\x)/(pi*\x)});
+\draw[sig,domain=.01:5.05,samples=321]plot(\x,{3.45*sin(180*\x)/(pi*\x)});
+\node[dot]at(0,3.45){};\node[above left]at(0,3.45){$\tau$};
+\foreach \k in {-4,-3,-2,-1,1,2,3,4}\draw(\k,.08)--(\k,-.08)node[below=2.9mm]{$\k$};
+\end{tikzpicture}
+\end{center}
+图为有符号实频谱。$G_\tau(0)=\tau$ 与脉冲面积相同，非零整数 $k$ 处的零点为 $\omega=2\pi k/\tau$。幅度取绝对值，正瓣相位为 0，负瓣为 $\pi$，零点处相位无定义。
+\newpage
+\NWPart{6．截断余弦}{调制移频}
+由 $\cos(5t)=(\mathrm{e}^{5\mathrm{j} t}+\mathrm{e}^{-5\mathrm{j} t})/2$，得两份门函数谱各移频 5，且幅度减半，
+\[
+ F(\mathrm{j}\omega)=\boxed{\pi\{\operatorname{Sa}[\pi(\omega-5)]
+              +\operatorname{Sa}[\pi(\omega+5)]\}} .
+\]
+检验 $F(0)=0$，与在 $[-\pi,\pi]$ 内积分 5 个整周期一致。两中心频率处的值均为 $\pi$。
+\NWPart{7．频域冲激对}{逆变换符号}
+\[
+ f(t)=\frac1{2\pi}(\mathrm{e}^{-\mathrm{j}\omega_0t}-\mathrm{e}^{\mathrm{j}\omega_0t})
+     =\boxed{-\frac{\mathrm{j}}{\pi}\sin(\omega_0t)}.
+\]
+频谱为实奇函数，时域为纯虚奇函数，负号由正频率冲激前的负号决定。
+\NWPart{8．奈奎斯特采样}{角频率与 Hz}
+由第 5 题令 $\tau=200$，再用时频对偶可知，$\operatorname{Sa}(100t)$ 的频谱是高度 $\pi/100$、支撑在 $|\omega|\le100$ 的矩形。故最高普通频率 $f_m=100/(2\pi)$ Hz，奈奎斯特速率 $f_N=2f_m=100/\pi\approx31.83\,\mathrm{Hz}$，间隔 $T_N=1/f_N=\pi/100\approx31.42\,\mathrm{ms}$。
+\NWNote{若另采用归一化定义 $\sin(\pi x)/(\pi x)$，则上限角频率为 $100\pi$，奈奎斯特速率为 $100$ Hz，间隔为 $10$ ms。此处主答案采用卷首所列的非归一化定义。}
+\end{document}
