@@ -1,0 +1,61 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{每小题 3 分，共计 15 分}
+\NWItem{1.} $\dfrac{1-\mathrm i\sqrt3}{2}$ 的幅角是\NWBlank[52mm]。
+\NWItem{2.} $\operatorname{Ln}(-1+\mathrm i)$ 的主值是\NWBlank[47mm]。
+\NWItem{3.} $f(z)=\dfrac1{1+z^2}$，$f^{(5)}(0)=$\NWBlank。
+\NWItem{4.} $z=0$ 是 $\dfrac{z-\sin z}{z^4}$ 的\NWBlank[15mm]极点。
+\NWItem{5.} $f(z)=\dfrac1z$，$\operatorname{Res}[f(z),\infty]=$\NWBlank。
+\NWPart{二、选择题}{每小题 3 分，共计 15 分}
+\NWItem{1.} 解析函数 $f(z)=u(x,y)+\mathrm i v(x,y)$ 的导函数为\NWPick。
+\NWTwo{$f'(z)=u_x+\mathrm i u_y$}{$f'(z)=u_x-\mathrm i u_y$}{$f'(z)=u_x+\mathrm i v_y$}{$f'(z)=u_y+\mathrm i v_x$}
+\NWItem{2.} $C$ 是正向圆周 $|z|=3$，如果函数 $f(z)=$\NWPick，则 $\displaystyle\oint_C f(z)\,\mathrm{d} z=0$。
+\NWFour{$\dfrac3{z-2}$}{$\dfrac{3(z-1)}{z-2}$}{$\dfrac{3(z-1)}{(z-2)^2}$}{$\dfrac3{(z-2)^2}$}
+\NWItem{3.} 如果级数 $\displaystyle\sum_{n=1}^\infty c_n z^n$ 在 $z=2$ 点收敛，则级数在\NWPick。
+\NWTwo{$z=-2$ 点条件收敛}{$z=2\mathrm i$ 点绝对收敛}{$z=1+\mathrm i$ 点绝对收敛}{$z=1+2\mathrm i$ 点一定发散}
+\newpage
+\NWContinue{二、选择题}
+\NWItem{4.} 下列结论正确的是\NWPick。
+\par\hangindent=2.5em （A）如果函数 $f(z)$ 在 $z_0$ 点可导，则 $f(z)$ 在 $z_0$ 点一定解析。
+\par\hangindent=2.5em （B）如果 $f(z)$ 在 $C$ 所围成的区域内解析，则 $\displaystyle\oint_C f(z)\,\mathrm{d} z=0$。
+\par\hangindent=2.5em （C）如果 $\displaystyle\oint_C f(z)\,\mathrm{d} z=0$，则函数 $f(z)$ 在 $C$ 所围成的区域内一定解析。
+\par\hangindent=2.5em （D）函数 $f(z)=u(x,y)+\mathrm i v(x,y)$ 在区域内解析的充分必要条件是 $u(x,y)$、$v(x,y)$ 在该区域内均为调和函数。
+\NWNote{第 4 题未明确函数在曲线 $C$ 上的条件，作答时请说明所用假设。}
+\NWItem{5.} 下列结论不正确的是\NWPick。
+\NWTwo{$\infty$ 为 $\sin(1/z)$ 的可去奇点}{$\infty$ 为 $\sin z$ 的本性奇点}{$\infty$ 为 $\dfrac1{\sin(1/z)}$ 的孤立奇点}{$\infty$ 为 $\dfrac1{\sin z}$ 的孤立奇点}
+\NWPart{三、按要求完成下列各题}{每小题 10 分，共计 40 分}
+\NWItem[3em]{（1）} 设 $f(z)=x^2+axy+by^2+\mathrm i(cx^2+dxy+y^2)$ 是解析函数，求 $a,b,c,d$。
+\NWSpace{53mm}
+\NWItem[3em]{（2）} 计算 $\displaystyle\oint_C\frac{\mathrm{e}^z}{z(z-1)^2}\,\mathrm{d} z$，其中 $C$ 是正向圆周 $|z|=2$。
+\newpage
+\NWContinue{三、按要求完成下列各题}
+\NWItem[3em]{（3）} 计算 $\displaystyle\oint_{|z|=3}\frac{z^{15}}{(1+z^2)^2(2+z^4)^3}\,\mathrm{d} z$。
+\NWNote{第（3）题只给出圆方程，未注明积分方向。}
+\NWSpace{55mm}
+\NWItem[3em]{（4）} 函数 $f(z)=\dfrac{z(z^2-1)(z+2)^3(z-3)^2}{(\sin\pi z)^3}$ 在扩充复平面上有什么类型的奇点？如果有极点，请指出它的级。
+\NWSpace{52mm}
+\NWPart{四}{14 分}
+将函数 $f(z)=\dfrac1{z^2(z-1)}$ 在以下区域内展开成罗朗级数。
+\par\hangindent=2.5em （1）$0<|z-1|<1$。\quad（2）$0<|z|<1$。\quad（3）$1<|z|<\infty$。
+\newpage
+\NWPart{五}{10 分}
+用 Laplace 变换求解常微分方程定解问题
+\[
+ \begin{cases}
+ y''(x)-5y'(x)+4y(x)=\mathrm{e}^{-x},\\
+ y(0)=y'(0)=1 .
+ \end{cases}
+\]
+\NWSpace{83mm}
+\NWPart{六}{6 分}
+求 $f(t)=\mathrm{e}^{-\beta|t|}\ (\beta>0)$ 的傅立叶变换，并由此证明
+\[
+ \int_0^{+\infty}\frac{\cos\omega t}{\beta^2+\omega^2}\,\mathrm{d}\omega
+ =\frac{\pi}{2\beta}\mathrm{e}^{-\beta|t|}.
+\]
+\end{document}

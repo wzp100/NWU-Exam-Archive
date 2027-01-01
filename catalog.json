@@ -4007,5 +4007,175 @@
     "paper": "exams/数学分析Ⅲ/学年待核/学期未列/期末/2014年整理稿三A卷",
     "answer": null,
     "layout": "v2"
+  },
+  {
+    "id": "advanced-math-collection-2018",
+    "course": "高等数学",
+    "year": "学年待核",
+    "term": null,
+    "exam": "期末（汇编标记 2018 年）",
+    "variant": "A",
+    "dept": "汇编未列",
+    "author": "汇编未列",
+    "date": "汇编未列",
+    "topics": "数列极限、可积条件、积分方程与极限、导函数图像、极坐标弧长",
+    "note": "《16-18 期末高数题》第 9 页，年份仅据汇编标记。校属、层次及学年待核，学期、开闭卷、考试日期、印数和卷别未列，暂按 A 卷。16 题共 100 分，含导函数示意图。",
+    "examInfo": {
+      "school": "汇编未列"
+    },
+    "credit": "暂无解析",
+    "paper": "exams/高等数学/学年待核/学期未列/期末/2018年汇编A卷",
+    "answer": null,
+    "layout": "v2"
+  },
+  {
+    "id": "advanced-math-collection-2017",
+    "course": "高等数学",
+    "year": "学年待核",
+    "term": null,
+    "exam": "期末（汇编标记 2017 年）",
+    "variant": "A",
+    "dept": "汇编未列",
+    "author": "汇编未列",
+    "date": "汇编未列",
+    "topics": "导函数、无穷小、星形线、隐函数、变限积分、旋转体积最小化",
+    "note": "《16-18 期末高数题》第 10–11 页，年份仅据汇编标记。校属、层次及学年待核，学期、开闭卷、考试日期、印数和卷别未列，暂按 A 卷。选择题标题和分值未显示。填空题 15 分，解答题 70 分。选择第 1 题疑有印误。",
+    "examInfo": {
+      "school": "汇编未列"
+    },
+    "credit": "暂无解析",
+    "paper": "exams/高等数学/学年待核/学期未列/期末/2017年汇编A卷",
+    "answer": null,
+    "layout": "v2"
+  },
+  {
+    "id": "advanced-math-collection-2016",
+    "course": "高等数学",
+    "year": "学年待核",
+    "term": null,
+    "exam": "期末（汇编标记 2016 年）",
+    "variant": "A",
+    "dept": "汇编未列",
+    "author": "汇编未列",
+    "date": "汇编未列",
+    "topics": "周期与导数、无穷小、微分中值定理、积分方程、切线与面积最值",
+    "note": "《16-18 期末高数题》第 12–13 页，年份仅据汇编标记。校属、层次及学年待核，学期、开闭卷、考试日期、印数和卷别未列，暂按 A 卷。17 题共 100 分。选择第 5 题的选项与定义域有疑点，解答第 2 题的参数方程下缘被裁。",
+    "examInfo": {
+      "school": "汇编未列"
+    },
+    "credit": "暂无解析",
+    "paper": "exams/高等数学/学年待核/学期未列/期末/2016年汇编A卷",
+    "answer": null,
+    "layout": "v2"
+  },
+  {
+    "id": "adv-algebra-16-b",
+    "course": "高等代数",
+    "year": "2016–2017",
+    "term": 2,
+    "exam": "期末",
+    "variant": "B",
+    "dept": "数学系",
+    "author": "原图未见可辨填写",
+    "date": "2017 年 5 月（日疑为 27）",
+    "topics": "二次型、子空间的交、矩阵幂、线性变换、标准正交基、行列式因子与不变因子",
+    "note": "一页双栏照片，闭卷 B 卷，九道大题合计 100 分。出题日期的日数模糊，出题人和印数栏未见可辨填写，考试日期未显示。第一、二、三、七、八、九题的模糊字形和整理符号已逐题标出。",
+    "examInfo": {
+      "mode": "闭卷",
+      "points": 100,
+      "parts": 9,
+      "copies": "原图未见可辨填写"
+    },
+    "paper": "exams/高等代数/2016-2017学年/第2学期/期末/B卷",
+    "layout": "v2",
+    "answer": null,
+    "credit": "暂无解析"
+  },
+  {
+    "id": "complex-transform-undated-a",
+    "course": "复变函数与积分变换",
+    "year": "学年待核",
+    "term": null,
+    "exam": "期末",
+    "variant": "A",
+    "dept": "原卷未列",
+    "author": "原卷未列",
+    "date": "原卷未列",
+    "topics": "解析函数、留数定理、奇点分类、罗朗级数、Laplace 与傅立叶变换",
+    "note": "据群文件中的《复变函数与积分变换》期末试题（A）整理。校属、学年及学期待核。未列开闭卷、考试日期或印数。第三大题第（3）问未注明积分方向。",
+    "examInfo": {
+      "school": "原卷未列",
+      "parts": 6,
+      "points": 100
+    },
+    "paper": "exams/复变函数与积分变换/学年待核/学期未列/期末/A卷",
+    "layout": "v2",
+    "answer": null,
+    "credit": "暂无解析"
+  },
+  {
+    "id": "complex-transform-undated-b",
+    "course": "复变函数与积分变换",
+    "year": "学年待核",
+    "term": null,
+    "exam": "期末",
+    "variant": "B",
+    "dept": "原卷未列",
+    "author": "原卷未列",
+    "date": "原卷未列",
+    "topics": "复对数、解析条件、留数、Laurent 展开、常微分方程与 Fourier 反演",
+    "note": "据群文件中的《复变函数与积分变换》期末试题（B）整理。校属、学年及学期待核。未列开闭卷、考试日期或印数。填空第 2、4 题存疑。第三大题标 50 分，按小题合计 40 分。所附评分标准与多道题目不符。",
+    "examInfo": {
+      "school": "原卷未列",
+      "parts": 6
+    },
+    "paper": "exams/复变函数与积分变换/学年待核/学期未列/期末/B卷",
+    "layout": "v2",
+    "answer": null,
+    "credit": "暂无解析"
+  },
+  {
+    "id": "analog-ic-25-recall",
+    "course": "模拟集成电路",
+    "year": "2025–2026",
+    "term": null,
+    "exam": "期末（回忆版）",
+    "variant": "A",
+    "dept": "汇编未列",
+    "author": "汇编未列",
+    "date": "汇编未列",
+    "topics": "PSRR、CMFB、MOS 管偏置、两级放大器补偿、运放尺寸与跨导",
+    "note": "两份期末回忆稿合校，填空题未记全。横线稿标明 25–26，使用西北大学信纸，校属待核。原稿未列学期、卷别、开闭卷、考试日期、印数与分值，暂按 A 卷归档。第六题接线、单位和问法有疑点，详见卷内。",
+    "credit": "暂无解析",
+    "paper": "exams/模拟集成电路/2025-2026学年/学期未列/期末/A卷",
+    "answer": null,
+    "layout": "v2",
+    "examInfo": {
+      "school": "汇编未列"
+    }
+  },
+  {
+    "id": "digital-logic-closed-unknown",
+    "course": "数字逻辑",
+    "year": "学年待核",
+    "term": null,
+    "exam": "期末",
+    "variant": "A",
+    "dept": "原图未显示",
+    "author": "原图未显示",
+    "date": "原图未显示",
+    "topics": "BCD 编码、卡诺图、全加器、数据选择器、译码器、同步单稳触发器、JK 计数器",
+    "note": "本科闭卷，六页七题共 100 分。卷面折合 80％，平时、实验各占 10％。原卷未显示校名、学年、学期、卷别、考试日期和印数，暂按期末 A 卷归档。第六题两信号边沿重合，见卷内校注。",
+    "credit": "暂无解析",
+    "paper": "exams/数字逻辑/学年待核/学期未列/期末/A卷",
+    "answer": null,
+    "layout": "v2",
+    "examInfo": {
+      "school": "原图未显示",
+      "mode": "闭卷",
+      "points": 100,
+      "parts": 7,
+      "copies": "未显示"
+    }
   }
 ]

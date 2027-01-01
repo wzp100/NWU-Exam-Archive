@@ -1,0 +1,47 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWNote{据《16-18 期末高数题》第 10–11 页整理。年份“2017”仅据汇编标记，校属、学年和课程层次待核。未标卷别，暂按 A 卷。}
+\NWPart{一、选择题}{标题据题型补列，分值未显示}
+\NWItem{1.} 已知 $f(x)$ 可导，且 $f'(\ln x)=1+x$，则 $f(x)=$\NWPick。
+\NWFour{$x+\mathrm{e}^x+c$}{$x^2+\mathrm{e}^x+c$}{$x\mathrm{e}^x+c$}{$\tfrac12x+\mathrm{e}^x+c$}
+\NWNote{题面函数括号内字样作“$\mathrm{in}\,x$”，据题意与附解按 $\ln x$ 转录。}
+\NWItem{2.} 设函数 $f(x)=\begin{cases}x^2,&x\le1,\\ax+b,&x>1,\end{cases}$ $f(x)$ 在 $x=1$ 处连续且可导，则\NWPick。
+\NWFour{$a=2,b=1$}{$a=2,b=-1$}{$a=1,b=0$}{$a=1,b=2$}
+\NWItem{3.} 星形线 $x=a\cos^3t,\ y=a\sin^3t$ 的全长为\NWPick。
+\NWFour{$\tfrac32a$}{$12a$}{$6a$}{$4a$}
+\NWItem{4.} 设 $f(x)=2^x+3^x-2$，则当 $x\to0$ 时，有\NWPick。
+\NWTwo{$f(x)$ 与 $x$ 是等价无穷小}{$f(x)$ 与 $x$ 同阶但非等价无穷小}{$f(x)$ 是比 $x$ 高阶的无穷小}{$f(x)$ 是比 $x$ 低阶的无穷小}
+\NWItem{5.} 设函数 $f(x)=\begin{cases}\mathrm{e}^{1/(x-1)},&x>0,\\\ln(1+x),&-1<x\le0,\end{cases}$ 则\NWPick。
+\NWTwo{在 $x=0$ 处，$f(x)$ 连续}{$x=1$ 为 $f(x)$ 的第一类间断点}{在 $x=1$ 处，$f(x)$ 连续}{$x=0$ 为 $f(x)$ 的第一类间断点}
+\newpage
+\NWPart{二、填空题}{每题 3 分，共 15 分}
+\NWItem{1.} 设 $y=\tan^2(2x^2)$，则 $\,\mathrm{d} y=$\NWBlank[54mm]。
+\NWItem{2.} 设 $y=x\mathrm{e}^x$，则 $y$ 的 $n$ 阶导数为 $y^{(n)}=$\NWBlank[43mm]。
+\NWItem{3.} 若 $\displaystyle\lim_{x\to\infty}[(2x-1)\mathrm{e}^{1/x}-ax-b]=0$，则 $a=$\NWBlank[17mm]，$b=$\NWBlank[17mm]。
+\NWItem{4.} 计算 $\displaystyle\lim_{x\to\pi/2}(\sin x)^{\tan x}=$\NWBlank。
+\NWItem{5.} 函数 $y=\ln(x^2+1)$ 图像的凹区间是\NWBlank[42mm]。
+\NWPart{三、解答题}{每题 10 分，共 70 分}
+\NWItem{1.} 计算 $\displaystyle\lim_{x\to0}\left[\frac1{\ln(1+x)}-\frac1x\right]$。
+\NWSpace{39mm}
+\NWItem{2.} 计算 $\displaystyle\int\cos(\ln x)\,\mathrm{d} x$。
+\newpage
+\NWContinue{三、解答题}
+\NWItem{3.} 求曲线 $\begin{cases}x=2\mathrm{e}^t,\\y=\mathrm{e}^{-t}\end{cases}$ 在 $t=0$ 相应的点处的切线方程及法线方程。
+\NWSpace{59mm}
+\NWItem{4.} 设 $y=y(x)$ 是由方程 $\sin(xy)-\ln\dfrac{x+1}y=1$ 确定的隐函数，求 $\left.y'\right|_{x=0}$。
+\NWSpace{61mm}
+\NWItem{5.} 已知函数 $f(x)=\displaystyle\int_1^x\mathrm{e}^{-t^2}\,\mathrm{d} t$，求 $\displaystyle\int_0^1 f(x)\,\mathrm{d} x$。
+\newpage
+\NWContinue{三、解答题}
+\NWItem{6.} 设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(x)>0$，
+\[
+ F(x)=\int_a^x f(t)\,\mathrm{d} t+\int_b^x\frac1{f(t)}\,\mathrm{d} t,\qquad x\in[a,b].
+\]
+证明：（1）$F'(x)\ge2$；（2）方程 $F(x)=0$ 在 $(a,b)$ 内有且仅有一个根。
+\NWSpace{75mm}
+\NWItem{7.} 设抛物线 $y=ax^2+bx+c$ 通过点 $(0,0)$，且当 $x\in[0,1]$ 时，$y\ge0$。试确定 $a,b,c$ 的值，使得抛物线 $y=ax^2+bx+c$ 与直线 $x=1,\ y=0$ 所围图形的面积为 $\dfrac49$，且使该图形绕 $x$ 轴旋转而成的旋转体的体积最小。
+\end{document}

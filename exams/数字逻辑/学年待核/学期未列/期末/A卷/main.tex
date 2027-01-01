@@ -1,0 +1,144 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node at(1.38,-.85){$\overline{Q}_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\mFour}[3]{\begin{scope}[shift={(#1,#2)},font=\small]
+ \draw(0,0)rectangle(2.88,4.73);
+ \node at(1.89,4.35){MUX};\node at(2.53,2.37){$#3$};
+ \foreach \y/\p in{4.31/\overline{\rm ST},3.66/A_0,3.13/A_1,2.35/D_0,1.78/D_1,1.21/D_2,.64/D_3}{
+  \node[right]at(.04,\y){$\p$};\draw(-.63,\y)--(0,\y);}
+ \Nout{-.09}{4.31}\draw(2.88,2.37)--(3.61,2.37);
+\end{scope}}
+\newcommand{\decodeB}[2]{\begin{scope}[shift={(#1,#2)},font=\small]
+ \draw(0,0)rectangle(3.03,6.36);\node at(1.515,5.98){BIN/OCT};
+ \foreach\n in{0,...,7}{
+  \node at(2.64,5.33-.66*\n){\n};\Nout{3.12}{5.33-.66*\n}
+  \draw(3.21,5.33-.66*\n)--(4.15,5.33-.66*\n)node[right]{$\overline Y_\n$};}
+ \foreach\y/\p in{5.18/A_0,4.52/A_1,3.86/A_2,1.98/\bar S_3,1.32/\bar S_2,.66/S_1}{
+  \draw(-.66,\y)--(0,\y)node[right]{$\p$};}
+ \Nout{-.09}{1.98}\Nout{-.09}{1.32}
+\end{scope}}
+\newcommand{\monocp}{\begin{center}\begin{tikzpicture}[wire,x=1.22cm,y=.84cm]
+ \foreach\y/\lbl in{5.20/\mathrm{CP},3.9/M,2.6/Q_0,1.3/Q_1,0/Y}{\node[left]at(-.1,\y+.34){$\lbl$};}
+ \draw(0,5.20)--(.5,5.2);
+ \foreach\n in{1,...,9}{
+  \draw(\n-.5,5.2)--(\n-.5,5.90)--(\n,5.90)--(\n,5.2)--(\n+.5,5.2);
+  }
+ \draw(0,3.9)--(1,3.9)--(1,4.6)--(3.5,4.6)--(3.5,3.9)--(9.5,3.9);
+ \foreach\n in{1,4,5,6,7,8,9}{\draw[thin,dashed](\n,5.2)--(\n,0);}
+
+ \foreach\y in{2.60,1.30,0}{\draw(0,\y)--(9.5,\y);}
+
+\end{tikzpicture}\end{center}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据六页闭卷试题整理，校名、学年、学期和卷别未显示，暂按期末 A 卷收录。}
+\NWField{专业}{25mm}\quad\NWField{年级}{20mm}\quad 层次：本科
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c|ccccccc|cccc|cc}
+题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 卷面 & 折合 80\% & 平时 10\% & 实验 10\% & 总成绩 & 评卷人\\\hline
+分数 & 20 & 10 & 10 & 15 & 15 & 15 & 15 & 100 & 80 & 10 & 10 & 100 & \\\hline
+得分 & & & & & & & & & & & & & \\[3pt]
+\end{tabular}
+\end{center}
+\NWPart{一、填空}{每题 2 分，共 20 分}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3mm]
+ \item $(842)_{10}=(\NWBlank[32mm])_2=(\NWBlank)_{16}$。
+ \item $(30.7)_{10}=(\NWBlank[34mm])_{\text{余三BCD}}=(\NWBlank[34mm])_{\text{8421BCD}}$。
+ \item $F=A\bar B+C\bar D$，则它的非函数是 \NWBlank[43mm]。
+ \item 组合逻辑电路中的竞争冒险是指当逻辑门有 \NWBlank 输入信号同时向 \NWBlank 状态变化时，输出端可能产生 \NWBlank 现象。
+ \item 组合逻辑电路的逻辑特点是，任意时刻的输出状态仅取决于该时刻的 \NWBlank 输入状态，而与信号作用前的电路 \NWBlank。
+ \item 十六路数据选择器，其地址输入（选择控制输入）端有 \NWBlank 个。
+ \item 对于 JK 触发器，若 $J=K$，则可完成 \NWBlank 触发器的逻辑功能。若 $K=\bar J$，则可完成 \NWBlank 触发器的逻辑功能。
+ \item 由两个与非门构成的基本 RS 触发器的特征方程是 $Q^{n+1}=$ \NWBlank[32mm]，约束方程是 \NWBlank[29mm]。
+ \item RAM 和 ROM 有三组信号线，它们是 \NWBlank、\NWBlank、\NWBlank。
+ \item 一个存储矩阵有 64 行、64 列，则存储矩阵的存储容量为 \NWBlank 个存储单元。
+\end{enumerate}
+
+\newpage
+\NWPart{二、用卡诺图化简}{10 分}
+用卡诺图将下面函数化简成最简与或表达式，
+\[
+ F=A\bar B CD+D(\bar B\bar C D)+(A+C)B\bar D+\bar A(\bar B+C),
+\]
+并画出简化表达式的逻辑电路图。
+\NWSpace{83mm}
+\NWPart{三、一位全加器}{10 分}
+用四选一数据选择器及门电路实现一位二进制全加运算。
+\begin{flushright}
+\begin{tikzpicture}[wire]\mFour{0}{0}{Y}\end{tikzpicture}
+\end{flushright}
+\NWSpace{37mm}
+
+\newpage
+\NWPart{四、BCD 码检测电路}{15 分}
+设 8421 BCD 码对应的十进制数为 $X$，当 $X\le2$，或 $X\ge7$ 时电路输出 $F$ 为高电平，否则为低电平。试设计该电路，并用与非门实现。
+\NWSpace{79mm}
+\NWPart{五、数据选择器与译码器}{15 分}
+如图所示为由八选一数据选择器实现的函数 $F$。
+
+（1）试写出 $F$ 的表达式。
+
+（2）用 3--8 译码器 74LS138 及与非门实现函数 $F$。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \draw(0,0)rectangle(3.48,7.61);
+ \node at(2.33,7.19){MUX};
+ \draw(-1.40,7.16)node[left]{0}--(-.18,7.16)node[midway,above]{$\overline{\rm ST}$};
+ \Nout{-.09}{7.16}\node[right]at(.06,7.16){EN};
+ \foreach \n/\v in{0/C,1/B,2/A}{
+  \draw(-1.40,6.51-.54*\n)node[left]{$\v$}--(0,6.51-.54*\n)node[right]{$A_\n$};}
+ \draw(1.12,6.51)--(1.33,6.51)--(1.33,5.43)--(1.12,5.43);
+ \node at(2.18,5.96){$G\frac07$};
+ \foreach\n/\v in{0/1,1/1,2/D,3/D,4/\bar D,5/\bar D,6/0,7/0}{
+  \draw(-1.40,4.59-.56*\n)node[left]{$\v$}--(0,4.59-.56*\n)node[right]{$D_\n$};}
+ \draw(3.48,5.08)--(4.68,5.08)node[midway,below]{$Y$}node[right]{$F$};
+ \Nout{3.57}{2.33}\draw(3.66,2.33)--(4.68,2.33)node[midway,below]{$\overline Y$};
+ \decodeB{8.21}{.55}
+\end{tikzpicture}
+\end{center}
+\NWSpace{27mm}
+\newpage
+\NWPart{六、同步单稳触发器}{15 分}
+同步单稳触发器如图所示，设主从 J-K 触发器初始状态 $Q_0=Q_1=0$，试画出在图中所示 CP 和 $M$ 作用下 $Q_0$、$Q_1$ 和 $Y$ 的波形。
+\begin{center}
+\begin{tikzpicture}[wire,x=.92cm]
+ \ffJK{2.91}{2.04}{0}\ffJK{7.62}{2.04}{1}
+ \draw(-.96,4.21)node[port]{}node[left]{CP}--(7.08,4.21);
+ \draw(-.96,2.89)node[port]{}node[left,align=center]{$M$\\输入脉冲}--(2.12,2.89)to[jump](2.44,2.89)--(2.91,2.89);
+ \draw(2.28,4.21)node[dot]{}--(2.28,2.04)--(2.73,2.04);
+ \draw(.56,2.89)node[dot]{}--(.56,2.41) (.56,1.41)--(.56,1.19)--(2.91,1.19);
+ \draw(.06,1.59)rectangle(1.06,2.41);\node at(.56,2.00){1};\Nout{.56}{1.50}
+ \draw(7.08,4.21)--(7.08,2.04)--(7.44,2.04);
+ \draw(4.61,2.89)--(6.92,2.89)to[jump](7.24,2.89)--(7.62,2.89);
+ \draw(4.79,1.19)--(5.55,1.19)to[jump](5.87,1.19)--(7.62,1.19);
+ \draw(5.71,2.89)node[dot]{}--(5.71,.42)--(10.27,.42);
+ \draw(9.5,1.19)--(10.27,1.19);
+ \draw(10.27,.15)rectangle(11.48,1.46);\node at(10.875,.80){\&};
+ \draw(11.48,.80)--(12.32,.8)node[port]{}node[right,align=center]{$Y$\\输出脉冲};
+\end{tikzpicture}
+\end{center}
+\monocp
+\NWNote{原图中 $M$ 的上升沿与 CP 的首个下降沿重合，未注明这一时刻的采样约定。}
+\NWPart{七、同步五进制计数器}{15 分}
+采用 JK 触发器设计具有自启动特性的同步五进制计数器。已知状态转移过程的编码是
+\[
+ 110\longrightarrow011\longrightarrow100\longrightarrow001
+ \longrightarrow101\longrightarrow110 ,
+\]
+请画出计数器的逻辑图。
+\NWSpace{43mm}
+
+\end{document}

@@ -1,0 +1,65 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWPart{一、填空题}{每小题 3 分，共计 15 分}
+\NWItem{1.} $\dfrac{1-\mathrm i}{2}$ 的幅角是\NWBlank[43mm]。
+\NWItem{2.} $\operatorname{Ln}(-+\mathrm i)$ 的主值是\NWBlank[43mm]。
+\NWItem{3.} $a=$\NWBlank[19mm]，$f(z)=x^2+2xy-y^2+\mathrm i(ax^2+2xy+y^2)$ 在复平面内处处解析。
+\NWItem{4.} $z=0$ 是 $\dfrac{z-\sin z}{z^3}$ 的\NWBlank[17mm]极点。
+\NWItem{5.} $f(z)=\dfrac1z$，$\operatorname{Res}[f(z),\infty]=$\NWBlank。
+\NWNote{第 2 题原式中减号与加号相邻，是否缺项待核。第 4 题分母为 $z^3$，题干中的“极点”存疑。}
+\NWPart{二、选择题}{每小题 3 分，共计 15 分}
+\NWItem{1.} 解析函数 $f(z)=u(x,y)+\mathrm i v(x,y)$ 的导函数为\NWPick。
+\NWTwo{$f'(z)=u_y+\mathrm i v_x$}{$f'(z)=u_x-\mathrm i u_y$}{$f'(z)=u_x+\mathrm i v_y$}{$f'(z)=u_x+\mathrm i u_y$}
+\NWItem{2.} $C$ 是正向圆周 $|z|=2$，如果函数 $f(z)=$\NWPick，则 $\displaystyle\oint_C f(z)\,\mathrm{d} z=0$。
+\NWFour{$\dfrac3{z-1}$}{$\dfrac{3z}{z-1}$}{$\dfrac{3z}{(z-1)^2}$}{$\dfrac3{(z-1)^2}$}
+\NWItem{3.} 如果级数 $\displaystyle\sum_{n=1}^\infty c_n z^n$ 在 $z=2\mathrm i$ 点收敛，则级数在\NWPick。
+\NWTwo{$z=-2$ 点条件收敛}{$z=-2\mathrm i$ 点绝对收敛}{$z=1+\mathrm i$ 点绝对收敛}{$z=1+2\mathrm i$ 点一定发散}
+\newpage
+\NWContinue{二、选择题}
+\NWItem{4.} 下列结论正确的是\NWPick。
+\par\hangindent=2.5em （A）如果函数 $f(z)$ 在 $z_0$ 点可导，则 $f(z)$ 在 $z_0$ 点一定解析。
+\par\hangindent=2.5em （B）如果 $\displaystyle\oint_C f(z)\,\mathrm{d} z=0$，其中 $C$ 为复平面内正向封闭曲线，则 $f(z)$ 在 $C$ 所围成的区域内一定解析。
+\par\hangindent=2.5em （C）函数 $f(z)$ 在 $z_0$ 点解析的充分必要条件是它在该点的邻域内一定可以展开成为 $z-z_0$ 的幂级数，而且展开式是唯一的。
+\par\hangindent=2.5em （D）函数 $f(z)=u(x,y)+\mathrm i v(x,y)$ 在区域内解析的充分必要条件是 $u(x,y)$、$v(x,y)$ 在该区域内均为调和函数。
+\NWItem{5.} 下列结论不正确的是\NWPick。
+\NWTwo{$\ln z$ 是复平面上的多值函数}{$\cos z$ 是无界函数}{$\sin z$ 是复平面上的有界函数}{$\mathrm{e}^z$ 是周期函数}
+\NWNote{第 5 题沿用原卷的 $\ln z$ 记号，作答时请说明所用复对数约定。}
+\NWPart{三、按要求完成下列各题}{每小题 8 分，共计 50 分}
+\NWNote{本题共列 5 小题，按每小题 8 分合计 40 分。第（1）题原式末尾多一个右括号，此处按配对排版。}
+\NWItem[3em]{（1）} 设 $f(z)=u(x,y)+\mathrm i(x^2+g(y))$ 是解析函数，且 $f(0)=0$，求 $g(y),u(x,y),f(z)$。
+\NWNote{第（1）题的已知条件可能不足以唯一确定所求函数。}
+\NWSpace{35mm}
+\NWItem[3em]{（2）} 计算 $\displaystyle\oint_C\frac{z}{(z^2+1)(z-\mathrm i)^2}\,\mathrm{d} z$。其中 $C$ 是正向圆周 $|z|=2$。
+\newpage
+\NWContinue{三、按要求完成下列各题}
+\NWItem[3em]{（3）} 计算 $\displaystyle\oint_C\frac{z^2}{1-z}\mathrm{e}^{1/z}\,\mathrm{d} z$，其中 $C$ 是正向圆周 $|z|=2$。
+\NWSpace{34mm}
+\NWItem[3em]{（4）} 利用留数计算 $\displaystyle\oint_C\frac1{(z-1)(z-2)^2}\,\mathrm{d} z$。其中 $C$ 是正向圆周 $|z|=3$。
+\NWSpace{33mm}
+\NWItem[3em]{（5）} 函数 $f(z)=\dfrac{z(z^2-1)(z+2)^3}{(\sin\pi z)^3}$ 在扩充复平面上有什么类型的奇点？如果有极点，请指出它的级。
+\NWSpace{36mm}
+\NWPart{四}{12 分}
+将函数 $f(z)=\dfrac1{z^2(z-1)}$ 在以下区域内展开成罗朗级数。
+\par\hangindent=2.5em （1）$0<|z-1|<1$。\quad（2）$0<|z|<1$。\quad（3）$1<|z|<\infty$。
+\newpage
+\NWPart{五}{10 分}
+用 Laplace 变换求解常微分方程定解问题
+\[
+ \begin{cases}
+ y''(x)-5y'(x)+4y(x)=\mathrm{e}^{-x},\\
+ y(0)=y'(0)=1 .
+ \end{cases}
+\]
+\NWSpace{83mm}
+\NWPart{六}{8 分}
+求 $f(t)=\mathrm{e}^{-\beta|t|}\ (\beta>0)$ 的傅立叶变换，并由此证明
+\[
+ \int_0^{+\infty}\frac{\cos\omega t}{\beta^2+\omega^2}\,\mathrm{d}\omega
+ =\frac{\pi}{2\beta}\mathrm{e}^{-\beta|t|}.
+\]
+\end{document}

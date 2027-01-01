@@ -1,0 +1,182 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\mos}[4]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.48,-.43)--(-.48,.43) (-.65,-.4)--(-.65,.4);
+ \draw(-1,0)--(-.65,0) (0,.68)--(0,.33) (0,-.68)--(0,-.33);
+ \ifnum#4=1
+  \draw[->](0,.33)--(-.48,.33);\draw(-.48,-.33)--(0,-.33);
+ \else
+  \draw[->](-.48,-.33)--(0,-.33);\draw(0,.33)--(-.48,.33);
+ \fi
+\end{scope}}
+\newcommand{\sink}[3]{\draw[fill=white](#1,#2)circle(.36);\draw[->](#1,#2+.28)--(#1,#2-.28);\node[right]at(#1+.4,#2){$#3$};}
+\newcommand{\TW}[1]{\left(\frac{W}{L}\right)_{#1}}
+\newcommand{\iref}{I_{\rm REF}}
+\newcommand{\vdd}{V_{\rm DD}}
+\newcommand{\MirrorTop}{
+ \mos{6.10}{8.28}{-1}{1}\mos{10.93}{8.28}{1}{1}
+ \mos{6.10}{6.49}{-1}{1}\mos{10.93}{6.49}{1}{1}
+ \draw(6.10,8.96)--(6.10,9.29)node[dot]{} (10.93,8.96)--(10.93,9.29)node[dot]{};
+ \draw(6.10,7.60)--(6.10,7.17) (10.93,7.60)--(10.93,7.17);
+ \draw(7.10,8.28)--(9.93,8.28) (9.34,8.28)node[dot]{}--(9.34,7.39)--(10.93,7.39)node[dot]{};
+ \draw(7.10,6.49)--(9.93,6.49);
+
+ \draw(7.67,6.49)node[dot]{}--(7.67,7.39)--(6.10,7.39)node[dot]{};
+
+ \node[left]at(5.93,8.28){$M_9$};\node[right]at(11.10,8.28){$M_{10}$};
+ \node[left]at(5.93,6.49){$M_7$};\node[right]at(11.10,6.49){$M_8$};
+}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{合并两份期末回忆稿，题号依方格稿。横线稿记“模集 25–26”，用西北大学信纸，出题学校待核。两稿未列学期、卷别和分值，暂作 A 卷。填空题回忆不全。}
+\NWPart{一、填空}{}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=1pt]
+ \item PSRR 的定义为 \NWBlank[8cm]。
+ \item 驱动大电容用 \NWBlank（共源／共漏／共栅）。
+ \item 环路增益 $A_L$，开环输出阻抗 $R_{\rm out}$，求闭环增益 \NWBlank。
+ \item 输入噪声谱 $S(j\omega)$，传递函数 $H(j\omega)$，输出噪声谱为 \NWBlank。
+ \item 提高 MOS 截止频率要 \NWBlank（增大／减小）长度 $L$。
+ \item 压摆现象是 \NWBlank（线性／非线性）特征？
+ \item PTAT 电流表达式 \NWBlank[5cm]。
+ \item 差分放大电路可以抑制 \NWBlank 噪声。
+ \item 尾电流源非理想时，CMRR 会 \NWBlank（增大／减小／不变）？
+\end{enumerate}
+\NWNote{第 3 题原记“闭环增益”，所给条件与所求量是否对应待核。第 6 题按“压摆”整理。}
+\NWPart{二、简答}{}
+1．为什么要用 CMFB？它由哪三部分组成？一般在什么地方用？
+\NWSpace{5mm}
+
+2．分析图中的偏置电压为什么有良好的温度跟随特性。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.95cm,y=.87cm]
+ \draw(0,4.70)node[port]{}--(0,1.59);\sink{0}{4.04}{\iref}
+ \Rv{0}{2.39}{R_1}
+ \mos{0}{.91}{-1}{0}\draw(0,.23)--(0,.18);\Gr{0}{.18}
+ \mos{4.05}{.91}{1}{0}\draw(4.05,.23)--(4.05,.18);\Gr{4.05}{.18}
+ \mos{4.05}{3.09}{-1}{0}
+ \draw(4.05,1.59)--(4.05,2.41) (4.05,3.77)--(4.05,4.70)node[port]{};
+ \draw(1,.91)--(3.05,.91) (0,3.40)node[dot]{}--(1.61,3.40)--(1.61,.91)node[dot]{};
+ \mos{8.19}{.91}{1}{0}\draw(8.19,.23)--(8.19,.18);\Gr{8.19}{.18}
+ \mos{8.19}{2.69}{1}{0}
+ \draw(8.19,1.59)--(8.19,2.01) (8.19,1.82)node[dot]{}--(6.58,1.82)--(6.58,.91)node[dot]{}--(7.19,.91);
+ \draw(3.05,.91)node[dot]{}--(3.05,-.55)--(5.29,-.55)--(5.29,.91)--(6.58,.91);
+ \draw(8.19,3.37)--(8.19,4.70)node[port]{}node[above]{$V_{\rm DD}$};
+ \Rv{8.19}{4.05}{}
+ \draw(8.19,4.58)node[dot]{}--(6.81,4.58)--(6.81,2.69)--(7.19,2.69);
+ \draw(8.19,3.47)node[dot]{}--(6.96,3.47)to[jump](6.66,3.47)--(5.74,3.47)node[dot]{}node[above]{$V_b$}--(5.74,3.09)--(5.05,3.09);
+ \node[right,align=left]at(9.06,2.65){图据方格稿重绘。\\横线稿仅绘右支路，\\取电阻下端为 $V_b$。\\“温度跟随”据两稿\\合读，字迹待核。};
+\end{tikzpicture}
+\end{center}
+\newpage
+\NWPart{三、MOS 管的宽长比}{横线稿大题 1}
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[wire,font=\small]
+ \mos{2.28}{3.15}{1}{1}\mos{2.28}{1.06}{1}{0}
+ \draw(1.28,3.15)--(.58,3.15)--(.58,1.06)--(1.28,1.06);
+ \draw(2.28,3.83)--(2.28,4.37)node[port]{}node[above]{$\vdd$}
+ (2.28,.38)--(2.28,.24);\Gr{2.28}{.24}
+ \draw(2.28,2.47)--(2.28,1.74) (.58,2.1)node[dot]{}--(2.28,2.1)node[dot]{}--(3.44,2.1)node[port]{}node[right]{$V_{\rm out}$};
+ \draw[->](3.21,4.05)--(3.21,2.68)node[midway,right]{$I_D$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}
+已知 $\vdd=3\,\mathrm V$，$V_{\rm out}=1\,\mathrm V$，
+$I_D=50\,\mu\mathrm A$。求 NMOS 和 PMOS 两管各自的 $W/L$。
+\par\NWNote{两稿均未列工艺参数。}\NWSpace{20mm}
+\end{minipage}
+\NWPart{四、两管串联偏置}{横线稿大题 2}
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[wire,font=\small]
+ \mos{2.98}{5.23}{1}{1}\mos{2.98}{3.74}{1}{1}
+ \draw(2.98,5.91)--(2.98,6.10)node[port]{}node[above]{$\vdd$}
+ (2.98,4.55)--(2.98,4.42) (2.98,3.06)--(2.98,.08);
+ \node[right]at(3.05,5.23){$M_1$};\node[right]at(3.05,3.74){$M_2$};
+ \Rv{2.98}{2.12}{R}\sink{2.98}{.82}{\iref}\Gr{2.98}{.08}
+ \draw(1.98,5.23)--(.48,5.23)--(.48,2.85)--(1.17,2.85)to[jump](1.47,2.85)--(2.98,2.85)node[dot]{};
+ \draw(1.98,3.74)--(1.32,3.74)--(1.32,1.39)--(2.98,1.39)node[dot]{};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}
+分析图中 $\iref R$ 应满足什么条件。用 $V_{\rm GS}$、$|V_{\rm TH,p}|$ 表示它的最大、最小值。
+\par\NWNote{栅极引线交叉处未见连接点。按横线稿，上管栅接电阻上端，下管栅接电阻下端。}
+\NWSpace{20mm}
+\end{minipage}
+\NWPart{五、两级放大器}{横线稿大题 3}
+\begin{center}
+\begin{tikzpicture}[wire]
+ \draw(-.90,1.84)node[port]{}--(0,1.84) (0,.72)--(0,2.96)--(2.90,1.84)--cycle;
+ \draw(2.90,1.84)--(5.92,1.84) (5.92,.72)--(5.92,2.96)--(8.82,1.84)--cycle;
+ \draw(8.82,1.84)--(11.35,1.84)node[port]{}node[right]{$V_{\rm out}$};
+ \node at(.48,1.84){$A_0$};\node at(6.40,1.84){$A_0$};
+ \Rh{1.63}{1.84}{}\Rh{7.55}{1.84}{}
+ \node[above]at(1.63,2.58){$2R_0$};\node[above]at(7.55,2.58){$R_0$};
+ \draw(4.27,1.84)node[dot]{}node[above]{$X$（A）}--(4.27,.19);\Cv{4.27}{.97}{C_0}\Gr{4.27}{.19}
+ \draw(10.07,1.84)node[dot]{}node[above]{$Y$（B）}--(10.07,.19);\Cv{10.07}{.97}{2C_0}\Gr{10.07}{.19}
+\end{tikzpicture}
+\end{center}
+（1）分析系统的 $\omega_{-3\,{\rm dB}}$ 和单位增益角频率 $\omega_u$（GBW）。
+
+（2）若在 $X,Y$ 间跨接一个 $C_0$ 电容，重新分析 $\omega_{-3\,{\rm dB}}$ 和 $\omega_u$（主极点近似）。
+\NWNote{横线稿将两级增益都记作 $A_0$，节点标为 A、B，增益极性未注明。}\NWSpace{18mm}
+\newpage
+\NWPart{六、放大电路的尺寸与跨导}{横线稿大题 4}
+\begin{center}
+\begin{tikzpicture}[wire,font=\small,x=.94cm]
+ \draw(-1.07,9.29)--(12.13,9.29)node[right]{$\vdd$};
+ \mos{1.27}{8.28}{1}{1}
+ \draw(1.27,9.29)node[dot]{}--(1.27,8.96) (1.27,7.60)--(1.27,7.09)node[dot]{};
+ \draw(.27,8.28)--(-.44,8.28)node[port]{}node[left]{$V_{b3}$};
+ \node[right]at(1.38,8.28){$M_{11}$};
+ \mos{-.23}{6.13}{1}{1}\mos{2.77}{6.13}{-1}{1}
+ \draw(-.23,6.81)--(-.23,7.09)--(2.77,7.09)--(2.77,6.81);
+ \draw(-1.23,6.13)--(-1.94,6.13)node[port]{}node[above]{$V_{\rm in1}$};
+ \draw(3.77,6.13)--(4.29,6.13)node[port]{}node[above]{$V_{\rm in2}$};
+ \node[right]at(-.14,6.13){$M_1$};\node[left]at(2.64,6.13){$M_2$};
+ \MirrorTop
+ \mos{6.10}{3.72}{-1}{0}\mos{10.93}{3.72}{1}{0}
+ \mos{6.10}{1.25}{-1}{0}\mos{10.93}{1.25}{1}{0}
+ \draw(6.10,5.81)--(6.10,4.40) (10.93,5.81)--(10.93,4.40);
+ \draw(6.10,3.04)--(6.10,1.93) (10.93,3.04)--(10.93,1.93);
+ \draw(7.10,3.72)--(9.93,3.72)node[midway,above]{$V_{b2}$};
+ \draw(7.10,1.25)--(9.93,1.25)node[midway,above]{$V_{b1}$};
+ \draw(6.10,.57)--(6.10,.24)--(10.93,.24)--(10.93,.57);\Gr{8.51}{.24}
+ \draw(-.23,5.45)--(-.23,2.27)--(6.10,2.27)node[dot]{};
+ \draw(2.77,5.45)--(2.77,2.68)--(5.92,2.68)to[jump](6.28,2.68)--(10.93,2.68)node[dot]{};
+ \node[left]at(5.93,3.72){$M_5$};\node[right]at(11.10,3.72){$M_6$};
+ \node[left]at(5.93,1.25){$M_3$};\node[right]at(11.10,1.25){$M_4$};
+ \draw(10.93,5.13)node[dot]{}--(13.00,5.13)node[port]{}node[above]{$V_{\rm out}$};
+ \draw(12.35,5.13)node[dot]{}--(12.35,3.13);\Cv{12.35}{4.14}{C_L}\Gr{12.35}{3.13}
+\end{tikzpicture}
+\end{center}
+
+已知
+\[
+ \vdd=3\,\mathrm V,\qquad V_{b1}=1.2\,\mathrm V,\qquad V_{b2}=2\,\mathrm V,\qquad V_{b3}=1.5\,\mathrm V,
+\]
+\[
+ \TW{3\text{--}6}=\frac{4\,\mu\mathrm m}{1\,\mu\mathrm m},\qquad
+ \TW{7\text{--}10}=9\,\mu\mathrm m,\qquad L_{11}=1\,\mu\mathrm m.
+\]
+（1）若压摆率为 $50\,\mathrm{V}/\mu\mathrm s$，求 $M_{11}$ 的 $W_{11}$。
+\NWSpace{12mm}
+
+（2）若 $A_v=100$，求 $\TW{1,2}$。
+\NWSpace{14mm}
+\NWNote{方格稿中 $M_7$ 的栅线向上，接点不清，图按接至 $M_9$ 与 $M_7$ 之间的节点重绘。$M_7$ 至 $M_{10}$ 的宽长比带长度单位，照录。两稿未列工艺参数和 $C_L$ 的数值。}
+\NWNote{横线稿另记 $M_7$ 至 $M_{10}$ 为威尔逊电流镜，提到图中未见的 $V_{b4}$。该稿第（1）问记为求 $I_{\mathrm{SS}}$ 对应的宽长比，第（2）问记为已知 $A_v=100$，求 $g_{m1,2}$。}
+
+\end{document}

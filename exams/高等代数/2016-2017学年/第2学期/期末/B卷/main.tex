@@ -1,0 +1,75 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWInstruction{答案一律写在答题纸上，否则无效！}
+\NWNote{原件为一张双栏照片。横线为原题填空处，$\square$ 表示原图无法辨清的字符。为保留题意，部分模糊字符以字母暂代，均在题下注明。}
+\NWPart{一、填空题}{每小题 4 分，共 20 分}
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em]
+\item 当 $t=\NWBlank[21mm]$ 时，实二次型
+\[
+ f(x_1,x_2,x_3)=x_1^2+x_2^2+5x_3^2+2\,\square-2\,\square+4\,\square
+\]
+是正定的。
+\NWNote{参数暂记为 $t$。三个交叉项中的参数位置和变量下标待核。}
+\item 设 $A$ 既是正交阵又是正定阵，则 $|A|=\NWBlank[18mm]$。
+\NWNote{原图第二个矩阵条件暂读为“正定阵”。}
+\item 若三阶方阵 $A$ 的特征值为 $1,2,3$，则 $A$ 的主对角线元素之和等于\NWBlank[17mm]。
+\item 设线性变换 $T$ 在基 $\alpha_1,\alpha_2$ 下的矩阵为
+$\begin{bmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{bmatrix}$，
+则 $T$ 在基 $\alpha_{\square},\alpha_{\square}+\alpha_{\square}$ 下的矩阵为\NWBlank[25mm]。
+\NWNote{原矩阵的元素按行列位置标注，新基的下标待核。}
+\item 设 $V$ 是 $P^{n\times n}$ 中全体对称矩阵构成的数域 $P$ 上的线性空间，则 $\dim V=\NWBlank[18mm]$。
+\end{enumerate}
+\NWPart{二、}{10 分}
+设 $\alpha_1=(1,2,1,0)$，$\alpha_2=(-1,1,1,1)$，$\beta_1=(2,-1,0,1)$，$\beta_2=(1,-1,u,v)$。求 $L(\alpha_1,\alpha_2)$ 和 $L(\beta_1,\beta_2)$ 的交的基和维数。
+\NWNote{$\beta_2$ 的末两个分量暂记为 $u,v$，原图疑为 $3,7$。}
+\NWPart{三、}{10 分}
+设 $A=\begin{bmatrix}1&4&2\\0&-3&4\\0&4&3\end{bmatrix}$，求 $A^n$。
+\NWNote{幂的上标模糊，暂记为 $n$。}
+\newpage
+\NWPart{四、}{10 分}
+证明：每个 $n$ 维线性空间都可以表示为 $n$ 个一维子空间的直和。
+\NWPart{五、}{10 分}
+设 $A$ 是正定矩阵。证明：对于任意的正整数 $k$，存在正定矩阵 $B$ 使得 $A=B^k$。
+\NWPart{六、}{10 分}
+设 $T$ 是数域 $P$ 上 $n$ 维线性空间 $V$ 的一个线性变换。证明：若 $T$ 在任意一组基下的矩阵都相等，则 $T$ 是数乘变换。
+\NWPart{七、}{10 分}
+设 $\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4$ 为四维空间 $V$ 的一组基，线性变换 $T$ 在这组基下的矩阵为
+\[
+ A=\begin{bmatrix}
+ 1&0&2&1\\
+ -1&2&1&p\\
+ 1&2&1&q\\
+ 2&-2&1&-2
+ \end{bmatrix}.
+\]
+\begin{enumerate}[label=（\arabic*）,leftmargin=3em]
+\item 求 $T$ 在基 $\eta_1,\eta_2,\eta_3,\eta_4$ 下的矩阵。
+\item 求 $T$ 的核与值域。
+\end{enumerate}
+\NWNote{末列中间两数暂记为 $p,q$。第（1）问原列出新基的展开式，首式可辨为
+$\eta_1=\varepsilon_{\square}-2\varepsilon_{\square}+\varepsilon_{\square}$。其余各式的下标、符号模糊，换基条件待补。}
+\NWPart{八、}{10 分}
+设 $\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4$ 为欧氏空间 $V$ 的一组基，$V_1=L(\alpha_1,\alpha_2,\alpha_3)$，其中
+\[
+ \alpha_1=\varepsilon_{\square}+\varepsilon_{\square},\quad
+ \alpha_2=\varepsilon_{\square}-\varepsilon_{\square}+\varepsilon_{\square},\quad
+ \alpha_3=2\varepsilon_{\square}+\varepsilon_{\square}+\varepsilon_{\square}.
+\]
+求 $V_1$ 的一组标准正交基。
+\NWNote{三个展开式的下标和原基的限定语待核。}
+\NWPart{九、}{10 分}
+求下列 $\lambda$-矩阵的行列式因子、不变因子以及初等因子。
+\[
+ \begin{bmatrix}
+ 1-\lambda&\lambda^r&\lambda\\
+ \lambda&\lambda&-\lambda\\
+ 1+\lambda^s&\lambda^t&-\lambda^u
+ \end{bmatrix}
+\]
+\NWNote{第一行中项和第三行各项的指数分别暂记为 $r,s,t,u$，原卷数值看不清。}
+\end{document}
