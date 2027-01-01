@@ -1,0 +1,267 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\newcommand{\ChoiceLong}[4]{%
+  \par\nobreak A.\ #1\par\nobreak B.\ #2\par\nobreak C.\ #3\par\nobreak D.\ #4\par}
+\begin{document}
+\input{archive.tex}
+\NWNote{据七页整理稿《Python 2026计科期末》转录。年份仅据题头，未列分值。各段代码独立阅读，编程题保留 7-1 至 7-4 的原编号。校属待核。未标卷别，暂按 A 卷。}
+\NWPart{一、单项选择题}{共 19 题}
+\NWItem{1.} 执行以下代码并输入 75 和 0 之后，输出结果是什么？
+\begin{Code}
+def main():
+    try:
+        total = int(input("Enter total cost of items? "))
+        num_items = int(input("Number of items "))
+        average = total / num_items
+    except ZeroDivisionError:
+        print('ERROR: cannot have 0 items')
+    except ValueError:
+        print('ERROR: number of items cannot be negative')
+main()
+\end{Code}
+\ChoiceLong{\texttt{ERROR: cannot have 0 items}}{\texttt{ERROR: number of items can't be negative}}{\texttt{0}}{无显示内容。无 print 语句显示 average 变量}
+\NWItem{2.} \texttt{print(type(lambda:3))} 的输出结果是 \NWBlank[17mm] 。
+\NWTwo{\texttt{<class 'function'>}}{\texttt{<class 'int'>}}{\texttt{<class 'NoneType'>}}{\texttt{<class 'float'>}}
+\NWItem{3.} 在 Python 中，对于函数定义代码的理解，正确的理解是 \NWBlank[17mm] 。
+\ChoiceLong{必须存在形参}{必须存在 return 语句}{形参和 return 语句都是可有可无的}{形参和 return 语句要么都存在，要么都不存在}
+\NWItem{4.} 函数可以改变哪种数据类型的实参？
+\NWFour{int}{string}{list}{float}
+\NWItem{5.} 关于类和对象的关系，下列描述正确的是\NWPick。
+\ChoiceLong{类是面向对象的核心}{类是现实中事物的个体}{对象是根据类创建的，并且一个类只能对应一个对象}{对象描述的是现实的个体，它是类的实例}
+\newpage
+\NWContinue{一、单项选择题}
+\NWItem{6.} 构造方法的作用是\NWPick。
+\NWFour{一般成员方法}{类的初始化}{对象的初始化}{对象的建立}
+\NWItem{7.} 下列程序运行输出结果为 \NWBlank[17mm] 。
+\begin{Code}
+import math
+def factors(x):
+    y=int(math.sqrt(x))
+    for i in range(2,y+1):
+        if (x % i == 0):
+            print(i,end=' ')
+            factors(x//i)
+            break
+        else:
+            print(x,end=' ')
+    return
+factors(18)
+\end{Code}
+\NWFour{\texttt{3 2 3}}{\texttt{2 9 3}}{\texttt{3 6 3}}{\texttt{2 3 6}}
+\NWItem{8.} 下面程序的输出是 \NWBlank[17mm] 。
+\begin{Code}
+g=1
+lo=1
+def outer():
+    lo=2
+    def inner():
+        global g
+        nonlocal lo
+        lo=5
+    inner()
+    print(lo)
+outer()
+\end{Code}
+\NWFour{1}{2}{5}{其他答案}
+\NWItem{9.} 如下程序片段，在方法 \texttt{showVariable()} 中出现错误的语句是\NWPick。
+\begin{Code}
+class MyClass:
+    def __init__(self):
+        x = 30
+        MyClass.x = 1
+        self.x = 2
+        self.__x = 3
+
+    def showVariable(self):
+        print(x)
+        print(MyClass.x)
+        print(self.x)
+        print(self.__x)
+\end{Code}
+\NWTwo{\texttt{print(x)}}{\texttt{print(MyClass.x)}}{\texttt{print(self.x)}}{\texttt{print(self.\_\_x)}}
+\newpage
+\NWContinue{一、单项选择题}
+\NWItem{10.} 若有 \texttt{week=\{1:'Mon',3:'Wen',4:'Thu', 2:'Tue',5:'Fri'\}}，则以下语句中能够按降序输出字典的键的是\NWPick。
+\ChoiceLong{\texttt{print(sorted(week.keys()))}}{\texttt{print(sorted(week,reverse=True))}}{\texttt{print(sorted(week.values()))}}{\texttt{print(sorted(week.items(),reverse=True))}}
+\NWItem{11.} 若有 \texttt{s1=\{3,6,8\}} 与 \texttt{s2=\{2,3,6,8\}}，则以下表达式中结果为 True 的是\NWPick。
+\NWFour{\texttt{s1>s2}}{\texttt{s1>=s2}}{\texttt{s1==s2}}{\texttt{s1!=s2}}
+\NWItem{12.} 对于正确的表达式 \texttt{a[2]}，a 不可能是以下哪个类型？
+\NWFour{列表}{元组}{集合}{字符串}
+\NWItem{13.} 在执行如下代码后输入一个字符串，其中\NWPick{}能逆序输出 s 字符串。
+\begin{Code}
+s=input()
+\end{Code}
+\NWFour{\texttt{s[-1:]}}{\texttt{s[-1::]}}{\texttt{s[-1:0:-1]}}{\texttt{s[-1::-1]}}
+\NWItem{14.} 函数如下，下面\NWPick{}在调用函数时会报错。
+\begin{Code}
+def showNumber(numbers):
+    for n in numbers:
+        print(n)
+\end{Code}
+\NWTwo{\texttt{showNumer([2,4,5])}}{\texttt{showNumber('abcesf')}}{\texttt{showNumber(3.4)}}{\texttt{showNumber((12,4,5))}}
+\NWNote{第 14 题的函数名在选项中有不同拼法。按原稿逐项判断，可能有多项报错。}
+\NWItem{15.} 下述代码所实现的功能是\NWPick。
+\begin{Code}
+scores = ['小明',99.5, 100, 97.5, 100, 100, 99.5]
+sum = sum(scores[1:])
+print(sum)
+\end{Code}
+\ChoiceLong{输出列表中编号为 1 的元素}{输出列表中第一位数字和最后一位数字的和}{截取列表中元素 \texttt{[99.5, 100, 97.5, 100, 100, 99.5]} 并进行累加之后得到总和，最后输出总和}{从列表中随便输出一位元素}
+\newpage
+\NWContinue{一、单项选择题}
+\NWItem{16.} 关于字符串的说法中，下列描述错误的是\NWPick。
+\ChoiceLong{字符串创建后可以被修改}{字符串可以使用单引号、双引号和三引号定义}{转义字符 \texttt{\textbackslash{}n} 表示换行}{用 \% 格式字符串时，格式符均由 \% 和说明转换类型的字符组成}
+\NWItem{17.} 以下代码的执行结果是\NWPick。
+\begin{Code}
+a={i for i in range(1,10)}
+b={i for i in range(12) if i%2==1}
+print(a-b)
+\end{Code}
+\ChoiceLong{\texttt{\{2, 4, 6, 8, 11\}}}{\texttt{\{1, 2, 3, 4, 5, 6, 7, 8, 9, 11\}}}{\texttt{\{1, 3, 5, 7, 9\}}}{\texttt{\{2, 4, 6, 8\}}}
+\NWItem{18.} 在一个函数中如局部变量与全局变量同名，则 \NWBlank[17mm] 。
+\NWTwo{局部变量屏蔽全局变量}{全局变量屏蔽局部变量}{局部变量和全局变量都不可使用}{程序出错，不能运行}
+\NWItem{19.} 下面程序运行的显示结果是什么？
+\begin{Code}
+class Count:
+    def __init__(self, count = 0):
+        self.__count = count
+
+c1 = Count(2)
+c2 = Count(2)
+print(id(c1) == id(c2), end = " ")
+
+s1 = "Good"
+s2 = "Good"
+print(id(s1) == id(s2))
+\end{Code}
+\NWFour{\texttt{True False}}{\texttt{True True}}{\texttt{False True}}{\texttt{False False}}
+\NWNote{第 19 题中相同字符串字面量是否共用对象会受解释器和执行环境影响。}
+
+\newpage
+\NWPart{二、填空题}{共 5 题}
+\NWItem{1.} 补全代码。
+\begin{Code}
+a = ['210123','Dora',17,True,[['Math',74],['Physics',90]],True]
+\end{Code}
+
+上述代码给出了一个嵌套的列表 a，请完成下述填空题。
+\begin{itemize}
+\item 列表中元素 17 的正数下标是 \NWBlank[17mm]，负数下标是 \NWBlank[17mm]。
+\item 在元素 17 之前插入值为 \texttt{'female'} 的元素，代码为 \texttt{a.}\NWBlank[17mm]\texttt{(}\NWBlank[17mm]\texttt{,'female')}。
+\end{itemize}
+\NWItem{2.} 要正常运行以下程序，在（1）处填上合适的单词。
+\begin{Code}
+class Person(object):
+    def __init__(（1）,name,gender,birth):
+        self.name = name
+        self.gender = gender
+        self.birth = birth
+xiaoming = Person('Xiao Ming', 'Male', '1990-1-1')
+print(xiaoming.name)
+\end{Code}
+
+填空（1）\enspace\NWBlank[17mm]。
+
+\NWItem{3.} 下面关于嵌套函数程序的输出是 \NWBlank[17mm]。
+\begin{Code}
+def outer(n):
+    k=8
+    def inner(x):
+        t=x**n+k
+        return t
+    return inner(n)
+
+print(outer(5))
+\end{Code}
+
+\newpage
+\NWContinue{二、填空题}
+\NWItem{4.} 在 Python 中，函数是对象，可以像其他数据对象一样使用。下面程序的输出是 \NWBlank[17mm]。
+\begin{Code}
+def func1():
+    print("11",end=" ")
+
+def func2():
+    print("22",end=" ")
+
+def func3():
+    print("33",end=" ")
+
+funclist=[func1,func2,func3]
+for func in funclist:
+    func()
+\end{Code}
+
+\NWItem{5.} 下面程序的运行结果是（如程序错误写“error”）\NWBlank[17mm]。
+\begin{Code}
+b,c=3,4
+def g_func():
+    a=b*c
+    b=b+1
+    d=a
+    print(a,b,end=" ")
+g_func()
+print(b,c)
+\end{Code}
+
+
+\newpage
+\NWPart{三、编程大题}{原编号 7-1 至 7-4}
+\NWItem[3em]{7-1} \textbf{判断两个字符串是否为变位词}
+
+如果一个字符串是另一个字符串的重新排列组合，那么这两个字符串互为变位词。比如，“heart”与“earth”互为变位词，“Mary”与“arMy”也互为变位词。
+
+输入格式\quad 第一行输入第一个字符串，第二行输入第二个字符串。
+
+输出格式\quad 输出“yes”，表示是互换词，输出“no”，表示不是互换词。
+\begin{center}
+\begin{tabular}{ll}\toprule 输入样例 1&输出样例 1\\\midrule
+\texttt{Mary}&\texttt{yes}\\
+\texttt{arMy}&\\\bottomrule\end{tabular}
+\end{center}
+\NWSpace{56mm}
+\NWItem[3em]{7-2} \textbf{求出歌手的得分}
+输入一个正整数 $n$（$n>4$），再输入 $n$ 个实数，求出歌手的得分（保留 2 位小数）。设一歌唱评奖晚会上有 $n$ 个评委为歌手打分。评分规则为每个评委依次打分，再去掉 2 个最高分和 2 个最低分，计算余下的分数平均值为歌手的得分。
+
+输入格式\quad 在第一行中输入 $n$，在第二行中输入 $n$ 个分数。
+
+输出格式\quad 在一行中输出平均分数。
+\begin{center}
+\begin{tabular}{ll}\toprule 输入样例&输出样例\\\midrule
+\texttt{10}&\texttt{aver=8.50}\\
+\texttt{10 10 9 9 9 8 8 8 7 7}&\\\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\NWContinue{三、编程大题}
+\NWItem[3em]{7-3} \textbf{四则运算（用字典实现）}
+四则运算（用字典实现），比较 C 语言的 switch 语句。
+
+输入格式\quad 在一行中输入一个数字，在一行中输入一个四则运算符（\texttt{+, -, *, /}），在一行中输入一个数字。
+
+输出格式\quad 在一行中输出运算结果（小数保留 2 位）。
+\begin{center}
+\begin{tabular}{llll}\toprule 输入样例 1&输出样例 1&输入样例 2&输出样例 2\\\midrule
+\texttt{7}&\texttt{2.33}&\texttt{10}&\texttt{divided by zero}\\
+\texttt{/}&&\texttt{/}&\\
+\texttt{3}&&\texttt{0}&\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSpace{54mm}
+\NWItem[3em]{7-4} \textbf{列表去重}
+输入一个列表，去掉列表中重复的数字，按原来次序输出！
+
+输入格式\quad 在一行中输入列表。
+
+输出格式\quad 在一行中输出不重复列表元素。
+\begin{center}
+\begin{tabular}{ll}\toprule 输入样例&输出样例\\\midrule
+\texttt{[4,7,5,6,8,6,9,5]}&\texttt{4 7 5 6 8 9}\\\bottomrule
+\end{tabular}
+\end{center}
+\par\medskip
+\end{document}

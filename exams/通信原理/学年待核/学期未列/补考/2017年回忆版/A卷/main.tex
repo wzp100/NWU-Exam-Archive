@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据 2017 年补考手抄稿、打字稿合校。学年、校属待核，未列学期、卷别及分值，暂按 A 卷归档。}
+\NWPart{一、选择与填空}{原整理稿题名“选择”}
+\begin{enumerate}[itemsep=4pt]
+\item 一系统具有理想低通特性，传输最高码元速率为 $9600$ 波特。系统传输波形在抽样值上不受前后码元干扰，系统截止频率应该为\NWPick。
+\NWFour{4800 Hz}{9600 Hz}{14400 Hz}{19200 Hz}
+\item 产生频率选择性衰落的原因是\NWPick。
+\NWFour{幅频畸变}{相频畸变}{多径传播}{瑞利衰落}
+\item 对于 A 律 13 折线 PCM 编码器，7 位非线性编码与 11 位线性编码的等效条件是保证\NWPick 区间量化间隔相同。
+\NWFour{大信号}{小信号}{大部分信号}{全部信号}
+\item 部分响应系统采用“预编码—相关编码—模二判决”的目的是\NWBlank[5cm]。
+\item 数字通信系统的主要性能指标为\NWBlank 和\NWBlank 两方面。
+\item 在简单增量（$\Delta M$）调制中，系统最大跟踪斜率为\NWBlank。
+\item 在 2PSK 信号传输中，影响可靠性的最大问题是\NWBlank，解决方法采用\NWBlank。
+\item 消息中的信息量与消息发生的概率有关。不可能发生事件的信息量为\NWBlank，必然事件的信息量为\NWBlank。
+\item 同步是数字通信的一个重要问题。\NWBlank 同步可解决相干解调问题，利用\NWBlank 同步可确定各码元抽样判决时刻。对多路通信还需建立\NWBlank 同步。
+\item 信道多路复用技术有哪些？\NWBlank[8cm]
+\end{enumerate}
+\NWNote{第 1 题 C 项手写数字不清，暂读作 14400 Hz。}
+\NWPart{二、简答题}{}
+\begin{enumerate}
+\item 什么是码间串扰？产生的原因、影响和解决方案分别是什么？
+\NWSpace{4mm}
+\end{enumerate}
+\newpage
+\NWContinue{二、简答题}
+\begin{enumerate}[start=2]
+\item 什么是相关带宽？电离层反射通信距离为 $1000\,\mathrm{km}$，最大时延差为 $2\,\mathrm{ms}$，求传输媒质的相关带宽。它对随参信道信号传输有何意义？
+\NWSpace{4mm}
+\item 写出消息代码 $1100000100000000101$ 的 HDB$_3$ 码，说明其特点。
+\NWSpace{4mm}
+\item 信源符号集由 8 个等概符号组成，符号之间相互独立，每个符号宽度 $0.1\,\mathrm{ms}$。求平均信息量、码元速率及平均信息速率。
+\NWSpace{4mm}
+\item 什么是最小差错概率准则、似然比准则和最大似然比准则？三者有何异同？
+\end{enumerate}
+\NWSpace{6mm}
+\NWPart{三、计算题}{}
+\begin{enumerate}
+\item 单路语音信号最高频率为 $4\,\mathrm{kHz}$，将所得抽样脉冲用 PAM 或 PCM 方式传输。设传输波形为宽度 $T$ 的矩形脉冲，占空比为 1。
+\begin{enumerate}[label=（\arabic*）]
+\item 求 PAM 系统最小带宽。
+\item PCM 系统中，抽样后信号按 8 级量化。求 PCM 系统最小带宽，并与（1）比较。
+\item 若抽样后信号按 128 级量化，再求（2）。
+\end{enumerate}
+\NWSpace{16mm}
+\item 一 2DPSK 系统，信道带宽 $10000\,\mathrm{Hz}$，二进制信息为 $10110$，码速率 $1000$ 波特，载波频率 $2000\,\mathrm{Hz}$。相位差定义为
+\[
+\Delta\varphi=\begin{cases}0,&\text{信息为 0},\\ \pi,&\text{信息为 1}.\end{cases}
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 写出 2DPSK 信号时域表达式，设计 2DPSK 信号产生电路。
+\item 设计接收端差分相干解调电路，画出框图。
+\item 设初相位为 0，画出 2DPSK 波形及接收端各点波形。
+\item 求 2DPSK 信号的第一零点带宽和频带利用率。
+\item 解调器输入信号峰值振幅 $a=20\,\mu\mathrm V$，信道白噪声单边功率谱密度为 $n_0=2\times10^{-14}\,\mathrm{W/Hz}$，求系统误码率。
+\end{enumerate}
+\end{enumerate}
+\NWNote{简答第 4 题“等概”据手抄稿补入。第 5 题两稿均记“最大似然比准则”，术语待核。计算第 2 题第（5）问打字稿指数作 $14$，此处按手抄稿取 $-14$。原稿未给负载电阻。}
+
+\end{document}

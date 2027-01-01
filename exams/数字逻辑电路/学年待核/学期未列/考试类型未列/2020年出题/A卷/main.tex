@@ -1,0 +1,170 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dedge}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,0)rectangle(1.70,2.38) (0,1.10)--(.27,1.28)--(0,1.46);
+\node at(.48,1.92){$1D$};\node at(.70,1.28){$C1$};
+\node[above right]at(1.74,1.96){$Q_{#3}$};\node[above right]at(1.82,.42){$\overline{Q}_{#3}$};
+\Nout{1.79}{.40}
+\end{scope}}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Dec}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,0)rectangle(3.30,5.90);
+ \node[rotate=90]at(1.65,2.95){74HC138};
+ \foreach\i in {0,1,2}{
+  \node[right]at(0,3.73+.82*\i){$A_\i$};\draw(-.74,3.73+.82*\i)--(0,3.73+.82*\i);}
+ \foreach\i in {1,2,3}{
+  \node[right]at(0,2.96-.81*\i){$S_\i$};\draw(-.74,2.96-.81*\i)--(0,2.96-.81*\i);}
+ \Nout{-.09}{1.34}\Nout{-.09}{.53}
+ \foreach\i in{0,...,7}{\pgfmathtruncatemacro{\y}{#3}
+  \node[left] at(3.30,.5+.70*\i){$Y_{\y}$};
+  \draw(3.47,.50+.70*\i)--(4.02,.50+.70*\i);\Nout{3.39}{.50+.70*\i}}
+\end{scope}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据三页双栏材料整理。出题日期为 2020 年 7 月 15 日，学校、学年、学期与考试类型未显示。原稿夹有解题片段，按题号重排，仅保留试题。}
+总分\ \NWBlank[25mm]
+\NWPart{一、完成以下小题}{$5\times 4=20$ 分}
+1．化简具有约束项的逻辑函数 $Y$ 为最简与或式。
+\[
+ F(A,B,C,D)=C\overline D(A\oplus B)+\overline A B\overline C+\overline A\,\overline C D
+ ,\qquad\text{约束条件}\quad AB+CD=0.
+\]
+\NWNote{题干写 $Y$，等式左边写 $F$，依原稿保留。}
+\NWSpace{6mm}
+
+2．将逻辑函数化简为最大项之积的表达式。
+\[
+ F(A,B,C,D)=\sum(m_0,m_1,m_2,m_5,m_8,m_9,m_{10},m_{12},m_{14}).
+\]
+\NWSpace{8mm}
+3．由 555 定时器构成的施密特触发器如图 1 所示，画出输入信号 $u_{\rm I}$ 作用下输出信号 $u_{\rm O}$ 的波形图，并标出各节点电压值。
+\begin{center}
+\begin{tikzpicture}[wire,x=.92cm,y=.83cm]
+ \draw(1.5,.87)rectangle(4.20,4.02);\node[rotate=90]at(2.85,2.52){555};
+ \draw(2.29,4.02)node[below]{8}--(2.29,4.82)node[port]{}node[above]{$6\,\mathrm V$}
+   (3.45,4.02)node[below]{4}--(3.45,4.47)--(2.29,4.47)node[dot]{};
+ \draw(0,2.43)node[port]{}node[below]{$u_{\rm I}$}--(.69,2.43)node[dot]{}
+  (.69,2.43)|-(1.50,3.05)node[right]{2} (.69,2.43)|-(1.50,1.82)node[right]{6};
+ \draw(4.2,2.43)node[left]{3}--(5.37,2.43)node[port]{}node[below]{$u_{\rm O}$};
+ \draw(2.29,.87)node[above]{1}--(2.29,-.57) (1.97,-.57)--(2.61,-.57)
+ (3.45,.87)node[above]{5}--(3.45,.36) (3.13,.36)--(3.77,.36) (3.13,.21)--(3.77,.21)
+ (3.45,.21)--(3.45,-.17)--(2.29,-.17)node[dot]{};
+ \node[right]at(3.82,.30){$0.01\mu$};
+ \draw[->](7.07,1.10)--(14.98,1.10)node[right]{$t$};
+ \draw[->](7.43,.73)--(7.43,4.65)node[above]{$u_{\rm I}\,(\mathrm V)$};
+ \node[below left]at(7.43,1.10){0};
+ \draw[densely dashed](7.43,4.10)node[left]{6}--(8.56,4.10);
+ \draw(7.43,1.10)--(8.56,4.10)--(9.69,1.10)--(10.82,4.10)--(11.95,1.10)--(13.08,4.10)--(14.21,1.10);
+\end{tikzpicture}
+\FF{1}
+\end{center}
+\NWSpace{8mm}
+4．简述 A/D 转换电路中量化编码的原理，并说明将 $(0\sim1\,\mathrm V)$ 输入模拟信号转换为三位数字信号，量化误差为量化电平一半的量化编码方案，此时的量化电平是多少？
+\NWSpace{13mm}
+\newpage
+\NWPart{二、写出图 2 电路输出的逻辑函数式}{20 分}
+列出电路真值表，总结该电路完成什么逻辑功能。说明输入信号 $A$、$B$；$D_3D_2D_1D_0$ 的作用是什么？
+\begin{center}
+\begin{tikzpicture}[wire,x=1.13cm,y=.90cm]
+ \foreach\h in{7.4,5.68,2.12,.4}{\LG{5.78}{\h}{\&}}
+ \LG{9.02}{3.89}{\geqslant 1}
+ \draw(9.55,3.89)--(10.66,3.89)node[right]{$F$};
+ \draw(6.31,7.4)--(7.92,7.4)|-(8.49,4.28)
+ (6.31,5.68)--(7.39,5.68)|-(8.49,4.02)
+ (6.31,2.12)--(7.39,2.12)|-(8.49,3.76)
+ (6.31,.4)--(7.92,.4)|-(8.49,3.50);
+ \draw(0,4.78)node[left]{$A$}--(.42,4.78)node[dot]{}--(2.34,4.78) to[jump](2.60,4.78)--(2.99,4.78) to[jump](3.25,4.78)--(3.80,4.78)--(3.8,.4)--(5.25,.4);
+ \draw(.42,4.78)|-(.83,4.20);\Inv{.83}{4.20}
+ \draw(1.62,4.20)--(2.47,4.20)--(2.47,7.4)--(5.25,7.4)
+ (2.47,5.68)node[dot]{}--(2.99,5.68)to[jump](3.25,5.68)--(5.25,5.68);
+ \draw(0,3.58)node[left]{$B$}--(.42,3.58)node[dot]{}--(2.99,3.58)to[jump](3.25,3.58)--(3.67,3.58)to[jump](3.93,3.58)--(4.44,3.58)node[dot]{};
+ \draw(.42,3.58)|-(.83,3.00);\Inv{.83}{3.00}
+ \draw(1.62,3)--(3.12,3)node[dot]{}--(3.12,7.07)--(5.25,7.07)
+ (3.12,3)--(3.12,2.12)--(3.67,2.12)to[jump](3.93,2.12)--(4.31,2.12)to[jump](4.57,2.12)--(5.25,2.12);
+ \draw(4.44,3.58)|-(5.25,5.35) (4.44,3.58)|-(5.25,.73);
+ \draw(3.80,2.45)node[dot]{}--(4.31,2.45)to[jump](4.57,2.45)--(5.25,2.45);
+ \draw(0,7.73)node[left]{$D_0$}--(5.25,7.73)
+  (0,6.01)node[left]{$D_1$}--(2.34,6.01)to[jump](2.60,6.01)--(2.99,6.01)to[jump](3.25,6.01)--(5.25,6.01)
+  (0,1.79)node[left]{$D_2$}--(3.67,1.79)to[jump](3.93,1.79)--(4.31,1.79)to[jump](4.57,1.79)--(5.25,1.79)
+  (0,.07)node[left]{$D_3$}--(5.25,.07);
+\end{tikzpicture}
+\FF{2}
+\end{center}
+\NWSpace{8mm}
+\NWPart{三、一位全加器}{20 分}
+列出一位全加器的真值表，并利用 3 线-8 线译码器 74HC138 设计该全加器电路。74HC138 的逻辑图如图 3 所示。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.25cm,y=.82cm]
+ \Dec{0}{0}{\i}
+ \node[left]at(-.74,2.15){$S_1$};
+ \node[left]at(-.74,1.34){$S'_2$};
+ \node[left]at(-.74,.53){$S'_3$};
+\end{tikzpicture}
+\FF{3}
+\end{center}
+\NWNote{图 3 只保留题干指定的 74HC138 逻辑图，略去原稿在图旁附的接线示例。}
+\NWSpace{13mm}
+
+\newpage
+\NWPart{四、计数器设计}{20 分}
+利用两片四位二进制计数器 74LS161 和门电路设计一个模 100 进制计数器，画出逻辑电路图及状态转换图，并说明电路是否具有自启动和自校正能力。74LS161 功能表如表 1 所示。
+\begin{center}
+表 1\qquad 74LS161 功能表\par\smallskip
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{c|cc|c|c|c}
+ \toprule
+ $CP$&$\overline{R_D}$&$\overline{LD}$&$EP\cdot ET$&$Q_3Q_2Q_1Q_0$&工作状态\\
+ \midrule
+ $\times$&0&$\times$&$\times$&0000&异步清零\\
+ $\uparrow$&$\times$&0&$\times$&$D_3D_2D_1D_0$&同步置数\\
+ $\uparrow$&1&1&0&\multicolumn{2}{c}{保持}\\
+ $\uparrow$&1&1&1&\multicolumn{2}{c}{计数}\\
+ \bottomrule
+\end{tabular}
+\end{center}
+\NWNote{同步置数一行中 $\overline{R_D}$ 栏原印为 $\times$，此处照排。}
+\NWSpace{24mm}
+
+\NWPart{五、时序电路分析}{20 分}
+试分析图 4 电路的逻辑功能，说明输出 $F$ 是什么信号，并画出在 $CLK$ 作用下输出 $F$ 的波形图。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.04cm,y=.91cm]
+ \foreach\i/\x in{0/1,1/5.2,2/9.4}{
+  \Dedge{\x}{5.40}{\i}
+  \draw(\x-.51,8.43)node[dot]{}--(\x-.51,7.46)to[vjump](\x-.51,7.18)--(\x-.51,6.68)--(\x,6.68);}
+ \draw(-.33,8.43)node[left]{$CLK$}--(8.89,8.43);
+ \draw (2.70,7.32)--(5.20,7.32) (6.90,7.32)--(9.4,7.32)
+  (11.10,7.32)--(13.56,7.32)node[right]{$F$};
+ \foreach\y in{4.22,2.62,1.02}{\LG{3.0}{\y}{\&}}
+ \LG{1.14}{2.62}{\geqslant 1}
+ \draw(.61,2.62)--(-.08,2.62)node[below]{$D_0$}--(-.08,7.32)--(1,7.32)
+   (1.67,2.94)--(2.04,2.94)|-(2.47,4.22)
+   (1.67,2.62)--(2.47,2.62)
+   (1.67,2.30)--(2.04,2.30)|-(2.47,1.02);
+ \draw(2.88,5.80)--(3.91,5.80)|-(3.53,4.46)
+   (7.08,5.80)--(8.11,5.80)|-(3.53,1.02)
+   (11.28,5.80)--(12.29,5.80)--(12.29,3.98);
+ \draw(4.34,7.32)node[dot]{}|-(3.53,1.34)
+   (8.54,7.32)node[dot]{}--(8.54,2.38)
+   (12.83,7.32)node[dot]{}|-(3.53,.70);
+ \draw(3.53,3.98)--(3.88,3.98)node[dot]{}--(4.21,3.98)to[jump](4.47,3.98)
+    --(7.98,3.98)to[jump](8.24,3.98)--(8.41,3.98)to[jump](8.67,3.98)--(12.29,3.98);
+ \draw(3.88,3.98)|-(3.53,2.86)
+    (3.53,2.38)--(4.21,2.38)to[jump](4.47,2.38)--(7.98,2.38)to[jump](8.24,2.38)--(8.54,2.38);
+\end{tikzpicture}
+\FF{4}
+\end{center}
+\NWNote{题干未给出初始状态，作图时请注明所取的初态。}
+\NWSpace{21mm}
+
+\end{document}

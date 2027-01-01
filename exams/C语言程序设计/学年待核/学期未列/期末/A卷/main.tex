@@ -1,0 +1,563 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.3em,baselinestretch=1.0}
+\begin{document}
+\input{archive.tex}
+\NWNote{据《C语言程序设计期末考试试卷（A）》文字存档整理。选择第 4、15 题及填空第 6 题共缺 5 处公式图。代码中的弯引号和全角标点按半角排印。校属待核。}
+学号\NWBlank[34mm]\hfill 姓名\NWBlank[29mm]\hfill 分数\NWBlank[25mm]\par
+
+\NWPart{一、选择题}{1 至 14 题每题 1 分，15 至 36 题每题 2 分，共 58 分}
+\NWItem[3.5em]{（1）} 以下非法的赋值语句是\NWPick。
+\NWFour{\texttt{n=(i=2,++i);}}{\texttt{j++;}}{\texttt{++(i+1);}}{\texttt{x=j>0;}}
+\NWItem[3.5em]{（2）} 设 a 和 b 均为 double 型变量，且 \texttt{a=5.5}、\texttt{b=2.5}，则表达式 \texttt{(int)a+b/b} 的值是\NWPick。
+\NWFour{6.500000}{6}{5.500000}{6.000000}
+\NWItem[3.5em]{（3）} 已知 i、j、k 为 int 型变量，若从键盘输入 \texttt{1,2,3}〈回车〉，使 i 的值为 1、j 的值为 2、k 的值为 3，以下选项中正确的输入语句是\NWPick。
+\begin{Code}
+A) scanf("%2d%2d%2d",&i,&j,&k);
+B) scanf("%d  %d  %d",&i,&j,&k);
+C) scanf("%d,%d,%d",&i,&j,&k);
+D) scanf("i=%d,j=%d,k=%d",&i,&j,&k);
+\end{Code}
+\NWItem[3.5em]{（4）} 与数学式子 \fbox{原公式图未保存} 对应的 C 语言表达式是\NWPick。
+\begin{Code}
+A) 3*x^n(2*x-1)                 B) 3*x**n(2*x-1)
+C) 3*pow(x,n)*(1/(2*x-1))       D) 3*pow(n,x)/(2*x-1)
+\end{Code}
+\NWNote{第 5 题的格式字符印作数字 1 和大写 L，选项可能有误。}
+\NWItem[3.5em]{（5）} 设有定义 \texttt{long x=-123456L;}，则以下能够正确输出变量 x 值的语句是\NWPick。
+\begin{Code}
+A) printf("x=%d\n",x);          B) printf("x=%1d\n",x);
+C) printf("x=%8dL\n",x);        D) printf("x=%LD\n",x);
+\end{Code}
+\NWItem[3.5em]{（6）} 若有以下程序，执行后的输出结果是\NWPick。
+\begin{Code}
+main()
+{ int k=2,i=2,m;
+  m=(k+=i*=k); printf("%d,%d\n",m,i);
+}
+\end{Code}
+\NWFour{8，6}{8，3}{6，4}{7，4}
+\NWItem[3.5em]{（7）} 已有定义 \texttt{int x=3,y=4,z=5;}，则表达式 \texttt{!(x+y)+z-1 \&\& y+z/2} 的值是\NWPick。
+\NWFour{6}{0}{2}{1}
+\newpage
+\NWContinue{一、选择题}
+\NWItem[3.5em]{（8）} 若有以下说明和定义
+\begin{Code}
+typedef int *INTEGER;
+INTEGER p,*q;
+\end{Code}
+以下叙述正确的是\NWPick。
+\NWTwo{P 是 int 型变量}{p 是基类型为 int 的指针变量}{q 是基类型为 int 的指针变量}{程序中可用 INTEGER 代替 int 类型名}
+\NWItem[3.5em]{（9）} 以下选项中，与 \texttt{k=n++} 完全等价的表达式是\NWPick。
+\NWFour{\texttt{k=n,n=n+1}}{\texttt{n=n+1,k=n}}{\texttt{k=++n}}{\texttt{k+=n+1}}
+\NWItem[3.5em]{（10）} 有以下程序段
+\begin{Code}
+int n=0,p;
+do{scanf("%d",&p);n++;}while(p!=12345 && n<3);
+\end{Code}
+此处 do--while 循环的结束条件是\NWPick。
+\begin{enumerate}[label=\Alph*）,nosep]
+\item P 的值不等于 12345 并且 n 的值小于 3
+\item P 的值等于 12345 并且 n 的值大于等于 3
+\item P 的值不等于 12345 或者 n 的值小于 3
+\item P 的值等于 12345 或者 n 的值大于等于 3
+\end{enumerate}
+\NWNote{第 11 题涉及旧版 C 语言规则，题目未指定标准版本。}
+\NWItem[3.5em]{（11）} C 语言中，函数值类型的定义可以缺省，此时函数值的隐含类型是\NWPick。
+\NWFour{void}{int}{float}{double}
+\NWItem[3.5em]{（12）} 若有说明 \texttt{int n=2,*p=\&n,*q=p;}，则以下非法的赋值语句是\NWPick。
+\NWFour{\texttt{p=q;}}{\texttt{*p=*q;}}{\texttt{n=*q;}}{\texttt{p=n;}}
+\NWItem[3.5em]{（13）} 以下叙述中错误的是\NWPick。
+\begin{enumerate}[label=\Alph*）,nosep]
+\item 二进制文件打开后可以先读文件的末尾，而顺序文件不可以。
+\item 在程序结束时，应当用 fclose 函数关闭已打开的文件。
+\item 在利用 fread 函数从二进制文件中读数据时，可以用数组名给数组中所有元素读入数据。
+\item 不可以用 FILE 定义指向二进制文件的文件指针。
+\end{enumerate}
+\NWNote{第 14 题中的 \texttt{struck} 疑为 \texttt{struct}，并有大小写混用。}
+\NWItem[3.5em]{（14）} 设有如下定义
+\begin{Code}
+struck sk
+{ int a;
+  float b;
+}data;
+int *p;
+\end{Code}
+若要使 P 指向 data 中的 a 域，正确的赋值语句是\NWPick。
+\NWFour{\texttt{p=\&a;}}{\texttt{p=data.a;}}{\texttt{p=\&data.a;}}{\texttt{*p=data.a;}}
+\newpage
+\NWContinue{一、选择题}
+\NWItem[3.5em]{（15）} 有一函数 \fbox{原函数图未保存}，以下程序段中不能根据 $x$ 值正确计算出 $y$ 值的是\NWPick。
+\begin{Code}
+A) if(x>0) y=1;                  B) y=0;
+   else if(x==0) y=0;               if(x>0) y=1;
+   else y=-1;                       else if(x<0) y=-1;
+
+C) y=0;                          D) if(x>=0)
+   if(x>=0);                           if(x>0) y=1;
+   if(x>0) y=1;                        else y=0;
+   else y=-1;                       else y=-1;
+\end{Code}
+\NWItem[3.5em]{（16）} 有以下程序
+\begin{Code}
+float fun(int x,int y)
+{ return(x+y); }
+main()
+{ int a=2,b=5,c=8;
+  printf("%3.0f\n",fun((int)fun(a+c,b),a-c));
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{编译出错}{9}{21}{9.0}
+\NWItem[3.5em]{（17）} 有以下程序
+\begin{Code}
+void fun(char *c,int d)
+{ *c=*c+1; d=d+1;
+  printf("%c,%c,",*c,d);
+}
+main()
+{ char a='A',b='a';
+  fun(&b,a); printf("%c,%c\n",a,b);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{B,a,B,a}{a,B,a,B}{A,b,A,b}{b,B,A,b}
+\newpage
+\NWContinue{一、选择题}
+\NWNote{第 18 题原文存在括号、分隔符、数字与字母混用等疑点，选项中的标点也按原文保留。}
+\NWItem[3.5em]{（18）} 以下程序中函数 sort 的功能是对 a 所指数组中的数据进行由大到小的排序。
+\begin{Code}
+void sort(int a[],int n)
+{ int i,j,t;
+  for(i=0;i<n-1;i++
+    for(j=i+1,j<n;j++)
+      if(a[i]<a[j]) {t=a[i];a[i]=a[j];a[j]=t;}
+}
+main()
+{ int aa[10]={1,2,3,4,5,6,7,8,9,10},i;
+  sort(&aa[3],5);
+  for(i=o;i<10;i++) print("%d,",aa[i]);
+  printf('\n");
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWTwo{1,2,3,4,5,6,7,8,9,10}{10,9,8,7,6,5,4,3,2,1,}{1,2,3,8,7.6.5.4.9,10}{1,2,10,9,8,7,6,5,4,3}
+\NWItem[3.5em]{（19）} 有以下程序，程序运行后的输出结果是\NWPick。
+\begin{Code}
+int f(int n)
+{ if (n==1) return 1;
+  else return f(n-1)+1;
+}
+main()
+{ int i,j=0;
+  for(i=1;i<3;i++) j+=f(i);
+  printf("%d\n",j);
+}
+\end{Code}
+\NWFour{4}{3}{2}{1}
+\NWItem[3.5em]{（20）} 有以下程序，程序运行后的输出结果是\NWPick。
+\begin{Code}
+main()
+{ char a[]={'a','b','c','d','e','f','g','h','\0'}; int i,j;
+  i=sizeof(a); j=strlen(a);
+  printf("%d,%d\n",i,j);
+}
+\end{Code}
+\NWFour{9，9}{8，9}{1，8}{9，8}
+\newpage
+\NWContinue{一、选择题}
+\NWItem[3.5em]{（21）} 以下程序中函数 reverse 的功能是将 a 所指数组中的内容进行逆置。程序运行后的输出结果是\NWPick。
+\begin{Code}
+void reverse(int a[],int n)
+{ int i,t;
+  for(i=0;i<n/2;i++)
+    { t=a[i]; a[i]=a[n-1-i]; a[n-1-i]=t; }
+}
+main()
+{ int b[10]={1,2,3,4,5,6,7,8,9,10}; int i,s=0;
+  reverse(b,8);
+  for(i=6;i<10;i++) s+=b[i];
+  printf("%d\n",s);
+}
+\end{Code}
+\NWFour{22}{10}{34}{30}
+\NWItem[3.5em]{（22）} 有以下程序，程序运行后的输出结果是\NWPick。
+\begin{Code}
+main()
+{ int aa[4][4]={{1,2,3,4},{5,6,7,8},{3,9,10,2},{4,2,9,6}};
+  int i,s=0;
+  for(i=0;i<4;i++) s+=aa[i][1];
+  printf("%d\n",s);
+}
+\end{Code}
+\NWFour{11}{19}{13}{20}
+\NWNote{第 23 题的首个转义序列以大写字母 O 开头，可能与数字 0 混淆。}
+\NWItem[3.5em]{（23）} 有以下程序，程序运行后的输出结果是\NWPick。
+\begin{Code}
+#include <string.h>
+main()
+{ char *p="abcde\Ofghjik\0";
+  printf("%d\n",strlen(p));
+}
+\end{Code}
+\NWFour{12}{15}{6}{5}
+\newpage
+\NWContinue{一、选择题}
+\NWNote{第 24 题中头文件名分别以字母 l 和数字 1 结尾，按原文保留。}
+\NWItem[3.5em]{（24）} 程序中头文件 typel.h 的内容是
+\begin{Code}
+#define N 5
+#define M1 N*3
+\end{Code}
+程序如下。
+\begin{Code}
+#include "type1.h"
+#define M2 N*2
+main()
+{ int i;
+  i=M1+M2; printf("%d\n",i);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{10}{20}{25}{30}
+\NWNote{第 25 题的输出格式与选项中的空格可能不一致。}
+\NWItem[3.5em]{（25）} 有以下程序
+\begin{Code}
+#include <stdio.h>
+main()
+{ FILE *fp; int i=20,j=30,k,n;
+  fp=fopen("d1.dat","w");
+  fprintf(fp,"%d\n",i); fprintf(fp,"%d\n",j);
+  fclose(fp);
+  fp=fopen("d1.dat","r");
+  fscanf(fp,"%d%d",&k,&n); printf("%d%d\n",k,n);
+  fclose(fp);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{20 30}{20 50}{30 50}{30 20}
+\NWItem[3.5em]{（26）} 有以下程序
+\begin{Code}
+#include <string.h>
+main(int argc,char *argv[])
+{ int i,len=0;
+  for(i=1;i<argc;i++) len+=strlen(argv[i]);
+  printf("%d\n",len);
+}
+\end{Code}
+程序编译连接后生成的可执行文件是 \texttt{ex1.exe}，若运行时输入带参数的命令行是 \texttt{ex1 abcd efg 10}〈回车〉，则运行的结果是\NWPick。
+\NWFour{22}{17}{12}{9}
+\newpage
+\NWContinue{一、选择题}
+\NWItem[3.5em]{（27）} 有以下程序
+\begin{Code}
+int fa(int x) { return x*x; }
+int fb(int x) { return x*x*x; }
+int f(int (*f1)(int x),int (*f2)(int x),int x)
+{ return f2(x)-f1(x); }
+main()
+{ int i;
+  i=f(fa,fb,2); printf("%d\n",i);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{$-4$}{1}{4}{8}
+\NWItem[3.5em]{（28）} 有以下程序
+\begin{Code}
+int a=3;
+main()
+{ int s=0;
+  { int a=5; s+=a++; }
+  s+=a++; printf("%d\n",s);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{8}{10}{7}{11}
+\NWItem[3.5em]{（29）} 有以下程序
+\begin{Code}
+void ss(char *s,char t)
+{ while(*s) {
+    if(*s==t) *s=t-'a'+'A';
+    s++;
+  }
+}
+main()
+{ char str1[100]="abcddfefdbd",c='d';
+  ss(str1,c); printf("%s\n",str1);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{ABCDDEFEDBD}{abcDDfefDbD}{abcAAfefAbA}{Abcddfefdbd}
+\newpage
+\NWContinue{一、选择题}
+\NWItem[3.5em]{（30）} 有以下程序
+\begin{Code}
+struct stu { char num[10]; float score[3]; };
+main()
+{ struct stu s[3]={{"20021",90,95,85},
+                   {"20022",95,80,75},
+                   {"20023",100,95,90}},*p=s;
+  int i; float sum=0;
+  for(i=0;i<3;i++) sum=sum+p->score[i];
+  printf("%6.2f\n",sum);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{260.00}{270.00}{280.00}{285.00}
+\NWItem[3.5em]{（31）} 有以下程序
+\begin{Code}
+#include <stdlib.h>
+struct NODE { int num; struct NODE *next; };
+main()
+{ struct NODE *p,*q,*r;
+  p=(struct NODE*)malloc(sizeof(struct NODE));
+  q=(struct NODE*)malloc(sizeof(struct NODE));
+  r=(struct NODE*)malloc(sizeof(struct NODE));
+  p->num=10; q->num=20; r->num=30;
+  p->next=q; q->next=r;
+  printf("%d\n",p->num+q->next->num);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{10}{20}{30}{40}
+\NWItem[3.5em]{（32）} 有以下程序
+\begin{Code}
+main()
+{ unsigned char a,b,c;
+  a=0x3; b=a|0x8; c=b<<1;
+  printf("%d %d\n",b,c);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{$-11\quad12$}{$-6\quad-13$}{$12\quad24$}{$11\quad22$}
+\newpage
+\NWContinue{一、选择题}
+\NWNote{第 33 题的输出格式与选项中的空格可能不一致。}
+\NWItem[3.5em]{（33）} 有以下程序
+\begin{Code}
+#include <stdlib.h>
+main()
+{ char *p,*q;
+  p=(char*)malloc(sizeof(char)*20); q=p;
+  scanf("%s%s",p,q); printf("%s%s\n",p,q);
+}
+\end{Code}
+若从键盘输入 \texttt{abc def}〈回车〉，则输出结果是\NWPick。
+\NWFour{def def}{abc def}{abc d}{d d}
+\NWItem[3.5em]{（34）} 以下程序中函数 f 的功能是将 n 个字符串按由大到小的顺序进行排序。
+\begin{Code}
+#include <string.h>
+void f(char p[][10],int n)
+{ char t[20]; int i,j;
+  for(i=0;i<n-1;i++)
+    for(j=i+1;j<n;j++)
+      if(strcmp(p[i],p[j])<0)
+        { strcpy(t,p[i]); strcpy(p[i],p[j]); strcpy(p[j],t); }
+}
+main()
+{ char p[][10]={"abc","aabdfg","abbd","dcdbe","cd"}; int i;
+  f(p,5); printf("%d\n",strlen(p[0]));
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{6}{4}{5}{3}
+\newpage
+\NWContinue{一、选择题}
+\NWNote{第 35 题的选项中印作 \texttt{sun}，程序中为 \texttt{sum}。}
+\NWItem[3.5em]{（35）} 以下程序的功能是按顺序读入 10 名学生 4 门课程的成绩，计算出每位学生的平均分并输出，程序如下。
+\begin{Code}
+main()
+{ int n,k;
+  float score,sum,ave;
+  sum=0.0;
+  for(n=1;n<=10;n++)
+  { for(k=1;k<=4;k++)
+      { scanf("%f",&score); sum+=score; }
+    ave=sum/4.0;
+    printf("NO%d:%f\n",n,ave);
+  }
+}
+\end{Code}
+上述程序运行后结果不正确，调试中发现有一条语句出现在程序中的位置不正确。这条语句是\NWPick。
+\begin{Code}
+A) sum=0.0;                  B) sum+=score;
+C) ave=sun/4.0;              D) printf("NO%d:%f\n",n,ave);
+\end{Code}
+\NWItem[3.5em]{（36）} 有以下程序
+\begin{Code}
+main()
+{ int a=15,b=21,m=0;
+  switch(a%3)
+  { case 0:m++;break;
+    case 1:m++;
+      switch(b%2)
+      { default:m++;
+        case 0:m++;break;
+      }
+  }
+  printf("%d\n",m);
+}
+\end{Code}
+\par\nobreak 程序运行后的输出结果是\NWPick。
+\NWFour{1}{2}{3}{4}
+\newpage
+\NWPart{二、填空题}{每空 2 分，共 30 分}
+\NWItem{1.} 设有定义 \texttt{int n,*k=\&n;}。以下语句将利用指针变量 k 读写变量 n 中的内容，请将语句补充完整。\NWNote{第 1 题的首行逗号在引号内，原样保留。第二空末另印一个句号，按标点移除。}
+\begin{Code}
+scanf("%d, "________);
+printf("%d\n",________);
+\end{Code}
+\NWItem{2.} 以下程序运行后的输出结果是\NWBlank[36mm]。
+\begin{Code}
+main()
+{ int x=10,y=20,t=0;
+  if(x==y)t=x;x=y;y=t;
+  printf("%d,%d \n",x,y);
+}
+\end{Code}
+\NWItem{3.} 以下程序运行后的输出结果是\NWBlank[36mm]。
+\begin{Code}
+main()
+{ int x=15;
+  while(x>10 && x<50)
+  { x++;
+    if(x/3) {x++;break;}
+    else continue;
+  }
+  printf("%d\n",x);
+}
+\end{Code}
+\NWItem{4.} 有以下程序
+\begin{Code}
+#include <stdio.h>
+main()
+{ char c;
+  while((c=getchar())!='?') putchar(--c);
+}
+\end{Code}
+程序运行时，如果从键盘输入 \texttt{Y?N?}〈回车〉，则输出结果为\NWBlank。
+\newpage
+\NWContinue{二、填空题}
+\NWItem{5.} 以下程序运行后的输出结果是\NWBlank[36mm]。
+\begin{Code}
+void fun(int x,int y)
+{ x=x+y; y=x-y; x=x-y;
+  printf("%d,%d,",x,y); }
+main()
+{ int x=2,y=3;
+  fun(x,y);
+  printf("%d,%d\n",x,y);
+}
+\end{Code}
+\NWNote{第 6 题缺少三处公式图，循环头的首个分隔符印作逗号。仅保留可见文字。}
+\NWItem{6.} 以下函数的功能是计算 $s=1+\boxed{\text{缺图}}+\boxed{\text{缺图}}+\cdots+\boxed{\text{缺图}}$，请填空。
+\begin{Code}
+double fun(int n)
+{ double s=0.0,fac=1.0; int i;
+  for(i=1,i<=n;i++)
+  { fac=fac _______;
+    s=s+fac;
+  }
+  return s;
+}
+\end{Code}
+\NWItem{7.} fun 函数的功能是首先对 a 所指的 $N$ 行 $N$ 列的矩阵，找出各行中的最大的数，再求这 $N$ 个最大值中的最小的那个数作为函数值返回。请填空。
+\begin{Code}
+#include <stdio.h>
+#define N 100
+int fun(int(*a)[N])
+{ int row,col,max,min;
+  for(row=0;row<N;row++)
+  { for(max=a[row][0],col=1;col<N;col++)
+      if(_________________) max=a[row][col];
+    if(row==0) min=max;
+    else if(____________) min=max;
+  }
+  return min;
+}
+\end{Code}
+\NWItem{8.} 函数 \texttt{sstrcmp()} 的功能是对两个字符串进行比较。当 s 所指字符串和 t 所指字符串相等时，返回值为 0；当 s 所指字符串大于 t 所指字符串时，返回值大于 0；当 s 所指字符串小于 t 所指字符串时，返回值小于 0（功能等同于库函数 \texttt{strcmp()}）。请填空。
+\begin{Code}
+#include <stdio.h>
+int sstrcmp(char *s,char *t)
+{ while(*s && *t && *s==_________)
+    { s++; t++; }
+  return ________________________________;
+}
+\end{Code}
+\newpage
+\NWContinue{二、填空题}
+\NWItem{9.} 以下程序运行后的输出结果是\NWBlank[36mm]。
+\begin{Code}
+#define N 10
+#define s(x) x*x
+#define f(x) (x*x)
+main()
+{ int i1,i2;
+  i1=1000/s(N); i2=1000/f(N);
+  printf("%d %d\n",i1,i2);
+}
+\end{Code}
+\NWItem{10.} 以下程序运行后的输出结果是\NWBlank[36mm]。
+\begin{Code}
+void swap(int *a,int *b)
+{ int *t;
+  t=a; a=b; b=t;
+}
+main()
+{ int x=3,y=5,*p=&x,*q=&y;
+  swap(p,q);
+  printf("%d%d\n",*p,*q);
+}
+\end{Code}
+\NWNote{第 11 题涉及类型大小和对齐，原文未指定平台。}
+\NWItem{11.} 以下程序运行后的输出结果是\NWBlank[36mm]。
+\begin{Code}
+typedef union student
+{ char name[10];
+  long sno;
+  char sex;
+  float score[4];
+}STU;
+main()
+{ STU a[5];
+  printf("%d\n",sizeof(a));
+}
+\end{Code}
+\NWItem{12.} 若 fp 已正确定义为一个文件指针，d1.dat 为二进制文件，请填空，以便为“读”而打开此文件。
+\begin{Code}
+fp=fopen(_____________________________);
+\end{Code}
+\newpage
+\NWPart{三、编程题}{12 分}
+\NWInstruction{请勿改动主函数 \texttt{main()} 和其他函数中的任何内容，仅在函数 fun 的花括号中填入你编写的若干语句。}
+\NWItem{1.} 请编写一个函数 \texttt{fun(char *str)}，其功能是判别字符串 str 是否是回文，若是，返回 1，否则返回 0。
+
+例如“12321”，“adcdcba”；而“hello”，“123”就不是回文。
+
+部分源程序如下。
+\NWNote{第二个正例的拼写与回文定义有冲突，请按回文定义理解。程序保留旧式写法，仅供读题。}
+\begin{Code}
+#include <stdio.h>
+#include <conio.h>
+#include <string.h>
+int fun(char *str)
+{ int k;
+  char *head,*rear;
+  ......
+  return!(*head-*rear);
+}
+main()
+{ char s[100];
+  int flag;
+  clrscr();
+  printf("\n please enter string\n");
+  gets(s);
+  flag=fun(s);
+  printf("%d",flag);
+}
+\end{Code}
+\end{document}

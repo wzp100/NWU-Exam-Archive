@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{dot/.style={circle,fill=black,inner sep=1.25pt}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据一页手抄稿整理，文件名记 2021 年。学年、校属与考试类型待核。原稿未列学期、分值与卷别，暂按 A 卷归档。}
+\NWPart{一、填空题}{5 题}
+\begin{enumerate}[itemsep=5pt]
+\item 微波波长范围：\NWBlank[45mm]。
+\item 终端短路的均匀无耗传输线长度 $l<\lambda/4$ 时，可等效为\NWBlank 元件。
+\item 微带线是由沉积在介质基片上的金属导体带和\NWBlank[38mm] 构成的一种特殊传输系统。
+\item 波导扭转元件可以改变电磁波\NWBlank 方向。
+\item 双端口网络互易时，阻抗参数之性质：\NWBlank[38mm]。
+\end{enumerate}
+\NWPart{二、单选题}{10 题}
+\begin{enumerate}[itemsep=5pt]
+\item TEM 波是指\NWPick 为零的电磁波。
+\NWFour{电场纵向分量}{磁场纵向分量}{电场横分量}{电、磁场纵向分量}
+\item 传输线上终端负载 $100\,\Omega$，特性阻抗 $50\,\Omega$，驻波比 $\rho=$\NWBlank。
+\item 当终端负载\NWPick，无法产生纯驻波。
+\NWTwo{短路}{开路}{任意复数阻抗负载}{纯电抗}
+\item 圆波导与矩形波导主模 $\mathrm{TE}_{10}$ 模式相类似的为\NWPick。
+\NWFour{$\mathrm{TE}_{10}$}{$\mathrm{TE}_{11}$}{$\mathrm{TM}_{01}$}{$\mathrm{TE}_{01}$}
+\item 带状线传输主模：\NWPick。
+\NWFour{TE}{TM}{准 TEM}{TEM}
+\item 已知微带线介质填充因子 $q=0.5$，实际介质相对介电常数 $\varepsilon_r$，其有效介电常数为\NWBlank。
+\end{enumerate}
+\NWNote{二、2 和 6 未记选项。第 3 题字迹不清，暂读作“纯驻波”。}
+\newpage
+\NWContinue{二、单选题}
+\begin{enumerate}[start=7]
+\item 阻抗矩阵中各个阻抗参数也称\NWPick 阻抗参数。
+\NWFour{短路}{开路}{匹配}{混合}
+\item 传输线系统达到\NWPick，可以实现传输线上只有信源到负载的入射波，而无反射波。
+\NWTwo{负载阻抗匹配}{信源阻抗匹配}{共轭匹配}{源阻抗匹配和共轭匹配}
+\item \NWPick 可将一路宽带信号分为几路窄带信号或几路窄带信号合成一路信号。
+\NWFour{螺钉调配器}{终端负载}{〔字迹不清〕}{多工器}
+\item \NWPick 可实现宽带阻抗匹配。
+\NWTwo{$\lambda/4$ 阻抗变换器}{多阶梯阻抗变换器}{匹配负载}{环行器}
+\end{enumerate}
+\NWNote{第 9 题 C 项字迹不清。}
+\NWPart{三、简答题}{}
+\begin{enumerate}
+\item 圆波导面简并模。\NWSpace{5mm}
+\item 偶模激励。\NWSpace{5mm}
+\item 衰减元件作用。\NWSpace{5mm}
+\item Smith 圆图用途。画出阻抗圆图开路点、短路点、匹配点。\NWSpace{5mm}
+\end{enumerate}
+\NWNote{第 4 题末端贴近页边，最后一点按可辨文字暂作“匹配点”。}
+\NWPart{四、二端口网络}{}
+如图二端口网络，串联电阻 $Z$，并联导纳 $Y$。求 $[A]$ 矩阵。
+\begin{center}
+\begin{tikzpicture}[font=\small,semithick]
+\draw(0,0)node[left]{$1'$}--(7.5,0)node[right]{$2'$}
+(0,2.5)node[left]{$1$}--(3,2.5)(3,2.28)rectangle(4.5,2.72)
+(4.5,2.5)--(7.5,2.5)node[right]{$2$};
+\node at(3.75,3){$Z$};
+\foreach \xx in {1.6,5.9}{
+\draw(\xx,2.5)--(\xx,1.81)(\xx-.22,.69)rectangle(\xx+.22,1.81)(\xx,.69)--(\xx,0);
+\node[right]at(\xx+.24,1.25){$Y$};\node[dot]at(\xx,0){};\node[dot]at(\xx,2.5){};}
+\end{tikzpicture}
+\end{center}
+\newpage
+\NWPart{五、矩形波导}{}
+空气填充的矩形波导 $a=23$ mm，$b=10$ mm。求此波导只传输 $\mathrm{TE}_{10}$ 波的工作频率范围。
+\NWSpace{35mm}
+\NWPart{六、传输线匹配}{}
+$Z_0=50\,\Omega$ 无耗传输线，终端负载 $Z_L=(100-\mathrm{j}100)\,\Omega$。用 $\lambda/4$ 阻抗变换器，并在负载处并联一段终端短路线。求 $Z_{01}$、$l$。
+\begin{center}
+\begin{tikzpicture}[font=\small,semithick]
+\draw(0,0)--(2,0)(0,1.5)--(2,1.5) (2,1.36)rectangle(5,1.64)(2,-.14)rectangle(5,.14)
+(5,0)--(8,0)--(8,.36)(7.85,.36)rectangle(8.15,1.14)(8,1.14)--(8,1.5)--(5,1.5);
+\draw(5.58,1.5)--(5.58,.15)arc(90:270:.15)--(5.58,-2.14)--(6.94,-2.14)--(6.94,0);
+\foreach \x/\y in {5.58/1.5,6.94/0}\node[dot]at(\x,\y){};
+\node at(1,.75){$Z_0$};\node at(3.5,.75){$Z_{01}$};\node[right]at(8.34,.75){$Z_L$};
+\node at(6.26,-1.12){$Z_0$};\draw[<->](2,2.06)--node[above]{$\lambda/4$}(5,2.06);
+\draw[<->](5.03,0)--node[left]{$l$}(5.03,-2.14);
+\end{tikzpicture}
+\end{center}
+\NWSpace{25mm}
+\NWPart{七、微带等功率分配器}{}
+设计一款微带结构等功率分配器。1 端口输入，2、3 端口输出，端口特性阻抗都是 $50\,\Omega$。绘制结构示意图，分析工作原理，计算各段微带线特性阻抗。\NWNote{第七题右缘有缺字，末句据可辨文字整理。}
+
+\end{document}

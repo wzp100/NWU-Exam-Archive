@@ -1,0 +1,58 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWNote{仅见试卷右半页，按用纸归入期末。课程据题目暂归数据结构。卷别未显示，暂按 A 卷。前一组只见第 3 至 7 题。}
+\NWPart{前一题组（续）}{标题和前两题未见}
+\begin{enumerate}[start=3]
+\item 广义表 $A=(a,(a,b),((a,b),c))$ 的长度为\NWBlank[18mm] ，\par 取出数据元素 $c$ 的操作为\NWBlank[41mm] 。
+\item 设一棵完全二叉树中有 450 个结点，则该二叉树的深度为\NWBlank[18mm] 。若用二叉链表作为该完全二叉树的存储结构，则共有\NWBlank[18mm] 个空指针域。
+\item 在一棵度为 3 的树中，度为 3 的结点个数为 4，度为 2 的结点个数为 5，则度为 0 的结点个数为\NWBlank[18mm] 。
+\item 二叉树的第 $k$ 层的结点数最多为\NWBlank[18mm] 。
+\item 若已知栈的依次输入序列为 bac，则不可能出现的输出序列为\NWBlank[18mm] 。
+\end{enumerate}
+\NWPart{三、应用题}{50 分}
+\begin{enumerate}
+\item （10 分）一棵完全二叉树共有 520 个结点，则该完全二叉树共有多少个叶子结点、度为 1 的结点和度为 2 的结点（给出求解思路）？\NWSpace{30mm}
+\item （10 分）已知某森林的先序遍历序列为 \texttt{ABCDEFGHIJ}，中序遍历序列为 \texttt{BCDAFEHJIG}，试求解该森林的形态并给出其后序遍历序列结果。\NWNote{题中同时使用森林的中序、后序遍历，作答时请注明所用的遍历定义。}
+\end{enumerate}
+\newpage
+\NWContinue{三、应用题}
+\begin{enumerate}[start=3]
+\item （15 分）下图是带权有向图 $G$ 的邻接表表示法。（1）求顶点 V2 的入度。（2）顶点 V8 的出度。（3）邻接自顶点 V5 的第二个邻接点。（4）从结点 V1 出发，求深度遍历图 $G$ 所得结点序列（只写结果）。（5）从结点 V1 出发，求广度遍历图 $G$ 所得结点序列（只写结果）。
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.79cm,>=Stealth,font=\small]
+\foreach \i in {0,...,7}{\pgfmathtruncatemacro{\vertex}{\i+1}
+ \draw[ink] (0,-\i) rectangle (2,-\i-1);
+ \draw[ink] (1,-\i)--(1,-\i-1);
+ \node at (-.55,-\i-.5){\i};\node at (.5,-\i-.5){V\vertex};}
+\node at (1.5,-7.5) {$\wedge$};
+\foreach \row/\column/\target/\weight/\tail in {
+  0/0/1/6/0,0/1/3/1/0,0/2/5/50/1,
+  1/0/2/43/0,1/1/4/6/0,1/2/3/11/1,
+  2/0/7/8/1,3/0/4/12/1,
+  4/0/2/38/0,4/1/6/24/1,
+  5/0/4/1/0,5/1/6/12/1,6/0/7/20/1}{
+  \begin{scope}[shift={({3+3.5*\column},{-.5-\row})}]
+  \ifnum\column=0
+    \draw[->] (-1.55,0) -- (0,0);
+  \else
+    \draw[->] (-1.4,0) -- (0,0);
+  \fi
+  \draw[ink] (0,-.34) rectangle (2.5,.34) (.8,-.34)--(.8,.34) (1.7,-.34)--(1.7,.34);
+  \node at (.4,0){\target};
+  \node at (1.25,0){\weight};
+  \ifnum\tail=1 \node at (2.1,0){$\wedge$};\fi
+  \end{scope}}
+\end{tikzpicture}
+\end{center}\NWSpace{10mm}
+\item （15 分）假设用于通讯的电文仅由 8 个字母组成，字母在电文中出现的频率分别为\par $\{0.02,0.03,0.06,0.07,0.10,0.19,0.21,0.32\}$。（1）构造哈夫曼树，要求每个结点的左孩子权值小于其右孩子权值。（2）计算树的带权路径长度。（3）为这 8 个字母设计哈夫曼编码。\NWSpace{17mm}
+\end{enumerate}
+\NWPart{四、程序设计}{共 10 分}
+\begin{enumerate}
+\item 求二叉树的深度是否可用先序遍历的方式实现？若能，请写出算法，若不能，请说明原因。
+\end{enumerate}
+\end{document}

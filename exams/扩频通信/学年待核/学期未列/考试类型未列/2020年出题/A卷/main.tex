@@ -1,0 +1,87 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据三页残卷整理。2020 年 7 月 10 日为出题日期。校属、学年、学期及考试类型待核，综合题缺图 1 及第 2 小题。}
+\NWPart{一、选择题}{20 分，每小题 2 分，共 10 小题}
+\begin{enumerate}[itemsep=4pt]
+\item 评价通信系统的两个最基本指标是有效性和\NWPick。
+\NWFour{保密性}{准确性}{抗干扰性}{可靠性}
+\item 下列关于处理增益的描述错误的是\NWPick。
+\begin{enumerate}[label=\Alph*.,itemsep=0pt,topsep=1pt]
+\item 用来衡量扩频通信系统抗干扰能力的优劣
+\item 处理增益为解扩器的输出信噪比与输入信噪比的比值
+\item 表征通信系统传输信息效率的高低
+\item 处理增益越大，系统的抗干扰能力越强
+\end{enumerate}
+\item 对一直扩系统，若进入接收机的是广义平稳干扰，接收机解扩器输出的干扰信号带宽与\allowbreak\NWPick 无关。
+\NWTwo{扩频码速率}{扩频信号带宽}{进入接收机的干扰信号带宽}{噪声信号带宽}
+\item 当扩频通信系统受到的干扰分别为窄带干扰和宽带干扰时，以下描述正确的是\NWPick。
+\NWTwo{跳频系统对两种干扰抵抗能力不同}{跳频系统对两种干扰抵抗能力相同}{直扩系统对两种干扰抵抗能力相同}{单频正弦波干扰为宽带干扰}
+\item 以下关于 $m$ 序列的随机特性描述有误的为\NWPick。
+\NWTwo{元素 1 比元素 0 多出现一次}{$m$ 序列与其位移序列模 2 加后仍是 $m$ 序列}{$m$ 序列的自相关函数是双值的}{$m$ 序列是完全随机序列}
+\item 对于一个 $r$ 级移位寄存器，下列描述最恰当的为\NWPick。
+\begin{enumerate}[label=\Alph*.,itemsep=0pt,topsep=1pt]
+\item $r$ 级移位寄存器产生序列的最大周期为 $2^r-1$
+\item $r$ 级非线性移位寄存器适用于产生 $m$ 序列
+\item $r$ 级非线性移位寄存器适用于产生 $M$ 序列
+\item $r$ 级移位寄存器产生序列的最大周期为 $2^r$
+\end{enumerate}
+\end{enumerate}
+\newpage
+\NWContinue{一、选择题}
+\begin{enumerate}[start=7]
+\item 直扩系统接收机中混频器的作用描述不恰当的为\NWPick。
+\NWTwo{实现信号频谱从射频搬移到低频}{混频器的输出为调相波}{完成信号的解扩过程}{干扰信号进行了扩频}
+\item 对于跳频系统，为抵抗转发性干扰，当收发机间距离为 15 km，干扰机与收发机之间的距离分别为 10 km 时，所选择的跳频速率可为\NWPick。
+\NWFour{30000 跳/秒}{50000 跳/秒}{40000 跳/秒}{60000 跳/秒}
+\item 直扩系统载波抑制不足时，不会发生以下哪种情况\NWPick？
+\NWTwo{接收机输出信噪比降低}{接收机输出有用信号功率增加}{接收机输出噪声功率不变}{系统的干扰容限降低}
+\item 以下关于干扰信号对跳频系统的影响描述最恰当的为\NWPick。
+\begin{enumerate}[label=\Alph*.,itemsep=0pt]
+\item 宽带干扰对跳频系统的部分频点产生影响
+\item 窄带干扰对跳频系统的各个频点都会产生影响
+\item 宽带大功率干扰信号对于频率跳变系统的危害较大
+\item 跳频系统通过将干扰信号带宽展宽抵抗干扰
+\end{enumerate}
+\end{enumerate}
+\NWPart{二、判断题}{10 分，每小题 2 分，共 5 小题}
+\begin{enumerate}
+\item 频率跳变系统的处理增益一定等于频率跳变系统可用的载波频率数。\NWPick
+\item 〔单〕频正弦波干扰对直扩系统和跳频系统的影响程度是一样的。\NWPick
+\item 〔宽〕带干扰和窄带干扰对直接序列接收机的影响不同。\NWPick
+\item 〔$r$〕级的移位寄存器可产生的序列最大长度为 $2^r-1$。\NWPick
+\item 〔跳〕频系统抗转发性干扰能力与跳频点数的多少有关。\NWPick
+\end{enumerate}
+\NWNote{判断题左缘受遮挡，〔 〕内按上下文暂补，尤其第 4 题级数符号待核。}
+\newpage
+\NWPart{三、计算题}{40 分，共 4 小题}
+\begin{enumerate}
+\item （5 分）直接序列扩频通信系统中，所使用的伪随机码切普速率为 8 Mb/s，采用 BPSK 调制时，射频信号带宽为多少？系统处理增益为 40 dB 时，信息码速率为多少？
+\NWSpace{12mm}
+\item （9 分）某跳频通信系统，可选用的频率点数为 2000，在无干扰时，接收机输出信噪比为 30 dB。若系统受到一个比有用信号功率大 20 dB 的窄带干扰时，此窄带干扰对跳频系统各个频点的影响如何？
+\NWSpace{12mm}
+\item （12 分）直接序列扩频系统，扩频码速率为 10 Mb/s，信息码速率为 5 kb/s，在没有干扰信号时，接收机输出信噪比为 15 dB。若此时有一个广义平稳干扰进入接收机，且干扰信号功率是有用信号功率的 100 倍，请计算接收机此时的输出信干噪比为多少 dB？
+\NWSpace{12mm}
+\item （14 分）采用 BPSK 调制的直扩系统，传输信道为高斯白噪声信道，信道带宽为 10 MHz，输入系统的干扰信号功率比有用信号功率大 25 dB，若系统输出信噪比范围为 10 dB 到 20 dB，则系统的信息传输速率需满足什么范围？
+\end{enumerate}
+\NWSpace{12mm}
+\NWPart{四、综合题}{30 分，共 2 小题}
+\begin{enumerate}
+\item （15 分）如图 1 所示为平衡 Gold 码发生器结构图，请根据图 1 回答：
+\begin{enumerate}[label=（\arabic*）]
+\item （4 分）写出产生该平衡 Gold 码的两个 $m$ 序列优选对所对应的特征多项式。
+\item （2 分）该平衡 Gold 码的周期是多少？该平衡 Gold 序列族中含有多少个平衡 Gold 码？
+\item （9 分）请在图 1 中的各个寄存器中填入合适数字，要求：选取图 1 结构上方的 $m$ 序列作为参考序列，另一 $m$ 序列作为位移序列，计算特征相位及第一个相对相位。
+\end{enumerate}
+\NWSpace{12mm}
+\NWNote{存留的三页未见图 1，发生器的结构与抽头位置待核。}
+\item \NWNote{第 2 小题的题面与分值未随原件留存。}
+\end{enumerate}
+
+\end{document}

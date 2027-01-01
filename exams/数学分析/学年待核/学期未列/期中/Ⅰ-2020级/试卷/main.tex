@@ -1,0 +1,38 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\xeCJKDeclareCharClass{CJK}{"2160}
+\begin{document}
+\input{archive.tex}
+\NWNote{据题解合排稿“2020 级期中考试（数学分析一）”整理。卷首标有 2020.11.17，未说明日期性质。2020 级为年级。校属待核。}
+\NWPart{一、写出下列极限的定义}{每题 4 分}
+\NWItem{1.} $\displaystyle\lim_{x\to x_0} f(x)=+\infty$。
+\NWSpace{25mm}
+\NWItem{2.} $\displaystyle\lim_{x\to-\infty} f(x)=A$。
+\NWSpace{24mm}
+\NWPart{二、计算题}{每题 8 分}
+\NWItem{1.} 求 $\displaystyle\lim_{n\to\infty}\sqrt[n]{25}$。
+\NWSpace{25mm}
+\NWItem{2.} 求 $\displaystyle\lim_{n\to\infty}\frac{1\times4\times\cdots\times(3n-2)}{2\times5\times\cdots\times(3n-1)}$。
+\newpage
+\NWContinue{二、计算题}
+\NWItem{3.} 求 $\displaystyle\lim_{x\to+\infty}\frac{\sqrt{x+\sqrt{x+\sqrt x}}}{\sqrt{x+1}}$。
+\NWSpace{45mm}
+\NWItem{4.} 求 $\displaystyle\lim_{x\to0}\left(\frac{a^x+b^x}2\right)^{1/x}$。
+\NWNote{第 4 题未明列 $a,b$ 的取值范围。按实指数函数理解时，可取 $a>0,b>0$。}
+\NWSpace{40mm}
+\NWItem{5.} 求 $\displaystyle\lim_{x\to a}\frac{a^x-x^a}{x-a},\ a>0$。
+\NWSpace{46mm}
+\NWItem{6.} 求 $\displaystyle\lim_{n\to\infty}\frac{\ln n}{1+\frac12+\cdots+\frac1n}$。
+\newpage
+\NWPart{三、证明题}{}
+\NWItem{1.} （8 分）用定义证明：$\displaystyle\lim_{n\to\infty}\frac{3n^3+2n^2-n+1}{2n^3-3n^2+2}=\frac32$。
+\NWSpace{94mm}
+\NWItem{2.} （10 分）设 $\displaystyle\lim_{n\to\infty}a_n=a$，证明：$\displaystyle\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}n=a$。
+\newpage
+\NWContinue{三、证明题}
+\NWItem{3.} （12 分）设 $a_1>0,\ a_{n+1}=\dfrac12\left(a_n+\dfrac2{a_n}\right),\ n\in\mathbb N^+$，证明数列 $\{a_n\}$ 极限存在并求出极限。
+\NWSpace{91mm}
+\NWItem{4.} （14 分）证明：$\displaystyle\lim_{x\to x_0}f(x)=+\infty$ 的充分必要条件为对任何数列 $\{x_n\}\ (x_n\ne x_0)$，$x_n\to x_0\ (n\to\infty)$，都有 $\displaystyle\lim_{n\to\infty}f(x_n)=+\infty$。
+\end{document}

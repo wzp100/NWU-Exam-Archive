@@ -1,0 +1,139 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+
+\begin{document}
+\input{archive.tex}
+\NWInstruction{答题统一填写在考试用答题纸上，试卷不做答。}
+\NWNote{原卷共 2 页，适用专业（班级）为电子 1601-02、通信 1601-02、电气 1605-08。原件未列校名。}
+\begingroup\small
+\NWPart{一、简答题}{每小题 5 分，共 10 分}
+\begin{enumerate}
+\item 80C51 单片机内部有哪些主要功能模块？
+\item 80C51 单片机的汇编语言指令系统，有条件控制转移指令有哪几条？
+\end{enumerate}
+\NWPart{二、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}
+\item 若某存储器容量为 64KB，则表示该存储器共有\NWBlank 个字节存储单元。
+\item 在 \texttt{MOVC A,@A+PC} 指令中，右操作数的寻址方式是\NWBlank。
+\item 80C51 单片机的外部中断源 1，其中断服务程序的入口地址是\NWBlank。
+\item 80C51 单片机复位后，P1 口的值为\NWBlank。
+\item 若提高单片机的晶振频率，则单片机的机器周期将变\NWBlank。
+\item 80C51 单片机的中断系统，与优先级设置相关的 SFR 是\NWBlank。
+\item 假设（A）=02H，执行 \texttt{RL A} 指令后，则（A）=\NWBlank。
+\item Intel 8255 命令字的最高位是\NWBlank，表示为其为 C 口位置位/复位命令。
+\item \NWBlank 是用来表示串行数据的传输速率。
+\item 在单片机应用系统中，键盘是常见的\NWBlank 设备。
+\end{enumerate}
+\NWPart{三、单项选择题}{每小题 3 分，共 15 分}
+\begin{enumerate}
+\item 假设当前（SP）=37H，执行一条 LCALL 指令后，（SP）的内容应为\hfill\NWPick{}
+\NWFour{37H}{38H}{39H}{3AH}
+\item 存储器中，每个存储单元都被赋予唯一的编号，这个编号称为\hfill\NWPick{}
+\NWFour{地址}{字节}{列号}{容量}
+\item 在 80C51 单片机系统中，为解决内外 ROM 衔接问题所使用的信号是\hfill\NWPick{}
+\NWFour{/EA}{/PSEN}{ALE}{/CE}
+\end{enumerate}
+\endgroup
+\newpage
+\NWContinue{三、单项选择题}
+\begin{enumerate}[start=4]
+\item 80C51 单片机的定时器/计数器，其计数器为 8 位结构的工作方式是\hfill\NWPick{}
+\NWFour{工作方式 0}{工作方式 1}{工作方式 2}{工作方式 3}
+\item 80C51 单片机的中断系统中，中断源按自然优先级划分，自然优先级最低的是\NWPick{}
+\par（A）外部中断 0\qquad （B）外部中断 1\qquad （C）定时器/计数器 0
+\par（D）定时器/计数器 1\qquad （E）串行口
+\end{enumerate}
+
+\NWNote{第 4 题未说明是否计入定时器拆分工作的情形。}
+\NWPart{四、作图题}{每小题 10 分，共 10 分}
+1．89C51 单片机外扩展一片 Intel 8255 芯片，请完成电路设计（5 分），分析并写出芯片 8255 的 PA、PB、PC 和控制寄存器地址（5 分）。
+\begin{center}
+\begin{tikzpicture}[thick,x=1.01cm,y=.73cm,font=\footnotesize]
+\draw (0,0)rectangle(2.36,12.2) (5.35,7.65)rectangle(7.60,12.2)
+       (11.1,0) rectangle(13.72,12.2);
+ \node[above] at(6.48,12.22){74LS373};\node[above] at(12.41,12.22){8255A};
+ \node[rotate=90]at(.65,6.2){89C51};
+ \foreach\k in {0,...,7}{
+  \node[left]at(2.36,11.8-.48*\k){P0.\k};
+  \node[left]at(2.36,7.02-.48*\k){P2.\k};
+  \node[right]at(5.35,11.8-.48*\k){D\k};
+  \node[left]at(7.60,11.8-.48*\k){Q\k};
+  \node[right]at(11.1,11.8-.48*\k){D\k};}
+ \node at(6.47,7.94){G};
+ \foreach\h/\a in{7.74/ALE,2.75/{/WR},2.08/{/RD},1.26/{/EA}}{\node[left]at(2.36,\h){\a};}
+ \foreach\h/\a in{6.85/A0,6.23/A1,3.66/{/CS},2.75/{/WR},2.08/{/RD}}{\node[right]at(11.1,\h){\a};}
+ \foreach\h/\a in{8.45/PA,7.0/PB,5.55/PC}{\node[left]at(13.72,\h){\a};}
+\end{tikzpicture}
+\end{center}
+\NWPart{五、判断题}{每小题 2 分，共 10 分}
+\begin{enumerate}
+\item 80C51 单片机的堆栈栈顶是浮动的。\hfill\NWPick{}
+\item 80C51 单片机的子程序，必须使用子程序调用指令执行。\hfill\NWPick{}
+\item 80C51 单片机的 P0 口的 8 根口线，具有数据总线的功能。\hfill\NWPick{}
+\item 80C51 单片机的 \texttt{PUSH DPTR} 指令是非法指令。\hfill\NWPick{}
+\item 80C51 单片机的串行口，发送一帧数据结束的标志位是 TI。\hfill\NWPick{}
+\end{enumerate}
+
+\newpage
+\NWPart{六、程序分析题}{每小题 5 分，共 15 分}
+1．请完成以下串口发送程序的缺失部分，要求定时器/计数器 1 作为波特率发生器，波特率不倍增，串行口工作在方式 1 以中断法工作。（每空 1 分）
+\begin{lstlisting}
+void initSCON()
+{
+    TMOD=_______;
+    TH0=TL0=0F3H;
+    PCON=_______;
+    SCON=_______;
+    EA=_______;
+    ES=_______;
+    TR1=1;
+}
+\end{lstlisting}
+
+\begin{minipage}[t]{.47\linewidth}
+2．分析以下程序段的执行结果。
+\begin{lstlisting}
+       ORG    0000H
+START: LJMP   MAIN
+       ORG    0100H
+MAIN:  MOV    P0,#0FFH
+       MOV    A,#60H
+       MOV    R0,#02H
+LOOP:  RR     A
+       DJNZ   R0,LOOP
+       MOV    P0,A
+HERE:  LJMP   HERE
+       END
+\end{lstlisting}
+程序执行后，P0 口输出的内容为\NWBlank[1.55cm]。
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+3．假设 DAC0832 工作于单缓冲方式，输入寄存器的地址为 1000H，要求产生负向锯齿波，请完成以下程序缺失部分。（每空 1 分）
+\begin{lstlisting}
+       ORG    0000H
+START: LJMP   MAIN
+       ORG    0100H
+MAIN:  MOV    DPTR,______
+       MOV    R0,______
+LOOP:  MOV    A,RO
+       MOVX   ______,A
+       ____________
+       NOP
+       NOP
+HERE:  LJMP   ______
+       END
+\end{lstlisting}
+\end{minipage}
+\NWNote{第 1 题要求用定时器 1，原程序却写作 \texttt{TH0=TL0=0F3H}，并混用 C 和汇编记法。第 3 题前文为 \texttt{R0}，后文为 \texttt{RO}，照录。锯齿波极性还需结合输出电路判断。}
+
+\NWPart{七、设计题}{每小题 10 分，共 20 分}
+\begin{enumerate}
+\item 编写程序将外部 RAM 1000H～107FH 单元内容分别赋值 00H--7FH（5 分），并画出流程图（5 分）。
+\item 利用 80C51 单片机的定时器/计数器的定时功能，在 P2.0 口上产生周期为 $2\,\mathrm{ms}$ 的方波。假设 80C51 单片机使用的晶振频率为 $12\,\mathrm{MHz}$。（C51 或汇编均可。）
+\end{enumerate}
+\end{document}

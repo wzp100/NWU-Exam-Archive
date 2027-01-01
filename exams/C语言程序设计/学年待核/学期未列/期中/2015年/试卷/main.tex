@@ -1,0 +1,162 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\begin{document}
+\input{archive.tex}
+\NWNote{题名为“C 语言期中考试”，年份 2015 仅见于文件名。代码中的全角标点按半角排印，保留原题写法。校属待核。}
+专业 \NWBlank[17mm]\quad 学号 \NWBlank[17mm]\quad 姓名 \NWBlank[17mm]
+\NWPart{一、单项选择题}{共 15 小题，每小题 2 分，共 30 分}
+\NWItem{1.} 以下正确的 C 语言自定义标识符是 \NWBlank[17mm]。
+\NWFour{\texttt{\_1a}}{\texttt{4a\_}}{\texttt{while}}{\texttt{a.12}}
+\NWItem{2.} 在 C 语言中，错误的常数表示是 \NWBlank[17mm]。
+\NWFour{\texttt{0L}}{\texttt{-0x6aL}}{\texttt{'6'}}{\texttt{1.234E3.5}}
+\NWItem{3.} 设 \texttt{int a, x=2;} 执行语句 \texttt{a=x>0 ? 4*x : x=10;} 后，变量 x 的值是 \NWBlank[17mm]。
+\NWFour{8}{2}{6}{10}
+\NWNote{第 3 题的条件表达式与赋值运算可能存在语法问题，请按原文判断并说明理由。}
+\NWItem{4.} 设有以下程序段，执行后输出的结果是 \NWBlank[17mm]。
+\begin{Code}
+int x=2,y=2,z=0,a;
+a=++y||++x&&z++;
+printf("%d,%d,%d\n",x,y,z);
+\end{Code}
+\NWFour{2, 2, 0}{3, 3, 1}{2, 3, 0}{3, 2, 1}
+\NWItem{5.} 逗号表达式 \texttt{a=2*6,a*3,a+5} 的值是 \NWBlank[17mm]。
+\NWFour{12}{17}{36}{41}
+\NWItem{6.} 设 \texttt{int x;} 则与计算 $|x|$ 等价的表达式是 \NWBlank[17mm]。
+\NWFour{\texttt{x>0?-x:x}}{\texttt{x>0?x:-x}}{\texttt{x<0?x:-x}}{\texttt{x<0?-x:-x}}
+\newpage
+\NWContinue{一、单项选择题}
+\NWItem{7.} 执行下面的程序段后，k 的值是 \NWBlank[17mm]。
+\begin{Code}
+int k=1,n=325;
+do { k*=n%10; n/=10; } while(n);
+\end{Code}
+\NWFour{3}{30}{523}{325}
+\NWItem{8.} 表达式的值为 0 的是 \NWBlank[17mm]。
+\NWFour{\texttt{5/5\%5}}{\texttt{5>2}}{\texttt{!9}}{\texttt{0x10\&\&10}}
+\NWItem{9.} 设 \texttt{int a=11,b=2;} 执行下述程序段后，变量 a 和 b 的值分别是 \NWBlank[17mm]。
+\begin{Code}
+do { a/=b++; } while(a>b);
+\end{Code}
+\NWFour{1, 3}{1, 4}{2, 3}{2, 4}
+\NWItem{10.} \texttt{int a[2][3]=\{\{1\},\{3,4\}\};} 则 \texttt{a[1][0]} 的值是 \NWBlank[17mm]。
+\NWFour{0}{1}{3}{4}
+\NWItem{11.} 以下对二维数组 a 的正确说明是 \NWBlank[17mm]。
+\NWTwo{\texttt{int a[3][];}}{\texttt{float a[][4];}}{\texttt{double a[3][4];}}{\texttt{float a(3)(4);}}
+\NWItem{12.} switch（表达式）语句中的“表达式”，允许的类型是 \NWBlank[17mm]。
+\NWFour{float, int}{float, int, char}{int, char}{char, double}
+\NWItem{13.} 下列属于文件包含的命令是 \NWBlank[17mm]。
+\NWTwo{\texttt{\#define N 25}}{\texttt{system("pause");}}{\texttt{\#include "stdio.h"}}{\texttt{break;}}
+\newpage
+\NWContinue{一、单项选择题}
+\NWItem{14.} 设有下列程序段，则循环体执行次数是 \NWBlank[17mm]。
+\begin{Code}
+int i,j;
+for(i=5;i;i--)
+    for(j=0;j<4;j++)
+        {;}
+\end{Code}
+\NWFour{5}{4}{20}{无限次}
+\NWItem{15.} 下面程序的输出结果是 \NWBlank[17mm]。
+\begin{Code}
+#include <stdio.h>
+void main() {
+    int s,k;
+    for(s=1,k=2;k<5;k++) s+=k;
+    printf("%d\n",s);
+}
+\end{Code}
+\NWFour{1}{9}{10}{15}
+
+\NWPart{二、填空题}{共 5 小题，每小题 2 分，共 10 分}
+\begin{enumerate}[itemsep=6pt]
+\item 一个 C 语言程序的执行起点是 \NWBlank[17mm]。
+\item 设 \texttt{int x=13,y=5;}，则执行 \texttt{printf("\%d\textbackslash{}n",x\&\&y);} 后输出 \NWBlank[17mm]。
+\item 设 \texttt{int a=3;}，则执行 \texttt{a+=a*=15;} 后，变量 a 的值是 \NWBlank[17mm]。
+\item 设 \texttt{int x=13,y=4}，则表达式 \texttt{x\%y+x/y} 的值是 \NWBlank[17mm]。
+\item 设 \texttt{int a[3][4]=\{\{5,12,8,7\},\{9,14,13,5\},\{5,8,7,9\}\};} 则表达式 \texttt{a[1][2]+a[2][3]} 的值是 \NWBlank[17mm]。
+\end{enumerate}
+\NWNote{第 3 题对同一变量的多次修改可能影响结果的确定性，请注明采用的语言规则。}
+\newpage
+\NWPart{三、写出下面程序的运行结果}{每题 5 分，共 15 分}
+\NWItem{1.}
+\begin{Code}
+#include <stdio.h>
+void main() {
+    int x=35;
+    while(x<20) {
+        x++;
+        if(x/3!=0) { x++;break; }
+        else continue;
+    }
+    printf("%d\n",x);
+}
+\end{Code}
+
+输出 \underline{\hspace{94mm}}。
+
+\NWItem{2.}
+\begin{Code}
+#include <stdio.h>
+void main() {
+    int a=21, b[10], c, i=0;
+    while(a!=0) {
+        c=a%2; a=a/2;
+        b[i]=c; i++;
+    }
+    for(;i>0;i--) printf("%d",b[i-1]);
+}
+\end{Code}
+
+输出 \underline{\hspace{94mm}}。
+\NWItem{3.}
+\begin{Code}
+#include <stdio.h>
+void main() {
+    int a,b,i;
+    a=b=0;
+    for(i=0;i<=5;i+=2) {
+        a+=i; b+=i+1;
+    }
+    printf("a=%d\n",a);
+    printf("b=%d\n",b-8);
+}
+\end{Code}
+
+输出 \underline{\hspace{94mm}}。
+
+\newpage
+\NWPart{四、程序填充题}{每个空格 2 分，共 10 分}
+对含有 20 个元素的数组 a 先按元素的存储次序倒序输入，再按其正序输出。
+\begin{Code}
+#include <stdio.h>
+#define ___(1)______             /* 空格1 */
+void main() {
+    int i,a[N];
+    for(i=N-1;__(2)__;i--)      /* 空格2 */
+        scanf("%d",__(3)___);   /* 空格3 */
+    for(i=0;__(4)__;i++)
+        printf("%d\t",__(5)__);
+    printf("\n");
+}
+\end{Code}
+
+（1）\NWBlank[17mm]\enspace（2）\NWBlank[17mm]\enspace（3）\NWBlank[17mm]\enspace（4）\NWBlank[17mm]\enspace（5）\NWBlank[17mm]
+\NWPart{五、综合题}{共 35 分}
+\NWItem{1.} 编写程序（15 分）\quad 某班有 50 个同学，每个学生有 C 语言成绩，完成如下功能。
+\begin{enumerate}[label=（\arabic*）]
+\item 对这个班级所有同学的 C 语言成绩从高到低排序。
+\item 输出最高学生的成绩。
+\item 计算平均分。
+\end{enumerate}
+
+\newpage
+\NWContinue{五、综合题}
+\NWItem{2.} 编写下面程序（15 分）并画出程序的流程图（5 分）\quad 完成一个简单的计算器。用户输入两个整数进行运算，然后输入指令。如果输入‘a’或‘A’，就进行两数相加。如果输入‘b’或‘B’，就进行两数相减。如果用户输‘c’或‘C’，就进行两数相乘。如果用户输入‘d’或‘D’，就进行两数相除。循环执行，直到指令为‘\#’，则结束程序。
+
+\textbf{程序}\NWSpace{95mm}
+\textbf{流程图}
+\end{document}

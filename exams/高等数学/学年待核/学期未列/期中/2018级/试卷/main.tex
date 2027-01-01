@@ -1,0 +1,40 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWNote{据高等数学手写题解整理。标题为“2018 级期中考试”，年级不代表学年。共见 9 题，第 5 题分值未列，其余题共 85 分，是否缺题待核。校属待核。}
+\NWPart{1}{10 分}
+\NWItem[3em]{（1）} $\displaystyle\lim_{n\to\infty}\left(1-\frac1{2^2}\right)\left(1-\frac1{3^2}\right)\cdots\left(1-\frac1{n^2}\right)$
+\NWSpace{34mm}
+\NWItem[3em]{（2）} $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{k}{n^2+k}$
+\NWSpace{34mm}
+\NWPart{2}{10 分}
+设 $x_0=\sqrt2$，且当 $n\ge1$ 时，$x_n=\sqrt2+\dfrac{x_{n-1}-1}{\sqrt2+x_{n-1}}$。试证 $\{x_n\}$ 收敛，并求极限。
+\newpage
+\NWPart{3}{10 分}
+\NWItem[3em]{（1）} $\displaystyle\lim_{x\to0}\frac{1-\cos x\cos2x\cdots\cos nx}{x^2}$
+\NWSpace{34mm}
+\NWItem[3em]{（2）} $\displaystyle\lim_{x\to\pi/4}\tan2x\tan\left(\frac\pi4-x\right)$
+\NWSpace{42mm}
+\NWPart{4}{10 分}
+已知 $f(x)$ 满足 $\displaystyle\lim_{x\to0}\frac{\sqrt{1+f(x)\sin2x}-1}{\mathrm{e}^{3x}-1}=2$，求 $\displaystyle\lim_{x\to0}f(x)$。
+\NWSpace{43mm}
+\NWPart{5}{分值未列}
+求 $f(x)=\begin{cases}\dfrac{x^3-x}{\sin\pi x},&x<0,\\[5pt]\ln(1+x)+\sin\dfrac1{x^2+1},&x\ge0\end{cases}$ 的间断点及其类型。
+\newpage
+\NWPart{6}{10 分}
+试证 $x+\sin x+1=0$ 在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内仅有一个根。
+\NWSpace{62mm}
+\NWPart{7}{10 分}
+\NWItem[3em]{（1）} $f(x)=\dfrac{1+x+x^2}{\sqrt x}$，求 $f'(x)$。
+\NWSpace{64mm}
+\NWItem[3em]{（2）} $f(x)=\dfrac{x^2+2017}{x+1}$，求 $f^{(n)}(x)$。
+\newpage
+\NWPart{8}{10 分}
+$f(x)$ 是 $y+\sin(xy)-x=0$ 在原点的邻域内的隐函数，$x=\psi(y)$ 是其反函数，求 $f''(x)$ 与 $\psi'(0)$。
+\NWSpace{92mm}
+\NWPart{9}{15 分}
+$f(x)=\begin{cases}3x^2-2x,&x<0,\\0,&x=0,\\\sin ax+b,&x>0\end{cases}$ 在 $x=0$ 处可导，求 $a,b$。
+\end{document}

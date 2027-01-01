@@ -1,0 +1,49 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWNote{据《微积分》四页照片整理。卷头未显示，考试类型和课程层次待核。共 17 题，合计 100 分。校属待核。未标卷别，暂按 A 卷。}
+\NWInstruction{选择题把所选项填在该题的括号内。填空题把答案填在该题横线上。解答题答在该题下方的空白处。答题不要超过装订线。把考生信息仅填在相应位置。}
+\NWPart{一、单项选择题}{每题 3 分，共 15 分}
+\NWItem{1.} 微分方程 $y''+2y'+3y=0$ 的通解为 $y=$\NWPick。
+\NWTwo{$C_1\mathrm{e}^x+C_2\mathrm{e}^{-3x}$}{$C_1\mathrm{e}^{-x}+C_2\mathrm{e}^{3x}$}{$\mathrm{e}^{-x}(C_1\cos\sqrt2 x+C_2\sin\sqrt2 x)$}{$\mathrm{e}^{\sqrt2 x}(C_1\cos x+C_2\sin x)$}
+\NWItem{2.} 曲线 $\begin{cases} x=y^2,\\ z=x^2 \end{cases}$ 上点 $(1,1,1)$ 处的法平面方程为\NWPick。
+\NWTwo{$2x-y-4z+3=0$}{$2x-y+4z-5=0$}{$2x+y+4z-7=0$}{$y-2x-4z-5=0$}
+\NWItem{3.} 函数 $z=f(x,y)$ 在点 $(x_0,y_0)$ 处偏导数存在是它在该点可微的\NWPick。
+\NWTwo{必要而非充分条件}{充分而非必要条件}{充分必要条件}{既非充分也非必要条件}
+\NWItem{4.} 设平面区域 $D:1\le x^2+y^2\le4$，$f$ 是在区域 $D$ 上的连续函数，则 $\displaystyle\iint_D f(\sqrt{x^2+y^2})\,\mathrm{d}\sigma=$\NWPick。
+\NWTwo{$2\pi\int_1^2 r^2f(r)\,\mathrm{d} r$}{$2\pi\int_1^2 rf(r)\,\mathrm{d} r$}{$2\pi\Big(\int_0^2 rf(r)\,\mathrm{d} r-\int_0^1 rf(r)\,\mathrm{d} r\Big)$}{$2\pi\Big(\int_0^2 r^2f(r)\,\mathrm{d} r-\int_0^1 r^2f(r)\,\mathrm{d} r\Big)$}
+\NWNote{第 4 题只给出了圆环上的条件。若将径向函数延拓到内圆，部分选项可能等价。}
+\NWItem{5.} 设 $f(x)$ 是周期为 $2\pi$ 的周期函数，它在 $[-\pi,\pi)$ 上的表达式为
+\[
+ f(x)=\begin{cases}x,&-\pi\le x,\\0,&0\le x<\pi,\end{cases}
+\]
+则其傅里叶级数在 $x=3\pi$ 处收敛于\NWPick。
+\NWFour{$3\pi$}{$-\pi$}{$0$}{$-\pi/2$}
+\NWNote{第 5 题第一段条件仅印至“$-\pi\le x$”，右端未列。可据第二段暂按 $-\pi\le x<0$ 理解。}
+\newpage
+\NWPart{二、填空题}{每题 3 分，共 15 分}
+\NWItem{1.} 微分方程 $xy'+y=0$ 满足条件 $y(1)=1$ 的解是 $y=$\NWBlank。
+\NWItem{2.} 已知 $|\bm a|=2,\ |\bm b|=\sqrt2$，且 $\bm a\cdot\bm b=2$，则 $|\bm a\times\bm b|=$\NWBlank。
+\NWItem{3.} 设函数 $z=z(x,y)$ 由方程 $\mathrm{e}^z-xyz=0$ 所确定，则 $\,\mathrm{d} z=$\NWBlank[55mm]。
+\NWItem{4.} 若积分曲线 $\displaystyle\int_L\frac{x\,\mathrm{d} x-ay\,\mathrm{d} y}{x^2+y^2-1}$ 在区域 $D=\{(x,y)\mid x^2+y^2<1\}$ 内与路径无关，则 $a=$\NWBlank[18mm]。
+\NWItem{5.} 幂级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(2x+1)^n}{n}$ 的收敛域为\NWBlank。
+\NWPart{三、解答题}{每题 10 分，共 70 分}
+\NWItem{1.} 已知直线 $L$ 在平面 $x+y+z-1=0$ 上，且与直线 $L_0:\begin{cases}x=t+1,\\y=-t+1,\\z=t\end{cases}$ 垂直相交，求直线 $L$ 的方程。
+\NWSpace{46mm}
+\NWItem{2.} 设函数 $f(u,v)$ 具有二阶连续偏导数，$y=f(\mathrm{e}^x,\cos x)$，求 $\displaystyle\left.\frac{\,\mathrm{d} y}{\,\mathrm{d} x}\right|_{x=0},\ \left.\frac{\,\mathrm{d}^2 y}{\,\mathrm{d} x^2}\right|_{x=0}$。
+\newpage
+\NWContinue{三、解答题}
+\NWItem{3.} 计算三重积分 $\displaystyle\iiint_\Omega z\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} z$，其中 $\Omega$ 是由曲面 $z=x^2+y^2$ 与 $z=\sqrt{2-x^2-y^2}$ 所围成的区域。
+\NWSpace{61mm}
+\NWItem{4.} 计算曲面积分 $\displaystyle\iint_S\sqrt{x^2+y^2}\,\mathrm{d} S$，其中 $S$ 为球面 $x^2+y^2+z^2=1$。
+\NWSpace{63mm}
+\NWItem{5.} 计算曲线积分 $\displaystyle I=\int_L(y+2xy)\,\mathrm{d} x+(x^2+2x+y^2)\,\mathrm{d} y$，其中 $L$ 为由点 $A(4,0)$ 沿上半圆周 $y=\sqrt{4x-x^2}$ 到点 $O(0,0)$ 的圆弧。
+\newpage
+\NWContinue{三、解答题}
+\NWItem{6.} 将函数 $f(x)=\dfrac1{x^2+3x+2}$ 展开成 $(x+5)$ 的幂级数。
+\NWSpace{88mm}
+\NWItem{7.} 设 $\varphi(x)$ 二阶可导，且满足 $\displaystyle\varphi(x)=\mathrm{e}^x+\int_0^x t\varphi(t)\,\mathrm{d} t-x\int_0^x\varphi(t)\,\mathrm{d} t$，求 $\varphi(x)$。
+\end{document}

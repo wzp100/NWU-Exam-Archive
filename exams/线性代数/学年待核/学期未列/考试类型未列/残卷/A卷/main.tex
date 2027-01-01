@@ -1,0 +1,42 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWNote{据《线性代数试题》单页残卷整理。卷头和第 1 至 10 题缺失，仅存第三大题第 11 至 16 题，合计 60 分，考试类型待核。校属待核。未标卷别，暂按 A 卷。}
+\NWPart{三、综合题}{本题共 6 小题，每小题 10 分，满分 60 分}
+\NWItem{11.} 计算行列式
+\[
+ D=\begin{vmatrix}
+ 1+x&1&1&1\\
+ 1&1-x&1&1\\
+ 1&1&1+y&1\\
+ 1&1&1&1-y
+ \end{vmatrix}.
+\]
+\NWSpace{25mm}
+\NWItem{12.} 设方阵 $A$ 满足方程 $A^2-A-2E=0$。请问 $A+2E$ 是否是非奇异矩阵，若是，求出 $A+2E$ 的逆矩阵。
+\NWSpace{27mm}
+\NWItem{13.} 设
+\[
+ \begin{aligned}\alpha_1&=(1+\lambda,1,1)^{\mathrm T},\quad
+ \alpha_2&=(1,1+\lambda,1)^{\mathrm T},\\
+ \alpha_3&=(1,1,1+\lambda)^{\mathrm T},\quad
+ \beta&=(0,\lambda,\lambda^2)^{\mathrm T}.\end{aligned}
+\]
+问：\par（1）$\lambda$ 为何值时，$\beta$ 能由 $\alpha_1,\alpha_2,\alpha_3$ 唯一地线性表示？\par
+（2）$\lambda$ 为何值时，$\beta$ 能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，但表达式不唯一？\par
+（3）$\lambda$ 为何值时，$\beta$ 不能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示？
+\newpage
+\NWContinue{三、综合题}
+\NWItem{14.} 已知 $n$ 维向量 $\alpha_1,\alpha_2,\alpha_3$ 线性无关。请验证向量组 $\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3+\alpha_1$ 的线性相关性。
+\NWSpace{47mm}
+\NWItem{15.} 将矩阵
+\[
+ A=\begin{bmatrix}1&-2&2\\-2&-2&4\\2&4&-2\end{bmatrix}
+\]
+正交相似对角化，并求出正交矩阵 $Q$，使 $Q^{-1}AQ=\Lambda$ 为对角阵。
+\NWSpace{65mm}
+\NWItem{16.} 判定二次型 $f=-x_1^2-x_2^2-x_3^2+4x_1x_2+4x_1x_3-4x_2x_3$ 的正定性，并求该二次型的秩。
+\end{document}

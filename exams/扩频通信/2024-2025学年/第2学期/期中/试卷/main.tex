@@ -1,0 +1,64 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{>=Latex,axis/.style={->,semithick},dot/.style={circle,fill=black,inner sep=1.3pt},
+box/.style={draw,minimum height=8mm,inner sep=2pt},sum/.style={draw,circle,minimum size=6mm,inner sep=0pt}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据同一投影的两份照片合校。课程、学年、学期和期中据文件名。仅见 3 题，卷头及，校属与完整性待核。}
+
+\NWPart{1\quad 直接序列扩频}{}
+直接序列扩频通信系统中，所使用的伪随机码切普速率为 $8\,\mathrm{Mb/s}$，采用 BPSK 调制时，射频信号带宽为多少？系统处理增益为 $40\,\mathrm{dB}$ 时，信息码速率为多少？
+\NWSpace{25mm}
+\NWPart{2\quad 线性移位寄存器}{}
+对于一个扩频通信系统，现需要产生伪随机序列，已知可采用的线性移位寄存器结构如图 1 所示：
+\begin{enumerate}[label=（\arabic*）,itemsep=1pt,topsep=1pt]
+\item 请写出图示结构线性移位寄存器所对应的反馈逻辑（递归关系式）及特征多项式；
+\item 若初始状态为 1010，请写出一个周期内的输出序列，并判断是否产生 $m$ 序列。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[font=\small,y=.89cm]
+\foreach \k in {1,...,4}\node[box,minimum width=12mm](s\k)at({2.1*\k},0){$a_{i-\k}$};
+\foreach \k/\m in {1/2,2/3,3/4}\draw[axis](s\k)--(s\m);
+\draw[axis](s4)--(10.65,0);\node[sum](g)at(7.35,-1.2){$+$};
+\node[dot]at(7.35,0){};\node[dot]at(9.56,0){};
+\draw[axis](7.35,0)--(g);\draw[axis](9.56,0)|-(g);\draw[axis](g)--(.62,-1.2)|-(s1);
+\end{tikzpicture}\\图 1（加法为模 2 加）
+\end{center}
+
+\NWNote{图 1 原下标较淡，暂按从左至右为 $a_{i-1},\ldots,a_{i-4}$ 重绘。原题未说明初始状态的书写方向。}
+\NWSpace{24mm}
+\newpage
+\NWPart{3\quad 平衡 Gold 码发生器}{}
+如图 2 所示为平衡 Gold 码发生器结构图，请根据图 2 回答：
+\begin{enumerate}[label=（\arabic*）,itemsep=1pt,topsep=1pt]
+\item 写出产生该平衡 Gold 码的两个 $m$ 序列优选对所对应的特征多项式。
+\item 该平衡 Gold 码的周期是多少？该平衡 Gold 序列族中含有多少个平衡 Gold 码？
+\item 请在图 2 中的各个寄存器中填入合适数字，要求：选取图 2 结构上方的 $m$ 序列作为参考序列，另一 $m$ 序列作为位移序列，计算特征相位及第一个相对相位。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[font=\small,y=.89cm]
+\foreach \row/\yy in {a/1.25,b/-1.25}{
+ \foreach \k in {1,...,5}
+   \node[box,minimum width=11mm,minimum height=8mm] (\row\k)at({1.85*\k-1.85},\yy){};
+ \foreach \k/\jnext in {1/2,2/3,3/4,4/5}\draw[axis](\row\k)--(\row\jnext);
+}
+\node[sum](U)at(2.775,2.72){$+$};\node[sum](D)at(.925,-2.72){$+$};
+\node[sum](E)at(2.775,-2.72){$+$};\node[sum](F)at(6.475,-2.72){$+$};\node[sum](X)at(9.71,0){$+$};
+\draw[axis](a5)-|(X);\draw[axis](b5)-|(X);
+\draw[axis](X)--(10.75,0);
+\draw[axis](8.46,1.25)|-(U);\draw[axis](U)--(-1.25,2.72)|-(a1);
+\draw[axis](8.46,-1.25)|-(F);\draw[axis](F)--(E);\draw[axis](E)--(D);\draw[axis](D)--(-1.25,-2.72)|-(b1);
+\foreach \xx/\yy/\dest in {2.775/1.25/U,.925/-1.25/D,2.775/-1.25/E,6.475/-1.25/F}{\node[dot]at(\xx,\yy){};\draw[axis](\xx,\yy)--(\dest);}
+\node[dot]at(8.46,1.25){};\node[dot]at(8.46,-1.25){};
+\end{tikzpicture}\\图 2（加法均为模 2 加）
+\end{center}
+\NWNote{图 2 反馈线较淡。按从左到右计数，上排取第 2、5 级，下排取第 1、2、4、5 级。}
+\NWSpace{64mm}
+
+\end{document}
