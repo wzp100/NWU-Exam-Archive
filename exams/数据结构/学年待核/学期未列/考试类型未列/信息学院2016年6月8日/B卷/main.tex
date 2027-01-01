@@ -1,0 +1,48 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt},
+  arc/.style={-{Stealth[length=2.1mm]},line width=.58pt}}
+\begin{document}
+\input{archive.tex}
+\NWNote{原图标为闭卷 B 卷，课程据题目暂归数据结构。仅存第四大题和两道算法题，卷首及前三大题待补。}
+\NWPart{四、构造题}{共 30 分}
+\begin{enumerate}
+\item （8 分）一段正文是由字符集合 $\{a,b,c,d,e,f\}$ 中的字母组成，这 6 个字母在正文中出现的频率分别为 $\{16,20,24,6,5,29\}$。\textcircled{\scriptsize 1} 为这 6 个字母设计 Huffman 编码。\textcircled{\scriptsize 2} 设每个字节由 8 位二进制位组成，按上述 Huffman 给正文编码后，共需要多少字节？\NWNote{第 1 题称所列数值为“频率”，未另外给出正文长度。作答时请说明所用假设。}\NWSpace{13mm}
+\item （8 分）如图 1 所示，用 Dijkstra 算法，计算从顶点 A 到其余各顶点的最短路径和最短路径长度。
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.35cm]
+\node[ds] (nA) at (2.7,0) {A};
+\node[ds] (nB) at (0,-1.6) {B};
+\node[ds] (nC) at (5.4,-1.6) {C};
+\node[ds] (nD) at (0.95,-3.8) {D};
+\node[ds] (nE) at (4.45,-3.8) {E};
+
+\draw[arc] (nA) -- node[above left,val]{6} (nB);
+\draw[arc] (nA) -- node[above right,val]{18} (nC);
+\draw[arc] (nC) -- node[pos=.68,above,val]{5} (nB);
+\draw[arc] (nB) -- node[left,val]{5} (nD);
+\draw[arc] (nD) -- node[pos=.33,above,val]{2} (nC);
+\draw[arc] (nD) -- node[below,val]{2} (nE);
+\draw[arc] (nE) -- node[right,val]{2} (nC);
+\draw[arc,preaction={draw=white,line width=3.5pt,-}] (nA) -- node[pos=.24,right,val]{16} (nE);
+\end{tikzpicture}
+
+图 1\quad 第四题第 2 小题图
+\end{center}\NWSpace{13mm}
+\item （8 分）一个关键字序列 $(2,8,31,20,19,18,53,27)$，假定采用散列函数 $\mathrm{Hash}(\mathrm{key})=\mathrm{key}\mathbin{\%}7$ 来计算散列地址，将其散列存储在 $\mathrm{HT}[0\sim6]$ 中，采用链地址法解决冲突。构造哈希表，并计算等概率情况下的查找成功和不成功的平均查找长度。
+\end{enumerate}
+\newpage
+\NWContinue{四、构造题}
+\begin{enumerate}[start=4]
+\item （6 分）欲对关键字 $\{24,5,13,10,53,12,16,20\}$ 从小到大排序，分别写出前三趟直接插入排序结果和用堆排序时的初堆。\NWSpace{41mm}
+\end{enumerate}
+\NWPart{算法题}{原大题标题及分值未显示}
+\begin{enumerate}
+\item 二叉排序树按二叉链表形式存储。编写算法，按元素值递增顺序输出二叉排序树中的各元素。\NWSpace{52mm}
+\item 编写算法，实现简单选择排序。\NWSpace{52mm}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,120 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt}}
+\begin{document}
+\input{archive.tex}
+\NWInstruction{请将答案全部写在答题纸上。}
+\NWNote{据卷别、院系、出题日期和题号重排四张图片，卷首学年、学期及考试类型未见。}
+\NWPart{一、简答题}{每题 5 分，共 20 分}
+\begin{enumerate}
+\item 简述顺序队列的“假溢出”现象并给出解决办法。\NWSpace{9mm}
+\item 简述实现折半查找的两个前提要求。\NWSpace{9mm}
+\item 直接插入排序、冒泡排序和简单选择排序算法中哪个排序算法是不稳定的？举例说明该算法的不稳定性。\NWSpace{9mm}
+\item 在图的遍历中，设置访问标志数组的作用是什么？\NWSpace{9mm}
+\end{enumerate}
+\NWPart{二、选择题}{每题 1 分，共 10 分}
+\begin{enumerate}[start=1]
+\item 在一个单链表中，若 $q$ 所指结点是 $p$ 所指结点的前驱结点，若在 $q$ 与 $p$ 之间插入一个 $s$ 所指结点，则执行\NWPick{}\NWTwo{\texttt{s->next=p->next; p->next=s;}}{\texttt{p->next=s; s->next=q;}}{\texttt{p->next=s->next; s->next=p;}}{\texttt{q->next=s; s->next=p;}}
+\item 一个算法的语句频度为 $T(n)=(3n^2+2n\log_2 n+4n-7)/(10n)$，则该算法的时间复杂度为\NWPick{}\NWTwo{$O(3n^2)$}{$O(2n\log_2 n)$}{$O((3n+2\log_2 n+4)/10)$}{$O(n)$}
+\item 设有 6 个结点的无向图，该图至少应有\NWPick{}条边才能确保是一个连通图。\NWFour{5}{6}{7}{8}
+\end{enumerate}
+\NWNote{第 2 题的复杂度选项可能等阶。第 3 题“确保”是指图存在连通的可能，还是任意图都连通，原题未说明。}
+\newpage
+\NWContinue{二、选择题}
+\begingroup\small
+\begin{enumerate}[start=4,itemsep=2pt]
+\item 一个非空广义表的表头\NWPick{}\NWTwo{不可能是子表}{只能是子表}{只能是原子}{可能是子表或原子}
+\item 在一棵度为 3 的树中，度为 3 的结点个数为 2，度为 2 的结点个数为 1，则度为 0 的结点个数为\NWPick{}\NWFour{4}{5}{6}{7}
+\item 用某种排序方法对关键字序列 $(25,84,21,47,15,27,68,35,20)$ 进行排序时，序列的变化情况如下
+\[
+\begin{array}{rrrrrrrrr}
+20&15&21&25&47&27&68&35&84\\
+15&20&21&25&35&27&47&68&84\\
+15&20&21&25&27&35&47&68&84
+\end{array}
+\]
+则所采用的排序方法是\NWPick{}\NWFour{选择排序}{希尔排序}{归并排序}{快速排序}
+\item 设有 5000 个待排序的记录关键字，如果需要用最快的方法选出其中最小的 10 个记录关键字，则用下列\NWPick{}方法可以达到此目的。\NWFour{快速排序}{堆排序}{归并排序}{插入排序}
+\item 设某有向图中有 $n$ 个顶点，则该有向图对应的邻接表中有\NWPick{}个表头结点。\NWFour{$n-1$}{$n$}{$n+1$}{$2n-1$}
+\item 设哈夫曼树中的叶子结点总数为 $m$，若用二叉链表作为存储结构，则该哈夫曼树中共有\NWPick{}个空指针域。\NWFour{$2m-1$}{$2m$}{$2m+1$}{$4m$}
+\item 设有一个 10 阶的下三角矩阵 A（包括对角线），按照从上到下、从左到右的顺序存储到连续的 55 个存储单元中，每个数组元素占 1 个字节的存储空间，则 \texttt{A[5][4]} 地址与 \texttt{A[0][0]} 的地址之差为\NWPick{}\NWFour{10}{19}{28}{55}
+\end{enumerate}
+\NWPart{三、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}
+\item 数据结构的物理结构主要包括\NWBlank[18mm] 和\NWBlank[18mm] 两种结构。
+\item 设有向图 $G$ 中有向边的集合 $E=\{\langle1,2\rangle,\langle2,3\rangle,\langle1,4\rangle,\langle4,2\rangle,\langle4,3\rangle\}$，\newline 则该图的一种拓扑序列为\NWBlank[41mm] 。
+\item 根据初始关键字序列 $(19,22,01,38,10)$ 建立的二叉排序树的高度为\NWBlank[18mm] 。
+\item 设无向图对应的邻接矩阵为 $A$，则 $A$ 中第 $i$ 行上非 0 元素的个数\NWBlank[18mm] 第 $i$ 列上非 0 元素的个数（填等于、大于或小于）。
+\item 设有一个顺序共享栈 $S[0:n-1]$，其中第一个栈顶指针 top1 的初值为 $-1$，第二个栈顶指针 top2 的初值为 $n$，则判断共享栈满的条件是\NWBlank[41mm] 。
+\item 高度为 $h$ 的完全二叉树中最少有\NWBlank[18mm] 个结点，最多有\NWBlank[18mm] 个结点。
+\item 对一组初始关键字序列 $(40,50,95,20,15,70,60,45,10)$ 进行冒泡排序，则第一趟需要进行相邻记录的比较的次数为\NWBlank[18mm] ，在整个排序过程中最多需要进行\NWBlank[18mm] 趟排序才可以完成。
+\end{enumerate}
+\endgroup
+\newpage
+\NWPart{四、计算题}{每题 5 分，共 30 分}
+\begin{enumerate}
+\item 画出广义表 $\mathrm{LS}=((),(e),(a,(b,c,d)))$ 的头尾链表存储结构。\NWSpace{26mm}
+\item 设有无向图 $G$，要求给出从顶点 3 出发用普里姆算法构造最小生成树。
+\begin{center}
+\begin{tikzpicture}[x=1.14cm,y=1.14cm]
+\node[ds] (n1) at (2,0) {1};
+\node[ds] (n2) at (0,-1.4) {2};
+\node[ds] (n3) at (2,-2.65) {3};
+\node[ds] (n4) at (4,-1.4) {4};
+\node[ds] (n5) at (0,-4.1) {5};
+\node[ds] (n6) at (4,-4.1) {6};
+
+\draw (n1) -- node[val] {3} (n2);
+\draw (n1) -- node[val] {2} (n3);
+\draw (n1) -- node[val] {6} (n4);
+\draw (n2) -- node[val] {3} (n3);
+\draw (n2) -- node[val] {6} (n5);
+\draw (n3) -- node[val] {6} (n4);
+\draw (n3) -- node[val] {4} (n5);
+\draw (n3) -- node[val] {5} (n6);
+\draw (n4) -- node[val] {1} (n6);
+\draw (n5) -- node[val] {1} (n6);
+\end{tikzpicture}
+\end{center}\NWSpace{12mm}
+\item 已知待散列的线性表为 $(36,15,13,40,63,22,6)$，散列用的一维地址空间为 $[0..9]$，假定选用的散列函数是 $H(K)=K\bmod p$，若发生冲突采用线性探查法处理。试
+\begin{enumerate}
+\item 给出 $p$ 的合理取值，计算出每一个元素的散列地址并在下表中填写出散列表。（3 分）
+\begin{center}
+\begin{tabular}{|*{10}{c|}}\hline
+\makebox[9mm]{0}&\makebox[9mm]{1}&\makebox[9mm]{2}&\makebox[9mm]{3}&\makebox[9mm]{4}&\makebox[9mm]{5}&\makebox[9mm]{6}&\makebox[9mm]{7}&\makebox[9mm]{8}&\makebox[9mm]{9}\\\hline
+\rule{0pt}{5mm}&&&&&&&&&\\\hline
+\end{tabular}
+\end{center}
+\item 求出在查找每一个元素概率相等情况下的查找成功和不成功时的平均查找长度。（2 分）\NWSpace{8mm}
+\end{enumerate}
+\item 给出以数据序列 $\{4,5,6,7,10,12,18\}$ 为叶子点权值所构造的哈夫曼树，并计算其 WPL。\NWSpace{14mm}
+\end{enumerate}
+\newpage
+\NWContinue{四、计算题}
+\begin{enumerate}[start=5]
+\item 已知一棵二叉树的中序序列为 \texttt{CBEDAHGIJF}，后序序列为 \texttt{CEDBHJIGFA}。
+\begin{enumerate}
+\item 画出该二叉树。（3 分）
+\item 给该树加上前序线索，构造前序线索树。（2 分）
+\end{enumerate}\NWSpace{36mm}
+\item 已知一个关键字序列
+\begin{center}\begin{tabular}{|c|*{9}{c|}}\hline
+下标&1&2&3&4&5&6&7&8&9\\\hline
+关键字值&12&7&18&13&17&29&34&6&8\\\hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item 判断其是否为堆。（2 分）
+\item 若不是，请将其调整为堆（小根堆）。（3 分）
+\end{enumerate}\NWSpace{26mm}
+\end{enumerate}
+\NWPart{五、算法设计题}{每题 10 分，共 20 分}
+\begin{enumerate}
+\item 编写一个尽可能高效的算法实现删除顺序表 $L$ 中所有值介于 X 和 Y 之间的数据元素（该顺序表中的元素可能无序）。要求 1）写出算法设计思想。（2 分）2）用 C 语言描述算法。（8 分）
+\NWNote{“介于 X 和 Y 之间”未说明是否包含端点，作答时请注明约定。}\NWSpace{26mm}
+\item 编写算法判定给定的两棵二叉树 bt1 和 bt2 是否相等。bt1 和 bt2 采用二叉树的二叉链表存储表示。要求 1）写出算法设计思想。（2 分）2）用 C 语言描述算法。（8 分）\NWSpace{31mm}
+\end{enumerate}
+\end{document}

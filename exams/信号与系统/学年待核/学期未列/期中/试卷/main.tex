@@ -1,0 +1,78 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{原题名为《信号与系统》期中考试题。文件名标“23”，学年、学期和校属待核。第 6 题原标“10”，全卷 8 题共 100 分。}
+\NWPart{1．信号的导数}{10 分}
+已知 $f(t)=\sin(t)[u(t)-u(t-\pi)]$，求 $f_1(t)=\dfrac{\ddt^2}{\ddt t^2}f(t)+f(t)$。
+\NWSpace{10mm}
+\NWPart{2．系统性质}{20 分}
+设激励为 $f(t)$，系统的零状态响应 $y_f(t)=f(t)\cos(2\pi t)$，判断该系统是否为线性的、时不变的、因果的、稳定的。
+\NWSpace{10mm}
+\NWPart{3．冲激响应}{10 分}
+一个线性时不变因果系统，当激励 $f(t)=u(t)$ 时，零状态响应
+\[
+ g(t)=\eu^{-t}\cos(t)[u(t)]+\cos(t)[u(t-\pi)-u(t-2\pi)] ,
+\]
+求当激励 $f(t)=\delta(t)$ 时的响应 $h(t)$。
+\NWNote{原式最后一个右方括号缺失，按前文补齐。}
+\NWSpace{7mm}
+\NWPart{4．复合系统}{14 分}
+图 1 所示系统由几个子系统组合而成，各子系统的单位冲激响应分别为 $h_1(t)=u(t)$（积分器），$h_2(t)=\delta(t-1)$（单位延时），$h_3(t)=-\delta(t)$（延时器），求该复合系统的单位冲激响应 $h(t)$。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[dot](i)at(0,0){};\draw[axis](-1.35,0)node[left]{$f(t)$}--(i);
+\node[box](a)at(3.4,1.12){$h_1(t)$};
+\node[sum](t)at(6.9,0){$\sum$};
+\node[box](b)at(1.25,-1.12){$h_2(t)$};
+\node[box](c)at(3.4,-1.12){$h_1(t)$};
+\node[box](d)at(5.55,-1.12){$h_3(t)$};
+\draw[axis](i)|-(a);\draw[axis](a)-|(t)node[pos=.84,right]{$+$};
+\draw[axis](i)|-(b);\draw[axis](b)--(c);\draw[axis](c)--(d);
+\draw[axis](d)-|(t)node[pos=.84,right]{$+$};
+\draw[axis](t)--++(1.1,0)node[right]{$y(t)$};
+\end{tikzpicture}\par 图 1
+\end{center}
+\NWNote{原文 $h_3(t)$ 后写“延时器”，与所印公式含义有异，同时保留。}
+\newpage
+\NWPart{5．门函数}{14 分}
+求图 2 所示门函数 $g_\tau(t)$ 的傅里叶变换 $G_\tau(\iu\omega)$，并画出其频谱图。
+\begin{center}
+\begin{minipage}{.43\linewidth}
+\[
+ g_\tau(t)=\begin{cases}
+ 1,& |t|<\tau/2,\\0,& |t|>\tau/2.
+ \end{cases}
+\]
+\end{minipage}
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[x=1.5cm,y=1.55cm,font=\small]
+\draw[axis](-1.8,0)--(1.8,0)node[right]{$t$};
+\draw[axis](0,-.18)node[below]{0}--(0,1.45)node[right]{$g(t)$};
+\draw[sig](-1.65,0)--(-.8,0)node[below]{$-\tau/2$}--(-.8,1)--(.8,1)--(.8,0)node[below]{$\tau/2$}--(1.62,0);
+\node[above left]at(0,1){1};
+\end{tikzpicture}
+\end{minipage}\par 图 2
+\end{center}
+\NWNote{原题未规定门函数在 $|t|=\tau/2$ 处的取值。}
+\NWSpace{32mm}
+\NWPart{6．频谱函数}{10 分}
+求信号 $f(t)=g_{2\pi}(t)\cdot\cos(5t)$ 的频谱函数 $F(\iu\omega)$。
+\NWSpace{30mm}
+\NWPart{7．傅里叶逆变换}{10 分}
+求函数 $F(\iu\omega)=\delta(\omega+\omega_0)-\delta(\omega-\omega_0)$ 的傅里叶逆变换。
+\NWSpace{30mm}
+\NWPart{8．奈奎斯特采样}{12 分}
+求信号 $\operatorname{Sa}(100t)$ 的奈奎斯特间隔和速率。
+
+\end{document}

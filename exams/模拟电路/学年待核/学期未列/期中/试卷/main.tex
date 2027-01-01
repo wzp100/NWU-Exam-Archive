@@ -1,0 +1,136 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\ResL}[4]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left,align=right]at(#1-.13,#2){$#3$\\$#4$};}
+\newcommand{\ResR}[4]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[right,align=left]at(#1+.13,#2){$#3$\\$#4$};}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{题名为“2023 年模电期中考试试题”。年份按题名照录，校属、学年和学期待核。}
+\NWPart{一、简答题}{每小题 10 分，共 50 分}
+\begin{enumerate}
+\item 试描述二极管的伏安特性、常用等效电路及不同等效电路的应用场合。
+\NWSpace{17mm}
+\item 利用图形分析饱和失真、截止失真、交越失真产生的原因及克服的方法。
+\NWSpace{24mm}
+\item 已知晶体管三极的直流电位（晶体管处于放大状态），试举例说明如何确定晶体管的类型及三极对应关系。
+\NWSpace{16mm}
+\item 多级放大电路主要耦合方式及其优缺点？
+\NWSpace{14mm}
+\item 复合管的组成原则？试画出由两个晶体管构成复合管的所有组合？复合管在集成运放中的主要应用？
+
+\end{enumerate}
+\newpage
+\NWPart{二、分析计算题}{共 50 分}
+\textbf{1．（10 分）}
+已知 $u_i=5\sin\omega t\ (\mathrm V)$，二极管导通电压 $U_D=0.7\,\mathrm V$。试设计一个上限幅电路，使得输出电压不超过 $+2.7\,\mathrm V$，画出 $u_i$ 和 $u_o$ 的波形，并标出幅值。若要实现输出电压不小于 $-2.7\,\mathrm V$ 的下限幅电路，电路如何改动。
+\NWSpace{49mm}
+\textbf{2．（15 分）}
+电路如图 1 所示，静态时 $U_{BEQ}=0.7\,\mathrm V$，所有电容对于交流信号均可视为短路。$\beta=50$，$r'_{bb}=300\,\Omega$。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.6em,nosep]
+\item 画出该电路的直流通路并求解 Q 点。
+\item 画出该电路的交流等效电路并求解 $A_u$、$R_i$、$R_o$。
+\item 若要减小温度对此电路的影响，电路如何改进？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.10,transform shape]
+ \draw(0,0)--(0,2.97)--(1.98,2.97)node[dot]{}--(2.98,2.97);
+ \draw(0,0)--(5.92,0)node[port]{}node[right]{$-$}--(5.92,4.13)node[port]{}node[right]{$+$}--(3.98,4.13)node[dot]{}--(3.98,3.79);
+ \draw(1.98,2.97)--(1.98,6.08)--(5.14,6.08)node[port]{}node[right]{$+V_{CC}\ (12\,\mathrm V)$};
+ \draw(3.98,4.13)--(3.98,6.08)node[dot]{} (3.98,2.15)--(3.98,0)node[dot]{};
+ \tNPN{3.98}{2.97}{1}\node[right] at(4.02,2.96){$T$};\Gr{3.98}{0}
+ \node[port]at(.54,2.97){};\node[above]at(.54,2.97){$+$};\node[port]at(.54,0){};\node[below]at(.54,0){$-$};
+ \Ch{1.13}{2.97}{C_1}\Ch{4.98}{4.13}{}\node[below]at(4.98,3.81){$C_2$};
+ \ResR{0}{2.10}{R_s}{1\,\mathrm{k}\Omega}
+ \ResL{1.98}{5.12}{R_b}{300\,\mathrm{k}\Omega}
+ \ResR{3.98}{5.12}{R_c}{3\,\mathrm{k}\Omega}
+ \ResL{5.92}{2.54}{R_L}{3\,\mathrm{k}\Omega}
+ \draw(0,.85)circle(.32);\node[right] at(.36,.85){$u_s$};\node[left]at(-.29,1.21){$+$};\node[left]at(-.29,.48){$-$};
+ \node[right]at(6.11,2.06){$u_o$};\node[left]at(5.82,1.16){$C_3$};
+\end{tikzpicture}
+\FF{1}
+\end{center}
+\NWNote{图 1 右下支路旁原有 $C_3$ 字样，导线上未见相应的电容符号，依图保留。}
+
+\newpage
+\NWContinue{二、分析计算题}
+\textbf{3．（10 分）}
+两级放大电路如图 2 所示，所有电容对于交流信号均可视为短路。画出其交流等效电路并求其输出电阻 $R_o$。
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.03,transform shape]
+ \draw(0,0)node[port]{}node[above]{$-$}--(9.7,0)node[port]{}node[above]{$-$};
+ \draw(1.91,0)node[dot]{}--(1.91,5.67)--(8.78,5.67)node[port]{}node[right]{$+V_{CC}$};
+ \draw(1.91,3.40)node[dot]{}--(.95,3.40)--(.95,2.45);\Gr{.95}{2.45}\Cv{.95}{2.94}{}\node[left]at(.65,2.94){$C_1$};
+ \draw(1.91,2.77)node[dot]{}--(3.14,2.77);
+ \Rvl{1.91}{4.58}{R_1}\Rv{1.91}{.85}{R_2}
+ \tNPN{4.14}{2.77}{1}\node[right]at(4.20,2.79){$T_1$};
+ \draw(4.14,3.59)--(4.14,5.67)node[dot]{}(4.14,1.95)--(4.14,0)node[dot]{};
+ \draw(0,1.64)node[port]{}node[below]{$+$}--(1.76,1.64)to[jump](2.06,1.64)--(4.14,1.64)node[dot]{};
+ \Ch{.94}{1.64}{}\node[right]at(1.06,1.96){$C_2$};\node[left]at(0,.86){$u_i$};
+ \Rvl{4.14}{4.89}{R_3}\Rvl{4.14}{.82}{R_4}
+ \draw(4.14,3.95)node[dot]{}--(6.62,3.95) (5.85,3.95)node[dot]{}--(5.85,5.67)node[dot]{};
+ \Ch{5.02}{3.95}{}\node[below]at(5.02,3.63){$C_3$};\Rvl{5.85}{4.90}{R_5}
+ \tNPN{7.62}{3.95}{1}\node[right]at(7.68,3.97){$T_2$};
+ \draw(7.62,4.77)--(7.62,5.67)node[dot]{} (7.62,3.13)--(7.62,0)node[dot]{};
+ \draw(7.62,2.73)node[dot]{}--(9.7,2.73)node[port]{}node[below]{$+$};\Ch{8.64}{2.73}{}\node[below]at(8.64,2.41){$C_4$};
+ \Rvl{7.62}{1.25}{R_6}\Gr{7.62}{0}\node[right]at(9.7,1.43){$u_o$};
+\end{tikzpicture}
+\FF{2}
+\end{center}
+\NWSpace{9mm}
+\textbf{4．（15 分）}
+电路如图 3 所示，差分放大电路参数理想对称，已知 $T_1$ 管和 $T_2$ 管的射极静态电流为 $I_{EQ}$。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.6em,nosep]
+\item $R_e$ 的取值应为多少？$T_1$ 管和 $T_2$ 管的管压降 $U_{CEQ}$？（不考虑负载电阻 $R_L$）
+\item 计算交流参数。（考虑负载电阻 $R_L$）
+\item 若要使得该电路在单端输出时共模抑制比趋于无穷大，电路该如何改进？
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.00,transform shape]
+ \tNPN{3.97}{3.07}{1}\tNPN{6.50}{3.07}{-1}
+ \draw(0,3.07)--(2.97,3.07) (7.50,3.07)--(10.47,3.07)--(10.47,-.66)--(0,-.66)--(0,3.07);
+ \draw(3.97,3.89)--(3.97,6.53)--(7.47,6.53)node[port]{}node[right]{$+V_{CC}$};
+ \draw(6.50,3.89)--(6.50,6.53)node[dot]{};
+ \draw(3.97,2.25)--(6.50,2.25) (5.235,2.25)node[dot]{}node[above]{$E$}--(5.235,-.04)node[port]{}node[right]{$-V_{EE}$};
+ \Rh{2.05}{3.07}{R_{b1}}\Rh{8.42}{3.07}{R_{b2}}
+ \Rvl{3.97}{5.66}{R_{c1}}\Rv{6.50}{5.66}{R_{c2}}\Rvl{5.235}{.95}{R_e}
+ \node[port]at(1.04,3.07){};\node[above]at(1.04,3.07){$u_{I1}$};
+ \node[port]at(1.04,-.66){};\node[below]at(1.04,-.66){$u_{I2}$};
+ \draw(0,1.22)circle(.41);\node[left]at(-.43,1.22){$u_{Id}$};
+ \node[left]at(-.32,1.73){$+$};\node[left]at(-.32,.71){$-$};
+ \draw(1.04,1.22)node[port]{}--(1.56,1.22);\Gr{1.56}{1.22}
+ \draw(3.97,4.56)node[dot]{}node[left]{$u_{C1}$}--(4.61,4.56)node[port]{}node[below]{$+$};
+ \draw(6.50,4.56)node[dot]{}node[right]{$u_{C2}$}--(5.86,4.56)node[port]{}node[below]{$-$};
+ \draw[dashed](4.61,4.56)--(4.61,5.36)--(5.86,5.36)--(5.86,4.56);\Rh{5.235}{5.36}{R_L}
+ \node at(5.235,4.34){$u_{Od}$};\node at(4.45,3.12){$T_1$};\node at(6.02,3.12){$T_2$};
+ \draw[->](1.57,2.68)--(2.48,2.68)node[midway,below]{$i_{B1}$};
+ \draw[->](8.90,2.68)--(7.99,2.68)node[midway,below]{$i_{B2}$};
+ \draw[->](4.14,4.34)--(4.14,3.64)node[midway,right]{$i_{C1}$};
+ \draw[->](6.33,4.34)--(6.33,3.64)node[midway,left]{$i_{C2}$};
+ \draw[->](4.08,1.99)--(5.05,1.99)node[midway,below]{$i_{E1}$};
+ \draw[->](6.39,1.99)--(5.42,1.99)node[midway,below]{$i_{E2}$};
+\end{tikzpicture}
+\FF{3}
+\end{center}
+\NWNote{图 3 输入侧的接地端单独画出，与信号源未见连线，按原图保留。}
+
+\end{document}

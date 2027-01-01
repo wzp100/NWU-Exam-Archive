@@ -1,0 +1,58 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,baselinestretch=1.02}
+\begin{document}
+\input{archive.tex}
+\NWInstruction{请将答案全部写在答题纸上。}
+\NWNote{原题签为“数据结构（Data Structure）”，仅见前三大题，未标卷别，暂按 A 卷。未见可供配对的卷脚。}
+\NWPart{一、简答题}{每题 5 分，共 20 分}
+\begin{enumerate}
+\item 线性表的顺序存储与链式存储各自的优缺点有哪些？\NWSpace{9mm}
+\item 在图的遍历中，设置访问标志数组的作用是什么？\NWSpace{9mm}
+\item 什么是关键路径？\NWSpace{9mm}
+\item 分析简单选择排序在最好和最坏情况下移动记录的次数。\NWSpace{9mm}
+\end{enumerate}
+\NWPart{二、单项选择题}{每题 1 分，共 10 分}
+\begin{enumerate}[start=1]
+\item 已知单链表中的指针 $p$ 所指的结点不是链尾结点。若在 $p$ 结点后插入 $s$ 结点，应执行\NWPick{}\NWTwo{\texttt{s->next=p; p->next=s;}}{\texttt{p->next=s; s->next=p;}}{\texttt{s->next=p->next; p=s;}}{\texttt{s->next=p->next; p->next=s;}}
+\item 某算法中，基本语句的执行次数为 $f(n)=(25n^3+1000n^2)/n$，则该算法的时间复杂度应表示为\NWPick{}\NWFour{$O(n^3)$}{$O(n^2)$}{$O(n)$}{$O(25n^2+n)$}
+\item 150 个结点的完全二叉树，其高度为\NWPick{}\NWFour{6}{7}{8}{9}
+\item 某完全二叉树共有 123 个结点，按从左到右、从上到下的顺序从 1 开始，依次给每个结点编号，则最大的非叶子结点的编号为\NWPick{}\NWFour{60}{61}{62}{63}
+\end{enumerate}
+\NWNote{第 2 题的复杂度选项可能等阶。}
+\newpage
+\NWContinue{二、单项选择题}
+\begingroup\small
+\begin{enumerate}[start=5,itemsep=1.5pt]
+\item 在一个有 $n$ 个顶点的有向图中，若所有顶点的出度之和为 $s$，则所有顶点的入度之和为\NWPick{}\NWFour{$n-s$}{$n$}{$s$}{$s-1$}
+\item 图的简单路径是指\NWPick{}不重复的路径。\NWFour{权值}{顶点}{边}{边与顶点均}
+\item 设用邻接矩阵 $A$ 表示有向图 $G$ 的存储结构，则有向图 $G$ 中顶点 $i$ 的入度为\NWPick{}\NWTwo{第 $i$ 行非 0 元素的个数之和}{第 $i$ 列非 0 元素的个数之和}{第 $i$ 行 0 元素的个数之和}{第 $i$ 列 0 元素的个数之和}
+\item 在顺序存储的线性表 \texttt{R[3]} 上，从前向后进行顺序查找。若查找第一个元素的概率是 $1/2$，查找第二个元素的概率是 $1/3$，查找第三个元素的概率是 $1/6$，则查找成功的平均查找长度为\NWPick{}\NWFour{$7/3$}{2}{3}{$5/3$}
+\item 设一组初始记录关键字序列为 $(45,80,55,40,42,85)$，则以第一个关键字 45 为基准而得到的一趟快速排序结果是\NWPick{}\NWTwo{$40,42,45,55,80,85$}{$42,40,45,55,80,85$}{$40,42,45,55,80,85$}{$42,40,45,85,55,80$}
+\item 设有 5000 个待排序的记录关键字，如果需要用最快的方法选出其中最小的 10 个记录关键字，则用下列\NWPick{}方法可以达到此目的。\NWFour{快速排序}{冒泡排序}{归并排序}{基数排序}
+\end{enumerate}
+\NWNote{选择第 9 题 A、C 两项原文相同，题干未指定划分方法。}
+\NWPart{三、填空题}{每空 2 分，共 20 分}
+\begin{enumerate}
+\item 设有向图 $G$ 的二元组形式为 $G=(D,R)$，$D=\{1,2,3,4,5\}$，$R=\{r\}$，\par
+$r=\{\langle1,2\rangle,\langle2,4\rangle,\langle4,5\rangle,\langle1,3\rangle,\langle3,2\rangle,\langle3,5\rangle\}$，\par 则该图的一种拓扑排序序列是\NWBlank[41mm] 。
+\item 对任意一棵有 $n$ 个结点的树，这 $n$ 个结点的度之和为\NWBlank[18mm] 。
+\item $n$ 个顶点的有向完全图，共\NWBlank[18mm] 条弧。$n$ 个顶点的无向完全图，共\NWBlank[18mm] 条边。
+\item Prim 算法适合求解\NWBlank[18mm] 图的最小生成树。（填稀疏或稠密）
+\item 补充在先序线索二叉树中，查找 $p$ 结点的后继结点的算法。
+\begin{Code}
+BiTNode *NextNodeDLR(BiTNode *p)
+{
+    if(p->Ltag==0) return __________; // Ltag 为 0 表示 LChild 指向左孩子
+    else return ______________;
+}
+\end{Code}
+\item 折半查找算法，除了要求关键字大小有序外，还要求\NWBlank[18mm] 。\par 对关键字序列 $\{2,4,5,12,34,40,56,58\}$ 采用折半查找时，查找 5 需要\NWBlank[18mm] 次关键字比较。
+\item 根据初始关键字序列 $(25,22,11,38,10)$ 建立的二叉排序树的高度为\NWBlank[18mm] 。
+\end{enumerate}
+\endgroup
+\end{document}

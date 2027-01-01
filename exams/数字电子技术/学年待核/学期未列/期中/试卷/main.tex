@@ -1,0 +1,69 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{wire/.style={thick,font=\small}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{题名为“2021 年数电期中考试题”。同页两幅投影的第 5、6 题重复，只录一次。学校、学年、学期和分值未显示，首题精度的指数较小，暂读为 $-6$。}
+\NWPart{1．将下列十进制数转换为二进制数、八进制数、十六进制数。}{}
+$354.237$（精确到 $2^{-6}$）。
+\NWSpace{17mm}
+
+\NWPart{2．将下列二进制数转换为十进制数。}{}
+$1010.101$
+\NWSpace{10mm}
+
+\NWPart{3．将下列二进制数转换为八进制数。}{}
+$(1101011.1101)_2$
+\NWSpace{10mm}
+
+\NWPart{4．将下列二进制数转换为十六进制数。}{}
+$(1101111011)_2$
+\NWSpace{10mm}
+
+\NWPart{5．用公式法化简下列函数，使之为最简与或式。}{}
+\[
+F=\overline{AC+\bar A BC+\bar B C}+AB\bar C.
+\]
+\NWSpace{16mm}
+
+\NWPart{6．直接根据对偶规则和反演规则，写出下列逻辑函数的对偶函数和反函数。}{}
+\[
+F=(\bar A+\bar B)\,\overline{(B+C)(A+\bar C)}.
+\]
+\NWSpace{12mm}
+
+\newpage
+\NWPart{7．用卡诺图化简下列函数，并写出最简与或表达式。}{}
+\[
+F(A,B,C,D)=\sum(1,3,4,7,13,14)+d\sum(2,5,12,15).
+\]
+\NWSpace{45mm}
+
+\NWPart{8．当变量的取值为何时，将出现冒险现象？}{}
+\[
+F=\bar A C+AB+\overline{BC}.
+\]
+\NWSpace{38mm}
+
+\NWPart{9．分析如图所示的逻辑电路，做出真值表，说明其逻辑功能。}{}
+\begin{center}
+\begin{tikzpicture}[wire,scale=1.16,transform shape]
+\LG{1.77}{2.63}{=1}
+\LG{4.17}{2.27}{=1}
+\LG{6.57}{1.91}{=1}
+\draw(0,2.99)node[left]{$A$}--(1.24,2.99) (0,2.27)node[left]{$B$}--(1.24,2.27);
+\draw(2.30,2.63)--(3.64,2.63) (0,1.55)node[left]{$C$}--(1.75,1.55)--(1.75,1.91)--(3.64,1.91);
+\draw(4.70,2.27)--(6.04,2.27) (0,.83)node[left]{$D$}--(2.69,.83)--(2.69,1.55)--(6.04,1.55);
+\draw(7.10,1.91)--(8.09,1.91)node[right]{$Y$};
+\end{tikzpicture}
+\end{center}
+\NWSpace{37mm}
+
+\end{document}

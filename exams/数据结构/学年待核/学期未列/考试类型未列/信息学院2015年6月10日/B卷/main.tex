@@ -1,0 +1,83 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt}}
+\begin{document}
+\input{archive.tex}
+\NWNote{原图标为闭卷 B 卷，课程据题目暂归数据结构。两幅残页未见大题号、标题或分值，按图片分组。与其他残页是否同卷待核。}
+\NWPart{第一组}{原图 13}
+\begin{enumerate}
+\item 下图所示的森林
+\begin{enumerate}
+\item 将此森林转换为相应的二叉树。
+\item 写出森林先序序列、中序序列和后序遍历序列。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\node[ds] (nA) at (1.7,0) {A};
+\node[ds] (nB) at (0.65,-1) {B};
+\node[ds] (nC) at (2.75,-1) {C};
+\node[ds] (nD) at (1.65,-2) {D};
+\node[ds] (nE) at (2.75,-2) {E};
+\node[ds] (nF) at (3.85,-2) {F};
+\draw (nA) -- (nB);
+\draw (nA) -- (nC);
+\draw (nC) -- (nD);
+\draw (nC) -- (nE);
+\draw (nC) -- (nF);
+\node at (2.2,-2.7) {(a)};
+\end{tikzpicture}
+\hspace{22mm}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\node[ds] (nG) at (1.5,0) {G};
+\node[ds] (nH) at (1.5,-1) {H};
+\node[ds] (nI) at (0.4,-2) {I};
+\node[ds] (nJ) at (1.5,-2) {J};
+\node[ds] (nK) at (2.6,-2) {K};
+\draw (nG) -- (nH);
+\draw (nH) -- (nI);
+\draw (nH) -- (nJ);
+\draw (nH) -- (nK);
+\node at (1.5,-2.7) {(b)};
+\end{tikzpicture}
+\end{center}\NWSpace{6mm}
+\item 设有无向图 $G$，要求给出用克鲁斯卡尔算法构造最小生成树所走过的边的集合。
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=1.04cm]
+\node[ds] (n1) at (2,0) {1};
+\node[ds] (n2) at (0,-1.4) {2};
+\node[ds] (n3) at (2,-2.65) {3};
+\node[ds] (n4) at (4,-1.4) {4};
+\node[ds] (n5) at (0,-4.1) {5};
+\node[ds] (n6) at (4,-4.1) {6};
+
+\draw (n1) -- node[val] {3} (n2);
+\draw (n1) -- node[val] {2} (n3);
+\draw (n1) -- node[val] {6} (n4);
+\draw (n2) -- node[val] {3} (n3);
+\draw (n2) -- node[val] {6} (n5);
+\draw (n3) -- node[val] {6} (n4);
+\draw (n3) -- node[val] {4} (n5);
+\draw (n3) -- node[val] {5} (n6);
+\draw (n4) -- node[val] {1} (n6);
+\draw (n5) -- node[val] {1} (n6);
+\end{tikzpicture}
+\end{center}\NWSpace{6mm}
+\item 根据序列 $\{20,15,18,25,10,12\}$，构建哈夫曼树，并计算 WPL。
+\end{enumerate}
+\newpage
+\NWContinue{第一组}
+\begin{enumerate}[start=4]
+\item 某线性序列 $(25,38,63,74,48,52)$，采用散列函数 $\mathrm{Hash}(\mathrm{key})=\mathrm{key}\mathbin{\%}7$ 计算散列地址，将其存储在散列表 $\mathrm A[0\sim9]$ 中，采用线性探测再散列解决冲突。请构造哈希表，并计算等概率情况下的查找成功和不成功的平均查找长度。\NWSpace{28mm}
+\item 已知序列 $(10,18,4,3,6,12,1,9,18,8)$，请写出前三趟直接插入排序和简单选择排序的排序结果。\NWSpace{31mm}
+\end{enumerate}
+\NWPart{第二组}{原图 14}
+\begin{enumerate}
+\item 编写算法计算二叉链表存储的二叉树的高度。\NWSpace{44mm}
+\item 某有序列表采用顺序表存储，编写折半查找算法，在该列表中查找关键字为 key 的元素。如果找到，则返回该元素在顺序表中的位置，如果未找到则返回 0。
+\end{enumerate}
+\NWNote{第二组第 2 题末尾数字被笔迹遮挡，暂读为 0。}
+\end{document}

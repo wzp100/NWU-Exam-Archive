@@ -1,0 +1,114 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{axis/.style={->,>=Latex,semithick},dot/.style={circle,fill=black,inner sep=1.3pt}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据三页手抄稿整理。纸张印有“本科教学考试用纸”，暂按期末 A 卷归档。校属、学年和学期待核，未列分值和卷别。}
+\NWPart{一、填空题}{共 15 小题}
+\begin{enumerate}[label=（\arabic*）,itemsep=3pt]
+\item 1948 年，数学家\NWBlank（美国）发表了题为《通信的数学理论》的长篇论文，从而创立了信息论。
+\item 必然事件的自信息是\NWBlank，不可能事件的自信息是\NWBlank。
+\item 若一个二元对称离散信道的错误概率是 0.3，则该信道的信道容量为\NWBlank。达到该信道容量时信源每个符号的分布概率为\NWBlank。
+\item 离散平稳无记忆信源 $X$ 的 $N$ 次扩展信源的熵等于离散信源 $X$ 的熵的\NWBlank。
+\item 对于离散无记忆信源，当信源熵有最大值时，满足条件为\NWBlank[38mm]。
+\item 若一离散无记忆信源的信源熵 $H(X)$ 等于 2.5，对信源进行等长的无失真二进制编码，则编码长度至少为\NWBlank。
+\item 克洛夫特不等式是唯一可译码\NWBlank 的充要条件。$\{00,01,10,11\}$ 是不是唯一可译码？\NWBlank[15mm]。
+\item 无失真信源编码的平均码长最小理论极限为\NWBlank。
+\item 对于香农编码、费诺编码和霍夫曼编码，编码方式唯一的是\NWBlank。
+\item 已知某线性分组码的最小汉明距离为 3，那么这组码最多能检测出\NWBlank[14mm]个码元错误，最多能纠正\NWBlank[14mm]个码元错误。
+\item 设有一离散无记忆平稳信道，其信道容量为 $C$，只要待传送的信源熵率 $R$\NWBlank[12mm]$C$（大于、小于、等于），则存在一种编码，当输入序列长度 $n$ 足够大，使译码错误概率任意小。
+\item 平均错误概率不仅与信道本身的统计特性有关，还与\NWBlank 和\NWBlank 有关。
+\item 信源编码的目的是\NWBlank[38mm]，信道编码的目的是\NWBlank[38mm]。
+\item 把信息组原封不动地排列在码字前 $k$ 位的 $(n,k)$ 码就叫做\NWBlank。
+\item 若连续信源输出信号平均功率为 $\sigma^2$，则输出信号幅度的概率密度是\NWBlank[26mm]时，信源具有最大熵，其值为\NWBlank[36mm]。
+\end{enumerate}
+\newpage
+\NWPart{二、判断对错，并说明理由}{共 5 小题}
+\begin{enumerate}[itemsep=6mm]
+\item 当随机变量 $X$ 和 $Y$ 相互独立时，条件熵 $H(X|Y)$ 等于信源熵 $H(X)$。
+\item 一般情况下，用变长编码得到的平均码长比定长编码大得多。
+\item 只要信息传输率大于信道容量，总存在一种信道编译码，可以以所要求的任意小的误差概率实现可靠通信。
+\item 在信息处理过程中熵不会增加。
+\item 设信道容量为 $C$，则信息量一定不大于 $C$。
+\end{enumerate}
+\NWSpace{6mm}
+\NWPart{三、名词解释}{按原顺序}
+信道容量；差熵；香农公式；汉明距离；最大似然译码准则。
+\NWSpace{21mm}
+\NWPart{四、简答题}{共 4 小题}
+\begin{enumerate}
+\item 请画出一个通讯系统的模型，并说出各部分的功能。\NWSpace{13mm}
+\item 简述最大离散熵定理。对于一个有 $m$ 个符号的离散信源，其最大熵是多少？\NWSpace{11mm}
+\item 写出香农公式，并说明其物理意义。当信道带宽为 $5000\,\mathrm{Hz}$，信噪比为 30 时求信道容量。\NWSpace{11mm}
+\item 简述平均互信息量的物理意义，并写出对应公式。\NWSpace{12mm}
+\end{enumerate}
+\NWNote{第 3 题信噪比末尾较淡，也可能为 3.0，原图未见 dB。}
+\newpage
+\NWPart{五、综合计算}{共 4 小题}
+\textbf{1.} 一个一阶马尔可夫信源，转移概率为
+\[
+P(S_1|S_1)=\frac23,\quad P(S_2|S_1)=\frac13,\quad
+P(S_1|S_2)=1,\quad P(S_2|S_2)=0 .
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 画出状态转移图。
+\item 计算稳态概率。
+\item 计算马尔可夫信源的极限熵。
+\item 计算稳态下 $H_{(1)}$ 以及其对应的剩余度。
+\end{enumerate}
+\NWSpace{40mm}
+\textbf{2.} 设离散无记忆信源的概率空间为
+$\begin{bmatrix}X\\ P\end{bmatrix}=\begin{bmatrix}x_1&x_2\\0.8&0.2\end{bmatrix}$。
+通过干扰信道，信道输出端的接收符号集为 $Y=\{y_1,y_2\}$，信道的转移概率如下图所示。
+\begin{center}
+\begin{tikzpicture}
+\foreach \j/\y in {1/1.18,2/-1.18}{
+\node[dot,label=left:$x_{\j}$](x\j)at(0,\y){};
+\node[dot,label=right:$y_{\j}$](y\j)at(5.6,\y){};
+}
+\draw[axis](x1)--node[above]{$5/6$}(y1);
+\draw[axis](x2)--node[below]{$1/4$}(y2);
+\draw[axis](x1)--node[pos=.24,below]{$1/6$}(y2);
+\draw[axis,preaction={draw=white,line width=3pt}](x2)--node[pos=.24,above]{$3/4$}(y1);
+\end{tikzpicture}
+\end{center}
+\NWNote{从 $x_2$ 到 $y_1$ 的数字有涂改，按同一输入各转移概率之和为 1，暂读为 $3/4$。}
+\begin{enumerate}[label=（\arabic*）]
+\item 计算信源 $X$ 的信息熵。
+\item 计算信道疑义度 $H(X|Y)$ 和噪声熵 $H(Y|X)$。
+\item 计算平均互信息量。
+\end{enumerate}
+\newpage
+\NWContinue{五、综合计算}
+\textbf{3.} 信源空间为
+\[
+\begin{bmatrix}X\\P(x)\end{bmatrix}
+=\begin{bmatrix}
+x_1&x_2&x_3&x_4&x_5&x_6&x_7\\
+0.20&0.19&0.18&0.17&0.15&0.10&0.01
+\end{bmatrix}.
+\]
+试构造二元霍夫曼码，计算其平均码长和编码效率（要求有编码过程）。
+\NWSpace{72mm}
+\textbf{4.} 已知一个 $(6,3)$ 线性码 $C$ 的生成矩阵为
+\[
+G=\begin{bmatrix}
+1&0&0&1&0&1\\
+0&1&0&0&1&1\\
+0&0&1&1&1&0
+\end{bmatrix}.
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 写出它所对应的监督矩阵 $H$。
+\item 求消息 $M=(101)$ 的码字。
+\item 若收到码字为 $101010$，计算伴随式，并求最有可能的发送码字。
+\end{enumerate}
+\NWSpace{35mm}
+
+\end{document}

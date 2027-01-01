@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{手抄残页。未见卷头、分值及卷别，暂按 A 卷归档。校属、学年、学期和考试类型待核。}
+\NWPart{判断}{在括号内作答}
+\begin{enumerate}[itemsep=2pt]
+\item 必然事件和不可能事件的自信息量都是 0。\NWPick
+\item 自信息量是 $p(x_i)$ 的单调递减函数。\NWPick
+\item 单符号离散信源的自信息和信源熵都具有非负性。\NWPick
+\item 单符号离散信源的自信息和信源熵都是一个确定值。\NWPick
+\item 当随机变量 $X$ 和 $Y$ 相互独立时，条件熵等于信源熵。\NWPick
+\item 信源熵具有严格的下凸性。\NWPick
+\item 平均互信息 $I(X;Y)$ 对于信源概率分布 $p(x_i)$ 和条件概率分布 $p(y_j|x_i)$ 都具有凸函数性。\NWPick
+\item 利用状态极限概率和状态一步转移概率来求 $m$ 阶马尔可夫信源的极限熵。\NWPick
+\item 一维高斯分布的连续信源，其信源熵只与其均值和方差有关。\NWPick
+\item 连续信源和离散信源的熵具有非负性。\NWPick
+\item 连续信源和离散信源的平均互信息都具有非负性。\NWPick
+\item 可以用克拉夫特不等式作为唯一可译码存在的判据。\NWPick
+\item 信道容量 $C$ 是 $I(X;Y)$ 关于 $p(x_i)$ 的条件极大值。\NWPick
+\item 离散无噪无损信道的信道容量等于 $\log_2 n$，其中 $n$ 是信源 $X$ 的消息个数。\NWPick
+\item 香农公式表明信道的信道容量与信道的信噪比和带宽有关。\NWPick
+\item 信道无失真传递信息的条件是信息率小于信道容量。\NWPick
+\item 信源编码通常是通过压缩信源的冗余度来实现的。\NWPick
+\item 信道编码是以提高通信有效性为目的的编码。\NWPick
+\item 霍夫曼编码就是信源最佳编码。\NWPick
+\item 最小距离为 3 的线性分组码可以纠正 2 个随机错误。\NWPick
+\end{enumerate}
+\newpage
+\NWPart{填空}{原页下部}
+\begin{enumerate}[itemsep=14mm]
+\item 必然事件的自信息是\NWBlank，不可能事件的自信息量是\NWBlank。
+\item 当随机变量 $X$ 和 $Y$ 相互独立时，$H(XY)=$\NWBlank[36mm]，$I(X;Y)=$\NWBlank。
+\item 信源编码的目的是\NWBlank[44mm]，信道编码的目的是\NWBlank[44mm]。
+\item 输入等概分布时，错误概率最小的译码规则是\NWBlank[35mm]译码规则，在二进制编译码系统中该译码规则等价于\NWBlank[35mm]译码规则。
+\item 纠错码的 $d_{\min}=5$，它可以最多检测\NWBlank[14mm]位随机错误，纠正\NWBlank[14mm]位随机错误。
+\item 给定 $x_i$ 条件下随机事件 $y_j$ 所包含的不确定度和条件自信息量，数量上\NWBlank，单位上\NWBlank。
+\end{enumerate}
+\NWNote{第 1 题第二空前“不可能”有改写痕迹，另一读法为“可能”。第 6 题后照片截断。}
+
+\end{document}

@@ -1,0 +1,75 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{闭卷 A 卷，校属、学年、学期和考试类型待核。前两节据印刷残页，填空前八题另有同序手抄稿。第三、四节仅见于手抄稿，是否为同卷续题待核。}
+\NWPart{一、填空题}{每空 1 分，共 20 分}
+\begin{enumerate}[itemsep=5pt]
+\item 1948 年，美国科学家\NWBlank 发表了题为《通信的数学理论》的长篇论文，从而创立了信息论。
+\item 信源编码的目的是\NWBlank[35mm]，信道编码的目的是\NWBlank[35mm]。
+\item 离散平稳无记忆信源 $X$ 的 $N$ 次扩展信源的熵等于离散信源 $X$ 的熵的\NWBlank。
+\item 当随机变量 $X$ 和 $Y$ 相互独立时，条件熵 $H(X|Y)$\NWBlank[16mm]信源熵 $H(X)$。
+\item 已知一个通信系统的信源熵 $H(X)$ 为 3，信道的损失熵 $H(X|Y)$ 为 2，联合熵 $H(XY)$ 为 7，则通信系统的噪声熵 $H(Y|X)$ 为\NWBlank，互信息 $I(X;Y)$ 为\NWBlank，接收端的熵 $H(Y)$ 为\NWBlank。
+\item 信道输入与输出间的平均互信息是信道转移概率的\NWBlank[15mm]函数，是输入概率的\NWBlank[15mm]函数。
+\item 信道矩阵 $\begin{bmatrix}1/2&1/2&0\\0&0&1\end{bmatrix}$ 代表的信道的信道容量 $C=$\NWBlank，达到信道容量的条件是\NWBlank[32mm]。
+\item 设某二进制码 $\{00011,10110,01101,11000,10010,10001\}$，则码的最小距离是\NWBlank[13mm]。假设码字等概分布，则该码的码率为\NWBlank 比特/符号。若通过二元对称信道传输，接收码字为 01100 时，应译为\NWBlank。
+\item 若一个连续信源，取值范围限定在 $[4,9]$ 区域内，则该信源熵的最大值为\NWBlank，在\NWBlank 分布下达到。
+\item 有两个码字 $(0100101)$ 和 $(1011110)$，计算这两个码字的汉明距离\NWBlank，第二个码字的汉明重量\NWBlank。
+\end{enumerate}
+\NWNote{印刷照片对比度较低，第 10 题两个码字位序待核。当前共辨认 19 空，仍保留原标总分。}
+\newpage
+\NWPart{二、判断题}{每题 2 分，共 10 分}
+\begin{enumerate}[itemsep=5pt]
+\item 必然事件和不可能事件的自信息量都是 0。\NWPick
+\item 最大后验概率准则与最大似然准则是等价的。\NWPick
+\item 如果信息传输速率大于信道容量，就不存在使传输差错率任意小的信道编码。\NWPick
+\item 连续信源和离散信源的熵都具有非负性。\NWPick
+\item 相同功率的噪声中，高斯噪声使信道容量最小。\NWPick
+\end{enumerate}
+\NWPart{三、简答题}{据手抄，归属待核}
+\begin{enumerate}
+\item 请画出一个通讯系统的模型，并说出各部分的功能。\NWSpace{21mm}
+\item 请简要叙述香农第二编码定理的内容。\NWSpace{18mm}
+\item 在信息论中如何描述离散信道？什么叫对称信道？请举一个 $r=3$ 的对称信道的例子。\NWSpace{21mm}
+\item 对 5 个信源进行不等长编码，码长分别为 $[1,2,3,3,4]$。请问这样码长的唯一可译码能否实现？为什么？\NWSpace{24mm}
+\end{enumerate}
+\newpage
+\NWPart{四、计算题}{据手抄，归属待核}
+\textbf{1.} 设离散无记忆信源
+\[
+\begin{bmatrix}X\\P(x)\end{bmatrix}=
+\begin{bmatrix}a_1=0&a_2=1&a_3=2&a_4=3\\3/8&1/4&1/4&1/8\end{bmatrix}.
+\]
+其发出的信息为
+\[
+(\mathtt{20212013021300120321}\ \square\
+ \mathtt{110321010021032011223210}).
+\]
+（1）此消息的自信息量是多少？（2）在此消息中平均每个符号携带的信息量是多少？
+\NWNote{方框处手写涂改，可能是一位符号或删除标记。}
+\NWSpace{15mm}
+\textbf{2.} 设信源 $\begin{bmatrix}X\\P(x)\end{bmatrix}=\begin{bmatrix}a_1&a_2\\0.6&0.4\end{bmatrix}$ 通过一干扰信道，接收符号为 $Y=\{b_1,b_2\}$，信道传递矩阵为 $\begin{bmatrix}5/6&1/6\\1/4&3/4\end{bmatrix}$。求
+\begin{enumerate}[label=（\arabic*）]
+\item 信源 $X$ 中事件 $a_1$ 和 $a_2$ 分别含有的自信息量。
+\item 信源 $X$ 和信宿 $Y$ 的信息熵。
+\item 接收到信息 $Y$ 后获得的平均互信息量。
+\end{enumerate}
+\NWSpace{14mm}
+\textbf{3.} 设有一离散信道，输入符号 $\{a_1,a_2,a_3\}$，输出符号 $\{b_1,b_2,b_3\}$，传递矩阵及输入分布为
+\[
+P=\begin{bmatrix}.2&.5&.3\\.5&.2&.3\\.4&.3&.3\end{bmatrix},
+\qquad p(a_1)=\tfrac12,\quad p(a_2)=\tfrac14,\quad p(a_3)=\tfrac14.
+\]
+（1）最小错误概率译码，计算错误概率。（2）最大似然译码准则，计算错误概率。
+\NWSpace{14mm}
+\textbf{4.} AWGN，$W$ 为 $300\sim3400\,\mathrm{Hz}$，$\mathrm{SNR}=26\,\mathrm{dB}$。
+
+（1）求 $R_{\max}$。（2）若 $W$ 降到 $10\,\mathrm{dB}$，而 $R$ 不变，求 $W$。
+\NWNote{第 4 题第（2）问的第一个字母按手写保留为 $W$，与 dB 量纲不符。}
+
+\end{document}

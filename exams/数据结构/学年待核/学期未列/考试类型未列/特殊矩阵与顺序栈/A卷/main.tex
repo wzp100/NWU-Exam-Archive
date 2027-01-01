@@ -1,0 +1,64 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,baselinestretch=1.02}
+\begin{document}
+\input{archive.tex}
+\NWInstruction{请将答案全部写在答题纸上。}
+\NWNote{原题签为《数据结构》，未标卷别，暂按 A 卷。仅存两张截图，未见第三大题，无法与其他残页确定配对。}
+\NWPart{一、简答题}{每题 5 分，共 20 分}
+\begin{enumerate}
+\item 列举三类特殊矩阵及其压缩方法。\NWSpace{9mm}
+\item 二叉树的遍历序列与其相对应的树或森林的遍历序列之间的关系。\NWSpace{9mm}
+\item 分析二叉排序树的查找性能（最好、最坏情况）。\NWSpace{9mm}
+\item 图的遍历中，设置访问标志数组 \texttt{visited[]} 的作用是什么？\NWSpace{9mm}
+\end{enumerate}
+\NWPart{二、单项选择题}{每题 1 分，共 10 分}
+\begin{enumerate}[start=1]
+\item 设一维数组中有 $n$ 个数组元素，则读取第 $i$ 个数组元素的平均时间复杂度为\NWPick{}\NWFour{$O(n)$}{$O(n\log_2 n)$}{$O(1)$}{$O(n^2)$}
+\item 设一棵二叉树的深度为 $k$，则该二叉树中最少有\NWPick{}个结点。\NWFour{$k-1$}{$k$}{$2^{k-1}$}{$2^k-1$}
+\item 有向图中有 $n$ 个顶点，$e$ 条弧。该无向图中所有顶点的出度之和为\NWPick{}\NWFour{$n$}{$e$}{$2n$}{$2e$}
+\item 设某有向图的邻接表中有 $n$ 个表头结点和 $m$ 个表结点，则该图中有\NWPick{}条有向边。\NWFour{$n$}{$n-i$}{$m$}{$m-1$}
+\end{enumerate}
+\NWNote{第 3 题原文先称“有向图”，后称“该无向图”。第 4 题 B 项末字符疑为 $i$，待核。}
+\newpage
+\begingroup\small
+\NWContinue{二、单项选择题}
+\begin{enumerate}[start=5]
+\item 具有 $n$ 个结点的 $k$ 叉树采用 $k$ 叉链表存储，共有\NWPick{}个空指针域。\NWFour{$k*n+1$}{$(k-1)*n+1$}{$k*n-1$}{$k*n$}
+\item 具有 $n$ 个结点的完全二叉树采用顺序存储，第 $i\ (1\le i\le n)$ 个结点的双亲结点是\NWPick{}\NWFour{$i-1$}{$2*i$}{$i/2$}{$2*i-1$}
+\item 一棵有 78 个结点的完全二叉树，其高度为\NWPick{}\NWFour{5}{6}{7}{8}
+\end{enumerate}
+\NWNote{第 6 题的范围含根结点，原题未单列根结点的情况。}
+\begin{enumerate}[start=8]
+\item 如果 5 个关键字 $\{a,b,c,d,e\}$ 存储在顺序表中，它们的查找概率分别为\\
+$\{0.2,0.35,0.05,0.15,0.25\}$，若采用顺序查找法，则按照\NWPick{}顺序存放可使查……
+\end{enumerate}
+\NWNote{第 8 题题干到“查”字处截断，选项缺失。下张图从第 9 题开始。}
+\begin{enumerate}[start=9]
+\item 对长度为 $n$ 的单链表，若查找每个元素的概率相同，则查找成功的平均查找长度为\NWPick{}\NWFour{$n/2$}{$(n+1)/2$}{$(n-1)/2$}{$n/4$}
+\item 以下排序算法中，比较次数与元素初始排列无关的是\NWPick{}\NWFour{直接插入排序}{希尔排序}{归并排序}{简单选择排序}
+\end{enumerate}
+\NWPart{四、填空题}{每题 2 分，共 20 分}
+\begin{enumerate}
+\item 为了能有效地应用 HASH 查找技术，必须解决的两个问题是\NWBlank[27mm] 和\NWBlank[27mm] 。
+\item 下面程序段的功能实现数据 $x$ 进栈，要求在下划线处填上正确的语句。
+\begin{Code}
+typedef struct { int s[100]; int top; } sqstack;
+void push(sqstack *S,int x)
+{
+    if S->top==m-1) printf("overflow");
+    else { __________________; __________________; }
+}
+\end{Code}
+\item 深度为 $k$ 的完全二叉树中最少有\NWBlank[18mm] 个结点。
+\item 设初始记录关键字序列为 $(n_1,n_2,n_3,\ldots,n_k)$，则建初堆时需要从\NWBlank[18mm] 开始进行筛选。
+\item 设哈夫曼树中共有 99 个结点，则该树中有\NWBlank[18mm] 个叶子结点。若采用二叉链表作为存储结构，则该树中有\NWBlank[18mm] 个空指针域。
+\item 快速排序的最坏时间复杂度为\NWBlank[18mm] ，平均时间复杂度为\NWBlank[18mm] 。
+\end{enumerate}
+\NWNote{原图标为第四大题，共见 6 小题、10 个空。计分照录。第 2 题条件左括号未见，$m$ 未定义。}
+\endgroup
+\end{document}
