@@ -1,0 +1,117 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\xeCJKDeclareCharClass{CJK}{"2162}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{填空第 2 题按现有公式计算。第二大题第 2 题条件不足，右侧栏第 1 题分别讨论单支和双支区域。}
+\NWPart{一、填空题}{每小题 5 分，共 20 分}
+\begin{NWQuickList}
+1 & $\displaystyle 2y\mathrm{e}^{-y^5}-\mathrm{e}^{-y^3}-\int_y^{y^2}x^2\mathrm{e}^{-x^2y}\mathop{}\!\mathrm{d} x$\\
+2 & $\alpha=0$ 时 $\pi/2$，实数 $\alpha\ne0$ 时 $+\infty$\\
+3 & $2\pi R^3/3$（半径 $R>0$）\\
+4 & $48\pi$\\
+\end{NWQuickList}
+\NWSolution{1.}{莱布尼茨公式} 上限导数为 $2y$，代入 $x=y^2$ 给出 $2y\mathrm{e}^{-y^5}$。下限导数为 $1$，须减去 $\mathrm{e}^{-y^3}$。被积函数对 $y$ 的偏导是 $-x^2\mathrm{e}^{-x^2y}$，加上其积分即得。检验 $y=0$ 时 $F'(0)=-1$，与区间长度 $y^2-y$ 的一阶变化一致。
+\NWSolution{2.}{余弦零点的贡献} 为避免积分变量与上限重名，以下用 $t$ 为积分变量。$\alpha=0$ 时积分为 $\arctan x$。若 $\alpha\ne0$，令
+\[
+ t_k=(k+\tfrac12)\pi/|\alpha|,\qquad
+ I_k=\left[t_k-\frac1{2|\alpha|t_k},t_k+\frac1{2|\alpha|t_k}\right].
+\]
+充分大的 $k$ 对应互不相交的区间。在 $I_k$ 上 $t\le2t_k$，且 $|\cos\alpha t|\le|\alpha||t-t_k|\le1/(2t_k)$。故每个区间的积分至少为
+\[
+ \int_{I_k}\frac{\mathop{}\!\mathrm{d} t}{1+t^2\cos^2(\alpha t)}\ge\frac1{2|\alpha|t_k}.
+\]
+这些下界的和发散，非负积分因而趋于正无穷。原稿已说明题面本身可能有误，此结论仅对当前公式成立。
+\NWSolution{3.}{半球体积} 被积函数是上半球的高度，积分为球体积的一半。极坐标复算 $2\pi\int_0^R r\sqrt{R^2-r^2}\mathop{}\!\mathrm{d} r=2\pi R^3/3$。
+\NWSolution{4.}{反射对称} $xy$ 在关于 $y$ 轴反射时变号，其积分为零。余项为 $3\cdot4=12$，乘圆周长 $4\pi$ 即得 $48\pi$。
+\NWPart{二、计算题}{每小题 10 分，共 50 分}
+\NWSolution{1.}{内点驻点} 由 $z_x=\cos x-\sin(x-y)=0,\ z_y=-\sin y+\sin(x-y)=0$，得 $x+y=\pi/2$。再由 $x-y,y\in[-\pi/2,\pi/2]$ 上正弦严格递增，得 $x=2y$。唯一内点为 $(\pi/3,\pi/6)$，此处值 $3\sqrt3/2$，海森矩阵两特征值为 $-\sqrt3/2,-3\sqrt3/2$，是严格极大点。
+\NWStep{边界检查} 在 $x=0$ 与 $y=\pi/2$ 上，函数分别为 $2\cos y,2\sin x$。在 $y=0$ 与 $x=\pi/2$ 上，均为 $1+\sin u+\cos u$，其中 $u$ 是可变坐标。四边值域的并为 $[0,1+\sqrt2]$，故
+\[
+ \boxed{z_{\max}=3\sqrt3/2\quad\text{在 }(\pi/3,\pi/6),\qquad
+ z_{\min}=0\quad\text{在 }(0,\pi/2)} .
+\]
+若按闭域相对局部极值理解，$(\pi/2,0)$ 还给出值为 $2$ 的严格局部极小值。该点的梯度 $(-1,1)$ 沿所有指向区域内的单位方向点积均至少为 $1$。另外两角点沿相邻两边有增有减。两条边上的内部极大点向域内移动反而增大，均非相对极值点。
+\NWSolution{2.}{连续性不足以给出极限} 用球坐标，原式为
+\[
+ L(t)=\frac{2\pi}{t^4}\int_0^t r^2 f(r^2)\mathop{}\!\mathrm{d} r .
+\]
+若 $f(0)\ne0$，由连续性 $L(t)\sim2\pi f(0)/(3t)$，依其符号趋于正或负无穷。即使 $f(0)=0$，仍不能确定结果。
+\begin{itemize}
+\item $f(u)=u$ 时 $L(t)=2\pi t/5\to0$。
+\item $f(u)=\sqrt{|u|}$ 时 $L(t)=\pi/2$。
+\item $f(u)=\sqrt{|u|}\sin(\ln|u|)$（$u\ne0$），并令 $f(0)=0$，则 $f$ 连续，而
+\[
+ L(t)=\tfrac{\pi}{5}\bigl(2\sin(2\ln t)-\cos(2\ln t)\bigr)
+\]
+振荡，没有极限。
+\end{itemize}
+因此 \textbf{不能用题给条件唯一确定}。最后一式可由对 $r^4[2\sin(2\ln r)-\cos(2\ln r)]/10$ 求导检查。
+\NWSolution{3.}{正向补线} 沿 $x$ 轴从 $C$ 回 $A$，闭路所围面积是三角形的 $1$ 加四分之一圆的 $\pi/4$。由格林公式 $\partial_x Q-\partial_yP=11-3=8$，补线贡献 $\int_{-1}^{2}x^2\mathop{}\!\mathrm{d} x=3$。所以
+\[
+ \boxed{I=8(1+\pi/4)-3=5+2\pi}.
+\]
+验算时，原式等于 $\mathop{}\!\mathrm{d}(x^3/3+3xy+(y-1)\mathrm{e}^y)+8x\mathop{}\!\mathrm{d} y$，第一项端点差为 $-3$，后项两段分别为 $8,2\pi$。
+\NWSolution{4.}{高斯公式} 补上 $z=0$ 的底圆盘，底面法向量为 $(0,0,-1)$，通量为零。向量场 $(3x,2y,5z)$ 的散度为 $10$，故
+\[
+ I=10\cdot\frac{2\pi R^3}3=\boxed{\frac{20\pi R^3}3}.
+\]
+以球面外单位法向量复算，得到 $\iint_S(3x^2+2y^2+5z^2)\mathop{}\!\mathrm{d} S/R$。各坐标平方在半球面积分均为 $2\pi R^4/3$，结果相同。
+\NWSolution{5.}{全微分} 先对 $x$ 积分，得
+\[
+ F=x^2\cos y+y^2\cos x+h(y).
+\]
+对 $y$ 求导得 $-x^2\sin y+2y\cos x+h'(y)$，比较原式要求 $h'=0$，故 $\boxed{F=x^2\cos y+y^2\cos x+C}$。
+\NWPart{三、讨论题}{参数在端点处的极限}
+对任意 $y_0>0$，在 $[0,1]\times[y_0/2,3y_0/2]$ 上被积函数连续，故 $F$ 在 $y_0$ 连续。$y=0$ 时对 $x>0$ 被积函数为零，忽略单点或按反常积分定义有 $F(0)=0$。令 $x=yt$，则
+\[
+ F(y)=\int_0^{1/y}\frac{f(yt)}{1+t^2}\mathop{}\!\mathrm{d} t\quad(y>0).
+\]
+将被积函数在 $t>1/y$ 时补零，绝对值由 $\|f\|_\infty/(1+t^2)$ 控制，逐点趋于 $f(0)/(1+t^2)$。由控制收敛，
+\[
+ \lim_{y\downarrow0}F(y)=\tfrac\pi2 f(0)>0.
+\]
+故 $F$ 在 $(0,\infty)$ 连续，在 $0$ 处不右连续。改定义 $F(0)=\pi f(0)/2$ 即可连续延拓。以 $f=1$ 检查，$F(y)=\arctan(1/y)$。
+\NWPart{右侧栏题目及附加题}{}
+\NWSolution{1.}{双曲线换元} 令 $u=xy,\ v=y/x$，则 $1\le u\le6,\ 1\le v\le2$。第一、三象限有两支 $(x,y)=\pm(\sqrt{u/v},\sqrt{uv})$，且 $|\partial(u,v)/\partial(x,y)|=2v$。故合计
+\[
+ \iint_D f(xy)\mathop{}\!\mathrm{d} x\mathop{}\!\mathrm{d} y=2\int_1^6 f(u)\mathop{}\!\mathrm{d} u\int_1^2\frac{\mathop{}\!\mathrm{d} v}{2v}
+ =\ln2\int_1^6 f(u)\mathop{}\!\mathrm{d} u .
+\]
+若只取单个象限，右端应减半。取 $f=1$ 时，每支面积为 $5\ln2/2$。
+\NWSolution{2.}{一致收敛的柯西准则} 每个 $y>0$ 时，绝对值被 $\mathrm{e}^{-yx}$ 控制，故绝对收敛。对 $y\ge a>0$，从 $M$ 到无穷的绝对值积分不超过 $\mathrm{e}^{-aM}/a\to0$，一致收敛。
+取 $M_k=2k\pi,\ y_k=1/(M_k+\pi)\in(0,1)$，则
+\[
+ \int_{M_k}^{M_k+\pi}\mathrm{e}^{-y_kx}\sin x\mathop{}\!\mathrm{d} x
+ \ge \mathrm{e}^{-1}\int_{M_k}^{M_k+\pi}\sin x\mathop{}\!\mathrm{d} x=2/\mathrm{e} .
+\]
+故在 $(0,1)$ 上不满足一致柯西准则。虽然全积分等于 $1/(1+y^2)$，端点 $y=0$ 时原反常积分并不存在。
+\newpage
+\NWPart{附加题}{每题 10 分，共 20 分}
+\NWSolution{五}{平面格林公式与定向} 先取 $y$ 分量为正的一侧，参数次序取 $(z,x)$，$\bm r(z,x)=(x,y(z,x),z)$，有
+\[
+ \bm r_z\times\bm r_x=(-y_x,1,-y_z).
+\]
+这时按右手准则，投影边界对 $(z,x)$ 取正向。写 $\widetilde R(z,x)=R(x,y(z,x),z)$，用格林公式得
+\[
+ \oint_C R\mathop{}\!\mathrm{d} z=-\iint_{D_{zx}}\partial_x\widetilde R\mathop{}\!\mathrm{d} z\mathop{}\!\mathrm{d} x
+ =\iint_{D_{zx}}(-R_x-R_y y_x)\mathop{}\!\mathrm{d} z\mathop{}\!\mathrm{d} x.
+\]
+而右侧正是向量场 $(R_y,-R_x,0)$ 的通量，即题设两项。若取另一侧，边界同时反向，两边同变号。亦可由 $\nabla\times(0,0,R)=(R_y,-R_x,0)$ 校验。
+\NWSolution{六}{带指数因子的反常积分} 对 $a>0$ 令 $I(a)=\int_0^\infty\mathrm{e}^{-ax}(\sin x)/x\mathop{}\!\mathrm{d} x$。在任一 $a_0>0$ 附近，求导后的绝对值有可积控制 $\mathrm{e}^{-a_0 x/2}$，故
+\[
+ I'(a)=-\int_0^\infty\mathrm{e}^{-ax}\sin x\mathop{}\!\mathrm{d} x=-\frac1{1+a^2}.
+\]
+这里可直接取虚部 $\operatorname{Im}(1/(a-\mathrm i))=1/(1+a^2)$ 计算正弦积分。由 $|I(a)|\le1/a$ 得 $I(+\infty)=0$，于是 $I(a)=\pi/2-\arctan a$。对 $a\ge0$，$\mathrm{e}^{-ax}/x$ 单调下降，分部积分得从 $M$ 起的尾积分绝对值不超过 $2/M$。再结合任一有限区间上被积函数的连续延拓，可令 $a\downarrow0$，得 $\boxed{I(0)=\pi/2}$。
+再对 $J$ 分部积分，两端的 $\sin^2(xy)/x$ 均趋于零。$y\ne0$ 时
+\[
+ J(y)=y\int_0^\infty\frac{\sin(2xy)}x\mathop{}\!\mathrm{d} x
+ =|y|\int_0^\infty\frac{\sin u}u\mathop{}\!\mathrm{d} u=\boxed{\pi|y|/2}.
+\]
+$y=0$ 时亦成立，结果为偶函数且非负。
+\end{document}

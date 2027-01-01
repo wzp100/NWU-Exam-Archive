@@ -1,0 +1,68 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\xeCJKDeclareCharClass{CJK}{"2162}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\NWNote{沿用整理稿的大题编号。第五大题第 1 题按无穷端的尾积分判别，零点采用连续补值。}
+\NWPart{一、选择题}{每题 5 分，共 20 分}
+\NWQuick{4}{1&2&3&4}{A&C&A&A}
+\NWSolution{1.}{必要性} 可微时增量为线性主部加高阶无穷小，所以连续。反过来 $f(x,y)=|x|$ 在原点连续，却连 $x$ 偏导数都不存在。
+\NWSolution{2.}{全微分} A、B、D 依次为 $(x-y)^2/2$、$x^2+x\sin y$、$(x+y)^2/2$ 的全微分的积分。C 项按 $\mathop{}\!\mathrm{d} x,\mathop{}\!\mathrm{d} y$ 顺序取 $P=x\cos y,\ Q=2x+\sin y$，则 $P_y=-x\sin y$ 与 $Q_x=2$ 在原点附近不同，小矩形的环流非零。
+\NWSolution{3.}{水平截线} 原域为 $0\le x\le y\le1$，固定 $y$ 得 $0\le x\le y$。置 $f=1$ 可验 D 项值为 $-1/2$，方向反了。
+\NWSolution{4.}{极坐标} 积分化成 $2\pi\int_1^\infty r^{1-2m}\mathop{}\!\mathrm{d} r$，收敛当且仅当 $1-2m<-1$，即 $m>1$。当 $m=1$ 时对数发散。
+\NWPart{二、填空题}{速查}
+\begin{align*}
+ 1.\ &-\frac{2xy+6xy^3}{x^2+9x^2y^2}
+ &2.\ &\frac{2\pi}{3}\big[(1+R^2)^{3/2}-1\big]\\
+ 3.\ &f(x,d)d'-f(x,c)c'+\int_{c}^{d}f_x(x,y)\mathop{}\!\mathrm{d} y
+ &4.\ &\frac4{15}(1+\sqrt2).
+\end{align*}
+\NWSolution{1.}{隐函数} 原式要求 $x\ne0$，故系数 $x^2(1+9y^2)>0$。两侧求导得 $2x(y+3y^3)+x^2(1+9y^2)y'=0$。
+\NWSolution{2.}{圆盘} 径向积分为 $2\pi\int_0^R r\sqrt{1+r^2}\mathop{}\!\mathrm{d} r$，换元 $u=1+r^2$ 即得。对半径求导正好是周长乘以边界函数值。
+\NWSolution{3.}{变限法则} 定义 $G(x,t)=\int_p^t f(x,y)\mathop{}\!\mathrm{d} y$。连续性保证 $G_x=\int_p^t f_x(x,y)\mathop{}\!\mathrm{d} y$ 及 $G_t=f(x,t)$。对 $F=G(x,d(x))-G(x,c(x))$ 用链式法则。若 $c\equiv d$ 则三项合为零。若只在某点 $x_0$ 有 $c(x_0)=d(x_0)$，端点项仍可能不相消。例如 $f=1,c=0,d=x$，在 $x_0=0$ 处导数仍为 $1$。
+\NWSolution{4.}{边界分片} 关于 $y$ 对称使 $y^3$ 项消失，$x=0$ 的切面无贡献。上盖与锥面投影同为右半圆盘，面积因子分别为 $1$ 与 $\sqrt2$。于是
+\[
+ (1+\sqrt2)\int_0^1 r^4\mathop{}\!\mathrm{d} r\int_{-\pi/2}^{\pi/2}\cos^3\theta\mathop{}\!\mathrm{d}\theta
+ =(1+\sqrt2)\cdot\tfrac15\cdot\tfrac43.
+\]
+\NWPart{四、计算题}{含参积分与多重积分}
+\NWSolution{1.}{引参} 对 $0<x<1$，有 $(x^b-x^a)/\ln x=\int_a^b x^t\mathop{}\!\mathrm{d} t$。右边可在闭矩形连续延拓，故
+\[
+ I=\int_a^b\mathop{}\!\mathrm{d} t\int_0^1 x^t\mathop{}\!\mathrm{d} x=\int_a^b\frac{\mathop{}\!\mathrm{d} t}{1+t}=\boxed{\ln\frac{1+b}{1+a}}.
+\]
+结果对 $b$ 求导得 $1/(1+b)$，且 $b=a$ 时为零。
+\NWSolution{2.}{球扇形} 上半球面和上半锥面围出靠近正 $z$ 轴的部分。球坐标极角 $0\le\varphi\le\pi/4$，半径 $0\le\rho\le R$，方位角走满一周。故
+\[
+ 2\pi\int_0^R\rho^4\mathop{}\!\mathrm{d}\rho\int_0^{\pi/4}\sin\varphi\mathop{}\!\mathrm{d}\varphi
+ =\boxed{\frac{2\pi R^5}5(1-1/\sqrt2)}.
+\]
+与全球积分之比恰为所张立体角占比 $(1-1/\sqrt2)/2$。
+\NWSolution{3.}{弧长参数} 令 $(x,y)=(\cos t,\sin t)$，则 $\mathop{}\!\mathrm{d} s=\mathop{}\!\mathrm{d} t$，所求为 $\int_0^{2\pi}|\sin t|\mathop{}\!\mathrm{d} t=4\int_0^{\pi/2}\sin t\mathop{}\!\mathrm{d} t=\boxed4$，上、下半圆各贡献 $2$。
+\NWSolution{4.}{散度与对称性} 散度为 $y^2+z^2+x^2$。用高斯公式，再令 $(x,y,z)=(au,bv,cw)$，雅可比为 $abc$（半轴均正）。在单位球 $B$ 内三坐标的平方积分均为 $\frac13\cdot4\pi\int_0^1r^4\mathop{}\!\mathrm{d} r=4\pi/15$。故
+\[
+ I=abc\iiint_B(a^2u^2+b^2v^2+c^2w^2)\mathop{}\!\mathrm{d} u\mathop{}\!\mathrm{d} v\mathop{}\!\mathrm{d} w
+ =\boxed{\tfrac{4\pi}{15}abc(a^2+b^2+c^2)}.
+\]
+三轴都取 $R$ 时退化为全球的径向积分 $4\pi R^5/5$。
+\NWSolution{5.}{非负积分} 在原点有奇性，先用非负性逐层积分，所得有限即证收敛。
+\[
+ \int_0^1\mathop{}\!\mathrm{d} y\int_0^y\frac{\mathop{}\!\mathrm{d} x}{y^2+x}
+ =\int_0^1[\ln(1+y)-\ln y]\mathop{}\!\mathrm{d} y=(2\ln2-1)+1=\boxed{2\ln2}.
+\]
+\NWPart{五、证明题}{一致判别与偏导定义}
+\NWSolution{1.}{尾积分} 对每个固定 $x>0$，零点可去，补值 $x$。在 $B>A>0$ 上分部积分得
+\[
+ \left|\int_A^B\frac{\sin(xy)}{y}\mathop{}\!\mathrm{d} y\right|
+ \le\frac1x\left(\frac1A+\frac1B+\int_A^B\frac{\mathop{}\!\mathrm{d} y}{y^2}\right)
+ =\frac2{xA}\le\frac{2}{\delta A}\quad(x\ge\delta).
+\]
+第一问由此得证。若 $x$ 可趋零，令 $x=1/A,B=2A$，则尾段积分恒为 $\int_1^2(\sin t)/t\,\mathop{}\!\mathrm{d} t>0$，违反同一准则。
+\NWTip{注意}{若另把下端 $0$ 视作反常端并要求两端都一致，则即便 $x\ge\delta$，下端也不一致。取 $x=1/h$，从 $h$ 到 $2h$ 的积分仍是上述正常数，令 $h\downarrow0$ 即知。}
+\NWSolution{2.}{夹逼} 记 $r=\sqrt{x^2+y^2}$，则 $|f(x,y)|\le r^2\to0=f(0,0)$。沿两条坐标轴的差商均为 $h\sin(1/|h|)$，绝对值不超过 $|h|$，故 $f_x(0,0)=f_y(0,0)=0$。更强地，$|f|/r\le r$ 还说明原点可微。
+\end{document}

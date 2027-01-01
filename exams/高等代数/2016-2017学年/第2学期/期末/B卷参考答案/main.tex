@@ -1,0 +1,148 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{原图多处下标、参数和指数模糊。下文以整理卷的暂记符号给出条件解。第二题将疑读数字单列核算，第七至九题不预设模糊字符的取值。矩阵作用于列向量。}
+\NWPart{一、填空题}{每小题 4 分，共 20 分}
+\begin{NWQuickList}
+（1）&$1-a^2>0$ 且 $5-5a^2-b^2-c^2+2abc>0$，$a,b,c$ 的定义见下文。\\
+（2）&$1$（按正定阵读）\\
+（3）&$6$\\
+（4）&$P^{-1}AP$，两种可能的首基向量见下文。\\
+（5）&$n(n+1)/2$\\
+\end{NWQuickList}
+\NWSolution{（1）}{顺序主子式}
+将三个交叉项按变量次序合并成 $2ax_1x_2+2bx_1x_3+2cx_2x_3$。其中 $a,b,c$ 为含参数 $t$ 的实际系数的一半，负号一并计入。对称矩阵为
+\[
+ H=\begin{pmatrix}1&a&b\\a&1&c\\b&c&5\end{pmatrix}.
+\]
+顺序主子式依次为 $1,\ 1-a^2,\ (1-a^2)(5-b^2)-(c-ab)^2$。正定要求三者均正，展开即得表中条件。另可先配出 $(x_1+ax_2+bx_3)^2$，再对余下二元型应用正定判据。未辨清 $t$ 在何处时无法确定单一的 $t$ 区间。
+\NWSolution{（2）}{正交与正定}
+$A^TA=I$ 给出 $(\det A)^2=1$。正定阵的行列式为正，故 $\det A=1$。若只能确认正交条件，则 $\pm1$ 均有可能。
+\NWSolution{（3）}{迹}
+特征多项式 $\det(\lambda I-A)=(\lambda-1)(\lambda-2)(\lambda-3)$ 的二次项系数为 $-6=-\operatorname{tr} A$，故主对角线元素和为 $6$。
+\NWSolution{（4）}{基变换}
+记旧矩阵为 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，令 $P$ 的列为新基向量在旧基下的坐标。由 $AP=PA_{\rm new}$ 得表中公式。若第二向量确为 $\alpha_1+\alpha_2$，则两种读法给出
+\[
+\begin{array}{c|c|c}
+\text{第一向量}&P&P^{-1}AP\\ \hline
+\alpha_1&\begin{pmatrix}1&1\\0&1\end{pmatrix}
+&\begin{pmatrix}a-c&a+b-c-d\\c&c+d\end{pmatrix}\\[8pt]
+\alpha_2&\begin{pmatrix}0&1\\1&1\end{pmatrix}
+&\begin{pmatrix}d-b&c+d-a-b\\b&a+b\end{pmatrix}
+\end{array}
+\]
+若相加两项下标相同，需将相应列换为 $2e_j$，并核对 $\det P\ne0$。
+\NWSolution{（5）}{自由分量}
+对角线有 $n$ 个自由元，严格上三角有 $n(n-1)/2$ 个，下三角由对称性决定。相应基为 $E_{ii}$ 与 $E_{ij}+E_{ji}\ (i<j)$，故维数为 $n(n+1)/2$。
+\NWPart{二、子空间的交}{10 分}
+\NWStep{比较坐标}
+令 $a\alpha_1+b\alpha_2=c\beta_1+d\beta_2$，则
+\[
+ a-b=2c+d,\qquad 2a+b=-c-d,\qquad
+ a+b=ud,\qquad b=c+vd .
+\]
+前两式相加得 $c=3a$，再用第三式得
+\[
+ a=-\frac{1+u}{4}d,\qquad b=\frac{1+5u}{4}d,\qquad
+ c=-\frac{3(1+u)}4d .
+\]
+末式要求 $(1+2u-v)d=0$。若 $v\ne1+2u$，只能取 $d=0$，交为零空间，维数为 $0$，基为空集。若 $v=1+2u$，取 $d=1$，交的一组基为
+\[
+ \left\{\beta_2-\frac{3(1+u)}4\beta_1\right\},\qquad \dim=1.
+\]
+这里 $\beta_1,\beta_2$ 前两分量组成的二阶行列式为 $-1$，故此向量非零。
+\NWTip{疑读核算}{若 $(u,v)=(3,7)$，恰有 $v=1+2u$。此时 $-\alpha_1+4\alpha_2=-3\beta_1+\beta_2=(-5,2,3,4)$，可独自构成所求基。}
+
+\newpage
+\NWPart{三、求矩阵的幂}{10 分}
+\NWStep{利用低次幂}
+直接相乘有
+\[
+ A^2=\begin{pmatrix}1&0&24\\0&25&0\\0&0&25\end{pmatrix},\quad
+ P=\frac{25I-A^2}{24}=\begin{pmatrix}1&0&-1\\0&0&0\\0&0&0\end{pmatrix}.
+\]
+可验 $P^2=P$，$AP=PA=P$。记 $Q=I-P$，则 $PQ=QP=0,\ Q^2=Q$，且 $A^2=P+25Q$。故对整数 $m\ge0$，
+\[
+ \boxed{A^{2m}=P+25^m Q,\qquad A^{2m+1}=P+25^m(A-P)} .
+\]
+当 $m=0$ 时两式分别为 $I,A$。若上标包含负整数，因 $\det A=-25\ne0$，且 $(P+25Q)^{-1}=P+Q/25$，同样公式也适用。
+
+\NWPart{四、一维子空间的直和}{10 分}
+取 $V$ 的一组基 $e_1,\ldots,e_n$，令 $U_i=L(e_i)$。各 $U_i$ 维数为 $1$。基的生成性保证 $V=U_1+\cdots+U_n$。若 $u_i\in U_i$ 且 $\sum u_i=0$，写 $u_i=c_i e_i$，基的线性无关性给出全部 $c_i=0$。零向量只有平凡分解，故 $V=U_1\oplus\cdots\oplus U_n$。
+\newpage
+\NWPart{五、正定矩阵的正定方根与高次根}{10 分}
+按实对称正定矩阵理解。由谱定理，存在正交矩阵 $U$ 使 $A=U\operatorname{diag}(\lambda_1,\ldots,\lambda_n)U^T$。每个单位特征向量 $u_i$ 满足 $\lambda_i=u_i^TAu_i>0$。对正整数 $k$ 取
+\[
+ B=U\operatorname{diag}(\lambda_1^{1/k},\ldots,\lambda_n^{1/k})U^T .
+\]
+$B$ 对称。对 $x\ne0$，令 $y=U^Tx\ne0$，有 $x^TBx=\sum_i\lambda_i^{1/k}y_i^2>0$。相乘时用 $U^TU=I$ 即得 $B^k=A$。复厄米正定情形把转置换为共轭转置即可。
+
+\NWPart{六、与换基无关的矩阵}{10 分}
+固定一组基，记 $T$ 的矩阵为 $A$。任意可逆矩阵 $P$ 均可作为换基矩阵。题设给出 $P^{-1}AP=A$，亦即 $AP=PA$。
+\NWStep{消去非对角元}
+对 $i\ne j$ 取 $P=I+E_{ij}$，它的逆为 $I-E_{ij}$。于是 $AE_{ij}=E_{ij}A$。比较 $(k,j)$ 元，$k\ne i$ 时有 $a_{ki}=0$，所以 $A$ 为对角矩阵。
+\NWStep{比较对角元}
+比较同一等式的 $(i,j)$ 元得 $a_{ii}=a_{jj}$，所以 $A=cI$，即 $T(x)=cx$。若 $n=1$，结论直接成立。反过来，数乘变换在任何基下的矩阵确实均为 $cI$。
+
+\NWPart{七、换基、核与值域}{10 分}
+\NWSolution{（1）}{列坐标}
+记 $P=([\eta_1]_\varepsilon,\ldots,[\eta_4]_\varepsilon)$。由 $[v]_\varepsilon=P[v]_\eta$ 得
+$[T]_\eta=P^{-1}AP$。求数值时可把 $[P\mid AP]$ 行化简为 $[I\mid [T]_\eta]$。新基展开式缺失，无法唯一确定 $P$。
+\NWSolution{（2）}{秩与齐次方程}
+用旧基坐标表示向量，记 $A$ 的列为 $v_1,\ldots,v_4$。左上三阶子式为 $-8$，故前三列线性无关。由 $A(x,y,z,w)^T=0$ 的第一行得 $x=-2z-w$。将第二行与第四行相加，再用第二行减第三行，得到
+\[
+ (p-3)w=0,\qquad 4z+(p-q+2)w=0,\qquad 2y=-3z-4w .
+\]
+若 $p\ne3$，只能有零解，故 $\ker T=\{0\}$，$\operatorname{im} T=V$。
+若 $p=3$，取 $w=8$ 得
+\[
+ \ker T=L\big((12-4q,-3q-1,2q-10,8)^T\big),\qquad
+ \operatorname{im} T=L(v_1,v_2,v_3).
+\]
+代回第一行得 $12-4q+4q-20+8=0$，其余三行也为零，且秩与零度之和为 $4$。
+\newpage
+\NWPart{八、标准正交化}{10 分}
+\NWNote{基的限定语不清，不能假定原坐标下的普通点积就是题设内积。以下算法同时适用于一般基和标准正交基。}
+\NWStep{建立内积}
+设 $G=(\langle\varepsilon_i,\varepsilon_j\rangle)_{i,j=1}^4$，$a_j=[\alpha_j]_\varepsilon$。坐标向量 $a,b$ 的内积为 $a^TGb$。如果原基本来就是标准正交基，才可直接令 $G=I$。
+\NWStep{逐一扣掉投影}
+设三向量依次线性无关。用格拉姆施密特法计算
+\[
+ \begin{aligned}
+ b_1&=a_1,&u_1&=b_1/\sqrt{b_1^TGb_1},\\
+ b_2&=a_2-(u_1^TGa_2)u_1,&u_2&=b_2/\sqrt{b_2^TGb_2},\\
+ b_3&=a_3-(u_1^TGa_3)u_1-(u_2^TGa_3)u_2,&u_3&=b_3/\sqrt{b_3^TGb_3}.
+ \end{aligned}
+\]
+所求基的各向量为 $\sum_{i=1}^4(u_j)_i\varepsilon_i$。若某步 $b_j=0$，说明对应向量已在此前的张成空间内，跳过该步，后续只减去已得到的正交投影。每一步都保留张成空间，且对之前的每个单位向量有 $u_i^TGb_j=0$。因此最终列阵 $U$ 满足 $U^TGU=I$。缺少原下标时无法给出唯一确定的数值示例。
+
+\NWPart{九、行列式因子与不变因子}{10 分}
+\NWStep{先作列变换}
+把暂记的 $r,s,t,u$ 视为非负整数。第三列分别加到第一、二列，得到
+\[
+ \begin{pmatrix}
+ 1&\lambda^r+\lambda&\lambda\\
+ 0&0&-\lambda\\
+ 1+\lambda^s-\lambda^u&\lambda^t-\lambda^u&-\lambda^u
+ \end{pmatrix},\qquad
+ h=\lambda^t-\lambda^u-(\lambda^r+\lambda)(1+\lambda^s-\lambda^u).
+\]
+变换保持行列式因子。按第二行展开得 $\det=\lambda h$。代入 $\lambda=1$ 有 $h(1)=-2$，故矩阵满秩。
+\NWStep{求最大公因式}
+因有元素 $1$，$D_1=1$。利用左上角的 $1$ 消去所在行列的其他元素，剩下的二阶块为
+\[
+ \begin{pmatrix}0&-\lambda\\h&-\lambda^u-\lambda(1+\lambda^s-\lambda^u)\end{pmatrix}.
+\]
+$D_2$ 即此块诸元素的首一最大公因式。若 $u\ge1$ 且 $h(0)=0$，则 $D_2=\lambda$，否则 $D_2=1$。设 $\widehat h$ 为 $h$ 除以首项系数后的首一式，则
+\[
+ \boxed{D_1=1,\quad D_2\ \text{如上},\quad D_3=\lambda\widehat h},
+ \qquad
+ \boxed{d_1=1,\quad d_2=D_2,\quad d_3=\lambda\widehat h/D_2}.
+\]
+\NWStep{初等因子}
+若四个指数都为正，则 $D_2=\lambda$，$d_3=\widehat h$。把 $\widehat h=\prod_j p_j^{m_j}$ 在所用数域分成不同首一不可约多项式的幂，初等因子为一个 $\lambda$ 及各 $p_j^{m_j}$，重复出现时分别计入。若 $D_2=1$，则只分解 $\lambda\widehat h$，同一不可约因子的指数先相加。原指数待核，不能指定具体根及重数。
+\end{document}

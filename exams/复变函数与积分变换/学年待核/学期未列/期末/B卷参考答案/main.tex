@@ -1,0 +1,99 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{所附未署名《期末试题简答及评分标准（B）》的题干、分值与本卷多处不同。以下仅解答试卷所列题目。第三大题卷头标 50 分，按 5 题各 8 分为 40 分。}
+\NWPart{一、填空题}{每小题 3 分}
+\NWQuick{5}{1&2&3&4&5}{$-\pi/4+2k\pi$&原式有歧义&$-1$&可去奇点&$-1$}
+\NWSolution{1、2}{主幅角} 第一数位于第四象限，虚部与实部绝对值相等，故全体幅角为 $-\pi/4+2k\pi,\ k\in\mathbb Z$。第 2 题嵌入公式为 $\operatorname{Ln}(-+\mathrm i)$。若照一元符号 $-(+\mathrm i)$ 理解，则为 $\log(-\mathrm i)=-\pi\mathrm i/2$ 的主值。若假设漏写的是 1 而作 $-1+\mathrm i$，则为 $(\ln2)/2+3\pi\mathrm i/4$。后者无直接证据。若另按附解的 $-1-\mathrm i$，第三象限的主幅角为 $-3\pi/4$，主值是 $(\ln2)/2-3\pi\mathrm i/4$。该异式仅作辨析。
+\NWSolution{3}{柯西黎曼方程} $u_x=2x+2y=v_y$，另一条件为 $u_y=2x-2y=-v_x=-2ax-2y$，故 $a=-1$。代回得 $f=(1-\mathrm i)z^2$，确为整函数。
+\NWSolution{4}{奇点类型} $z-\sin z=z^3/6-z^5/120+\cdots$。除以 $z^3$ 后趋于 $1/6$，故为可去奇点，原题没有可填的极点阶数。附解另问留数，按上式留数为 0。
+\NWSolution{5}{无穷远处留数} 外域 $1/z$ 的 $z^{-1}$ 系数为 1，留数为 $-1$。附解的函数是 $1/z^2$。
+\NWPart{二、选择题}{按题卷列出的选项}
+\NWQuick{5}{1&2&3&4&5}{B&D&C&C&C$^*$}
+\NWSolution{1、2}{公式与选项的顺序} 由 $v_x=-u_y$ 得 $f'=u_x+\mathrm i v_x=u_x-\mathrm i u_y$，故第 1 题取 B。第 2 题在 1 处的留数依次为 $3,3,3,0$，第三项 $3z/(z-1)^2$ 分成 $3/(z-1)+3/(z-1)^2$，只有 D 的积分为零。附解前两项写 A、A，直接以 $f(z)=z$ 和 $\oint_C3/(z-1)\mathop{}\!\mathrm{d} z=6\pi\mathrm i$ 分别否定。
+\NWSolution{3}{绝对收敛圆} $R\ge|2\mathrm i|=2$，只有 $|1+\mathrm i|=\sqrt2$ 严格小于 2。整函数的幂级数可排除 A 与 D 的必然性，取 $c_n=(-1)^n/[n(2\mathrm i)^n]$ 可排除 B。
+\NWSolution{4}{解析与幂级数等价} 解析函数有唯一泰勒展开，收敛幂级数在圆内逐项可导，故选 C。$|z|^2$ 在 0 可导却不解析，$1/z^2$ 绕单位圆积分为零但在 0 有极点，$\bar z$ 实虚部均调和却不解析。
+\newpage
+\NWSolution{5}{复三角函数} $\sin(\mathrm i y)=\mathrm i\sinh y$ 无界，故选 C。复对数按多值对数理解，定义域不含 0。$\cos(\mathrm i y)=\cosh y$ 无界，$\mathrm{e}^z$ 有周期 $2\pi\mathrm i$。若小写 $\ln$ 专指主值，A 也错误，因而不能单选。
+\NWPart{三、按要求完成下列各题}{每小题 8 分}
+\NWSolution{（1）}{条件只能确定一个实参数族} 写 $v=x^2+g(y)$。由 $u_y=-v_x=-2x$ 得 $u=-2xy+h(x)$，再由 $u_x=v_y$ 得
+\[
+ h'(x)=g'(y)+2y .
+\]
+两边分别只依赖 $x,y$，故同为实常数 $c$。积分并利用 $f(0)=0$，有
+\[
+ \boxed{g(y)=cy-y^2,\quad u(x,y)=cx-2xy,\quad f(z)=cz+\mathrm i z^2,\qquad c\in\mathbb{R}.}
+\]
+取 $c=0$ 或 1 均满足，原条件不能唯一确定 $c$。若另给 $f'(0)$，则 $c=f'(0)$。
+\NWSolution{（2）}{分解两处极点} 先将分母写成 $(z+\mathrm i)(z-\mathrm i)^3$。留数为
+\[
+ \begin{aligned}
+ \operatorname{Res}(F,-\mathrm i)&=\frac{-\mathrm i}{(-2\mathrm i)^3}=-\frac18,\\
+ \operatorname{Res}(F,\mathrm i)&=\frac1{2!}
+ \left.\left(\frac z{z+\mathrm i}\right)''\right|_{z=\mathrm i}
+ =\frac{-\mathrm i}{(2\mathrm i)^3}=\frac18 .
+ \end{aligned}
+\]
+两留数和为 0，积分为 $\boxed{0}$。亦可由 $F(z)=O(z^{-3})$ 且正向圆周包围全部有限极点验证。
+\NWSolution{（3）}{外环域的负一次项} 在 $|z|>1$，
+\[
+ \frac{z^2\mathrm{e}^{1/z}}{1-z}
+ =-z\left(\sum_{k=0}^\infty\frac{z^{-k}}{k!}\right)
+     \left(\sum_{m=0}^\infty z^{-m}\right).
+\]
+仅 $k+m=2$ 给出 $z^{-1}$ 项，系数 $-(1+1+1/2)=-5/2$，故积分为 $\boxed{-5\pi\mathrm i}$。作独立检查，在 $z=1$ 留数为 $-\mathrm{e}$，在 $z=0$ 留数为 $\sum_{n=3}^\infty1/n!=\mathrm{e}-5/2$。
+\NWSolution{（4）}{简单极点和二级极点} 在 1 的留数为 $(1-2)^{-2}=1$，在 2 的留数为 $\left.[1/(z-1)]'\right|_{z=2}=-1$，故积分为 $\boxed{0}$。直接拆成 $1/(z-1)-1/(z-2)+1/(z-2)^2$ 也可验证。
+\NWSolution{（5）}{整数点逐一比较零点重数} 各整数 $k$ 上 $\sin\pi z$ 的导数为 $(-1)^k\pi\ne0$，分母有三级零点。分子在 $0,\pm1$ 各有一重零点，故为二级极点。在 $-2$ 的三重零点与分母相抵，故为可去奇点。其余整数均为三级极点，没有其他有限奇点。因任意大的圆外仍有极点，无穷远为非孤立奇点。
+\newpage
+\NWPart{四、罗朗展开}{12 分}
+\NWSolution{（1）}{$0<|z-1|<1$} 令 $w=z-1$。由 $(1+w)^{-1}=\sum_{n=0}^\infty(-w)^n$ 在收敛圆内逐项求导得
+\[
+ \frac1{w(1+w)^2}
+ =\sum_{n=0}^{\infty}(-1)^n(n+1)w^{n-1}
+ =\frac1{z-1}-2+3(z-1)-4(z-1)^2+\cdots .
+\]
+\NWSolution{（2）}{$0<|z|<1$} 在原点附近按 $z$ 的正幂展开几何级数，
+\[
+ f(z)=-\frac1{z^2}\frac1{1-z}=-\sum_{n=0}^\infty z^{n-2}
+ =-\frac1{z^2}-\frac1z-1-z-\cdots .
+\]
+\NWSolution{（3）}{$1<|z|<\infty$} 这时 $|1/z|<1$，改按 $1/z$ 展开。
+\[
+ f(z)=\frac1{z^3}\frac1{1-1/z}=\sum_{n=0}^\infty z^{-n-3}.
+\]
+三式分别乘回 $z^2(z-1)$ 均得 1。第一式在 1 的留数为 1，第二式在 0 的留数为 $-1$，二者和为零，与第三式无 $z^{-1}$ 项吻合。
+\NWPart{五、Laplace 变换}{10 分}
+置 $Y(s)=\mathcal L\{y(x)\}(s)$。带初值变换为
+\[
+ (s^2Y-s-1)-5(sY-1)+4Y=\frac1{s+1}.
+\]
+整理并按单极点拆分，
+\[
+ \begin{aligned}
+ Y(s)&=\frac1{s-1}+\frac1{(s+1)(s-1)(s-4)}\\
+ &=\frac1{10(s+1)}+\frac5{6(s-1)}+\frac1{15(s-4)} .
+ \end{aligned}
+\]
+逐项逆变换，得到 $\displaystyle\boxed{y(x)=\frac{\mathrm{e}^{-x}}{10}+\frac56\mathrm{e}^x+\frac{\mathrm{e}^{4x}}{15}}$。\par
+检查三个系数之和为 1，分别乘 $-1,1,4$ 再相加也为 1。算子 $(D-1)(D-4)$ 消去后两项，第一项乘 $(-2)(-5)=10$ 后得右端。
+\NWPart{六、傅立叶变换与反演}{8 分}
+采用核 $\mathrm{e}^{-\mathrm i\omega t}$，在 $t=0$ 处分段。因 $\beta>0$ 两端积分均收敛，
+\[
+ F(\omega)=\int_{-\infty}^0\mathrm{e}^{(\beta-\mathrm i\omega)t}\mathop{}\!\mathrm{d} t
+ +\int_0^\infty\mathrm{e}^{-(\beta+\mathrm i\omega)t}\mathop{}\!\mathrm{d} t
+ =\frac1{\beta-\mathrm i\omega}+\frac1{\beta+\mathrm i\omega}
+ =\frac{2\beta}{\beta^2+\omega^2}.
+\]
+$f,F$ 均绝对可积且 $f$ 连续。反演时正弦项为奇函数，故
+\[
+ \mathrm{e}^{-\beta|t|}=\frac1{2\pi}\int_{-\infty}^\infty F(\omega)\mathrm{e}^{\mathrm i\omega t}\mathop{}\!\mathrm{d}\omega
+ =\frac{2\beta}{\pi}\int_0^\infty\frac{\cos(\omega t)}{\beta^2+\omega^2}\mathop{}\!\mathrm{d}\omega .
+\]
+因此 $\displaystyle\boxed{\int_0^\infty \frac{\cos(\omega t)}{\beta^2+\omega^2}\,\mathrm{d}\omega=\frac{\pi}{2\beta}\mathrm e^{-\beta|t|}}$。令 $t=0$，直接用反正切积分得 $\pi/(2\beta)$，归一化因子正确。
+\end{document}

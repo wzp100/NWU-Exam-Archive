@@ -1,0 +1,225 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+
+\usetikzlibrary{shapes.geometric}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\Ans}[1]{{\color{ink}\bfseries\boldmath #1}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\NWPart{客观题速查}{参见 \href{https://www.keil.com/dd/docs/datashts/philips/p51_pg.pdf}{Philips 80C51 系列编程手册}}
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\small\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+题组 & 1 & 2 & 3 & 4 & 5\\\midrule
+二、填空 1--5 & 65536 & 变址寻址 & 0013H & FFH & 短\\
+二、填空 6--10 & IP & 04H & 0 & 波特率 & 输入\\
+三、单项选择 & C&A&A&C（见辨析）&E\\
+五、判断 & $\checkmark$ & $\times$（见辨析）&$\checkmark$&$\checkmark$&$\checkmark$\\\bottomrule
+\end{tabular*}
+\end{center}
+\NWPart{一、简答题}{}
+\NWSolution{1.}{片内资源} 8 位 CPU（运算器、控制器与寄存器），程序存储器，内部 RAM 与特殊功能寄存器，四组 8 位并行 I/O 口，两个定时器/计数器，全双工串行口，中断系统及时钟、复位等控制电路。以标准 80C51 为例，程序存储器为 4 KiB，片内 RAM 为 128 B。
+
+\NWSolution{2.}{条件转移} 按判定对象可分为以下四组。
+\begin{itemize}
+\item 累加器为零、非零用 \texttt{JZ}、\texttt{JNZ}，不依据独立零标志。
+\item 进位位为 1、0 用 \texttt{JC}、\texttt{JNC}。
+\item 指定位为 1、0 用 \texttt{JB}、\texttt{JNB}，位为 1 时清零并跳转用 \texttt{JBC}。
+\item 比较不等则跳转用 \texttt{CJNE}，减 1 后非零则跳转用 \texttt{DJNZ}。
+\end{itemize}
+\NWPart{二、填空题}{逐空核对}
+\begin{enumerate}[itemsep=2pt]
+\item \K{容量} 以二进制单位计，$64\times1024=2^{16}=65536$ 个字节。
+\item \K{查表} 取指后 PC 加原 A 中的无符号偏移，读取程序空间的字节。
+\item \K{中断向量} 入口依次为 0003H、000BH、0013H、001BH、0023H，外部 1 排第三。
+\item \K{端口复位} P1 锁存器各位均为 1。引脚实测电平另受外部电路影响。
+\item \K{时钟} 经典核 $T_{\rm mc}=12/f_{\rm osc}$，所以晶振频率增大时机器周期缩短。
+\item \K{中断管理} IP 设优先级，IE 决定使能与否。
+\item \K{循环左移} $0000\,0010\to0000\,0100$，原最高位 0 回到最低位。
+\item \K{8255} D7 为 0 选 C 口按位置位/复位方式。D7 为 1 选工作方式设置。
+\item \K{传输速率} 波特率的单位为符号每秒。二进制每符号一位时，数值等于线路比特率。
+\item \K{方向} 从单片机看，键盘向系统提供按键信息，属输入设备。
+\end{enumerate}
+\newpage
+\NWPart{三、单项选择题}{堆栈、寻址与优先级}
+\begin{enumerate}
+\item \K{C}　长调用压入两字节返回地址。先增 SP 后写入，故 $37_{\rm H}+2=39_{\rm H}$。
+\item \K{A}　地址标识单元。字节是数据量单位，容量描述可存放的数据总量。
+\item \K{A}　$\overline{\mathrm{EA}}$ 低时只取外部程序，高时在片内有效范围用片内 ROM，超出后用外部程序存储器。PSEN 是外部程序读选通，ALE 负责锁存地址。
+\item \K{通常选 C}　方式 0 为 13 位，方式 1 为 16 位，方式 2 是 8 位计数、8 位自动重装。若允许定时器 0 的分拆操作，方式 3 把 T0 拆为两个 8 位单元，TH0 仅可定时，TL0 可定时或计数。原题少了“自动重装”等限定，按严格字面 D 有依据。
+\item \K{E}　同级同时挂起时依次查询外部 0、定时 0、外部 1、定时 1、串口。因此串口排最后。设置不同软件优先级可改变响应先后。
+\end{enumerate}
+\NWPart{四、扩展 8255A}{低八位地址解复用，P2.7 片选}
+\begin{center}
+\begin{tikzpicture}[thick,x=1cm,y=.80cm,>=Stealth,font=\small]
+ \draw(0,0)rectangle(2.62,9.4) (4.7,4.76)rectangle(7.59,7.69) (10.15,0)rectangle(13.88,9.4);
+ \node at(1.31,8.91){89C51};\node at(6.13,7.25){74LS373};\node at(12,8.91){8255A};
+ \draw[<->](2.62,8.08)node[left]{P0}--(10.15,8.08)node[right]{$D_{7:0}$};
+ \draw[->](3.56,8.08)--(3.56,6.52)--(4.7,6.52)node[right]{$D_{7:0}$};
+ \fill(3.56,8.08)circle(1.7pt);
+ \draw(8.76,7.86)--(9.1,8.3)node[above]{8};
+ \draw[->](2.62,5.71)node[left]{ALE}--(4.7,5.71)node[right]{G};
+ \draw[->](7.59,6.52)node[left]{$Q_0$}--(10.15,6.52)node[right]{$A_0$};
+ \draw[->](7.59,5.71)node[left]{$Q_1$}--(10.15,5.71)node[right]{$A_1$};
+ \draw(6.19,4.76)node[above]{$\overline{OE}$}--(6.19,4.24) (5.96,4.24)--(6.42,4.24);
+ \foreach\h/\a/\b in{3.62/{P2.7}/{\overline{CS}},2.75/{P3.6}/{\overline{WR}},1.88/{P3.7}/{\overline{RD}}}
+  {\draw[->](2.62,\h)node[left]{\a}--(10.15,\h)node[right]{$\b$};}
+ \draw[->](3.66,.8)node[right]{高}--(2.62,.8)node[left]{$\overline{EA}$};
+ \draw[->](8.53,.8)node[left]{系统复位}--(10.15,.8)node[right]{RESET};
+ \foreach\h/\p in{6/PA,4.5/PB,3/PC}{\node[left]at(13.88,\h){\p};}
+\end{tikzpicture}
+\end{center}
+执行 MOVX 时，ALE 使锁存器保存低八位地址，P0 随后传送数据。图中选用片内程序，电源、公共地、复位和时钟按最小系统连接。$A_{15}=0$ 选中芯片，$A_1A_0$ 按 00、01、10、11 分别选择 PA、PB、PC 和控制寄存器。取未译码的 $A_{14:2}=0$，一组地址为
+\[
+ \boxed{\mathtt{0000H},\quad\mathtt{0001H},\quad\mathtt{0002H},\quad\mathtt{0003H}}.
+\]
+\NWTip{提示}{核对。该方案为部分译码，每个寄存器有 $2^{13}$ 个等价地址。例如 7FFEH 和 0002H 均选 PC，而 8002H 整片不选。若要求唯一地址，应再译码其余地址位。}
+
+
+\newpage
+\NWPart{五、判断题}{指令语义与端口复用}
+\begin{enumerate}
+\item \K{对}　SP 指向当前栈顶，进栈使 SP 增大，出栈使 SP 减小。
+\item \K{按“必须”的严格含义判错}　ACALL、LCALL 会自动保存返回地址，是正常调用方法。若调用者已安排好栈中返回地址，也可跳入同一段代码。例如子程序末尾用 LJMP 转到另一例程，后者可用 RET 直接返回原调用者。若按教材中常规调用与返回配对的定义，可能判对，因跳转本身不保存返回地址。
+\item \K{对}　外扩存储器时，P0 分时复用为低 8 位地址总线与 8 位数据总线。
+\item \K{对}　PUSH 的操作数是直接地址的一个字节。可分别 PUSH DPL 和 PUSH DPH，恢复时按逆序 POP。
+\item \K{对}　发送中断标志 TI 由硬件置位，需由软件清零。严格到位时序，方式 0 在第 8 位结束时置位，方式 1、2、3 在停止位开始时置位。
+\end{enumerate}
+\NWPart{六、程序分析题}{}
+\NWSolution{1.}{串口方式 1 与定时器 1} 五空可填
+\Ans{\texttt{0x20}、\texttt{0x00}、\texttt{0x40}、\texttt{1}、\texttt{1}}。
+T1 方式 2 自动重装，PCON 的 SMOD 为 0。SCON 的 SM0、SM1 为 0、1，仅发送时 REN 取 0，若同时允许接收也可用 \texttt{0x50}。EA、ES 分别为总中断和串口中断使能。
+\NWNote{原题有两处不一致。T1 需初始化 TH1、TL1，不能仅写 TH0、TL0。C51 的十六进制字面量应写成 \texttt{0xF3}。仅填五空而保留原行，不能完成指定的 T1 初始化。}
+\begin{lstlisting}
+void initSCON(void) {
+    TMOD = 0x20;
+    TH1 = TL1 = 0xF3;
+    PCON = 0x00;
+    SCON = 0x40;
+    EA = 1;
+    ES = 1;
+    TR1 = 1;
+}
+\end{lstlisting}
+校验。重装后 $256-243=13$ 次溢出一次，经典 12T 核的波特率为 $f_{\rm osc}/(12\times13\times32)$。题中未给晶振，不能确定具体速率。假定已引入芯片寄存器定义、两个定时器初始停止且 T0 未使用。该片段只做初始化，发送还须写 SBUF 启动第一帧，并在串口中断中检查、清除 TI 并按需送下一字节。
+
+\NWSolution{2.}{循环右移} R0 从 2 减到 0，故 RR 执行两次，不涉及进位。
+\[
+  \mathtt{60H}=0110\,0000\longrightarrow0011\,0000
+  \longrightarrow0001\,1000=\mathtt{18H}.
+\]
+故 P0 最后写入 \Ans{18H}，HERE 自循环保持。经典 P0 作为普通 I/O 时，高电平需外部上拉。
+
+\newpage
+\NWSolution{3.}{负向锯齿波}
+按常见正基准反相输出接法，$u_o=-V_{\rm ref}D/256$，要缓慢向负值下降须逐次增码。五空依次为
+\Ans{\texttt{\#1000H}、\texttt{\#00H}、\texttt{@DPTR}、\texttt{INC R0}、\texttt{LOOP}}。
+\NWNote{原题的 \texttt{RO} 读为数字 0 结尾的寄存器 \texttt{R0}。若外接电路使电压随码值增大而增大，应从 FFH 起用 \texttt{DEC R0}，使波形下斜。}
+\begin{minipage}[c]{.43\linewidth}
+\begin{lstlisting}
+       ORG    0000H
+START: LJMP   MAIN
+       ORG    0100H
+MAIN:  MOV    DPTR,#1000H
+       MOV    R0,#00H
+LOOP:  MOV    A,R0
+       MOVX   @DPTR,A
+       INC    R0
+       NOP
+       NOP
+HERE:  LJMP   LOOP
+       END
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\begin{tikzpicture}[x=.011cm,y=2.4cm,thick,font=\footnotesize,>=Stealth]
+ \draw[->](-25,0)--(560,0)node[right]{$n$};
+ \draw[->](0,-1.15)--(0,.36)node[above]{$u_o/V_{\rm ref}$};
+ \draw[densely dashed](0,-.996)node[left]{$-\frac{255}{256}$}--(512,-.996);
+ \draw[very thick,ink](0,0)--(255,-.996)--(256,0)--(511,-.996)--(512,0);
+ \foreach \n in{0,256,512}{\node[above]at(\n,0){$\n$};}
+\end{tikzpicture}
+
+每写一次，R0 加 1。FFH 再加 1 回 00H，故每 256 次写入复位一次。图为样值包络，实物为阶梯波。
+\end{minipage}
+\NWPart{七、设计题}{1．外部 RAM 赋值与流程图}
+\begin{minipage}[c]{.446\linewidth}
+\begin{lstlisting}
+       ORG    0000H
+       MOV    DPTR,#1000H
+       CLR    A
+FILL:  MOVX   @DPTR,A
+       INC    DPTR
+       INC    A
+       CJNE   A,#80H,FILL
+STOP:  SJMP   STOP
+       END
+\end{lstlisting}
+开始第 $k$ 次写入时，$\mathrm{DPTR}=\mathtt{1000H}+k$，$A=k$。初值 $k=0$，每次写后两者各加 1，故循环不变量成立。
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,thick,font=\small,box/.style={draw,minimum width=4.32cm,minimum height=.75cm,align=center}]
+ \node[box,rounded corners=9pt] (s) at(0,0){开始};
+ \node[box] (i) at(0,-1.2){DPTR 置 1000H，A 清零};
+ \node[box] (w) at(0,-2.4){XRAM[DPTR] $\gets$ A};
+ \node[box] (a) at(0,-3.6){DPTR 和 A 各加 1};
+ \node[diamond,draw,aspect=2.55,inner sep=1.7pt] (t) at(0,-5.2){A = 80H？};
+ \node[box,rounded corners=9pt] (e) at(0,-6.86){结束，停在自循环};
+ \foreach \a/\b in {s/i,i/w,w/a,a/t}{\draw[->](\a)--(\b);}
+ \draw[->](t)--(e)node[midway,right]{是};
+ \draw[->](t.east)--++(1.63,0)node[midway,above]{否}|-(w.east);
+\end{tikzpicture}
+\end{minipage}
+
+验算。末次 $k=127$，写入地址为 107FH，数据为 7FH。随后 A 变 80H，结束循环，未向 1080H 写入。共写 $0\mathrm{x}107F-0\mathrm{x}1000+1=128$ 字节。
+
+\newpage
+\NWContinue{七、设计题}
+\NWSolution{2.}{P2.0 输出方波}
+经典 12T 核上计数周期 $T_c=12/(12\,\mathrm{MHz})=1\,\mu\mathrm s$。目标每 $1\,\mathrm{ms}$ 翻转一次，即每半周期 1000 个计数。取定时器 0 方式 2，每计 250 次溢出一次，四次溢出翻转一次，重装值为 $256-250=6$。将 R7 专用于四次计数。
+\begin{lstlisting}
+        ORG   0000H
+        LJMP  START
+        ORG   000BH
+        LJMP  T0ISR
+        ORG   0030H
+START:  CLR   TR0
+        CLR   P2.0
+        ANL   TMOD,#0F0H
+        ORL   TMOD,#02H
+        MOV   TH0,#06H
+        MOV   TL0,#06H
+        MOV   R7,#04H
+        CLR   TF0
+        SETB  ET0
+        SETB  EA
+        SETB  TR0
+IDLE0:  SJMP  IDLE0
+T0ISR:  DJNZ  R7,DONE
+        CPL   P2.0
+        MOV   R7,#04H
+DONE:   RETI
+        END
+\end{lstlisting}
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=.85cm,thick,>=Stealth,font=\small]
+ \draw[->](-.1,0)--(4.38,0)node[right]{$t/\mathrm{ms}$};
+ \draw[->](0,-.15)--(0,2.1)node[above]{P2.0};
+ \foreach\t in{.25,.5,...,4}{\draw(\t,-.11)--(\t,.11);}
+ \foreach\t in{0,1,2,3,4}{\node[below]at(\t,-.09){$\t$};}
+ \draw[very thick,ink](0,0)--(1,0)--(1,1.5)--(2,1.5)--(2,0)--(3,0)--(3,1.5)--(4,1.5)--(4,0)--(4.24,0);
+ \draw[<->](1,2.08)--(3,2.08)node[midway,above]{$2\,\mathrm{ms}$};
+\end{tikzpicture}
+\end{center}
+\NWTip{提示}{验算。$T=2\times4\times(256-6)\,\mu\mathrm s=2000\,\mu\mathrm s$，对应 $500\,\mathrm{Hz}$，理想占空比 $50\%$。小刻度表示定时器溢出时刻。自动重装使定时基准独立于软件装数延时。实际输出还会有中断响应延迟，须及时响应，避免丢失溢出。}
+\end{document}

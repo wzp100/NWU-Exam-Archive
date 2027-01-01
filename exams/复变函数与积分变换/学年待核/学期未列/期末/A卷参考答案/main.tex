@@ -1,0 +1,103 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{本卷按题面独立推导。评分提示取自随题附带、未署名的《期末试题（A）答案及评分标准》，来源待核。选择第 4 题需补充边界条件。}
+\NWPart{一、填空题}{每小题 3 分}
+\NWQuick{5}{1&2&3&4&5}{$-\pi/3+2k\pi,\ k\in\mathbb Z$&$\tfrac12\ln2+\tfrac34\pi\mathrm i$&$0$&一级&$-1$}
+\NWSolution{1、2}{极形式} 第一数模为 1，实部 $1/2$、虚部 $-\sqrt3/2$，故主幅角 $-\pi/3$，全体幅角加 $2k\pi$。第二数模为 $\sqrt2$、位于第二象限，主幅角 $3\pi/4$，取模的自然对数加主幅角乘 $\mathrm i$。
+\NWSolution{3}{偶函数的局部展开} $f(z)=1-z^2+z^4-z^6+\cdots$ 在 $|z|<1$ 成立，五次项系数为零，故五阶导数在 0 的值为零。
+\NWSolution{4、5}{极点与无穷远留数} $z-\sin z=z^3/6+O(z^5)$，除以 $z^4$ 后最低项 $1/(6z)$。又 $\operatorname{Res}(f,\infty)$ 是外环域中 $z^{-1}$ 系数的相反数，故 $f(z)=1/z$ 给 $-1$，与原点留数 1 抵消。
+\newpage
+\NWPart{二、选择题}{每小题 3 分}
+\NWQuick{5}{1&2&3&4&5}{B&D&C&B$^*$&D}
+\NWSolution{1}{柯西黎曼方程} $f'=u_x+\mathrm i v_x=u_x-\mathrm i u_y$。其余分别混淆符号或坐标方向，例如用 $f(z)=z$ 和 $\mathrm i z$ 即可排除。
+\NWSolution{2}{围道积分} 圆内只有 2 可能为极点。各选项在此的留数分别为 $3,3,3,0$，第三项利用 $3(z-1)=3(z-2)+3$ 即得。积分等于留数乘 $2\pi\mathrm i$，故选 D。
+\NWSolution{3}{收敛半径} 在 $z=2$ 收敛给出 $R\ge2$，半径内必绝对收敛，$|1+\mathrm i|=\sqrt2<2$。在边界上性质不定，例如 $c_n=(-1)^n/(n2^n)$ 在 2 条件收敛、在 $-2$ 发散、在 $2\mathrm i$ 不绝对收敛。取 $c_n=1/n!$ 又可排除 D。
+\NWSolution{4}{柯西定理} 若 $C$ 分段光滑、简单闭合，且 $f$ 在内部解析并在闭区域上连续，B 正确。仅限内部时，若 $f$ 在边界有极点，通常的围道积分可能不存在。$|z|^2$ 在零点可导但不在其邻域解析。$1/z^2$ 绕单位圆积分为 0 却在内部有极点。$\bar z=x-\mathrm i y$ 的两个分量均调和但不满足柯西黎曼方程。
+\NWSolution{5}{孤立性的判别} 代 $w=1/z$，前三项在 $w=0$ 分别对应 $\sin w$ 的可去点、$\sin(1/w)$ 的本性奇点和 $1/\sin w$ 的简单极点。$1/\sin z$ 的极点 $k\pi$ 可任意大，故 $\infty$ 为非孤立奇点，选 D。
+\NWPart{三、按要求完成下列各题}{每小题 10 分}
+\NWSolution{（1）}{待定实系数} 按 $u,v$ 为实、虚部的实系数约定，解析要求 $u_x=v_y,\ u_y=-v_x$，故
+\[
+ 2x+ay=dx+2y,\qquad ax+2by=-2cx-dy .
+\]
+逐项比较得到 $d=2,a=2,c=-a/2=-1,b=-d/2=-1$。代入可合成 $(1-\mathrm i)z^2$，确为整函数。原评分按柯西黎曼条件 6 分、求导 2 分、结果 2 分。
+\NWSolution{（2）}{两个极点分算} 令 $F(z)=\mathrm{e}^z/[z(z-1)^2]$。在 $z=0$ 有一级极点，留数为 $\lim_{z\to0}zF(z)=1$。在 $z=1$ 是二级极点，留数为
+\[
+ \left.\left(\frac{\mathrm{e}^z}{z}\right)'\right|_{z=1}
+ =\left.\frac{(z-1)\mathrm{e}^z}{z^2}\right|_{z=1}=0 .
+\]
+两个极点都在 $|z|<2$ 内，正向积分为 $\boxed{2\pi\mathrm i}$。另以 $w=z-1$ 展开，$\mathrm{e}^{1+w}/(1+w)=\mathrm{e}(1+O(w^2))$，确无一次项。附评分说明认可柯西公式或留数等方法，其中记载公式步骤占本题至少一半分值。
+\newpage
+\NWSolution{（3）}{外环域取系数} 由 $1+z^2=0$ 和 $2+z^4=0$ 得奇点模为 1 或 $2^{1/4}$，都在圆内。取通常正向，在 $|z|=3$ 上可用展开
+\[
+ \frac{z^{15}}{(1+z^2)^2(2+z^4)^3}
+ =\frac1z(1+z^{-2})^{-2}(1+2z^{-4})^{-3}
+ =\frac1z+O(z^{-3}).
+\]
+逐项积分仅首项有贡献，故值为 $\boxed{2\pi\mathrm i}$。亦即无穷远留数为 $-1$，有限极点留数和为 1。反向绕行则变号。原评分节点为留数定理 5 分，转到原点累计 8 分，结果 10 分。
+\NWSolution{（4）}{分子零点抵消} 对 $k\in\mathbb Z$，
+$\sin\pi z=(-1)^k\pi(z-k)+O((z-k)^3)$。因此每个整数处分母有三重零点，按分子重数逐个抵消。
+\begin{center}
+\begin{tabular}{ccc}\toprule
+位置&分子零点阶数&类型\\\midrule
+$0,1,-1$&1&二级极点\\
+$-2$&3&可去奇点\\
+$3$&2&一级极点\\
+其余整数（含 $2,-3$）&0&三级极点\\\bottomrule
+\end{tabular}
+\end{center}
+不存在其他有限奇点。整数极点序列趋向无穷远，故无穷远是非孤立奇点。附评分说明列全奇点给 5 分，其余酌情。
+\NWTip{提示}{原评分标准第四题三小问累计为 6、10、14 分。第五题写出变换式、整理和反演分别累计 5、7、10 分。第六题按分段变换、合并、反演和证明分别累计 3、4、5、6 分。}
+\NWPart{四、罗朗展开}{14 分}
+\NWSolution{（1）}{$0<|z-1|<1$} 令 $w=z-1$。由 $(1+w)^{-1}=\sum_{n=0}^\infty(-w)^n$ 在收敛圆内逐项求导，
+\[
+ \frac1{w(1+w)^2}
+ =\sum_{n=0}^{\infty}(-1)^n(n+1)w^{n-1}
+ =\frac1{z-1}-2+3(z-1)-4(z-1)^2+\cdots .
+\]
+\NWSolution{（2）}{$0<|z|<1$} 在原点附近按 $z$ 的正幂展开几何级数，
+\[
+ f(z)=-\frac1{z^2}\frac1{1-z}=-\sum_{n=0}^\infty z^{n-2}
+ =-\frac1{z^2}-\frac1z-1-z-\cdots .
+\]
+\NWSolution{（3）}{$1<|z|<\infty$} 这时 $|1/z|<1$，改按 $1/z$ 展开。
+\[
+ f(z)=\frac1{z^3}\frac1{1-1/z}=\sum_{n=0}^\infty z^{-n-3}.
+\]
+三式分别乘回 $z^2(z-1)$ 均得 1。第一式在 1 的留数为 1，第二式在 0 的留数为 $-1$，二者和为零，与第三式无 $z^{-1}$ 项吻合。
+\newpage
+\NWPart{五、Laplace 变换}{10 分}
+置 $Y(s)=\mathcal L\{y(x)\}(s)$。带初值变换为
+\[
+ (s^2Y-s-1)-5(sY-1)+4Y=\frac1{s+1}.
+\]
+整理并按单极点拆分，
+\[
+ \begin{aligned}
+ Y(s)&=\frac1{s-1}+\frac1{(s+1)(s-1)(s-4)}\\
+ &=\frac1{10(s+1)}+\frac5{6(s-1)}+\frac1{15(s-4)} .
+ \end{aligned}
+\]
+逐项逆变换，得到 $\displaystyle\boxed{y(x)=\frac{\mathrm{e}^{-x}}{10}+\frac56\mathrm{e}^x+\frac{\mathrm{e}^{4x}}{15}}$。\par
+检查三个系数之和为 1，分别乘 $-1,1,4$ 再相加也为 1。算子 $(D-1)(D-4)$ 消去后两项，第一项乘 $(-2)(-5)=10$ 后得右端。
+\NWPart{六、傅立叶变换与反演}{6 分}
+采用核 $\mathrm{e}^{-\mathrm i\omega t}$，在 $t=0$ 处分段。因 $\beta>0$ 两端积分均收敛，
+\[
+ F(\omega)=\int_{-\infty}^0\mathrm{e}^{(\beta-\mathrm i\omega)t}\mathop{}\!\mathrm{d} t
+ +\int_0^\infty\mathrm{e}^{-(\beta+\mathrm i\omega)t}\mathop{}\!\mathrm{d} t
+ =\frac1{\beta-\mathrm i\omega}+\frac1{\beta+\mathrm i\omega}
+ =\frac{2\beta}{\beta^2+\omega^2}.
+\]
+$f,F$ 均绝对可积且 $f$ 连续。反演时正弦项为奇函数，故
+\[
+ \mathrm{e}^{-\beta|t|}=\frac1{2\pi}\int_{-\infty}^\infty F(\omega)\mathrm{e}^{\mathrm i\omega t}\mathop{}\!\mathrm{d}\omega
+ =\frac{2\beta}{\pi}\int_0^\infty\frac{\cos(\omega t)}{\beta^2+\omega^2}\mathop{}\!\mathrm{d}\omega .
+\]
+因此 $\displaystyle\boxed{\int_0^\infty \frac{\cos(\omega t)}{\beta^2+\omega^2}\,\mathrm{d}\omega=\frac{\pi}{2\beta}\mathrm e^{-\beta|t|}}$。令 $t=0$，直接用反正切积分得 $\pi/(2\beta)$，归一化因子正确。
+\end{document}

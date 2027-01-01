@@ -1,0 +1,135 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、单项选择题}{按每段程序独立运行}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&A&A&C&C&D&C&B&C&A&B\\\midrule
+题号&11&12&13&14&15&16&17&18&19&\\
+选项&D&C&D&A/C&C&A&D&A&C/D*&\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1．}{捕获异常}输入 75 和 0 可分别转为整数，执行除法时触发 \texttt{ZeroDivisionError}，进入第一条异常分支。选项省略了 input 的两条输入提示。
+
+\NWSolution{2．}{匿名函数}\texttt{lambda:3} 创建函数对象。调用后才得到整数 3。
+
+\NWSolution{3．}{函数定义}函数可没有形参，也可不写 return。普通函数执行到结尾时隐式返回 None。
+
+\NWSolution{4．}{可变对象}列表可在原对象上增删改。整数、字符串和浮点数不可变，在函数内重新绑定形参不会修改调用方对象。
+
+\NWSolution{5．}{实例化}对象是类的实例，一个类能有许多实例。A 只是泛称，未说明题问的两者关系。
+
+\NWSolution{6．}{初始化}按教材把 \texttt{\_\_init\_\_} 称作构造方法的用法选 C。Python 的 \texttt{\_\_new\_\_} 先创建实例，\texttt{\_\_init\_\_} 再为其设定初始状态。
+
+\NWSolution{7．}{递归与缩进}18 遇到因数 2，输出 2，递归处理 9。试除 2 失败，else 输出 9。试除 3 成功，输出 3 并递归处理 3，此时循环范围为空。结果为 \texttt{2 9 3}，末尾有空格。
+
+\NWSolution{8．}{嵌套作用域}\texttt{nonlocal lo} 使赋值改动 outer 的局部变量，故输出 5。模块变量 lo 仍为 1。
+
+\NWSolution{9．}{名字查找}构造方法里的 x 是该次调用的局部变量。另一个方法直接读取 x 时找不到它，触发 NameError。另三项单独执行可依次得到 1、2、3。
+
+\NWSolution{10．}{字典迭代}默认迭代键。按 reverse=True 排序输出 \texttt{[5, 4, 3, 2, 1]}，D 排的是键值对。
+
+\newpage
+\NWSolution{11．}{集合关系}s1 是 s2 的真子集，故两者不相等，且 s1 不包含 s2。
+
+\NWSolution{12．}{下标访问}集合不提供按位置索引。长度足够的列表、元组、字符串均能读取下标 2。
+
+\NWSolution{13．}{反向切片}从末位以步长 $-1$ 走到首位。C 的停止下标是 0，排除了首字符。A、B 的默认步长为正，通常只取到末位。
+
+\NWSolution{14．}{拼写与迭代}原 A 写成 \texttt{showNumer}，缺少字母 b，按独立程序产生 NameError。C 的浮点数不可迭代，产生 TypeError。B、D 可遍历。若补齐 A 的函数名，则单选 C。
+
+\NWSolution{15．}{切片与求和}在独立模块首次执行时，右边先调用内置函数，对下标 1 起的 6 个数求和得到 596.5。赋值后名称 sum 已被数字占用。
+
+\NWSolution{16．}{不可变性}字符串不能就地修改。转义序列 \texttt{\textbackslash{}n} 表示换行。D 按格式符的基本构成理解，完整语法还可带宽度、精度等。
+
+\NWSolution{17．}{差集}从 1 至 9 去掉 b 中的奇数，剩下 2、4、6、8。集合显示顺序没有保证。
+
+\NWSolution{18．}{局部优先}普通局部名字会遮蔽同名全局名字。若在局部赋值之前读取，还可能报错，见填空第 5 题。
+
+\NWSolution{19．}{对象身份}两个 Count 实例同时存活且不同，第一个判断为 False。同一代码块中常见 CPython 会复用相同的字符串常量，第二个判断此时为 True。
+
+\NWTip{辨析}{第 19 题的星号说明实现差异。Python 允许相同不可变字面量指向同一个或不同对象。若未复用，结果为 D。常见环境选 C，语言规范本身无法唯一确定。要比较内容应使用 \texttt{==}。可参阅 \href{https://docs.python.org/zh-cn/3/reference/expressions.html\#literals}{{\heiti\color{key} Python 语言参考中关于字面值的说明}}。}
+\newpage
+\NWPart{二、填空题}{速查}
+\begin{center}\begin{tabular}{cl}\toprule
+题号&参考填法或输出\\\midrule
+1&\texttt{2}，\texttt{-4}，\texttt{insert}，\texttt{2}\\
+2&\texttt{self}\\
+3&\texttt{3133}\\
+4&\texttt{11 22 33}（末尾还有一个空格）\\
+5&\texttt{error}\\\bottomrule
+\end{tabular}\end{center}
+\NWSolution{1．}{列表层级}外层长度为 6，成绩列表只占一个元素。17 位于第 3 项，非负下标为 2，负下标为 $2-6=-4$。调用 \texttt{a.insert(2,'female')} 后，原先的 17 右移一位，变为 \texttt{a[3]}。
+
+\NWSolution{2．}{实例参数}方法体把属性赋给 \texttt{self}，所以第一个参数应取这个名字。构造实例后输出 \texttt{Xiao Ming}。这个参数名是惯例，若改名，方法体中对应引用也必须一起改。
+
+\NWSolution{3．}{闭包}外层取 $n=5,k=8$，调用内层时 $x=n=5$，于是 $x^n+k=5^5+8=3125+8=3133$。
+
+\NWSolution{4．}{函数对象}列表保存函数本身，循环中的 \texttt{func()} 才逐个调用。每次输出指定的两位数字和一个空格，三次输出之间无换行。
+
+\NWSolution{5．}{局部变量先读后写}函数中出现 \texttt{b=b+1}，所以整个函数体把 b 视为局部变量。第一句 \texttt{a=b*c} 读到尚未绑定的局部 b，抛出 \texttt{UnboundLocalError}。异常未被捕获，末尾两条打印语句均没有机会执行。
+
+\NWPart{三、编程大题}{Python 3，每题单独运行}
+\NWSolution{7-1．}{字符计数}两串互为重排，当且仅当每种字符的出现次数都相等。保留大小写和字符串内的空格。
+\begin{Code}
+from collections import Counter
+
+a = input()
+b = input()
+print("yes" if Counter(a) == Counter(b) else "no")
+\end{Code}
+
+样例都含一个 M、a、r、y，输出 \texttt{yes}。若输入 \texttt{aab} 与 \texttt{abb}，字符集合相同但次数不同，输出 \texttt{no}。平均时间复杂度 $O(m+n)$，占用空间与不同字符数成正比。
+
+\newpage
+\NWSolution{7-2．}{去掉两端各两个元素}将分数升序排列，取下标从 2 到 $n-3$ 的 $n-4$ 个值。并列的分数逐个计数。题给 $n>4$ 保证分母非零。
+\begin{Code}
+n = int(input())
+scores = sorted(map(float, input().split()))
+average = sum(scores[2:-2]) / (n - 4)
+print(f"aver={average:.2f}")
+\end{Code}
+
+样例去掉两个 7、两个 10，留下三个 8 和三个 9，总和为 51，故输出 \texttt{aver=8.50}。当 $n=5$ 时只取中位数。时间复杂度 $O(n\log n)$，额外空间 $O(n)$。输出前缀沿用样例。
+
+\medskip
+\NWSolution{7-3．}{字典保存运算函数}根据运算符取出一个函数后再调用。这样输入 \texttt{+} 和第二个数 0 时，程序不会提前计算除法。
+\begin{Code}
+from operator import add, sub, mul, truediv
+
+a = float(input())
+op = input().strip()
+b = float(input())
+ops = {"+": add, "-": sub, "*": mul, "/": truediv}
+if op == "/" and b == 0:
+    print("divided by zero")
+else:
+    print(f"{ops[op](a, b):.2f}")
+\end{Code}
+
+输入 $7/3$ 时输出 \texttt{2.33}。输入 $10/0$ 时先处理零除，按样例输出 \texttt{divided by zero}。在题设的四种运算和通常数值范围内，运算与查表只需常数级工作量。
+
+\medskip
+\NWSolution{7-4．}{保持首次出现顺序}题面给的是 Python 数字列表。用字面量解析得到列表，以各数字作为字典键，按首次插入顺序输出。这里使用保证字典按插入顺序迭代的 Python 3.7 或更新版本。
+\begin{Code}
+from ast import literal_eval
+
+numbers = literal_eval(input())
+print(*dict.fromkeys(numbers))
+\end{Code}
+
+样例第二个 6 和第二个 5 不再增加键，输出 \texttt{4 7 5 6 8 9}。空列表输出空行，若输入 \texttt{[2,2,1,2]} 则输出 \texttt{2 1}。平均时间和额外空间均为 $O(n)$。
+
+\NWTip{辨析}{以上四段代码可分别保存为 UTF-8 文件运行。所有输入均按题设格式读取，输出样例以原图为准。}
+\end{document}

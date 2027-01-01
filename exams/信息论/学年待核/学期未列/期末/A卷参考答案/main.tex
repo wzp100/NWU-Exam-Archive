@@ -1,0 +1,137 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\usetikzlibrary{automata}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、填空速查}{取 $\log=\log_2$，$h_2(p)=-p\log p-(1-p)\log(1-p)$}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rXrX@{}}
+\toprule 题 & 答案 & 题 & 答案\\ \midrule
+1 & 香农（Claude Shannon） & 9 & 香农码（固定排序和规则时）\\
+2 & $0$，$+\infty$ &10& 2，1\\
+3 & $0.118709$ 比特/次，各 $1/2$ &11& $<$\\
+4 & $N$ 倍 &12& 输入先验分布，译码规则\\
+5 & 所有符号等概 &13& 去冗余增有效性，控差错增可靠性\\
+6 & 至少 3 比特，见下 &14& 系统码（信息位位于最前）\\
+7 & 存在，是 &15& 零均值高斯，$\tfrac12\log(2\pi\mathrm e\sigma^2)$\\
+8 & 信源熵（率），按二元码计 & &\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\NWSolution{1、2}{信息量}1948 年的论文作者为香农。$i(x)=-\log p(x)$，代入 1 得 0，令概率趋于 0 则趋于正无穷。
+\NWSolution{3、4、5}{等概最大化}对交叉概率为 0.3 的二元对称信道，$I=H(Y)-h_2(0.3)\le1-0.881291$，等概输入使输出也等概。无记忆源按链式法则 $H(X^N)=NH(X)$。有限字母表上均匀分布使熵达到 $\log m$。
+\NWSolution{6、7、8}{存在条件}单符号等长二元码需 $l\ge H=2.5$，故整数下界 3。实际 $l_{\min}=\lceil\log m\rceil$，若正概率符号多于 8，3 位不够。给定长度可构造唯一可译码当且仅当 $\sum 2^{-l_i}\le1$。题中四个二位词恰为等长全码，每两位切分即可。对平稳无记忆源，可选最优二元前缀码使 $H\le\bar L_N/N<H+1/N$，极限为 $H$。
+\NWSolution{9}{唯一性}教材常指定香农累加概率法，按固定顺序取各符号之前的累积概率的前 $\lceil-\log p_i\rceil$ 个二进制小数位，并规定二进制有限小数末尾补零，则结果确定。若不规定同概率排序、码树左右标签等，三种方法都不能保证字面码字唯一。
+\NWSolution{10、11、12}{差错}最小距离 $d$ 分别保证检 $d-1$ 位和纠 $\lfloor(d-1)/2\rfloor$ 位。可靠传输按同一时间单位比较 $R<C$。平均错误概率为 $\sum_i p_i\Pr\{\hat X\ne x_i|x_i\}$，后项由转移概率和判决区域共同决定。
+\NWSolution{13、14、15}{结构与极值}信源编码通常做压缩，信道编码有控制地增添冗余。系统码把信息位原样保留。若 $E X^2=\sigma^2$，则 $\operatorname{Var}X\le\sigma^2$，给定方差的高斯分布使微分熵最大，且均值为零才能用足方差上界。密度为 $\mathrm{e}^{-x^2/(2\sigma^2)}/\sqrt{2\pi\sigma^2}$。
+\newpage
+\NWPart{二、判断题}{第 4、5 题注意适用范围}
+\NWQuick{5}{1&2&3&4&5}{对&错&错&有条件&按字面错}
+\NWSolution{1}{对}独立时 $p(x|y)=p(x)$，条件熵取期望后仍为 $H(X)$。
+\NWSolution{2}{错}定长是变长优化可选的特例，最佳变长码不会更差。如概率 $(1/2,1/4,1/4)$，码 $\{0,10,11\}$ 均长 1.5，比定长 2 短。
+\NWSolution{3}{错}若 $R>C$，信道编码逆定理排除了把错误概率压到任意小的可能。
+\NWSolution{4}{需给出处理类型}若 $Y=f(X)$ 是确定的离散处理，则 $H(Y)=H(X)-H(X|Y)\le H(X)$，成立。若允许另加随机噪声，常量输入也可产生均匀比特，熵会增加。普遍成立的是马尔可夫链 $X\to Y\to Z$ 上 $I(X;Z)\le I(X;Y)$。
+\NWSolution{5}{须区分平均值与单次信息}只对同一信道、按每次使用的平均互信息有 $I(X;Y)\le C$。单个事件的自信息不受这个界限制，例如概率 $1/8$ 的二元事件自信息为 3 比特，二元无噪信道容量为 1 比特/次。
+\NWPart{三、名词解释}{单字母无记忆信道}
+\NWStep{信道容量}在允许的输入分布中能达到的最大平均互信息 $C=\max_{p(x)}I(X;Y)$。
+\NWStep{差熵}连续随机变量的微分熵 $h(X)=-\int f_X(x)\log f_X(x)\,\mathrm{d} x$，与计量尺度有关，可为负。
+\NWStep{香农公式}带宽为 $B$、信号平均功率为 $S$、带内白高斯噪声功率为 $N$ 时，$C=B\log(1+S/N)$，单位为比特/秒。
+\NWStep{汉明距离}两个等长码字在相同位置上取值不同的码元个数。
+\NWStep{最大似然译码准则}收到 $y$ 后选择使 $p(y|x)$ 最大的允许发送码字。先验等概时等价于最小错误概率判决。
+\NWPart{四、简答题}{}
+\NWSolution{1.}{通信系统组成}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=2.2cm]
+\foreach \a/\b in {0/信源,1/信源编码,2/信道编码,3/调制,4/信道}{\node[box](a\a)at(\a,0){\b};}
+\foreach \a/\b in {0/信宿,1/信源译码,2/信道译码,3/解调}{\node[box](b\a)at(\a,-1.3){\b};}
+\foreach \a/\b in {0/1,1/2,2/3}{\draw[axis](a\a)--(a\b);\draw[axis](b\b)--(b\a);}
+\draw[axis](a3)--(a4);\draw[axis](a4)|-(b3);
+\draw[axis](5,0)node[right]{噪声}--(a4);
+\end{tikzpicture}
+\end{center}
+信源产生消息，信源编码压缩，信道编码增加校验，调制把码元映射到波形。信道传送并引入干扰。接收端解调取得判决信息，信道译码检纠错，信源译码重构消息，交给信宿使用。
+\newpage
+\NWContinue{四、简答题}
+\NWSolution{2}{最大离散熵}若 $U$ 是 $m$ 个符号上的均匀分布，则 $D(P\Vert U)=\log m-H(P)\ge0$。当且仅当 $P=U$ 时取等号，故 $H_{\max}=\log m$ 比特/符号。
+\NWSolution{3}{带宽和信噪比}香农公式给定带宽、功率与噪声条件下可实现的可靠信息速率上限。取线性信噪比 30，有
+\[
+ C=5000\log_2(31)\simeq24770.98\,\mathrm{bit/s}.
+\]
+若原件读作 3.0 则 $C=5000\log_2(4)=10000\,\mathrm{bit/s}$。若另有明确的 $30\,\mathrm{dB}$ 条件，应先换成线性比 $10^3$，得 $49836.13\,\mathrm{bit/s}$。
+\NWSolution{4}{平均互信息}接收前后对发送符号不确定度的平均减少量为
+\[
+I(X;Y)=H(X)-H(X|Y)=\sum_{i,j}p_{ij}\log\frac{p_{ij}}{p_i p_j}
+=H(Y)-H(Y|X).
+\]
+\NWPart{五、综合计算}{}
+\NWSolution{1.}{一阶马尔可夫信源}
+\begin{center}
+\begin{tikzpicture}[font=\small,auto]
+\node[state](x)at(0,0){$S_1$};
+\node[state](y)at(4,0){$S_2$};
+\path[->](x)edge[loop left]node{$2/3$}(x)edge[bend left=22]node{$1/3$}(y)
+(y)edge[bend left=22]node{$1$}(x);
+\end{tikzpicture}
+\end{center}
+\NWStep{（1）、（2）状态平衡}状态图省略概率为零的自环。按行表示当前状态，
+\[
+P=\begin{bmatrix}2/3&1/3\\1&0\end{bmatrix},\qquad
+\pi_2=\pi_1/3,\quad \pi_1+\pi_2=1,\qquad
+\pi=(3/4,1/4).
+\]
+验算 $\pi P=(1/2+1/4,1/4)=\pi$，且两状态互通，$S_1$ 有自环。
+\NWStep{（3）每步新信息}在 $S_2$ 后必为 $S_1$，没有不确定性。因此
+\[
+H_\infty=\tfrac34 h_2(1/3)+\tfrac14 h_2(0)
+=\boxed{0.688722\ \text{比特/符号}}.
+\]
+\NWStep{（4）剩余度}稳态单符号熵 $H_{(1)}=h_2(1/4)=0.811278$ 比特。若以单符号最大熵为参照，$1-H_{(1)}/\log 2=0.188722$。若问有记忆信源的总剩余度，则 $1-H_\infty/\log 2=0.311278$。只衡量符号间依赖的比例为 $1-H_\infty/H_{(1)}=0.151066$。三者基准不同。
+\newpage
+\NWContinue{五、综合计算}
+\NWSolution{2.}{离散信道}
+\NWStep{（1）输入熵}输入为 $(0.8,0.2)$，故 $H(X)=h_2(0.2)=0.721928$ 比特。图中 $x_2\to y_1$ 的概率有涂改，按每行和为 1，取 $1-1/4=3/4$。联合概率表为
+\[
+P_{XY}=\begin{bmatrix}0.8&0\\0&0.2\end{bmatrix}
+\begin{bmatrix}5/6&1/6\\3/4&1/4\end{bmatrix}
+=\frac1{60}\begin{bmatrix}40&8\\9&3\end{bmatrix}.
+\]
+\NWStep{（2）疑义度与噪声熵}列和得 $P_Y=(49/60,11/60)$。由行、列内条件分布，
+\[
+\begin{aligned}
+H(X|Y)&=\tfrac{49}{60}h_2(9/49)+\tfrac{11}{60}h_2(3/11)=0.716887,\\
+H(Y|X)&=0.8h_2(1/6)+0.2h_2(1/4)=0.682274 .
+\end{aligned}
+\]
+\NWStep{（3）平均互信息}$I=H(X)-H(X|Y)=0.005042$ 比特/次。反算 $H(Y)=0.687315$，用未取整值求 $H(Y)-H(Y|X)=0.00504153$，两种结果吻合。
+\NWSolution{3.}{二元霍夫曼码}每次合并两个最小权值，得到
+\[
+\begin{array}{lll}
+.01+.10=.11,&.11+.15=.26,&.17+.18=.35,\\
+.19+.20=.39,&.26+.35=.61,&.39+.61=1.
+\end{array}
+\]
+从最后一层反向展开，每次给左、右两项分别标 0、1。
+\begin{center}\small
+\begin{tabular}{@{}rccccccc@{}}
+\toprule 符号 & $x_1$&$x_2$&$x_3$&$x_4$&$x_5$&$x_6$&$x_7$\\
+概率 & .20&.19&.18&.17&.15&.10&.01\\
+码字 & 01&00&111&110&101&1001&1000\\ \bottomrule
+\end{tabular}
+\end{center}
+码长加权和 $\bar L=2(.39)+3(.50)+4(.11)=2.72$ 比特/符号，亦等于六次合并所得权值之和。$H=-\sum p_i\log p_i=2.608683$，故 $\eta=H/\bar L=95.91\%$。Kraft 不等式左侧为 $2/4+3/8+2/16=1$。
+\NWSolution{4.}{线性分组码}以下按最小距离译码。
+\NWStep{（1）监督矩阵}写 $G=[I_3\mid P]$，二元域上取
+\[
+H=[P^{\mathsf T}\mid I_3]=
+\begin{bmatrix}1&0&1&1&0&0\\0&1&1&0&1&0\\1&1&0&0&0&1\end{bmatrix}.
+\]
+直接乘得 $GH^{\mathsf T}=P+P=0$。
+\NWStep{（2）编码}$101G=100101\oplus001110=101011$。
+\NWStep{（3）伴随式}$H(101010)^{\mathsf T}=(001)^{\mathsf T}$，等于第 6 列。翻转末位得 \textbf{101011}。矩阵列非零且互异，码中又有重量 3 的字，故 $d_{\min}=3$，唯一最近码字距离为 1。枚举八个码字得到距离排序 $1,2,2,3,3,4,4,5$。该判决假定等概发送和独立、交叉率在 $(0,1/2)$ 的二元对称信道。
+\end{document}

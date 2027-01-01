@@ -3983,9 +3983,9 @@
     "examInfo": {
       "school": "汇编未列"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/数学分析/学年待核/学期未列/期末/Ⅲ-2019年整理稿一/A卷",
-    "answer": null,
+    "answer": "exams/数学分析/学年待核/学期未列/期末/Ⅲ-2019年整理稿一/A卷参考答案",
     "layout": "v2",
     "tag": "2019年整理稿一"
   },
@@ -4004,9 +4004,9 @@
     "examInfo": {
       "school": "汇编未列"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/数学分析/学年待核/学期未列/期末/Ⅲ-整理稿二/A卷",
-    "answer": null,
+    "answer": "exams/数学分析/学年待核/学期未列/期末/Ⅲ-整理稿二/A卷参考答案",
     "layout": "v2",
     "tag": "整理稿二"
   },
@@ -4025,9 +4025,9 @@
     "examInfo": {
       "school": "汇编未列"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/数学分析/学年待核/学期未列/期末/Ⅲ-2014年整理稿三/A卷",
-    "answer": null,
+    "answer": "exams/数学分析/学年待核/学期未列/期末/Ⅲ-2014年整理稿三/A卷参考答案",
     "layout": "v2",
     "tag": "2014年整理稿三"
   },
@@ -4046,9 +4046,9 @@
     "examInfo": {
       "school": "汇编未列"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/高等数学/学年待核/学期未列/期末/2018年汇编/A卷",
-    "answer": null,
+    "answer": "exams/高等数学/学年待核/学期未列/期末/2018年汇编/A卷参考答案",
     "layout": "v2",
     "tag": "2018年汇编"
   },
@@ -4067,9 +4067,9 @@
     "examInfo": {
       "school": "汇编未列"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/高等数学/学年待核/学期未列/期末/2017年汇编/A卷",
-    "answer": null,
+    "answer": "exams/高等数学/学年待核/学期未列/期末/2017年汇编/A卷参考答案",
     "layout": "v2",
     "tag": "2017年汇编"
   },
@@ -4114,8 +4114,8 @@
     },
     "paper": "exams/高等代数/2016-2017学年/第2学期/期末/B卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析"
+    "answer": "exams/高等代数/2016-2017学年/第2学期/期末/B卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）"
   },
   {
     "id": "complex-transform-undated-a",
@@ -4136,8 +4136,8 @@
     },
     "paper": "exams/复变函数与积分变换/学年待核/学期未列/期末/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析"
+    "answer": "exams/复变函数与积分变换/学年待核/学期未列/期末/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）"
   },
   {
     "id": "complex-transform-undated-b",
@@ -4157,8 +4157,8 @@
     },
     "paper": "exams/复变函数与积分变换/学年待核/学期未列/期末/B卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析"
+    "answer": "exams/复变函数与积分变换/学年待核/学期未列/期末/B卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）"
   },
   {
     "id": "analog-ic-25-recall",
@@ -4192,9 +4192,9 @@
     "date": "原图未显示",
     "topics": "BCD 编码、卡诺图、全加器、数据选择器、译码器、同步单稳触发器、JK 计数器",
     "note": "本科闭卷，六页七题共 100 分。卷面折合 80％，平时、实验各占 10％。原卷未显示校名、学年、学期、卷别、考试日期和印数，暂按期末 A 卷归档。第六题两信号边沿重合，见卷内校注。",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/数字逻辑/学年待核/学期未列/期末/A卷",
-    "answer": null,
+    "answer": "exams/数字逻辑/学年待核/学期未列/期末/A卷参考答案",
     "layout": "v2",
     "examInfo": {
       "school": "原图未显示",
@@ -4220,9 +4220,9 @@
       "school": "原图未显示",
       "parts": 3
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/Python程序设计/学年待核/学期未列/期末/计科-2026年/A卷",
-    "answer": null,
+    "answer": "exams/Python程序设计/学年待核/学期未列/期末/计科-2026年/A卷参考答案",
     "layout": "v2",
     "tag": "2026年"
   },
@@ -4247,8 +4247,8 @@
     },
     "paper": "exams/单片机技术/2018-2019学年/第1学期/期末/B卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析"
+    "answer": "exams/单片机技术/2018-2019学年/第1学期/期末/B卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）"
   },
   {
     "id": "college-chinese-22-fragment-a",
@@ -4990,10 +4990,10 @@
     "tag": "手抄残页"
   },
   {
-    "answer": null,
+    "answer": "exams/信息论/学年待核/学期未列/期末/A卷参考答案",
     "author": "原图未显示",
     "course": "信息论",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "date": "原图未显示",
     "dept": "原图未显示",
     "exam": "期末",

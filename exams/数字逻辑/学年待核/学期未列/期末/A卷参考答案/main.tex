@@ -1,0 +1,259 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\Inv}[2]{\begin{scope}[shift={(#1,#2)}]\draw(0,-.32)--(.61,0)--(0,.32)--cycle; \draw(.70,0) circle(.09);\end{scope}}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\ffJK}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,-1.27)rectangle(1.70,1.27) (0,-.19)--(.27,0)--(0,.19);
+ \node at(.52,.85){$1\mathrm J$};\node at(.70,0){$C1$};\node at(.52,-.85){$1\mathrm K$};
+ \node at(1.38,.85){$Q_{#3}$};\node[above]at(.85,1.29){FF$_{#3}$};
+ \Nout{1.79}{-.85}\Nout{-.09}{0}
+\end{scope}}
+\newcommand{\gt}[4]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.44,-.45) rectangle (.44,.45);\node at(0,0){$#3$};
+ \ifnum#4=1 \Nout{.53}{0}\else \draw(.44,0)--(.62,0);\fi
+\end{scope}}
+\newcommand{\mFour}[3]{\begin{scope}[shift={(#1,#2)},font=\small]
+ \draw(0,0)rectangle(2.88,4.73);
+ \node at(1.89,4.35){MUX};\node at(2.53,2.37){$#3$};
+ \foreach \y/\p in{4.31/\overline{\rm ST},3.66/A_0,3.13/A_1,2.35/D_0,1.78/D_1,1.21/D_2,.64/D_3}{
+  \node[right]at(.04,\y){$\p$};\draw(-.63,\y)--(0,\y);}
+ \Nout{-.09}{4.31}\draw(2.88,2.37)--(3.61,2.37);
+\end{scope}}
+\newcommand{\monocp}[1]{\begin{center}\begin{tikzpicture}[wire,x=1.22cm,y=.84cm]
+ \foreach\y/\lbl in{5.20/\mathrm{CP},3.9/M,2.6/Q_0,1.3/Q_1,0/Y}{\node[left]at(-.1,\y+.34){$\lbl$};}
+ \draw(0,5.20)--(.5,5.2);
+ \foreach\n in{1,...,9}{
+  \draw(\n-.5,5.2)--(\n-.5,5.90)--(\n,5.90)--(\n,5.2)--(\n+.5,5.2);
+  \ifnum#1>0 \node[above]at(\n,5.9){\scriptsize\n};\fi}
+ \draw(0,3.9)--(1,3.9)--(1,4.6)--(3.5,4.6)--(3.5,3.9)--(9.5,3.9);
+ \foreach\n in{1,4,5,6,7,8,9}{\draw[thin,dashed](\n,5.2)--(\n,0);}
+ \ifnum#1=1
+ \foreach\n in{2,3}{\draw[thin,dotted](\n,5.2)--(\n,0);}
+ \draw[very thick](0,2.6)--(2,2.6)--(2,3.3)--(4,3.3)--(4,2.6)--(9.5,2.6)
+ (0,1.3)--(3,1.3)--(3,2.0)--(5,2.0)--(5,1.3)--(9.5,1.3)
+ (0,0)--(2,0)--(2,.7)--(3,.7)--(3,0)--(9.5,0);
+ \else
+ \foreach\y in{2.60,1.30,0}{\draw(0,\y)--(9.5,\y);}
+ \fi
+\end{tikzpicture}\end{center}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\NWPart{一、填空速查}{每题 2 分}
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{.97\linewidth}{cX}
+\toprule
+题号&参考填法\\\midrule
+1&$1101001010$，$34\mathrm A$。\\
+2&$0110\,0011.1010$，$0011\,0000.0111$。\\
+3&$(\bar A+B)(\bar C+D)$。\\
+4&两个或多个，相反的，瞬时错误脉冲（毛刺）。\\
+5&当前，状态无关。\\
+6&4。\\
+7&T，D。\\
+8&以低有效置位、复位输入电平分别为 $s,r$，填 $\bar s+rQ^n$，$s+r=1$。\\
+9&地址线、数据线、控制线。\\
+10&4096。\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\NWSolution{1.}{进制转换}　$842=3\times16^2+4\times16+10$，得十六进制 $34\mathrm A$。每位展开成 4 位二进制即 $0011\,0100\,1010$。校验 $512+256+64+8+2=842$。
+
+\NWSolution{2.}{小数的编码}　BCD 逐位编码，保留小数点。十进制各位 3、0、7 直接对应 0011、0000、0111。余三码分别加 3，得到 6、3、10 的四位二进制码。最后一组 $1010$ 在余三码中表示 7。
+
+\NWSolution{3.}{反函数}　按德摩根律 $\overline{A\bar B+C\bar D}=\overline{A\bar B}\cdot\overline{C\bar D}=(\bar A+B)(\bar C+D)$。取 $A=1,B=0$ 时原式为 1，反函数为 0。
+
+\NWSolution{4.}{竞争冒险}　同一信号经不同延时路径或多个信号在门的输入端反向变化，到达先后不一致称为竞争。竞争可能使输出短时偏离应有的稳态值，出现冒险。例如 $X+\bar X$ 理应恒为 1，但两路在交接时可能同时为 0。
+
+\NWSolution{5.}{组合逻辑}　逻辑函数写作 $Y=f(X)$。在传播延时过去以后，输入相同得到的稳态输出相同，无须记忆历史状态。
+
+\NWSolution{6.}{选择端}　$n$ 根二值地址线最多区分 $2^n$ 路，$2^4=16$。片选输入不计入地址位数。
+
+\NWSolution{7.}{JK 的转换}　由 $Q^+=J\bar Q+\bar KQ$，当 $J=K=T$ 时 $Q^+=T\oplus Q$。当 $J=D,K=\bar D$ 时 $Q^+=D(\bar Q+Q)=D$。
+
+\NWSolution{8.}{低有效 RS 锁存器}　置位 $sr=01$ 时次态为 1，复位 $10$ 时为 0，$11$ 时保持，$00$ 禁用，正好由表中方程及约束表示。若把有效请求改记成高有效 $S=\bar s,\ R=\bar r$，则 $Q^+=S+\bar RQ,\ SR=0$。
+
+\NWSolution{9、10.}{存储器}　地址线选单元，数据线传内容，控制线选片和决定读写等操作。矩阵共有 $64\times64=2^{12}=4096$ 个存储单元。每单元一位时才相当于 4096 bit。
+\NWPart{二、卡诺图化简及电路}{10 分，最简与或式}
+按 $ABCD$ 编号。原式第二项有重复的 $D$，按 $D^2=D$ 处理。各项覆盖的最小项为
+\[
+ \begin{aligned}
+ A\bar BCD&\to\{11\}, & D(\bar B\bar C D)&\to\{1,9\},\\
+ (A+C)B\bar D&\to\{6,12,14\},&\bar A(\bar B+C)&\to\{0,1,2,3,6,7\}.
+ \end{aligned}
+\]
+\begin{center}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$&00&01&11&10\\\hline
+00&1&1&1&1\\
+01&0&0&1&1\\
+11&1&0&0&1\\
+10&0&1&1&0
+\end{tabular}
+\qquad
+\begin{tabular}{cc}
+圈组&乘积项\\\hline
+0、1、2、3&$\bar A\bar B$\\
+2、3、6、7&$\bar AC$\\
+1、3、9、11&$\bar BD$\\
+12、14&$AB\bar D$
+\end{tabular}
+\end{center}
+整理得 $\boxed{F=\bar A\bar B+\bar A C+\bar B D+AB\bar D}$。$m_0,m_7,m_9,m_{12}$ 有各自的必要覆盖，均不能删。按下图接线，同名反相信号可由同一只非门提供。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.02cm,y=.92cm,font=\small]
+ \foreach\y/\u in{4.75/A,2.92/B,1.09/D}{
+  \draw(0,\y)node[left]{$\u$}--(.52,\y);\Inv{.52}{\y}
+  \draw(1.31,\y)--(1.93,\y)node[right]{$\overline{\u}$};}
+ \foreach\y/\a/\b/\t/\e in{5.13/\bar A/\bar B/8.11/3.76,3.77/\bar A/C/7.37/3.21,2.41/\bar B/D/7.37/2.66,1.05/A/B/8.11/2.11}{
+  \gt{5.50}{\y}{\&}{0}
+  \draw(4.32,\y+.37)node[left]{$\a$}--(5.06,\y+.37)
+  (4.32,\y-.37)node[left]{$\b$}--(5.06,\y-.37);
+  \draw(6.12,\y)--(\t,\y)--(\t,\e)--(9.03,\e);}
+ \draw(4.32,1.05)node[left]{$\bar D$}--(5.06,1.05);
+ \draw(9.03,1.82)rectangle(10.45,4.07);\node at(9.74,2.94){$\ge1$};
+ \draw(10.45,2.94)--(11.50,2.94)node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\NWPart{三、一位二进制全加运算}{10 分，四选一}
+设本位加数是 $A,B$，低位进位为 $C_i$，所求满足 $A+B+C_i=2C_o+S$（算术加法）。按地址 $A_1A_0=AB$ 逐行分析，
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$AB$&00&01&10&11\\\midrule
+和 $S$&$C_i$&$\bar C_i$&$\bar C_i$&$C_i$\\
+进位 $C_o$&0&$C_i$&$C_i$&1\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \mFour{0}{0}{Y}\mFour{6.85}{0}{Y}
+ \foreach\x in {0,6.85}{
+ \node[left]at(\x-.63,4.31){0};\node[left]at(\x-.63,3.66){$B$};
+ \node[left]at(\x-.63,3.13){$A$};}
+ \foreach\y/\u/\v in{2.35/C_i/0,1.78/\bar C_i/C_i,1.21/\bar C_i/C_i,.64/C_i/1}{
+  \node[left]at(-.63,\y){$\u$};\node[left]at(6.22,\y){$\v$};}
+ \node[right]at(3.61,2.37){$S$};\node[right]at(10.46,2.37){$C_o$};
+\end{tikzpicture}
+\end{center}
+$\bar C_i$ 由一只非门产生。若只用一个选择器单元，可只用左图产生和，另用门实现 $C_o=AB+AC_i+BC_i$。当 $A=B=C_i=1$ 时和与进位均为 1，对应算术值 3。
+\newpage
+\NWPart{四、BCD 范围判断}{15 分，与非门实现}
+按 $A,B,C,D$ 的权分别为 8、4、2、1，十进制 $0,1,2,7,8,9$ 要求输出 1，$3,4,5,6$ 要求输出 0，$10$ 至 $15$ 是非 BCD 组合，作无关项。
+\begin{center}
+\begin{tabular}{c|cccc}
+$AB\backslash CD$&00&01&11&10\\\hline
+00&1&1&0&1\\
+01&0&0&1&0\\
+11&$-$&$-$&$-$&$-$\\
+10&1&1&$-$&$-$
+\end{tabular}
+\qquad
+\begin{tabular}{cc}\toprule
+圈组 & 乘积项\\\midrule
+0、1、8、9 & $\bar B\bar C$\\
+0、2、8、10 & $\bar B\bar D$\\
+7、15 & $BCD$\\\bottomrule
+\end{tabular}
+\end{center}
+于是 $F=\bar B\bar C+\bar B\bar D+BCD$。用同一信号接与非门两个输入获得反相量，再将各项的反相结果送入末级与非门，
+\[
+ \boxed{F=\overline{\ \overline{\bar B\bar C}\ \cdot\
+ \overline{\bar B\bar D}\ \cdot\ \overline{BCD}\ }}.
+\]
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize]
+ \foreach \y/\x in {4.21/B,2.52/C,.83/D}{
+ \draw(.13,\y)node[left]{$\x$}--(.72,\y)node[dot]{}
+ (.72,\y+.24)--(.72,\y-.24) (.72,\y+.24)--(1.05,\y+.24) (.72,\y-.24)--(1.05,\y-.24);
+ \gt{1.49}{\y}{\&}{1}\draw(2.11,\y)--(2.51,\y)node[right]{$\overline{\x}$};}
+ \foreach\y/\u/\v in{4.21/\bar B/\bar C,2.52/\bar B/\bar D,.83/B/D}{
+ \draw(4.42,\y+.36)node[left]{$\u$}--(5.37,\y+.36)
+ (4.42,\y-.36)node[left]{$\v$}--(5.37,\y-.36);
+ \gt{5.81}{\y}{\&}{1}}
+ \draw(4.42,.83)node[left]{$C$}--(5.37,.83);
+ \draw(6.43,4.21)--(7.84,4.21)--(7.84,2.84)--(8.89,2.84)
+ (6.43,2.52)--(8.89,2.52) (6.43,.83)--(7.84,.83)--(7.84,2.20)--(8.89,2.20);
+ \gt{9.33}{2.52}{\&}{1}\draw(9.95,2.52)--(10.91,2.52)node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+输出与 A 无关并不矛盾。有效码中，8、9 的低三位与 0、1 相同，恰好均要求高电平。边界 2、3、6、7 的输出依次为 1、0、0、1，符合题意。
+
+\NWPart{五、八选一与 74LS138 的等效实现}{15 分}
+取地址 $ABC$，数据依次为 $1,1,D,D,\bar D,\bar D,0,0$。每相邻两路相同，所以与地址最低位 $C$ 无关。
+\[
+ F=\bar A\bar B+\bar A BD+A\bar B\bar D
+   =\bar A\bar B+\bar AD+\bar B\bar D=\boxed{\bar AD+\bar B\bar D}.
+\]
+末步因 $\bar A\bar B=\bar A\bar B(D+\bar D)$，可被另两项吸收。以 $ABD$ 作新地址，函数为 $\sum m(0,1,3,4)$，取 74LS138 的四根低有效线送入与非门。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \draw(0,0)rectangle(4.03,4.83);\node at(2.00,2.67){74LS138};
+ \foreach \y/\pin/\v in{4.30/A_2/A,3.66/A_1/B,3.02/A_0/D,1.77/S_1/1,1.13/S_2/0,.49/S_3/0}{
+  \draw(-1.08,\y)node[left]{$\v$}--(0,\y)node[right]{$\pin$};}
+ \Nout{-.09}{1.13}\Nout{-.09}{.49}
+ \foreach\n in{0,...,7}{\node[left]at(3.98,4.36-.56*\n){$\bar Y_\n$};\Nout{4.12}{4.36-.56*\n}}
+ \foreach\y in{4.36,3.80,2.68,2.12}{\draw(4.21,\y)--(6.27,\y);}
+ \draw(6.27,1.90)rectangle(7.45,4.58);\node at(6.86,3.24){\&};\Nout{7.54}{3.24}
+ \draw(7.63,3.24)--(8.4,3.24)node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+例如 $ABD=100$ 时原数据选 $\bar D=1$，改接后第 4 根线为低，与非门也输出 1。
+\newpage
+\begingroup\setlength{\parskip}{1pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\NWPart{六、同步单稳触发器}{15 分，下降沿采样}
+依图 $J_0=M,\ K_0=\bar M,\ J_1=Q_0,\ K_1=\bar Q_0$。两 JK 均接成 D 触发器，共用同一时钟。按图中下降沿触发符号作理想采样，忽略传输延时，有
+\[
+ Q_0^+=M,\qquad Q_1^+=Q_0,\qquad Y=Q_0\bar Q_1 .
+\]
+同一拍中第二级采样的是第一级改变前的值。题图 $M$ 的上升沿与第一个时钟下降沿重合。先按采样沿前的旧值计算，即第 1 拍取 0，第 2、3 拍取 1，第 4 拍起取 0。
+\monocp{1}
+第 2 拍后 $Q_0Q_1=10$，输出高。第 3 拍两级都为 1，输出回低。第 4、5 拍后依次为 01、00。所以输出高脉冲宽为一个时钟周期。
+\NWTip{提示}{若约定第 1 拍已采到新值 1，则 $Q_0$ 的上升沿提前到第 1 拍，$Q_1$ 的上升沿提前到第 2 拍，$Y$ 的高电平位于第 1 拍至第 2 拍之间。真实器件有建立与保持时间要求。若按传统主从型器件，还要考虑高电平期间的输入变化，不能仅凭重合边沿断言唯一波形。}
+
+\NWPart{七、自启动同步五进制计数器}{15 分，JK 激励}
+把现态从左至右命名为 $ABC$，三个触发器共用 CP。按 $0\to0$ 要求 $J=0$、$0\to1$ 要求 $J=1$、$1\to0$ 要求 $K=1$、$1\to1$ 要求 $K=0$，未用的输入均作无关项。
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+现态&次态&$J_AK_A$&$J_BK_B$&$J_CK_C$\\\midrule
+110&011&$-1$&$-0$&$1-$\\
+011&100&$1-$&$-1$&$-1$\\
+100&001&$-1$&$0-$&$1-$\\
+001&101&$1-$&$0-$&$-0$\\
+101&110&$-0$&$1-$&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+取
+$J_A=1,\ K_A=\bar C,\ J_B=AC,\ K_B=C,\ J_C=1,\ K_C=A+B$。同名网络连接，使用 C 触发器的反相端直接取得 $\bar C$。
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \foreach\x/\p/\j/\k in{0/A/1/\bar C,4.94/B/AC/C,9.88/C/1/A+B}{
+ \ffJK{\x}{2.12}{\p}
+ \draw(\x+1.7,2.97)--++(.22,0)node[above]{$\p$};
+ \draw(\x-.57,.17)node[dot]{}--(\x-.57,1.10)to[vjump](\x-.57,1.44)--(\x-.57,2.12)--(\x-.18,2.12);}
+ \draw(-.92,.17)node[left]{CP}--(9.31,.17);
+ \draw(0,2.97)--(-1.08,2.97)node[left]{1}
+ (0,1.27)--(-1.08,1.27)node[left]{$\bar C$};
+ \draw(4.94,1.27)--(3.83,1.27)node[left]{$C$};
+ \gt{3.62}{2.97}{\&}{0}
+ \draw(4.24,2.97)--(4.94,2.97)
+ (3.18,3.21)--(2.74,3.21)node[left]{$A$} (3.18,2.73)--(2.74,2.73)node[left]{$C$};
+ \draw(9.88,2.97)--(8.92,2.97)node[left]{1};
+ \gt{8.25}{1.27}{\ge1}{0}
+ \draw(8.87,1.27)--(9.88,1.27)
+ (7.81,1.51)--(7.43,1.51)node[left]{$A$} (7.81,1.03)--(7.43,1.03)node[left]{$B$};
+ \draw(11.76,1.27)--(12.22,1.27)node[right]{$\bar C$};
+\end{tikzpicture}
+\end{center}
+按 $Q^+=J\bar Q+\bar KQ$ 核对，五个指定现态按题设顺序循环。未用态的转移为
+$000\to101,\ 010\to111\to100,\ 111\to100$，故至多两拍进入正常环。
+\endgroup
+\end{document}

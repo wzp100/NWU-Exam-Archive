@@ -1,0 +1,76 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\xeCJKDeclareCharClass{CJK}{"2162}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、填空题速查}{以下半径、半轴长皆取正}
+\NWQuick{6}{1&2&3&4&5&6}{$\mathrm{e}^{-x^2}$&$12\pi$&$6$&$2\pi R^3/3$&$32\pi R^3/3$&$\pi\sqrt{11}$}
+\NWSolution{1.}{微积分基本定理} 被积函数连续，上限导数为 $1$，故导数为 $\mathrm{e}^{-x^2}$。例如 $x=0$ 处斜率为 $1$。
+\NWSolution{2.}{弧长积分} 圆上 $x^2+y^2-1=3$，圆周长 $4\pi$，两者相乘为 $12\pi$。
+\NWSolution{3.}{分部积分} 记 $I_n=\int_0^\infty x^n\mathrm{e}^{-x}\mathop{}\!\mathrm{d} x$。因无穷处指数衰减快于幂函数，$n\ge1$ 时 $I_n=n I_{n-1}$。$I_0=1$，故 $I_3=3!=6$。
+\NWSolution{4.}{反射对称} 含 $x$ 的部分关于 $y$ 轴为奇，积分为零。余项为半球体积，也等于 $2\pi\int_0^R r\sqrt{R^2-r^2}\mathop{}\!\mathrm{d} r=2\pi R^3/3$。
+\NWSolution{5.}{散度} 散度为 $1+4+3=8$，乘球体积 $4\pi R^3/3$ 得 $32\pi R^3/3$。取外法向时，通量密度 $(x^2+4y^2+3z^2)/R$ 非负，符号相符。
+\NWSolution{6.}{平面面积} $z=2-x-3y$，面积因子为 $\sqrt{1+(-1)^2+(-3)^2}=\sqrt{11}$。投影为单位圆盘，故面积为 $\pi\sqrt{11}$。
+\newpage
+\NWPart{二、计算与证明题}{每小题 10 分，共 70 分}
+\Needspace{13\baselineskip}
+\begin{center}
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+\draw[ink,very thick] (0,0) node[below]{$O$}--(1,0) node[below]{$A$}--(1,1) node[above]{$B$}--cycle;
+\node at (.5,-.55){\small 第 1 题};
+\begin{scope}[xshift=4cm]
+\draw[ink,very thick,->] (2,0) node[below]{$A$} arc(0:95:1);
+\draw[ink,very thick] (1,0)++(95:1) arc(95:180:1) node[below]{$O$};
+\draw[dashed] (0,0)--(2,0);
+\fill (1,0) circle(1pt) node[below]{$1$};
+\node at (1,-.55){\small 第 2 题（虚线为补线）};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\NWSolution{1.}{线段上一次函数的平均值} 三个顶点的函数值分别为 $0,1,3$，每边积分等于边长乘两端点函数值的平均。故
+\[
+ I=1\cdot\frac{0+1}2+1\cdot\frac{1+3}2+\sqrt2\cdot\frac{3+0}2
+ =\boxed{\frac{5+3\sqrt2}2}.
+\]
+斜边也可令 $x=y=t$ 验算为 $\int_0^13t\sqrt2\mathop{}\!\mathrm{d} t=3\sqrt2/2$。
+\NWSolution{2.}{有向开弧} 令 $U=\mathrm{e}^x\sin y-x-y$，原式为 $\mathop{}\!\mathrm{d} U-2y\mathop{}\!\mathrm{d} x$。以 $x=1+\cos t,y=\sin t,\ 0\le t\le\pi$ 代入得 $I=U(O)-U(A)+2\int_0^\pi\sin^2t\mathop{}\!\mathrm{d} t=\boxed{2+\pi}$。若补虚线 $O\to A$，贡献为 $-2$，闭路积分 $\pi$ 正好是半圆面积的两倍。
+\NWSolution{3.}{半球的正投影} 关于两坐标平面的反射使 $x,y$ 两项积分均为零。上半球外法向的竖直分量为 $z/R$，所以
+\[
+ I=2\iint_S z\mathop{}\!\mathrm{d} S=2R\iint_{x^2+y^2\le R^2}\mathop{}\!\mathrm{d} x\mathop{}\!\mathrm{d} y
+ =\boxed{2\pi R^3}.
+\]
+球坐标复算 $4\pi R^3\int_0^{\pi/2}\cos\phi\sin\phi\mathop{}\!\mathrm{d}\phi=2\pi R^3$。
+\NWSolution{4.}{上半椭球通量} 向量场 $(x^3,0,0)$ 在底面通量为零。上半椭球的上侧为外侧，补底用高斯公式，再作 $x=au,y=bv,z=cw$，得
+\[
+ I=3a^3bc\iiint_{\substack{u^2+v^2+w^2\le1\\w\ge0}}u^2\mathop{}\!\mathrm{d} u\mathop{}\!\mathrm{d} v\mathop{}\!\mathrm{d} w .
+\]
+因 $u^2$ 关于 $w$ 为偶函数，上半单位球中的积分为整球的一半。整球上 $u^2,v^2,w^2$ 的积分相同，三者之和为 $4\pi\int_0^1r^4\mathop{}\!\mathrm{d} r=4\pi/5$，故
+\[
+ \boxed{I=3a^3bc\cdot\frac{2\pi}{15}=\frac{2\pi a^3bc}5}.
+\]
+也可沿 $x$ 分层的半椭圆截面面积为 $\pi bc(1-x^2/a^2)/2$，乘 $3x^2$ 后从 $-a$ 积到 $a$ 同值。
+\newpage
+\NWSolution{5.}{水平切片} 固定 $z\in[0,1]$，横截面是半径 $\sqrt z$ 的圆盘，面积 $\pi z$，故
+\[
+ \boxed{I=\pi\int_0^1 z^2\mathop{}\!\mathrm{d} z=\pi/3}.
+\]
+换序验算 $2\pi\int_0^1 r\mathop{}\!\mathrm{d} r\int_{r^2}^1 z\mathop{}\!\mathrm{d} z=\pi\int_0^1(r-r^5)\mathop{}\!\mathrm{d} r=\pi/3$。
+\NWSolution{6.}{极坐标} 由 $x=r\cos\theta,y=r\sin\theta$，面积元为 $r\mathop{}\!\mathrm{d} r\mathop{}\!\mathrm{d}\theta$，原点与切开边为零面积集。故
+\[
+ \iint_{x^2+y^2\le1}f\left(\sqrt{x^2+y^2}\right)\mathop{}\!\mathrm{d} x\mathop{}\!\mathrm{d} y
+ =\int_0^{2\pi}\mathop{}\!\mathrm{d}\theta\int_0^1rf(r)\mathop{}\!\mathrm{d} r=2\pi\int_0^1xf(x)\mathop{}\!\mathrm{d} x .
+\]
+取 $f\equiv1$ 得单位圆面积，核对系数。
+\NWSolution{7.}{一致连续与差商} 由 $f_y$ 在闭矩形上一致连续，记其连续模为 $\omega(\delta)$，有 $\omega(\delta)\to0$。固定 $y$，在 $y+h\in[c,d]$ 时，
+\[
+ \left|\frac{f(x,y+h)-f(x,y)}h-f_y(x,y)\right|
+ =\left|\int_0^1[f_y(x,y+\theta h)-f_y(x,y)]\mathop{}\!\mathrm{d}\theta\right|
+ \le\omega(|h|).
+\]
+对 $x$ 积分，差商与 $\int_a^b f_y(x,y)\mathop{}\!\mathrm{d} x$ 的差的绝对值至多为 $(b-a)\omega(|h|)\to0$。故可交换积分与求导，端点取相应单侧导数。
+\end{document}
