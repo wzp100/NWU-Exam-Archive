@@ -1,0 +1,49 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWNote{据《常微分方程期末试题汇编（2019–2022）》第 6–7 页整理。原标“2019A 试卷”，未列校名、学年和学期。汇编注明“知识共享-无偿公开-倒卖可耻”。}
+\NWPart{一、填空题}{每题 4 分，共 20 分}
+\NWItem{1.} 当函数 $M(x,y)=$（\NWBlank[34mm]），使得方程 $M(x,y)\,\mathrm{d} x+xy^2\,\mathrm{d} y=0$ 成为恰当方程。
+\NWItem{2.} 当 $0\le y_0\le1,\ -\infty\le x_0\le\infty$ 时，柯西问题
+$\begin{cases}\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=\mathrm{e}^{x^2}y(y-1)\\y(x_0)=y_0\end{cases}$ 的解的存在区间为（\NWBlank[28mm]）。
+\NWItem{3.} 已知某二阶线性非齐次微分方程的三个线性无关的解 $y_1(t),y_2(x),y_3(t)$，则此方程的通解为（\NWBlank[70mm]）。
+\NWItem{4.} 与二阶线性方程 $x''+t^2x=\mathrm{e}^t$ 等价的一阶微分方程组为（\NWBlank[53mm]）。
+\NWItem{5.} 设方程组 $\dfrac{\,\mathrm{d} x}{\,\mathrm{d} t}=\begin{bmatrix}0&1\\-1&0\end{bmatrix}x,\ x=\begin{bmatrix}x_1\\x_2\end{bmatrix}$ 满足初始条件 $x(0)=\begin{bmatrix}0\\1\end{bmatrix}$，用逐步逼近法求得其第三次近似解为（\NWBlank[47mm]）。
+\NWNote{第 2 题原文使用非严格不等号，通常按 $x_0$ 为有限实数理解。第 3 题 $y_2$ 的自变量印作 $x$，可按同一自变量理解。}
+\NWPart{二、求下列方程（或方程组）的通解}{每题 10 分，共 50 分}
+\NWItem{1.} $\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=-2\left(\dfrac{y+2}{x-y-1}\right)^2$
+\NWSpace{40mm}
+\NWItem{2.} $(xy+1)y\,\mathrm{d} x-(x-y^2)\,\mathrm{d} y=0$
+\newpage
+\NWContinue{二、求下列方程（或方程组）的通解}
+\NWItem{3.} $x''+x=\sin t-\cos2t$
+\NWSpace{55mm}
+\NWItem{4.} $t^2x''+tx'-x=0$
+\NWSpace{55mm}
+\NWItem{5.} $x'=Ax,\quad A=\begin{bmatrix}1&1&-5\\0&1&3\\0&1&-1\end{bmatrix},\quad x=\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$
+\newpage
+\NWPart{三、证明题}{共 20 分}
+\NWItem{1.} 设方程组 $\dfrac{\,\mathrm{d} x}{\,\mathrm{d} t}=A(t)x$，其中系数矩阵 $A(t)$ 是区间 $I$ 上 $n$ 阶连续矩阵函数，试证明：该线性方程组一定存在 $n$ 个线性无关的解。
+\NWSpace{75mm}
+\NWItem{2.} 若已知二阶线性齐次方程 $\dfrac{\,\mathrm{d}^2y}{\,\mathrm{d} x^2}+p(t)\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}+q(t)y=0$ 的一个非零解为 $x_1(t)$，证明该方程一定可求解，其中 $p(t),q(t)$ 为区间 $I$ 上的连续函数。
+\NWNote{第 2 题题面混用 $x,t$，已知解记作 $x_1(t)$。可将自变量统一后作答。}
+\newpage
+\NWPart{四、应用题}{共 10 分}
+一质量为 $m$ 的飞行物，在空气中降落，初速度为零，空气阻力与速度的平方成正比，求飞行物的运动规律。
+\NWSpace{60mm}
+\NWPart{五、附加题}{共 20 分，拔尖班必做}
+叙述不动点定理并用其证明如下系统：
+\[
+ \begin{cases}
+ \dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=f(x,y),\\[3pt]
+ y(0)=y_0
+ \end{cases}
+\]
+在 $C([0,1])$ 空间中解的存在唯一性。这里 $f(x,y)$ 是连续函数，且关于 $y$ 满足利普希茨条件，$C([0,1])$ 中的距离定义为
+\[
+ \rho(f,g)=\max_{0\le x\le1}|f(x)-g(x)|,\qquad f(x),g(x)\in C([0,1]).
+\]
+\end{document}

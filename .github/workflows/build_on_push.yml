@@ -34,6 +34,8 @@ jobs:
         env:
           TEXINPUTS: "${{ github.workspace }}/common//:${{ github.workspace }}/common/logos//:"
         with:
+          # 使用已通过中文试卷构建的 TeX Live 镜像，避免 Fandol 字体随 latest 变化。
+          docker_image: ghcr.io/xu-cheng/texlive-full@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7
           root_file: ${{ env.ROOT_FILES }}
           work_in_root_file_dir: true
           latexmk_use_xelatex: true

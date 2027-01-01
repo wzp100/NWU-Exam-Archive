@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\xeCJKDeclareCharClass{CJK}{"2162}
+\begin{document}
+\input{archive.tex}
+\NWNote{《数学分析试题整理》试卷一，对应图 1、图 2，标注日期为 2019 年 12 月 12 日，日期性质未明。课程层次和期末分类据文件名。校属待核，未标卷别，暂按 A 卷。}
+\NWPart{一、填空题}{每小题 5 分，共 20 分}
+\NWItem{1.} 设 $F(y)=\displaystyle\int_y^{y^2}\mathrm{e}^{-x^2y}\,\mathrm{d} x$，则 $F'(y)=$\NWBlank[62mm]。
+\NWItem{2.} 求极限 $\displaystyle\lim_{x\to\infty}\int_0^x\frac{\,\mathrm{d} x}{1+x^2(\cos\alpha x)^2}=$\NWBlank[44mm]。
+\NWNote{整理稿原注“原题此处较为模糊，根据手写笔记推测，或为特定极限形式”。}
+\NWItem{3.} 设 $D$ 是由圆 $x^2+y^2=R^2$ 围成的平面区域，则 $\displaystyle\iint_D\sqrt{R^2-x^2-y^2}\,\mathrm{d} x\,\mathrm{d} y=$\NWBlank。
+\NWItem{4.} 设平面曲线 $l:x^2+y^2=4$，则 $\displaystyle\int_l(10xy+3x^2+3y^2)\,\mathrm{d} s=$\NWBlank[40mm]。
+\NWPart{二、计算题}{每小题 10 分，共 50 分}
+\NWItem{1.} 试求函数 $z=\sin x+\cos y+\cos(x-y)$ 在区域 $D=\{(x,y):0\le x\le\pi/2,\ 0\le y\le\pi/2\}$ 的极值。
+\newpage
+\NWContinue{二、计算题}
+\NWItem{2.} 设函数 $f(x)$ 连续，求极限 $\displaystyle\lim_{t\to0+}\frac1{t^4}\iiint_\Omega f(x^2+y^2+z^2)\,\mathrm{d} v$，其中 $\Omega$ 为 $0\le z\le\sqrt{t^2-x^2-y^2}$。
+\NWNote{第 2 题仅给出连续性，极限是否存在且有限，还需考察函数在原点附近的性态。}
+\NWSpace{36mm}
+\NWItem{3.} 计算 $\displaystyle\int_l(x^2+3y)\,\mathrm{d} x+(11x+y\mathrm{e}^y)\,\mathrm{d} y$，其中 $l$ 由直线段 $x+2y=2$ 与单位圆周在第二象限的部分所构成，起点为 $A(2,0)$，经过 $B(0,1)$，终点为 $C(-1,0)$。
+\NWSpace{43mm}
+\NWItem{4.} 计算 $\displaystyle\iint_S3x\,\mathrm{d} y\,\mathrm{d} z+2y\,\mathrm{d} z\,\mathrm{d} x+5z\,\mathrm{d} x\,\mathrm{d} y$，其中 $S$ 为上半球面 $x^2+y^2+z^2=R^2\ (R>0)$ 的外侧。
+\NWSpace{43mm}
+\NWItem{5.} 求 $(2x\cos y-y^2\sin x)\,\mathrm{d} x+(2y\cos x-x^2\sin y)\,\mathrm{d} y$ 的原函数。
+\newpage
+\NWPart{三、讨论题}{10 分}
+设 $f(x)$ 在 $[0,1]$ 上连续且 $f(x)>0$，试讨论
+\[
+ F(y)=\int_0^1 \frac{yf(x)}{x^2+y^2}\,\mathrm{d} x\qquad(y\ge0)
+\]
+的连续性。
+\NWSpace{43mm}
+\NWPart{右侧栏题目及附加题}{}
+\NWItem{1.}（8 分）设 $f(u)$ 为连续函数。平面区域 $D$ 由 $xy=1,\ xy=6,\ y=x,\ y=2x$ 围成。证明：
+\[
+ \iint_Df(xy)\,\mathrm{d} x\,\mathrm{d} y=\ln2\int_1^6 f(u)\,\mathrm{d} u.
+\]
+\NWNote{第 1 题所列曲线可在第一、三象限分别围成区域。请说明 $D$ 的取法。}
+\NWSpace{42mm}
+\NWItem{2.}（12 分）证明：$\forall y\in(0,+\infty)$，无穷积分 $\displaystyle\int_0^{+\infty}\mathrm{e}^{-yx}\sin x\,\mathrm{d} x$ 收敛；无穷积分 $\displaystyle\int_0^{+\infty}\mathrm{e}^{-yx}\sin x\,\mathrm{d} x$ 在 $[a,+\infty)\ (a>0)$ 上一致收敛，而在 $(0,1)$ 上非一致收敛。
+\newpage
+\NWPart{附加题}{每题 10 分，共 20 分}
+\NWItem{五、} 设光滑双侧曲面 $S$ 的方程为 $y=y(z,x),\ (z,x)\in D_{zx}$，其中有界闭区域 $D_{zx}$ 是曲面 $S$ 在 $zx$ 平面的投影区域，函数 $y(z,x)$ 在 $D_{zx}$ 上具有连续的一阶偏导数，曲面 $S$ 的边界是光滑的闭合曲线 $C$，平行于坐标轴的直线与曲面 $S$ 至多交于一点。若三元函数 $R(x,y,z)$ 及其偏导数在曲面 $S$ 的某一邻域连续，试证明：
+\[
+ \oint_C R\,\mathrm{d} z=\iint_S\frac{\partial R}{\partial y}\,\mathrm{d} y\,\mathrm{d} z-\frac{\partial R}{\partial x}\,\mathrm{d} z\,\mathrm{d} x ,
+\]
+其中曲面 $S$ 的正侧方向与闭合曲线 $C$ 的正向按右手螺旋准则确定。
+\NWSpace{61mm}
+\NWItem{六、} 证明 $\displaystyle\int_0^{+\infty}\frac{\sin x}x\,\mathrm{d} x=\frac{\pi}2$，并计算 $J(y)=\displaystyle\int_0^{+\infty}\frac{\sin^2(xy)}{x^2}\,\mathrm{d} x$。
+\end{document}

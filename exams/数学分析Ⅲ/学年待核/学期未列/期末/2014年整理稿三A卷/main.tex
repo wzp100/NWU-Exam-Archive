@@ -1,0 +1,53 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\xeCJKDeclareCharClass{CJK}{"2162}
+\newcommand{\Options}[4]{%
+  \par\nobreak\smallskip
+  \begin{tabularx}{\linewidth}{@{}YY@{}}
+    (A)\ #1 & (B)\ #2\\[3pt]
+    (C)\ #3 & (D)\ #4
+  \end{tabularx}\par}
+\begin{document}
+\input{archive.tex}
+\NWNote{《数学分析试题整理》试卷三，对应图 4，标注日期为 2014 年 6 月 10 日，日期性质未明。课程层次和期末分类据文件名。校属待核，未标卷别，暂按 A 卷。}
+\NWPart{一、选择题}{每题 5 分，共 20 分}
+\NWItem{1.} 函数 $z=f(x,y)$ 在 $(x_0,y_0)$ 处连续是该函数在 $(x_0,y_0)$ 可微的\NWPick。
+\Options{必要条件}{充分条件}{充要条件}{既非充分又非必要条件}
+\NWItem{2.} 下列积分与路线有关的是\NWPick。
+\Options{$\int_L(x-y)(\,\mathrm{d} x-\,\mathrm{d} y)$}{$\int_L (2x+\sin y)\,\mathrm{d} x+x\cos y\,\mathrm{d} y$}{$\int_L(2x+\sin y)\,\mathrm{d} y+x\cos y\,\mathrm{d} x$}{$\int_L(x+y)(\,\mathrm{d} x+\,\mathrm{d} y)$}
+\NWItem{3.} 累次积分 $\displaystyle\int_0^1\,\mathrm{d} x\int_x^1 f(x,y)\,\mathrm{d} y$ 交换积分顺序后，正确的是\NWPick。
+\Options{$\int_0^1\,\mathrm{d} y\int_0^y f(x,y)\,\mathrm{d} x$}{$\int_0^1\,\mathrm{d} y\int_y^1 f(x,y)\,\mathrm{d} x$}{$\int_0^1\,\mathrm{d} y\int_0^1 f(x,y)\,\mathrm{d} x$}{$\int_1^0\,\mathrm{d} y\int_0^y f(x,y)\,\mathrm{d} x$}
+\NWItem{4.} 已知无界区域上的二重积分 $\displaystyle\iint_{x^2+y^2\ge1}\frac{\,\mathrm{d} x\,\mathrm{d} y}{(x^2+y^2)^m}$ 收敛，则 $m$ 的取值范围为\NWPick。
+\Options{$m>1$}{$m\le1$}{$m>2$}{$m\le2$}
+\newpage
+\NWPart{二、填空题}{每题 5 分，共 20 分}
+\NWItem{1.} 设 $x^2y+3x^2y^3-4=0$，则 $\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=$\NWBlank[44mm]。
+\NWItem{2.} $\displaystyle\iint_D\sqrt{1+(x^2+y^2)}\,\mathrm{d} x\,\mathrm{d} y=$\NWBlank[41mm]，其中 $D=\{(x,y)\mid x^2+y^2\le R^2\}$。
+\NWItem{3.} 设 $f(x,y),f_x(x,y)$ 在 $R=[a,b]\times[p,q]$ 上连续，$c(x),d(x)$ 为定义在 $[a,b]$ 上其值含于 $[p,q]$ 内的可微函数，则函数 $F(x)=\displaystyle\int_{c(x)}^{d(x)}f(x,y)\,\mathrm{d} y$ 在 $[a,b]$ 上可微，\newline 且 $F'(x)=$\NWBlank[57mm]。
+\NWItem{4.} $\displaystyle\iint_S(x^3+y^3)\,\mathrm{d} S=$\NWBlank[35mm]，其中 $S$ 为立体 $\sqrt{x^2+y^2}\le z\le1,\ x\ge0$ 的边界曲面。
+\NWNote{整理稿的大题编号由二跳到四，现有题目合计 100 分。沿用原编号。}
+\NWPart{四、计算题}{每题 8 分，共 40 分}
+\NWItem{1.} 求 $I=\displaystyle\int_0^1\frac{x^b-x^a}{\ln x}\,\mathrm{d} x\ (b>a>0)$。
+\NWSpace{37mm}
+\NWItem{2.} 求 $\displaystyle\iiint_V(x^2+y^2+z^2)\,\mathrm{d} x\,\mathrm{d} y\,\mathrm{d} z$，其中 $V$ 由 $z^2=x^2+y^2,\ x^2+y^2+z^2=R^2\ (z\ge0)$ 所围成的有界闭区域。
+\newpage
+\NWContinue{四、计算题}
+\NWItem{3.} 计算 $\displaystyle\int_L|y|\,\mathrm{d} s$，其中 $L$ 为单位圆周 $x^2+y^2=1$。
+\NWSpace{59mm}
+\NWItem{4.} 计算积分 $I=\displaystyle\iint_S xy^2\,\mathrm{d} y\,\mathrm{d} z+yz^2\,\mathrm{d} z\,\mathrm{d} x+zx^2\,\mathrm{d} x\,\mathrm{d} y$，其中 $S$ 是椭球面 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$ 的外侧。
+\NWSpace{65mm}
+\NWItem{5.} 计算积分 $\displaystyle\iint_D\frac1{y^2+x}\,\mathrm{d} x\,\mathrm{d} y$，其中 $D$ 是 $x=0,\ y=1,\ y=x$ 围成的区域。
+\newpage
+\NWPart{五、证明题}{共 20 分}
+\NWItem{1.} 证明含参量反常积分 $\displaystyle\int_0^{+\infty}\frac{\sin xy}{y}\,\mathrm{d} y$ 在 $[\delta,+\infty)$ 上一致收敛（其中 $\delta>0$），但在 $(0,+\infty)$ 内不一致收敛。
+\NWSpace{82mm}
+\NWItem{2.} 证明
+\[
+ f(x,y)=\begin{cases}(x^2+y^2)\sin\dfrac1{\sqrt{x^2+y^2}},& x^2+y^2\ne0,\\
+ 0,&x^2+y^2=0
+ \end{cases}
+\]
+在点 $(0,0)$ 处连续且偏导数存在。
+\end{document}

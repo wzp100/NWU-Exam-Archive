@@ -1,0 +1,49 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\begin{document}
+\input{archive.tex}
+\NWNote{据《常微分方程期末试题汇编（2019–2022）》第 4–5 页整理。原标“2020A 试卷”，未列校名、学年和学期。汇编注明“知识共享-无偿公开-倒卖可耻”。}
+\NWPart{一、填空题}{每题 5 分，共 20 分}
+\NWItem{1.} 方程 $(x^2y+\mathrm{e}^x)\,\mathrm{d} x+x^2N(x,y)\,\mathrm{d} y=0$ 有积分因子 $\mu=\dfrac1{x^2}$，则 $N(x,y)=$\NWBlank。
+\NWItem{2.} 设方程组 $\dfrac{\,\mathrm{d} x}{\,\mathrm{d} t}=\begin{bmatrix}0&2\\1&1\end{bmatrix}x+\begin{bmatrix}t\\0\end{bmatrix},\quad x=\begin{bmatrix}x_1\\x_2\end{bmatrix}$ 满足初始条件 $x(0)=\begin{bmatrix}0\\0\end{bmatrix}$，用逐步逼近法求得其第二次近似解为（\NWBlank[46mm]）。
+\NWItem{3.} 已知某二阶线性非齐次微分方程有三个解为 $2\mathrm{e}^t+t\mathrm{e}^t,\ 4\mathrm{e}^t+t\mathrm{e}^t+2\mathrm{e}^{-t^2},\ 5\mathrm{e}^t+t\mathrm{e}^t$，则该方程的通解表达式为（\NWBlank[62mm]）。
+\NWItem{4.} 齐次线性方程组的 $x'=\begin{bmatrix}2021&1\\0&2021\end{bmatrix}x$ 的基解矩阵是（\NWBlank[48mm]）。
+\NWNote{第 4 题矩阵的两个对角元均印作 $2021$，按汇编保留。}
+\NWPart{二、求下列方程（或方程组）的通解}{每题 10 分，共 50 分}
+\NWItem{1.} $\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=\dfrac1{(x+y)^2}$
+\NWSpace{44mm}
+\NWItem{2.} $(x-y^2)\,\mathrm{d} x+y(1+x)\,\mathrm{d} y=0$
+\newpage
+\NWContinue{二、求下列方程（或方程组）的通解}
+\NWItem{3.} $\dfrac{\,\mathrm{d}^2x}{\,\mathrm{d} t^2}+x=\sin t-\cos2t$
+\NWSpace{55mm}
+\NWItem{4.} $x^2\dfrac{\,\mathrm{d}^2y}{\,\mathrm{d} x^2}-4x\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}+6y=x$
+\NWSpace{55mm}
+\NWItem{5.} $x'=Ax,\quad A=\begin{bmatrix}1&2&1\\0&1&-1\\0&-1&1\end{bmatrix},\quad x=\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$
+\newpage
+\NWPart{三、证明题}{共 20 分}
+\NWItem{1.} 若已知二阶非齐次方程
+\[
+ \frac{\,\mathrm{d}^2x}{\,\mathrm{d} t^2}+a_1(t)\frac{\,\mathrm{d} x}{\,\mathrm{d} t}+a_2(t)x=f(t)
+\]
+对应齐次方程的基本解组为 $x_1(t),x_2(t)$，证明其一特解为
+\[
+ \varphi(t)=\int_{t_0}^t\frac{x_2(t)x_1(s)-x_1(t)x_2(s)}{W[x_1(s),x_2(s)]}f(s)\,\mathrm{d} s,
+\]
+其中 $a_1(t),a_2(t),f(t)$ 为区间 $I$ 上的连续函数，$W[x_1(s),x_2(s)]$ 为伏朗斯基行列式。
+\NWSpace{60mm}
+\NWItem{2.} 已知 $\varphi_1(t),\varphi_2(t)$ 是方程 $\dfrac{\,\mathrm{d}^2x}{\,\mathrm{d} t^2}+4\dfrac{\,\mathrm{d} x}{\,\mathrm{d} t}+5x=f(t)$ 的任意两个解，其中 $f(t)$ 在区间 $I$ 上连续，证明 $\displaystyle\lim_{t\to+\infty}[\varphi_1(t)-\varphi_2(t)]=0$。
+\NWNote{第 2 题的极限要求 $t$ 能在区间 $I$ 内趋于正无穷，汇编未明列区间的上端点。}
+\newpage
+\NWPart{四、解答题}{共 10 分}
+设 $f(x)=\mathrm{e}^x+\displaystyle\int_0^x(x-t)f(t)\,\mathrm{d} t$，其中 $f(x)$ 为二阶导数连续的函数，求 $f(x)$。
+\NWSpace{73mm}
+\NWPart{五、附加题}{20 分，拔尖班学生必须解答}
+叙述距离空间上的不动点原理，并用此原理证明下述系统：
+\[
+ \begin{cases}\dfrac{\,\mathrm{d} x}{\,\mathrm{d} t}=x^2,\quad t\in[0,1]\\[3pt] x(0)=0\end{cases}
+\]
+在 $C^1[0,1]$ 上解的存在唯一性。
+\end{document}

@@ -1,0 +1,76 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据署“2017 期末”的手抄稿与打字稿合校，按手抄稿题序列出。校属、学年待核。未记分值和卷别，暂按 A 卷归档。}
+
+\NWPart{一、选择题}{}
+\begin{enumerate}[itemsep=3pt]
+\item 多径传播中，对信号传输影响最大的是\NWPick。
+\NWFour{相频畸变}{瑞利衰落}{谐波失真}{频率选择性衰落}
+\item 基带系统中，接收端抽样判决器的最佳门限可置为 0 的是\NWPick。
+\NWFour{单极性不归零}{单极性归零}{双极性不归零}{双极性归零}
+\item 部分响应系统中，采用“预编码—相关编码—模二判决”的目的是\NWPick。
+\NWTwo{避免误码传播现象}{引入受控码间干扰}{提高信号频带利用率}{消除码间串扰}
+\item 下列二进制数字调制系统中，在码宽相同的情况下，\NWPick{}信号频带最宽。
+\NWFour{非相干 ASK}{相干 DPSK}{相干 PSK}{非相干 FSK}
+\item 对模拟信号进行曲顶抽样后，所得信号是\NWPick。
+\NWFour{数字信号}{模拟信号}{连续信号}{不确定}
+\item 实现时分复用技术的基础是\NWPick。
+\NWFour{抽样定理}{均匀量化技术}{编码技术}{调制技术}
+\item 在数字调制系统中，采用相干解调时，需要\NWPick{}信号。
+\NWFour{网同步}{帧同步}{载波同步}{位同步}
+\item 实现频分复用技术的是\NWPick。选项同第 7 题。
+\item 在码元速率相同的情况下，多进制系统比二进制系统信息速率\NWPick。
+\NWFour{大}{小}{一样}{不确定}
+\item 在白噪声干扰下，能在某一时刻获得最大输出信噪比的是\NWPick。
+\NWFour{线性滤波器}{维纳滤波器}{匹配滤波器}{一般滤波器}
+\end{enumerate}
+\NWNote{第 4 题仅见于手抄稿。第 8 题两稿均记“频分复用”，与同步选项的对应关系待核。打字稿第 7、8 题的同步选项含“群同步”，第 9 题另问“高多少”，第 10 题 D 项作“卡尔曼滤波器”。}
+
+\newpage
+\NWPart{二、填空题}{}
+\begin{enumerate}
+\item 已知二进制信息序列 $1010000001011000011$，其 HDB$_3$ 码为\NWBlank[57mm]。
+\item 均值为 $a$ 的平稳高斯随机过程经线性系统 $H(\mathrm{j}\omega)$ 后，输出均值为\NWBlank。
+\item 独立等概二进制序列速率为 $10\,\mathrm{kbit/s}$，采用 2ASK 调制，调制后信号主瓣宽\NWBlank{} kHz。
+\item 在\NWBlank[44mm]的情况下，似然比准则变为最大似然准则。
+\item 抑制增量调制过载量化噪声的方法为\NWBlank[70mm]。
+\end{enumerate}
+
+\NWPart{三、简答题}{}
+\begin{enumerate}
+\item 数字通信系统主要性能指标有哪些？
+\NWSpace{7mm}
+\item 简述信道容量的定义与香农公式的意义。
+\NWSpace{8mm}
+\item 什么是码间串扰？产生原因是什么？如何消除？
+\NWSpace{8mm}
+\item 电话语音信号采用均匀量化还是非均匀量化？为什么？
+\NWSpace{7mm}
+\end{enumerate}
+
+\NWPart{四、计算题}{}
+\begin{enumerate}
+\item A 律 PCM 系统中，最小量化间隔为 1 单位。输入抽样值为 $+666$ 单位。
+\begin{enumerate}
+\item 求编码器输出的二进制码组，计算量化误差。
+\item 写出该 PCM 码组不含极性码所对应的 11 位线性均匀编码。
+\item 接收端对该码组译码，求输出样值及对应的量化误差。
+\end{enumerate}
+\NWSpace{13mm}
+\item 关于数字调相，回答下列问题。
+\begin{enumerate}
+\item 什么是 2PSK 的“倒 $\pi$”现象？2ASK 和 2FSK 存在这一现象吗？为什么？
+\item 设计一种能克服该现象的调制、解调方案，画出解调电路框图及各点波形。设信息序列为 $11001101010$。
+\end{enumerate}
+\NWNote{打字稿第（1）问两处均作 2ASK。此处按手抄稿记作 2ASK 和 2FSK。}
+\NWSpace{13mm}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\newcommand{\Options}[4]{%
+  \par\nobreak\smallskip
+  \begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+    (a)\ #1 & (b)\ #2\\[3pt]
+    (c)\ #3 & (d)\ #4
+  \end{tabularx}\par}
+\begin{document}
+\input{archive.tex}
+\NWNote{据《常微分方程期末试题汇编（2019–2022）》第 1–3 页整理。原标“2022A 试卷”，未列校名、学年和学期。汇编注明“知识共享-无偿公开-倒卖可耻”。}
+\NWPart{一、单项选择题}{每小题 4 分，共 20 分}
+\NWItem{1.} 下列方程\NWPick 是一阶线性微分方程。
+\Options{$y'+y^2=2$}{$\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=\dfrac y{y^2x+\mathrm{e}^{-y}}$}{$3y'+\cos y=5x^2$}{$\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}+x\sqrt y=y$}
+\NWNote{第 1 题未指明以哪个变量作自变量。请写明所用约定。}
+\NWItem{2.} 若一曲线通过点 $(0,1)$ 且曲线上任一点处的切线垂直于此点与原点的连线，则该曲线方程为\NWPick。
+\Options{$x^2-y^2=-1$}{$x^2+y^2=1$}{$x^2+2y^2=2$}{$2x^2+y^2=1$}
+\NWItem{3.} 已知 $\displaystyle\int_0^1 f(ux)\,\mathrm{d} u=\frac12 f(x)+1$，则函数表达式 $f(x)=$\NWPick。
+\Options{$2x+Cx^2$}{$2x+C$}{$2+Cx$}{$2+Cx^2$}
+\NWItem{4.} 微分方程 $y^{(5)}+2y'''+y'=0$ 的解为\NWPick。
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $y=(C_1+C_2x)\mathrm{e}^x+C_3\cos x+C_4\sin x$
+\item $y=C_1+(C_2\cos x+C_3\sin x)\mathrm{e}^{4x}$
+\item $y=(C_1+C_2\cos x+C_3\sin x)\mathrm{e}^{5x}$
+\item $y=C_1+(C_2+C_3x)\cos x+(C_4+C_5x)\sin x$
+\end{enumerate}
+\NWItem{5.} 微分方程组 $\begin{cases}\dfrac{\,\mathrm{d}^2x}{\,\mathrm{d} t^2}+2\dfrac{\,\mathrm{d} y}{\,\mathrm{d} t}-x=0\\[3pt]\dfrac{\,\mathrm{d} x}{\,\mathrm{d} t}+y=0\end{cases}$ 满足初始条件 $\begin{cases}x|_{t=0}=1\\y|_{t=0}=0\end{cases}$ 的特解是\NWPick。
+\Options{$\begin{cases}x=-\mathrm{e}^t\\y=t\mathrm{e}^t\end{cases}$}{$\begin{cases}x=\cos t\\y=\sin t\end{cases}$}{$\begin{cases}x=\cos t\\y=t^2\end{cases}$}{$\begin{cases}x=t^2+t+1\\y=2t\end{cases}$}
+\newpage
+\NWPart{二、填空题}{每小题 4 分，共 20 分}
+\NWItem{1.} 当函数 $N(x,y)=$\NWBlank[42mm] 时，方程 $x^2y^2\,\mathrm{d} x+N(x,y)\,\mathrm{d} y=0$ 为恰当方程。
+\NWItem{2.} 已知某实常系数四阶线性齐次微分方程的一个解是 $x^3\mathrm{e}^{-x}$，\newline 则该方程的通解是\NWBlank[68mm]。
+\NWItem{3.} 函数 $1,t,t^2,\cdots,t^n$ 在任何区间上都是线性\NWBlank 的（填无关或相关）。
+\NWItem{4.} 方程 $\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=x^2-y^2$ 满足初值条件 $y(-1)=0$ 的第二次近似解为 $\varphi(x)=$\NWBlank[36mm]。
+\NWItem{5.} 已知某一阶线性齐次方程组的基解矩阵 $\Phi(t)=\begin{pmatrix}\mathrm{e}^{2t}&t\mathrm{e}^{2t}\\0&\mathrm{e}^{2t}\end{pmatrix}$，\newline 则该方程组为\NWBlank[73mm]。
+\NWPart{三、计算题}{共 50 分}
+\NWItem{1.}（5 分）解方程 $(\sin y+x+\sin x)\,\mathrm{d} x+\cos y\,\mathrm{d} y=0$。
+\NWSpace{29mm}
+\NWItem{2.}（5 分）解方程 $y'=\dfrac{y}{x+y^3}$。
+\newpage
+\NWContinue{三、计算题}
+\NWItem{3.}（10 分）求微分方程 $\dfrac{\,\mathrm{d}^2x}{\,\mathrm{d} t^2}+x=\sin t-\cos 2t$ 的通解。
+\NWSpace{39mm}
+\NWItem{4.}（10 分）求微分方程组 $\begin{cases}\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=y+2z\\[4pt]\dfrac{\,\mathrm{d} z}{\,\mathrm{d} x}=-y+4z\end{cases}$ 的解。
+\NWSpace{43mm}
+\NWItem{5.}（10 分）求微分方程 $x^2\dfrac{\,\mathrm{d}^2y}{\,\mathrm{d} x^2}-2x\dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}+2y=x\ln x$ 的通解。
+\NWSpace{43mm}
+\NWItem{6.}（10 分）设 $f(x)=\mathrm{e}^x+\displaystyle\int_0^x(x-t)f(t)\,\mathrm{d} t$，其中 $f(x)$ 为二阶导数连续的函数，求 $f(x)$。
+\newpage
+\NWPart{四、证明题}{共 10 分}
+若设 $\Phi(t),\Psi(t)$ 都是方程组 $x'=A(t)x$ 的基解矩阵，则存在常数矩阵 $B$ 满足 $\det B\ne0$ 使得 $\Psi(t)=\Phi(t)B$ 成立。
+\NWSpace{66mm}
+\NWPart{五、附加题}{共 10 分，拔尖班必做}
+叙述不动点定理并用其证明如下系统：
+\[
+ \begin{cases}
+ \dfrac{\,\mathrm{d} y}{\,\mathrm{d} x}=f(x,y),\\[3pt]
+ y(0)=y_0
+ \end{cases}
+\]
+在 $C([0,1])$ 空间中解的存在唯一性。这里 $f(x,y)$ 是连续函数，且关于 $y$ 满足利普希茨条件，$C([0,1])$ 中的距离定义为
+\[
+ \rho(f,g)=\max_{0\le x\le1}|f(x)-g(x)|,\qquad f(x),g(x)\in C([0,1]).
+\]
+\end{document}
