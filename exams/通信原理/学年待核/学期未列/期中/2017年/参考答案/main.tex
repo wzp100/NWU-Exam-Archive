@@ -1,0 +1,163 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、填空速查}{信息以比特计，功率谱密度用双边约定}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rXrX@{}}
+\toprule 题 & 答案 & 题 & 答案\\ \midrule
+1&小 & 7&瑞利分布，均匀分布\\
+2&3 & 8&单工、半双工、全双工\\
+3&0.811278 比特/符号 &9&$m_xH(0)$，$|H(f)|^2S_x(f)$\\
+4&$3600\,\mathrm{bit/s}$ &10&随参，随参\\
+5&$2000\,\mathrm{Bd}$，$4000\,\mathrm{bit/s}$ &11&$B\log_2(1+S/N)$，$S/(n_0\ln2)$\\
+6&时间，时间差 &12&增加信道带宽\\ \bottomrule
+\end{tabularx}
+\end{center}
+\NWStep{1、2｜概率与进制}$I=-\log_2p$ 在正概率区间内递减。独立等概时每个码元能表示 $\log_2 M$ 比特，故同波特率下八进制比二进制快 $3/1=3$ 倍。
+\NWStep{3、4、5｜熵与速率}二元信源平均每符号携带
+\[
+H=-\tfrac34\log_2\tfrac34-\tfrac14\log_2\tfrac14=0.811278 .
+\]
+八进制满速时 $1200\times3=3600\,\mathrm{bit/s}$。四进制 $T=0.5\times10^{-3}\,\mathrm s$，$R_B=1/T$，$R_b=2R_B$。直接验算每毫秒两个四元符号，共四比特。
+\NWStep{6、7｜平稳性和窄带分解}严格平稳表示所有时刻同时平移不改变联合分布。故单点不依赖绝对时刻，双点只依赖时差。窄带高斯噪声的同相与正交分量独立、同方差且均值为零，转极坐标的联合密度为
+\[
+p(r,\theta)=\frac{r}{\sigma^2}\eu^{-r^2/(2\sigma^2)}\cdot\frac{1}{2\pi},
+\quad r\ge0,\quad 0\le\theta<2\pi ,
+\]
+分离出瑞利包络和均匀相位。
+\NWStep{8、9｜方向与滤波}单工只能单向，半双工双向轮流，全双工双向可同时。按稳定线性时不变系统，常量均值由直流增益 $H(0)$ 缩放。自相关由 $h(t)$ 以及 $h^*(-t)$ 先后卷积，变换得 $H(f)H^*(f)S_x(f)$。
+\NWStep{10｜参量随时间变化}短波电离层高度和折射状况随时间变化，使各径幅度、时延和相位随之变化，故属于随参信道。
+\NWStep{11、12｜宽带极限}令带内噪声功率 $N=n_0B$，其中 $n_0/2$ 是双边谱密度。固定 $S,n_0$，令 $x=S/(n_0B)$，则
+\[
+C=\frac{S}{n_0\ln2}\frac{\ln(1+x)}x \longrightarrow
+(\log_2\mathrm e)\frac S{n_0}\approx1.443\frac S{n_0}.
+\]
+已知调整后的信噪比 $\gamma$ 时，所需带宽 $B=C/\log_2(1+\gamma)$。若功率也受限，要先确认目标容量不超过宽带极限。
+\newpage
+\NWPart{二、简答题}{每题 6 分}
+\NWStep{1｜通信系统的一般模型}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=2.65cm]
+\foreach \i/\s in {0/信源,1/发送设备,2/信道,3/接收设备,4/信宿}{\node[box](n\i)at(\i,0){\s};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4}{\draw[axis](n\i)--(n\j);}
+\draw[axis](2,-1.18)node[right]{噪声源}--(n2);
+\end{tikzpicture}
+\end{center}
+信源产生消息。发送设备将消息编码、变换成适合传输的波形。信道提供传输路径，噪声源叠加随机干扰。接收设备完成解调、判决及译码，信宿接收重构的消息。
+\NWStep{2｜衰落分类与应对}恒参信道的响应在观察期间基本不变，仍可能有固定的幅度和相位失真。随参信道中路径增益与时延随时间变化。反射、散射造成多径叠加，移动造成多普勒扩展。信号带宽远小于相干带宽时各频率近似同幅起伏，称平坦衰落；带宽较大时出现频率选择性衰落和码间干扰。按相干时间相对于码元周期的大小还可分慢衰落和快衰落。可采用分集、信道估计、自适应均衡、交织纠错等方法。
+\NWStep{3｜理想低通对白噪声的作用}高斯指任意有限个样值联合高斯，白指双边功率谱密度恒为 $n_0/2$。单位增益理想低通的通带是 $|f|\le B$，输出仍是零均值高斯过程，但已带限。
+\[
+S_y(f)=\frac{n_0}2\mathbf1_{\{|f|\le B\}},\quad
+R_y(\tau)=n_0B\,\frac{\sin(2\pi B\tau)}{2\pi B\tau},\qquad
+R_y(0)=n_0B .
+\]
+\NWStep{4｜线路编码}AMI、HDB$_3$ 的首个传号取正，正负全反也允许。CMI 用低高表示 01，原码 1 交替取 11、00。竖虚线标码元边界，前两条为归零波形。
+\begin{center}
+\begin{tikzpicture}[x=.565cm,y=.52cm,font=\footnotesize]
+\foreach \i in {0,...,24}{\draw[densely dotted,gray](\i,1.95)--(\i,-7.06);}
+\foreach \y/\s in {1.44/原码,0/AMI,-2.64/HDB$_3$,-5.75/CMI}{\node[left]at(-.1,\y){\s};}
+\foreach \y in {0,-2.64,-5.75}{\draw[axis](0,\y)--(24.5,\y);}
+\foreach \i/\b/\am/\hd/\hs/\cc/\ca/\cb in {0/1/1/1/+/11/1/1,1/0/0/0/0/01/0/1,2/0/0/0/0/01/0/1,3/1/-1/-1/-/00/0/0,4/1/1/1/+/11/1/1,5/0/0/0/0/01/0/1,6/0/0/0/0/01/0/1,7/0/0/0/0/01/0/1,8/0/0/1/V^+/01/0/1,9/1/-1/-1/-/00/0/0,10/1/1/1/+/11/1/1,11/0/0/0/0/01/0/1,12/1/-1/-1/-/00/0/0,13/0/0/0/0/01/0/1,14/0/0/0/0/01/0/1,15/0/0/0/0/01/0/1,16/0/0/-1/V^-/01/0/1,17/0/0/1/B^+/01/0/1,18/0/0/0/0/01/0/1,19/0/0/0/0/01/0/1,20/0/0/1/V^+/01/0/1,21/0/0/0/0/01/0/1,22/1/1/-1/-/11/1/1,23/1/-1/1/+/00/0/0}{
+\node at(\i+.5,1.44){\b};
+\draw[thick,ink](\i,0)--(\i,{.72*\am})--++(.65,0)--++(0,{-.72*\am})--++(.35,0);
+\draw[sig](\i,-2.64)--(\i,{-2.64+.72*\hd})--++(.65,0)--++(0,{-.72*\hd})--++(.35,0);
+\node at(\i+.5,-4.08){$\hs$};
+\draw[thick,ink](\i,{-5.75+.62*(2*\ca-1)})--++(.5,0)--++(0,{1.24*(\cb-\ca)})--++(.5,0);
+\node at(\i+.5,-7.15){\cc};}
+\draw[thick,ink](1,-5.13)--(1,-6.37);\draw[thick,ink](2,-5.13)--(2,-6.37);\draw[thick,ink](3,-5.13)--(3,-6.37);\draw[thick,ink](4,-5.13)--(4,-6.37);\draw[thick,ink](5,-5.13)--(5,-6.37);\draw[thick,ink](6,-5.13)--(6,-6.37);\draw[thick,ink](7,-5.13)--(7,-6.37);\draw[thick,ink](8,-5.13)--(8,-6.37);\draw[thick,ink](9,-5.13)--(9,-6.37);\draw[thick,ink](10,-5.13)--(10,-6.37);\draw[thick,ink](11,-5.13)--(11,-6.37);\draw[thick,ink](12,-5.13)--(12,-6.37);\draw[thick,ink](14,-5.13)--(14,-6.37);\draw[thick,ink](15,-5.13)--(15,-6.37);\draw[thick,ink](16,-5.13)--(16,-6.37);\draw[thick,ink](17,-5.13)--(17,-6.37);\draw[thick,ink](18,-5.13)--(18,-6.37);\draw[thick,ink](19,-5.13)--(19,-6.37);\draw[thick,ink](20,-5.13)--(20,-6.37);\draw[thick,ink](21,-5.13)--(21,-6.37);\draw[thick,ink](23,-5.13)--(23,-6.37);
+\end{tikzpicture}
+\end{center}
+第 6 至 9、14 至 17、18 至 21 位依次是 $000V^+,000V^-,B^+00V^+$。三段前的普通传号数为 $3,3,0$。相邻破坏脉冲极性反转，恢复三组四连零后恰为 24 位原串。
+\NWStep{5｜能量与功率}能量信号有 $0<E=\int_{-\infty}^{\infty}|x(t)|^2\ddt t=\int|X(f)|^2\ddt f<\infty$，平均功率为 0，能量谱为 $|X(f)|^2$。功率信号有 $0<P=\lim_{T\to\infty}T^{-1}\int_{-T/2}^{T/2}|x(t)|^2\ddt t<\infty$，总能量无限。其自相关的傅里叶变换为功率谱，积分为 $P$。
+
+\newpage
+\NWPart{三、计算题}{1 至 3}
+\NWStep{1（1）｜RC 低通滤波}采用 $\omega=2\pi f$，$R_y(\tau)=\int S_y(f)\eu^{\iu2\pi f\tau}\ddt f$。由电容阻抗分压，令 $T=RC>0$，有
+\[
+H(\iu\omega)=\frac{1/(\iu\omega C)}{R+1/(\iu\omega C)}
+=\frac1{1+\iu\omega T},\qquad
+S_y(f)=\frac{n_0/2}{1+(2\pi fT)^2}.
+\]
+在原提示中取 $a=1/T$。改用角频率积分时需带上 $1/(2\pi)$ 的反变换系数，所以
+\[
+R_y(\tau)=\frac{n_0}{4T}\eu^{-|\tau|/T}.
+\]
+独立检验，利用 $\int_{-\infty}^{\infty}\ddt x/(1+x^2)=\pi$ 可得 $\int S_y(f)\ddt f=n_0/(4T)=R_y(0)$。
+\NWStep{（2）｜单点分布}线性滤波保持高斯性，输出均值 $0\cdot H(0)=0$，方差为 $R_y(0)$，故
+\[
+p_y(u)=\sqrt{\frac{2T}{\pi n_0}}\exp\!\left(-\frac{2Tu^2}{n_0}\right).
+\]
+以 $u/\sqrt{n_0/(4T)}$ 标准化可还原标准正态分布。噪声样值有相关性，不能再当白噪声。
+\NWStep{（3）｜信号失真}幅频响应 $1/\sqrt{1+\omega^2T^2}$ 随频率衰减，相频响应 $-\arctan(\omega T)$ 不是频率的线性函数，故宽带信号会同时有幅度、相位失真。群时延为 $T/(1+\omega^2T^2)$，高频成分群时延较小。
+\NWStep{2｜图像传输}按独立等概像素，亮度信息为 $\log_2 16=4$ 比特/像素。$5$ 分钟共 $300\,\mathrm s$，要求净速率 $R=3\times10^6\times4/300=40000\,\mathrm{bit/s}$。$40\,\mathrm{dB}$ 对应功率比 $10^4$，故理想带宽下界为
+\[
+ B_{\min}=\frac{40000}{\log_2(1+10^4)}\approx3010.27\,\mathrm{Hz}.
+\]
+以此回代香农式，300 秒恰可容纳 $1.2\times10^7$ 比特。实际编码和协议开销会提高所需带宽。
+\NWStep{3｜莫尔斯电码}记点、划概率为 $p,q$。因 $q=p/3$ 且 $p+q=1$，得 $p=3/4,\ q=1/4$。
+\begin{enumerate}[label=（\arabic*）]
+\item 点携带 $I_{\text{点}}=\log_2(4/3)=0.415037$ 比特，划携带 $I_{\text{划}}=2$ 比特。
+\item 平均每个符号携带 $H=(3/4)I_{\text{点}}+(1/4)I_{\text{划}}=0.811278$ 比特。
+\item 不另计间隔，按独立长序列计算，平均时长 $\bar T=(3/4)\times1+(1/4)\times3=1.5\,\mathrm{ms}$。一小时约发送 $3600/0.0015=2.4\times10^6$ 个符号，总信息量约为 $1.94707\times10^6$ 比特。核对时间，点与划各占 1800 秒。
+\end{enumerate}
+\newpage
+\NWPart{三、计算题（续）}{4、5}
+\NWStep{4｜双径相干叠加}两径幅度均为 $a$，先以第一径到达为时间原点。若除了时延差 $\tau=1.5\,\mathrm{ms}$ 外无附加相差，则
+\[
+H(f)=a(1+\eu^{-\iu2\pi f\tau})=2a\cos(\pi f\tau)\eu^{-\iu\pi f\tau}.
+\]
+幅度最大值 $2a$ 出现在 $f=k/\tau$，零点在 $f=(k+1/2)/\tau$。首个正零点约为 $333.33\,\mathrm{Hz}$，相邻凹口间隔为 $666.67\,\mathrm{Hz}$。若有额外相差，凹口整体平移，间隔不变。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=3.4cm,y=.82cm]
+\draw[axis](0,0)--(3.25,0)node[right]{$f\tau$};\draw[axis](0,0)--(0,2.56)node[above]{$|H|/a$};
+\foreach \u in {0,1,2,3}{\draw[gray,dashed](\u,0)node[below,ink]{$\u$}--(\u,2);}
+\foreach \u in {.5,1.5,2.5}{\fill(\u,0)circle(1.3pt)node[below]{$\u$};}
+\draw[sig]plot[domain=0:3,samples=151](\x,{2*abs(cos(180*\x))});
+\node[left]at(0,2){$2$};
+\end{tikzpicture}
+\end{center}
+检验 $f\tau=1/2$ 时第二径反相，输出为零。宽带信号跨越多个起伏区会产生频率选择性衰落。若相对时延时变，凹口位置也随时间漂移。
+\NWStep{5（1）｜迫零抽头}令输出样值为 $y_k=\sum_{m=-1}^1 c_m x_{k-m}$。中心抽样归一，两侧最近抽样置零，故
+\[
+\begin{bmatrix}
+1&0.2&0\\-0.3&1&0.2\\0.1&-0.3&1
+\end{bmatrix}
+\begin{bmatrix}c_{-1}\\c_0\\c_1\end{bmatrix}
+=\begin{bmatrix}0\\1\\0\end{bmatrix}.
+\]
+首行给出 $c_{-1}=-0.2c_0$，第三行给出 $c_1=0.32c_0$。代入第二行得 $1.124c_0=1$，故
+\[
+\boxed{(c_{-1},c_0,c_1)=\tfrac1{281}(-50,250,80)} .
+\]
+若用 $x_{k+m}$ 代替 $x_{k-m}$，左右抽头顺序应交换。若要求因果结构，整体补一个抽样周期时延。
+\NWStep{（2）｜峰值失真}峰值失真按非主抽样绝对值之和与主抽样绝对值之比定义。用所得抽头对五个输入样值直接卷积，
+\[
+\begin{array}{c|rrrrrrr}
+ k&-3&-2&-1&0&1&2&3\\ \hline
+281y_k&0&-10&0&281&0&1&8
+\end{array}
+\]
+故 $D_{\rm in}=0.2+0.3+0.1=0.6$，$D_{\rm out}=(10+1+8)/281=\boxed{0.067616}$。尽管最近邻干扰完全消除，较远抽样仍有剩余干扰。
+\NWTip{提示}{额外核查最优性。令 $y_0=1$ 后剩余两个自由变量，目标为五个旁瓣的绝对值之和。这是分片线性凸函数。逐对令其中两项为零，比较十个交点，最小值为 $19/281$，次小值为 $1/13$。}
+\NWPart{附录　另一版简答第 5 题}{6 分，不计入主卷}
+\NWNote{合订件第 12 页的三部分分值为 40、30、30。前十二道填空、前四道简答与主卷同题，计算仅见图片传输和双径信道两题。异稿考期未明。}
+\NWStep{5｜部分响应技术}利用已知冲激响应，在规定的有限个抽样时刻引入受控码间干扰，使频谱过渡更平滑、时域拖尾更小，同时保持高频带利用率。第一类部分响应 $c_k=b_k+b_{k-1}$，取二元预编码 $b_k=a_k\oplus b_{k-1}$，便有 $c_k\bmod2=a_k$。接收端可逐符号还原，避免用上次的硬判决相减造成差错传播。
+\end{document}

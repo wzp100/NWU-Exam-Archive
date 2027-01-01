@@ -1,0 +1,72 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{原稿只有“2017–2018”标题，填答已并入文字。按标记和语句恢复可答空位，分值、原始空数与卷别均未显示。}
+\NWPart{1．}{}
+用半导体陶瓷材料制备的温度传感器有三类，名称分别是\NWBlank[29mm]、\NWBlank[29mm]和\NWBlank[31mm]。其中阻值增加的那种因为变化的快慢程度不同又可分为两种，\NWBlank[31mm]、\NWBlank[31mm]，它们的阻值随温度的变化关系分别是\NWBlank[30mm]、\NWBlank[30mm]，温度系数分别为\NWBlank[31mm]和\NWBlank[31mm]。
+\NWSpace{19mm}
+
+\NWPart{2．}{}
+热电偶是由\NWBlank[24mm]、\NWBlank[24mm]和\NWBlank[24mm]组成，用于测量温度的输出公式是\NWBlank[67mm]。这个电势包括\NWBlank[30mm]、\NWBlank[31mm]两部分，应用时连入第三根导线，在\NWBlank[56mm]条件下不影响测试结果。若热电偶的测温所用仪表只有电流表，则输出读数的表达式为\NWBlank[52mm]。
+\NWSpace{15mm}
+
+\NWPart{3．}{}
+基于压电石英片测量压力的原理为\NWBlank[31mm]，其输出电荷 $Q$ 与应力的关系式是\NWBlank[30mm]，其等效为\NWBlank[56mm]。与放大电路连接时压电元件等效电路还要考虑\NWBlank[29mm]、\NWBlank[29mm]、\NWBlank[27mm]和\NWBlank[31mm]。
+\NWSpace{15mm}
+
+\newpage
+\NWPart{4．}{}
+PN 结二极管受光照时的正向电流与电压的关系变化关系是\NWBlank[45mm]，可做为光敏传感器主要是利用其光照时两端产生\NWBlank，且光电流随光强的变化关系为（\NWBlank）。光敏三极管的结构与常规三极管的区别为\NWBlank[69mm]。输出电流与光强的关系为\NWBlank[52mm]。
+\NWSpace{19mm}
+
+\NWPart{5．}{}
+旁热式 N 型 SnO$_2$ 薄膜电阻气体传感器由\NWBlank[26mm]、\NWBlank[26mm]、\NWBlank[30mm]、\NWBlank[24mm]组成。用于测量 CO 气体时电阻将\NWBlank，用于测量 O$_2$ 时电阻将\NWBlank。
+\end{document}

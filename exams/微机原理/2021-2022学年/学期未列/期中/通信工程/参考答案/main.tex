@@ -1,0 +1,233 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\linespread{.975}\selectfont
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\NWPart{一、简答题}{}
+\begin{enumerate}[leftmargin=1.86em,itemsep=.16em]
+\item \textbf{压缩 BCD}　9 和 8 各占四位，组合为 $1001\,1000_2=\mathrm{98H}$。反读两个半字节仍为 9、8。
+\item \textbf{取指队列}　先进先出，先取入的指令字节应先被译码。转移改变下一取指位置时，原有预取队列中不再需要的字节被丢弃。
+\item \textbf{逻辑地址}　按实模式计算，$3800\mathrm H\times10\mathrm H+8\mathrm{F06H}=40\mathrm{F06H}$。从结果减去 38000H 恰得偏移 8F06H。
+\item \textbf{外部中断}　INTR 为可屏蔽的电平请求，需要 IF＝1 且满足响应条件，类型号由中断响应取得。NMI 为不可屏蔽的上升沿请求，不受 IF 控制，类型号固定为 2。
+\item \textbf{容量}　由可用于物理寻址的地址位数及编址单位决定。按字节编址，$1\,\mathrm{MiB}=2^{20}$ 字节，需 20 个独立地址位。
+\item \textbf{伪指令}　A1 有 $8+2=10$ 个字，共 20 字节。问号预留的空间也占字节。A2 的字符个数为 $4+1+7+2=14$，包括空格和两个叹号，共 14 字节，DB 不自动追加结束符。
+\item \textbf{分段地址}　首地址 $16\times\mathrm{A7F0H}+\mathrm{2B40H}=\mathrm{AAA40H}$。一个字占两字节，第 16 个字的首地址为 $\mathrm{AAA40H}+15\times2=\mathrm{AAA5EH}$，其末字节为 AAA5FH。附答给出的 AAA5FH 是整个数据区的最后一字节地址，若问末字的地址，应答 AAA5EH。
+\item \textbf{压栈}　SP 先从 0100H 减至 00FEH，段基址为 20000H。低字节 07H 写入 200FEH，高字节 21H 写入 \textbf{200FFH}。读回这两个字节构成 2107H。
+\item \textbf{变量与标号}　变量表示数据的逻辑地址，类型给出操作数长度，常见 BYTE、WORD、DWORD、FWORD、QWORD、TBYTE 等。标号表示指令的逻辑地址，NEAR 表示段内，FAR 表示段间。具体类型名与汇编器有关。
+\item \textbf{中断向量地址}　在 8086 实模式中，向量是服务程序入口的段值和偏移。向量地址是存放这对数据的表项地址，类型号为 $n$ 时，入口偏移位于物理地址 $4n$，入口段值位于 $4n+2$。例如 NMI 的表项从 00008H 开始。
+\end{enumerate}
+
+\NWPart{二、读程序写结果}{速查}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}cX@{}}\toprule
+1&按 PUSH 解释，CX＝19。\\
+2&AL＝4EH，按 AF、CF、OF、PF、SF、ZF 顺序为 0、1、1、1、0、0。\\
+3&X＝140（008CH）。\\
+4&AX＝0005H，BX＝0010H，CX＝0000H，DX＝0000H。\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{1．堆栈}\quad \mx{PUSE} 不是 x86 指令。按 PUSH 复原，首先压入 AX＝18，再压入 BX＝19，后者位于栈顶。先弹到 CX 的是 19，后弹到 DX 的是 18，SP 恢复原值。
+
+\textbf{2．带进位加法}\quad $86\mathrm H+C7\mathrm H+1=14\mathrm{EH}$。低四位 $6+7+1=14$，没有半进位，AF＝0。第九位有进位，CF＝1。按补码 $-122-57+1=-178<-128$，故 OF＝1。低字节为 $0100\,1110_2$，恰有四个 1，所以 PF＝1，最高位为零且结果不为零，SF＝ZF＝0。
+
+\textbf{3．字数组}\quad Z 的元素为字，先令 BX 指向第一个字，故第一条 \mx{MOV AX,[BX]} 取 100，随后 Y 被覆盖为 100。偏移加 2 读第二个字 40，再加新 Y 得 $40+100=140=008\mathrm{CH}$。最后把它写回 X，低字节 8CH，高字节 00H。投影附解行间注释的“X＝100”与末值不符，应改成 140。
+
+\textbf{4．循环跟踪}\quad 四轮中，AX 依次为 2、3、4、5。BX 从 2 逐次累加，结果为 4、7、11、16。DX 逻辑右移得 1、0、0、0。CX 从 4 减到 0。故末轮结束、进入退出宏前 AX＝0005H，BX＝0010H，CX＝DX＝0。复查 $2+2+3+4+5=16$。
+
+\newpage
+\NWPart{三、1．正、零、负分类并显示}{完整 16 位 DOS 程序}
+取讲评的十个样例作输入。计数按题序连续存储，输出时单独处理 10。两栏从左至右接续。
+\par\noindent\begin{minipage}[t]{.49\linewidth}
+\begin{lstlisting}
+        .MODEL SMALL
+        .STACK 100H
+        .DATA
+MEM     DB 12H,91H,73H,64H,20H
+        DB 0A5H,0D1H,91H,0A2H,00H
+PLUS    DB 0
+ZERO    DB 0
+NEGO    DB 0
+        .CODE
+START:  MOV AX,@DATA
+        MOV DS,AX
+        MOV SI,OFFSET MEM
+        MOV CX,10
+CHECK1: MOV AL,[SI]
+        TEST AL,AL
+        JZ Z1
+        JS N1
+        INC BYTE PTR [PLUS]
+        JMP NEXT1
+Z1:     INC BYTE PTR [ZERO]
+        JMP NEXT1
+N1:     INC BYTE PTR [NEGO]
+NEXT1:  INC SI
+        LOOP CHECK1
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\begin{lstlisting}
+        MOV SI,OFFSET PLUS
+        MOV CX,3
+PRINT1: MOV DL,[SI]
+        CMP DL,10
+        JB DIG1
+        MOV DL,31H
+        MOV AH,02H
+        INT 21H
+        MOV DL,0
+DIG1:   ADD DL,30H
+        MOV AH,02H
+        INT 21H
+        INC SI
+        CMP CX,1
+        JE SKIP1
+        MOV DL,20H
+        MOV AH,02H
+        INT 21H
+SKIP1:  LOOP PRINT1
+        MOV AX,4C00H
+        INT 21H
+        END START
+\end{lstlisting}
+\end{minipage}\par
+\textbf{核验}\quad 正数为 12H、73H、64H、20H，共 4 个。零有 1 个。负数为 91H、A5H、D1H、91H、A2H，共 5 个。屏幕显示 \mx{4 1 5}，合计 10。全为零时须显示 \mx{0 10 0}。若直接将 10 加 30H，便会得到冒号的字符码。原附答按字取数，在最后一次还读到数组外一字节，本解始终按字节读取。
+
+\NWPart{三、2．2A49H 转 ASCII 码}{}
+\textbf{查表与顺序}\quad 由题目给出的输出次序可知，要先处理最低四位。令 BX 固定指向十六进制字符表，DX 保存待拆分的数，DI 指向输出数组。每次取最低四位查表再右移 4 位。设 DS 已初始化。
+\begin{lstlisting}
+; data
+TBL     DB '0123456789ABCDEF'
+MEM     DB 4 DUP(?)
+; code
+        MOV BX,OFFSET TBL
+        MOV DI,OFFSET MEM
+        MOV DX,2A49H
+        MOV CX,4
+DIGIT:  MOV AL,DL
+        AND AL,0FH
+        XLAT
+        MOV [DI],AL
+        INC DI
+        SHR DX,1
+        SHR DX,1
+        SHR DX,1
+        SHR DX,1
+        LOOP DIGIT
+\end{lstlisting}
+DX 每轮开始为 2A49H、02A4H、002AH、0002H，低半字节依次索引 9、4、A、2，保存 39H、34H、41H、32H。
+四次单比特移位不占用 CL，不会破坏 CX 的循环计数。反向组合四个半字节恰为原数 2A49H。
+
+\newpage
+\NWPart{三、3．统计回车前的字符}{}
+\textbf{回车不计入长度}\quad STRING 和 NUM 在当前数据段，假设结束符位于段内。用一个字保存长度，避免长度超过 255 时回绕。
+\begin{lstlisting}
+        MOV SI,OFFSET STRING
+        XOR CX,CX
+NEXTCH: CMP BYTE PTR [SI],0DH
+        JE FINISH
+        INC CX
+        INC SI
+        JMP NEXTCH
+FINISH: MOV [NUM],CX
+\end{lstlisting}
+每处理一个非回车字符，SI 和 CX 各加 1，遇回车直接退出。第一字节就是 0DH 时计数为 0，\mx{ABCDEFG} 后接回车时为 7。若限定不超过 255 个字符且 NUM 定义为 DB，则末句写 \mx{MOV [NUM],CL}。附解使用 \mx{SCASB} 隐含 ES:DI，必须保证 ES 也指向数据段。
+
+\NWPart{三、4．串相减}{}
+\textbf{对应字节独立相减}\quad 题干未规定减数的次序。按投影附答，用源串减目的串，每个结果只取低 8 位。下列前两字节采用投影示例，后八字节均补零仅供验证，实际可替换为输入。
+\begin{lstlisting}
+        .MODEL SMALL
+        .STACK 100H
+        .DATA
+SRC     DB 20H,33H,8 DUP(0)
+DEST    DB 10H,23H,8 DUP(0)
+        .CODE
+        .STARTUP
+        MOV AX,DS
+        MOV ES,AX
+        MOV SI,OFFSET SRC
+        MOV DI,OFFSET DEST
+        MOV CX,10
+        CLD
+SUB1:   LODSB
+        SUB AL,[DI]
+        STOSB
+        LOOP SUB1
+        .EXIT
+        END
+\end{lstlisting}
+DS 与 ES 一致，\mx{LODSB} 使 SI 加 1，\mx{STOSB} 把 AL 写入目的串并使 DI 加 1。前两项分别为 $20\mathrm H-10\mathrm H=10\mathrm H$、$33\mathrm H-23\mathrm H=10\mathrm H$。各字节独立，不用 SBB 传播借位。若采用目的串减源串，在 \mx{SUB AL,[DI]} 后加 \mx{NEG AL} 即可。
+
+\textbf{边界检验}\quad 00H 减 01H 的结果应为 FFH，下一对字节仍从原值独立相减。全部元素相同时，10 个结果应全为 00H，源串保持不变。
+
+\newpage
+\NWPart{附题 6．将 00H 至 0FH 转成 ASCII 字符}{MASM 6 的运行时条件语句}
+\begin{lstlisting}
+        .IF AL <= 9
+            ADD AL,30H
+        .ELSE
+            ADD AL,37H
+        .ENDIF
+\end{lstlisting}
+数值 $x$ 在 0 至 9 时，目标码是 $30\mathrm H+x$。在 10 至 15 时，目标码是 $\mathrm{41H}+x-10=\mathrm{37H}+x$。边界核验如下。
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+输入&00H&09H&0AH&0FH\\
+字符&0&9&A&F\\
+ASCII&30H&39H&41H&46H\\\bottomrule
+\end{tabular}
+\end{center}
+\NWTip{提示}{讲评把二进制值与字符“0”和“9”比较，阈值实际是 30H、39H，所有合法输入都会判为小于“0”。应和数值 9 比较。运行时结构用带点的 .IF、.ELSE、.ENDIF，汇编期条件命令不能直接检查 AL。}
+
+\NWPart{附题 7．从键盘读到回车}{MASM 6 的运行时循环}
+取投影样例中 BUF 的大小 40 字节。写满后继续接收并丢弃多余字符，直到读到回车。输出 LEN1 记录实际保存的字符数，回车本身不写入。
+\begin{lstlisting}
+        .MODEL SMALL
+        .STACK 100H
+        .DATA
+BUF     DB 40 DUP(?)
+LEN1    DW 0
+        .CODE
+START:  MOV AX,@DATA
+        MOV DS,AX
+        XOR BX,BX
+        MOV AH,01H
+        INT 21H
+        .WHILE AL != 0DH
+            .IF BX < 40
+                MOV BUF[BX],AL
+                INC BX
+            .ENDIF
+            MOV AH,01H
+            INT 21H
+        .ENDW
+        MOV LEN1,BX
+        MOV AX,4C00H
+        INT 21H
+        END START
+\end{lstlisting}
+\textbf{循环条件}\quad 第一条读操作为循环提供首字符，循环内最后两条指令更新 AL。每次都消耗一个输入字符，且写入时必有 BX 小于 40，最大写偏移为 39。原附解将下一次读键放在循环结束之后，若首字符不是回车便无法正常退出。
+
+\textbf{检验}\quad 立即回车时长度为 0。输入 ABC 后回车时，只写入 41H、42H、43H。输入 41 个非回车字符后再回车，长度为 40，回车仍被读走，BUF 之外不被覆盖。
+\newpage
+\NWPart{附录　另组期中投影}{学年待核}
+\NWNote{投影含简答 7 题、读程序 3 题和编程 3 题。仅列与主卷不同的问法和程序，沿用投影题号。简答 2 至 6 对应主卷 2、6 至 9，读程序 1、3 对应主卷 3、4，编程 1 至 3 对应主卷 2 至 4。}
+\NWSolution{一、1}{压缩 BCD}　分成 $1000$ 与 $0111$ 两组，分别为 8 和 7，所求为 \textbf{87}。按普通二进制数解释会得 135，这里每四位各代表一个十进制数码。
+\NWSolution{一、7}{外部中断}　INTR 为可屏蔽的电平请求，需要 IF＝1 且满足响应条件，类型号由中断响应取得。NMI 为不可屏蔽的上升沿请求，不受 IF 控制，类型号固定为 2。
+\NWSolution{二、2}{串传送}\quad \mx{CLD} 清方向标志，保证 \mx{MOVSB} 每移一个字节都使 SI、DI 各加 1。先取 Pre、Post 的偏移，再把 DS:SI 处的字节送到 ES:DI，重复 10 次，末值 CX＝0，SI 和 DI 分别指向各自首址加 10。须确保 DS 和 ES 已指向对应段。若两区重叠且目的地址在源区内部的高端，向前复制会覆盖尚未读取的源字节。
+\end{document}

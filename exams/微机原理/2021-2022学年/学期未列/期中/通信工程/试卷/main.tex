@@ -1,0 +1,154 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\newcommand{\mx}[1]{\texttt{#1}}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small
+\NWNote{据同题投影中的未填写版本复原题面，题后已有的讲评文字另行核对。主卷可见三大题，未列分值。}
+\NWPart{一、简答题}{}
+1．十进制数 98 的压缩 BCD 码可表示为？
+\NWSpace{8mm}
+
+2．指令队列是按顺序存放指令的缓冲器，它所采用的存取原则是什么？
+\NWSpace{8mm}
+
+3．某存储单元的逻辑地址为 \mx{3800H:8F06H}，其物理地址是什么？
+\NWSpace{8mm}
+
+4．80486 提供的能接收外部中断请求信号的引脚是哪两个？这两个信号的不同之处是什么？
+\NWSpace{10mm}
+
+5．CPU 能够寻址 1MB 内存空间的能力是由什么决定的。
+\NWSpace{8mm}
+
+6．计算下列伪指令中变量 A1 和 A2 所分配的字节数？
+\begin{lstlisting}
+A1      DW 8 DUP(?), 10, 20
+A2      DB 'GOOD MORNING!!'
+\end{lstlisting}
+\NWSpace{8mm}
+
+7．若某数据区的开始地址为 \mx{A7F0H:2B40H}，问该数据区的首字单元和 16 个字的末字单元的物理地址分别是多少？
+\NWSpace{8mm}
+
+8．假定 (SS)＝2000H，(SP)＝0100H，(AX)＝2107H，执行指令 \mx{PUSH AX} 后，存放数据 21H 的物理地址是多少？
+\NWSpace{8mm}
+
+9．汇编语言源程序中变量和标号的区别是什么？各有哪几种类型？
+\NWSpace{8mm}
+
+10．中断向量地址指的是什么？
+\NWSpace{8mm}
+
+\newpage
+\NWPart{二、读程序写结果}{}
+1．若寄存器 AX、BX、CX、DX 的内容分别为 18、19、20、21，依次执行下列指令后，寄存器 CX 的内容为\NWBlank。
+\begin{lstlisting}
+        PUSE AX
+        PUSH BX
+        POP CX
+        POP DX
+\end{lstlisting}
+\NWNote{原投影第一条印作 PUSE AX，按上下文作 PUSH AX。}
+2．设进位标志位 CF＝1，AL＝86H，在执行下述指令后，AF、CF、OF、PF、SF 以及 ZF 的状态分别是什么？
+\begin{lstlisting}
+        ADC AL,0C7H
+\end{lstlisting}
+\NWSpace{9mm}
+
+\noindent\begin{minipage}[t]{.48\linewidth}
+3．写出程序段运行后，X 单元的内容。
+\begin{lstlisting}
+        .MODEL SMALL
+        .DATA
+X       DW 10
+Y       DW 20
+Z       DW 100,40,66,80
+        .CODE
+        .STARTUP
+        MOV BX,OFFSET Z
+        MOV AX,[BX]
+        MOV Y,AX
+        MOV AX,[BX+2]
+        ADD AX,Y
+        MOV X,AX
+        .EXIT
+        END
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+4．写出程序执行完后寄存器 AX、BX、CX、DX 的内容。
+\begin{lstlisting}
+        .CODE
+        .STARTUP
+        MOV AX,01H
+        MOV BX,02H
+        MOV DX,03H
+        MOV CX,04H
+AGAIN:  INC AX
+        ADD BX,AX
+        SHR DX,1
+        LOOP AGAIN
+        .EXIT
+        END
+\end{lstlisting}
+\end{minipage}
+\NWSpace{36mm}
+
+\newpage
+\NWPart{三、编程题}{}
+1．内存 MEM 单元开始存放着 10 个带符号字节数据，编写完整程序求其中正数、零和负数的个数，并分别将它们存于 PLUS、ZERO 和 NEGO 3 个单元及输出显示。
+\NWSpace{49mm}
+
+2．编制一个查表程序将十六进制数 2A49H 转换成 ASCII 码，结果依次存入 MEM 数组的 4 个字节中，即程序执行后 MEM 中 4 个字节内容成为 39H、34H、41H、32H。
+\NWSpace{38mm}
+
+3．在内存 STRING 单元中开始存放一串字符，用回车符（0DH）作为结束标志，编程统计字符串中字符的个数，且把它送入 NUM 单元。
+\NWSpace{35mm}
+
+4．若在内存同一段内有两串 10 个字节数，将其对应单元内容相减，结果存入目的串中，写出简化汇编源程序。
+\NWSpace{34mm}
+
+\newpage
+\NWPart{附题}{原投影编号 6、7}
+\NWNote{资料 327 第 1–5 页的两题在合订本 346 第 54–56 页接在编程题 4 后。未见题 5，也无证据表明两题计入主卷，保留原序号单列。}
+
+6．试使用 IF、ELSE 和 ENDIF 语句编程，将存入 AL 寄存器的 00H～0FH 之间的二进制数转换为 ASCII 码。
+\NWSpace{72mm}
+
+7．试使用 WHILE 和 ENDW 语句编程，从键盘接收字符存入内存 BUF 缓冲区，直到出现回车符时停止接收。
+\NWSpace{77mm}
+\newpage
+\NWPart{附录　另组期中投影}{学年待核}
+\NWNote{投影含简答 7 题、读程序 3 题和编程 3 题。仅列与主卷不同的问法和程序，沿用投影题号。简答 2 至 6 对应主卷 2、6 至 9，读程序 1、3 对应主卷 3、4，编程 1 至 3 对应主卷 2 至 4。}
+\NWPart{一、简答题}{}
+1．将二进制表示的 10000111B 看做 BCD 码时，它对应的十进制数值是多少？
+\NWSpace{11mm}
+
+7．8086/8088 的硬件中断有几种方式？它们的区别是什么？
+\NWSpace{15mm}
+
+\NWPart{二、读程序写结果}{}
+2．写出下列程序段的功能。
+\begin{lstlisting}
+        MOV CX,10
+        CLD
+        LEA SI,Pre
+        LEA DI,Post
+        REP MOVSB
+\end{lstlisting}
+\NWSpace{9mm}
+
+
+\end{document}

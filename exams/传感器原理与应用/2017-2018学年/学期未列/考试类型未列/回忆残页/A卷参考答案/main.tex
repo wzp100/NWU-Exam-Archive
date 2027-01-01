@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small},br/.style={preaction={draw=white,line width=3.6pt}}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\Dio}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[above]at(#1,#2+.21){$#4$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}},box/.style={draw,rounded corners=1pt,align=center,minimum height=9mm,minimum width=22mm}}
+
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\Nrev}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,-.16)--(0,-.55)--(0,-.82);
+ \draw[-Stealth](0,.55)--(-.58,.16);
+ \draw(0,.55)--(0,.82);
+\end{scope}}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+
+\setlength{\emergencystretch}{5em}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\linespread{.96}\selectfont
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\NWPart{填空速查}{按第 4 页回忆题的顺序}
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{cX}\toprule
+题号&参考填法\\\midrule
+1&正温度系数 PTC、负温度系数 NTC、临界温度型 CTR 热敏电阻。突变型 PTC、缓变型 PTC。$R_0 e^{AT}$、$a+bT$。$A$、$b/(a+bT)$。\\
+2&热电极、绝缘套管、保护套管。$\int_{T_0}^T (S_A-S_B)\,\mathrm d\theta$。热端热电势、冷端热电势（按相反符号相加）。插入导体的两个接点等温。$I=E_{AB}(T,T_0)/(R_L+R_c+R_m)$。\\
+3&正压电效应。$Q=A_e d\sigma$。等效电压源和电容串联。放大器输入电阻、输入电容、电缆电容、晶片漏电阻。\\
+4&$I=I_s[\exp(qU/nkT)-1]-I_{\rm ph}$。光生电动势。近似正比。光敏管设受光窗口并增大集电结受光面积，基极可不引出。未饱和时输出电流随光强近似线性增大。\\
+5&绝缘薄壁陶瓷、气体敏感层、金电极及合金丝引出线、加热器。减小、增大。\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\NWPart{1．温度系数}{定义}
+突变区可局部写作 $R=R_0 e^{AT}$，渐变区用 $R=a+bT$。按 $\alpha=R^{-1}\mathrm dR/\mathrm dT$ 求导，分别得 $A$、$b/(a+bT)$，单位 $\mathrm K^{-1}$。若写百分温度系数，数值再乘 $100\%$。两个近似式只在各自的标定温区使用。
+
+\NWPart{2．热电偶与电流读数}{参考端}
+原稿按封装组件提问。热电极须用两种不同材料构成。A、B 为两种不同的均匀导体，构成热电偶的两个热电极，测量端与参考端温度分别为 $T,T_0$。用塞贝克系数表示总电势，
+\[
+ E_{AB}(T,T_0)=\int_{T_0}^{T}\bigl(S_A-S_B\bigr)\,\mathrm d\theta
+ =E_{AB}(T,0)-E_{AB}(T_0,0).
+\]
+可从两接点的接触电势差与各导体的温差电势理解。插入第三导体时，只要其两接点等温，附加电势就抵消。
+设 $R_L,R_c,R_m$ 分别为热电极、连接线和电流表内阻。由闭合电路欧姆定律得到速查表中结果。两端等温时 $I=0$，内阻变化会影响读数，故高精度测量宜用高输入阻抗的电压测量电路。
+
+\newpage
+\NWPart{3．压电石英片}{等效转换}
+匀强应力 $\sigma$ 作用于有效面积 $A_e$，力 $F=A_e\sigma$，取适当切型的有效压电系数为 $d$，则 $Q=dF$。理想晶片可等效为 $Q/C_p$ 的电压源与 $C_p$ 串联，或 $\dot Q$ 的电流源与 $C_p$ 并联。计入外接网络后的并联形式如下。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,scale=.83,transform shape]
+ \draw(.4,0)--(.4,2.11)--(11.35,2.11)node[port]{} (.4,0)--(11.35,0)node[port]{};
+ \draw[fill=white](.4,1.05)circle(.37);\draw[->](.4,.78)--(.4,1.32);\node[left]at(0,1.05){$\dot Q$};
+ \foreach\x in{1.95,3.90,5.80,7.74,9.57}{\draw(\x,2.11)node[dot]{}--(\x,0)node[dot]{};}
+ \Cv{1.95}{1.05}{C_p}\Rv{3.90}{1.05}{R_p}\Cv{5.80}{1.05}{C_c}\Cv{7.74}{1.05}{C_i}\Rv{9.57}{1.05}{R_i}
+ \draw[->](11.35,1.91)--(11.35,.20)node[midway,right]{$u_i$};
+\end{tikzpicture}
+\end{center}
+令 $C=C_p+C_c+C_i$、$R=R_p\parallel R_i$，则 $C\dot u_i+u_i/R=\dot Q$。力保持不变时右端为零，电压随漏电衰减。
+
+\NWPart{4．光电二极管与光敏三极管}{先辨器件}
+取流入 PN 结正端为正。开路时 $I=0$，可求得 $U_{\rm oc}=(nkT/q)\ln(1+I_{\rm ph}/I_s)$；短路时 $I=-I_{\rm ph}$。在光谱固定时 $I_{\rm ph}\simeq S\Phi$。光敏三极管的反偏集电结产生一次光电流，再由晶体管放大。基极悬空且在放大区时，忽略暗电流有 $I_C\simeq(1+\beta)I_{\rm ph}$，饱和后不再保持这一比例。
+
+\NWPart{5．旁热式气敏电阻}{气氛与载流子}
+氧气吸附俘获电子，使 N 型氧化锡的耗尽区加深，电阻升高。CO 消耗吸附氧，电子被返还，电阻下降。旁热器通过绝缘陶瓷维持气敏膜温度，与测量回路电隔离。
+\end{document}

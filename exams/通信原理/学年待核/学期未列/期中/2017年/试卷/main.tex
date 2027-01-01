@@ -1,0 +1,97 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\usetikzlibrary{decorations.markings}
+\tikzset{sflow/.style={ink,semithick,postaction={decorate},decoration={markings,mark=at position .45 with {\arrow{Latex}}}}}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small 2017 通信原理期中考试}
+
+\NWPart{一、填空题}{本题总共 20 分，每空 1 分}
+\begin{enumerate}[itemsep=7pt]
+\item 出现概率越\NWBlank[15mm]的消息，其所含的信息量越大。
+\item 码元速率相同时，八进制的信息速率是二进制的\NWBlank[13mm]倍。
+\item 某独立发送的二进制信源，1 符号出现的概率为 $3/4$，该信源的平均信息量为\NWBlank。
+\item 一个八进制数字传输系统，若码元传输速率是 $1200\,\mathrm{Baud}$，则系统的最大可能信息速率为\NWBlank。
+\item 如果四进制独立等概信号的码元宽度为 $0.5\,\mathrm{ms}$，则码元传输速率 $R_B$ 为\NWBlank，信息传输速率 $R_b$ 为\NWBlank。
+\item 平稳随机过程的统计特性不随时间的推移而不同，其一维分布与\NWBlank 无关，二维分布只与\NWBlank 有关。
+\item 均值为零的平稳窄带高斯过程，其包络的一维分布是\NWBlank[15mm]，其相位的一维分布是\NWBlank[15mm]。
+\item 对于点对点通信，按消息传递的方向与时间关系，通信方式可分为\NWBlank、\NWBlank 和\NWBlank。
+\item 一个平稳的随机信号经过线性系统后，输出信号的均值和功率谱密度与输入信号的关系分别是\NWBlank[32mm]、\NWBlank[44mm]。
+\item 调制信道分为恒参信道和\NWBlank 信道，短波电离层反射信道属于\NWBlank 信道。
+\item 连续信道香农公式可表示为\NWBlank[38mm]，当信道带宽趋于无穷大时，连续信道容量趋于\NWBlank。
+\item 在高斯信道中，当传输系统的信号噪声功率比下降时，为保持信道容量不变，\newline 可以采用\NWBlank[35mm]的办法。
+\end{enumerate}
+\newpage
+\NWPart{二、简答题}{本题总共 30 分，每题 6 分}
+\begin{enumerate}
+\item 画出一个通信系统的一般模型，并简要说明模型中各部分的作用。\NWSpace{26mm}
+\item 分别说明恒参信道和随参信道的特点，信号在信道中传输会产生哪些衰落现象？衰落产生原因是什么？如何克服？\NWSpace{26mm}
+\item 何谓高斯白噪声？它经过理想的低通滤波器后的输出信号是什么？\NWSpace{23mm}
+\item 已知信息代码为 $\mathtt{100110000110100000000011}$，分别画出相应的 AMI 码、HDB$_3$ 码和 CMI 码。\NWSpace{39mm}
+\item 试分别说明能量信号和功率信号的特性。（时域频域）\NWSpace{19mm}
+\end{enumerate}
+\newpage
+
+\NWPart{三、计算题}{50 分}
+\begin{enumerate}
+\item 一个 RC 低通滤波器如图所示，假如输入是均值为零、功率谱密度为 $n_0/2$ 的高斯白噪声，试求
+\begin{center}
+\begin{minipage}{.39\linewidth}\centering
+\begin{tikzpicture}[font=\small,x=1.03cm]
+\draw(0,0)--(1.45,0) (1.45,-.16)rectangle(2.55,.16);
+\node[above]at(2,.17){$R$};
+\draw(2.55,0)--(4.6,0) (0,-1.9)--(4.6,-1.9);
+\draw(3.15,0)node[dot]{}--(3.15,-.81) (2.82,-.81)--(3.48,-.81)
+(2.82,-1.06)--(3.48,-1.06) (3.15,-1.06)--(3.15,-1.9)node[dot]{};
+\node[right]at(3.51,-.95){$C$};
+\foreach \x in {0,4.6}\foreach \y in {0,-1.9}{\filldraw[fill=white](\x,\y)circle(1.75pt);}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+（1）输出噪声的功率谱密度和自相关函数。
+
+提示，存在傅里叶变换
+$\eu^{-a|\tau|}\leftrightarrow\dfrac{2a}{a^2+\omega^2}$。
+
+（2）输出噪声的一维概率密度函数。
+
+（3）说明信号通过该信道时会产生哪些失真？
+\end{minipage}
+\end{center}
+\NWSpace{10mm}
+\item 某一待传输的图片约含 $3\times10^6$ 个像素，为了很好地重现图片，每一像素需要 16 个亮度电平，假若所有这些亮度电平等概率出现，试计算 5 分钟传送一张图片时所需的信道带宽（设信道中信噪比为 $40\,\mathrm{dB}$）。\NWSpace{17mm}
+\item 国际莫尔斯电码用点和划的序列发送英文字母，划用持续 $3\,\mathrm{ms}$ 的电流脉冲表示，点用持续 $1\,\mathrm{ms}$ 的电流脉冲表示，且划出现的概率是点出现概率的 $1/3$。
+\begin{enumerate}[label=（\arabic*）]
+\item 计算点和划的信息量。
+\item 计算点和划的平均信息量。
+\item 计算一小时传送的总信息量。
+\end{enumerate}
+\NWSpace{13mm}
+\item 设某随参信道有两条路径，其衰减相同，相对时延差为 $1.5\,\mathrm{ms}$，试分析该信道的传输特性。\NWSpace{17mm}
+\newpage
+\item 设计一个三抽头的迫零均衡器。已知输入信号 $x(t)$ 在各抽样点的值依次为 $x_{-2}=0,\ x_{-1}=0.2,\ x_0=1,\ x_1=-0.3,\ x_2=0.1$，其余为 0。
+\begin{enumerate}[label=（\arabic*）]
+\item 求三个抽头的最佳系数。
+\item 比较均衡前后的峰值失真。
+\end{enumerate}
+\end{enumerate}
+\NWSpace{50mm}
+\NWPart{附录　另一版简答第 5 题}{6 分，不计入主卷}
+\NWNote{合订件第 12 页的三部分分值为 40、30、30。前十二道填空、前四道简答与主卷同题，计算仅见图片传输和双径信道两题。异稿考期未明。}
+什么是部分响应技术？解决了什么问题？\NWSpace{19mm}
+\end{document}
