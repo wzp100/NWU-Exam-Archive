@@ -28,16 +28,57 @@ def check(page, url):
     for r in rows:
         card = page.locator('article').filter(has=page.locator(f'.bookmark[data-id="{r["id"]}"]'))
         byline = card.locator('.byline').text_content()
-        if r['dept'] in ('原图未显示', '出题院系未显示') and r['author'] == '原图未显示':
+        if r['missingByline']:
             assert byline == '出题信息未显示'
         else:
             assert r['dept'] in byline and r['author'] in byline
-    for width in (1440, 1024, 768, 390, 320):
+    assert set(page.locator('#school option').all_text_contents()) == {'全部学校', *(r['school'] for r in rows)}
+    for r in rows:
+        info = r.get('examInfo', {})
+        school = info.get('school', '西北大学')
+        assert r['school'] == ('校属待核' if school in ('原卷未列','原图未显示','汇编未列') else school)
+        if r['exam'].startswith('期末'):
+            assert r['examType'] == '期末'
+        if r.get('partial'):
+            assert '残卷' in r['tags']
+        if r.get('tag'):
+            assert r['tag'] in r['tags']
+    bookmarks = page.locator('.bookmark').evaluate_all('els=>els.map(e=>e.getAttribute("aria-label"))')
+    assert len(set(bookmarks)) == len(rows)
+    for width in (1440, 1024, 960, 768, 390, 320):
         page.set_viewport_size({'width': width, 'height': 920})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert page.locator('article').evaluate_all('els=>els.every(e=>e.scrollWidth<=e.clientWidth+1)')
         if width in (1440, 390):
             page.screenshot(path=str(WORK / f'catalog-{width}.png'))
+    page.set_viewport_size({'width':390,'height':844})
+    for school, exam, tag in [('校属待核','期末','回忆版'),('','期末','残卷'),('西北大学','期中','')]:
+        expected = [r for r in rows if (not school or r['school']==school)
+                    and r['examType']==exam and (not tag or tag in r['tags'])]
+        if not expected:
+            continue
+        page.select_option('#school',school)
+        if exam == '期中':
+            page.select_option('#variant','A')
+        page.select_option('#examType',exam)
+        page.select_option('#tags',tag)
+        cards = page.locator('article')
+        assert set(cards.locator('.bookmark').evaluate_all('xs=>xs.map(x=>x.dataset.id)')) == {r['id'] for r in expected}
+        if exam == '期中':
+            assert page.locator('#variant').is_disabled() and page.locator('#variant').input_value() == ''
+            assert all('卷别' not in meta for meta in cards.locator('.meta').all_text_contents())
+        if tag == '回忆版':
+            page.screenshot(path=str(WORK/'filtered-phone.png'))
+        page.click('#reset')
+    for tag in ('第一层次','双语','南校区','整理稿一','开卷'):
+        matches = [r for r in rows if tag in r['tags']]
+        if matches:
+            page.select_option('#tags',tag)
+            assert page.locator('article').count() == len(matches)
+            page.click('#reset')
+    page.fill('#search','校属待核 期末')
+    assert page.locator('article').count() > 0
+    page.click('#reset')
     page.set_viewport_size({'width': 1340, 'height': 880})
     page.fill('#search', 'FFT')
     assert page.locator('article').count() == sum('FFT' in r['topics'] for r in rows)
@@ -73,7 +114,8 @@ def check(page, url):
         page.click('#back')
         page.wait_for_selector('article')
     page.click('#reset')
-    for variant in sorted({r['variant'] for r in rows}):
+    assert not page.locator('#variant option[value="未列卷别"]').count()
+    for variant in sorted({r['variant'] for r in rows if r['examType'] != '期中'}):
         expected = variant + ' 卷' if len(variant) == 1 else variant
         page.select_option('#variant', variant)
         assert page.locator('#variant option:checked').inner_text() == expected
@@ -86,6 +128,7 @@ def check(page, url):
         frame = page.frame_locator('#pane-'+kind+' iframe')
         frame.locator('.page[data-page-number="1"] canvas').first.wait_for(timeout=30000)
         frame.locator('.page[data-page-number="1"] .textLayer span').first.wait_for()
+        assert frame.locator('#viewsManagerToggleButton').get_attribute('aria-expanded') == 'false'
     page.screenshot(path=str(WORK / 'reading.png'))
     paper = page.frame_locator('#pane-paper iframe')
     paper.locator('#pageNumber').fill('2')
@@ -95,6 +138,8 @@ def check(page, url):
     page.click('#modes a[href$="/both"]')
     assert paper.locator('#pageNumber').input_value() == '2'
     page.click('#info')
+    assert pair['school'] in page.locator('#description').inner_text()
+    assert pair['exam'] in page.locator('#description').inner_text()
     assert page.locator('.files [download]').count() == 2
     with page.expect_download() as result:
         page.locator('.files [download]').first.click()

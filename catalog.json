@@ -3201,7 +3201,8 @@
     "paper": "exams/马克思主义基本原理/2023-2024学年/学期未列/期末/回忆片段/A卷",
     "answer": "exams/马克思主义基本原理/2023-2024学年/学期未列/期末/回忆片段/A卷参考答案",
     "layout": "v2",
-    "tag": "回忆片段"
+    "tag": "回忆片段",
+    "partial": true
   },
   {
     "id": "marx-recall-12-22",
@@ -3322,7 +3323,8 @@
     "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/思想道德与法治/学年待核/学期未列/题页节录/B卷",
     "answer": "exams/思想道德与法治/学年待核/学期未列/题页节录/B卷参考答案",
-    "layout": "v2"
+    "layout": "v2",
+    "partial": true
   },
   {
     "id": "linear-1-21",
@@ -3363,7 +3365,8 @@
     "credit": "OpenAI GPT-6（Codex）",
     "layout": "v2",
     "paper": "exams/电子信息科学与技术专业实验/2021-2022学年/第1学期/期末/A卷",
-    "answer": "exams/电子信息科学与技术专业实验/2021-2022学年/第1学期/期末/A卷参考答案"
+    "answer": "exams/电子信息科学与技术专业实验/2021-2022学年/第1学期/期末/A卷参考答案",
+    "partial": true
   },
   {
     "id": "comm-2018-makeup",
@@ -3756,7 +3759,8 @@
     "layout": "v2",
     "answer": "exams/数学文化/学年待核/学期未列/期末/2024年回忆提纲/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2024年回忆提纲"
+    "tag": "2024年回忆提纲",
+    "partial": true
   },
   {
     "id": "math-culture-2023",
@@ -3800,7 +3804,8 @@
     "examInfo": {
       "school": "汇编未列"
     },
-    "tag": "2023年回忆版"
+    "tag": "2023年回忆版",
+    "partial": true
   },
   {
     "id": "fpga-23-memo",
@@ -3820,7 +3825,8 @@
     "layout": "v2",
     "examInfo": {
       "school": "汇编未列"
-    }
+    },
+    "partial": true
   },
   {
     "id": "pld-21-memo",
@@ -3840,7 +3846,8 @@
     "layout": "v2",
     "examInfo": {
       "school": "汇编未列"
-    }
+    },
+    "partial": true
   },
   {
     "id": "wireless-comm-2024-recall",
@@ -3903,7 +3910,8 @@
     "examInfo": {
       "school": "汇编未列"
     },
-    "tag": "2023年回忆版"
+    "tag": "2023年回忆版",
+    "partial": true
   },
   {
     "id": "ode-22-a",
@@ -4092,7 +4100,8 @@
     "paper": "exams/高等数学/学年待核/学期未列/期末/2016年汇编/A卷",
     "answer": "exams/高等数学/学年待核/学期未列/期末/2016年汇编/A卷参考答案",
     "layout": "v2",
-    "tag": "2016年汇编"
+    "tag": "2016年汇编",
+    "partial": true
   },
   {
     "id": "adv-algebra-16-b",
@@ -4178,7 +4187,8 @@
     "layout": "v2",
     "examInfo": {
       "school": "汇编未列"
-    }
+    },
+    "partial": true
   },
   {
     "id": "digital-logic-closed-unknown",
@@ -4270,7 +4280,8 @@
     "layout": "v2",
     "answer": "exams/大学语文/2022-2023学年/第1学期/期末/填空题残页/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "填空题残页"
+    "tag": "填空题残页",
+    "partial": true
   },
   {
     "id": "comm-2017-makeup",
@@ -4312,7 +4323,8 @@
     "examInfo": {
       "school": "原图未显示"
     },
-    "tag": "2021年手抄版"
+    "tag": "2021年手抄版",
+    "partial": true
   },
   {
     "id": "spread-spectrum-2020-a",
@@ -4337,7 +4349,8 @@
       "points": 100,
       "parts": 4
     },
-    "tag": "2020年出题"
+    "tag": "2020年出题",
+    "partial": true
   },
   {
     "id": "digital-20-a",
@@ -4380,7 +4393,8 @@
     "layout": "v2",
     "examInfo": {
       "school": "原图未显示"
-    }
+    },
+    "partial": true
   },
   {
     "id": "physical-chem-upper-mid-24",
@@ -4510,7 +4524,8 @@
     "paper": "exams/线性代数/学年待核/学期未列/考试类型未列/残卷/A卷",
     "answer": "exams/线性代数/学年待核/学期未列/考试类型未列/残卷/A卷参考答案",
     "layout": "v2",
-    "tag": "残卷"
+    "tag": "残卷",
+    "partial": true
   },
   {
     "id": "advanced-algebra-2021-mid",
@@ -4577,7 +4592,8 @@
     "paper": "exams/经济学原理/学年待核/学期未列/期中/2022年/试卷",
     "answer": "exams/经济学原理/学年待核/学期未列/期中/2022年/参考答案",
     "layout": "v2",
-    "tag": "2022年"
+    "tag": "2022年",
+    "partial": true
   },
   {
     "id": "c-midterm-2015-note",
@@ -4622,7 +4638,8 @@
     "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/C语言程序设计/学年待核/学期未列/期末/A卷",
     "answer": "exams/C语言程序设计/学年待核/学期未列/期末/A卷参考答案",
-    "layout": "v2"
+    "layout": "v2",
+    "partial": true
   },
   {
     "id": "data-structure-photo-g",
@@ -4643,7 +4660,8 @@
     "layout": "v2",
     "answer": "exams/数据结构/学年待核/学期未列/期末/2022年6月21日邻接表/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2022年6月21日邻接表"
+    "tag": "2022年6月21日邻接表",
+    "partial": true
   },
   {
     "id": "data-structure-photo-b",
@@ -4664,7 +4682,8 @@
     "layout": "v2",
     "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/特殊矩阵与顺序栈/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "特殊矩阵与顺序栈"
+    "tag": "特殊矩阵与顺序栈",
+    "partial": true
   },
   {
     "id": "data-structure-photo-c",
@@ -4710,7 +4729,8 @@
     "layout": "v2",
     "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/英文副题与关键路径/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "英文副题与关键路径"
+    "tag": "英文副题与关键路径",
+    "partial": true
   },
   {
     "id": "data-structure-photo-e",
@@ -4733,7 +4753,8 @@
     "layout": "v2",
     "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/信息学院2015年6月10日/B卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "信息学院2015年6月10日"
+    "tag": "信息学院2015年6月10日",
+    "partial": true
   },
   {
     "id": "data-structure-photo-f",
@@ -4756,7 +4777,8 @@
     "layout": "v2",
     "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/信息学院2016年6月8日/B卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "信息学院2016年6月8日"
+    "tag": "信息学院2016年6月8日",
+    "partial": true
   },
   {
     "id": "ethics-memory-21",
@@ -4777,7 +4799,8 @@
     "layout": "v2",
     "answer": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2021年/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2021年"
+    "tag": "2021年",
+    "partial": true
   },
   {
     "id": "ethics-memory-22",
@@ -4798,7 +4821,8 @@
     "layout": "v2",
     "answer": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2022年/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2022年"
+    "tag": "2022年",
+    "partial": true
   },
   {
     "id": "ethics-memory-23",
@@ -4819,7 +4843,8 @@
     "layout": "v2",
     "answer": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2023年/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2023年"
+    "tag": "2023年",
+    "partial": true
   },
   {
     "id": "chinese-history-memory-24",
@@ -4840,7 +4865,8 @@
     "layout": "v2",
     "answer": "exams/中国通史/学年待核/学期未列/考试类型未列/2024年/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2024年"
+    "tag": "2024年",
+    "partial": true
   },
   {
     "id": "chinese-history-base-memory-24",
@@ -4861,7 +4887,8 @@
     "layout": "v2",
     "answer": "exams/中国通史/学年待核/学期未列/考试类型未列/基地-2024年/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2024年"
+    "tag": "2024年",
+    "partial": true
   },
   {
     "id": "national-security-memory-24",
@@ -4882,7 +4909,8 @@
     "layout": "v2",
     "answer": "exams/国家安全教育/学年待核/学期未列/考试类型未列/2024年/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2024年"
+    "tag": "2024年",
+    "partial": true
   },
   {
     "id": "digital-middle-2021",
@@ -4987,7 +5015,8 @@
     "examInfo": {
       "school": "原图未显示"
     },
-    "tag": "手抄残页"
+    "tag": "手抄残页",
+    "partial": true
   },
   {
     "answer": "exams/信息论/学年待核/学期未列/期末/A卷参考答案",
@@ -5030,7 +5059,8 @@
       "mode": "闭卷",
       "copies": "65 份"
     },
-    "tag": "印刷残页"
+    "tag": "印刷残页",
+    "partial": true
   },
   {
     "answer": "exams/毛泽东思想和中国特色社会主义理论体系概论/2022-2023学年/第2学期/期末/A卷参考答案",
@@ -5051,7 +5081,8 @@
     "term": 2,
     "topics": "新民主主义革命、社会主义本质、基本矛盾和精神文明",
     "variant": "A",
-    "year": "2022–2023"
+    "year": "2022–2023",
+    "partial": true
   },
   {
     "id": "chinese-deferred-22",
@@ -5072,7 +5103,8 @@
     "layout": "v2",
     "answer": "exams/大学语文/学年待核/学期未列/缓考/2022年整理稿/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2022年整理稿"
+    "tag": "2022年整理稿",
+    "partial": true
   },
   {
     "id": "history-20-notes",
@@ -5094,7 +5126,8 @@
     "layout": "v2",
     "answer": "exams/中国近现代史纲要/学年待核/学期未列/考试类型未列/2020年整理稿/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2020年整理稿"
+    "tag": "2020年整理稿",
+    "partial": true
   },
   {
     "answer": "exams/毛泽东思想和中国特色社会主义理论体系概论/学年待核/学期未列/考试类型未列/2019年回忆题/A卷参考答案",
@@ -5138,7 +5171,8 @@
     "layout": "v2",
     "answer": "exams/思想道德与法治/学年待核/学期未列/提前考试/2025年回忆题/A卷参考答案",
     "credit": "OpenAI GPT-6（Codex）",
-    "tag": "2025年回忆题"
+    "tag": "2025年回忆题",
+    "partial": true
   },
   {
     "id": "analog-foundations-20041229-b",
@@ -5202,7 +5236,8 @@
     "term": null,
     "topics": "异质结、量子阱、HEMT、HBT、霍尔测量、光吸收与激光器",
     "variant": "A",
-    "year": "学年待核"
+    "year": "学年待核",
+    "partial": true
   },
   {
     "id": "ethics-series-79-a",
@@ -5224,7 +5259,8 @@
     "paper": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿一/A卷",
     "answer": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿一/A卷参考答案",
     "layout": "v2",
-    "tag": "整理稿一"
+    "tag": "整理稿一",
+    "partial": true
   },
   {
     "id": "ethics-series-79-b",
@@ -5246,7 +5282,8 @@
     "paper": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿二/A卷",
     "answer": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿二/A卷参考答案",
     "layout": "v2",
-    "tag": "整理稿二"
+    "tag": "整理稿二",
+    "partial": true
   },
   {
     "id": "chinese-undated-733",
@@ -5290,7 +5327,8 @@
     "paper": "exams/军事理论/学年待核/学期未列/考试类型未列/回忆稿/A卷",
     "answer": "exams/军事理论/学年待核/学期未列/考试类型未列/回忆稿/A卷参考答案",
     "layout": "v2",
-    "tag": "回忆稿"
+    "tag": "回忆稿",
+    "partial": true
   },
   {
     "answer": "exams/计算机网络/2018-2019学年/学期未列/期末/A卷参考答案",
@@ -5312,7 +5350,8 @@
     "term": null,
     "topics": "网络分层、IP 编址、数据报、路由选择与最短路径",
     "variant": "A",
-    "year": "2018–2019"
+    "year": "2018–2019",
+    "partial": true
   },
   {
     "answer": "exams/计算机网络/学年待核/第1学期/补考/B卷参考答案",
@@ -5334,7 +5373,8 @@
     "term": 1,
     "topics": "路由选择、子网、介质访问、TCP 与 UDP",
     "variant": "B",
-    "year": "学年待核"
+    "year": "学年待核",
+    "partial": true
   },
   {
     "answer": "exams/微机原理/学年待核/学期未列/补考/2017年回忆稿/A卷参考答案",
@@ -5376,7 +5416,8 @@
     "term": null,
     "topics": "物理地址、DMA、8237A、排序与并行接口",
     "variant": "A",
-    "year": "学年待核"
+    "year": "学年待核",
+    "partial": true
   },
   {
     "answer": "exams/微机原理/学年待核/学期未列/考试类型未列/七题整理稿/A卷参考答案",

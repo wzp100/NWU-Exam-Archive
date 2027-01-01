@@ -13,6 +13,11 @@ def course_parts(name):
     return base, tags
 
 
+def exam_kind(row):
+    exam = row['exam'].partition('（')[0]
+    return '期末' if exam.startswith('期末') else exam
+
+
 def exam_path(row, kind):
     subject, tags = course_parts(row['course'])
     year = row['year']
@@ -21,9 +26,7 @@ def exam_path(row, kind):
             raise ValueError(f"{row['id']} / 完整学年不明请用学年待核")
         year = year.replace('–', '-') + '学年'
     term = f"第{row['term']}学期" if row['term'] else '学期未列'
-    exam = row['exam'].partition('（')[0]
-    if exam.startswith('期末'):
-        exam = '期末'
+    exam = exam_kind(row)
     if exam == '期中':
         if row['variant'] != '未列卷别':
             raise ValueError(f"{row['id']} / 期中不分卷")

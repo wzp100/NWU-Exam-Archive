@@ -58,6 +58,8 @@ def records():
             raise ValueError(r['id'])
         ids.add(r['id'])
         require_v2(r)
+        if 'partial' in r and type(r['partial']) is not bool:
+            raise ValueError(f"{r['id']} / partial 应为布尔值")
         if r['term'] is not None and (type(r['term']) is not int or r['term'] not in (1, 2)):
             raise ValueError(f"{r['id']} / term")
         if 'yearCandidates' in r:

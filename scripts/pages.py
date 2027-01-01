@@ -7,6 +7,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from archive import ROOT, docs, pdf, records
+from exam_layout import MISSING, school_name
+from exam_paths import course_parts, exam_kind
 
 WORK = ROOT / 'tmp' / 'pages'
 SITE = WORK / 'site'
@@ -32,6 +34,7 @@ def viewer():
         ('lang: navigator.language || "en-US"', 'lang: "zh-CN"'),
         ('["enableScripting", {\n  value: true', '["enableScripting", {\n  value: false'),
         ('["annotationEditorMode", {\n  value: 0', '["annotationEditorMode", {\n  value: -1'),
+        ('["sidebarViewOnLoad", {\n  value: -1', '["sidebarViewOnLoad", {\n  value: 0'),
         ('"compressed.tracemonkey-pldi-09.pdf"', '""'),
     ]:
         if js.count(old) != 1:
@@ -47,6 +50,34 @@ def viewer():
                   '--main-color:#243f38;--button-hover-color:#e1ece6;color-scheme:light}\n')
 
 
+def facets(row):
+    info = row.get('examInfo', {})
+    school = school_name(info)
+    if school in ('原卷未列', '原图未显示', '汇编未列'):
+        school = '校属待核'
+    kind = exam_kind(row)
+    if kind in ('考试类型未列', '题页节录'):
+        kind = '类型待核'
+    _, levels = course_parts(row['course'])
+    tag = row.get('tag', '')
+    source = row['exam'] + tag
+    tags = []
+    if row.get('partial'):
+        tags.append('残卷')
+    if '回忆' in source or '记忆复写' in source:
+        tags.append('回忆版')
+    if '整理稿' in source:
+        tags.append('整理稿')
+    if '汇编' in source:
+        tags.append('汇编')
+    if info.get('mode') in ('开卷', '闭卷'):
+        tags.append(info['mode'])
+    if tag:
+        tags.append(tag)
+    return dict(school=school, examType=kind, tags=list(dict.fromkeys(tags + levels)),
+                missingByline=row['dept'] in MISSING and row['author'] in MISSING)
+
+
 def build():
     rows = records()
     if SITE.exists():
@@ -59,6 +90,8 @@ def build():
         shutil.copyfile(ROOT / 'web' / name, SITE / name)
     viewer()
     (SITE / 'files').mkdir()
+    for row in rows:
+        row.update(facets(row))
     for row, kind, folder in list(docs(rows)):
         path = ROOT / pdf(folder)
         if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(ROOT / 'exams'):

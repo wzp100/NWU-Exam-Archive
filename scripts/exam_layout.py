@@ -26,6 +26,10 @@ def catalog_year(row):
     return row['year'] + ('（' + '、'.join(years) + '）' if years else '')
 
 
+def school_name(info):
+    return info.get('school', '西北大学')
+
+
 def check_info(row):
     info = row.get('examInfo', {})
     if not isinstance(info, dict) or set(info) - FIELDS:
@@ -40,7 +44,7 @@ def check_info(row):
     if 'examDate' in info:
         if date.fromisoformat(info['examDate']).isoformat() != info['examDate']:
             raise ValueError('考试日期请使用 YYYY-MM-DD')
-    if info.get('school', '西北大学') not in ('西北大学', '原卷未列', '原图未显示', '汇编未列'):
+    if school_name(info) not in ('西北大学', '原卷未列', '原图未显示', '汇编未列'):
         raise ValueError('校属尚未确认的卷不能直接归档')
     return info
 
@@ -77,7 +81,7 @@ def fields(row, info, kind):
             notes.append(reason + names)
     if row['variant'] != '未列卷别' and not re.fullmatch('[A-Z]', row['variant']):
         notes.append(row['variant'])
-    if info.get('school', '西北大学') != '西北大学':
+    if school_name(info) != '西北大学':
         notes.append(info['school'] + '校名')
     if row.get('yearCandidates'):
         notes.append('汇编所标学年有' + '、'.join(row['yearCandidates']) + '，归属待核')
@@ -105,7 +109,7 @@ def masthead(row, kind, label, url, project_url):
     if re.fullmatch('[A-Z]', row['variant']):
         exam += f"（{row['variant']} 卷）"
     period = year_label(row) + '　' + term_label(row, ' ')
-    school = '西北大学' if info.get('school', '西北大学') == '西北大学' else '西北大学试卷存档计划'
+    school = '西北大学' if school_name(info) == '西北大学' else '西北大学试卷存档计划'
     conditions = [exam]
     for field, form in [('mode', '{}'), ('minutes', '{} 分钟'), ('points', '满分 {} 分'),
                         ('parts', '共 {} 部分'), ('examDate', '考试日期 {}')]:

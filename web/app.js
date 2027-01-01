@@ -49,12 +49,24 @@ function notify(msg) {
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const variantLabel = v => /^[A-Z]$/.test(v) ? v + ' 卷' : v
 const period = r => `${r.year} · ${r.term == null ? '学期未列' : '第 '+r.term+' 学期'}`
-const fieldValues = (r,key) => key==='year' && r.yearCandidates ? [r.year,...r.yearCandidates] : [r[key]]
-const assessment = r => `${r.exam} ${variantLabel(r.variant)}`
+function fieldValues(r,key) {
+  if (key==='year' && r.yearCandidates) return [r.year,...r.yearCandidates]
+  if (key==='term') return [r.term == null ? '学期未列' : '第'+r.term+'学期']
+  if (key==='variant' && r.examType==='期中') return []
+  if (key==='tags') return r.tags
+  return [r[key]]
+}
+const assessment = r => [r.examType,...fieldValues(r,'variant').map(variantLabel)].join(' ')
 const meta = r => `${period(r)} · ${assessment(r)}`
+const identity = r => [r.course,r.yearCandidates?.join('、'),meta(r),r.school,r.tag,r.dept,r.date].filter(Boolean).join(' ')
+function labels(r) {
+  const tags = r.tags.filter(t=>!r.course.includes(t) && !r.tags.some(u=>u!==t && u.includes(t)))
+  return `<div class="labels"><span class="${r.school==='校属待核'?'pending':'campus'}">${esc(r.school)}</span>${tags.map(t=>
+    `<span class="${t==='残卷'?'pending':''}">${esc(t)}</span>`).join('')}</div>`
+}
 const saved = new Set((read('saved') || '').split(',').filter(Boolean))
 let rows, current, mode, scrollYBefore = 0, view = read('view') === 'list' ? 'list' : 'grid'
-const fields = {course:'课程',year:'学年',dept:'院系',variant:'卷别'}
+const fields = {school:'学校',examType:'类型',course:'课程',tags:'标签',year:'学年',term:'学期',dept:'院系',variant:'卷别'}
 const modes = {paper:'试卷',answer:'答案',both:'对照'}
 const route = (r, kind) => '#' + r.id + '/' + kind
 const favorite = () => location.hash === '#saved'
@@ -66,7 +78,12 @@ function filters() {
   for (const [key, name] of Object.entries(fields)) {
     const values = options(key)
     if (key==='year') values.sort().reverse()
-    $('#selects').insertAdjacentHTML('beforeend',`<label><select id="${key}" aria-label="${name}">
+    if (['tags','course','dept','term'].includes(key)) values.sort((a,b)=>a.localeCompare(b,'zh-CN',{numeric:true}))
+    if (key==='tags') {
+      const count = new Map(values.map(t=>[t,rows.filter(r=>r.tags.includes(t)).length]))
+      values.sort((a,b)=>count.get(b)-count.get(a))
+    }
+    $('#selects').insertAdjacentHTML('beforeend',`<label><select id="${key}" aria-label="${key==='examType'?'考试类型':name}">
       <option value="">全部${name}</option>${values.map(v=>`<option value="${esc(v)}">${esc(key==='variant'?variantLabel(v):v)}</option>`).join('')}
       </select>${icon('down')}</label>`)
   }
@@ -90,17 +107,17 @@ function card(r) {
   const course = r.course.split('（')[0]
   const level = r.course.slice(course.length)
   const buttons = Object.keys(modes).filter(k=>k==='paper' || r.answer).map(k =>
-    `<a class="${k}" href="${route(r,k)}" aria-label="${esc(r.course+' '+r.year+' '+modes[k])}">${icon(k)}${modes[k]}</a>`).join('')
-  const missing = ['原图未显示', '出题院系未显示'].includes(r.dept) && r.author === '原图未显示'
-  const byline = missing ? '出题信息未显示' : esc(r.dept)+icon('user')+'<span>'+esc(r.author)+'</span>'
+    `<a class="${k}" href="${route(r,k)}" aria-label="${esc(identity(r)+' '+modes[k])}">${icon(k)}${modes[k]}</a>`).join('')
+  const byline = r.missingByline ? '出题信息未显示' : esc(r.dept)+icon('user')+'<span>'+esc(r.author)+'</span>'
   return `<article>
     <div class="subject">
       <div class="badge ${type}">${icon(type)}</div>
       <div><h3><a href="${route(r,'paper')}">${esc(course)}<small>${esc(level)}</small></a></h3>
-      <div class="meta">${r.yearCandidates ? esc(r.yearCandidates.join('、'))+'<br>' : ''}${esc(meta(r))}</div></div>
+      <div class="meta">${r.yearCandidates ? esc(r.yearCandidates.join('、'))+'<br>' : ''}${esc(period(r))} · <b>${esc(assessment(r))}</b></div></div>
     </div>
-    <button class="bookmark" data-id="${r.id}" aria-label="收藏${esc(course+r.year)}" title="${saved.has(r.id)?'取消收藏':'收藏'}" aria-pressed="${saved.has(r.id)}">${icon('bookmark')}</button>
+    <button class="bookmark" data-id="${r.id}" aria-label="收藏${esc(identity(r))}" title="${saved.has(r.id)?'取消收藏':'收藏'}" aria-pressed="${saved.has(r.id)}">${icon('bookmark')}</button>
     <div class="facts">
+      ${labels(r)}
       <div class="byline">${icon('school')}${byline}</div>
       <div class="topics" title="${esc(r.topics)}">${esc(r.topics)}</div>
     </div>
@@ -111,11 +128,14 @@ function card(r) {
 function render() {
   const norm = s => s.toLowerCase().replace(/[\s–—-]/g,'')
   const words = $('#search').value.trim().split(/\s+/).map(norm)
+  const midterm = $('#examType').value==='期中'
+  $('#variant').disabled = midterm
+  if (midterm) $('#variant').value = ''
   const active = Object.keys(fields).filter(k => $('#'+k).value)
   for (const k of Object.keys(fields)) $('#'+k).classList.toggle('chosen',active.includes(k))
   $('#reset').disabled = !active.length && !$('#search').value
   const found = rows.filter(r=>{
-    const data = norm([r.course,meta(r),r.yearCandidates,r.author,r.dept,r.date,r.topics,r.note].join('|'))
+    const data = norm([identity(r),r.exam,...r.tags,r.author,r.topics,r.note].join('|'))
     return (!favorite() || saved.has(r.id)) && active.every(k=>fieldValues(r,k).includes($('#'+k).value))
       && words.every(w=>data.includes(w))
   })
@@ -160,7 +180,7 @@ function openReader(r, next) {
   $('#reader').hidden = false
   $('.reader-title strong').textContent = r.course
   const exam = document.createElement('span')
-  exam.textContent = assessment(r)
+  exam.textContent = assessment(r)+' · '+r.school
   $('.reader-title small').replaceChildren(period(r), exam)
   $('#modes').innerHTML = Object.keys(modes).filter(k=>k==='paper'||r.answer).map(k=>
     `<a href="${route(r,k)}" aria-current="${mode===k?'page':'false'}">${icon(k)}${modes[k]}</a>`).join('')
@@ -189,7 +209,11 @@ function openReader(r, next) {
 function details() {
   const r = current
   $('#dialogTitle').textContent = r.course
-  const fields = {'出题院系':r.dept,'出题人':r.author,'出题日期':r.date,'考点':r.topics,'原卷说明':r.note}
+  const source = r.examInfo?.school
+  const school = !source ? r.school+'（按目录归属）' : source===r.school ? source : r.school+'（'+source+'校名）'
+  const fields = {'学校':school,'考试类型':r.exam}
+  if (r.tags.length) fields['标签'] = r.tags.join(' · ')
+  Object.assign(fields,{'出题院系':r.dept,'出题人':r.author,'出题日期':r.date,'考点':r.topics,'原卷说明':r.note})
   if (r.yearCandidates) fields['待核学年'] = r.yearCandidates.join('、')
   if (r.answer) fields['参考答案'] = r.credit+'（非官方）'
   $('#description').innerHTML = `<p>${esc(meta(r))}</p><dl>${Object.entries(fields).map(([k,v])=>
