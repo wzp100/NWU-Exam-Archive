@@ -1,0 +1,190 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+  ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  leaf/.style={rectangle,rounded corners=1pt,draw=ink,fill=tealnote!5,inner sep=1pt,minimum size=6.4mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt},
+  arc/.style={-{Stealth[length=2.1mm]},line width=.58pt},
+  thread/.style={-{Stealth[length=1.8mm]},dashed,color=tealnote},
+  edgeval/.style={font=\scriptsize,fill=white,inner sep=1pt}
+}
+\begin{document}
+\input{archive.tex}
+
+\NWPart{前一题组（续）}{第 3 至 7 题}
+\begin{NWQuickList}
+3 & $3$，$H(T(H(T(T(A)))))$，$H$ 取头、$T$ 取尾\\
+4 & 9，451\\
+5 & 14\\
+6 & $2^{k-1}$\\
+7 & cba\\
+\end{NWQuickList}
+\NWSolution{3.}{广义表}长度为 \textbf{3}。只计最外层三个对象。记 $H$ 为取表头、$T$ 为取表尾。先有 $H(T(T(A)))=((a,b),c)$，再去掉其中首项、取表头，故填
+\[
+ \boxed{H(T(H(T(T(A)))))=c}.
+\]
+
+\NWSolution{4.}{完全二叉树}填 \textbf{9、451}。$2^8\le450<2^9$，按根在第 1 层计深度为 9。二叉链表中有 900 个孩子域，449 条树边占用 449 个，其余为空。
+
+\NWSolution{5.}{叶数}填 \textbf{14}。设 0、1 度结点分别为 $x,y$。数边得 $x+y+5+4-1=y+2\times5+3\times4$，消去 $y$ 得 $x=14$。亦可验算 $1+5(2-1)+4(3-1)=14$。
+
+\NWSolution{6.}{层容量}填 \textbf{$2^{k-1}$}。根所在第 1 层只有 1 个位置，每层至多是上一层的两倍，满二叉树取等号。
+
+\NWSolution{7.}{栈的限制}填 \textbf{cba}。若 c 先出，b、a 已依次进栈，随后只能先弹 a 再弹 b。可达序列恰有 bac、bca、abc、acb、cab 五种。
+
+\NWPart{三、应用题}{1．完全二叉树计数　10 分}
+根下标取 1，结点 $i$ 的孩子可能位于 $2i,2i+1$。最后一个有左孩子的下标为 $520/2=260$，最后一个有右孩子的下标为 $\lfloor(520-1)/2\rfloor=259$。
+\begin{center}
+\begin{tabular}{ccc}\toprule
+类型&下标&个数\\\midrule
+叶子&261 至 520&260\\
+度为 1&260&1\\
+度为 2&1 至 259&259\\\bottomrule
+\end{tabular}
+\end{center}
+故所求依次为 \textbf{260、1、259}。核对，和为 520，孩子总数 $1+2\times259=519$，恰为边数。
+
+\NWSolution{2.}{由先序与中序还原森林 · 10 分}将给定序列解释为孩子兄弟二叉树的先序和中序。A 是第一棵树的根，中序在 A 左侧为 BCD，右侧为 FEHJIG。右段先序以 E 开头，其左段为 F，余下 G 的左段为 HJI。再按相同方法递归，恢复下图中的森林。
+
+
+\begin{center}
+\begin{tikzpicture}[x=1.38cm,y=1.38cm]
+\node[ds] (nA) at (1.5,0) {A};
+\node[ds] (nB) at (0.4,-1.1) {B};
+\node[ds] (nC) at (1.5,-1.1) {C};
+\node[ds] (nD) at (2.6,-1.1) {D};
+\node[ds] (nE) at (4.3,0) {E};
+\node[ds] (nF) at (4.3,-1.1) {F};
+\node[ds] (nG) at (6.6,0) {G};
+\node[ds] (nH) at (5.85,-1.1) {H};
+\node[ds] (nI) at (7.35,-1.1) {I};
+\node[ds] (nJ) at (7.35,-2.2) {J};
+\draw (nA) -- (nB);
+\draw (nA) -- (nC);
+\draw (nA) -- (nD);
+\draw (nE) -- (nF);
+\draw (nG) -- (nH);
+\draw (nG) -- (nI);
+\draw (nI) -- (nJ);
+
+\end{tikzpicture}
+\end{center}
+恢复为 $A(B,C,D)$、$E(F)$、$G(H,I(J))$。先序连读为 ABCDEFGHIJ。逐棵按孩子先、根后的顺序读为 \textbf{B C D A F E H J I G}，恰为题给森林中序。
+
+{\heiti\color{key} 转换二叉树口径}\quad 如果题目的“后序”专指相应二叉树的左、右、根遍历，应由下图得到 \textbf{D C B F J I H G E A}，不能将这两个遍历对象混淆。
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=1.02cm]
+\node[ds] (nA) at (2.5,0) {A};
+\node[ds] (nB) at (1,-1) {B};
+\node[ds] (nC) at (2,-2) {C};
+\node[ds] (nD) at (3,-3) {D};
+\node[ds] (nE) at (4,-1) {E};
+\node[ds] (nF) at (3,-2) {F};
+\node[ds] (nG) at (5.5,-2) {G};
+\node[ds] (nH) at (4.6,-3) {H};
+\node[ds] (nI) at (5.6,-4) {I};
+\node[ds] (nJ) at (4.6,-5) {J};
+\draw (nA) -- (nB);
+\draw (nA) -- (nE);
+\draw (nB) -- (nC);
+\draw (nC) -- (nD);
+\draw (nE) -- (nF);
+\draw (nE) -- (nG);
+\draw (nG) -- (nH);
+\draw (nH) -- (nI);
+\draw (nI) -- (nJ);
+
+\end{tikzpicture}
+\end{center}
+\NWSolution{3.}{邻接表与遍历 · 15 分}原表下标从 0 开始，弧结点的第一域为目标下标，第二域为权。按图从左到右读邻接链。
+\begin{enumerate}[label=（\arabic*）]
+\item \textbf{1}。下标 1 只出现于 V1 的第一条弧，权为 6。
+\item \textbf{0}。V8 的邻接链为空。
+\item \textbf{V7}。V5 的目标下标为 2、6，第二条弧权为 24。
+\item \textbf{V1、V2、V3、V8、V5、V7、V4、V6}。
+\item \textbf{V1、V2、V4、V6、V3、V5、V7、V8}。
+\end{enumerate}
+复查时 V1 的直接后继是 V2、V4、V6，广度序列以这三个顶点为第二层。深度优先先沿 V1、V2、V3 到达 V8 再回退。八个表头的出度和为 $3+3+1+1+2+2+1+0=13$。
+
+\newpage
+\begingroup\small
+\setlength{\parskip}{1pt}
+\NWPart{三、应用题（续）}{4．哈夫曼树　15 分}
+按题目给出的次序用 a 至 h 标记字母。下图权值均放大 100 倍以方便核算，左右分支分别为 0、1。每一步把两个最小权合并，小的置左。
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.94cm]
+\node[leaf] (nf) at (0,-2.3) {f\,19};
+\node[leaf] (ng) at (1.55,-2.3) {g\,21};
+\node[ds] (nfg) at (0.775,-1.15) {40};
+\node[leaf] (na) at (3.1,-5.75) {a\,2};
+\node[leaf] (nb) at (4.65,-5.75) {b\,3};
+\node[ds] (nab) at (3.875,-4.6) {5};
+\node[leaf] (nc) at (6.2,-4.6) {c\,6};
+\node[ds] (nabc) at (5.0375,-3.45) {11};
+\node[leaf] (nd) at (7.75,-4.6) {d\,7};
+\node[leaf] (ne) at (9.3,-4.6) {e\,10};
+\node[ds] (nde) at (8.525,-3.45) {17};
+\node[ds] (nabcde) at (6.7813,-2.3) {28};
+\node[leaf] (nh) at (10.85,-2.3) {h\,32};
+\node[ds] (nabcdeh) at (8.8156,-1.15) {60};
+\node[ds] (nfgabcdeh) at (4.7953,0) {100};
+\draw (nfg) -- node[edgeval] {0} (nf);
+\draw (nfg) -- node[edgeval] {1} (ng);
+\draw (nab) -- node[edgeval] {0} (na);
+\draw (nab) -- node[edgeval] {1} (nb);
+\draw (nabc) -- node[edgeval] {0} (nab);
+\draw (nabc) -- node[edgeval] {1} (nc);
+\draw (nde) -- node[edgeval] {0} (nd);
+\draw (nde) -- node[edgeval] {1} (ne);
+\draw (nabcde) -- node[edgeval] {0} (nabc);
+\draw (nabcde) -- node[edgeval] {1} (nde);
+\draw (nabcdeh) -- node[edgeval] {0} (nabcde);
+\draw (nabcdeh) -- node[edgeval] {1} (nh);
+\draw (nfgabcdeh) -- node[edgeval] {0} (nfg);
+\draw (nfgabcdeh) -- node[edgeval] {1} (nabcdeh);
+
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tabular}{crcccrcc}\toprule
+字母&概率&码字&码长&字母&概率&码字&码长\\\midrule
+a&0.02&10000&5&e&0.10&1011&4\\
+b&0.03&10001&5&f&0.19&00&2\\
+c&0.06&1001&4&g&0.21&01&2\\
+d&0.07&1010&4&h&0.32&11&2\\\bottomrule
+\end{tabular}
+\end{center}
+各次合并权为 $5,11,17,28,40,60,100$。除以 100 还原，得
+\[
+\mathrm{WPL}=\frac{5+11+17+28+40+60+100}{100}=\boxed{2.61}.
+\]
+逐叶再算 $5(0.05)+4(0.23)+2(0.72)=2.61$，即每个字母的平均编码长度为 2.61 位。
+
+\NWPart{四、程序设计}{先序求深度 · 10 分}
+{\heiti\color{key} 可以}\quad 遍历时携带当前层号，先以本结点更新最大值，再分别访问左右孩子。仅给一串没有空指针标记的先序字符并不足以唯一求深度，这里使用二叉树的真实链接。
+\begin{Code}
+typedef struct Node {
+    int data;
+    struct Node *l, *r;
+} Node;
+void scan(const Node *p, int level, int *best) {
+    if (!p) return;
+    if (level>*best) *best=level;
+    scan(p->l,level+1,best);
+    scan(p->r,level+1,best);
+}
+int depth(const Node *root) {
+    int best=0;
+    scan(root,1,&best);
+    return best;
+}
+\end{Code}
+根为第 1 层，每下降一条边层号加 1。访问任何结点时传入的正是其层号，因此遍历结束后最大值就是树深。空树返回 0，单结点树返回 1。时间 $O(n)$，递归空间 $O(h)$，其中 $h$ 为树的深度。
+\endgroup
+\end{document}

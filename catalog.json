@@ -3896,9 +3896,9 @@
     "date": "汇编未列",
     "topics": "陶瓷滤波器、线圈电感、普通调幅、单管单调谐电路",
     "note": "高频实验期末回忆截图。2023 年据文件名，课程按同包试卷归为高频电子线路实验，学年和校属待核。未列学期、卷别、分值、开闭卷、印数及考试日期，暂按 A 卷归档。调幅题条件不全，末题仅存题名。",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/高频电子线路实验/学年待核/学期未列/期末/2023年回忆版/A卷",
-    "answer": null,
+    "answer": "exams/高频电子线路实验/学年待核/学期未列/期末/2023年回忆版/A卷参考答案",
     "layout": "v2",
     "examInfo": {
       "school": "汇编未列"
@@ -4506,9 +4506,9 @@
     "examInfo": {
       "school": "原图未显示"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/线性代数/学年待核/学期未列/考试类型未列/残卷/A卷",
-    "answer": null,
+    "answer": "exams/线性代数/学年待核/学期未列/考试类型未列/残卷/A卷参考答案",
     "layout": "v2",
     "tag": "残卷"
   },
@@ -4573,9 +4573,9 @@
       "points": 100,
       "parts": 4
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/经济学原理/学年待核/学期未列/期中/2022年/试卷",
-    "answer": null,
+    "answer": "exams/经济学原理/学年待核/学期未列/期中/2022年/参考答案",
     "layout": "v2",
     "tag": "2022年"
   },
@@ -4619,9 +4619,9 @@
       "points": 100,
       "parts": 3
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/C语言程序设计/学年待核/学期未列/期末/A卷",
-    "answer": null,
+    "answer": "exams/C语言程序设计/学年待核/学期未列/期末/A卷参考答案",
     "layout": "v2"
   },
   {
@@ -4641,8 +4641,8 @@
     },
     "paper": "exams/数据结构/学年待核/学期未列/期末/2022年6月21日邻接表/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/数据结构/学年待核/学期未列/期末/2022年6月21日邻接表/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "2022年6月21日邻接表"
   },
   {
@@ -4662,8 +4662,8 @@
     },
     "paper": "exams/数据结构/学年待核/学期未列/考试类型未列/特殊矩阵与顺序栈/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/特殊矩阵与顺序栈/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "特殊矩阵与顺序栈"
   },
   {
@@ -4708,8 +4708,8 @@
     },
     "paper": "exams/数据结构/学年待核/学期未列/考试类型未列/英文副题与关键路径/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/英文副题与关键路径/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "英文副题与关键路径"
   },
   {
@@ -4731,8 +4731,8 @@
     },
     "paper": "exams/数据结构/学年待核/学期未列/考试类型未列/信息学院2015年6月10日/B卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/信息学院2015年6月10日/B卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "信息学院2015年6月10日"
   },
   {
@@ -4754,8 +4754,8 @@
     },
     "paper": "exams/数据结构/学年待核/学期未列/考试类型未列/信息学院2016年6月8日/B卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/数据结构/学年待核/学期未列/考试类型未列/信息学院2016年6月8日/B卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "信息学院2016年6月8日"
   },
   {
@@ -5070,8 +5070,8 @@
     },
     "paper": "exams/大学语文/学年待核/学期未列/缓考/2022年整理稿/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/大学语文/学年待核/学期未列/缓考/2022年整理稿/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "2022年整理稿"
   },
   {
@@ -5315,10 +5315,10 @@
     "year": "2018–2019"
   },
   {
-    "answer": null,
+    "answer": "exams/计算机网络/学年待核/第1学期/补考/B卷参考答案",
     "author": "赵万青",
     "course": "计算机网络",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "date": "2018-10-23",
     "dept": "原图未显示",
     "exam": "补考",

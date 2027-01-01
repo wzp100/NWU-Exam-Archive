@@ -1,0 +1,184 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+  ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  leaf/.style={rectangle,rounded corners=1pt,draw=ink,fill=tealnote!5,inner sep=1pt,minimum size=6.4mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt},
+  arc/.style={-{Stealth[length=2.1mm]},line width=.58pt},
+  thread/.style={-{Stealth[length=1.8mm]},dashed,color=tealnote},
+  edgeval/.style={font=\scriptsize,fill=white,inner sep=1pt}
+}
+\begin{document}
+\input{archive.tex}
+
+\begingroup\small
+\setlength{\parskip}{1pt}\setlength{\intextsep}{3pt}\setlength{\topsep}{3pt}
+\NWPart{四、构造题}{共 30 分}
+\NWSolution{1.}{前缀编码与字节取整 · 8 分}按题给频数之和为 100，先按 100 个字符计算。反复选当前最小两项合并，边标左 0 右 1。叶子旁字母表示原字符，数字为权值。
+\begin{center}
+\begin{minipage}[c]{.56\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=.90cm]
+\node[leaf] (nb) at (0,-2.3) {b\,20};
+\node[leaf] (nc) at (1.55,-2.3) {c\,24};
+\node[ds] (nbc) at (0.775,-1.15) {44};
+\node[leaf] (ne) at (3.1,-4.6) {e\,5};
+\node[leaf] (nd) at (4.65,-4.6) {d\,6};
+\node[ds] (ned) at (3.875,-3.45) {11};
+\node[leaf] (na) at (6.2,-3.45) {a\,16};
+\node[ds] (neda) at (5.0375,-2.3) {27};
+\node[leaf] (nf) at (7.75,-2.3) {f\,29};
+\node[ds] (nedaf) at (6.3937,-1.15) {56};
+\node[ds] (nbcedaf) at (3.5844,0) {100};
+\draw (nbc) -- node[edgeval] {0} (nb);
+\draw (nbc) -- node[edgeval] {1} (nc);
+\draw (ned) -- node[edgeval] {0} (ne);
+\draw (ned) -- node[edgeval] {1} (nd);
+\draw (neda) -- node[edgeval] {0} (ned);
+\draw (neda) -- node[edgeval] {1} (na);
+\draw (nedaf) -- node[edgeval] {0} (neda);
+\draw (nedaf) -- node[edgeval] {1} (nf);
+\draw (nbcedaf) -- node[edgeval] {0} (nbc);
+\draw (nbcedaf) -- node[edgeval] {1} (nedaf);
+
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.43\linewidth}\centering\small
+\begin{tabular}{crcr}\toprule
+字母&频数&编码&位数贡献\\\midrule
+a&16&101&48\\
+b&20&00&40\\
+c&24&01&48\\
+d&6&1001&24\\
+e&5&1000&20\\
+f&29&11&58\\\bottomrule
+\end{tabular}\end{minipage}
+\end{center}
+合并权依次为 $11,27,44,56,100$，总和 $238$，等于右表最后一列之和，说明带权路径长度和编码总位数吻合。正文需 \textbf{$\lceil238/8\rceil=30$ 字节}，末字节补 2 位，不计码表及元信息。若只给出百分比而总字符数为 $N$，平均码长为 2.38，须按实际频数取 $\lceil2.38N/8\rceil$。
+
+\NWSolution{2.}{Dijkstra · 8 分}以 A 为源点，所有边权非负。每次选择未定点中暂定距离最小者，并仅沿其出边松弛。表项为“当前长度（前驱）”，已定者继续保留。
+\begin{center}
+\begin{tabular}{c|cccc}\toprule
+新确定&B&C&D&E\\\midrule
+A&6(A)&18(A)&$\infty$&16(A)\\
+B&6(A)&18(A)&11(B)&16(A)\\
+D&6(A)&13(D)&11(B)&13(D)\\
+C&6(A)&13(D)&11(B)&13(D)\\
+E&6(A)&13(D)&11(B)&13(D)\\\bottomrule
+\end{tabular}
+\end{center}
+D 归位时 $11+2=13$，同时改善了 C 和 E 的估计。随后二者同距，先后次序可交换。回溯得到
+\begin{center}
+\begin{tabular}{lrlr}\toprule
+路径&长度&路径&长度\\\midrule
+$A\to B$&6&$A\to B\to D$&11\\
+$A\to B\to D\to C$&13&$A\to B\to D\to E$&13\\\bottomrule
+\end{tabular}
+\end{center}
+\par 横边为 $C\to B$，交叉处无顶点。经 E 去 C 长 $13+2=15>13$。
+
+\endgroup
+\newpage
+\NWPart{四、构造题（续）}{}
+\NWSolution{3.}{链地址 · 8 分}对 7 取余，按原次序得到 $2,1,3,6,5,4,4,6$。采用尾插法，同一桶内保持到达顺序。如果使用头插法，两条长度为 2 的链各自反向，等概率平均次数不变。
+\begin{center}
+\begin{tabular}{c|lrr}\toprule
+桶号&链表&成功比较合计&失败比较次数\\\midrule
+0&$\varnothing$&0&0\\
+1&$8$&1&1\\
+2&$2$&1&1\\
+3&$31$&1&1\\
+4&$18\to53$&3&2\\
+5&$19$&1&1\\
+6&$20\to27$&3&2\\\bottomrule
+\end{tabular}
+\end{center}
+等概率成功按 8 个已存关键字平均，失败按 7 个等可能余数平均，只计关键字比较。
+\[
+ \mathrm{ASL}_{s}=\frac{4+2(1+2)}{8}=\boxed{1.25},\qquad
+ \mathrm{ASL}_{u}=\frac{4+2+2}{7}=\boxed{\frac87}.
+\]
+检验失败比较总数恰为所有链长之和 8。若把每次失败最后的空指针判定也计入，长度增加 1，得 $15/7$，不属于通常的关键字比较次数。
+
+\NWSolution{4.}{直接插入与初堆 · 6 分}插入第 2、3、4 项时，将有序前缀内严格大于待插入值的项右移。
+\begin{center}
+\begin{tabular}{c|l}\toprule
+趟&结果，横线标记有序前缀\\\midrule
+1&$\underline{5,24},13,10,53,12,16,20$\\
+2&$\underline{5,13,24},10,53,12,16,20$\\
+3&$\underline{5,10,13,24},53,12,16,20$\\\bottomrule
+\end{tabular}
+\end{center}
+若按常见的原地升序堆排序，每次将堆顶换至末端，因此先建大根堆。从下标 4 逆序到 1，按较大的孩子下筛。
+\begin{center}
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\node[ds] (n53) at (3,0) {53};
+\node[ds] (n24) at (1.35,-1) {24};
+\node[ds] (n16) at (4.65,-1) {16};
+\node[ds] (n20) at (0.4,-2) {20};
+\node[ds] (n5) at (2.3,-2) {5};
+\node[ds] (n12) at (3.7,-2) {12};
+\node[ds] (n13) at (5.6,-2) {13};
+\node[ds] (n10) at (-0.3,-3) {10};
+\draw (n53) -- (n24);
+\draw (n53) -- (n16);
+\draw (n24) -- (n20);
+\draw (n24) -- (n5);
+\draw (n16) -- (n12);
+\draw (n16) -- (n13);
+\draw (n20) -- (n10);
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.50\linewidth}\centering
+\begin{tabular}{c|l}\toprule
+下标&筛后序列\\\midrule
+4&$24,5,13,20,53,12,16,10$\\
+3&$24,5,16,20,53,12,13,10$\\
+2&$24,53,16,20,5,12,13,10$\\
+1&$53,24,16,20,5,12,13,10$\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+初堆的每条父子边上都满足父值大于孩子值，且全部 8 项恰出现一次。
+
+\newpage
+\NWPart{算法题}{图片 16，C17}
+\NWSolution{1.}{递增输出}二叉排序树左子树的值小于根，右子树的值大于根。中序遍历先完成左子树，再处理根和右子树。下列函数用 emit 接收一个值，实际使用可传入打印函数。
+\begin{Code}
+typedef struct Node {
+    int key;
+    struct Node *left, *right;
+} Node;
+void ascending(const Node *p, void (*emit)(int)) {
+    if (!p) return;
+    ascending(p->left,emit);
+    emit(p->key);
+    ascending(p->right,emit);
+}
+\end{Code}
+若左右子树递归输出各自有序，则左序列、根值、右序列相接即为整树的递增序列。空树无输出。若允许重复值，并始终按约定把重复值放在同一侧，则得到非递减序列。每结点处理一次，时间 $O(n)$，调用栈 $O(h)$。
+
+\NWSolution{2.}{简单选择排序}对每个前缀位置，在尚未排序部分中记录最小元素下标，完成一趟后再交换，以减少写入。
+\begin{Code}
+#include <stddef.h>
+void select_sort(int a[], size_t n) {
+    for (size_t i=0; i+1<n; ++i) {
+        size_t k=i;
+        for (size_t j=i+1; j<n; ++j)
+            if (a[j]<a[k]) k=j;
+        if (k!=i) {
+            int x=a[i]; a[i]=a[k]; a[k]=x;
+        }
+    }
+}
+\end{Code}
+第 $i$ 趟开始，前 $i$ 个元素已经是全表最小的 $i$ 项并有序。本趟找到余下部分的最小者放在下标 $i$，故不变式保持。空表、单元素表不进入循环。比较次数为 $n(n-1)/2$，至多交换 $n-1$ 次，时间 $\Theta(n^2)$，额外空间 $O(1)$。
+
+\NWTip{核对}{独立验算采用含重复值的 8 元数组，所有元素从 $-1,0,1$ 中取。共 $3^8=6561$ 组。把各组建成二叉排序树后的中序输出、简单选择排序的结果与库排序结果逐项比较。}
+\end{document}

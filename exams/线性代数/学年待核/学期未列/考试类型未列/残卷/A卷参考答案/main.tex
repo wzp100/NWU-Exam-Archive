@@ -1,0 +1,92 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{残页仅有第三大题第 11 至 16 题。以下按实数域给出非官方参考解答，第 1 至 10 题缺失。}
+\NWPart{三、综合题}{每题 10 分，共 60 分}
+\NWSolution{11.}{按列的多线性展开}
+记 $u=(1,1,1,1)^{\mathrm T}$，$e_i$ 为第 $i$ 个单位列向量，$d=(x,-x,y,-y)$。第 $i$ 列为 $u+d_ie_i$。分别从各列中选一项，按行列式对列的线性展开。
+\NWStep{按选取次数分类}
+若选了两次或更多次 $u$，则出现相同列，该项为零。若一次也未选，得到对角行列式 $\prod_i d_i$。若只在第 $i$ 列选了 $u$，沿其他列展开，余下因子为 $u_i=1$。于是
+\[
+ D=\prod_i d_i+\sum_{i=1}^4\prod_{j\ne i}d_j
+ =x^2y^2+xy^2-xy^2+x^2y-x^2y=\boxed{x^2y^2}.
+\]
+全程未除以 $x$ 或 $y$。其中之一为零时原行列式有相同的两行，结果仍成立。
+
+\NWSolution{12.}{用矩阵方程构造逆}
+要使 $(A+2E)(cE-A)$ 成为单位阵的非零倍数，利用 $A^2=A+2E$ 展开得
+\[
+ (A+2E)(cE-A)=(c-3)A+(2c-2)E.
+\]
+取 $c=3$，乘积为 $4E$。两因子都是 $A$ 的多项式，互换次序乘积仍为 $4E$。所以 $A+2E$ 非奇异，且
+\[
+ \boxed{(A+2E)^{-1}=\tfrac14(3E-A)} .
+\]
+
+\NWSolution{13.}{线性表示的存在性与唯一性}
+写 $\beta=\sum_{i=1}^3c_i\alpha_i$，令 $s=c_1+c_2+c_3$。三个坐标方程及其和为
+\[
+ s+\lambda c_i=\beta_i\quad(i=1,2,3),\qquad
+ (\lambda+3)s=\lambda+\lambda^2.
+\]
+\NWStep{（1）唯一表示}
+若 $\lambda\ne0,-3$，先由和式求出 $s=\lambda(1+\lambda)/(\lambda+3)$，再由 $c_i=(\beta_i-s)/\lambda$ 唯一求得
+\[
+ (c_1,c_2,c_3)=\frac{(-\lambda-1,\ 2,\ \lambda^2+2\lambda-1)}{\lambda+3}.
+\]
+代回左边三式，依次得到 $0,\lambda,\lambda^2$。
+\NWStep{（2）表示不唯一}
+$\lambda=0$ 时 $\beta=0$，三个坐标方程都化为 $s=0$。解为 $(u,v,-u-v)$，$u,v$ 可任取，故有无穷多种表示。
+\NWStep{（3）不能表示}
+$\lambda=-3$ 时和式变为 $0=6$，矛盾。因此无解。
+\newpage
+\NWContinue{三、综合题}
+\NWSolution{14.}{由原向量组的线性无关性比较系数}
+设新向量组存在零线性组合，展开可得
+\[
+ \begin{aligned}
+ 0&=a(\alpha_1+\alpha_2)+b(\alpha_2+\alpha_3)+c(\alpha_3+\alpha_1)\\
+  &=(a+c)\alpha_1+(a+b)\alpha_2+(b+c)\alpha_3.
+ \end{aligned}
+\]
+由原向量组线性无关，$a+c=a+b=b+c=0$，所以 $b=c=-a$，进而 $-2a=0$，即 $a=b=c=0$。故新向量组\textbf{线性无关}。另验其在原三向量所张成空间中的坐标矩阵行列式为
+\[
+ \begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=2\ne0.
+\]
+
+\NWSolution{15.}{构造标准正交特征向量组}
+观察各行的比例关系，
+\[
+ 2E-A=\begin{pmatrix}1&2&-2\\2&4&-4\\-2&-4&4\end{pmatrix}
+ =uu^{\mathrm T},\qquad u=(1,2,-2)^{\mathrm T}.
+\]
+由于 $u^{\mathrm T}u=9$，有 $Au=(2-9)u=-7u$。当 $u^{\mathrm T}v=0$ 时，$Av=2v$，故与 $u$ 垂直的平面是特征值 $2$ 的特征子空间。在其中取
+\[
+ v=(0,1,1)^{\mathrm T},\qquad w=(4,-1,1)^{\mathrm T}.
+\]
+检查可知 $u,v,w$ 两两正交，模长分别为 $3,\sqrt2,3\sqrt2$。将三列单位化得
+\[
+ Q=\begin{pmatrix}
+ 1/3&0&4/(3\sqrt2)\\
+ 2/3&1/\sqrt2&-1/(3\sqrt2)\\
+ -2/3&1/\sqrt2&1/(3\sqrt2)
+ \end{pmatrix},\qquad
+ \boxed{Q^{-1}AQ=Q^{\mathrm T}AQ=\operatorname{diag}(-7,2,2)}.
+\]
+\NWStep{验算}
+$Q^{\mathrm T}Q=E$，$Q^{\mathrm T}u=(3,0,0)^{\mathrm T}$，代入 $A=2E-uu^{\mathrm T}$ 即得上式。特征值乘积为 $-28$，与 $\det A$ 相等。同一特征子空间可另选标准正交基。
+
+\NWSolution{16.}{交叉项系数与二次型惯性}
+交叉项系数各取一半，得 $f=X^{\mathrm T}BX$，其中
+\[
+ B=\begin{pmatrix}-1&2&2\\2&-1&-2\\2&-2&-1\end{pmatrix}
+   =E-2rr^{\mathrm T},\qquad r=(-1,1,1)^{\mathrm T}.
+\]
+在 $r$ 方向上，特征值为 $1-2r^{\mathrm T}r=-5$。在 $r$ 的二维正交补中，特征值均为 $1$。所以正、负惯性指数分别为 $2,1$，该二次型\textbf{不定，秩为 3}。
+
+验算 $f(1,0,0)=-1$、$f(1,1,0)=2$，可同时取正、负值。直接展开 $\det B=-5\ne0$ 也验证了满秩。
+\end{document}

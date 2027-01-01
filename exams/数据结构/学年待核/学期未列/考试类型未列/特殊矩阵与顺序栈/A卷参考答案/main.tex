@@ -1,0 +1,122 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+  ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  leaf/.style={rectangle,rounded corners=1pt,draw=ink,fill=tealnote!5,inner sep=1pt,minimum size=6.4mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt},
+  arc/.style={-{Stealth[length=2.1mm]},line width=.58pt},
+  thread/.style={-{Stealth[length=1.8mm]},dashed,color=tealnote},
+  edgeval/.style={font=\scriptsize,fill=white,inner sep=1pt}
+}
+\newcommand{\ttt}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\input{archive.tex}
+
+\NWPart{一、简答题}{每题 5 分}
+\NWSolution{1.}{利用重复与零元}对 $n$ 阶方阵，按行排列，下标从 0 开始，可答下列三类。
+\begin{enumerate}[label=（\arabic*）]
+\item 对称矩阵中 $a_{ij}=a_{ji}$。保存含对角线的下三角，共 $n(n+1)/2$ 项。若 $i\ge j$，位置为 $i(i+1)/2+j$，否则先交换 $i,j$。
+\item 下三角矩阵将下三角含主对角按行存放，严格上三角均为零，无需分配。若上方为统一的非零常量，则另用一个位置保存该常量。
+\item 三对角矩阵只保存 $|i-j|\le1$ 的三条对角线，合计 $n+(n-1)+(n-1)=3n-2$ 项。其余元素按零返回。
+\end{enumerate}
+
+\NWSolution{2.}{对应关系}以左孩子、右兄弟规则转换。树或森林的先根序列等于相应二叉树先序。树的后根序列及森林的中序（依次对每棵树作后根遍历）等于相应二叉树中序。因为左子树代表全部孩子形成的森林，右子树代表剩余兄弟。先根先访问根，后根则先访问孩子，最后都要处理右边的兄弟。
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\node[ds] (nA) at (1,0) {A};
+\node[ds] (nB) at (0,-1) {B};
+\node[ds] (nC) at (2,-1) {C};
+\draw (nA) -- (nB);
+\draw (nA) -- (nC);
+
+\end{tikzpicture}
+\hspace{9mm}\raisebox{5mm}{$\Longrightarrow$}\hspace{9mm}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\node[ds] (nA) at (1,0) {A};
+\node[ds] (nB) at (0,-1) {B};
+\node[ds] (nC) at (1,-2) {C};
+\draw (nA) -- (nB);
+\draw (nB) -- (nC);
+
+\end{tikzpicture}
+\hspace{7mm}\begin{minipage}[b]{.42\linewidth}
+原树先根 A B C，后根 B C A。转换后先序 A B C，中序 B C A，后序 C B A。
+\end{minipage}
+\end{center}
+
+\NWSolution{3.}{树形和目标位置}命中根时只需一次比较，单次最好为 $\Theta(1)$。平衡的树高为 $\Theta(\log n)$，成功查找的等概率平均比较次数也是对数量级。若有序插入后退化为单链，最深结点比较 $n$ 次，等概率成功 ASL 为 $(1+\cdots+n)/n=(n+1)/2$，最坏为线性。
+
+\NWSolution{4.}{访问标志}最初将所有标志置为假。首次发现时立即置真，再递归或入队。对标志已真的顶点跳过，可避免重复和环路。一次搜索结束后检查余下未访问顶点，即可覆盖不连通的图。
+
+\newpage
+\NWPart{二、单项选择题}{第 8 题仅按可见条件推导}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&C&B&B*&C&B&C*&C&缺项&B&D\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{随机访问}元素地址为基址加下标偏移量与单元长度之积，一次计算即可到达。
+
+\NWSolution{2.}{普通二叉树}从第 1 层至第 $k$ 层各需至少一个结点。单支链正好能达到 $k$ 个，题目未限完全二叉树。
+
+\NWSolution{3.}{有向条件}题首“有向图”“弧”和“出度”一致，每条弧贡献一个出度，总和为 $e$。原题中途写“无向图”，若改问无向图的度数总和才是 D，即 $2e$。
+
+\NWSolution{4.}{邻接表}每条有向边对应起点链中的一个表结点。表头数是顶点数。
+
+\NWSolution{5.}{指针计数}$kn$ 个域有 $n-1$ 个存树边，剩 $(k-1)n+1$。令 $k=2$ 可回到 $n+1$。
+
+\NWSolution{6.}{完全二叉树编号}从 1 开始，$i\ge2$ 时为 $\lfloor i/2\rfloor$，按整数除法选 C。根 $i=1$ 没有双亲，0 可作为哨兵。
+
+\NWSolution{7.}{高度}因 $2^6\le78<2^7$，前六层最多容 63 项，尚有 15 项落在第 7 层。
+
+\NWSolution{8.}{平均长度}若问使查找成功的期望比较次数最小，从表首开始查找应按概率递减排成 \textbf{b、e、a、d、c}。相邻逆序交换会减少较大概率与较小概率之差。最小期望 $0.35+2(0.25)+3(0.20)+4(0.15)+5(0.05)=2.30$，穷举 $5!=120$ 种排列一致。若从表尾开始查，物理存放顺序反向。
+
+\NWSolution{9.}{等概率顺序查找}第 $i$ 项需要 $i$ 次，$\sum_{i=1}^n i/n=(n+1)/2$。
+
+\NWSolution{10.}{固定比较次数}简单选择每趟扫完剩余区间，比较 $(n-1)+\cdots+1=n(n-1)/2$ 次。常规归并遇一侧先耗尽就停止比较，次数随排列而变。
+
+\newpage
+\NWNote{现存题页由第二大题转至第四大题，第三大题未见。}
+\NWPart{四、填空题}{按原题顺序列出 10 空}
+\begin{NWQuickList}
+1 & 构造散列函数、处理冲突\\
+2 & \texttt{++S->top;}\quad \texttt{S->s[S->top] = x;}\\
+3 & $2^{k-1}$\\
+4 & 第 $\lfloor k/2\rfloor$ 个结点\\
+5 & 50，100\\
+6 & $\Theta(n^2)$，$\Theta(n\log n)$\\
+\end{NWQuickList}
+\NWSolution{1.}{散列技术}\textbf{构造合适的散列函数、选择冲突处理方法}。前者尽量把关键字均匀映射到可用地址，后者保证同址的不同关键字仍可被插入和查到。
+
+\NWSolution{2.}{进栈}约定 \ttt{top} 为栈顶元素的下标，空栈为 $-1$。容量为 100，最后一个合法下标为 99。依次填写
+\begin{Code}
+++S->top;
+S->s[S->top] = x;
+\end{Code}
+原片的条件缺左括号，m 未在片段中定义。补全可编译示例如下，额外防止空指针和超出容量的写入。
+\begin{Code}
+#include <stdio.h>
+typedef struct { int s[100]; int top; } sqstack;
+void push(sqstack *S, int x) {
+    if (!S || S->top >= 99) { printf("overflow"); return; }
+    ++S->top;
+    S->s[S->top] = x;
+}
+\end{Code}
+空栈第一次写到下标 0。从 98 开始再压一次写入 99，再压则报告满，栈顶和内容不变。每次时间、辅助空间均为常数。
+
+\NWSolution{3.}{完全二叉树}填 \textbf{$2^{k-1}$}。前 $k-1$ 层已满，第 $k$ 层至少一个，合计 $(2^{k-1}-1)+1$。若 $k=1$ 即单个根。
+
+\NWSolution{4.}{建初堆}填 \textbf{第 $\lfloor k/2\rfloor$ 个结点}。不超过 $k$ 的最大偶数下标是最后一个左孩子，双亲下标取其一半。从该双亲开始，逆序向根下筛。
+
+\NWSolution{5.}{哈夫曼树}填 \textbf{50、100}。二元哈夫曼树只有度为 0、2 的结点。记数目为 $n_0,n_2$，则 $n_0+n_2=99$，$2n_2=98$，得 $n_2=49$。有 $2\times99-98=100$ 个空指针域，也等于 $2n_0$。
+
+\NWSolution{6.}{快速排序}填 \textbf{$\Theta(n^2)$、$\Theta(n\log n)$}。当每次枢轴都为极值，代价为 $\sum_{j=1}^{n-1}j$。随机互异关键字或随机选枢轴时，一对秩为 $i<j$ 的关键字直接比较的概率是 $2/(j-i+1)$。将此概率对所有数对求和得 $2(n+1)H_n-4n$，为 $n\log n$ 量级，$H_n=\sum_{j=1}^n1/j$。
+\end{document}

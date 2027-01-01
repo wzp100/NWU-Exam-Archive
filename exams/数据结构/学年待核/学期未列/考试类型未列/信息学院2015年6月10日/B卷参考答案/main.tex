@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+\tikzset{
+  ds/.style={circle,draw=ink,text=black,inner sep=1pt,minimum size=6.2mm,font=\small},
+  leaf/.style={rectangle,rounded corners=1pt,draw=ink,fill=tealnote!5,inner sep=1pt,minimum size=6.4mm,font=\small},
+  val/.style={font=\small,fill=white,inner sep=1.2pt},
+  arc/.style={-{Stealth[length=2.1mm]},line width=.58pt},
+  thread/.style={-{Stealth[length=1.8mm]},dashed,color=tealnote},
+  edgeval/.style={font=\scriptsize,fill=white,inner sep=1pt}
+}
+\begin{document}
+\input{archive.tex}
+
+\begingroup\small
+\setlength{\parskip}{1pt}
+\NWPart{第一组}{原图 13}
+\NWSolution{1.}{左孩子与右兄弟}两棵树的根 A、G 互为兄弟，G 为 A 的右孩子。原树中每个结点的第一个孩子改接左指针，其余兄弟按从左到右顺序由右指针串联。
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=.83cm]
+\node[ds] (nA) at (3.75,0) {A};
+\node[ds] (nB) at (1.85,-1) {B};
+\node[ds] (nC) at (2.9,-2) {C};
+\node[ds] (nD) at (1.9,-3) {D};
+\node[ds] (nE) at (2.9,-4) {E};
+\node[ds] (nF) at (3.9,-5) {F};
+\node[ds] (nG) at (5.65,-1) {G};
+\node[ds] (nH) at (4.65,-2) {H};
+\node[ds] (nI) at (3.65,-3) {I};
+\node[ds] (nJ) at (4.65,-4) {J};
+\node[ds] (nK) at (5.65,-5) {K};
+\draw (nA) -- (nB);
+\draw (nA) -- (nG);
+\draw (nB) -- (nC);
+\draw (nC) -- (nD);
+\draw (nD) -- (nE);
+\draw (nE) -- (nF);
+\draw (nG) -- (nH);
+\draw (nH) -- (nI);
+\draw (nI) -- (nJ);
+\draw (nJ) -- (nK);
+
+\end{tikzpicture}
+\hspace{7mm}
+\begin{minipage}[b]{.43\linewidth}
+{\heiti\color{key} 左链}\quad $A\to B$、$C\to D$、$G\to H$、$H\to I$。
+
+{\heiti\color{key} 右链}\quad $A\to G$、$B\to C$、$D\to E\to F$、$I\to J\to K$。
+
+共 11 个结点、10 条二叉树边。还原时从 A 的右链重获 G，分别沿孩子的兄弟链便能核实原图。\par\vspace{3mm}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{tabular}{ll}\toprule
+按转换后的二叉树读&结果\\\midrule
+先序，根左右&A B C D E F G H I J K\\
+中序，左根右&B D E F C A I J K H G\\
+后序，左右根&F E D C B K J I H G A\\\bottomrule
+\end{tabular}
+\end{center}
+\NWTip{核对}{题面把三种顺序都写成“森林”的遍历。通常森林的先序与中序对应上表前两行。若“后序”指依次对森林中各棵原树作后根遍历，则结果为 B D E F C A I J K H G，即上表中序。第三行特指转成二叉树之后的后序。}
+
+\NWSolution{2.}{Kruskal 算法}将 10 条边按权从小到大依次考查。当一条边两端已在同一分量时，加入会成环，应跳过。权为 3 的两条边先取 $(1,2)$。
+\begin{center}
+\begin{minipage}{.41\linewidth}\centering
+\begin{tikzpicture}[x=.95cm,y=.85cm]
+\node[ds] (n1) at (2,0) {1};
+\node[ds] (n2) at (0,-1.4) {2};
+\node[ds] (n3) at (2,-2.65) {3};
+\node[ds] (n4) at (4,-1.4) {4};
+\node[ds] (n5) at (0,-4.1) {5};
+\node[ds] (n6) at (4,-4.1) {6};
+
+\draw[very thick,ink] (n1) -- node[val] {3} (n2);
+\draw[very thick,ink] (n1) -- node[val] {2} (n3);
+\draw[densely dashed,gray] (n1) -- node[val] {6} (n4);
+\draw[densely dashed,gray] (n2) -- node[val] {3} (n3);
+\draw[densely dashed,gray] (n2) -- node[val] {6} (n5);
+\draw[densely dashed,gray] (n3) -- node[val] {6} (n4);
+\draw[very thick,ink] (n3) -- node[val] {4} (n5);
+\draw[densely dashed,gray] (n3) -- node[val] {5} (n6);
+\draw[very thick,ink] (n4) -- node[val] {1} (n6);
+\draw[very thick,ink] (n5) -- node[val] {1} (n6);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.56\linewidth}\centering
+\begin{tabular}{ccc}\toprule
+边&权&动作\\\midrule
+$(4,6)$&1&接受\\
+$(5,6)$&1&接受\\
+$(1,3)$&2&接受\\
+$(1,2)$&3&接受\\
+$(2,3)$&3&舍去，成环\\
+$(3,5)$&4&接受，连通\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+图中粗实线即所选 5 条边，总权 \textbf{$1+1+2+3+4=11$}。也可用 $(2,3)$ 换 $(1,2)$，等权并不影响总和。独立枚举 121 棵生成树，最小权只由这两个方案达到。
+
+\endgroup
+\newpage
+\NWPart{第一组（续）}{}
+\NWSolution{3.}{哈夫曼合并}权值从小到大选取，每次合并后重新排序。方框为原权，圆圈为内部权，左右分别记 0、1。
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=1.12cm]
+\node[leaf] (na) at (0,-2.3) {20};
+\node[leaf] (ne) at (1.55,-3.45) {10};
+\node[leaf] (nf) at (3.1,-3.45) {12};
+\node[ds] (nef) at (2.325,-2.3) {22};
+\node[ds] (naef) at (1.1625,-1.15) {42};
+\node[leaf] (nd) at (4.65,-2.3) {25};
+\node[leaf] (nb) at (6.2,-3.45) {15};
+\node[leaf] (nc) at (7.75,-3.45) {18};
+\node[ds] (nbc) at (6.975,-2.3) {33};
+\node[ds] (ndbc) at (5.8125,-1.15) {58};
+\node[ds] (naefdbc) at (3.4875,0) {100};
+\draw (nef) -- node[edgeval] {0} (ne);
+\draw (nef) -- node[edgeval] {1} (nf);
+\draw (naef) -- node[edgeval] {0} (na);
+\draw (naef) -- node[edgeval] {1} (nef);
+\draw (nbc) -- node[edgeval] {0} (nb);
+\draw (nbc) -- node[edgeval] {1} (nc);
+\draw (ndbc) -- node[edgeval] {0} (nd);
+\draw (ndbc) -- node[edgeval] {1} (nbc);
+\draw (naefdbc) -- node[edgeval] {0} (naef);
+\draw (naefdbc) -- node[edgeval] {1} (ndbc);
+
+\end{tikzpicture}
+\end{center}
+合并 $10+12=22$，$15+18=33$，$20+22=42$，$25+33=58$，$42+58=100$。
+\[
+\mathrm{WPL}=22+33+42+58+100=\boxed{255}.
+\]
+核对根到叶的边数，$2(20+25)+3(10+12+15+18)=255$。
+
+\NWSolution{4.}{线性探测}探测步长为 1，越过下标 9 后回到 0。初址为 $4,3,0,4,6,3$，冲突时 74 依次试 $4,5$，52 依次试 $3,4,5,6,7$。最终表为
+\begin{center}
+\begin{tabular}{|*{10}{c|}}\hline
+\makebox[9mm]{0}&\makebox[9mm]{1}&\makebox[9mm]{2}&\makebox[9mm]{3}&\makebox[9mm]{4}&\makebox[9mm]{5}&\makebox[9mm]{6}&\makebox[9mm]{7}&\makebox[9mm]{8}&\makebox[9mm]{9}\\\hline
+\rule{0pt}{5mm}63&--&--&38&25&74&48&52&--&--\\\hline
+\end{tabular}
+\end{center}
+按输入次序逐个查回所需探测次数为 $1,1,1,2,1,5$，等概率成功平均长度
+\[
+ \mathrm{ASL}_{\rm succ}=(1+1+1+2+1+5)/6=\boxed{11/6}.
+\]
+失败的起始地址只可能由余数 0 至 6 产生，各入口等概率，计最后的空槽。
+\begin{center}
+\begin{tabular}{c|rrrrrrr}\toprule
+初址&0&1&2&3&4&5&6\\\midrule
+首个空槽&1&1&2&8&8&8&8\\
+探测次数&2&1&1&6&5&4&3\\\bottomrule
+\end{tabular}
+\end{center}
+所以 \textbf{$\mathrm{ASL}_{\rm fail}=22/7$}。若只算与非空关键字比较，则为 $15/7$。另若假定 10 个物理地址都可等概率作为初址，增加 $2,1,1$ 得 $26/10$，这是不同的分布。
+
+\NWSolution{5.}{排序前三趟}直接插入从第 2 项开始，简单选择每趟把最小项交换至未排序段首。等长的相同内容照记，标出本趟结束的有序前缀。
+\begin{center}\small
+\begin{tabular}{c|l|l}\toprule
+趟&直接插入&简单选择\\\midrule
+1&$\underline{10,18},4,3,6,12,1,9,18,8$&$\underline{1},18,4,3,6,12,10,9,18,8$\\
+2&$\underline{4,10,18},3,6,12,1,9,18,8$&$\underline{1,3},4,18,6,12,10,9,18,8$\\
+3&$\underline{3,4,10,18},6,12,1,9,18,8$&$\underline{1,3,4},18,6,12,10,9,18,8$\\\bottomrule
+\end{tabular}
+\end{center}
+插入第一趟无需移动，选择第三趟也无需交换，仍各计一趟。
+\newpage
+\NWPart{第二组}{图片 14，C17}
+\NWSolution{1.}{二叉树高度}空树高度为零，非空树的高度等于两个子树中较高者加一。函数读孩子指针，不改变原树。
+\begin{Code}
+typedef struct Tree {
+    int data;
+    struct Tree *left, *right;
+} Tree;
+int height(const Tree *p) {
+    if (!p) return 0;
+    int l=height(p->left), r=height(p->right);
+    return 1+(l>r ? l : r);
+}
+\end{Code}
+{\heiti\color{key} 正确性}\quad 单个叶结点左右都为空，得到 1。若左右子树的高度都正确，任何从根到叶的路径只会走入一侧，故最长路径的结点数就是左右最大值加 1。有限树递归必然在空指针处结束。
+
+{\heiti\color{key} 开销与验算}\quad 每个非空结点处理一次，时间 $\Theta(n)$，调用栈 $O(h)$。第一组转换图从 A 到 F 和从 A 到 K 都有 6 层，程序返回 6。若课程按边数定义，非空树的结果减 1。
+
+\NWSolution{2.}{有序顺序表的折半查找}设数组按不减次序排列，内部下标从 0 开始，成功返回从 1 开始的位置，失败返回 0。采用左闭右开候选区间，避免无符号下标在 0 处减 1。
+\begin{Code}
+#include <stddef.h>
+size_t locate(const int a[], size_t n, int key) {
+    size_t lo=0, hi=n;
+    while (lo<hi) {
+        size_t m=lo+(hi-lo)/2;
+        if (a[m]==key) return m+1;
+        if (a[m]<key) lo=m+1;
+        else hi=m;
+    }
+    return 0;
+}
+\end{Code}
+{\heiti\color{key} 区间不变式}\quad 尚未命中时，若目标存在，至少一个副本仍在 $[lo,hi)$ 内。中间项过小则它及左边均排除，过大则它及右边均排除。每次区间严格缩短，最终区间为空时返回 0 正确。若有重复，返回其中一个命中位置。
+
+{\heiti\color{key} 开销与验算}\quad 时间 $O(\log n)$，辅助空间 $O(1)$。例如数组 $(4,7,10,18)$ 找 7，首先查看 10，继而查看 7，返回 2。找 9 最终区间为空，返回 0。另对空表到长度 127 的偶数表，用逐项判定法复查每个整数测试值。
+\end{document}

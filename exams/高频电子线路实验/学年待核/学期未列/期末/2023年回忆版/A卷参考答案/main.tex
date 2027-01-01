@@ -1,0 +1,104 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWPart{1　陶瓷滤波器}{}
+\NWSolution{（1）}{压电选频}外加交变电压使压电陶瓷发生机械振动，机械振动又能产生电信号。利用特定振动模式的谐振、反谐振和谐振器之间的耦合，使目标频带的信号通过，衰减带外信号。
+
+\NWSolution{（2）}{电路符号与等效电路}图左上为常见三端器件的连接示意，左下为单个压电谐振元件的符号。右图是一个振动模式附近的两端等效模型。实际滤波器的耦合方式及引脚须由具体型号确定。
+\begin{NWFigure}{陶瓷滤波器与单个压电谐振元件的等效模型}
+\begin{tikzpicture}[font=\small,semithick]
+\draw (-1.1,0.7) rectangle (1.1,1.55);
+\node at(0,1.125){陶瓷滤波器};
+\draw (-1.1,1.125)--(-1.9,1.125)node[left]{入}
+ (1.1,1.125)--(1.9,1.125)node[right]{出}
+ (0,.7)--(0,.2) (-.28,.2)--(.28,.2);
+\node[right] at(.25,.42){公共端};
+\draw (-1.5,-.83)--(-.47,-.83) (-.47,-1.33)--(-.47,-.33)
+ (-.31,-1.2) rectangle (.31,-.46)
+ (.47,-1.33)--(.47,-.33) (.47,-.83)--(1.5,-.83);
+\begin{scope}[shift={(4.4,0)}]
+\draw (-.65,0)--(0,0)--(0,.9)--(.46,.9)
+ (.46,.72)rectangle(1.32,1.08) (1.32,.9)--(1.86,.9)
+ arc(180:0:.21)arc(180:0:.21)arc(180:0:.21)arc(180:0:.21)
+ --(4.15,.9) (4.15,.57)--(4.15,1.23) (4.35,.57)--(4.35,1.23)
+ (4.35,.9)--(5.03,.9)--(5.03,-.83)--(2.63,-.83)
+ (2.63,-1.16)--(2.63,-.50) (2.43,-1.16)--(2.43,-.50)
+ (2.43,-.83)--(0,-.83)--(0,0) (5.03,0)--(5.68,0);
+\foreach \x in {0,5.03}\fill (\x,0) circle(1.4pt);
+\node at(.89,1.45){$R_m$}; \node at(2.70,1.45){$L_m$};
+\node at(4.25,1.58){$C_m$};\node at(2.53,-.21){$C_0$};
+\end{scope}
+\end{tikzpicture}
+\end{NWFigure}
+$R_m,L_m,C_m$ 分别描述损耗、惯性和弹性，$C_0$ 是电极间静电电容。忽略小损耗，令串联支路电抗为零得 $f_s$，令两支路总电纳为零得 $f_p$，
+\[
+ f_s=\frac1{2\pi\sqrt{L_m C_m}},\qquad f_p=f_s\sqrt{1+C_m/C_0}.
+\]
+因电容均为正，反谐振频率略高于串联谐振频率。
+
+\NWSolution{（3）}{实验中的作用}典型用法是在接收机混频后的中频通道选出所需中频，抑制相邻信道和不需要的混频产物。原稿未附实验指导书或器件清单，无法确定本课程具体哪次实验采用了该器件。
+
+\NWPart{2　线圈电感}{}
+\NWSolution{制作示例}{单层空心线圈}设平均直径 $D$、绕组长度 $\ell$ 均以厘米计。用单层圆柱线圈近似式估算匝数，选取 $D=\ell=1\,\mathrm{cm}$，
+\[
+ L\,(\mu\mathrm H)\simeq\frac{0.01D N^2}{\ell/D+0.44},\qquad
+ N\simeq\sqrt{\frac{4.7(1+0.44)}{0.01}}=26.02 .
+\]
+取 26 匝，匝距约 $0.385\,\mathrm{mm}$，选含漆外径小于此值的漆包线在绝缘骨架上均匀绕制，固定两端、去除端部漆层。复算约 $4.694\,\mu\mathrm H$。实际要扣除引线影响后测量，偏大可稍拉开，偏小可压紧或增匝，最后复测。
+
+\newpage
+\NWPart{3　AM 信号}{}
+\NWSolution{（1）}{信号发生器设定与调制度}设普通正弦调幅，载波峰值为 $A_c$，调制度 $0\le m\le1$。在发生器的 AM 模式设置如下参数，调制度一栏需另给数值或由示波器反求。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule 载波 & 载波幅度 & 内调制波 & AM 深度\\\midrule
+正弦 $480\,\mathrm{kHz}$ & $5\,\mathrm V$（口径待核） & 正弦 $870\,\mathrm{Hz}$ & $100m\,\%$\\\bottomrule
+\end{tabular}
+\end{center}
+若 5 V 指峰值、峰峰值或有效值，$A_c$ 分别为 $5,\,2.5,\,5\sqrt2\,\mathrm V$。取两初相均为零，$t$ 以秒计，有
+\[
+ u(t)=A_c[1+m\cos(2\pi\cdot870t)]\cos(2\pi\cdot480000t).
+\]
+上包络最大、最小值为 $E_\pm=A_c(1\pm m)$，两式相减再除以和，得
+$\boxed{m=(E_+-E_-)/(E_++E_-)}$。同用局部峰峰值也成立。仅凭两个频率及载波幅度不能算出 $m$。
+
+\NWSolution{（2）}{示波器上的波形}包络周期 $T_m=1/870\approx1.1494\,\mathrm{ms}$，载波周期 $T_c\approx2.0833\,\mu\mathrm s$。仅为示范，令 $A_c=5\,\mathrm V$、$m=0.5$，包络极值为 $7.5$ 与 $2.5\,\mathrm V$，代回上式得 $0.5$。
+\begin{NWFigure}{示例。左图以浅色表示密集载波范围，右图将起点附近的三个载波周期展开。}
+\begin{tikzpicture}[font=\footnotesize,>=Stealth]
+\begin{scope}[x=4.7cm,y=.192cm]
+\fill[tealnote!12] plot[domain=0:1,samples=120](\x,{5+2.5*cos(360*\x)})
+ -- plot[domain=1:0,samples=120](\x,{-5-2.5*cos(360*\x)})--cycle;
+\foreach \sg in {-1,1}\draw[ink,thick]plot[domain=0:1,samples=120](\x,{\sg*(5+2.5*cos(360*\x))});
+\draw[->] (0,-8.3)--(0,9)node[above]{$u/\mathrm V$};
+\draw[->] (0,0)--(1.1,0)node[right]{$t/\mathrm{ms}$};
+\foreach \y in {-7.5,-2.5,0,2.5,7.5}\draw(0,\y)node[left]{$\y$}--(.015,\y);
+\draw[dashed](0,2.5)--(.5,2.5)--(.5,-7.9)node[below]{0.5747};
+\draw[dashed](1,7.5)--(1,-7.9)node[below]{1.1494};
+\end{scope}
+\begin{scope}[shift={(7.9,0)},x=.78cm,y=.192cm]
+\draw[->] (0,-8.3)--(0,9)node[above]{$u/\mathrm V$};
+\draw[->] (0,0)--(6.8,0)node[right]{$t/\mu\mathrm s$};
+\foreach \y in {-7.5,0,7.5}\node[left]at(0,\y){$\y$};
+\foreach \x in {2.0833,4.1667,6.25}\draw[dashed](\x,7.5)--(\x,-7.9)node[below]{$\x$};
+\draw[thick,ink] plot[domain=0:6.25,samples=180](\x,{(5+2.5*cos(.3132*\x))*cos(172.8*\x)});
+\end{scope}
+\end{tikzpicture}
+\end{NWFigure}
+
+\NWSolution{（3）}{若指频谱分析仪}用积化和差展开，上下边频各距载频 $0.87\,\mathrm{kHz}$，单边峰值均为 $mA_c/2$。上例的三条谱线如下。
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,x=3.6cm,y=.34cm]
+\draw[->](-1.44,0)--(1.53,0)node[right]{$f/\mathrm{kHz}$};
+\foreach \x/\y/\f in {-.87/1.25/479.13,0/5/480,.87/1.25/480.87}{
+\draw[->,very thick,ink](\x,0)node[below]{$\f$}--(\x,\y)node[above]{$\y\,\mathrm V$};}
+\end{tikzpicture}
+\end{center}
+\NWPart{4　单管单调谐电路}{}
+\NWSolution{题名所指}{并联谐振负载}原稿没有具体电路和设问。若指单管小信号调谐放大器，计入等效负载后，$f_0=1/(2\pi\sqrt{LC_{\rm eq}})$，带宽约 $f_0/Q_L$。谐振时并联电纳虚部抵消，等效阻抗最大。具体增益、带宽及实验读数均不能由题名唯一确定。
+\end{document}
