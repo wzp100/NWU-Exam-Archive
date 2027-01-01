@@ -1,0 +1,84 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{1}{连乘与求和}
+\NWSolution{（1）}{裂项约分} 把每个因子写成 $(k-1)(k+1)/k^2$，则
+\[
+ \prod_{k=2}^n\left(1-\frac1{k^2}\right)
+ =\left(\prod_{k=2}^n\frac{k-1}k\right)\left(\prod_{k=2}^n\frac{k+1}k\right)
+ =\frac1n\frac{n+1}2\longrightarrow\boxed{\frac12}.
+\]
+取 $n=2$ 得 $3/4$，与首项相符。
+\NWSolution{（2）}{夹逼} 按题干 $n^2+k$ 计算。利用 $n^2+1\le n^2+k\le n^2+n$，得
+\[
+ \frac12=\frac{n(n+1)}{2(n^2+n)}
+ \le\sum_{k=1}^n\frac{k}{n^2+k}
+ \le\frac{n(n+1)}{2(n^2+1)}\longrightarrow\frac12.
+\]
+故极限为 $\boxed{1/2}$。也可把 $k/n^2$ 作为主项，相对修正因子 $(1+k/n^2)^{-1}$ 对所有 $k$ 一致趋于 $1$。
+\NWPart{2}{固定点与单调迭代}
+令 $T(s)=\sqrt2+(s-1)/(\sqrt2+s)$，则在正半轴
+\[
+ T'(s)=\frac{\sqrt2+1}{(\sqrt2+s)^2}>0,\qquad
+ T(s)-s=\frac{1+s-s^2}{\sqrt2+s}.
+\]
+正固定点为 $\alpha=(1+\sqrt5)/2$。因为 $1+\sqrt2-2>0$，初始值 $x_0=\sqrt2$ 落在 $(0,\alpha)$ 内。若 $0<x_{n-1}<\alpha$，则由差式有 $x_n>x_{n-1}$，又由单调性 $x_n<T(\alpha)=\alpha$。归纳可知数列严格递增且有上界。
+\par 所以极限 $L$ 存在。由连续性 $L=T(L)$，即 $L^2-L-1=0$。负根与 $L\ge x_0$ 矛盾，故
+$\boxed{L=(1+\sqrt5)/2}$。这样先证收敛，再使用极限方程。
+\NWPart{3}{三角函数极限}
+\NWSolution{（1）}{二阶展开} 固定 $n$，各 $\cos(kx)=1-k^2x^2/2+o(x^2)$。有限乘积中不同二阶项的乘积是四阶小量，故
+\[
+ \lim_{x\to0}\frac{1-\prod_{k=1}^n\cos(kx)}{x^2}
+ =\frac12\sum_{k=1}^nk^2=\boxed{\frac{n(n+1)(2n+1)}{12}}.
+\]
+$n=1$ 时给出熟知的 $1/2$。
+\NWSolution{（2）}{倍角公式} 令 $t=\pi/4-x$，则 $\tan2x=\cot2t$，故
+\[
+ \tan2x\tan(\pi/4-x)=\frac{\tan t}{\tan2t}
+ =\frac{1-\tan^2t}2\longrightarrow\boxed{\frac12}.
+\]
+\newpage
+\NWPart{4}{由极限反求函数极限}
+记 $R(x)=\sqrt{1+f(x)\sin2x}$，题设给出 $(R-1)/(\mathrm{e}^{3x}-1)\to2$。因分母趋于零，可先推出 $R\to1$。在零点附近的去心区间
+\[
+ f(x)=\frac{R-1}{\mathrm{e}^{3x}-1}(R+1)\frac{\mathrm{e}^{3x}-1}{\sin2x}
+ \longrightarrow 2\cdot2\cdot\frac32=\boxed6.
+\]
+该推导未预设 $f$ 极限存在。反代 $f(x)=6+o(1)$ 时，原分子为 $6x+o(x)$，分母为 $3x+o(x)$，比值趋于 $2$。
+\NWPart{5}{分母零点与分段接点}
+负半轴上只有负整数可能间断。$x=-1$ 时分子、分母同为零，利用一阶展开得
+\[
+ \lim_{x\to-1}\frac{x^3-x}{\sin\pi x}=\frac{3(-1)^2-1}{\pi\cos(-\pi)}=-\frac2\pi,
+\]
+故是可去间断点。其他负整数 $-2,-3,\ldots$ 处分子非零，分母为一阶零点，故均为无穷间断点。
+\par 在 $x=0$ 处，左极限为 $-1/\pi$，右极限和函数值均为 $\sin1$，故是跳跃间断点。正半轴上的第二支连续，无其他间断点。
+\NWPart{6}{存在与唯一}
+令 $g(x)=x+\sin x+1$，在闭区间连续且 $g(-\pi/2)=-\pi/2<0,\ g(\pi/2)=\pi/2+2>0$，由零点定理至少有一根。又内部 $g'=1+\cos x>0$，故严格递增，根唯一。
+\newpage
+\NWPart{7}{求导}
+\NWSolution{（1）}{幂函数} 在 $x>0$ 上有 $f=x^{-1/2}+x^{1/2}+x^{3/2}$，故
+$\boxed{f'(x)=(3x^2+x-1)/(2x^{3/2})}$。按商法则通分后结果一致。
+\NWSolution{（2）}{带余除法} $f=x-1+2018/(x+1)$。在 $x\ne-1$ 上，
+\[
+ \boxed{f^{(n)}(x)=\begin{cases}
+ 1-2018/(x+1)^2,&n=1,\\
+ (-1)^n2018\,n!/(x+1)^{n+1},&n\ge2.
+ \end{cases}}
+\]
+注意一次导数还含多项式部分的 $1$。对它再次求导得 $4036/(x+1)^3$。
+\NWPart{8}{二次隐微分}
+令 $p=f'(x),\ A=1+x\cos(xy)$。原点 $A=1$，故局部可解。两次对 $x$ 求导，
+\[
+ Ap=1-y\cos(xy),\qquad Af''(x)=\sin(xy)(y+xp)^2-2p\cos(xy).
+\]
+注意 $y+xp=(x+y)/A$。因此 $\boxed{f''(x)=[\sin(xy)(x+y)^2-2A\cos(xy)(1-y\cos(xy))]/A^3}$，其中 $y=f(x)$。原点有 $f'(0)=1$，故 $\boxed{\psi'(0)=1}$。代回可验，$f''(0)=-2$，与原方程给出的 $y=x-x^2+o(x^2)$ 一致。
+\NWPart{9}{左右差商}
+按右支为 $\sin(ax)+b$ 理解。可导必连续，故 $b=f(0)=0$。左导数为 $\lim_{h\to0^-}(3h-2)=-2$，右导数为 $\lim_{h\to0^+}\sin(ah)/h=a$，故 $\boxed{a=-2,\ b=0}$，此时左右差商的极限确实相同。
+\NWTip{注意}{若原意是 $\sin(ax+b)$，连续给出 $\sin b=0$，再令 $a\cos b=-2$。此时 $b=k\pi,\ a=-2(-1)^k$，其中 $k\in\mathbb Z$。卷面未将 $b$ 括入正弦函数，主解按通常记法处理。}
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、单项选择题}{按可辨认题面作解}
+\NWQuick{5}{1&2&3&4&5}{C&C&A&B（见说明）&D（按互补分段）}
+\NWSolution{1.}{特征方程} $r^2+2r+3=(r+1)^2+2$，根为 $-1\pm\sqrt2\,\mathrm i$。故取实部为 $-1$、角频率为 $\sqrt2$ 的实通解。代回复指数即验证。
+\NWSolution{2.}{法平面} 令 $y=t$，曲线参数式为 $(t^2,t,t^4)$。在 $t=1$ 处切向量 $(2,1,4)$ 为所求平面的法向量，故 $2(x-1)+(y-1)+4(z-1)=0$，与 C 相符。
+\NWSolution{3.}{可微判据} 可微的线性主部在两个坐标方向给出偏导。反例 $f=xy/(x^2+y^2)$ 在原点补零，两个偏导都为零，但沿 $y=x$ 趋近原点时为 $1/2$，连连续性都不成立。
+\NWSolution{4.}{极坐标与定义域} 题干的 $f$ 按径向一元函数理解。令 $x=r\cos\theta,\ y=r\sin\theta$，则 $1\le r\le2$，极坐标面积元为 $r\mathop{}\!\mathrm{d} r\mathop{}\!\mathrm{d}\theta$，故取 B。令 $f=1$ 时积分为 $3\pi$，与圆环面积相合。
+\NWTip{注意}{题面只在圆环上给出连续性。若另假设 $rf(r)$ 在 $[0,1]$ 上也可积，则 C 两项相减等于 B，单选不再唯一。B 不需要增加这个条件。}
+\NWSolution{5.}{跳跃点收敛} 原文两段条件重叠，按第二段给定的 $0\le x<\pi$，将首段理解为 $-\pi\le x<0$。周期延拓后 $3\pi$ 处的左极限是 0，右极限是 $-\pi$。按狄利克雷定理取平均，得到 $-\pi/2$。
+\NWPart{二、填空题}{速查}
+\NWQuick{5}{1&2&3&4&5}{$1/x$&$2$&$\dfrac{z(y\mathop{}\!\mathrm{d} x+x\mathop{}\!\mathrm{d} y)}{\mathrm{e}^z-xy}$&$-1$&$[-1,0)$}
+\NWSolution{1.}{乘积求导} $(xy)'=0$，代 $y(1)=1$ 得 $xy=1$，取含初值的区间 $x>0$。
+\NWSolution{2.}{向量积模长} 有 $|\bm a\times\bm b|^2=|\bm a|^2|\bm b|^2-(\bm a\cdot\bm b)^2=8-4=4$，取非负根。
+\NWSolution{3.}{隐式微分} 等式两边求微分得 $(\mathrm{e}^z-xy)\mathop{}\!\mathrm{d} z=yz\mathop{}\!\mathrm{d} x+xz\mathop{}\!\mathrm{d} y$。在正则点可除以左侧系数。若 $z=1$ 且 $xy=\mathrm{e}$，该系数为零，隐函数的通常全微分公式不适用。
+\NWSolution{4.}{路径无关} 令 $U=x^2+y^2-1$，圆盘单连通且 $U\ne0$。要求 $-2xy/U^2=2axy/U^2$ 恒成立，故 $a=-1$，原式为 $\mathop{}\!\mathrm{d}\ln|U|/2$。
+\NWSolution{5.}{收敛端点} 幂级数在 $|2x+1|<1$ 绝对收敛，左端是交错调和级数，右端为调和级数，故两个端点只取 $x=-1$，合并得 $[-1,0)$。
+\NWPart{三、解答题}{每题 10 分}
+\NWSolution{1.}{垂足与方向} 将 $L_0$ 代入平面，得 $t+1=0$，交点为 $P=(0,2,-1)$。方向须同时垂直于 $(1,1,1)$ 和 $(1,-1,1)$，可取 $(1,0,-1)$。故
+\[
+ L:\quad(x,y,z)=(0,2,-1)+s(1,0,-1),\qquad s\in\mathbb{R} .
+\]
+检验任意点坐标之和为 1，两个方向内积也均为零。
+\NWSolution{2.}{二阶链式法则} 记 $u=\mathrm{e}^x,\ v=\cos x$，则
+\[
+ y'=f_u u'+f_v\,v',\qquad
+ y''=f_{uu}u'^2+2f_{uv}u'v'+f_{vv}v'^2+f_u\,u''+f_v\,v'' .
+\]
+在零点，$(u,v)=(1,1)$，$(u',v')=(1,0)$，$(u'',v'')=(1,-1)$，故
+\[
+ y'(0)=f_u(1,1),\qquad y''(0)=(f_{uu}+f_u-f_v)(1,1).
+\]
+以 $f(u,v)=uv$ 验算，$y=\mathrm{e}^x\cos x$ 得 $y'(0)=1,y''(0)=0$。
+\NWSolution{3.}{柱坐标} 令 $r^2=x^2+y^2$。曲面相交于 $r^2=\sqrt{2-r^2}$，解得 $r=1,z=1$。于是
+\[
+ \iiint_\Omega z\mathop{}\!\mathrm{d} V=2\pi\int_0^1r\mathop{}\!\mathrm{d} r
+ \int_{r^2}^{\sqrt{2-r^2}}z\mathop{}\!\mathrm{d} z
+ =\pi\int_0^1(2-r^2-r^4)r\mathop{}\!\mathrm{d} r=\frac{7\pi}{12}.
+\]
+改用水平截面验证，$z\le1$ 时半径平方为 $z$，$z\ge1$ 时为 $2-z^2$。故结果也为 $\pi\int_0^1 z^2\mathop{}\!\mathrm{d} z+\pi\int_1^{\sqrt2}z(2-z^2)\mathop{}\!\mathrm{d} z=\pi/3+\pi/4$。
+\NWSolution{4.}{球面面积元} 记 $\theta$ 为与正 $z$ 轴的夹角，则被积函数为 $\sin\theta$，单位球面积元为 $\sin\theta\mathop{}\!\mathrm{d}\theta\mathop{}\!\mathrm{d}\phi$。故
+\[
+ \iint_S\sqrt{x^2+y^2}\mathop{}\!\mathrm{d} S
+ =2\pi\int_0^\pi\sin^2\theta\mathop{}\!\mathrm{d}\theta=\pi^2.
+\]
+亦可用高为 $\mathop{}\!\mathrm{d} z$ 的球带面积 $2\pi\mathop{}\!\mathrm{d} z$，得 $2\pi\int_{-1}^1\sqrt{1-z^2}\mathop{}\!\mathrm{d} z=\pi^2$。
+\newpage
+\NWSolution{5.}{补直径用格林公式} 从 $O$ 沿直径返回 $A$，在直径上 $y=0,\mathop{}\!\mathrm{d} y=0$，增加的积分为零。原弧由右端到左端，闭曲线正向。$P=y+2xy,\ Q=x^2+2x+y^2$，故
+\[
+ I=\iint_D(Q_x-P_y)\mathop{}\!\mathrm{d} x\mathop{}\!\mathrm{d} y
+ =\iint_D[(2x+2)-(1+2x)]\mathop{}\!\mathrm{d} x\mathop{}\!\mathrm{d} y=\frac{\pi\cdot2^2}{2}=2\pi .
+\]
+也可把原式拆成 $\mathop{}\!\mathrm{d}(xy+x^2y+y^3/3)+x\mathop{}\!\mathrm{d} y$。全微分端值相等，余项用 $x=2+2\cos t,\ y=2\sin t,\ 0\le t\le\pi$ 直接积分同得 $2\pi$。
+\NWSolution{6.}{移心展开} 令 $u=x+5$。先作部分分式分解，再把每项写成几何级数。
+\[
+ \begin{aligned}
+ f(x)&=\frac1{x+1}-\frac1{x+2}
+ =-\frac1{4-u}+\frac1{3-u}\\
+ &=\sum_{n=0}^\infty
+ \left(\frac1{3^{n+1}}-\frac1{4^{n+1}}\right)(x+5)^n ,
+ \qquad |x+5|<3 .
+ \end{aligned}
+\]
+两端 $u=\pm3$ 的通项绝对值趋于 $1/3$，均不收敛，所以实收敛区间为 $(-8,-2)$。在中心 $x=-5$ 处常数项为 $1/3-1/4=1/12$，恰为原式函数值。
+\NWSolution{7.}{变上限积分方程} 令 $F(x)=\int_0^x\varphi(t)\mathop{}\!\mathrm{d} t$。先取 $x=0$ 得 $\varphi(0)=1$。分别对两积分项求导可见边界项抵消。
+\[
+ \varphi'(x)=\mathrm{e}^x+x\varphi(x)-F(x)-x\varphi(x)=\mathrm{e}^x-F(x).
+\]
+故 $\varphi'(0)=1$，再求导得
+\[
+ \varphi''(x)+\varphi(x)=\mathrm{e}^x.
+\]
+齐次方程通解为 $C_1\cos x+C_2\sin x$，特解取 $\mathrm{e}^x/2$。由两个初值分别求得 $C_1=C_2=1/2$，因而
+\[
+ \boxed{\varphi(x)=\frac{\mathrm{e}^x+\cos x+\sin x}{2}}.
+\]
+\NWTip{注意}{微分有可能丢掉常数条件。将所得函数代回，$\int_0^x\varphi(t)\mathop{}\!\mathrm{d} t=(\mathrm{e}^x+\sin x-\cos x)/2$，恰为 $\mathrm{e}^x-\varphi'(x)$。原方程两侧的差导数为 0，且在零点为 0，故原式恒成立。}
+\end{document}

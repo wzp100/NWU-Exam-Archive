@@ -1,0 +1,143 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\NWNote{两张手写稿各有 10 题，按题卷中的分组分别解答。未注明方向的圆周积分默认逆时针绕行一周。}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{手写稿一}{每题 10 分，共 100 分}
+\NWSolution{1}{复平方根}
+配方得 $(z+2)^2=-11$，所以 $\boxed{z=-2\pm\mathrm i\sqrt{11}}$。两根之和为 $-4$，积为 $4+11=15$，与原方程一致。
+\NWSolution{2}{柯西--黎曼方程}
+按 $D$ 是区域（连通开集）理解。写 $f=u+\mathrm iv$。由 $u$ 恒定知 $u_x=u_y=0$，故 $v_y=u_x=0,\ v_x=-u_y=0$。沿区域内任一折线 $v$ 为常数，任意两点均能以区域内折线连接，因此 $v$ 及 $f$ 均为常数。若 $D$ 不连通，只能保证在每个连通分支上为常数。
+\NWSolution{3}{实部决定解析函数}
+在 $z=x+\mathrm iy\ne0$ 时，
+\[
+ \frac1z=\frac{x-\mathrm iy}{x^2+y^2}.
+\]
+其在去心平面解析，实部正好是所求。若另有解析函数满足条件，两者之差的实部恒为零，由第 2 题知只差一个纯虚常量。因此在不含原点的连通域上
+\[
+ \boxed{f(z)=\frac1z+\mathrm iC,\qquad C\in\mathbb{R}}.
+\]
+若要求在原点也解析则不能成立，因沿实轴实部 $1/x$ 无界。
+\NWSolution{4}{柯西积分公式}
+设 $C$ 为分段光滑的正向简单闭曲线，$f$ 在 $C$ 及其内部的某开邻域解析。对任意内点 $a$，有
+\[
+ \boxed{f(a)=\frac1{2\pi\mathrm i}\oint_C\frac{f(z)}{z-a}\mathop{}\!\mathrm{d} z}.
+\]
+证明时在 $a$ 周围取充分小的正向圆 $C_r$。对挖去小圆盘后的区域应用柯西积分定理，注意内边界取负向，得
+\[
+ \oint_C\frac{f(z)}{z-a}\mathop{}\!\mathrm{d} z
+ =\oint_{C_r}\frac{f(z)}{z-a}\mathop{}\!\mathrm{d} z
+ =2\pi\mathrm if(a)+\oint_{C_r}\frac{f(z)-f(a)}{z-a}\mathop{}\!\mathrm{d} z.
+\]
+常数项由 $z=a+r\mathrm{e}^{\mathrm it}$ 直接计算。最后一项的模不超过
+$2\pi\max_{|z-a|=r}|f(z)-f(a)|$，由连续性趋于零。左端与 $r$ 无关，取极限并移项即可。
+\NWSolution{5}{先用路径条件}
+在 $|z|=1$ 上，$|z|-2=-1$，故
+\[
+ \oint_{|z|=1}\frac{\sin z}{|z|-2}\mathop{}\!\mathrm{d} z
+ =-\oint_{|z|=1}\sin z\mathop{}\!\mathrm{d} z=\boxed0 .
+\]
+这里先限制到圆周后再用原函数 $\cos z$。含 $|z|$ 的原被积式一般不解析，不能直接套积分定理。
+\newpage
+\NWSolution{6}{二阶极点}
+按正向绕行一周。$-3$ 在圆外，$1$ 在圆内。令 $g(z)=z/(z+3)$，在闭圆盘的某邻域内解析，故
+\[
+ \oint_{|z|=2}\frac{z\mathop{}\!\mathrm{d} z}{(z-1)^2(z+3)}
+ =2\pi\mathrm i\,g'(1)=2\pi\mathrm i\left.\frac3{(z+3)^2}\right|_{z=1}
+ =\boxed{\frac{3\pi\mathrm i}8}.
+\]
+反向时变号。作为核验，$g(z)=1-3/(4+z-1)$ 在 $1$ 处的一次项系数为 $3/16$。
+\NWSolution{7}{缺项幂级数}
+若 $|z|=r<1$，则 $|z^{n!}|=r^{n!}\le r^n$，由几何级数比较知绝对收敛。若 $|z|>1$，通项的模趋于无穷。故 $\boxed{R=1}$。在 $|z|=1$ 上每项模恒为 $1$，通项不趋于零，故边界处处发散。
+\NWSolution{8}{零点聚集}
+\textbf{不能在整个单位圆盘内解析。} 取 $n\ge2$，则互异零点 $1/(2n-1)$ 均在圆盘内，收敛到内点 $0$。若 $f$ 解析，由恒等定理必有 $f\equiv0$，这与 $f(1/4)=1/4$ 矛盾。
+\par 按原记法 $n=1$ 时第一个自变量为 $1$，落在圆周上。证明只用了 $n\ge2$ 的零点，不依赖该处的定义。另一检验是沿两列点对 $0$ 作差商，若连续则 $f(0)=0$，两列差商分别恒为 $0$ 和 $1$。
+\NWSolution{9}{绝对收敛级数的乘积}
+在 $0<|z|<1$ 内可分别用指数、几何级数展开，两级数绝对收敛，可取柯西乘积。
+\begin{align*}
+ \frac{\mathrm{e}^z}{z(z+1)}
+ &=\frac1z\left(\sum_{k=0}^\infty\frac{z^k}{k!}\right)
+       \left(\sum_{j=0}^\infty(-1)^jz^j\right)\\
+ &=\boxed{\sum_{n=0}^\infty\left(\sum_{k=0}^n\frac{(-1)^{n-k}}{k!}\right)z^{n-1}}\\
+ &=\frac1z+\frac z2-\frac{z^2}3+\frac{3z^3}8+\cdots .
+\end{align*}
+若内层和记为 $c_n$，则 $c_0=1,\ c_n+c_{n-1}=1/n!$，乘回 $z(1+z)$ 即得 $\mathrm{e}^z$。最近的其他奇点为 $-1$，外半径正好为 $1$。
+\NWSolution{10}{有限奇点和无穷点}
+分母为 $z(z-\mathrm i)^2(z+\mathrm i)^2$，分子在三个零点均非零。因此 $0$ 为一阶极点，$\pm\mathrm i$ 为二阶极点，其他有限点正则。令 $w=1/z$，
+\[
+ f(1/w)=\frac{w^4(1-w)}{(1+w^2)^2}.
+\]
+右端在 $w=0$ 解析，首项为 $w^4$。故 $\infty$ 为可去奇点，补值为 $0$ 后是四阶零点；与原分母、分子的次数差 $5-1=4$ 一致。
+\newpage
+\NWPart{手写稿二}{每题 10 分，共 100 分}
+\NWSolution{1}{复对数的多值性}
+$1-\mathrm i=\sqrt2\mathrm{e}^{-\mathrm i\pi/4}$，故其全部对数为 $\tfrac12\ln2+\mathrm i(-\pi/4+2k\pi)$，$k\in\mathbb Z$。乘以 $\mathrm i$ 再取指数，得
+\[
+ \boxed{(1-\mathrm i)^{\mathrm i}=\mathrm{e}^{\pi/4-2k\pi}
+ \left(\cos\tfrac{\ln2}2+\mathrm i\sin\tfrac{\ln2}2\right),\quad k\in\mathbb Z}.
+\]
+主值取 $k=0$。每换一支，对数增加 $2\pi\mathrm i$，结果乘 $\mathrm{e}^{-2\pi}$。
+\NWSolution{2}{常模与连通性}
+设 $f=u+\mathrm iv,\ |f|=c$。$c=0$ 时显然 $f=0$；若 $c>0$，对 $u^2+v^2=c^2$ 求两偏导，用柯西--黎曼方程得到
+\[
+ uu_x+vv_x=0,\qquad vu_x-uv_x=0.
+\]
+系数行列式为 $-c^2\ne0$，故 $u_x=v_x=0$，即 $f'=0$。因 $D$ 为区域，连通性给出 $f$ 为常数；若仅假定开集，则在各连通分支上分别成立。
+\NWSolution{3}{共轭调和函数}
+柯西--黎曼方程给出 $v_y=u_x=2x,\ v_x=-u_y=2y$，因此 $v-2xy$ 的两个偏导均为零，故 $\boxed{v=2xy+C,\ C\in\mathbb{R}}$。回代即得整函数 $z^2+\mathrm iC$。
+\NWSolution{4}{边界上的连续性}
+按边界积分的通常条件，设 $\partial D$ 由有限条分段光滑简单闭曲线组成，按区域正向取向，外边界逆时针，内边界顺时针。仅给出“有界区域”时，任意边界未必能作通常的曲线积分。
+\par 先对闭包包含在 $D$ 中的分块 $U$ 使用格林公式。令 $f=u+\mathrm iv$，由 $f'$ 连续及柯西--黎曼方程，
+\[
+ \oint_{\partial U}f(z)\mathop{}\!\mathrm{d} z=
+ \iint_U(-v_x-u_y)\mathop{}\!\mathrm{d} x\mathop{}\!\mathrm{d} y+\mathrm i\iint_U(u_x-v_y)\mathop{}\!\mathrm{d} x\mathop{}\!\mathrm{d} y=0 .
+\]
+原题仅保证导数在内部连续，还须处理边界。用边长 $h$ 的方格切分 $D$，可平移网格避开角点且使网格线与光滑边界横截。各小块边界积分相加时，内部公共边相消。闭包在 $D$ 内的格子积分为零，余下只须估计接触边界的格子。
+\par 设边界总长为 $L$。将每条边界分成长度不超过 $h$ 的小弧，每小弧至多接触 $9$ 个方格，故边界格数为 $O(1+L/h)$。这些格中积分路径的总长度至多为 $L$ 加每格的周长之和，因而一致有界。每格内减去一个固定函数值不改变闭路积分。由 $f$ 在 $\overline D$ 上一致连续，余下被积函数的模至多为 $\omega_f(\sqrt2h)\to0$，这里 $\omega_f$ 为连续模。令 $h\to0$ 即得所求。
+\newpage
+\NWSolution{5}{两个单极点}
+按正向绕行一周。$z=\pm1$ 均在圆内，故
+\[
+ \oint_{|z|=2}\frac{\mathrm{e}^z}{z^2-1}\mathop{}\!\mathrm{d} z
+ =2\pi\mathrm i\left(\frac{\mathrm{e}}2-\frac{\mathrm{e}^{-1}}2\right)=\boxed{\pi\mathrm i(\mathrm{e}-\mathrm{e}^{-1})}.
+\]
+亦可将 $1/(z^2-1)$ 拆为 $\tfrac12[(z-1)^{-1}-(z+1)^{-1}]$，逐项使用柯西公式。
+\NWSolution{6}{先求圆内函数}
+因为 $|1+\mathrm i|=\sqrt2<3$，在该点邻域内均有 $|z|<3$。将 $2\xi^2+1$ 看成整函数，按正向圆周用柯西积分公式，
+\[
+ f(z)=2\pi\mathrm i(2z^2+1),\quad
+ f'(1+\mathrm i)=8\pi\mathrm i(1+\mathrm i)=\boxed{-8\pi+8\pi\mathrm i}.
+\]
+可把 $2\xi^2+1$ 分成 $2(\xi+z)(\xi-z)+(2z^2+1)$，除以 $\xi-z$ 后第一项的圆周积分为零。第 5、6 题若反向绕行则结果变号。
+\NWNote{若第 6 题分子首字是参数 $z$，即 $z\xi^2+1$，则对每个固定 $z$ 套用柯西公式得 $f(z)=2\pi\mathrm i(z^3+1)$，从而 $f'(1+\mathrm i)=6\pi\mathrm i(1+\mathrm i)^2=-12\pi$。}
+\NWSolution{7}{相邻系数比}
+原式从 $n=0$ 开始，常数项可按 $0^0=1$ 的幂级数约定取为 $1$，也可从 $n=1$ 开始，不影响收敛半径。对 $n\ge1$ 令 $c_n=n!/n^n$，则
+\[
+ \frac{c_{n+1}}{c_n}=\frac{(n+1)!n^n}{(n+1)^{n+1}n!}
+ =\left(1+\frac1n\right)^{-n}\longrightarrow\mathrm{e}^{-1}.
+\]
+故 $\boxed{R=\mathrm{e}}$。在 $|z|=\mathrm{e}$ 时相邻项的模之比为 $\mathrm{e}/(1+1/n)^n>1$，通项不趋零，边界发散。
+\NWSolution{8}{整函数的泰勒展开}
+由 $\sin z\cos z=\tfrac12\sin(2z)$，每求一次导数，系数乘 $2$，相位增加 $\pi/2$。在 $z=1$ 处取导数并除以阶乘得
+\[
+ \boxed{a_n=\frac{2^{n-1}}{n!}\sin\left(2+\frac{n\pi}2\right),\quad n=0,1,\ldots}.
+\]
+代入有 $a_0=\sin2/2,\ a_1=\cos2$。该函数为整函数，且 $|a_n|\le2^{n-1}/n!$，故在全复平面绝对收敛。
+\NWSolution{9}{按环域分别展开}
+因 $1<|z|<3$，有 $|1/z|<1,\ |z/3|<1$。部分分式给出
+\begin{align*}
+ f(z)&=\tfrac12\left(\frac1{z-3}-\frac1{z-1}\right)
+ =-\frac1{6(1-z/3)}-\frac1{2z(1-1/z)}\\
+ &=\boxed{-\frac12\sum_{n=0}^\infty\frac{z^n}{3^{n+1}}
+           -\frac12\sum_{n=0}^\infty z^{-n-1}} .
+\end{align*}
+求和再乘回分母可得 $1$。取 $z=2$ 时两级数各贡献 $-1/2$，合为 $-1$，与原函数一致。
+\NWSolution{10}{本性奇点与无穷点}
+除 $\pm1$ 外，所有有限点均解析。对充分大的实数 $t>1$ 令 $z_\pm(t)=\pm\sqrt{1-1/t}$，则 $z_\pm(t)\to\pm1$ 且 $f(z_\pm(t))=\sin t$。取 $t=2n\pi$ 与 $t=2n\pi+\pi/2$ 分别得到 $0$ 和 $1$。因此两点既不能去掉，也不是极点，均为\textbf{孤立本性奇点}。
+\par 令 $w=1/z$，则 $f(1/w)=\sin[w^2/(w^2-1)]=-w^2+O(w^4)$ 在 $0$ 可解析延拓。故 $\infty$ 为可去奇点，补值为 $0$ 后是二阶零点。
+\end{document}

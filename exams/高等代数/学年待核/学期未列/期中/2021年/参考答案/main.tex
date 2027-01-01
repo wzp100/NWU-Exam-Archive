@@ -1,0 +1,81 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{3pt}
+\NWPart{1}{逐次综合除法}
+记 $F_0=f$，每次用 $F_j=(x-x_0)F_{j+1}+r_j$，即把上一轮商继续除以同一线性因式。各行依降幂列出商的系数及余数。
+\begin{center}
+\begin{tabular}{c|cc|cc}
+\toprule
+&\multicolumn{2}{c|}{$x_0=2$}&\multicolumn{2}{c}{$x_0=-\mathrm i$}\\
+$j$&商系数&$r_j$&商系数&$r_j$\\\midrule
+$0$&$1,0,3,4$&$9$&$1,\mathrm i,-\mathrm i,-4$&$1+2\mathrm i$\\
+$1$&$1,2,7$&$18$&$1,0,-\mathrm i$&$-5$\\
+$2$&$1,4$&$15$&$1,-\mathrm i$&$-1-\mathrm i$\\
+$3$&$1$&$6$&$1$&$-2\mathrm i$\\\bottomrule
+\end{tabular}
+\end{center}
+最终常商为 $1$，由余数从低次至高次回填。
+\begin{align*}
+ \text{1） } f(x)&=9+18(x-2)+15(x-2)^2+6(x-2)^3+(x-2)^4,\\
+ \text{2） } f(x)&=1+2\mathrm i-5(x+\mathrm i)-(1+\mathrm i)(x+\mathrm i)^2-2\mathrm i(x+\mathrm i)^3+(x+\mathrm i)^4.
+\end{align*}
+检验时分别令 $x=0$ 得到 $1$ 及 $1-2\mathrm i$，重新展开其余各次系数也与原式一致。
+\NWPart{2}{带余除法与回代}
+记 $r=f-(x/3-1/9)g=-5(x+2)(x+3)/9$。第二轮为
+\[
+ g=(9-27x/5)r+9(x+3).
+\]
+$r$ 可被 $9(x+3)$ 整除，故首一最大公因式为 $\boxed{x+3}$。倒推得
+\[
+ x+3=\tfrac19 g+(\tfrac35x-1)r
+ =\underbrace{(\tfrac35x-1)}_{u(x)}f+\underbrace{\tfrac{2x-x^2}5}_{v(x)}g .
+\]
+因 $f=(x+3)(x^3-x-1),\ g=(x+3)(3x^2+x-1)$，用所得 $u,v$ 线性组合括号内两式，结果为 $1$。
+\NWPart{3}{可逆线性变换}
+$f,g$ 的任一公因式都整除 $f_1,g_1$。反向由 $ad-bc\ne0$ 得
+\[
+ f=\frac{df_1-bg_1}{ad-bc},\qquad g=\frac{ag_1-cf_1}{ad-bc}.
+\]
+分母为非零常数，故 $f_1,g_1$ 的任一公因式也整除 $f,g$。两组公因式完全相同，取首一约定后最大公因式相等。
+\NWPart{4}{两点定余式}
+设余式为 $r(x)=ux+v$。将被除式恒等式分别代入 $x=a,b$，得到 $ua+v=f(a),\ ub+v=f(b)$。因 $a\ne b$，可唯一解出
+\[
+ u=\frac{f(a)-f(b)}{a-b},\qquad v=\frac{af(b)-bf(a)}{a-b}.
+\]
+反过来 $f-r$ 在 $a,b$ 处均为零，故其可被两互素因式的乘积整除，验证了余式。
+\NWPart{5}{平移与艾森斯坦判别法}
+四式在有理数域上均\textbf{不可约}。变量平移是 $\mathbb Q[x]$ 的可逆变换，不改变可约性。
+\NWSolution{1）}{素数 $2$} 首项系数 $1$，其余系数均为偶数，常数 $10$ 不被 $4$ 整除，直接应用艾森斯坦判别法。
+\NWSolution{2）}{素数 $5$} 令 $x=t-1$，则
+\[
+ (t-1)^5+5(t-1)^3+1=t^5-5t^4+15t^3-25t^2+20t-5.
+\]
+首项以外系数均被 $5$ 整除，常数 $-5$ 不被 $25$ 整除，故不可约。
+\NWSolution{3）}{素数 $2$} 令 $x=t+1$，得 $t^4+2t^3-2$。除首项外各系数均是偶数，而 $4\nmid-2$。
+\NWSolution{4）}{奇素数 $p$} 令 $x=t-1$，得 $(t-1)^p+p(t-1)^2+1$。因 $p$ 为素数，中间各二项式系数都被 $p$ 整除。因 $p$ 是奇数，常数为 $-1+p+1=p$，不被 $p^2$ 整除。且 $p\ge3$ 保证首项系数仍为 $1$。故判别法适用。
+\NWPart{6}{分类计数}
+\NWSolution{1）}{逐位统计} 依次统计每一位右侧比它小的个数，得
+$4+0+5+1+4+1+0+0+0=\boxed{15}$。
+\NWSolution{2）}{分奇偶段} 奇数升序段内无逆序，偶数降序段内有 $\binom n2$ 个。奇数 $2j-1$ 与后面的 $2,4,\dots,2j-2$ 构成 $j-1$ 对，故总数为
+$\binom n2+\sum_{j=1}^n(j-1)=\boxed{n(n-1)}$。取 $n=2$，排列 $1342$ 恰有两对。
+\NWPart{7}{行变换}
+\NWSolution{1）}{消大数} 令 $R_2\leftarrow R_2-100R_3$，第二行成为 $(3,1,-2)$。按首行展开得
+$(-2)\cdot7-3\cdot19+1\cdot1=\boxed{-70}$。
+\NWSolution{2）}{消首列} 用第一行消去其余各行的第一列，按第一列展开，再令末行减去上行，得到
+\[
+ \begin{vmatrix}-1&-12&3\\3&5&-10\\3&5&-5\end{vmatrix}
+ =\begin{vmatrix}-1&-12&3\\3&5&-10\\0&0&5\end{vmatrix}
+ =5(-5+36)=\boxed{155}.
+\]
+\NWPart{8}{转置与奇偶性}
+设矩阵为 $A$。由 $A^T=-A$ 及 $n$ 为奇数，
+$\det A=\det A^T=\det(-A)=(-1)^n\det A=-\det A$，
+故 $2\det A=0$，在通常的数域上 $\boxed{\det A=0}$。奇数阶条件不可删，例如二阶反称矩阵 $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ 的行列式为 $1$。
+\end{document}

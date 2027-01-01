@@ -1,0 +1,104 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、选择与填空}{速查}
+\begin{tabularx}{\linewidth}{@{}rXrX@{}}
+\toprule 1&A&2&C\\3&B&4&避免差错传播\\
+5&有效性、可靠性&6&$\Delta/T_s=\Delta f_s$\\
+7&倒 $\pi$，用差分调相&8&$+\infty$（极限），0\\
+9&载波、位、帧（群）&10&频分、时分、码分等\\\bottomrule
+\end{tabularx}
+\NWSolution{1}{奈奎斯特速率}理想低通系统最高无码间串扰速率为 $2B$，故 $B=9600/2=4800\,\mathrm{Hz}$。对应冲激响应零点间隔为 $1/(2B)$，正好是一个码元。
+\NWSolution{2、3}{多径与量化}多径叠加使不同频率分量的相位差不同，可形成频率选择性衰落。A 律最小步长对应小信号区，7 位幅度码的第一个区间与满幅分为 $2^{11}$ 级的均匀量化器步长相同，大信号区则按段加倍。
+\NWSolution{4、5}{判决与指标}第一类部分响应令 $b_k=a_k\oplus b_{k-1}$，收到 $b_k+b_{k-1}$ 后模二即可恢复 $a_k$，无需用上次判决反馈。单位带宽的传输速率衡量有效性，误码率衡量可靠性。
+\NWSolution{6、7}{跟踪与相位}每次采样最多走一步 $\Delta$，最大斜率等于步长除以采样间隔。2PSK 恢复载波可能差 $\pi$，造成判决整体反相。2DPSK 用相邻码元的相位差携带信息，共同的相位偏差相减后消失。
+\NWSolution{8—10}{信息与同步}自信息为 $-\log_2 p$，$p\to0^+$ 时趋于无穷，$p=1$ 时为 0。载波同步供相干检波，位同步安排抽样，帧同步指明多路时隙边界。复用可用不同频带、时隙、扩频码或空间通路。
+\NWPart{二、简答题 1、2}{脉冲响应与多径时延}
+\NWSolution{1}{码间串扰}若总响应在非零整数倍码元间隔处不为零，样值会叠加 $\sum_{m\ne0}a_{k-m}g(mT)$，会使眼图闭合、误码增多。带限畸变、多径展宽或抽样时刻错位都可能引起串扰。采用奈奎斯特成形，配合均衡和定时恢复，使 $g(mT)=g(0)\delta[m]$。
+\NWSolution{2}{相关带宽}信道频率响应保持较强相关的频率间隔量级称为相关带宽。按两径相位差转过一周估计，$B_c\simeq1/\Delta\tau=1/0.002=500\,\mathrm{Hz}$。若把首个反相间隔定义为界则为 $250\,\mathrm{Hz}$。精确相关阈值还需功率时延谱。信号带宽远小于它时近似平坦衰落，较宽时需均衡或分成窄子带。距离决定公共时延，不能代替时延差。
+\newpage
+\NWPart{二、简答题 3--5}{线码、信息速率与最优判决}
+\NWSolution{3}{HDB$_3$}整体反号亦可。令首个传号为正，第 3--6、9--12、13--16 位依次为 $B00V,000V,B00V$。各段前的正常传号数依次为 2、1、0，故
+\[
++\;-\;B^+\;0\;0\;V^+\;0\;-\;0\;0\;0\;V^-\;B^+\;0\;0\;V^+\;-\;0\;+ .
+\]
+连续破坏脉冲 $V$ 的极性交替，逆替换三个四连零块后得到题给序列。连续零不超过三个，便于提取定时，直流分量受抑，可借助极性规则检测部分错误。
+\NWSolution{4}{等概独立信源}由等概条件 $p_i=1/8$，每个符号信息量相同，平均值为
+\[
+H=-8\times\tfrac18\log_2\tfrac18=3\ \text{bit/符号},\quad
+R_B=\frac1{10^{-4}}=10^4\,\mathrm{Bd},\quad R_b=R_BH=30\,\mathrm{kbit/s}.
+\]
+独立性保证长序列的平均信息量可按符号相加。若只有独立条件而不等概，$3$ bit 仅是熵上界。
+\NWSolution{5}{判决准则}记先验概率为 $P_i$，给定第 $i$ 种发送信号的观测密度为 $p_i(r)$。
+\begin{itemize}[itemsep=2pt]
+\item 最小差错概率准则逐个观测选择后验概率最大的信号，等价于选择 $P_i p_i(r)$ 最大者。
+\item 在二元情形，似然比检验比较 $\Lambda=p_1(r)/p_0(r)$ 与门限。按最小差错概率取 $P_0/P_1$，按不同代价或虚警要求也可选其他门限。
+\item 原稿“最大似然比准则”按最大似然理解，直接选择 $p_i(r)$ 最大者，二元门限为 1。先验概率相等时与最小差错概率判决一致。
+\end{itemize}
+\NWPart{三、计算题}{}
+\NWSolution{1.}{PAM 与 PCM 的最低带宽与矩形脉冲频谱}
+单路最低采样率 $f_s=2f_m=8\,\mathrm{kHz}$。PAM 每样值用一个脉冲，二进制 PCM 每样值用 $\log_2 L$ 位。无码间串扰的低通理论下限为 $B_{\min}=R_B/2$。矩形脉冲占空比 1 时，频谱因子为 $T\operatorname{sinc}(fT)$，其中 $\operatorname{sinc} x=\sin(\pi x)/(\pi x)$，首零点带宽为 $1/T=R_B$。
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+制式&码元速率（kBd）&理论下限（kHz）&首零点（kHz）&对 PAM 比值\\\midrule
+PAM&8&4&8&1\\
+8 级 PCM&$8\times3=24$&12&24&3\\
+128 级 PCM&$8\times7=56$&28&56&7\\\bottomrule
+\end{tabular}
+\end{center}
+\NWTip{提示}{按“最小带宽”通常取 4、12、28 kHz。若课程按矩形脉冲主瓣给实际占用带宽，取首零点列。矩形脉冲严格频谱不带限，两种口径的倍率一致。}
+\newpage
+\NWContinue{三、计算题}
+\NWSolution{2.}{2DPSK 的差分编码、延迟相乘、带宽和误码率}
+\NWStep{（1）信号产生}以异或门和一码元延迟构成反馈差分编码器，$b_k=a_k\oplus b_{k-1}$，初值 $b_{-1}=0$，得 $11011$。令 $T_b=1\,\mathrm{ms}$，$g(t)$ 在 $[0,T_b)$ 为 1，其他处为 0。用 $1-2b_k$ 作双极性调制信号乘以载波，
+\[
+ s(t)=a\sum_{k=0}^4 g(t-kT_b)\cos(4000\pi t+\pi b_k).
+\]
+\NWStep{（2）、（3）差分相干接收}每个码元恰有两周载波，延迟引入的 $4\pi$ 不影响判决。带通输出与延迟支路相乘后低通，$u_k=\frac{a^2}{2}\cos(\pi b_k-\pi b_{k-1})$。正判 0，负判 1。设序列前有同振幅、零初相的参考码元。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.9cm]
+\node[box](c) at(0,0){差分编码};\node[box](ps) at(2.35,0){2PSK};
+\node[box](bp) at(4.65,0){带通};\node[sum](m) at(7,0){$\times$};
+\node[box](delay) at(5.66,-1.08){延迟 $T_b$};
+\node[box](lp) at(8.55,0){低通};\node[box](dec) at(10.8,0){抽样判决};
+\draw[->](-1.7,0)node[left]{$a_k$}--(c);\draw[->](c)--node[above]{$b_k$}(ps);
+\draw[->](ps)--node[above]{信道}(bp);
+\draw[->](bp)--node[above]{$r$}(m);\node[dot]at(5.64,0){};
+\draw[->](5.64,0)--++(0,-.58)-|(delay.north);\draw[->](delay.east)--++(.03,0)-|node[pos=.15,below]{$r_d$}(m);
+\draw[->](m)--node[above]{$p$}(lp);\draw[->](lp)--node[above]{$u$}(dec);
+\draw[->](dec)--++(1.35,0)node[right]{$\hat a_k$};
+\end{tikzpicture}
+\par\smallskip
+\begin{tikzpicture}[x=2.03cm,y=.59cm,font=\small]
+\foreach \i in {0,...,5} {
+ \draw[gray!75,dashed](\i,2.3)--(\i,-10.98);
+ \node[below] at(\i,-10.98){\i};}
+\foreach \y/\t in {2.05/a_k,1.18/b_k,-.24/r,-2.75/r_d,-5.26/p,-7.77/u,-10.28/\hat a_k}{
+ \node[left] at(-.18,\y){$\t$};}
+\foreach \y in {-.24,-2.75,-5.26,-7.77,-10.28}{\draw[axis](-.1,\y)--(5.45,\y);}
+\foreach \i/\v/\b/\d in {0/1/1/0,1/0/1/1,2/1/0/1,3/1/1/0,4/0/1/1}{
+ \node at(\i+.5,2.05){\v};\node at(\i+.5,1.18){\b};
+ \draw[sig,domain=0:1,samples=54]plot({\i+\x},{-.24+(1-2*\b)*cos(720*\x)});
+ \draw[thick,ink,domain=0:1,samples=54]plot({\i+\x},{-2.75+(1-2*\d)*cos(720*\x)});
+ \draw[thick,domain=0:1,samples=64]plot({\i+\x},{-5.26+(1-2*\v)*cos(720*\x)^2});
+ \draw[sig](\i,{-7.77+.5-\v})--++(1,0) node[pos=.5,dot]{};
+ \draw[thick,ink](\i,{-10.28+\v})--++(1,0);}
+\node[right]at(5,-11.29){$t/T_b$};
+\end{tikzpicture}
+\end{center}
+\NWTip{提示}{无噪声示意。纵向依次为信码、相对码、带通输出、延迟支路、乘积、低通输出和判决结果。幅度归一化，低通输出正负电平为 $\pm1/2$，圆点表示抽样。反算 $b_k\oplus b_{k-1}$ 得 10110。}
+\NWStep{（4）利用率}载波两侧的第一零点为 $2000\pm1000\,\mathrm{Hz}$，带宽 $2\,\mathrm{kHz}$。按主瓣带宽，$\eta=1000/2000=0.5\,\mathrm{bit/(s\cdot Hz)}$。按整个信道宽度则为 $0.1\,\mathrm{bit/(s\cdot Hz)}$。
+\NWStep{（5）误码率}按单位电阻归一化，峰值电压对应功率 $S=a^2/2=2\times10^{-10}\,\mathrm W$。理想二进制差分相干检测、白高斯噪声下，
+\[
+ \gamma_b=\frac{E_b}{n_0}=\frac{ST_b}{n_0}=10,\qquad
+ P_b=\frac12\mathrm{e}^{-\gamma_b}=\frac12\mathrm{e}^{-10}\approx2.27\times10^{-5}.
+\]
+校验时全信道噪声 $n_0 B=2\times10^{-10}\,\mathrm W$，故 $(S/N)B/R_b=10$。若负载为 $R$，须以 $a^2/(2R)$ 代入，即 $P_b=\tfrac12\exp[-10/(R/\Omega)]$，题面没有给出实际负载。
+\end{document}

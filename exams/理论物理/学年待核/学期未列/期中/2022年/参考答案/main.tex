@@ -1,0 +1,149 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\NWPart{一、回答问题}{热力学与统计物理，35 分}
+\NWSolution{1}{熵增原理} 孤立系统的总熵满足 $\Delta S\ge0$。可逆变化取等号，有不可逆性时总熵增加。给定守恒量与约束，稳定平衡态的熵达到可达范围的最大值。对非孤立系统要连同环境计算，子系统放热时熵可以下降。
+\NWSolution{2}{平衡电磁辐射} 在恒温腔内，辐射与物质的吸收和发射达到细致平衡。辐射各向同性，频谱只取决于热力学温度。真空腔内单位体积总热辐射能为
+\[
+ \boxed{u=aT^4},\qquad a=\frac{4\sigma}{c}
+ =\frac{8\pi^5k^4}{15h^3c^3}.
+\]
+$\sigma$ 是斯特藩–玻尔兹曼常数，$k$ 为玻尔兹曼常数。各向同性时穿过单位面积的单向能流为 $cu/4=\sigma T^4$，与能量密度单位不同。
+\NWSolution{3}{第二定律与等熵线} 开尔文表述为不可能实现一种循环，其唯一效果是从单一热源吸热并完全转变为功。等价的克劳修斯表述为不可能仅使热量由低温物体传向高温物体而无其他影响。
+\par 在同一简单系统的单相平衡态图上，可逆绝热线满足 $\mathop{}\!\mathrm{d} S=\delta Q_{\rm rev}/T=0$。若两条不同绝热线相交，则交点必须同时有两个熵值，违背状态函数的单值性。若两条标称的熵值相同，在通常单相区 $C_V>0$、$(\partial S/\partial T)_V=C_V/T>0$，给定 $V$ 和 $S$ 唯一确定 $T$，局部只能是同一条曲线。不可逆绝热过程一般不等熵。
+\NWSolution{4}{焦耳–汤姆孙节流} 气体在绝热条件下由高压区通过节流元件到低压区，温度随压力变化的现象称为焦耳–汤姆孙效应。按单位质量记内能 $u$、比容 $v$。稳定流动、无轴功、忽略动能与势能变化时，入口推入功 $P_1v_1$，出口排出功 $P_2v_2$。能量守恒给出
+\[
+ u_2-u_1=P_1v_1-P_2v_2,\qquad \boxed{h_2=h_1}.
+\]
+节流系数 $\mu_{\rm JT}=(\partial T/\partial P)_H$。降压时正值对应冷却，负值对应升温。理想气体 $H$ 仅为 $T$ 的函数，故理想节流不变温。
+\NWSolution{5}{单态占有数} 令 $\beta=1/(kT)$，$q=\exp[\beta(\varepsilon-\mu)]$。对独立粒子或近独立粒子，
+\begin{center}
+\small\begin{tabular}{@{}llll@{}}
+\toprule 统计 & 特征 & 单态粒子数 & 平均占有数\\\midrule
+玻色 & 整数自旋，全同粒子，波函数对称 & $0,1,2,\ldots$ & $1/(q-1)$\\
+费米 & 半整数自旋，全同粒子，波函数反对称 & $0,1$ & $1/(q+1)$\\
+玻尔兹曼 & 可分辨粒子或非简并经典近似 & 无排斥限制 & $1/q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+能级简并度为 $g$ 时，上表平均占有数乘 $g$ 即该能级的平均粒子数。高温低密度、单态平均占有数很小即 $q\gg1$ 时，前两式都趋近 $1/q$。玻色增强与费米排斥在简并时使两者偏向相反。
+\newpage
+\NWPart{二、分析说明题}{可逆卡诺循环，20 分}
+记 $T_h>T_c>0$，$Q_h,Q_c,W$ 表示交换的热量和功的正值大小。循环方向以箭头为准。下图横坐标为熵，竖坐标为温度，平衡可逆过程有 $\delta Q=T\mathop{}\!\mathrm{d} S$。令 $\Delta S=S_2-S_1>0$。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.94]
+\foreach \x/\name in {0/冷机,7.5/热机}{
+\begin{scope}[xshift=\x cm]
+\draw[->] (0,0)--(5.4,0)node[right]{$S$};
+\draw[->] (0,0)--(0,4.3)node[above]{$T$};
+\fill[teal!10](1,1)rectangle(4.4,3.4);
+\draw[dotted] (0,1)node[left]{$T_c$}--(1,1)--(1,0)node[below]{$S_1$};
+\draw[dotted] (0,3.4)node[left]{$T_h$}--(1,3.4);
+\draw[dotted] (4.4,1)--(4.4,0)node[below]{$S_2$};
+\draw[thick] (1,1) node[below left]{$D$}--(1,3.4) node[above left]{$A$}--(4.4,3.4)node[above right]{$B$}--(4.4,1)node[below right]{$C$}--cycle;
+\node at (2.7,2.2) {$W$};\node at(2.7,-.85){\name};
+\end{scope}}
+\draw[->,ultra thick] (1,1)--(2.85,1);
+\draw[->,ultra thick] (4.4,1)--(4.4,2.35);
+\draw[->,ultra thick] (4.4,3.4)--(2.55,3.4);
+\draw[->,ultra thick] (1,3.4)--(1,2.05);
+\begin{scope}[xshift=7.5cm]
+\draw[->,ultra thick] (1,3.4)--(2.85,3.4);
+\draw[->,ultra thick] (4.4,3.4)--(4.4,2.05);
+\draw[->,ultra thick] (4.4,1)--(2.55,1);
+\draw[->,ultra thick] (1,1)--(1,2.35);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\NWSolution{1}{逆卡诺冷机} $D\to C$ 等温膨胀，从冷源吸取 $Q_c=T_c\Delta S$。$C\to B$ 可逆绝热压缩升温。$B\to A$ 等温压缩，向热源放出 $Q_h=T_h\Delta S$。$A\to D$ 可逆绝热膨胀降温回初态。
+\par 一周内能变化为零，外界必须输入 $W=Q_h-Q_c=(T_h-T_c)\Delta S$。制冷系数
+\[
+ \boxed{\varepsilon=\frac{Q_c}{W}=\frac{T_c}{T_h-T_c}}.
+\]
+制冷系数可以大于 $1$，因为分子是从冷源搬走的热量。温差越小，每搬走单位热量所需的可逆功越小。
+\NWSolution{2}{正卡诺热机} $A\to B$ 高温等温膨胀吸热 $Q_h$，$B\to C$ 绝热膨胀降温，$C\to D$ 低温等温压缩放热 $Q_c$，$D\to A$ 绝热压缩升温复原。净输出功就是图中矩形面积，
+\[
+ W=(T_h-T_c)\Delta S,\qquad
+ \boxed{\eta=\frac W{Q_h}=1-\frac{T_c}{T_h}}.
+\]
+\NWTip{提示}{核对两种循环都有 $Q_h/T_h=Q_c/T_c$，热源、冷源总熵变化为零。热机效率小于 $1$，且与逆循环满足 $\varepsilon=1/\eta-1$。这里必须用开尔文温度。}
+\newpage
+\NWPart{三、证明}{热力学导数与气体分布，45 分}
+\NWSolution{1}{等熵压温系数} 固定物质的量，$G=G(T,P)$ 满足 $\mathop{}\!\mathrm{d} G=-S\mathop{}\!\mathrm{d} T+V\mathop{}\!\mathrm{d} P$，故 $(\partial S/\partial P)_T=-(\partial V/\partial T)_P$。利用第 2 题的定压热容关系，
+\[
+ \mathop{}\!\mathrm{d} S=\frac{C_P}T\mathop{}\!\mathrm{d} T-\left(\frac{\partial V}{\partial T}\right)_P\mathop{}\!\mathrm{d} P .
+\]
+令 $\mathop{}\!\mathrm{d} S=0$，以 $\alpha=V^{-1}(\partial V/\partial T)_P$ 表示体膨胀系数，即有
+\[
+ \boxed{\mu_S=\frac{T}{C_P}\left(\frac{\partial V}{\partial T}\right)_P
+ =\frac{\alpha VT}{C_P}} .
+\]
+通常稳定气体 $C_P>0,\ \alpha>0$，因而 $\mu_S>0$。一般物质若未给正热膨胀性，正号不能只凭热力学恒等式推出。理想气体 $\alpha=1/T$，得 $\mu_S=V/C_P>0$。此处是等熵导数，与节流的等焓导数不同。
+\NWSolution{2}{定压热容} 对固定组成、仅做体积功的系统，
+\[
+ \mathop{}\!\mathrm{d} H=\mathop{}\!\mathrm{d}(U+PV)=T\mathop{}\!\mathrm{d} S-P\mathop{}\!\mathrm{d} V+P\mathop{}\!\mathrm{d} V+V\mathop{}\!\mathrm{d} P
+ =T\mathop{}\!\mathrm{d} S+V\mathop{}\!\mathrm{d} P .
+\]
+在 $P$ 不变时用 $T$ 作自变量，由定义
+$\boxed{C_P=(\partial H/\partial T)_P=T(\partial S/\partial T)_P}$，单位为 $\mathrm{J\,K^{-1}}$。
+\NWSolution{3}{配分函数与物态方程} 对无相互作用、无外场的经典理想气体，
+\[
+ z_1=\frac{V}{h^3}\int_{\mathbb{R}^3}\exp[-\beta p^2/(2m)]\,\mathop{}\!\mathrm{d}^3p\,z_{\rm int}(T)
+ =V\frac{(2\pi mkT)^{3/2}}{h^3}z_{\rm int}(T).
+\]
+内部配分函数与 $V$ 无关。写 $Z_N=z_1^N/N!$，由 $F=-kT\ln Z_N$ 得
+\[
+ P=-\left(\frac{\partial F}{\partial V}\right)_{T,N}
+ =kT\frac{\partial\ln Z_N}{\partial V}=\frac{NkT}V,\qquad
+ \boxed{PV=NkT}.
+\]
+若以可分辨粒子的配分函数为起点，不除以 $N!$，对 $V$ 求导结果不变。用 $Nk=n_{\rm mol}R$ 可得摩尔形式。
+\NWSolution{4}{三维速度归一化} 令 $n=N/V$，速度分量沿用卷面的 $V_x,V_y,V_z$。单粒子动能为 $m(V_x^2+V_y^2+V_z^2)/2$，故所求微元内数密度形如 $C\exp[-b(V_x^2+V_y^2+V_z^2)]\mathop{}\!\mathrm{d} V_x\mathop{}\!\mathrm{d} V_y\mathop{}\!\mathrm{d} V_z$，其中 $b=m/(2kT)$。
+\par 由 $\int_{-\infty}^{\infty}\mathrm{e}^{-bs^2}\mathop{}\!\mathrm{d} s=\sqrt{\pi/b}$，在全速度空间积分得 $C(\pi/b)^{3/2}=n$，故
+\[
+ \boxed{\mathop{}\!\mathrm{d} n=n\left(\frac m{2\pi kT}\right)^{3/2}
+ \mathrm{e}^{-\frac m{2kT}(V_x^2+V_y^2+V_z^2)}\mathop{}\!\mathrm{d} V_x\mathop{}\!\mathrm{d} V_y\mathop{}\!\mathrm{d} V_z}.
+\]
+再由对 $b$ 求导可得 $\langle V_x^2\rangle=1/(2b)=kT/m$，与能量均分相合。
+\newpage
+\NWContinue{三、证明}
+\NWSolution{5}{光子气内能密度} 设腔体足够大，忽略边界修正和零点能。光子有两种横向偏振，光子数可变且平衡时化学势为零，单量子能量为 $h\nu$。
+\par\NWStep{计算模态数}\quad 对体积 $V$ 的周期性边界，波矢空间每个态占 $(2\pi)^3/V$。球壳半径 $q=2\pi\nu/c$，乘上偏振简并度得
+\[
+ g(\nu)\mathop{}\!\mathrm{d}\nu=2\frac{V}{(2\pi)^3}4\pi q^2\mathop{}\!\mathrm{d} q
+ =\frac{8\pi V\nu^2}{c^3}\mathop{}\!\mathrm{d}\nu .
+\]
+\par\NWStep{由统计公式求能量}\quad 每一模态可有 $0,1,2,\ldots$ 个光子，故
+\[
+ \Xi_\nu=\sum_{j=0}^\infty\mathrm{e}^{-j\beta h\nu}=\frac1{1-\mathrm{e}^{-\beta h\nu}},
+ \qquad \overline E_\nu=-\partial_\beta\ln\Xi_\nu
+ =\frac{h\nu}{\mathrm{e}^{\beta h\nu}-1}.
+\]
+各模态独立，总配分函数为各项之积，内能为 $\overline E_\nu$ 之和。除以体积得到谱密度
+\[
+ \boxed{u_\nu(T)=\frac{8\pi h\nu^3}{c^3}\frac1{\mathrm{e}^{h\nu/(kT)}-1}}.
+\]
+\par\NWStep{对频率积分}\quad 令 $x=h\nu/(kT)$，则
+\[
+ \frac UV=\int_0^\infty u_\nu\mathop{}\!\mathrm{d}\nu
+ =\frac{8\pi(kT)^4}{h^3c^3}\int_0^\infty\frac{x^3}{\mathrm{e}^x-1}\mathop{}\!\mathrm{d} x.
+\]
+展开为非负项级数，逐项积分，使用 $\sum_{j\ge1}1/j^4=\pi^4/90$，
+\[
+ \int_0^\infty x^3\sum_{j=1}^{\infty}\mathrm{e}^{-jx}\mathop{}\!\mathrm{d} x
+ =\sum_{j=1}^{\infty}\frac{3!}{j^4}=\frac{\pi^4}{15}.
+\]
+所以内能密度为
+\[
+ \boxed{u=\frac{8\pi^5k^4}{15h^3c^3}T^4
+ =\frac{\pi^2k^4}{15\hbar^3c^3}T^4}.
+\]
+\NWTip{提示}{低频时 $\mathrm{e}^{h\nu/(kT)}-1\sim h\nu/(kT)$，故 $u_\nu\sim8\pi kT\nu^2/c^3$，等于态密度乘经典平均热能。高频端指数衰减。$kT$ 为能量、$hc$ 为能量乘长度，故总量单位为能量每立方米。}
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\xeCJKDeclareCharClass{CJK}{"2160}
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\NWNote{下文均在函数定义域内取极限，假定 $x_0$ 是定义域的聚点，涉及负无穷时定义域向左无界。计算第 4 题按 $a,b>0$ 理解。}
+\NWPart{一、极限的定义}{每题 4 分}
+\NWSolution{1.}{有限点处趋于正无穷} 对每个 $M>0$，存在 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 时均有 $f(x)>M$。去心条件表示无需用到 $f(x_0)$。
+\NWSolution{2.}{自变量趋于负无穷} 对每个 $\varepsilon>0$，存在 $X>0$，使得当 $x<-X$ 时均有 $|f(x)-A|<\varepsilon$。这里限制的是左侧无穷远。
+\NWPart{二、计算题}{结果速查}
+\NWQuick{6}{1&2&3&4&5&6}{$1$&$0$&$1$&$\sqrt{ab}$&$a^a(\ln a-1)$&$1$}
+\NWSolution{1.}{指数连续性} $\sqrt[n]{25}=\mathrm{e}^{(\ln25)/n}\to1$。也可由算术几何平均不等式得 $1\le\sqrt[n]{25}\le(25+n-1)/n$，上下界同趋 $1$。
+\NWSolution{2.}{连乘夹逼} 设题中乘积为 $A_n$，另设
+\[
+ B_n=\prod_{k=1}^n\frac{3k-1}{3k},\qquad
+ C_n=\prod_{k=1}^n\frac{3k}{3k+1}.
+\]
+因 $s/(s+1)$ 在正半轴递增，逐项比较得 $0<A_n<B_n<C_n$。约去相邻因子后 $A_n^3\le A_nB_nC_n=1/(3n+1)\to0$，故所求为 $0$。
+\NWSolution{3.}{提取主项} 将原比值平方再同除以 $x$ 得
+\[
+ \frac{x+\sqrt{x+\sqrt x}}{x+1}
+ =\frac{1+\sqrt{1/x+1/x^{3/2}}}{1+1/x}\to1.
+\]
+原比值为正，故本身也趋于 $1$。
+\NWSolution{4.}{幂指型} 题中未另列参数范围，按常规实指数幂取 $a,b>0$。由 $a^x=1+x\ln a+o(x)$，
+\[
+ \frac1x\ln\frac{a^x+b^x}2\longrightarrow\frac{\ln a+\ln b}2.
+\]
+取指数得 $\sqrt{ab}$，在 $a=b$ 时原式恒为 $a$，也涵盖 $a=b=1$。
+\NWSolution{5.}{同一基点的差商} 置 $t=x-a$，得
+\[
+ a^a\left[\frac{a^t-1}t-\frac{(1+t/a)^a-1}t\right]\longrightarrow a^a(\ln a-1).
+\]
+两项差商之间应保留减号。求 $a^x-x^a$ 在 $x=a$ 处的导数也得到相同结果。
+\NWSolution{6.}{调和和式} 记 $H_n=\sum_{k=1}^n1/k$。由 $1/t$ 单调递减，从两侧作积分比较，
+\[
+ \ln(n+1)\le H_n\le1+\ln n,\qquad
+ \frac{\ln n}{1+\ln n}\le\frac{\ln n}{H_n}\le\frac{\ln n}{\ln(n+1)}.
+\]
+两界都趋于 $1$。另用斯托尔茨定理，差分商为 $(n+1)\ln(1+1/n)$，即 $\ln[(1+1/n)^{n+1}]$，也趋于 $1$。
+\NWPart{三、证明题}{按题目要求逐项验证}
+\NWSolution{1.}{定义选取阈值} 对任意 $\varepsilon>0$，取 $N=\max\{6,\lceil5/\varepsilon\rceil\}$。当 $n>N$ 时 $4n^3-6n^2+4>3n^3$，且 $0<13n^2-2n-4<13n^2$，所以
+\begin{align*}
+ \left|\frac{3n^3+2n^2-n+1}{2n^3-3n^2+2}-\frac32\right|
+ &=\left|\frac{13n^2-2n-4}{4n^3-6n^2+4}\right|\\
+ &<\frac{13n^2}{3n^3}<\frac5n<\varepsilon .
+\end{align*}
+故极限成立。通分后分母为原分母的两倍，首项是 $4n^3$。
+\NWSolution{2.}{有限首段与收敛尾段} 给定 $\varepsilon>0$。由 $a_n\to a$，取 $N_1$ 使得 $j>N_1$ 时 $|a_j-a|<\varepsilon/2$。再令 $C=\sum_{j=1}^{N_1}|a_j-a|$，这是与 $n$ 无关的常数。若 $n>\max\{N_1,2C/\varepsilon\}$，则
+\[
+ \left|\frac1n\sum_{j=1}^na_j-a\right|
+ \le\frac Cn+\frac1n\sum_{j=N_1+1}^n|a_j-a|
+ <\frac{\varepsilon}2+\frac{n-N_1}n\frac{\varepsilon}2\le\varepsilon.
+\]
+另用斯托尔茨定理时，分子部分和的前向差为 $a_{n+1}$，也得到极限 $a$。
+\NWSolution{3.}{从第二项起单调} 由 $a_1>0$ 和递推式可归纳知每项都为正。恒等式
+\[
+ a_{n+1}-\sqrt2=\frac{(a_n-\sqrt2)^2}{2a_n}\ge0
+\]
+表明从第二项起 $a_n\ge\sqrt2$。故当 $n\ge2$ 时
+\[
+ a_{n+1}-a_n=\frac{2-a_n^2}{2a_n}\le0 .
+\]
+从第二项起单调不增且有下界，因此极限 $L$ 存在且 $L\ge\sqrt2$。在递推式中取极限，得 $2L=L+2/L$，即 $L^2=2$，故 $\boxed{L=\sqrt2}$。取 $a_1=\sqrt2$ 时递推给出常数列，与结果吻合。
+\NWSolution{4.}{归结原则} 先证必要性。若函数极限为 $+\infty$，任给 $M>0$，可取 $\delta>0$ 使 $0<|x-x_0|<\delta$ 时 $f(x)>M$。对任意满足题设的数列，存在 $N$ 使 $n>N$ 时 $0<|x_n-x_0|<\delta$，从而 $f(x_n)>M$，即 $f(x_n)\to+\infty$。
+\par 再证充分性。若函数极限不是 $+\infty$，则存在 $M_0>0$，对每个 $\delta>0$，都能找到定义域内的 $x$ 使
+\[
+ 0<|x-x_0|<\delta,\qquad f(x)\le M_0.
+\]
+这里是对 $f(x)>M_0$ 直接取否定，包含等号。逐次取 $\delta=1/n$ 并选出相应的 $x_n$，得 $x_n\ne x_0,\ x_n\to x_0$，但 $f(x_n)\le M_0$，与假设矛盾。充分性成立。
+\end{document}

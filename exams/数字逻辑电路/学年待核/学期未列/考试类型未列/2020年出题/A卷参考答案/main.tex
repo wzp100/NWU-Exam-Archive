@@ -1,0 +1,251 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\K}[1]{{\color{key}\heiti #1}}
+\newcommand{\LG}[3]{\draw[fill=white](#1-.53,#2-.62) rectangle (#1+.53,#2+.62);\node at(#1,#2){$#3$};}
+\newcommand{\Nout}[2]{\draw[fill=white](#1,#2)circle(.086);}
+\newcommand{\Dec}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,0)rectangle(3.30,5.90);
+ \node[rotate=90]at(1.65,2.95){74HC138};
+ \foreach\i in {0,1,2}{
+  \node[right]at(0,3.73+.82*\i){$A_\i$};\draw(-.74,3.73+.82*\i)--(0,3.73+.82*\i);}
+ \foreach\i in {1,2,3}{
+  \node[right]at(0,2.96-.81*\i){$S_\i$};\draw(-.74,2.96-.81*\i)--(0,2.96-.81*\i);}
+ \Nout{-.09}{1.34}\Nout{-.09}{.53}
+ \foreach\i in{0,...,7}{\pgfmathtruncatemacro{\y}{#3}
+  \node[left] at(3.30,.5+.70*\i){$Y_{\y}$};
+  \draw(3.47,.50+.70*\i)--(4.02,.50+.70*\i);\Nout{3.39}{.50+.70*\i}}
+\end{scope}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\begingroup\small
+\setlength{\parskip}{2pt}
+\NWPart{一、完成以下小题}{}
+\NWSolution{1.}{约束条件下化简}无关项、最简与或式。
+将题中 $Y$ 视为 $F$。按 $ABCD$ 从高位到低位编号。$AB=1$ 或 $CD=1$ 时输入不可能出现，记为 X。其余 9 组输入依次代回原式，得到
+\[
+ F=\sum m(1,4,5,6,10),\qquad d=\sum m(3,7,11,12,13,14,15).
+\]
+\begin{center}
+\begin{minipage}{.446\linewidth}\centering
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{c|cccc}\toprule
+$AB\backslash CD$ &00&01&11&10\\\midrule
+00&0&1&X&0\\
+01&1&1&X&1\\
+11&X&X&X&X\\
+10&0&0&X&1\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+合并 $AB=01,11$ 两行得 $B$。上方四格（行 00、01，列 01、11）得 $\overline A D$。右下四格（行 11、10，列 11、10）得 $AC$。
+\[
+ \boxed{F=B+\overline A D+AC}
+\]
+\end{minipage}
+\end{center}
+最简性检查。任意一个积项若同时覆盖 $m_1,m_4,m_{10}$ 中的两项，就会覆盖至少一个确定的 0。例如 $m_1,m_4$ 的公共条件 $\overline A\,\overline C$ 包含 $m_0$，其余两对也含 $m_0$。故至少需要三项。单独一个文字中仅 $B$ 不覆盖任何确定的 0，因此三项至少要用五个文字，结果已达到下界。
+
+\NWSolution{2.}{最大项之积}零点集合。
+最大项 $M_i$ 只在编号为 $i$ 的输入取 0。将所给 9 个最小项编号从 $0,\ldots,15$ 中划去，余下 7 个零点。
+\[
+ \boxed{F=\prod M(3,4,6,7,11,13,15)} .
+\]
+\NWNote{据整理稿，附解把 $F'$ 写为六项，漏了 $m_{15}$。代入 1111 不命中原式任一最小项，故 $F=0$，必须有 $M_{15}$。}
+\newpage
+\NWSolution{3.}{555 施密特触发器}双阈值，反相迟滞。
+2、6 脚同接输入，4、8 脚为 $6\,\mathrm V$，1 脚为地。5 脚电容作旁路，稳态控制电位为 $2V_{\rm CC}/3=4\,\mathrm V$，下阈值为 $V_{\rm CC}/3=2\,\mathrm V$。起点 $u_{\rm I}=0$，输出高。上升越过 4 V 时复位变低，下降低于 2 V 时置位变高。中间区间保持。
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.26cm,wire]
+ \foreach\h/\name in {8/{u_{\rm I}},0/{u_{\rm O}}}{
+  \draw[->](-.2,\h)--(18.83,\h)node[right]{$t$};
+  \draw[->](0,\h-.34)--(0,\h+7.02)node[left,xshift=-5pt]{$\name/\mathrm V$};
+  \node[left]at(0,\h){0};\node[left]at(0,\h+6){6};}
+ \foreach \v in {2,4}{\draw[densely dashed](0,8+\v)node[left]{$\v$}--(18,8+\v);}
+ \foreach \x in {0,6,12}{
+  \draw(\x,8)--(\x+3,14)--(\x+6,8);
+  \draw[dashed](\x+2,12)--(\x+2,0) (\x+5,10)--(\x+5,0);
+  \draw[very thick,ink](\x,6)--(\x+2,6)--(\x+2,0)--(\x+5,0)--(\x+5,6)--(\x+6,6);}
+ \foreach \x/\l in {2/{T/3},6/T,12/{2T},18/{3T}}{\node[below]at(\x,0){$\l$};}
+\node[below left] at (5.54,0){$5T/6$};
+\end{tikzpicture}
+\end{center}
+其中 $T$ 为三角波周期，理想输出取 6 V 和 0 V。校验。上、下两次翻转相隔 $5T/6-T/3=T/2$。实物高低电平还受输出级及负载影响。
+
+\endgroup
+\NWSolution{4.}{三位量化}就近舍入与满量程约定。
+先采样保持，再把连续幅值映射为有限个代表电平，最后用二进制码表示电平编号。三位码可表示 $2^3=8$ 个电平。若 000 表示 0 V，电平间距为 $\Delta$，则第 $k$ 码表示 $k\Delta$，码间判决门限在相邻电平中点。取最高电平上方半步为量程上限：
+\[
+ (7+\tfrac12)\Delta=1\,\mathrm V,\qquad
+ \boxed{\Delta=\frac{2}{15}\,\mathrm V},\qquad
+ |e|_{\max}=\frac{\Delta}{2}=\frac{1}{15}\,\mathrm V.
+\]
+\begin{center}\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{ccc@{\qquad\qquad}ccc}\toprule
+$15u/\mathrm V$ & 码 & $15\hat u/\mathrm V$ & $15u/\mathrm V$ & 码 & $15\hat u/\mathrm V$\\\midrule
+$[0,1)$&000&0&$[7,9)$&100&8\\
+$[1,3)$&001&2&$[9,11)$&101&10\\
+$[3,5)$&010&4&$[11,13)$&110&12\\
+$[5,7)$&011&6&$[13,15]$&111&14\\\bottomrule
+\end{tabular}
+\end{center}
+验证满量程 1 V 时量化为 $14/15\,\mathrm V$，误差恰为 $1/15\,\mathrm V$。门限处约定取高码，取低码也满足误差界。
+\NWTip{提示}{上表采用零码对应零电压的约定。另一种等宽八格、格中心重构的量化器有 $\Delta=1/8\,\mathrm V$，000 表示 $1/16\,\mathrm V$。两者的最大误差均为各自的半步，不能混用零码电压和步距。}
+
+\newpage
+\NWPart{二、图 2 的函数和功能}{四选一数据选择器}
+由图中四个与门从上到下分别读取数据端与选通信号。四路输出经或门相加，
+\[
+ \boxed{F=\overline A\,\overline B D_0+\overline A B D_1+A\overline B D_2+AB D_3}.
+\]
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{cc|cccc|c}\toprule
+$A$&$B$&$\overline A\,\overline B$&$\overline A B$&$A\overline B$&$AB$&$F$\\\midrule
+0&0&1&0&0&0&$D_0$\\
+0&1&0&1&0&0&$D_1$\\
+1&0&0&0&1&0&$D_2$\\
+1&1&0&0&0&1&$D_3$\\\bottomrule
+\end{tabular}
+\end{center}
+$A$ 为地址高位，$B$ 为低位，$D_0,\ldots,D_3$ 为数据输入，$F$ 为被选中的数据输出。表中每行代表全部 16 种数据输入，合起来覆盖 $2^6=64$ 组。四个选通项的或为 1，任意两项的积为 0，所以任一地址恰好只让一路数据通过。例如 $AB=10$ 时其余三路均被封锁，改变 $D_0,D_1,D_3$ 不影响 $F=D_2$。
+
+
+\newpage
+\NWPart{三、用 74HC138 构成一位全加器}{低有效译码，双与非门}
+输入为本位两个加数 $A_i,B_i$ 和低位进位 $C_{i-1}$，输出为本位和 $S_i$ 与向高位的进位 $C_i$。由
+\[
+ A_i+B_i+C_{i-1}=2C_i+S_i \qquad\text{（此式为算术加法）}
+\]
+按三个输入为 1 的个数填表。
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{c|ccc|cc|c}\toprule
+编号&$A_i$&$B_i$&$C_{i-1}$&$S_i$&$C_i$&为低的输出\\\midrule
+0&0&0&0&0&0&$L_0$\\
+1&0&0&1&1&0&$L_1$\\
+2&0&1&0&1&0&$L_2$\\
+3&0&1&1&0&1&$L_3$\\
+4&1&0&0&1&0&$L_4$\\
+5&1&0&1&0&1&$L_5$\\
+6&1&1&0&0&1&$L_6$\\
+7&1&1&1&1&1&$L_7$\\\bottomrule
+\end{tabular}
+\end{center}
+置使能端 $S_1=1$、$S'_2=S'_3=0$。将 $A_i,B_i,C_{i-1}$ 依次连到 $A_2,A_1,A_0$。译码器的实际输出线记作 $L_j=\overline{m_j}$，选中为低。利用反演律，
+\[
+ \begin{aligned}
+ S_i&=\sum m(1,2,4,7)=\overline{L_1L_2L_4L_7},\\
+ C_i&=\sum m(3,5,6,7)=\overline{L_3L_5L_6L_7}.
+ \end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[wire,x=1.11cm,y=1.05cm]
+ \Dec{0}{0}{\i}
+ \foreach \y/\t in {5.37/{A_i},4.55/{B_i},3.73/{C_{i-1}},2.15/{1}}{\node[left]at(-.74,\y){$\t$};}
+ \draw(-.74,1.34)--(-.74,.53)node[dot]{}--(-.74,.11) (-1,.11)--(-.48,.11);
+ \foreach\k in {0,...,7}{\node[right]at(4.02,.50+.70*\k){$L_\k$};}
+ \foreach\h/\o in{4.45/{S_i},1.45/{C_i}}{
+   \LG{8.27}{\h}{\&}\Nout{8.89}{\h}\draw(8.98,\h)--(10.33,\h)node[right]{$\o$};}
+ \foreach\y/\k in{4.9/1,4.6/2,4.3/4,4.0/7,1.9/3,1.6/5,1.3/6,1/7}{
+   \draw(6.47,\y)node[left]{$L_\k$}--(7.74,\y);}
+\end{tikzpicture}
+
+{\small 同名 $L_j$ 为同一根导线。$L_7$ 同时接两个与非门，$L_0$ 不使用。}
+\end{center}
+\NWTip{提示}{独立核对。输入 011 时仅 $L_3$ 为低，输出 $C_iS_i=10$，输入 111 时仅 $L_7$ 为低，两个输出均为 1。若将进位误当作借位，会接成减法器。}
+
+\newpage
+\NWPart{四、同步模 100 计数器}{二进制级联，越界同步归零}
+将低片输出记为 $Q_3\ldots Q_0$，高片为 $Q_7\ldots Q_4$，合起来的无符号整数记为 $n$。两片共用时钟，异步清零端均接高，置数端均为 0000。低片两个使能端接 1，高片 $EP$ 接低片进位输出 $RCO_L=Q_3Q_2Q_1Q_0$，$ET$ 接 1。这样每次低四位由 15 回 0 时，高四位同步加 1。
+
+\K{反馈条件}\quad 当 $n\ge 99$ 时令两片同时置零。$99=0110\,0011_2$，按从高到低的位序比较得
+\[
+ B=Q_4+Q_3+Q_2+Q_1Q_0,\qquad
+ Z=Q_7+Q_6Q_5 B,\qquad \boxed{\overline{LD_L}=\overline{LD_H}=\overline Z}.
+\]
+$Q_7=1$ 已越界。$Q_7=0$ 时须 $Q_6Q_5=11$ 且低 5 位不小于 3，即 $B=1$。
+\begin{center}
+\begin{tikzpicture}[wire,x=.975cm,y=.965cm,font=\footnotesize]
+ \foreach\x/\title/\q/\en in{0/{低片 74LS161}/{Q_3\ldots Q_0}/{1},7.3/{高片 74LS161}/{Q_7\ldots Q_4}/{}}{
+   \begin{scope}[shift={(\x,0)}]
+    \draw(0,0)rectangle(4.40,4.82);\node at(2.2,4.50){\title};
+    \foreach\h/\label/\inputval in{3.83/{D_{3:0}}/{0000},3.13/{\overline{R_D}}/{1},2.48/{\overline{LD}}/{\overline Z},1.80/{EP}/{\en},1.14/{ET}/{1},.46/{CP}/{CLK}}{
+     \draw(-.72,\h)node[left]{$\inputval$}--(0,\h)node[right]{$\label$};}
+    \draw[->](4.4,4.46)--(4.88,4.46)node[right]{$\q$};
+   \end{scope}}
+ \draw[->](4.4,1.8)node[left]{$RCO_L$}--(7.3,1.8);
+ \LG{.0}{7.1}{\&}
+ \draw(-1.17,7.35)node[left]{$Q_1$}--(-.53,7.35) (-1.17,6.85)node[left]{$Q_0$}--(-.53,6.85);
+ \LG{3.2}{7.55}{\geqslant1}
+ \draw(.53,7.10)--(2.67,7.10);
+ \foreach\h/\k in{7.44/2,7.78/3,8.12/4}{\draw(1.91,\h)node[left,font=\scriptsize]{$Q_\k$}--(2.67,\h);}
+ \LG{6.37}{7.83}{\&}
+ \draw(3.73,7.55)--(5.84,7.55)node[midway,below]{$B$};
+ \foreach\h/\k in{7.93/5,8.31/6}{\draw(5.10,\h)node[left,font=\scriptsize]{$Q_\k$}--(5.84,\h);}
+ \LG{9.57}{8.07}{\geqslant1}\Nout{10.19}{8.07}
+ \draw(6.90,7.83)--(9.04,7.83) (8.19,8.31)node[left]{$Q_7$}--(9.04,8.31);
+ \draw[->](10.28,8.07)--(11.41,8.07)node[right]{$\overline Z$};
+ \node at(5.70,5.85){\small 同名信号相连，两个 CP 接同一时钟。};
+\end{tikzpicture}
+
+\par\medskip
+\begin{tikzpicture}[wire,st/.style={draw,rounded corners,minimum width=1.08cm,minimum height=.67cm}]
+ \foreach\x/\v in{0/0,1.92/1,3.84/2,5.76/{\cdots},7.68/98,9.60/99}{\node[st]at(\x,0){$\v$};}
+ \foreach\x in{0,1.92,...,7.68}{\draw[->](\x+.54,0)--(\x+1.38,0);}
+ \draw[->](9.6,-.335)--(9.6,-.96)-|(0,-.335);
+ \node[st](bad)at(-2.70,0){$100\sim255$};\draw[->](bad.east)--(-.54,0);
+\end{tikzpicture}
+\end{center}
+\K{状态验证}\quad $0\le n\le98$ 时加 1，$99\le n\le255$ 时下一个有效沿回 0。特别地，$98=0110\,0010_2$ 未触发，$99$ 恰好触发。100 个合法状态构成一条闭环，156 个非法状态均一步返回，因而能自启动并纠正非法状态。若扰动跳到另一个合法状态，不能仅靠译码恢复原相位。
+\NWNote{原表同步置数行应以异步清零未生效为前提。若把低有效清零端接地，器件会持续清零。低片若按十进制回零，也到不了产生二进制进位的 1111。}
+
+\newpage
+\NWPart{五、反馈移位电路}{八个状态、周期序列}
+三个 D 触发器由同一上升沿驱动，各级右端的正输出送下一级。图 4 反馈支路从上到下为 $\overline Q_0\overline Q_2$、$\overline Q_2 Q_1$、$Q_0\overline Q_1Q_2$，相或后回到第一级。于是
+\[
+ \begin{aligned}
+ Q_0^+&=\overline Q_0\overline Q_2+\overline Q_2Q_1+Q_0\overline Q_1Q_2,\\
+ Q_1^+&=Q_0,\qquad Q_2^+=Q_1,\qquad F=Q_2.
+ \end{aligned}
+\]
+按每个时钟沿后的 $Q_2Q_1Q_0$ 记状态。以初始 000 为例，逐态代入得到
+\begin{center}\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{c|c|ccc|c|c|c}
+\toprule
+拍号&现态&$\overline Q_0\overline Q_2$&$\overline Q_2Q_1$&$Q_0\overline Q_1 Q_2$&$D_0$&次态&$F$\\\midrule
+0&000&1&0&0&1&001&0\\
+1&001&0&0&0&0&010&0\\
+2&010&1&1&0&1&101&0\\
+3&101&0&0&1&1&011&1\\
+4&011&0&1&0&1&111&0\\
+5&111&0&0&0&0&110&1\\
+6&110&0&0&0&0&100&1\\
+7&100&0&0&0&0&000&1\\\bottomrule
+\end{tabular}
+\end{center}
+\K{功能}\quad 非线性反馈移位寄存器构成八状态循环序列发生器。输出 $F$ 依次为
+\[
+ \boxed{00010111\;00010111\;\cdots}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.85cm,wire]
+ \draw[->](0,0)--(16.77,0)node[right]{$t$};
+ \node[left]at(0,3.29){$CLK$};\node[left]at(0,1.27){$F$};
+ \foreach\k in{0,...,15}{
+  \draw[densely dashed,gray](\k,.18)--(\k,4.04);
+  \draw(\k,3.0)--(\k,3.8)--(\k+.5,3.8)--(\k+.5,3.0)--(\k+1,3.0);
+  \node[below,font=\footnotesize]at(\k+.5,0){$\k$};}
+ \foreach\s in{0,8}{
+  \draw[very thick,ink](\s,.82)--(\s+3,.82)--(\s+3,1.74)--(\s+4,1.74)--(\s+4,.82)--(\s+5,.82)--(\s+5,1.74)--(\s+8,1.74)--(\s+8,.82);
+  \foreach\i/\v in{0/0,1/0,2/0,3/1,4/0,5/1,6/1,7/1}{\node at(\s+\i+.5,2.27){$\v$};}}
+ \draw[<->](0,4.37)--(8,4.37)node[midway,above]{$8T_{\rm CLK}$};
+\end{tikzpicture}
+\end{center}
+\NWTip{提示}{图中以第 0 拍左边界为初态。原图未给复位值，改变初态只改变相位。将输出首尾相接，每连续三位得到 000、001、010、101、011、111、110、100，恰好遍历八种三位码，可独立核对周期。每周期高电平共四拍，却分成一拍和三拍两段，不能画成连续四拍高、四拍低的方波。}
+\end{document}

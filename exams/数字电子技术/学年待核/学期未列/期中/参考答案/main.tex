@@ -1,0 +1,125 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\tikzset{dot/.style={circle,fill=black,inner sep=1.32pt},port/.style={circle,draw,fill=white,inner sep=1.42pt},wire/.style={thick,>=Stealth,font=\small},jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}},vjump/.style={to path={.. controls +(.16,0) and +(.16,0) .. (\tikztotarget) \tikztonodes}}}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\small\setlength{\parskip}{1pt}
+\NWPart{1．进制转换}{小数保留到二进制第六位}
+\NWNote{投影精度暂按 $2^{-6}$ 辨读，以下三种进制统一采用这一精度。}
+整数部分 $354=256+64+32+2$，故为 $(101100010)_2$。小数部分乘 2 取整。
+\begin{center}
+\begin{tabular}{c*{7}{c}}\toprule
+位序&1&2&3&4&5&6&7\\
+乘 2 后&0.474&0.948&1.896&1.792&1.584&1.168&0.336\\
+取整数位&0&0&1&1&1&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+第七位为 0，按六位截断或就近舍入结果相同。以二进制小数点为界，每三位一组改写为八进制，每四位一组改写为十六进制，不足处向外补零。
+\[
+\begin{aligned}
+(354.237)_{10}&\simeq(101100010.001111)_2\\
+&=(101\,100\,010.001\,111)_2=(542.17)_8\\
+&=(0001\,0110\,0010.0011\,1100)_2=(162.3\mathrm C)_{16}.
+\end{aligned}
+\]
+反算小数部分 $15/64=0.234375$，误差 $0.002625<2^{-7}$。若直接把原小数舍入到十六进制小数点后两位，因 $0.237\times256=60.672$ 取 61，得 $(162.3\mathrm D)_{16}$，它与先保留六位二进制的结果末位有别。
+
+\NWPart{2．二转十}{按位权展开}
+\[
+ (1010.101)_2=2^3+2^1+2^{-1}+2^{-3}=\boxed{10.625}.
+\]
+检验 $0.625\times8=5$，恰是二进制尾数 101。
+
+\NWPart{3．二转八}{整数向左、小数向右分组}
+\[
+ (1101011.1101)_2=(001\,101\,011.110\,100)_2=\boxed{(153.64)_8}.
+\]
+反查 $1\times64+5\times8+3+6/8+4/64=107.8125$，小数为 $13/16$。
+
+\NWPart{4．二转十六}{四位分组}
+\[
+ (1101111011)_2=(0011\,0111\,1011)_2=\boxed{(37\mathrm B)_{16}}.
+\]
+反查 $3\times256+7\times16+11=891$。
+
+\NWPart{5．公式化简}{先化长反线内的表达式}
+\[
+ AC+\bar A BC+\bar B C=C(A+\bar A B+\bar B)
+ =C(A+B+\bar B)=C.
+\]
+其中 $A+\bar A B=(A+\bar A)(A+B)=A+B$。故
+\[
+ F=\bar C+AB\bar C=\boxed{\bar C}.
+\]
+当 $C=0$ 时长反线下三项均为零，结果为 1。当 $C=1$ 时，$B=0$ 由第三项保证长反线下为 1，$B=1$ 则由前两项覆盖 $A$ 的两种取值，结果恒为 0。
+
+\NWPart{6．对偶函数与反函数}{反线作用范围}
+对偶只交换与、或及常量 0、1，保留各变量和反线。反函数还要对每个变量取反，亦可直接套用德摩根律。
+\[
+\begin{aligned}
+ F^*&=\bar A\bar B+\overline{BC+A\bar C},\\
+ \bar F&=\overline{\bar A+\bar B}+(B+C)(A+\bar C)
+ =\boxed{AB+(B+C)(A+\bar C)}.
+\end{aligned}
+\]
+检验时将 $F^*$ 的 $A,B,C$ 同时换成反变量，展开第二项的反线，恰得 $\bar F$。
+
+\newpage
+\NWPart{7．卡诺图}{无关项可用可不用}
+以 $AB$ 为行、$CD$ 为列，均按格雷码排列。格中 X 表示无关项，右下小号数字为最小项编号。
+\begin{center}
+\begin{tikzpicture}[x=1.26cm,y=.93cm,font=\small]
+ \draw(0,0)grid[xstep=1.26cm,ystep=.93cm](4,4);
+ \draw(-.82,4.75)--(0,4);
+ \node at(-.77,4.14){$AB$};\node at(-.12,4.66){$CD$};
+ \foreach \s [count=\i from 0] in {00,01,11,10}{
+   \node at(\i+.5,4.45){\s};\node at(-.45,3.50-\i){\s};}
+ \foreach \x/\y/\a/\m in{0/3/0/0,1/3/1/1,2/3/1/3,3/3/X/2,0/2/1/4,1/2/X/5,2/2/1/7,3/2/0/6,0/1/X/12,1/1/1/13,2/1/X/15,3/1/1/14,0/0/0/8,1/0/0/9,2/0/0/11,3/0/0/10}{
+   \node at(\x+.47,\y+.55){\a};\node[font=\tiny,anchor=south east,inner sep=.35pt]at(\x+.807,\y+.212){\m};}
+ \draw[rounded corners=4pt,thick](1.11,2.12)rectangle(2.89,3.88);
+ \draw[rounded corners=4pt,dashed,thick](.11,1.18)rectangle(1.87,2.83);
+ \draw[rounded corners=4pt,densely dotted,very thick](.06,1.07)rectangle(3.92,1.90);
+ \node[anchor=west,align=left]at(4.48,3.44){实线圈　$1,3,5,7$，得 $\bar A D$。};
+ \node[anchor=west,align=left]at(4.48,2.45){虚线圈　$4,5,12,13$，得 $B\bar C$。};
+ \node[anchor=west,align=left]at(4.48,1.46){点线圈　$12,13,14,15$，得 $AB$。};
+\end{tikzpicture}
+\end{center}
+所以 $\boxed{F_{\min}=\bar A D+B\bar C+AB}$。三圈的并集去掉无关项后即为 $1,3,4,7,13,14$，没有圈进任何指定的零。最小项 1、4、14 中任意两项都不能放在同一合法圈里，至少需要三项。图中也没有合法的八格圈，故每项至少两文字，本式同时达到这两个下界。
+
+\NWPart{8．静态 1 冒险}{固定其余两变量，只让一个输入变化}
+记三条通路为 $\bar AC$、$AB$ 和 $\overline{BC}$。若 $BC=0$，第三项为 1。若 $B=C=1$，前两项之和为 $\bar A+A=1$，故稳态逻辑恒为 1。保留题给电路时，可能在以下交接处短暂变成 0。
+\begin{center}
+\begin{tabular}{cccc}\toprule
+变化输入&固定条件&约简后&相邻输入 $ABC$\\\midrule
+$A$&$B=C=1$&$\bar A+A$&$011\leftrightarrow111$\\
+$B$&$A=C=1$&$B+\bar B$&$101\leftrightarrow111$\\
+$C$&$A=0,\ B=1$&$C+\bar C$&$010\leftrightarrow011$\\\bottomrule
+\end{tabular}
+\end{center}
+以第一行为例，两项一路变为 0、另一路变为 1，若前一路先关断，就会产生低脉冲。其余单变量跳变至少有一条通路持续为 1。具体是否出现毛刺以及发生在哪个方向还取决于门延时。若允许按逻辑功能重新实现，直接取恒 1 可消除此类冒险。
+
+\NWPart{9．三只二输入异或门}{四输入判奇电路}
+“$=1$”表示恰有一个输入为 1。令 $P=A\oplus B$，$Q=P\oplus C$，则 $Y=Q\oplus D$。
+\begin{center}
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{cccc|ccc@{\hspace{9mm}}cccc|ccc}\toprule
+$A$&$B$&$C$&$D$&$P$&$Q$&$Y$&$A$&$B$&$C$&$D$&$P$&$Q$&$Y$\\\midrule
+0&0&0&0&0&0&0&1&0&0&0&1&1&1\\
+0&0&0&1&0&0&1&1&0&0&1&1&1&0\\
+0&0&1&0&0&1&1&1&0&1&0&1&0&0\\
+0&0&1&1&0&1&0&1&0&1&1&1&0&1\\
+0&1&0&0&1&1&1&1&1&0&0&0&0&0\\
+0&1&0&1&1&1&0&1&1&0&1&0&0&1\\
+0&1&1&0&1&0&0&1&1&1&0&0&1&1\\
+0&1&1&1&1&0&1&1&1&1&1&0&1&0\\
+\bottomrule\end{tabular}
+\end{center}
+当且仅当四个输入中 1 的个数为奇数时 $Y=1$。共有 $\binom41+\binom43=8$ 行输出为 1。若将 $Y$ 附到输入的四位之后，总共有偶数个 1，因此它也可作为偶校验位生成电路。
+\end{document}

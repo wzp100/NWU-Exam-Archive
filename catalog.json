@@ -4284,9 +4284,9 @@
     "date": "汇编未列",
     "topics": "低通传输、同步、信息率、PAM 与 PCM、2DPSK 误码率",
     "note": "题名记为 2017 补考。校属及学年待核。未列学期、卷别、分值、开闭卷、印数和考试日期，暂按 A 卷归档。噪声谱密度的指数以手抄稿为准，异文见卷内。",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/通信原理/学年待核/学期未列/补考/2017年回忆版/A卷",
-    "answer": null,
+    "answer": "exams/通信原理/学年待核/学期未列/补考/2017年回忆版/A卷参考答案",
     "layout": "v2",
     "examInfo": {
       "school": "汇编未列"
@@ -4351,9 +4351,9 @@
     "date": "2020-07-15",
     "topics": "逻辑化简、555 施密特触发器、量化、数据选择、译码全加器、模 100 计数器和反馈移位",
     "note": "闭卷 A 卷，三页双栏，五大题各 20 分，原印总分栏空白。日期为出题日期。学校、学年、学期、考试类型、考试日期和印数未显示。原卷含解题片段，按题号分离，表 1 异步清零列照录。",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/数字逻辑电路/学年待核/学期未列/考试类型未列/2020年出题/A卷",
-    "answer": null,
+    "answer": "exams/数字逻辑电路/学年待核/学期未列/考试类型未列/2020年出题/A卷参考答案",
     "layout": "v2",
     "examInfo": {
       "school": "原图未显示",
@@ -4399,9 +4399,9 @@
       "points": 100,
       "parts": 2
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/物理化学/2024-2025学年/学期未列/期中/上/试卷",
-    "answer": null,
+    "answer": "exams/物理化学/2024-2025学年/学期未列/期中/上/参考答案",
     "layout": "v2"
   },
   {
@@ -4419,9 +4419,9 @@
     "examInfo": {
       "school": "原图未显示"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/高等数学/学年待核/学期未列/期中/2018级/试卷",
-    "answer": null,
+    "answer": "exams/高等数学/学年待核/学期未列/期中/2018级/参考答案",
     "layout": "v2",
     "tag": "2018级"
   },
@@ -4442,9 +4442,9 @@
       "points": 100,
       "parts": 3
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/微积分/学年待核/学期未列/考试类型未列/A卷",
-    "answer": null,
+    "answer": "exams/微积分/学年待核/学期未列/考试类型未列/A卷参考答案",
     "layout": "v2"
   },
   {
@@ -4462,9 +4462,9 @@
     "examInfo": {
       "school": "原图未显示"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/复变函数/学年待核/学期未列/期中/2022年/试卷",
-    "answer": null,
+    "answer": "exams/复变函数/学年待核/学期未列/期中/2022年/参考答案",
     "layout": "v2",
     "tag": "2022年"
   },
@@ -4485,9 +4485,9 @@
       "points": 100,
       "parts": 3
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/理论物理/学年待核/学期未列/期中/2022年/试卷",
-    "answer": null,
+    "answer": "exams/理论物理/学年待核/学期未列/期中/2022年/参考答案",
     "layout": "v2",
     "tag": "2022年"
   },
@@ -4527,9 +4527,9 @@
     "examInfo": {
       "school": "原图未显示"
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/高等代数/学年待核/学期未列/期中/2021年/试卷",
-    "answer": null,
+    "answer": "exams/高等代数/学年待核/学期未列/期中/2021年/参考答案",
     "layout": "v2",
     "tag": "2021年"
   },
@@ -4550,9 +4550,9 @@
       "points": 100,
       "parts": 3
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/数学分析/学年待核/学期未列/期中/Ⅰ-2020级/试卷",
-    "answer": null,
+    "answer": "exams/数学分析/学年待核/学期未列/期中/Ⅰ-2020级/参考答案",
     "layout": "v2",
     "tag": "2020级"
   },
@@ -4896,9 +4896,9 @@
     "date": "原图未显示",
     "topics": "进制转换、公式化简、对偶和反演、卡诺图、静态冒险、四输入异或",
     "note": "题名“2021 年数电期中考试题”。两幅同卷投影合并为 9 题。校名、学年、学期、分值、开闭卷、印数和考试日期未显示，第 1 题精度指数待核。",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/数字电子技术/学年待核/学期未列/期中/试卷",
-    "answer": null,
+    "answer": "exams/数字电子技术/学年待核/学期未列/期中/参考答案",
     "layout": "v2",
     "examInfo": {
       "school": "原图未显示"

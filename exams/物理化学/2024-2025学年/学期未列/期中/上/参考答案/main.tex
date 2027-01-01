@@ -1,0 +1,110 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+\allowdisplaybreaks[2]
+\begin{document}
+\input{archive.tex}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\medskipamount}{4pt}
+\NWTip{提示}{取吸热、环境对系统做功为正，$\Delta U=Q+W$。只考虑体积功，$W=-\int p_{\rm ext}\mathop{}\!\mathrm{d} V$。$R=8.31446\,\mathrm{J\,mol^{-1}K^{-1}}$，$1\,\mathrm{kPa\,dm^3}=1\,\mathrm J$。}
+\NWPart{一、简答题}{}
+\NWSolution{1}{理想气体、波义尔温度与对应状态} 理想气体满足 $pV=nRT$，或 $pV_\mathrm m=RT$。令压缩因子 $Z=pV_\mathrm m/(RT)$。波义尔温度 $T_\mathrm B$ 是等温线上 $Z$ 对 $p$ 在零压处的一阶斜率为零时的温度，即
+\[
+ \lim_{p\to0}\left(\frac{\partial Z}{\partial p}\right)_{T_\mathrm B}=0.
+\]
+由 $Z=1+B(T)/V_\mathrm m+O(V_\mathrm m^{-2})$ 和 $1/V_\mathrm m\sim p/(RT)$ 可知这等价于第二维里系数 $B(T_\mathrm B)=0$。这只说明一阶偏差消失，较高压力下仍可有偏差。
+\par 以临界常数定义对比变量 $T_r=T/T_c$、$p_r=p/p_c$、$V_r=V_\mathrm m/V_{\mathrm m,c}$。不同物质的对比变量相同时称处于对应状态。简单流体近似服从同一个对比状态方程，给定其中两个对比量，第三个也近似相同。例如范德华模型给出 $(p_r+3/V_r^2)(3V_r-1)=8T_r$，代 $p_r=V_r=T_r=1$ 可核。
+\NWSolution{2}{自发性与全微分} 给定外部约束和守恒量，比较可达状态。孤立系统自发过程中 $\Delta S>0$，平衡时熵极大。封闭、恒温恒容、不做非体积功的系统有 $\Delta A<0$，平衡时 Helmholtz 自由能极小。封闭、恒温恒压、不做非体积功的系统有 $\Delta G<0$，平衡时 Gibbs 自由能极小。对应的可逆极限取等号。
+\par 对简单可压缩、物质的量及组成固定的均相系统，由 $\mathop{}\!\mathrm{d} U=T\mathop{}\!\mathrm{d} S-p\mathop{}\!\mathrm{d} V$，以及 $H=U+pV$、$A=U-TS$、$G=H-TS$ 作全微分。相应的 Maxwell 关系由同一势函数的混合偏导相等得到。
+\begin{center}
+\renewcommand{\arraystretch}{1.74}
+\begin{tabular}{ll}
+\toprule 热力学基本方程 & Maxwell 关系式\\\midrule
+$\mathop{}\!\mathrm{d} U=T\mathop{}\!\mathrm{d} S-p\mathop{}\!\mathrm{d} V$ & $\displaystyle (\partial T/\partial V)_S=-(\partial p/\partial S)_V$\\
+$\mathop{}\!\mathrm{d} H=T\mathop{}\!\mathrm{d} S+V\mathop{}\!\mathrm{d} p$ & $\displaystyle (\partial T/\partial p)_S=(\partial V/\partial S)_p$\\
+$\mathop{}\!\mathrm{d} A=-S\mathop{}\!\mathrm{d} T-p\mathop{}\!\mathrm{d} V$ & $\displaystyle (\partial S/\partial V)_T=(\partial p/\partial T)_V$\\
+$\mathop{}\!\mathrm{d} G=-S\mathop{}\!\mathrm{d} T+V\mathop{}\!\mathrm{d} p$ & $\displaystyle (\partial S/\partial p)_T=-(\partial V/\partial T)_p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+如 $\mathop{}\!\mathrm{d} A$ 两项都带负号，交换微分次序后两负号相消。若各组分的物质的量变化，势函数微分还应含 $\sum_i\mu_i\mathop{}\!\mathrm{d} n_i$。
+\newpage
+\NWPart{二、计算题}{理想气体的过程量和状态量}
+\NWSolution{1}{先由途径 a 求内能差} 初温 $T_1=298.15\,\mathrm K$，绝热膨胀后 $T'=244.58\,\mathrm K$。再恒容升压一倍，$p/T$ 不变，末温为
+\[
+ T_2=T'\frac{200}{100}=489.16\,\mathrm K .
+\]
+第一段绝热无热，第二段恒容无功，故总内能变为
+\[
+ \Delta U=-5.57+25.42=19.85\,\mathrm{kJ}.
+\]
+内能只与状态有关。途径 b 恒压，气体膨胀，环境做负功，
+\[
+\begin{aligned}
+ W_{\rm b}&=-p(V_2-V_1)=-nR(T_2-T_1)\\
+ &=-5\times8.31446\times191.01\,\mathrm J=\boxed{-7.94\,\mathrm{kJ}},\\
+ Q_{\rm b}&=\Delta U-W_{\rm b}=\boxed{27.79\,\mathrm{kJ}} .
+\end{aligned}
+\]
+核对 $Q_{\rm b}=\Delta H=\Delta U+\Delta(pV)=19.85+7.94=27.79\,\mathrm{kJ}$。
+\NWSolution{2}{分段热功与等温端点} 用 $pV=nRT$，两端的 $pV$ 同为 $5000\,\mathrm J$，中间为 $10000\,\mathrm J$。因而 $T_1=T_3\simeq300.68\,\mathrm K,\ T_2=2T_1$。理想气体的 $U,H$ 只取决于 $T$，故
+\[
+ \boxed{\Delta U=\Delta H=0}.
+\]
+第一段恒容 $W_1=0$。第二段恒外压 $200\,\mathrm{kPa}$，$W_2=-200(25-50)\,\mathrm J=5000\,\mathrm J$，故
+\[
+ \boxed{W=+5.000\,\mathrm{kJ},\qquad Q=-5.000\,\mathrm{kJ}} .
+\]
+分段验算可得$C_{V,\mathrm m}=2.5R$，故 $Q_1=2.5(10000-5000)\,\mathrm J=12.5\,\mathrm{kJ}$，$Q_2=3.5(5000-10000)\,\mathrm J=-17.5\,\mathrm{kJ}$，和为 $-5\,\mathrm{kJ}$。
+\par 端点同温，可另取可逆等温路径计算熵差，
+\[
+ \Delta S=nR\ln\frac{V_3}{V_1}=-2R\ln2=\boxed{-11.53\,\mathrm{J\,K^{-1}}}.
+\]
+用原过程两段相加，$2(2.5R)\ln2+2(3.5R)\ln(1/2)$ 得到同一结果。因为 $\Delta(TS)=T_1\Delta S$，
+\[
+ \boxed{\Delta G=\Delta A=-T_1\Delta S=5\ln2\,\mathrm{kJ}=3.466\,\mathrm{kJ}} .
+\]
+\newpage
+\NWPart{二、计算题（续）}{相变与混合}
+\NWTip{提示}{以下取 $T=373.15\,\mathrm K$，$p^*=101.325\,\mathrm{kPa}$，$L=40.668\,\mathrm{kJ\,mol^{-1}}$。按理想气体、理想混合物、忽略液体体积及其压力修正计算，忽略玻璃瓶破碎的热功。题给数据不足以进行真实蒸气修正。以下各量先用未舍入数计算，最后分别取近似值。}
+\NWSolution{3}{过饱和蒸气在刚性容器内凝结} 初压 $p_i=139.61\,\mathrm{kPa}>p^*$。平衡时仍有液相，蒸气压为 $p^*$。记 $n_c$ 为凝水量，
+\[
+ n_i=\frac{p_iV}{RT}=4.49986\,\mathrm{mol},\quad n_f=\frac{p^*V}{RT}=3.26587\,\mathrm{mol},
+ \quad n_c=n_i-n_f=1.23399\,\mathrm{mol}.
+\]
+用假想可逆路径求状态量。先将全部蒸气等温膨胀到饱和压力，再在饱和温压下凝结 $n_c$。理想气体第一步焓变为零，故
+\[
+\begin{aligned}
+ \Delta H&=-n_cL=\boxed{-50.184\,\mathrm{kJ}},\\
+ \Delta U&=\Delta H-V(p^*-p_i)\simeq-50.18385+3.82850
+ =\boxed{-46.355\,\mathrm{kJ}},\\
+ \Delta S&=n_iR\ln(p_i/p^*)-n_cL/T=\boxed{-122.495\,\mathrm{J\,K^{-1}}}.
+\end{aligned}
+\]
+实际容器刚性，$W=0$，故 $\boxed{Q=\Delta U=-46.355\,\mathrm{kJ}}$。熵变不能直接写成这个 $Q/T$。两端同温，
+\[
+ \boxed{\Delta A=\Delta U-T\Delta S=-0.646\,\mathrm{kJ}},\qquad
+ \boxed{\Delta G=\Delta H-T\Delta S=-4.475\,\mathrm{kJ}} .
+\]
+核对 $\Delta G-\Delta A=\Delta(pV)=-3.8285\,\mathrm{kJ}$，且 $\Delta S-Q/T=1.732\,\mathrm{J\,K^{-1}}>0$，与恒温恒容自发过程 $\Delta A<0$ 一致。
+\NWSolution{4}{先判断液态水能否完全蒸发} 若全蒸发，水分压为 $120\times3/3.5=102.86\,\mathrm{kPa}>p^*$。因此剩有液水。氮气分压 $p_{\rm N}=120-101.325=18.675\,\mathrm{kPa}$。由分压比等于摩尔数比，
+\[
+ n_v=0.5\,\frac{p^*}{p_{\rm N}}=2.71285\,\mathrm{mol},\qquad n_{\rm l}=3-n_v=0.28715\,\mathrm{mol}.
+\]
+恒压时 $Q=\Delta H$，气相物质的量增加 $n_v$，故
+\[
+ Q=\Delta H=n_vL=\boxed{110.326\,\mathrm{kJ}},\qquad
+ W=-p\Delta V=-n_vRT\simeq\boxed{-8.417\,\mathrm{kJ}} .
+\]
+\[
+ \Delta U=Q+W=\boxed{101.910\,\mathrm{kJ}} .
+\]
+水在饱和分压下汽化，氮气由 $120\,\mathrm{kPa}$ 等温降至 $18.675\,\mathrm{kPa}$。两项相加，
+\[
+ \Delta S=\frac{n_vL}T+0.5R\ln\frac{120}{18.675}=\boxed{303.396\,\mathrm{J\,K^{-1}}}.
+\]
+$\boxed{\Delta A=\Delta U-T\Delta S=-11.303\,\mathrm{kJ}}$，$\boxed{\Delta G=\Delta H-T\Delta S=-2.886\,\mathrm{kJ}}$。
+\par 核对 $\Delta S-Q/T=7.734\,\mathrm{J\,K^{-1}}$，故 $\Delta G=-T(\Delta S-Q/T)<0$，符合恒温恒压自发蒸发。
+\end{document}
