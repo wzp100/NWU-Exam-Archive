@@ -47,6 +47,18 @@ class ExportTest(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 export.mapping([ROW, bad])
 
+    def test_tags_distinguish_drafts_and_midterms_omit_variant(self):
+        drafts = [dict(ROW, exam='考试类型未列', tag=tag) for tag in ('整理稿一', '整理稿二')]
+        midterm = dict(ROW, exam='期中', tag='2022级', variant='未列卷别')
+        recall = dict(ROW, exam='期末（2024 年回忆提纲）', tag='2024年回忆提纲')
+        names = export.mapping([*drafts, midterm, recall])
+        for label in ('考试类型未列 整理稿一 A卷', '考试类型未列 整理稿二 A卷',
+                      '期中 2022级', '期末（2024 年回忆提纲） A卷'):
+            for kind in ('试卷', '参考答案'):
+                self.assertIn(f'课程 2023-2024学年 第2学期 {label} {kind}.pdf', names)
+        with self.assertRaisesRegex(ValueError, '重名'):
+            export.mapping([*drafts, drafts[0]])
+
     def test_cli_selects_only_requested_pairs(self):
         rows = [ROW, dict(ROW, id='other', course='另一门'), dict(ROW, id='partial', answer=None)]
         with (patch.object(export.archive, 'records', return_value=rows),

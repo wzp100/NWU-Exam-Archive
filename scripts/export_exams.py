@@ -46,7 +46,13 @@ def mapping(rows) -> dict[str, Path]:
         variant = row['variant']
         if re.fullmatch('[A-Z]', variant):
             variant += '卷'
-        prefix = f"{row['course']} {year} {archive.term_label(row)} {row['exam']} {variant}"
+        exam, tag = row['exam'], row.get('tag')
+        parts = [row['course'], year, archive.term_label(row), exam]
+        if tag and tag not in ''.join(exam.split()):
+            parts.append(tag)
+        if variant != '未列卷别':
+            parts.append(variant)
+        prefix = ' '.join(parts)
         for kind, label in (('paper', '试卷'), ('answer', '参考答案')):
             folder = Path(row[kind])
             if folder.parts[:1] != ('exams',) or '..' in folder.parts:
