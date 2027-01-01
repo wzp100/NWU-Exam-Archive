@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily,frame=single,framerule=.3pt,rulecolor=\color{ink!30},backgroundcolor=\color{ink!2},xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt,columns=fullflexible,keepspaces=true,breaklines=true}
+\begin{document}
+\input{archive.tex}
+
+\NWNote{原图上沿未显示课程和考试类型。可见七道题，合计 100 分。}
+\NWPart{1．简述微机系统的组成及各部分作用？}{10 分}
+\NWSpace{34mm}
+
+\NWPart{2．简述 80486 微处理器的基本组成及各部分功能？}{10 分}
+\NWSpace{34mm}
+
+\NWPart{3．80x86（16 位指令模式下）的寻址方式？}{10 分}
+\NWSpace{30mm}
+
+\NWPart{4．指出下列指令的错误？}{10 分}
+\begin{lstlisting}
+(1) MOV DI,BL
+(2) MOV [BX],[DI]
+(3) ADD AX,[SI][DI]
+(4) MOV DS,1234H
+(5) OUT DX,BL
+\end{lstlisting}
+\NWSpace{16mm}
+
+\newpage
+\NWPart{5．编程}{20 分}
+将 AL 中的数乘以 9，结果放在 ANS 单元及其下一单元中，试用三种方法来实现？
+\NWSpace{65mm}
+
+\NWPart{6．编程}{20 分}
+在首地址为 BUF 的内存单元中存放了 10 个字节的无符号数，试编程求其平均值，商放入 answer 单元，余数放于 answer+1 单元？
+\NWSpace{52mm}
+
+\NWPart{7．编程}{20 分}
+在首地址为 BUF 的内存单元中存放了 10 个字节的无符号数（不包括 0），试编程统计其中奇数和偶数的个数放入内存 PNUM 单元和 ONUM 单元？
+\NWSpace{53mm}
+\end{document}

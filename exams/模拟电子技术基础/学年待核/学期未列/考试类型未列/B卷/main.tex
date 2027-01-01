@@ -1,0 +1,231 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\FF}[1]{\par\smallskip\centering{\small\bfseries 图 #1}\par}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\newcommand{\Rvl}[3]{\draw[fill=white](#1-.12,#2-.44)rectangle(#1+.12,#2+.44);\node[left]at(#1-.13,#2){$#3$};}
+\newcommand{\CellV}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.10)rectangle(#1+.12,#2+.1);
+ \draw(#1-.28,#2+.09)--(#1+.28,#2+.09) (#1-.16,#2-.09)--(#1+.16,#2-.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+\newcommand{\opRev}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$+$};\node at(.24,-.35){$-$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\bidi}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.21,.38)--(0,.03)--(.21,.38)--cycle;
+ \draw[fill=white](-.21,-.38)--(0,-.03)--(.21,-.38)--cycle;
+ \draw(-.29,.12)--(-.29,0)--(.29,0)--(.29,-.12);
+ \node[left]at(-.36,0){$D_z$};\node[right]at(.36,0){$\pm U_z$};
+\end{scope}}
+\newcommand{\zen}[2]{\DioV{#1}{#2}{90}{D_z}\draw(#1-.32,#2+.12)--(#1-.23,#2+.22)--(#1+.23,#2+.22)--(#1+.32,#2+.32);}
+\newcommand{\gen}[2]{\draw[fill=white](#1,#2)circle(.32);\node at(#1,#2){$\sim$};\node[left]at(#1-.36,#2){$u_s$};\node[left]at(#1-.22,#2+.42){$+$};\node[left]at(#1-.22,#2-.42){$-$};}
+\newcommand{\cellDown}[3]{
+ \draw[fill=white,draw=none](#1-.12,#2-.11)rectangle(#1+.12,#2+.11);
+ \draw(#1-.28,#2-.09)--(#1+.28,#2-.09) (#1-.16,#2+.09)--(#1+.16,#2+.09);
+ \node[left,align=right]at(#1-.28,#2){#3};}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{原卷为闭卷 B 卷，出题日期为 2004 年 12 月 29 日。原图未显示学校、学年、学期及考试类型。总分栏空白，七道大题的分值合计 100 分。}
+\NWPart{一、选择填空}{每空 3 分，共 30 分}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.55em,itemsep=2pt]
+\item 稳压二极管是利用二极管的\NWBlank[15mm]特性进行稳压，二极管的基本特性是\NWBlank[15mm]。
+
+a. 正向导通\quad b. 单向导电性\quad c. 反向截止\quad d. 反向击穿
+\item 单管共射放大电路的静态 $Q$ 为最佳工作点时，可以在输出端得到最大\NWBlank[15mm]，当 $Q$ 设置偏高，增大输入信号的幅度，输出会出现\NWBlank[14mm]失真，若 $Q$ 设置偏低时，增大输入信号的幅度，输出会出现\NWBlank[14mm]失真。
+
+a. 电流\quad b. 电压\quad c. 不失真输出电压\quad d. 饱和\quad e. 截止
+\item 功率放大电路的效率是指\NWBlank[14mm]。
+
+a. 输出功率与晶体管所消耗功率之比
+
+b. 最大输出功率与电源提供的平均功率之比
+
+c. 晶体管所消耗的功率与电源提供的平均功率之比
+
+d. 最大输出功率与晶体管所消耗的功率之比
+\item 某传感器产生的是电压信号（几乎不能提供电流），经放大后希望输出电压与该电压信号成正比，则放大电路应引入什么类型的反馈\NWBlank[12mm]。若放大后希望输出电流与该电压信号成正比，放大电路又应引入什么类型的反馈\NWBlank[12mm]。
+
+a. 电压串联负反馈\qquad b. 电压并联负反馈
+
+c. 电流串联负反馈\qquad d. 电流并联负反馈
+\item 正弦波变换成矩形波，应选用\NWBlank[12mm]，将矩形波电压转换成三角波电压，应选用\NWBlank[12mm]。
+
+a. 微分电路\quad b. 积分电路\quad c. 电压比较器\quad d. 滤波电路
+\end{enumerate}
+\newpage
+\NWPart{二、二极管限幅}{10 分}
+图 1 电路中，设 $u_i=5\sin\omega t\ (\mathrm V)$，试画出 $u_o$ 的波形及电路的电压传输特性曲线。二极管为 2CP11（硅管，导通电压 $U_D=0.7\,\mathrm V$）。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.04cm,y=.92cm]
+ \draw(0,0)node[port]{}--(3.06,0)node[dot]{}--(5.63,0)node[dot]{}--(7.47,0)node[port]{}
+ (0,3.14)node[port]{}--(3.06,3.14)node[dot]{}--(5.63,3.14)node[dot]{}--(7.47,3.14)node[port]{}
+ (3.06,3.14)--(3.06,0) (5.63,3.14)--(5.63,0);
+ \Rh{1.41}{3.14}{2\,\mathrm{k}\Omega}
+ \DioV{3.06}{2.06}{-90}{D_1}\DioV{5.63}{2.06}{90}{D_2}
+ \CellV{3.06}{.8}{1 V}\cellDown{5.63}{.8}{1 V}
+ \foreach\x/\t in{0/u_i,7.47/u_o}{\node at(\x,2.78){$+$};\node at(\x,.32){$-$};\node at(\x,1.57){$\t$};}
+\end{tikzpicture}\FF{1}
+\end{center}
+\NWNote{图 1 右侧电池处有手写批注遮挡，暂按两节电池反向放置重绘。}
+
+\NWSpace{22mm}
+\NWPart{三、共射放大器}{15 分}
+电路如图 2 所示，晶体管的 $\beta=80$，$r_{be}=1\,\mathrm{k}\Omega$，导通电压 $U_{BE}=0.7\,\mathrm V$。
+
+（1）求电路的静态工作点。
+
+（2）求电路的放大倍数 $A_u=U_o/U_i$、$A_{us}=U_o/U_s$，输入电阻和输出电阻。
+
+（3）求电路的最大不失真输出电压（有效值）。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.16cm,y=.94cm]
+ \tNPN{5.87}{3.59}{1}
+ \draw(0,0)--(1.22,0)node[port]{}--(5.87,0)node[dot]{}--(7.56,0)node[dot]{}--(9.82,0)node[port]{}--(9.82,4.69)node[port]{}
+ (0,0)--(0,3.59)--(1.22,3.59)node[port]{}--(3.52,3.59)node[dot]{}--(4.87,3.59)
+ (3.52,3.59)--(3.52,6.82)--(5.87,6.82)node[dot]{}--(8.0,6.82)node[port]{}node[right]{$V_{CC}\ (12\,\mathrm V)$}
+ (5.87,6.82)--(5.87,4.69)node[dot]{}--(5.87,4.41) (5.87,4.69)--(9.82,4.69)
+ (5.87,2.77)--(5.87,2.35)node[dot]{}--(5.87,0)
+ (5.87,2.35)--(7.56,2.35)--(7.56,0);
+ \Gr{5.87}{0}\gen{0}{.96}
+ \Rvl{0}{2.58}{\substack{R_s\\2\,\mathrm{k}\Omega}}
+ \Rvl{3.52}{5.18}{\substack{R_b\\300\,\mathrm{k}\Omega}}
+ \Rvl{5.87}{5.74}{\substack{R_c\\3\,\mathrm{k}\Omega}}
+ \Rvl{5.87}{1.21}{\substack{R_e\\1\,\mathrm{k}\Omega}}
+ \Rvl{9.82}{2.64}{\substack{R_L\\3\,\mathrm{k}\Omega}}
+ \Ch{2.34}{3.59}{C_1}\Ch{7.76}{4.69}{C_2}\Cv{7.56}{1.21}{C_e}
+ \foreach\x/\y/\v in{1.22/3.19/+,1.22/1.83/u_i,1.22/.35/-,10.33/4.69/+,10.33/2.45/u_o,10.33/.10/-}{\node at(\x,\y){$\v$};}
+\end{tikzpicture}\FF{2}
+\end{center}
+\newpage
+\NWPart{四、理想运放}{10 分}
+电路如图 3 所示，设运放是理想的，试求 $u_{o1}$、$u_{o2}$ 及 $u_o$ 的值。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.05cm,y=.84cm]
+ \Op{1.81}{6.15}{A_1}\Op{1.81}{2.03}{A_2}\Op{10.38}{5.80}{A_3}
+ \foreach\y/\k in{6.15/1,2.03/2}{
+  \draw(1.81,\y+.35)--(.60,\y+.35)--(.60,\y+1.38)--(3.99,\y+1.38)--(3.99,\y)node[dot]{}node[below]{$u_{o\k}$}
+  (3.46,\y)--(6.79,\y)
+  (1.81,\y-.35)--(.60,\y-.35)--(.60,\y-1.81);
+  \Gr{.60}{\y-1.81}
+  \Rh{5.41}{\y}{R_\k}
+  \node[below]at(5.41,\y-.15){$30\,\mathrm{k}\Omega$};}
+ \cellDown{.60}{5.04}{$V_1$ 3 V}\CellV{.60}{.92}{$V_2$ 4 V}
+ \draw(6.79,2.03)--(6.79,6.15)node[dot]{}--(7.98,6.15)node[dot]{}--(10.38,6.15)
+ (7.98,6.15)--(7.98,7.49)--(12.60,7.49)--(12.60,5.8)node[dot]{}
+ (12.03,5.8)--(13.32,5.80)node[port]{}node[right]{$u_o$};
+ \Rh{10.31}{7.49}{R_3\ \ 30\,\mathrm{k}\Omega}
+ \draw(10.38,5.45)--(9.23,5.45)--(9.23,4.41)node[dot]{}--(11.46,4.41)--(11.46,.28)node[dot]{}--(9.23,.28)--(9.23,4.41);
+ \Rvl{9.23}{3.20}{\substack{R_4\\15\,\mathrm{k}\Omega}}\Rv{11.46}{2.45}{\substack{R_5\\30\,\mathrm{k}\Omega}}
+ \CellV{9.23}{1.28}{$V_3$ 3 V}\Gr{11.46}{.28}
+\end{tikzpicture}\FF{3}
+\end{center}
+\NWNote{图 3 上方电阻处有批注遮挡。 $V_1$ 按上短下长保留，$R_1$ 依可见数字取 $30\,\mathrm{k}\Omega$。}
+\NWPart{五、差动放大器}{15 分}
+差动放大器电路如图 4（a）所示，图 4（b）为 $T_3$ 管的输出特性。已知 $T_1$、$T_2$ 管的 $U_{BE}$ 均为 $0.3\,\mathrm V$，$r_{be}$ 均为 $1\,\mathrm{k}\Omega$，$\beta$ 均为 100，
+\[
+ u_{s1}=1.05\sqrt{2}\sin\omega t\ \mathrm V,\qquad
+ u_{s2}=1.03\sqrt{2}\sin\omega t\ \mathrm V.
+\]
+电容 $C$ 对于交流信号可视为短路。求电路的 $A_{ud}$、$A_{uc}$ 及输出 $U_o$ 的大小（有效值）。
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.87cm,y=.90cm]
+ \tNPN{2.97}{3.54}{1}\tNPN{5.85}{3.54}{-1}
+ \draw(0,3.54)node[port]{}node[below]{$u_{s1}$}--(1.97,3.54)
+ (6.85,3.54)--(8.82,3.54)node[port]{}node[below]{$u_{s2}$}
+ (2.97,4.36)--(2.97,6.56)--(5.85,6.56)node[dot]{}--(7.22,6.56)node[port]{}node[right]{$+V_{CC}\ (15\,\mathrm V)$}
+ (5.85,6.56)--(5.85,4.64)node[dot]{}--(5.85,4.36)
+ (5.85,4.64)--(7.87,4.64)node[port]{}node[right]{$u_o$}
+ (2.97,2.72)--(4.41,2.72)node[dot]{}--(5.85,2.72);
+ \Rh{1.06}{3.54}{R_s}\Rh{7.83}{3.54}{R_s}
+ \foreach\x in{1.06,7.83}{\node[below]at(\x,3.40){$1\,\mathrm{k}\Omega$};}
+ \Rvl{5.85}{5.60}{\substack{R_c\\5\,\mathrm{k}\Omega}}\Ch{6.90}{4.64}{C}
+ \node[right]at(2.98,3.54){$T_1$};\node[left]at(5.85,3.54){$T_2$};
+ \draw(4.41,2.72)--(4.41,1.88)--(3.82,1.88)--(3.82,1.20)--(4.41,1.20)--(4.41,.39)node[dot]{}--(5.51,.39)node[port]{}node[right]{$-V_{EE}$};
+ \draw[very thick](3.82,1.03)--(3.82,2.05);
+ \draw[->](4.41,.39)--(2.88,.39)--(2.88,1.54)--(3.82,1.54);
+ \node[right]at(4.59,1.54){$T_3$};
+ \node at(4.2,-.75){（a）};
+ \begin{scope}[shift={(10.51,.64)},x=.398cm,y=4.54cm]
+  \draw[->](0,0)--(12.85,0)node[below]{$u_{DS}/\mathrm V$};
+  \draw[->](0,0)--(0,1.19)node[above]{$i_D/\mathrm{mA}$};
+  \foreach\x in{1,...,5}{\draw[densely dashed,thin](\x,0)node[below]{$\x$}--(\x,1.05);}
+  \draw(10,0)node[below]{10}--(10,.02);
+  \node[below left]at(0,0){0};
+  \draw[dotted](0,.5)node[left]{$0.5$}--(5.58,.5);
+  \draw[dotted](0,1)node[left]{$1$}--(5,1);
+  \draw(0,0)--(5,1)--(11.6,1)node[midway,above]{$u_{GS}=0$};
+  \foreach\x/\y/\t in{4/.64/-1,3/.36/-2,2/.16/-3,1/.04/-4}{
+    \draw(0,0)--(\x,\y)--(11.6,\y)node[above left]{$\t\,\mathrm V$};}
+  \node at(5.3,-.292){（b）};
+ \end{scope}
+\end{tikzpicture}\FF{4}
+\end{center}
+\NWNote{图 4（a）负电源旁数值首位模糊，形似 $-4\,\mathrm V$，也可能为 $-6\,\mathrm V$。电阻参数的小下标有划线遮挡，暂按 $r_{be}$ 读。图 4（b）按照片的折线、虚线与纵轴刻度示意重绘，曲线数值与斜率仅供示意。}
+\NWSpace{4mm}
+
+\newpage
+\NWPart{六、波形发生电路}{10 分}
+图 5 电路为波形发生电路，画出 $u_o(t)$ 与 $u_{o1}(t)$ 的波形，并写出 $u_o(t)$ 与 $u_{o1}(t)$ 振荡频率表达式。
+\begin{center}
+\begin{tikzpicture}[wire,x=1.09cm,y=1.05cm]
+ \opRev{3.19}{3.03}{A_1}\Op{9.77}{2.33}{A_2}
+ \draw(0,3.38)--(2.56,3.38)node[dot]{}--(3.19,3.38)
+ (2.56,3.38)--(2.56,5.04)--(6.52,5.04)--(6.52,3.03)node[dot]{}node[above right]{$u_{o1}$}
+ (4.84,3.03)--(6.52,3.03)--(7.02,3.03)--(7.02,2.68)--(9.15,2.68)node[dot]{}--(9.77,2.68)
+ (6.52,3.03)--(6.52,.78)
+ (3.19,2.68)--(1.12,2.68)--(1.12,.82)
+ (9.77,1.98)--(7.82,1.98)--(7.82,.82);
+ \draw(9.15,2.68)--(9.15,4.45)--(12.18,4.45)--(12.18,2.33)node[dot]{}
+ (11.42,2.33)--(12.80,2.33)node[port]{}node[right]{$u_o$}
+ (12.18,2.33)--(12.18,0)--(0,0)--(0,3.38);
+ \Rh{1.29}{3.38}{R_1}\Rh{4.56}{5.04}{R_2}\Rh{5.65}{3.03}{R}\Rh{8.14}{2.68}{R}
+ \foreach\x/\y in{2.12/2.68,8.79/1.98}{
+ \draw[fill=white](\x-.45,\y-.12)rectangle(\x+.45,\y+.12);\node[below]at(\x,\y-.13){$R$};}
+ \Gr{1.12}{.82}\Gr{6.52}{.78}\Gr{7.82}{.82}\bidi{6.52}{1.72}\Ch{10.67}{4.45}{C}
+\end{tikzpicture}\FF{5}
+\end{center}
+\NWSpace{22mm}
+
+\NWPart{七、稳压性能}{10 分}
+稳压管稳压电路如图 6 所示。已知稳压管的稳压值为 $6\,\mathrm V$，稳定电流为 $10\,\mathrm{mA}$，额定功耗为 $200\,\mathrm{mW}$，限流电阻 $R=500\,\Omega$。
+
+（1）当 $U_I=20\,\mathrm V$，$R_L=1\,\mathrm{k}\Omega$ 时，$U_o$ 为多少？
+
+（2）当 $U_I=20\,\mathrm V$，$R_L=100\,\Omega$ 时，$U_o$ 为多少？
+
+（3）当 $U_I=20\,\mathrm V$，$R_L$ 开路时，稳压性能如何？
+
+（4）当 $U_I=7\,\mathrm V$，$R_L$ 变化时，稳压性能如何？
+\begin{center}
+\begin{tikzpicture}[wire,x=1.21cm,y=1.06cm]
+ \draw(0,3)node[port]{}--(3.24,3)node[dot]{}--(5.64,3)--(5.64,0)--(3.24,0)node[dot]{}--(0,0)node[port]{}
+ (3.24,3)--(3.24,0);
+ \Rh{1.54}{3}{R}\zen{3.24}{1.5}\Rvl{5.64}{1.49}{R_L}
+ \foreach\x/\y/\v in{0/2.66/+,0/.35/-,0/1.5/U_I,6.23/2.66/+,6.23/.35/-,6.23/1.5/U_o}{\node at(\x,\y){$\v$};}
+\end{tikzpicture}\FF{6}
+\end{center}
+\NWSpace{15mm}
+
+\end{document}

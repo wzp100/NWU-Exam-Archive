@@ -1,0 +1,189 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\tikzset{dot/.style={circle,fill=black,inner sep=1.36pt},port/.style={circle,draw,fill=white,inner sep=1.55pt},wire/.style={thick,>=Stealth,font=\small}}
+\newcommand{\Rh}[3]{\draw[fill=white] (#1-.45,#2-.12) rectangle (#1+.45,#2+.12);\node[above] at (#1,#2+.13){$#3$};}
+\newcommand{\Rv}[3]{\draw[fill=white] (#1-.12,#2-.44) rectangle (#1+.12,#2+.44);\node[right] at (#1+.13,#2){$#3$};}
+\newcommand{\Gr}[2]{\draw (#1,#2)--++(0,-.19)++(-.26,0)--++(.52,0);}
+\newcommand{\tNPN}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[very thick](-.58,-.38)--(-.58,.38);
+ \draw(-1,0)--(-.58,0) (-.58,.16)--(0,.55)--(0,.82);
+ \draw[-Stealth](-.58,-.16)--(0,-.55);
+ \draw(0,-.55)--(0,-.82);
+\end{scope}}
+\newcommand{\Op}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw(0,.82)--(1.65,0)--(0,-.82)--cycle;
+ \node at(.24,.35){$-$};\node at(.24,-.35){$+$};\node at(.77,0){$#3$};
+\end{scope}}
+\newcommand{\Ch}[3]{\draw[fill=white,draw=none](#1-.09,#2-.28)rectangle(#1+.09,#2+.28);\draw(#1-.09,#2-.32)--++(0,.64) (#1+.09,#2-.32)--++(0,.64);\node[above] at(#1,#2+.32){$#3$};}
+\newcommand{\Cv}[3]{\draw[fill=white,draw=none](#1-.29,#2-.09)rectangle(#1+.29,#2+.09);\draw(#1-.32,#2-.09)--++(.64,0) (#1-.32,#2+.09)--++(.64,0);\node[right] at(#1+.27,#2){$#3$};}
+\newcommand{\DioV}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=black](-.26,-.22)--(.22,0)--(-.26,.22)--cycle;\draw(.22,-.23)--(.22,.23);\end{scope}\node[right]at(#1+.24,#2){$#4$};}
+\tikzset{jump/.style={to path={.. controls +(0,.16) and +(0,.16) .. (\tikztotarget) \tikztonodes}}}
+\newcommand{\GateX}[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw[fill=white](-.49,-.44)rectangle(.49,.44);
+ \node at(0,0){\&};\draw[fill=white](.59,0)circle(.10);
+ \node[above]at(0,.45){$D_{#3}$};
+\end{scope}}
+\newcommand{\Speaker}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[fill=white](-.11,-.41)rectangle(.11,.41);
+ \draw(.11,.29)--(.54,.66)--(.54,-.66)--(.11,-.29);
+\end{scope}}
+\newcommand{\rpot}[2]{\draw[->](#1,#2+.94)--(#1+.77,#2+.94)--(#1+.77,#2)--(#1+.14,#2);}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据《传感器原理（回忆版）》整理。原稿只列部分题号，其余依次补排。学年、学期、校属和考试类型待核，未列分值和卷别，暂按 A 卷归档。}
+\NWPart{一、1．解释下面的曲线}{}
+\begin{center}
+\begin{tikzpicture}[wire,font=\small]
+ \draw(0,0)rectangle(6,6) (3,0)--(3,6) (0,3)--(6,3);
+ \foreach \x/\l in {0/1,3/10,6/10^2}{\node[below]at(\x,0){$\l$};}
+ \foreach \y/\l in {0/10^{-2},3/10^{-1},6/10}{\node[left]at(0,\y){$\l$};}
+ \node[below]at(3,-.42){电压 $U$（V）};
+ \node[rotate=90]at(-1.37,3){电流 $I$（A）};
+ \draw[gray,very thick](0,6)--(6,0)node[pos=.38,sloped,above,black]{1 W}
+ (0,3)--(3,0)node[pos=.69,sloped,above,black]{0.1 W}
+ (3,6)--(6,3)node[pos=.40,sloped,above,black]{10 W};
+ \draw[thick](0,3)--(3,6)node[pos=.63,sloped,above]{$10\,\Omega$}
+ (0,0)--(6,6)node[pos=.63,sloped,above]{$100\,\Omega$}
+ (3,0)--(6,3)node[pos=.66,sloped,above]{$1\,\mathrm{k}\Omega$};
+ \draw[->](4.26,5.67)--(5.61,4.32)node[midway,sloped,above]{阻值增加};
+ \draw[->](4.65,.16)--(5.88,1.39)node[midway,sloped,below]{功率上升};
+ \draw[line width=1.7pt](0,1.5)node[below right]{A}..controls(.55,1.87)and(1.45,2.89)..(1.83,3.18)node[above left]{B}
+ ..controls(2.43,3.57)and(2.45,2.87)..(3.21,2.24)
+ ..controls(3.84,1.71)and(4.2,1.59)..(4.52,1.51)node[below left,xshift=-4pt,yshift=-1pt,fill=white,inner sep=1pt]{C}
+ ..controls(4.84,1.41)and(5.15,1.31)..(5.44,1.29)node[above]{D};
+\end{tikzpicture}
+\end{center}
+\NWNote{保留原图纵轴顶格所印的 10。曲线为示意图。}
+\NWSpace{24mm}
+\NWPart{一、2．光线传感器的基本原理，画图解释。}{}
+\NWSpace{25mm}
+\NWPart{一、3．解释压电陶瓷的正压电效应，画电荷放大图并写出表达式。}{}
+\NWSpace{13mm}
+\newpage
+\NWPart{一、4．霍尔元件为什么要用薄的 n 型半导体？}{}
+\NWSpace{28mm}
+\NWPart{一、5．全桥压敏电阻在温度影响下如何补偿灵敏度？举例说明。}{}
+\NWSpace{29mm}
+
+\NWPart{二、1．解释下面的电路。}{}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.92cm,y=1.03cm]
+ \draw(.4,5.38)--(15.4,5.38)node[port]{}node[above]{$+9\,\mathrm V$};
+ \draw(.4,0)--(15.41,0);\Gr{15.41}{0}
+ \draw(.40,5.38)--(.40,0);\Rv{.4}{4.44}{}\rpot{.4}{4.44}
+ \node[left]at(.27,4.44){$R_{P1}$};
+ \DioV{.4}{1.15}{-90}{}\node[left]at(.1,1.14){VD$_1$};
+ \draw[->](.73,1.31)--(1.29,1.31);
+ \draw[->](.73,1.06)--(1.29,1.06);
+ \draw(2.25,5.38)node[dot]{}--(2.25,2.00);
+ \Rv{2.25}{4.44}{}\rpot{2.25}{4.44}\node[left]at(2.13,4.44){$R_{P2}$};
+ \tNPN{2.25}{1.18}{1}\draw(2.25,.36)--(2.25,0)node[dot]{};
+ \node[right]at(2.26,1.18){VT$_1$};
+ \draw(3.55,5.38)node[dot]{}--(3.55,3.92)--(4.73,3.92)--(4.73,5.38)node[dot]{};
+ \Cv{3.55}{4.63}{}\DioV{4.73}{4.64}{90}{\mathrm{VD}_2}
+ \draw(4.51,4.86)--++(-.08,-.08)(4.95,4.86)--++(.08,.08);
+ \Gr{4.12}{3.92}
+ \Rh{5.78}{5.38}{R_1}
+ \draw(7.08,5.38)node[dot]{}--(7.08,2.00);
+ \draw[fill=white](6.63,4.40)rectangle(7.53,5.02);\node at(7.08,4.71){K};
+ \draw(7.08,4.07)node[dot]{}--(8.63,4.07)--(8.63,5.38)node[dot]{};
+ \DioV{8.63}{4.70}{90}{\mathrm{VD}_3}
+ \draw(2.25,2.92)node[dot]{}node[left]{A}--(6.92,2.92)to[jump](7.24,2.92)--(8.3,2.92);
+ \foreach \x in {3.56,5.16,10.03}{
+ \draw(\x-.49,2.69)--(\x-.76,2.69)--(\x-.76,3.15)--(\x-.49,3.15);
+ }
+ \GateX{3.56}{2.92}{1}\GateX{5.16}{2.92}{2}
+ \draw(6.03,2.92)node[dot]{}--(6.03,1.18)--(6.08,1.18);
+ \Rv{6.03}{1.93}{}\tNPN{7.08}{1.18}{1}
+ \node[left]at(5.85,1.18){VT$_3$};\draw(7.08,.36)--(7.08,0)node[dot]{};
+ \GateX{8.33}{2.70}{3}
+ \draw(7.84,2.48)--(7.60,2.48)--(7.60,.51)--(10.99,.51)--(10.99,2.70)node[dot]{};
+ \draw(9.02,2.70)--(9.27,2.70)node[dot]{}--(9.27,.51)node[dot]{};
+ \draw(9.27,2.70)--(9.27,2.92);\GateX{10.03}{2.92}{4}
+ \draw(10.72,2.92)--(10.99,2.92)--(10.99,2.70)--(12.88,2.70);
+ \Rv{7.60}{1.59}{}\Rv{9.27}{1.59}{}\Cv{10.99}{1.59}{}
+ \Rh{11.95}{2.70}{}\tNPN{13.88}{2.70}{1}
+ \node[right]at(13.95,2.70){VT$_2$};
+ \draw(13.88,5.38)node[dot]{}--(13.88,3.52) (13.88,1.88)--(13.88,0)node[dot]{};
+ \Speaker{13.88}{1.10}{1}
+ \draw(15.00,5.38)node[dot]{}--(15.00,0)node[dot]{};\Cv{15.00}{3.73}{}
+\end{tikzpicture}
+\end{center}
+\NWSpace{20mm}
+\newpage
+\NWPart{二、2．分析下面的电路。}{原图标题为“降温报警电路”}
+\begin{center}
+\begin{tikzpicture}[wire,font=\footnotesize,x=.94cm]
+ \draw(2.77,5.80)--(14.72,5.80)node[port]{}node[above]{$+12\,\mathrm V$};
+ \draw(0,0)--(14.72,0)node[port]{};\Gr{14}{0}
+ \draw(2.77,5.80)--(2.77,3.67) (2.77,1.53)--(2.77,0)node[dot]{};
+ \Rv{2.77}{5.09}{R_1\,7.5\mathrm{k}}
+ \draw(2.77,4.18)node[dot]{}--(0,4.18)--(0,0);
+ \Rv{0}{2.62}{}\node[left,align=center]at(-.13,2.62){$R_{P1}$\\51 k};
+ \draw[<-](.15,2.62)--(1.57,2.62);
+ \draw(.92,4.18)node[dot]{}--(.92,2.62)node[dot]{};
+ \Cv{.92}{3.40}{}\node[above]at(.94,4.22){$C_4\,0.1\,\mu$};
+ \draw(1.57,1.53)rectangle(3.97,3.67);
+ \node[align=center]at(2.8,2.58){IC1\\$\mu$PC616};
+ \foreach \x/\y/\z in {2.77/3.42/3,2.77/1.79/4,1.82/2.62/2,3.72/2.62/1}
+ \node[draw,circle,inner sep=.8pt]at(\x,\y){\z};
+ \draw(3.97,2.62)--(5.91,2.62) (4.76,2.62)node[dot]{}--(4.76,5.8)node[dot]{};
+ \Rv{4.76}{4.12}{R_2\,20\mathrm{k}}
+ \tNPN{6.91}{2.62}{1}\node[left,align=center]at(6.79,1.64){VT$_1$\\3DG6};
+ \draw(6.91,1.8)--(6.91,0)node[dot]{} (6.91,3.44)--(6.91,5.80)node[dot]{};
+ \Rv{6.91}{5.09}{R_3\,10\mathrm{k}}
+ \draw(6.91,4.18)node[dot]{}--(10.16,4.18)--(10.16,3.84);
+ \draw(9.45,.91)rectangle(12.21,3.84);
+ \node[align=center]at(10.77,2.44){IC2\\NE555};
+ \foreach \x/\y/\z in {10.16/3.59/4,11.29/3.59/8,11.29/1.15/1,10.16/1.15/5,9.70/2.24/3,11.96/3.11/7,11.96/2.23/2,11.96/1.67/6}
+ \node[draw,circle,inner sep=.8pt]at(\x,\y){\z};
+ \draw(11.29,5.80)node[dot]{}--(11.29,3.84) (11.29,.91)--(11.29,0)node[dot]{} (10.16,.91)--(10.16,0)node[dot]{};
+ \Cv{10.16}{.48}{}\node[below]at(10.16,0){$C_3\,0.1\,\mu$};
+ \draw(9.45,2.24)--(7.86,2.24)--(7.86,0)node[dot]{};
+ \Speaker{7.86}{1.07}{-1}
+ \node[right,align=center]at(7.99,1.04){BL\\$8\,\Omega$};
+ \Ch{8.59}{2.24}{C_2\,100\,\mu}
+ \draw(12.21,3.11)--(13.21,3.11)node[dot]{} (12.21,2.23)--(12.73,2.23)--(12.73,1.67)node[dot]{}--(13.21,1.67)node[dot]{}
+ (12.21,1.67)--(12.73,1.67);
+ \draw(13.21,5.80)node[dot]{}--(13.21,0)node[dot]{};
+ \Rv{13.21}{4.48}{R_4\,10\mathrm{k}}\Rv{13.21}{2.43}{R_5\,100\mathrm{k}}
+ \Cv{13.21}{.77}{C_1\,1\,\mu}
+ \node[left]at(13.09,1.10){$+$};
+\end{tikzpicture}
+
+\smallskip
+\begin{tikzpicture}[wire,font=\footnotesize,x=.94cm]
+ \draw(0,0)rectangle(8.1,3.58);
+ \draw(7.28,3.18)node[port]{}node[right]{3}--(.51,3.18)--(.51,.47)--(7.28,.47)node[port]{}node[right]{4};
+ \DioV{.51}{1.9}{90}{}\draw(.29,2.12)--++(-.08,-.08)(.73,2.12)--++(.08,.08);
+ \node[above]at(1.21,2.49){6.85 V};
+ \draw(1.96,3.18)node[dot]{}--(1.96,.47)node[dot]{};
+ \draw[fill=white](1.16,.95)rectangle(2.76,1.61);\node at(1.96,1.28){感温元件};
+ \draw(2.76,1.28)--(4.39,1.28);
+ \draw[<->](3.04,1.28)--(3.04,3.18)node[pos=.85,right]{$100\,\mathrm{mV/K}$};
+ \Op{4.39}{1.63}{}
+ \draw(4.39,1.98)--(3.92,1.98)--(3.92,2.54)--(5.01,2.54)to[jump](5.32,2.54)--(7.28,2.54)node[port]{}node[right]{2};
+ \draw(5.16,3.18)node[dot]{}--(5.16,2.08) (5.16,1.18)--(5.16,.47)node[dot]{}
+ (6.04,1.63)--(7.28,1.63)node[port]{}node[right]{1};
+ \node at(4.05,.22){$\mu$PC616};
+ \draw(9.49,.94)rectangle(14.21,2.55);\node at(11.85,1.73){555};
+ \foreach \x/\a/\b/\c/\e in {10/8/$V_{\rm CC}$/1/地,11.24/7/D/2/$\overline{\mathrm{TR}}$,12.47/6/TH/3/OUT,13.71/5/$V_{\rm CO}$/4/$\overline{\mathrm{RD}}$}{
+  \draw(\x-.30,2.55)rectangle(\x+.30,3.12) (\x-.30,.37)rectangle(\x+.30,.94);
+  \node at(\x,2.84){\a};\node at(\x,.65){\c};\node[above]at(\x,3.12){\b};\node[below]at(\x,.37){\e};
+ }
+\end{tikzpicture}
+\end{center}
+\NWNote{图中电阻的 k 指 $\mathrm{k}\Omega$，电容的 $\mu$ 指 $\mu\mathrm F$。保留原图内部标注。}
+\NWSpace{29mm}
+\NWPart{三、设计题}{}
+利用压电陶瓷设计声音传感器。有人经过报警，没人经过沉默。
+\NWNote{原题未说明如何判断有人经过。稿中附有一种报警电路示例及讲解，未作为题设。}
+\NWSpace{32mm}
+
+\end{document}

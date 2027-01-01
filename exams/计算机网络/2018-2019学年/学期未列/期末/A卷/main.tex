@@ -1,0 +1,94 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+
+\begin{document}
+\input{archive.tex}
+
+\NWPart{一、单项选择题}{每题 2 分，共 20 分}
+\begin{enumerate}[label=\arabic*．,itemsep=5pt]
+\item 在以太网中，是根据（\quad ）地址来区分不同的设备的。\NWFour{LLC 地址}{MAC 地址}{IP 地址}{IPX 地址}
+\item TCP 和 UDP 协议的相似之处是（\quad ）。\NWTwo{面向连接的协议}{面向非连接的协议}{传输层协议}{以上均不对}
+\item 路由选择协议位于（\quad ）。\NWFour{物理层}{数据链路层}{网络层}{应用层}
+\item 新一代的 IP 协议（Ipv6）的地址由（\quad ）位组成。\NWFour{32}{48}{64}{128}
+\item 某公司申请到一个 C 类 IP 地址，但要连接 6 个分子公司，最大的一个子公司 26 台计算机，每个子公司在一个网段中，则子网掩码应设为（\quad ）。\NWTwo{255.255.255.0}{255.255.255.128}{255.255.255.192}{255.255.255.224}
+\item 在 Internet 上浏览时，浏览器和 WWW 服务器之间传输网页使用的协议是（\quad ）。\NWFour{IP}{HTTP}{FTP}{Telnet}
+\item 以太网媒体访问控制技术 CSMA/CD 的机制是（\quad ）。\NWTwo{争用带宽}{预约带宽}{循环使用带宽}{按优先级分配带宽}
+\item 对 IP 数据报分片的重组通常发生在（\quad ）上。\NWTwo{源主机}{目的主机}{路由器}{目的主机和路由器}
+\item （\quad ）是工作在进程到进程的功能层次。\NWFour{应用层}{表示层}{会话层}{传输层}
+\item HTTP 协议默认使用的端口号是（\quad ）。\NWFour{80}{23}{25}{110}
+\end{enumerate}
+\newpage
+\NWPart{二、填空题}{每空 1 分，共 10 分}
+\begin{enumerate}
+\item 常用的 IP 地址有 A、B、C 三类，228.11.3.31 是一个 \NWBlank[18mm] 类 IP 地址，其网络标识（netID）为 \NWBlank[18mm]，主机标识（hostID）为 \NWBlank[18mm]。
+\item 交换是网络实现数据传输的一种手段。实现数据交换的三种技术是 \NWBlank[18mm]、报文交换和 \NWBlank[18mm]。
+\item IP 地址是 INTERNET 中识别主机的唯一标识。为了便于记忆，在 INTERNET 中 IP 地址分成 \NWBlank[18mm] 组，每组 \NWBlank[18mm] 位，组与组之间用 \NWBlank[18mm] 分隔开。
+\item Internet 广泛使用的电子邮件传送协议是 \NWBlank[18mm]。
+\item 差错控制技术常采用校验码方案，一种基于多项式编码的校验码是 \NWBlank[18mm]。
+\end{enumerate}
+\NWNote{第 1 题原印 228.11.3.31，首字节不在题干所列三类的范围内，按原件保留。}
+\NWPart{二、名词解释}{每个 3 分，共 15 分}
+\begin{enumerate}
+\item 网络核心\NWSpace{20mm}
+\item URL\NWSpace{20mm}
+\item DHCP\NWSpace{20mm}
+\item DNS\NWSpace{20mm}
+\item HTTP\NWSpace{20mm}
+\end{enumerate}
+\NWNote{原第二张先后两处题号均印作“二”，按原件保留。}
+\newpage
+\NWPart{三、简答题}{每题 5 分，共 25 分}
+\begin{enumerate}
+\item 因特网协议栈中的 5 各层次有哪些？在这些层次中，每层的主要任务是什么？\NWSpace{33mm}
+\item 为什么 HTTP、FTP、SMTP 及 POP3 都运行在 TCP，而不是 UDP 上？\NWSpace{33mm}
+\item 路由选择与转发的区别是什么？\NWSpace{33mm}
+\item MAC 地址空间有多大？IPv4 的地址空间呢？IPv6 的地址空间呢？\NWSpace{33mm}
+\item 假定在一个源主机和一个目的主机之间有 3 台路由器。不考虑分片，一个从源主机发送给目的主机的 IP 报文将通过多少个接口？为了将数据报从源移动到目的地需要检索多少个转发表？\NWSpace{33mm}
+\end{enumerate}
+\newpage
+\NWPart{四、计算题}{每题 6 分，共 18 分}
+\begin{enumerate}
+\item UDP 和 TCP 使用反码来计算它们的校验和。假设你有下面 3 个 8 比特字节：
+
+\texttt{01010011}，\texttt{01100110}，\texttt{01110100}。这些 8 比特字节和的反码是多少？
+\NWSpace{37mm}
+\item 一条长度为 50 Km 的点到点链路，对一个 100 字节的分组，带宽为多大时其传播时延等于发送时延（传播速度为 $2\times10^8$ m/s）？对于 512 字节的分组呢？
+\NWSpace{37mm}
+\item 给定如图 1 所示的网络拓扑结构图，请计算结点 X 到其它结点的最短路径。
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.94cm,vertex/.style={draw,circle,minimum size=6.5mm,fill=white},weight/.style={font=\small,fill=white,inner sep=1.3pt}]
+\foreach \n/\x/\y in {z/0.55/5.2,y/2/2.6,x/0/1,v/4/1.7,w/2.8/-1.1,t/6.8/2.6,u/6.25/.25}
+\node[vertex] (\n) at (\x,\y) {$\n$};
+\draw[semithick] (x)--node[weight] {8} (z);
+\draw[semithick] (x)--node[weight] {6} (y);
+\draw[semithick] (x)--node[weight] {3} (v);
+\draw[semithick] (x)--node[weight] {6} (w);
+\draw[semithick] (y)--node[weight] {12} (z);
+\draw[semithick] (y)--node[weight] {8} (v);
+\draw[semithick] (y)--node[weight] {7} (t);
+\draw[semithick] (v)--node[weight] {4} (t);
+\draw[semithick] (v)--node[weight] {3} (u);
+\draw[semithick] (w)--node[weight] {4} (v);
+\draw[semithick] (w)--node[weight] {3} (u);
+\draw[semithick] (t)--node[weight] {2} (u);
+\end{tikzpicture}
+\par 图 1\quad 网络拓扑结构图
+\end{center}
+\NWSpace{33mm}
+\end{enumerate}
+\newpage
+\NWPart{五、应用题}{共 12 分}
+\noindent 1．假设网络层提供了下列服务。在源主机中的网络层接受最大长度 1200 字节和来自运输层的目的主机地址的报文段。网络层则保证将该报文段交付给位于目的主机的运输层。假定在目的主机上能够运行许多网络应用进程。
+\begin{enumerate}[label=\alph*.]
+\item 设计可能的最简单的运输层协议，该协议将使应用程序数据到达位于目的主机的所希望的进程。假设在目的主机中的操作系统已经为每个运行的应用进程分配一个 4 字节的端口号。
+\NWSpace{56mm}
+\item 修改这个协议，使它向目的进程提供一个的“返回地址”。
+\NWSpace{54mm}
+\item 在你的协议中，该运输层在计算机网络的核心中“必须做任何事”吗？
+\NWSpace{43mm}
+\end{enumerate}
+\end{document}
