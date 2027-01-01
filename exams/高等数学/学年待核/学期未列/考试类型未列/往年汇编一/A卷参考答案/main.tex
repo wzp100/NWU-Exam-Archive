@@ -1,0 +1,80 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+
+\begin{document}
+\input{archive.tex}
+\NWNote{据《往年试题合集》第 1–4 页。卷面共 100 分，证明题在试题与附解中总分不同。校属、学年、层次、学期、考试类型、日期、开闭卷和印数均待核。未列卷别，暂按 A 卷。}
+\NWNote{以下为非官方参考解答。汇编的答案仅作核对，遇到不一致时以题面为先。}
+\NWPart{一、单项选择题}{每小题 4 分}
+\NWQuick{4}{1&2&3&4}{D&A&C&C}
+\NWSolution{1.}{左右导数} $f(0)=0$。差商为 $\cos x(1+|\sin x|/x)$，左极限为 0，右极限为 2。二者不等，故三个给定导数值均不成立。
+\NWSolution{2.}{同阶判别} 令 $u=\sqrt[3]x$，则 $\alpha/\beta=(1+u+u^2)/[3(1+x)]\to1/2$。极限有限非零且不等于 1，排除等价及两种高阶关系。
+\NWSolution{3.}{变限求导} $F'(x)=xf(x)-\int_0^x f(t)\,dt$，$F''(x)=xf'(x)$。二阶导数左负右正，故有拐点。$F'$ 在 0 取得严格极小值 0，两侧均正，故 $F$ 无极值。
+\NWSolution{4.}{积分常数} 写 $I=\int_0^1f(t)\,dt$。积分原式得 $I=1/2+2I$，即 $I=-1/2$，所以 $f(x)=x-1$。回代积分也得 $-1/2$。
+\NWPart{二、填空题}{每小题 4 分}
+\NWQuick{4}{5&6&7&8}{$e^6$&$\frac12(\frac{\cos x}x)^2+C$&$\pi/2$&$\pi/3$}
+\NWSolution{5.}{取对数} 指数化为 $2\ln(1+3x)/\sin x\to 2\cdot3=6$，再取指数。
+\NWSolution{6.}{换元} 在不跨过零的区间令 $u=\cos x/x$，则 $du=f(x)\,dx$。积分即 $\int u\,du=u^2/2+C$。
+\NWSolution{7.}{黎曼和} 步长 $\pi/n$，补入末项仅增加 $\pi/n\to0$。极限为 $\int_0^\pi(1+\cos 2t)/2\,dt=\pi/2$。
+\NWSolution{8.}{对称性} 含 $\arcsin x$ 的项是奇函数，积分为零。余项给出 $2\arcsin(1/2)=\pi/3$。
+\newpage
+\NWPart{三、解答题}{每小题 8 分}
+\NWSolution{9.}{隐函数} 对两边求导，有 $e^{x+y}(1+y')+\cos(xy)(y+xy')=0$。分母不为零时
+\[
+ y'=-\frac{e^{x+y}+y\cos(xy)}{e^{x+y}+x\cos(xy)}.
+\]
+$x=0$ 时 $e^y=1$，故 $y=0$，分母为 1，得 $y'(0)=-1$。
+\NWSolution{10.}{分式拆分} 在 $x\ne0,-1$ 的各区间，
+\[
+ \int\left(\frac1x-\frac{2x^6}{1+x^7}\right)dx=\ln|x|-\frac27\ln|1+x^7|+C.
+\]
+通分后分子为 $1+x^7-2x^7=1-x^7$，与原式一致。
+\NWSolution{11.}{分段积分} 负半轴的原函数是 $-(x+1)e^{-x}$，故贡献 $-1-2e^3$。后段 $\sqrt{1-(x-1)^2}$ 对应单位圆的四分之一，合计 $\pi/4-1-2e^3$。
+\NWSolution{12.}{参数积分} 连续性及已知极限给出 $f(0)=0$，从而 $g(0)=0$。记 $H(x)=\int_0^xf(u)\,du$。对 $x\ne0$，换元得
+\[
+ g(x)=H(x)/x,\qquad g'(x)=\frac{xf(x)-H(x)}{x^2}.
+\]
+由 $f(u)=Au+o(u)$，正负两侧均有 $H(x)=Ax^2/2+o(x^2)$。所以
+$g'(0)=\lim_{x\to0}H(x)/x^2=A/2$，且 $g'(x)\to A-A/2=A/2$，导函数在 0 连续。
+\NWSolution{13.}{积分因子} $x>0$，方程两边乘 $x$ 得 $(x^2y)'=x^2\ln x$。分部积分得
+\[
+ y=\tfrac13x\ln x-\tfrac19x+C/x^2.
+\]
+由 $y(1)=-1/9$ 得 $C=0$。代回 $xy'+2y$，一次项相消，余 $x\ln x$。
+\NWPart{四、解答题}{10 分}
+\NWSolution{14.}{面积函数} 按斜率等于题给正值，有 $y'=2\int_0^xy(t)\,dt+y$，故 $y'(0)=y(0)=1$。求导得 $y''-y'-2y=0$，特征根为 $-1,2$。设 $y=Ce^{-x}+De^{2x}$，则 $C+D=1$，$-C+2D=1$，所以
+\[
+ y=\tfrac13e^{-x}+\tfrac23e^{2x}.
+\]
+两项均正。代回得 $y'-y=\tfrac23(e^{2x}-e^{-x})=2\int_0^xy(t)\,dt$。
+\NWTip{汇编附解校正}{附解列出的两个系数与它给出的初始斜率不符。若照录其结果，$y'(0)=0$，故此处按原条件重算。}
+\newpage
+\NWPart{五、解答题}{10 分}
+\NWSolution{15.}{水平截面} 设切点横坐标为 $s$，切线过原点给出 $\ln s-1=0$，所以 $s=e$，切线为 $x=ey$。在 $0\le y\le1$ 时左右边界分别为 $ey$ 和 $e^y$。由凸性 $e^y\ge ey$，
+\[
+ A=\int_0^1(e^y-ey)\,dy=e/2-1.
+\]
+旋转轴位于区域右侧，以 $e-ey$ 为外半径、$e-e^y$ 为内半径，得
+\[
+ V=\pi\int_0^1[(e-ey)^2-(e-e^y)^2]\,dy
+ =\pi\left[\frac{e^2}3-e^2+2e(e-1)-\frac{e^2-1}2\right]
+ =\frac{\pi}6(5e^2-12e+3).
+\]
+\NWPart{六、证明题}{题面共 8 分}
+\NWSolution{16.}{单调性} 将差写成矩形上的二重积分，
+\[
+ \int_0^qf(x)\,dx-q\int_0^1f(x)\,dx
+ =\int_0^q\int_q^1[f(x)-f(y)]\,dy\,dx.
+\]
+由于 $x\le q\le y$，被积函数非负，结论成立。$q=0,1$ 时均取等号。
+\NWSolution{17.}{分部积分与罗尔定理} 设 $F(x)=\int_0^xf(t)\,dt$，则 $F(0)=F(\pi)=0$，且 $F'=f$。由第二个条件，
+\[
+ 0=[F(x)\cos x]_0^\pi+\int_0^\pi F(x)\sin x\,dx
+   =\int_0^\pi F(x)\sin x\,dx.
+\]
+在开区间内 $\sin x>0$，若连续函数 $F$ 在其内无零点，则恒正或恒负，积分不可能为零。因此存在 $\eta\in(0,\pi)$ 使 $F(\eta)=0$。对 $[0,\eta]$ 和 $[\eta,\pi]$ 各用一次罗尔定理，所得两个内点分别属于不同区间，且均满足 $f(\xi_i)=0$。
+\end{document}

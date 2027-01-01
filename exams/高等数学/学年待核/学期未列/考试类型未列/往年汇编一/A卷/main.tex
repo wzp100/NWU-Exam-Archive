@@ -1,0 +1,56 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+
+\begin{document}
+\input{archive.tex}
+\NWNote{据《往年试题合集》第 1–4 页。卷面共 100 分，证明题在试题与附解中总分不同。校属、学年、层次、学期、考试类型、日期、开闭卷和印数均待核。未列卷别，暂按 A 卷。}
+\NWPart{一、单项选择题}{本大题有 4 小题，每小题 4 分，共 16 分}
+\NWItem{1.} 设 $f(x)=\cos x(x+|\sin x|)$，则在 $x=0$ 处有\NWPick。
+\NWFour{$f'(0)=2$}{$f'(0)=1$}{$f'(0)=0$}{$f(x)$ 不可导}
+\NWItem{2.} 设 $\alpha(x)=\dfrac{1-x}{1+x}$，$\beta(x)=3-3\sqrt[3]x$，则当 $x\to1$ 时\NWPick。
+\NWTwo{同阶无穷小，但不是等价无穷小}{两者是等价无穷小}{$\alpha(x)$ 是比 $\beta(x)$ 高阶的无穷小}{$\beta(x)$ 是比 $\alpha(x)$ 高阶的无穷小}
+\NWItem{3.} 若 $F(x)=\displaystyle\int_0^x(2t-x)f(t)\,dt$，其中 $f(x)$ 在区间 $(-1,1)$ 上二阶可导且 $f'(x)>0$，则\NWPick。
+\par A. 函数 $F(x)$ 必在 $x=0$ 处取得极大值。
+\par B. 函数 $F(x)$ 必在 $x=0$ 处取得极小值。
+\par C. 函数 $F(x)$ 在 $x=0$ 处没有极值，但点 $(0,F(0))$ 为曲线 $y=F(x)$ 的拐点。
+\par D. 函数 $F(x)$ 在 $x=0$ 处没有极值，点 $(0,F(0))$ 也不是曲线 $y=F(x)$ 的拐点。
+\NWItem{4.} 设 $f(x)$ 是连续函数，且 $f(x)=x+2\displaystyle\int_0^1 f(t)\,dt$，则 $f(x)=$\NWPick。
+\NWFour{$x^2/2$}{$x^2/2+2$}{$x-1$}{$x+2$}
+\NWPart{二、填空题}{本大题有 4 小题，每小题 4 分，共 16 分}
+\NWItem{5.} $\displaystyle\lim_{x\to0}(1+3x)^{2/\sin x}=$\NWBlank[44mm]。
+\NWItem{6.} 已知 $\dfrac{\cos x}{x}$ 是 $f(x)$ 的一个原函数，则 $\displaystyle\int f(x)\frac{\cos x}{x}\,dx=$\NWBlank[43mm]。
+\NWItem{7.} $\displaystyle\lim_{n\to\infty}\frac{\pi}{n}\left(\cos^2\frac{\pi}{n}+\cos^2\frac{2\pi}{n}+\cdots+\cos^2\frac{n-1}{n}\pi\right)=$\NWBlank[28mm]。
+\NWItem{8.} $\displaystyle\int_{-1/2}^{1/2}\frac{x^2\arcsin x+1}{\sqrt{1-x^2}}\,dx=$\NWBlank[47mm]。
+\newpage
+\NWPart{三、解答题}{本大题有 5 小题，每小题 8 分，共 40 分}
+\NWItem{9.} 设函数 $y=y(x)$ 由方程 $e^{x+y}+\sin(xy)=1$ 确定，求 $y'(x)$ 以及 $y'(0)$。
+\vfill
+\NWItem{10.} 求 $\displaystyle\int\frac{1-x^7}{x(1+x^7)}\,dx$。
+\vfill
+\NWItem{11.} 设 $f(x)=\begin{cases}xe^{-x},&x\le0,\\\sqrt{2x-x^2},&0<x\le1.\end{cases}$ 求 $\displaystyle\int_{-3}^1f(x)\,dx$。
+\vfill
+\NWItem{12.} 设函数 $f(x)$ 连续，$g(x)=\displaystyle\int_0^1f(xt)\,dt$，且 $\displaystyle\lim_{x\to0}\frac{f(x)}x=A$，$A$ 为常数。求 $g'(x)$ 并讨论 $g'(x)$ 在 $x=0$ 处的连续性。
+\vfill
+\NWItem{13.} 求微分方程 $xy'+2y=x\ln x$ 满足 $y(1)=-\dfrac19$ 的解。
+\vfill
+\newpage
+\NWPart{四、解答题}{本大题 10 分}
+\NWItem{14.} 已知上半平面内一曲线 $y=y(x)$（$x\ge0$），过点 $(0,1)$，且曲线上任一点 $M(x_0,y_0)$ 处切线斜率数值上等于此曲线与 $x$ 轴、$y$ 轴、直线 $x=x_0$ 所围成面积的 2 倍与该点纵坐标之和，求此曲线方程。
+\vfill
+\NWPart{五、解答题}{本大题 10 分}
+\NWItem{15.} 过坐标原点作曲线 $y=\ln x$ 的切线，该切线与曲线 $y=\ln x$ 及 $x$ 轴围成平面图形 $D$。\\
+（1）求 $D$ 的面积 $A$。\\
+（2）求 $D$ 绕直线 $x=e$ 旋转一周所得旋转体的体积 $V$。
+\vfill
+\NWPart{六、证明题}{本大题有 2 小题，每小题 4 分，共 8 分}
+\NWItem{16.} 设函数 $f(x)$ 在 $[0,1]$ 上连续且单调递减，证明对任意的 $q\in[0,1]$，
+$\displaystyle\int_0^qf(x)\,dx\ge q\int_0^1f(x)\,dx$。
+\vfill
+\NWItem{17.} 设函数 $f(x)$ 在 $[0,\pi]$ 上连续，且 $\displaystyle\int_0^\pi f(x)\,dx=0$，$\displaystyle\int_0^\pi f(x)\cos x\,dx=0$。证明在 $(0,\pi)$ 内至少存在两个不同的点 $\xi_1,\xi_2$，使 $f(\xi_1)=f(\xi_2)=0$。提示，设 $F(x)=\displaystyle\int_0^x f(t)\,dt$。
+\vfill
+\NWNote{第 4 页附解把本大题合计印成 12 分。此处保留第 2 页题面分值。}
+\end{document}

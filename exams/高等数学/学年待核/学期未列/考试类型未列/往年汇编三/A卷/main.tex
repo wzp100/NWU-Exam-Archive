@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+
+\begin{document}
+\input{archive.tex}
+\NWNote{据《往年试题合集》第 7–11 页。题签“高等数学 I A”。选择从 18 起，附解按 1–17 编号。积分题的符号、抛物线参数限制与附解不同。校属、学年、层次、学期、考试类型、日期、开闭卷和印数均待核。}
+\NWPart{一、单项选择题}{每小题 4 分，共 16 分}
+在每个小题四个备选答案中选出一个正确答案，填在题末的括号中。
+\NWItem{18.} 函数 $f(x)=\begin{cases}\dfrac{\ln(x+1)}{x-1},&x>1,\\
+\tan \dfrac{\pi}{2}x,&0\le x<1,\\x+\sin x,&x<0\end{cases}$ 的全体连续点的集合是\NWPick。
+\NWTwo{$(-\infty,+\infty)$}{$(-\infty,1)\cup(1,+\infty)$}{$(-\infty,0)\cup(0,+\infty)$}{$(-\infty,0)\cup(0,1)\cup(1,+\infty)$}
+\NWItem{19.} 设 $\displaystyle\lim_{x\to\infty}\left(\frac{x^2+1}{x+1}-ax-b\right)=0$，则常数 $a,b$ 的值所组成的数组 $(a,b)$ 为\NWPick。
+\NWFour{$(1,0)$}{$(0,1)$}{$(1,1)$}{$(1,-1)$}
+\NWItem{20.} 设在 $[0,1]$ 上 $f(x)$ 二阶可导且 $f''(x)>0$，则\NWPick。
+\NWTwo{$f'(0)<f'(1)<f(1)-f(0)$}{$f'(0)<f(1)-f(0)<f'(1)$}{$f'(1)<f'(0)<f(1)-f(0)$}{$f(1)-f(0)<f'(1)<f'(0)$}
+\NWItem{21.} $M=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\sin x\cos^4x}{1+x^2}\,dx$，$N=\displaystyle\int_{-\pi/2}^{\pi/2}(\sin^3x+\cos^4x)\,dx$，\\
+$P=\displaystyle\int_{-\pi/2}^{\pi/2}(x^2\sin^3x-\cos^4x)\,dx$，则\NWPick。
+\NWFour{$M<N<P$}{$P<N<M$}{$P<M<N$}{$N<M<P$}
+\NWPart{二、填空题}{每小题 4 分，共 16 分}
+\NWItem{1.} 设 $x>1$，$d(x^2\arctan\sqrt{x-1})=$\NWBlank[68mm]。
+\NWItem{2.} 设 $\int f(x)\,dx=\sin x+c$，则 $\int f^{(n)}(x)\,dx=$\NWBlank[42mm]。
+\NWItem{3.} 直线方程 $\dfrac{x-4}{2-m}=\dfrac{y}{n}=\dfrac{z-5}{6+p}$ 与 $xoy$ 平面、$yoz$ 平面都平行，那么 $m,n,p$ 的值为\NWBlank[21mm]。
+\NWItem{4.} $\displaystyle\lim_{x\to+\infty}\sum_{i=1}^n\frac{i}{n^2}e^{(i/n)^2}=$\NWBlank[28mm]。
+\NWNote{第 4 题原印极限变量为 $x$，求和式只含参数 $n$。}
+\newpage
+\NWPart{三、解答题}{每小题 8 分，共 24 分}
+\NWItem{1.} 计算 $\displaystyle\lim_{x\to0}\left(\frac{1}{\sin^2x}-\frac1{x^2}\right)$。
+\vfill
+\NWItem{2.} 设 $f(x)=\begin{cases}x^2\cos\dfrac1x,&x>0,\\x,&x\le0.\end{cases}$ 试讨论 $f(x)$ 的可导性，并在可导处求出 $f'(x)$。
+\vfill
+\NWItem{3.} 设函数 $y=f(x)$ 在 $(-\infty,+\infty)$ 连续，在 $x\ne0$ 时二阶可导，且其导函数 $f'(x)$ 的图形如图所示。给出 $f(x)$ 的极大值点、极小值点以及曲线 $y=f(x)$ 的拐点。
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=stealth]
+\draw[->] (-3.2,0)--(5,0) node[above]{$x$};
+\draw[->] (0,-1.6)--(0,3) node[left]{$y$};
+\draw[thick] (-3,2.2) .. controls (-1.8,2.2) and (-1.12,1.35) .. (-.8,0) .. controls (-.68,-.5) and (-.62,-.9) .. (-.57,-1.35);
+\draw[thick] (.36,-1.35) .. controls (.52,-.68) and (.6,-.4) .. (.72,0) .. controls (1.1,1.27) and (1.55,2.1) .. (2,2.1) .. controls (2.8,2.1) and (3.45,1.04) .. (4,0) .. controls (4.25,-.47) and (4.4,-.95) .. (4.52,-1.35);
+\draw[dashed] (2,0)--(2,2.1);
+\node[below left] at (-.8,0){$a$};\node[below left] at (0,0){$O$};
+\node[below right] at (.72,0){$b$};\node[below] at (2,0){$c$};\node[below left] at (4,0){$d$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\NWNote{仅据原图复绘曲线走向及相对位置，未给出具体坐标。}
+\newpage
+\NWPart{四、解答题}{本大题有 4 小题，每小题 9 分，共 36 分}
+\NWItem{1.} 求不定积分 $\displaystyle\int\left(\frac{x+2}{x-1}\right)^2\frac{dx}x$。
+\NWNote{第 8 页题面为 $x+2$，第 10 页附解为 $x-2$。}
+\vfill
+\NWItem{2.} 计算定积分 $\displaystyle\int_{1/e}^e|\ln x|\,dx$。
+\vfill
+\NWItem{3.} 已知直线 $l_1:\dfrac x1=\dfrac y2=\dfrac{z-1}3$，$l_2:\dfrac{x-1}2=\dfrac{y-2}5=\dfrac{z-3}4$，求过直线 $l_1$ 且平行于直线 $l_2$ 的平面方程。
+\vfill
+\NWItem{4.} 过原点的抛物线 $y=ax^2$ 及 $y=0,\,x=1$ 所围成的平面图形绕 $x$ 轴一周的体积为 $\dfrac{81}5\pi$，确定抛物线方程中的 $a$，并求该抛物线绕 $y$ 轴一周所成的旋转体体积。
+\NWNote{第 9 页未限定 $a$ 的符号，附解添加了 $a>0$。}
+\vfill
+\NWPart{五、综合题}{本大题有 2 小题，每小题 4 分，共 8 分}
+\NWItem{1.} 设 $F(x)=(x-1)^2f(x)$，其中 $f(x)$ 在区间 $[1,2]$ 上二阶可导且有 $f(2)=0$，试证明存在 $\xi$（$1<\xi<2$）使得 $F''(\xi)=0$。
+\vfill
+\NWItem{2.} $f(x)=\displaystyle\int_0^x(t-t^2)\sin^{2n}t\,dt\quad(x\ge0)$。\\
+（1）求 $f(x)$ 的最大值点。\\
+（2）证明 $f(x)\le\dfrac1{(2n+2)(2n+3)}$。
+\vfill
+\end{document}
