@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{原稿只列考点，以下按出现顺序编号。程序以 8086、Intel 汇编语法举例，端口号和控制字的示范条件均另行注明。}
+
+\NWPart{一、选择填空}{无原选项}
+\begin{NWQuickList}
+1 & 物理地址为 $(16S+E)\bmod 2^{20}$。\\
+2 & 以 8 位 $-3$ 为例，原码、反码、补码依次为 83H、FCH、FDH。\\
+3 & 偏移可由位移量、基址、变址的合法组合给出。\\
+4 & 8086 总线系统分最小、最大两种方式，原稿所记“三种”待核。\\
+5 & 8253A 有 3 个独立的 16 位计数器，各有 6 种工作方式。\\
+6 & INTR 可屏蔽，NMI 不可屏蔽，后者的类型号为 2。\\
+7 & 堆栈后进先出，字操作使 SP 每次改变 2。\\
+\end{NWQuickList}
+
+\NWSolution{1.}{地址形成}段寄存器值 $S$ 左移四位，再加 16 位偏移 $E$。原始 8086 的物理地址只有 20 位，最高进位舍去。例如 \texttt{1234H:0010H} 与 \texttt{1235H:0000H} 均指向 \texttt{12350H}。
+
+\NWSolution{2.}{负数编码}非负数的三种表示相同。负数原码将绝对值最高位置为符号位 1。取正数 $+3$ 的 8 位表示 03H，逐位取反得 FCH，再加 1 得 FDH。验算 FDH 加 03H 的低八位为 00H。8 位补码还能单独表示 $-128$。
+
+\NWSolution{3.}{存储器寻址}以 \texttt{[BX+SI+8]} 为例，BX、SI、8 分别给出基址、变址与位移。基址限 BX 或 BP，变址限 SI 或 DI，各项可按编码省略。含 BP 默认用 SS，其余普通数据寻址默认用 DS。\texttt{[BX+BP]} 同取两个基址寄存器，不是合法形式。
+
+\NWSolution{4.}{工作方式辨析}最小方式由处理器直接提供总线控制信号，最大方式配合外部总线控制器，适合多处理器等系统。若原题指后代处理器的实地址、保护与虚拟 8086 三种执行环境，则不应把三者都归给 8086。
+
+\NWSolution{5.}{计数方式}编号 0 至 5 依次为计数结束中断、硬件可重触发单稳、速率发生器、方波发生器、软件触发选通与硬件触发选通。方式 2 周期性产生短脉冲，方式 3 常用于分频方波。
+
+\NWSolution{6.}{外部中断}INTR 为高电平请求，受 IF 控制，类型号在中断响应周期由外部提供。NMI 为上升沿触发，类型号固定，因此执行 CLI 后仍能响应 NMI。
+
+\newpage
+\NWContinue{一、选择填空}
+\NWSolution{7.}{栈顶变化}普通 PUSH 先令 SP 减 2，再经 SS 写一个字。POP 先读再令 SP 加 2。依次压入甲、乙后连续弹出，顺序为乙、甲，SP 回到原值。
+
+\NWPart{二、名词解释}{}
+\NWSolution{1.}{字长}处理器一次通常能处理的二进制数据位数。8086 的基本字长为 16 位，与其 20 位物理地址宽度不同。
+
+\NWSolution{2.}{指令流水线}把指令处理分为可重叠的阶段，让相邻指令的不同阶段并行。例如 8086 的总线接口单元可在执行单元运算时预取后续指令。发生转移时预取队列可能作废，因此吞吐率的改善取决于实际指令流。
+
+\NWSolution{3.}{DMA}即直接存储器访问。CPU 先设置控制器，控制器获得总线后在外设与存储器等之间直接传送数据。CPU 不必逐字节执行输入输出指令，但仍要负责初始化和结束处理。
+
+\NWPart{三、简答}{}
+\NWSolution{1.}{分配字节数}题中只记“第四章课后第 1 题”，缺教材版本和数据定义。DB、DW、DD 每个元素分配 1、2、4 字节，问号仍占空间。DUP 将括号内的分配量乘以次数。DB 的普通 ASCII 字符串按字符数计，不自动加结束符。例如 \texttt{DW 3 DUP(1,?)} 有六个字，占 12 字节。这个例子不代表缺失原题的数值。
+
+\NWSolution{2.}{查询与中断}两者通常都由 CPU 执行实际数据传送。查询方式由 CPU 主动轮询状态，就绪才传送，程序简单但可能长时间忙等。中断方式由设备请求服务，CPU 满足响应条件后保存必要现场，转入服务程序传送数据，再恢复现场返回。中断可在等待期间做其他工作，代价是响应与切换开销。
+
+\NWSolution{3.}{8237A 初始化}先复位控制器或屏蔽目标通道，防止设置期间出现意外传送。设置命令寄存器和通道方式字，确定方向、地址增减、是否自动重装与传送模式。以外设到内存为例，按存储器侧定义应选 DMA 写。
+
+清低高字节顺序触发器，按先低后高写起始地址。必要时另设外部页寄存器。再次清顺序触发器，按同序写计数初值 $N-1$。待设备、缓冲区和请求信号就绪后使能控制器，解除该通道屏蔽。
+
+\NWStep{边界检查}初值 0000H 仍传 1 个单位，传 256 个单位应写 00FFH，即先写 FFH 再写 00H。若硬件另用外部页寄存器，跨越地址回绕边界时还需分段处理。
+
+\NWPart{四、编程}{}
+\NWSolution{升序排序}{无符号冒泡法}下页按无符号字节给出 8086 子程序。调用前 DS 已指向数据段，BUF 连续存放 10 个字节，栈已正确设置。结果在原位置，例程使用 AX、CX、DX、SI 和标志寄存器。每趟将未排序部分的最大数移到右端。
+
+\newpage
+\NWContinue{四、编程}
+{\small
+\begin{verbatim}
+SORT10: MOV  CX,9
+PASS1:  MOV  SI,OFFSET BUF
+        MOV  DX,CX
+PAIR1:  MOV  AL,[SI]
+        CMP  AL,[SI+1]
+        JBE  KEEP1
+        XCHG AL,[SI+1]
+        MOV  [SI],AL
+KEEP1:  INC  SI
+        DEC  DX
+        JNZ  PAIR1
+        LOOP PASS1
+        RET
+\end{verbatim}
+}
+\NWStep{验算}第一趟比较下标 0 到 8 分别与其右邻，末次只访问到下标 9。后续每趟少一次比较，共 $9+8+\cdots+1=45$ 次。JBE 按无符号比较，FFH 与 01H 会交换，相等时不换。若原题是无符号字，AL 改 AX，两处 \texttt{[SI+1]} 改为 \texttt{[SI+2]}，步进改为 \texttt{ADD SI,2}。
+
+\NWPart{五、接口电路}{}
+\NWSolution{1.}{译码地址}先确定 I/O 周期、译码使能和片选的有效电平，逐位列出固定的地址位，再由器件内部选择线区分各寄存器。未参与译码的高位可自由取值，每遗漏一位，地址别名数加倍。
+
+若 8 位器件接 8086 低字节通道，$A_0=0$，CPU 的 $A_2,A_1$ 依次接器件的两根高、低地址选择线，则以 0080H 为示例基址，四个寄存器可为 0080H、0082H、0084H、0086H。原图未留，实际基址不能确定。
+
+\NWSolution{2.}{8259A 初始化}先向命令口写 ICW1，选边沿或电平、单片或级联及是否使用 ICW4。向数据口写 ICW2 指定中断类型号基址。级联时还写 ICW3，主片各位指示所接从片，从片填自身级联编号。若启用 ICW4，再选处理器类型、结束方式等。最后用 OCW1 设置屏蔽位，1 为屏蔽。
+
+\NWStep{编程示例}设单片、边沿触发、8086 模式、普通 EOI、向量基址 40H，仅开放 IR0。设命令口和数据口的实际地址分别由 \texttt{PICCMD}、\texttt{PICDAT} 表示，均为常量。初始化期间 CPU 已关闭可屏蔽中断。
+{\small
+\begin{verbatim}
+        MOV DX,PICCMD
+        MOV AL,13H
+        OUT DX,AL
+        MOV DX,PICDAT
+        MOV AL,40H
+        OUT DX,AL
+        MOV AL,01H
+        OUT DX,AL
+        MOV AL,0FEH
+        OUT DX,AL
+\end{verbatim}
+}
+
+\newpage
+\NWContinue{五、接口电路}
+\NWStep{检查}ICW1 的单片位为 1，故跳过 ICW3。IR0 对应 40H，IR7 对应 47H 且被屏蔽。向量表与服务程序安装好后再允许中断，普通 EOI 模式在服务结束时还要向命令口写结束命令。
+
+\NWSolution{3.}{8255 与打印机}缺教材例图。示例以 A 口送数据，\texttt{PPA}、\texttt{PPC}、\texttt{PCTRL} 分别表示 A 口、C 口和控制口地址常量。以下两种方式分开使用，待打印字节放在 BL。程序片段假设外设正常应答，实际应另设超时和异常处理。
+
+\NWStep{方式 0}设 A、B 口输出，C 高四位输入、低四位输出，PC7 接高有效 BUSY，PC0 接低有效选通。控制字 $10001000_2=\mathtt{88H}$。先在外设未使能时完成初始化，使选通保持高，再接收打印请求。用按位置位、复位命令只改变 PC0。
+{\small
+\begin{verbatim}
+        MOV DX,PCTRL
+        MOV AL,88H
+        OUT DX,AL
+        MOV AL,01H
+        OUT DX,AL
+        MOV DX,PPC
+POLL0:  IN  AL,DX
+        TEST AL,80H
+        JNZ POLL0
+        MOV DX,PPA
+        MOV AL,BL
+        OUT DX,AL
+        CALL TSETUP
+        MOV DX,PCTRL
+        MOV AL,00H
+        OUT DX,AL
+        CALL TPULSE
+        MOV DX,PCTRL
+        MOV AL,01H
+        OUT DX,AL
+\end{verbatim}
+}
+\texttt{TSETUP} 和 \texttt{TPULSE} 分别按器件时序实现数据建立和选通脉宽。选通回高后还须满足保持时间，确认外设已接收并重新就绪，才开始下一字节。
+
+\NWStep{方式 1}设 A 口为方式 1 输出，B 口为方式 0 输出，余下可用 C 口位为输出，方式字为 A0H。A 口写入后 PC7 的 $\overline{\rm OBF}$ 变低，通知外设取数。外设经 PC6 的 $\overline{\rm ACK}$ 应答，输出缓冲恢复空闲。与方式 0 的软件选通相比，应改接专用握手线，并核实打印机信号极性及时序。
+
+若用 PC3 的 INTR 查询应答结束，先向控制口写 A0H，再写 0DH 置位 PC6 对应的内部中断允许锁存器。确认初始缓冲为空后向 A 口送首字节。以后读 C 口并测试掩码 08H，待 PC3 置位再写下一个字节。写脉冲会清除本次请求，故每次发送后都要等新应答。
+\end{document}

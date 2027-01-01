@@ -4775,8 +4775,8 @@
     },
     "paper": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2021年/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2021年/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "2021年"
   },
   {
@@ -4796,8 +4796,8 @@
     },
     "paper": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2022年/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2022年/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "2022年"
   },
   {
@@ -4817,8 +4817,8 @@
     },
     "paper": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2023年/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/思想道德与法治/学年待核/学期未列/考试类型未列/2023年/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "2023年"
   },
   {
@@ -4880,8 +4880,8 @@
     },
     "paper": "exams/国家安全教育/学年待核/学期未列/考试类型未列/2024年/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/国家安全教育/学年待核/学期未列/考试类型未列/2024年/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "2024年"
   },
   {
@@ -5136,8 +5136,8 @@
     },
     "paper": "exams/思想道德与法治/学年待核/学期未列/提前考试/2025年回忆题/A卷",
     "layout": "v2",
-    "answer": null,
-    "credit": "暂无解析",
+    "answer": "exams/思想道德与法治/学年待核/学期未列/提前考试/2025年回忆题/A卷参考答案",
+    "credit": "OpenAI GPT-6（Codex）",
     "tag": "2025年回忆题"
   },
   {
@@ -5220,9 +5220,9 @@
       "school": "汇编未列",
       "parts": 3
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿一/A卷",
-    "answer": null,
+    "answer": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿一/A卷参考答案",
     "layout": "v2",
     "tag": "整理稿一"
   },
@@ -5242,9 +5242,9 @@
       "school": "汇编未列",
       "parts": 2
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿二/A卷",
-    "answer": null,
+    "answer": "exams/思想道德修养与法律基础/学年待核/学期未列/考试类型未列/整理稿二/A卷参考答案",
     "layout": "v2",
     "tag": "整理稿二"
   },
@@ -5286,9 +5286,9 @@
       "school": "汇编未列",
       "parts": 3
     },
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "paper": "exams/军事理论/学年待核/学期未列/考试类型未列/回忆稿/A卷",
-    "answer": null,
+    "answer": "exams/军事理论/学年待核/学期未列/考试类型未列/回忆稿/A卷参考答案",
     "layout": "v2",
     "tag": "回忆稿"
   },
@@ -5358,10 +5358,10 @@
     "year": "学年待核"
   },
   {
-    "answer": null,
+    "answer": "exams/微机原理/学年待核/学期未列/考试类型未列/前九周回忆/A卷参考答案",
     "author": "原卷未列",
     "course": "微机原理",
-    "credit": "暂无解析",
+    "credit": "OpenAI GPT-6（Codex）",
     "date": "原卷未列",
     "dept": "原卷未列",
     "exam": "考试类型未列（前九周回忆）",
