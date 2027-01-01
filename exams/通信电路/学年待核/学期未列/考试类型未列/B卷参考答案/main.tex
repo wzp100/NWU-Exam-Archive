@@ -1,0 +1,204 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\newcommand{\hfCrystalOrig}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.5pt}]
+  \draw (0,0)--(9.26,0)
+    (0,0)--(0,1.235) (0,1.365)--(0,2.95)--(3.02,2.95)
+    (1.48,0)--(1.48,1.02) (1.48,1.70)--(1.48,3.97)
+    (1.48,4.65)--(1.48,5.55)--(5.08,5.55);
+  \hfCv{0}{1.30}\hfRv{1.48}{1.36}\hfRv{1.48}{4.31}
+  \node[left] at (-.29,1.30) {$C_b$};
+  \node[right] at (1.63,1.36) {$R_{b2}$};
+  \node[left] at (1.33,4.31) {$R_{b1}$};
+  \draw[fill=white] (5.08,5.55) circle (1.6pt) node[right=2pt] {$U_{\mathrm{CC}}$};
+  \hfTr{3.02}{2.95}{1}
+  \node[below] at (2.69,2.90) {$b$};
+  \node[above right] at (3.77,3.62) {$c$};
+  \node[above right] at (3.78,2.32) {$e$};
+  \draw (3.64,5.55)--(3.64,5.17) (3.64,3.97)--(3.64,3.59)--(8.065,3.59)
+        (3.64,2.31)--(3.64,1.43) (3.64,.75)--(3.64,0)
+        (3.64,2.31)--(5.46,2.31);
+  \hfCoil{3.64}{3.97}{-1}
+  \draw (3.75,4.00)--(3.75,5.14);
+  \node[left] at (3.30,4.56) {$L_c$};
+  \hfRv{3.64}{1.09}
+  \node[right] at (3.80,1.09) {$R_e$};
+  \hfGnd{3.64}{0}
+  \draw (5.46,0)--(5.46,1.025)
+    (5.46,1.155)--(5.46,2.885) (5.46,3.015)--(5.46,3.59);
+  \hfCv{5.46}{2.95}\hfCv{5.46}{1.09}
+  \node[right] at (5.73,2.95) {$C_1$};
+  \node[right] at (5.73,1.09) {$C_2$};
+  \draw (6.99,0)--(6.99,1.51) (6.99,2.09)--(6.99,3.59)
+        (6.66,1.51)--(7.32,1.51) (6.66,2.09)--(7.32,2.09)
+        (6.71,1.66) rectangle (7.27,1.94);
+  \draw (8.065,3.33)--(8.065,3.85) (8.195,3.33)--(8.195,3.85)
+        (8.195,3.59)--(9.26,3.59)--(9.26,2.04)
+        (9.26,1.36)--(9.26,0);
+  \hfRv{9.26}{1.70}
+  \node[above] at (8.13,3.89) {$C_c$};
+  \node[right] at (9.41,1.70) {$R_{\mathrm L}$};
+  \foreach \xx/\yy in {1.48/0,1.48/2.95,3.64/5.55,3.64/3.59,3.64/2.31,3.64/0,5.46/0,5.46/2.31,5.46/3.59,6.99/0,6.99/3.59}
+    {\hfDot{\xx}{\yy}}
+  \node at (4.60,-.78) {（a）皮尔斯振荡电路};
+  \draw (12.45,5.21)--(12.45,4.76)
+        (11.45,3.975)--(11.45,4.76)--(13.45,4.76)--(13.45,2.765)
+        (13.45,2.635)--(13.45,.61)--(11.45,.61)--(11.45,.95)
+        (12.45,.61)--(12.45,.16) (11.45,3.845)--(11.45,3.37)
+        (11.45,2.17)--(11.45,1.63);
+  \hfRv{11.45}{1.29}\hfCv{11.45}{3.91}\hfCv{13.45}{2.70}
+  \hfCoil{11.45}{2.17}{1}
+  \node[right] at (11.75,3.91) {$C_q$};
+  \node[right] at (11.75,2.77) {$L_q$};
+  \node[right] at (11.75,1.29) {$r_q$};
+  \node[right] at (13.76,2.70) {$C_0$};
+  \hfDot{12.45}{4.76}\hfDot{12.45}{.61}
+  \draw[fill=white] (12.45,5.21) circle (1.6pt) (12.45,.16) circle (1.6pt);
+  \node at (12.68,-.78) {（b）晶体基频等效电路};
+\end{tikzpicture}%
+}
+
+\newcommand{\hfCrystalAc}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,
+  every node/.style={font=\small,inner sep=1.5pt}]
+  \draw (0,0)--(6.95,0) (0,3.44)--(6.95,3.44)
+        (0,3.44)--(0,2.735) (0,2.605)--(0,1.97)
+        (0,.77)--(0,0)
+        (3.37,3.44)--(3.37,1.785) (3.37,1.655)--(3.37,0)
+        (6.95,3.44)--(6.95,2.645) (6.95,2.515)--(6.95,.925)
+        (6.95,.795)--(6.95,0);
+  \hfCv{0}{2.67}\hfCoil{0}{.77}{1}\hfCv{3.37}{1.72}
+  \hfCv{6.95}{2.58}\hfCv{6.95}{.86}
+  \node[left] at (-.27,2.67) {$C_q$};
+  \node[left] at (-.14,1.37) {$L_q$};
+  \node[right] at (3.65,1.72) {$C_0$};
+  \node[right] at (7.23,2.58) {$C_1$};
+  \node[right] at (7.23,.86) {$C_2$};
+  \node[above] at (6.95,3.53) {$c$};
+  \node[right] at (7.04,1.72) {$e$};
+  \node[below] at (6.95,-.09) {$b$};
+  \draw[-Stealth] (.72,1.97)--(.72,.77) node[midway,right] {$U_{L_q}$};
+  \draw[-Stealth] (5.08,3.26)--(5.08,.16) node[midway,left] {$U_{cb}$};
+  \draw[-Stealth] (6.39,3.26)--(6.39,1.84) node[midway,left] {$U_{ce}$};
+  \draw[-Stealth] (6.39,1.60)--(6.39,.16) node[midway,left] {$U_{eb}$};
+  \foreach \xx/\yy in {3.37/0,3.37/3.44,6.95/3.44,6.95/1.72,6.95/0}
+    {\hfDot{\xx}{\yy}}
+  \hfGnd{3.37}{0}
+\end{tikzpicture}%
+}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、填空题}{速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&$f_0/Q=R/(2\pi L)$\\
+2&提高（向输入端折算）\\
+3&$F=(S/N)_{\rm in}/(S/N)_{\rm out}$\\
+4&射同余异，振荡频率处反馈环路相移为 $2k\pi$\\
+5&临界\\\bottomrule
+\end{tabularx}
+\NWStep{1．半功率点}串联回路电阻为 $R$，半功率时 $|\omega L-1/(\omega C)|=R$。两正根相减得 $\omega_+-\omega_-=R/L$，除以 $2\pi$ 得通频带。若把 0.7 严格当作 0.700，带宽另乘 $\sqrt{0.7^{-2}-1}$。
+\NWStep{2．折算电阻}左侧并联电纳、右侧串联电抗 $X$ 与负载 $R_L$。谐振时虚部抵消，故 $1/R_{\rm in}=R_L/(R_L^2+X^2)$，即 $R_{\rm in}=R_L(1+X^2/R_L^2)\ge R_L$。
+\NWStep{3．噪声系数}同一参考带宽下比较输入与输出信噪比，分贝值为 $10\log_{10} F$。理想无附加噪声时 $F=1$。
+\NWStep{4．相位}三点式中连接发射极的两支路应同为感性或同为容性，另一支路相反。相位条件之外还要检查增益能否起振。
+\NWStep{5．负载特性}在激励、供电、偏置不变而调整负载时，临界点附近兼有较大的基波功率和较高效率，适合等幅放大。
+\NWPart{二、简答题}{放大、起振、检波}
+\NWStep{1．小信号放大}主要指标有中心频率、谐振增益、通频带、选择性、噪声系数、稳定性及线性动态范围。例如矩形系数 $B_{0.1}/B_{0.7}$ 越接近 1，幅频响应越接近矩形。
+\NWStep{2．欠压到临界}临界点近似满足 $I_{c1}R_p=U_{\rm CC}-U_{\rm knee}$。欠压时左边较小。可增大等效负载 $R_p$、增强激励、减小反偏以增大基波电流，或适当降低供电。各法达到的电流、电压一般不同，故 $P_o=I_{c1}^2R_p/2=U_{c1}^2/(2R_p)$ 不必相同。
+\NWStep{3．反馈判据}先查直流工作点和交流通路，以瞬时极性法或开环传输函数判定正反馈。小信号下某频率处应有 $\arg AF=2k\pi$、$|AF|>1$。稳振时增益压缩至 $|AF|=1$，振幅升高后环路增益应下降，且相位扰动应能恢复。
+\newpage
+\NWPart{二、简答题（续）}{检波电路}
+\NWStep{4．惰性失真}二极管截止期间电容放电，若下降速度慢于包络，电容电压就跟不上。对正弦包络 $E=A(1+m\cos\Omega t)$，要求 $E/(RC)\ge -E'$。取下降段最严条件得
+\[
+ \frac1{\omega_c}\ll RC\le\frac{\sqrt{1-m^2}}{m\Omega}.
+\]
+可减小时间常数、降低调制度或限制最高调制频率，同时仍应充分滤除载波。
+\NWStep{5．同步检波}令接收信号为 $m(t)\cos\omega_ct$，本振为 $2\cos[(\omega_c+\Delta\omega)t+\phi]$。相乘低通后得 $m(t)\cos(\Delta\omega t+\phi)$。有频差时产生时变起伏，频率相同且相差固定则仅有常数因子。同相最佳，相差 $\pi/2$ 时同相支路为零。
+\NWPart{三、2　调频信号}{第一道 2，瞬时频率}
+\NWStep{（1）、（2）载波与偏移}$f_c=100\,\mathrm{MHz}$，振幅 $5\,\mathrm V$，最大相位偏移 $15\,\mathrm{rad}$。对相位求导再除以 $2\pi$，
+\[
+ f_i(t)=10^8+15\times300\cos(2\pi\times300t)\quad(\mathrm{Hz}),
+\]
+所以最大频偏 $\Delta f_m=4500\,\mathrm{Hz}$。
+\NWStep{（3）调制波}由 $k_f u_\Omega(t)=2\pi(f_i-f_c)$，得 $u_\Omega(t)=4.5\cos(2\pi\times300t)\,\mathrm V$，频率 300 Hz。代回 $k_f\times4.5/(2\pi\times300)=15$。
+\NWStep{（4）、（5）带宽与功率}卡森估计 $B\simeq2(4500+300)=9.6\,\mathrm{kHz}$。调频波恒包络，单位电阻上平均功率 $P=5^2/(2\times1)=12.5\,\mathrm W$。
+\NWPart{三、2　调幅信号}{第二道 2，单边幅度谱}
+\NWStep{（1）表达式}中心频率为 465 kHz，边频间隔 5 kHz。按题图为峰值谱、普通双边带有载波调幅，各初相取零，$m=2\times1.2/6=0.4$，所以
+\[
+ u(t)=6[1+0.4\cos(2\pi\cdot5000t)]\cos(2\pi\cdot465000t)\,\mathrm V .
+\]
+积化和差可恢复 460、470 kHz 两条振幅 1.2 V 的边线。仅有幅度图不能唯一确定初相。
+\NWStep{（2）、（3）功率与频带}载波 $P_c=6^2/(2\times50)=0.36\,\mathrm W$。每边带 $1.2^2/100=0.0144\,\mathrm W$，共 $0.0288\,\mathrm W$，总功率 $0.3888\,\mathrm W$，恰为 $P_c(1+m^2/2)$。带宽 $470-460=10\,\mathrm{kHz}$。
+\newpage
+\NWPart{四、综合分析题}{皮尔斯振荡器与电容分压}
+\NWStep{（1）频率选择}基极经 $C_b$ 交流接地，扼流圈阻断高频，$C_1$ 接在集电极和发射极间，$C_2$ 接发射极和交流地。晶体在串联与并联谐振频率之间呈感性，和两只电容组成三点式选频回路。晶体的高品质因数有利于稳定振荡频率。
+\begin{center}
+\hfCrystalAc\par
+{\small 忽略动态电阻和外电路加载时的交流选频回路}
+\end{center}
+\NWStep{（2）相位平衡}忽略 $r_q$、耦合支路及器件结电容的加载。设外接等效电容为 $C_L$，并联总电容为 $C_p$，动态支路电抗为 $X_q$。
+\[
+ C_L=\frac{C_1 C_2}{C_1+C_2},\qquad C_p=C_0+C_L,\qquad
+ X_q=\omega L_q-\frac1{\omega C_q}.
+\]
+并联谐振条件为 $\omega_0 C_p-1/X_q(\omega_0)=0$。由此
+\[
+ \omega_0^2 L_q=\frac1{C_q}+\frac1{C_p},\qquad
+ \boxed{f_0\simeq\frac1{2\pi\sqrt{L_q C_q}}\sqrt{1+\frac{C_q}{C_0+C_L}}}.
+\]
+由 $C_L>0$ 可见 $f_s<f_0<f_s\sqrt{1+C_q/C_0}$，其中 $f_s=1/(2\pi\sqrt{L_qC_q})$。若保留损耗，电纳方程改成 $\omega_0 C_p=X_q/(r_q^2+X_q^2)$，精确频率还取决于外电路相移。
+\NWStep{（3）接入系数}以动态电感电压幅值为基准，串联支路各电压与相应电抗成正比，因而
+\[
+ n_{cb}=\frac{|U_{cb}|}{|U_{L_q}|}=\frac{X_q(\omega_0)}{\omega_0L_q}
+ =\frac{1}{\omega_0^2 L_q C_p}=\frac{C_q}{C_q+C_0+C_L}.
+\]
+$C_1,C_2$ 串联等电荷，由 $C_1U_{ce}=C_2U_{eb}$ 及 $U_{cb}=U_{ce}+U_{eb}$ 解得
+\[
+ n_{ce}=n_{cb}\frac{C_2}{C_1+C_2},\qquad n_{eb}=n_{cb}\frac{C_1}{C_1+C_2}.
+\]
+检验 $n_{ce}+n_{eb}=n_{cb}$，若两电容相同则均为 $n_{cb}/2$。若课程将晶体端电压作为基准，三个比值都应再除以 $n_{cb}$。
+\end{document}

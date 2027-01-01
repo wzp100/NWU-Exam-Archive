@@ -1,0 +1,101 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newenvironment{figcenter}{\begin{center}}{\end{center}}
+\input{figures.tex}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{合订件第 7 页为底稿，第 3 页补图 1、计算第 2 题及末题。图号、器件、题号和分值相接，但没有连续页码可证同卷。卷头学年可辨，学期、开闭卷、卷别、印数及考试日期未显示。}
+\NWPart{一、填空题}{每空 3 分，共 15 分}
+
+\NWItem{1.} $LC$ 串联谐振回路的空载品质因数 $Q_0=$\NWBlank[4cm]。
+
+\NWItem{2.} 三级放大器的噪声系数和额定功率增益分别为
+$\mathrm{NF}_1$、$G_{\mathrm{PA}1}$、$\mathrm{NF}_2$、$G_{\mathrm{PA}2}$、
+$\mathrm{NF}_3$、$G_{\mathrm{PA}3}$，则三级放大器级联后的噪声系数 $\mathrm{NF}=$\NWBlank[5cm]。
+
+\NWItem{3.} 利用丙类谐振功率放大器完成功率放大和振幅调制两个功能，如果音频调制信号加在功放的集电极，则功放应选在\NWBlank[2.5cm]工作状态。
+
+\NWItem{4.} 某中频放大器的通频带为 $10\,\mathrm{MHz}$，现采用两级相同的单调谐放大器进行级联，那么每一级放大器的通频带为\NWBlank[3cm]。
+
+\NWItem{5.} 对于调制指数 $M>1$ 的非窄带调角信号，其有效带宽为\NWBlank[3.8cm]。
+
+\NWPart{二、简答题}{每题 10 分，共 50 分}
+\NWItem{1.} 简述电容式三点振荡器和电感式三点振荡器的电路组成及各自优缺点。
+\vfill
+
+\NWItem{2.} 什么是残留边带调幅方式？分析该调幅方式的优点？
+\vfill
+\NWNote{版本说明。深色复印件上总分字形近似“30”，下列有五问。较清晰底稿明确印作“每题 10 分，共 50 分”，这里据底稿排印。合排后各部分计 $15+50+25+10=100$ 分。}
+
+\newpage
+\NWPart{二、简答题（续）}{每题 10 分}
+\NWItem{3.} 为什么在接收端进行同步检波时，同步信号必须与发送端载波信号同频同相，或者有固定的相位差？
+\vfill
+\NWItem{4.} 简述二极管峰值包络检波器产生底部切割失真的原因及减小措施。
+\vfill
+\NWItem{5.} 简述斜率鉴频的工作原理及其主要性能指标。
+\vfill
+
+\newpage
+\NWPart{三、计算题}{25 分}
+\NWItem{1.} （15 分）某高频小信号放大器如图 1 所示，已知
+\[
+\begin{gathered}
+ f_0=12.6\,\mathrm{MHz},\quad L_{1-3}=8\,\mu\mathrm H,\quad Q_0=120,\\
+ N_{1-3}=12\ \text{匝},\qquad N_{2-3}=4\ \text{匝},\qquad N_{4-5}=6\ \text{匝}.
+\end{gathered}
+\]
+晶体管 3AG31 的 $y$ 参数如下。
+\[
+ \begin{gathered}
+ g_{ie}=0.84\,\mathrm{mS},\quad g_{oe}=112\,\mu\mathrm{S},\quad
+ C_{ie}=24\,\mathrm{pF},\quad C_{oe}=36\,\mathrm{pF},\\
+ y_{fe}=30\angle 340^\circ\,\mathrm{mS}.
+ \end{gathered}
+\]
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+\item 画出该电路的 $Y$ 参数等效模型；
+\item 求出放大器的电压增益 $A_{u0}$ 和通频带 $\mathrm{BW}_{0.7}$；
+\item 求出回路电容 $C$。
+\end{enumerate}
+\begin{figcenter}
+ \hfAmpOrig\par
+ 图 1\quad 高频小信号放大器
+\end{figcenter}
+\NWNote{校读说明。较清晰底稿印作 $12.6\,\mathrm{MHz}$，深色件首两位有重影，另有读成 $30.6\,\mathrm{MHz}$ 的可能。电感单位末字缺边，按微亨排。跨线弧处不连接。原图没有标绕组同名端，右管集电极只画到引线。}
+\vfill
+
+\newpage
+\NWPart{三、计算题（续）}{}
+\NWItem{2.} （10 分）已知调角信号
+\[
+ u(t)=320\cos\!\left[2\pi\times10^8 t+15\sin(4\pi\times10^3t)\right]\quad(\mathrm{mV}).
+\]
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+\item 若 $u(t)$ 为调频波，试求载波频率 $f_c$、调制频率 $F$、调频指数 $M_f$、最大频偏 $\Delta f_m$、有效频谱宽度 $\mathrm{BW}$ 和平均功率 $P_{\rm AV}$（设负载电阻 $R_L=50\,\Omega$）；
+\item 若 $u(t)$ 为调相波，试求调相指数 $m_p$、调制信号 $u_\Omega(t)$（设调相灵敏度 $k_p=3\,\mathrm{rad/V}$）、最大频偏 $\Delta f_m$。
+\end{enumerate}
+\vfill
+\NWPart{四、综合分析题}{10 分\quad 左缘有遮挡}
+图 2 所示为谐振频率为 $65\,\mathrm{MHz}$ 的丙类谐振功率放大器。
+\begin{figcenter}
+ \cmPA\par
+ 图 2\quad 丙类谐振功率放大器
+\end{figcenter}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+\item 〔题首遮挡〕该高频功率放大器在无线电接收设备中的作用，主要性能指标是什么？
+\item 〔元件标号遮挡〕和 $C_2$ 构成的电路其作用是什么？
+\item 〔题首遮挡〕功率放大器必须采用 $LC$ 调谐回路作为集电极负载？
+\end{enumerate}
+\NWNote{拼页说明。末题大题号和部分起首文字依据题序及图注整理。第（1）问的“接收设备”照录，第（2）问不将被遮挡的标号补作确定值。}
+\vfill
+\end{document}

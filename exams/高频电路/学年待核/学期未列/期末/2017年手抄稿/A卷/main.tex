@@ -1,0 +1,99 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newenvironment{figcenter}{\begin{center}}{\end{center}}
+\input{figures.tex}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{手抄重建稿。题头为“2017 高频期末考”的笔记与写在答题纸上的另一份手抄件，可互校至第三大题第 1 题。其后仅据前者整理。大题标题按题型补列。未见印刷原卷、学年、学期、卷别、开闭卷、印数或分值。}
+
+\NWPart{一、填空题}{}
+\NWItem{1.} $LC$ 串联谐振回路在谐振频率 $f_0$ 处，回路两端的导纳取到最\NWBlank[1.4cm]值。
+
+\NWItem{2.} 利用丙类谐振功率放大器完成功率放大和振幅调制两个功能，如果音频调制信号加在功放的集电极，则功放应选在\NWBlank[2cm]工作状态。
+
+\NWItem{3.} 已知某左偏式倒 $L$ 型选频匹配网络在谐振频率处等效前后的电阻值分别为 $R_2$ 和 $R_1$，那么该网络的品质因数 $Q=$\NWBlank[3.6cm]。
+
+\NWItem{4.} 某中频放大器的通频带为 $8\,\mathrm{MHz}$，现采用两级相同的单调谐放大器进行级联，那么每一级放大器的通频带为\NWBlank[3.2cm]。
+
+\NWItem{5.} 对于调制指数为 $m_f$ 的宽带调频信号，其带宽为\NWBlank[3.8cm]。
+
+\NWPart{二、简答题}{}
+\NWItem{1.} 简述反馈式振荡器能否正常工作的判别方法。
+\vfill
+\NWItem{2.} 已知某谐振功放工作在临界状态，现欲将其调整到欠压状态，可以改变哪些参数？不同调整方法所得到的输出功率是否相同？为什么？
+\vfill
+
+\newpage
+\NWPart{二、简答题（续）}{}
+\NWItem{3.} 简述二极管峰值包络检波器产生惰性失真的原因，哪些措施可以减小这类失真？
+\vfill
+\NWItem{4.} 简述斜率鉴频器的工作原理及主要性能指标。
+\vfill
+\NWItem{5.} 提高谐振放大器工作稳定性的方法有哪些？简述各方法原理。
+\vfill
+
+\NWPart{三、计算与分析题}{}
+\NWItem{1.} 已知调角信号
+\[
+ u(t)=20\cos\bigl(3\pi\times10^8t+15\sin(6\pi\times10^3t)\bigr)\quad(\mathrm{mV}).
+\]
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 若 $u(t)$ 为调频波，试求载波频率 $f_c$、调制频率 $F$、调频指数 $M_f$、最大频偏 $\Delta f_m$、有效频谱宽度 $BW$。
+ \item 若 $u(t)$ 为调相波，试求调相指数 $m_p$、调制信号 $u_\Omega(t)$（设调相灵敏度 $k_p=6\,\mathrm{rad/V}$）、最大频偏 $\Delta f_m$。
+\end{enumerate}
+\vfill
+
+\newpage
+\NWPart{三、计算与分析题（续）}{}
+\NWItem{2.} 某皮尔斯振荡电路如图（a），其中石英晶体的基频等效电路如图（b）。试问
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 石英晶体在该电路中的作用；
+ \item 电路振荡频率 $f_0$；
+ \item 晶体管 $c,b$ 两端、$c,e$ 两端和 $e,b$ 两端接入到振荡回路的三个接入系数 $n_{cb}$、$n_{ce}$ 及 $n_{eb}$。
+\end{enumerate}
+
+\begin{figcenter}
+ \hfCrystalOrig
+\end{figcenter}
+\NWNote{图形校注。按手抄本本题所附的两幅图重绘。图（a）的 $b,c,e$ 为补加的端点标识，偏置电阻按位置标作 $R_{b1}$、$R_{b2}$。图（b）保留手稿中的动态电阻 $r_q$。}
+\vfill
+
+\newpage
+\NWPart{四、高频小信号放大器}{}
+某高频小信号放大器如图 2。手抄本给出的参数暂读为
+\[
+ \begin{gathered}
+ f_0=14.8\,\mathrm{MHz},\qquad L_{1-3}=9\,\mu\mathrm H,\qquad Q_0=120,\\
+ N_{1-3}=20\ \text{匝},\qquad N_{2-3}=10\ \text{匝},\qquad N_{4-5}=10\ \text{匝}.
+ \end{gathered}
+\]
+晶体管 $\mathrm{3AG31}$ 的 $Y$ 参数如下。
+\[
+ \begin{gathered}
+ g_{ie}=1.5\,\mathrm{mS},\qquad g_{oe}=170\,\mu\mathrm S,\qquad
+ C_{ie}=15\,\mathrm{pF},\qquad C_{oe}=10\,\mathrm{pF},\\
+ Y_{fe}=25.7\angle130^\circ\,\mathrm{mS}.
+ \end{gathered}
+\]
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.8em]
+ \item 画该电路的 $Y$ 参数等效模型。
+ \item 求放大器的电压增益 $A_{u0}$ 和通频带 $BW_{0.7}$。
+ \item 求回路电容 $C$。
+\end{enumerate}
+
+\begin{figcenter}
+ \hfAmpOrig\par
+ 图 2\quad 高频小信号放大器
+\end{figcenter}
+\NWNote{待核的读数与接线。手稿中 $f_0$ 的第二位也可能为 $9$，$L_{1-3}$ 的数值也可能为 $2$。$N_{2-3}$ 的数字后有涂改。原图未注明绕组同名端，$U_i$ 箭头的起止点欠清晰。按未画连接点的交叉线互不相连重绘，跨线弧表示不连接。右管集电极保留手稿画出的引线。}
+\vfill
+\end{document}

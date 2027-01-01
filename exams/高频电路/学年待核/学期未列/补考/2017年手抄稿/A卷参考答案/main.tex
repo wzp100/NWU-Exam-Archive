@@ -1,0 +1,89 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、填空题}{速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule 1&大\\2&临界\\3&射同余异\\
+4&$\displaystyle F_1+\frac{F_2-1}{G_{\rm PA1}}+\frac{F_3-1}{G_{\rm PA1}G_{\rm PA2}}$\\
+5&$2F$，$F$ 为最高调制频率\\\bottomrule
+\end{tabularx}
+\NWStep{1．并联谐振}总导纳 $Y=G+\iu(\omega C-1/\omega L)$，谐振时虚部抵消，$|Z|=1/G$ 最大，理想无损时趋于无穷。
+\NWStep{2、3．功放与振荡}临界工作时兼顾高输出功率和效率。按三点式相位条件，接发射极的两条支路电抗同号，余下一臂电抗异号。电抗符号须在实际振荡频率处判定。
+\NWStep{4．噪声折合}第 2、3 级的等效输入附加噪声向第一级输入折合时分别除以前面一级、两级功率增益。用线性量 $F_i=\mathrm{NF}_i$ 代入。若用 dB 须先还原线性比。令后两级 $F_i=1$，总系数恢复 $F_1$。
+\NWStep{5．窄带调角}相位偏移小时，$\cos(\omega_ct+\phi)\simeq\cos\omega_ct-\phi\sin\omega_ct$，只保留载波与一对一阶边带，故宽度近似 $2F$。
+\NWPart{二、简答题}{三点式、功放、检波与角度调制}
+\NWStep{1．三点式结构}电容三点式由两个电容分压反馈，并与电感组成谐振回路，等效电容 $C_1C_2/(C_1+C_2)$。高次谐波反馈较弱，输出波形一般较好，但调节分压电容会改变反馈量。电感三点式采用抽头电感分压，另一臂是电容，改变电容较易连续调频，反馈比基本不变，但电感寄生耦合及高次谐波影响较明显。
+\NWStep{2．欠压到临界}临界点近似满足 $I_{c1}R_p=U_{\rm CC}-U_{\rm knee}$。欠压时左边较小。可增大等效负载 $R_p$、增强激励、减小反偏以增大基波电流，或适当降低供电。各法达到的电流、电压一般不同，故 $P_o=I_{c1}^2R_p/2=U_{c1}^2/(2R_p)$ 不必相同。
+
+\NWStep{3．同步检波}令接收信号为 $m(t)\cos\omega_ct$，本振为 $2\cos[(\omega_c+\Delta\omega)t+\phi]$。相乘低通后得 $m(t)\cos(\Delta\omega t+\phi)$。有频差时产生时变起伏，频率相同且相差固定则仅有常数因子。同相最佳，相差 $\pi/2$ 时同相支路为零。
+
+\NWStep{4．角度调制}FM 和 PM 都是理想恒包络调制，固定电阻上的平均功率相同。FM 令附加相位为 $k_f\int m(t)\ddt t$，瞬时频偏正比于 $m(t)$。PM 令附加相位为 $k_pm(t)$，频偏正比于 $m'(t)$。
+\NWStep{5．底部切割}若二极管检波器交流负载 $R_{\rm ac}$ 小于直流负载 $R_{\rm dc}$，大调制度时包络谷底可能导致二极管连续截止。近似要求 $m\le R_{\rm ac}/R_{\rm dc}$。可提高下级输入电阻、加缓冲级、合理分压或减小调制度。
+\newpage
+\NWPart{三、1　调频信号}{参数式与有条件读数}
+把相位写作 $2\pi f_c t+8\sin(2\pi F t)$。载波振幅为 $15\,\mathrm V$，暂读 $f_c=2\times10^n\,\mathrm{Hz}$。最大相位偏移为 $8\,\mathrm{rad}$。对相位求导可得
+\[
+ f_i(t)=f_c+8F\cos(2\pi Ft),\qquad
+ \Delta f_m=8F,\qquad U_\Omega=\frac{2\pi\Delta f_m}{k_f}=\frac{8F}{1000}\ \mathrm V
+\]
+（$F$ 以 Hz 代入）。调制信号频率为 $F$，卡森带宽估计 $B\simeq 2(8F+F)=18F$，单位电阻上的常规高频平均功率为 $15^2/2=112.5\,\mathrm W$。
+\NWStep{按手迹示算}若正弦内为 $6\pi\times200t$，则 $F=600\,\mathrm{Hz}$，$\Delta f_m=4800\,\mathrm{Hz}$，$U_\Omega=4.8\,\mathrm V$，$B\simeq10.8\,\mathrm{kHz}$。代回 $k_f U_\Omega/(2\pi F)=8$。
+\NWNote{若载频指数按 2 代入，$f_c=200\,\mathrm{Hz}$，不满足通常的高载频条件，卡森式此时仅为形式代入。不能据此擅自更改指数。}
+\NWPart{三、2　三支路振荡条件}{支路电抗与相位}
+取 $X_i=\omega L_i/(1-\omega^2 L_i C_i)$。在 $f<f_i$ 时第 $i$ 路呈感性，在 $f>f_i$ 时呈容性。图中接发射极的支路为 1、2，另一支路为 3。按相位条件，$X_1,X_2$ 同号且与 $X_3$ 异号，因此振荡频率 $f$ 应满足
+\[
+ f_3<f<\min(f_1,f_2)\qquad\text{或}\qquad
+ \max(f_1,f_2)<f<f_3.
+\]
+即 $f_3$ 必须严格在另两个频率所界定的区间之外。忽略负载时还须 $X_1+X_2+X_3=0$。在上述开区间内，各 $X_i$ 连续递增，总和从负无穷到正无穷，存在一个谐振点。实际起振还须环路增益足够，频率次序本身只保证可满足理想相位条件。
+\NWPart{四、调幅波频谱}{频率间隔与功率核算}
+\NWStep{（1）时域表达式}图中峰值幅度为 6 V 和两侧各 1.5 V。按普通有载波调幅且初相取零，$f_c=465$ kHz，$F=474-465=9$ kHz，$m=2\times1.5/6=0.5$。
+\[
+ u(t)=6[1+0.5\cos(2\pi\cdot9000t)]\cos(2\pi\cdot465000t)\,\mathrm V.
+\]
+\NWStep{（2）、（3）功率与带宽}载波功率 $6^2/(2\times60)=0.300\,\mathrm W$，每边带 $1.5^2/120=0.01875\,\mathrm W$。两边带合计 $0.0375\,\mathrm W$，总功率 $0.3375\,\mathrm W$，等于 $P_c(1+m^2/2)$。频带宽度 $474-456=18\,\mathrm{kHz}$。
+\end{document}

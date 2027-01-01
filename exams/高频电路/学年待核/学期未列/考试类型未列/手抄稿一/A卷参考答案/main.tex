@@ -1,0 +1,262 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\newcommand{\hfAmpOrig}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.6pt}]
+  \draw (1.20,0)--(14.17,0)
+        (1.20,1.37)--(1.20,5.33) (1.20,0)--(1.20,.69)
+        (1.20,6.01)--(1.20,7.60)--(12.85,7.60)
+        node[right] {$E_{\mathrm C}$};
+  \hfRv{1.20}{1.03}\hfRv{1.20}{5.67}
+  \hfGnd{7.05}{0}
+  \hfCoil{0}{2.05}{-1}
+  \draw (0,2.05)--(1.20,2.05) (0,3.25)--(1.07,3.25)
+        (1.33,3.25)--(3.16,3.25);
+  \hfBridge{1.20}{3.25}
+  \draw[-{Stealth[length=2.4mm]}] (1.92,2.70)--(1.92,.67)
+        node[midway,right] {$U_i$};
+  \foreach \xb/\xe/\xp in {3.16/3.78/4.77,11.60/12.22/13.21}{
+    \hfTr{\xb}{3.25}{0}
+    \node[right] at (\xe+.05,3.25) {$\mathrm{3AG31}$};
+    \draw (\xe,2.61)--(\xe,1.42) (\xe,.74)--(\xe,0)
+          (\xe,2.12)--(\xp,2.12)--(\xp,1.145)
+          (\xp,1.015)--(\xp,0);
+    \hfRv{\xe}{1.08}\hfCv{\xp}{1.08}
+    \hfDot{\xe}{2.12}\hfDot{\xe}{0}\hfDot{\xp}{0}
+  }
+  \draw (3.78,3.89)--(3.78,4.08)--(5.85,4.08)--(5.85,4.45)
+        (12.22,3.89)--(12.22,5.36);
+  \draw (5.15,7.60)--(5.15,5.65)--(5.85,5.65);
+  \hfCoil{5.85}{4.45}{1}\hfCoil{5.85}{5.65}{1}
+  \draw (5.85,6.85)--(5.28,6.85) (5.02,6.85)--(4.26,6.85)--(4.26,5.715)
+        (4.26,5.585)--(4.26,4.45)--(5.85,4.45);
+  \hfBridge{5.15}{6.85}
+  \hfCv{4.26}{5.65}
+  \node[left] at (3.96,5.65) {$C$};
+  \node[above] at (5.85,6.91) {$3$};
+  \node[below] at (5.40,5.58) {$2$};
+  \node[right] at (5.87,4.28) {$1$};
+  \draw[densely dashed] (6.35,4.40)--(6.35,6.90);
+  \hfCoil{6.86}{5.05}{-1}
+  \draw (6.86,6.25)--(8.74,6.25)--(8.74,3.25)--(10.01,3.25)
+        (10.27,3.25)--(11.60,3.25)
+        (6.86,5.05)--(7.69,5.05)--(7.69,2.12)--(10.14,2.12);
+  \node[above] at (6.91,6.30) {$4$};
+  \node[below] at (6.91,5.00) {$5$};
+  \draw[-{Stealth[length=2.4mm]}] (7.32,6.11)--(7.32,5.20)
+      node[midway,right] {$U_o$};
+  \draw (10.14,7.60)--(10.14,6.01) (10.14,5.33)--(10.14,1.42)
+        (10.14,.74)--(10.14,0)
+        (9.04,2.12)--(9.04,1.145) (9.04,1.015)--(9.04,0);
+  \hfBridge{10.14}{3.25}
+  \hfRv{10.14}{5.67}\hfRv{10.14}{1.08}\hfCv{9.04}{1.08}
+  \foreach \xx/\yy in {1.20/2.05,5.15/7.60,5.85/5.65,5.85/4.45,10.14/7.60,10.14/2.12,9.04/2.12,9.04/0,10.14/0,7.05/0}
+    {\hfDot{\xx}{\yy}}
+\end{tikzpicture}%
+}
+
+\newcommand{\hfYModel}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.3pt}]
+  \draw (0,0)--(2.48,0) (3.67,0)--(14.90,0)
+     (0,2.93)--(2.10,2.93)
+     (1.04,0)--(1.04,1.125) (1.04,1.805)--(1.04,2.93)
+     (2.10,0)--(2.10,1.40) (2.10,1.53)--(2.10,2.93);
+  \hfRv{1.04}{1.465}\hfCv{2.10}{1.465}
+  \node[above] at (1.04,3.05) {$g_{ie}$};
+  \node[above] at (2.10,3.05) {$C_{ie}$};
+  \draw[fill=white] (0,0) circle (1.6pt) (0,2.93) circle (1.6pt);
+  \draw[-Stealth] (.16,2.65)--(.16,.28) node[midway,left] {$\dot U_i$};
+  \draw (3.67,2.93)--(14.90,2.93)
+     (3.67,0)--(3.67,.97) (3.67,1.96)--(3.67,2.93)
+     (3.67,.97)--(3.21,1.465)--(3.67,1.96)--(4.13,1.465)--cycle;
+  \draw[-{Stealth[length=2mm]}] (3.67,1.78)--(3.67,1.15);
+  \node[above] at (3.67,3.05) {$p_1Y_{fe}\dot U_i$};
+  \foreach \x/\lab in {5.17/{G_0},10.08/{p_1^2g_{oe}},13.30/{p_2^2g_{ie}}}{
+   \draw (\x,0)--(\x,1.125) (\x,1.805)--(\x,2.93);
+   \hfRv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \foreach \x/\lab in {8.48/{p_1^2C_{oe}},11.69/{p_2^2C_{ie}},14.90/{C}}{
+   \draw (\x,0)--(\x,1.40) (\x,1.53)--(\x,2.93);
+   \hfCv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \draw (6.64,0)--(6.64,.865) (6.64,2.065)--(6.64,2.93);
+  \hfCoil{6.64}{.865}{1}
+  \node[above] at (6.64,3.05) {$L_{1-3}$};
+  \foreach \x in {1.04,2.10,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{0}
+  }
+  \foreach \x in {1.04,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{2.93}
+  }
+  \hfGnd{2.48}{0}
+  \draw[fill=white] (14.90,2.93) circle (1.7pt) (14.90,0) circle (1.7pt);
+  \node[right] at (14.97,2.93) {$1$};
+  \node[right] at (14.97,0) {$3$};
+\end{tikzpicture}%
+}
+
+\newcommand{\cmCapH}[2]{%
+  \draw[semithick] (#1-.07,#2-.24)--(#1-.07,#2+.24)
+    (#1+.07,#2-.24)--(#1+.07,#2+.24);}
+\newcommand{\cmTuned}[3]{%
+ \draw (#1,#2)--(#1,1.765) (#1,1.635)--(#1,.57);
+ \hfCv{#1}{1.70}\hfGnd{#1}{.57}
+ \draw[-{Stealth[length=1.9mm]}] (#1-.25,1.32)--(#1+.27,2.08);
+ \node[right] at (#1+.19,1.41) {$C_{#3}$};}
+\newcommand{\cmPA}{%
+\begin{tikzpicture}[line width=.60pt,line cap=round,line join=round,
+ every node/.style={font=\small,inner sep=1.8pt}]
+ \foreach \p in {0,14.2}{
+  \draw (\p,3.58) circle(.21cm) (\p,3.58) circle(.063cm)
+    (\p,3.37)--(\p,.57);
+  \hfGnd{\p}{.57}
+ }
+ \node[above right] at (-.55,4.38) {$R_s=50\,\Omega$};
+ \node[below right] at (-.54,0) {（前级输出电阻）};
+ \node[above left] at (14.73,3.97) {$R_L=50\,\Omega$};
+ \draw (.063,3.58)--(1.37,3.58) (1.51,3.58)--(2.79,3.58)
+       (3.99,3.58)--(5.95,3.58);
+ \cmCapH{1.44}{3.58}
+ \draw[-{Stealth[length=1.9mm]}] (1.06,3.30)--(1.82,3.86);
+ \node[above] at (1.34,3.85) {$C_1$};
+ \cmTuned{2.39}{3.58}{2}
+ \begin{scope}[shift={(2.79,3.58)},rotate=-90]\hfCoil{0}{0}{-1}\end{scope}
+ \node[above] at (3.4,3.88) {$L_1$};
+ \draw (4.76,3.58)--(4.76,2.84) (4.76,1.64)--(4.76,.86)--(7.61,.86);
+ \hfCoil{4.76}{1.64}{-1}
+ \draw (5.10,1.69)--(5.10,2.79);
+ \hfTr{5.95}{3.58}{1}
+ \node[right] at (6.7,3.18) {$V_1$};
+ \draw (6.57,2.94)--(6.57,.57) (6.57,4.22)--(6.57,4.83)--(8.79,4.83)--(8.79,2.84)
+       (8.79,1.64)--(8.79,-.21) (7.75,.86)--(8.79,.86);
+ \hfGnd{6.57}{.57}
+ \cmCapH{7.68}{.86}\node[below] at (7.68,.48) {$C_7$};
+ \hfCoil{8.79}{1.64}{-1}
+ \draw (9.13,1.69)--(9.13,2.79);
+ \draw[fill=white] (8.79,-.29) circle(.08cm) node[right=4pt] {$U_{\rm CC}$};
+ \draw (8.79,3.58)--(9.98,3.58) (10.12,3.58)--(10.68,3.58)
+       (11.88,3.58)--(14.137,3.58);
+ \cmCapH{10.05}{3.58}
+ \draw[-{Stealth[length=1.9mm]}] (9.67,3.30)--(10.43,3.86);
+ \node[above] at (9.98,3.85) {$C_5$};
+ \begin{scope}[shift={(10.68,3.58)},rotate=-90]\hfCoil{0}{0}{-1}\end{scope}
+ \node[above] at (11.25,3.88) {$L_3$};
+ \cmTuned{12.65}{3.58}{6}
+ \foreach \xx/\yy in {2.39/3.58,4.76/3.58,6.57/.86,8.79/.86,8.79/3.58,12.65/3.58}{\hfDot{\xx}{\yy}}
+\end{tikzpicture}%
+}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、填空题}{速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&$B_{0.1}/B_{0.7}\simeq\sqrt{99}=9.95$\\
+2&$\sqrt{R_2/R_1-1}$\\
+3&$\displaystyle F_1+\frac{F_2-1}{G_{\rm PA1}}+\frac{F_3-1}{G_{\rm PA1}G_{\rm PA2}}$\\
+4&欠压\\5&惰性（对角线切割）\\\bottomrule
+\end{tabularx}
+\NWStep{1．矩形系数}并联谐振幅频特性为 $a=[1+Q^2(f/f_0-f_0/f)^2]^{-1/2}$。两边频相减得全宽 $B_a=(f_0/Q)\sqrt{a^{-2}-1}$。按 0.7 表示半功率幅比，得到 $\sqrt{99}$。严格取 0.700 时结果约为 9.75。
+\NWStep{2．右侧并联臂}负载 $R_2$ 并联电纳 $B$ 后取阻抗实部 $R_1=R_2/[1+(B R_2)^2]$，再串电抗抵消虚部。品质因数 $Q=|B|R_2$，要求 $R_2\ge R_1$。
+\NWStep{3．级联}第 2、3 级的附加噪声折回总输入时，要除以前级累积增益。$F_i$ 和增益均用线性量。当前级增益很大时，后级影响减小。
+\NWStep{4、5．调幅与检波}欠压时集电极基波电流随基极激励变化，适于基极调幅。检波负载电阻增大使 $RC$ 增大，电容放电跟不上包络下降，产生惰性失真。
+\NWPart{二、简答题}{功放与振荡、解调和失真}
+\NWStep{1．过压到临界}过压时按未削顶电流估计的 $I_{c1}R_p$ 超过 $U_{\rm CC}-U_{\rm knee}$。可减小负载电阻、减弱激励、增大基极反偏，或提高供电电压。各方法的临界电压和等效电阻不必相同，故 $P_o=U_{c1}^2/(2R_p)$ 一般不同。
+\NWStep{2．三点式结构}电容三点式由两个电容分压反馈，并与电感组成谐振回路，等效电容 $C_1C_2/(C_1+C_2)$。高次谐波反馈较弱，输出波形一般较好，但调节分压电容会改变反馈量。电感三点式采用抽头电感分压，另一臂是电容，改变电容较易连续调频，反馈比基本不变，但电感寄生耦合及高次谐波影响较明显。
+
+\NWStep{3．底部切割}若二极管检波器交流负载 $R_{\rm ac}$ 小于直流负载 $R_{\rm dc}$，大调制度时包络谷底可能导致二极管连续截止。近似要求 $m\le R_{\rm ac}/R_{\rm dc}$。可提高下级输入电阻、加缓冲级、合理分压或减小调制度。
+
+\NWStep{4．角度调制}FM 和 PM 都是理想恒包络调制，固定电阻上的平均功率相同。FM 令附加相位为 $k_f\int m(t)\ddt t$，瞬时频偏正比于 $m(t)$。PM 令附加相位为 $k_pm(t)$，频偏正比于 $m'(t)$。
+
+\NWStep{5．同步检波}令接收信号为 $m(t)\cos\omega_ct$，本振为 $2\cos[(\omega_c+\Delta\omega)t+\phi]$。相乘低通后得 $m(t)\cos(\Delta\omega t+\phi)$。有频差时产生时变起伏，频率相同且相差固定则仅有常数因子。同相最佳，相差 $\pi/2$ 时同相支路为零。
+
+
+\newpage
+\NWPart{三、1　高频小信号放大器}{接入系数与阻抗变换}
+\NWStep{等效模型}交流电源端为地，集电极接 1，抽头为 2。按紧耦合、单向化、忽略分布电容近似，折合到 1--3 端的两个接入系数为
+\[
+ p_1=\frac{N_{1-3}-N_{2-3}}{N_{1-3}}=1/2,\qquad p_2=\frac{N_{4-5}}{N_{1-3}}=1/4.
+\]
+\begin{center}\resizebox{.96\linewidth}{!}{\hfYModel}\par
+{\small 左侧为输入支路，右侧为折合到全绕组的并联等效网络。}\end{center}
+电压和电流各折合一次，管子导纳乘接入系数平方，跨导电流源只折合一次。令 $\omega_0=2\pi f_0$，$L=L_{1-3}$，并联总电导、总电容为
+\[
+\begin{aligned}
+ G_0&=\frac1{Q_0\omega_0 L}=17.004\,\mu\mathrm S,\quad
+ G_\Sigma=G_0+p_1^2g_{oe}+p_2^2g_{ie}=167.004\,\mu\mathrm S,\\
+ C_\Sigma&=\frac1{\omega_0^2 L}=17.348\,\mathrm{pF},\quad
+ C=C_\Sigma-p_1^2 C_{oe}-p_2^2 C_{ie}=\boxed{7.973\,\mathrm{pF}}.
+\end{aligned}
+\]
+\NWStep{增益与带宽}谐振时总电纳的虚部为零。设次级输出 $\dot U_o=\varepsilon p_2\dot U_{13}$，$\varepsilon=\pm1$ 由绕组极性确定。于是
+\[
+ A_{u0}=-\varepsilon\frac{p_1p_2 y_{fe}}{G_\Sigma},\quad
+ |A_{u0}|\simeq\boxed{12.500},\qquad
+ Q_L=\frac{\omega_0C_\Sigma}{G_\Sigma}\simeq 10.182,\quad
+ \mathrm{BW}_{0.7}\simeq\frac{f_0}{Q_L}=\boxed{1.532\,\mathrm{MHz}}.
+\]
+同向参考即 $\varepsilon=1$ 时相角为 $-40^\circ$，交换绕组端点则相角相差 $180^\circ$。按半功率定义检验，$|\omega C_\Sigma-1/(\omega L)|=G_\Sigma$ 给出下、上边频 $14.853$ 和 $16.385\,\mathrm{MHz}$，差值与所求带宽一致。若严格按幅度比 $0.700$，则带宽乘 $\sqrt{0.7^{-2}-1}$，得 $1.563\,\mathrm{MHz}$。
+\NWPart{三、2　调角信号}{总相位求导}
+\NWStep{（1）调频波}载波项为 $2\pi\times10^8t$，调制项为 $10\sin(4\pi\times10^3t)$，故 $f_c=100\,\mathrm{MHz}$，$F=2\,\mathrm{kHz}$，$M_f=10$。对相位求导再除以 $2\pi$，
+\[
+ f_i(t)=10^8+2\times10^4\cos(4\pi\times10^3t)\quad(\mathrm{Hz}).
+\]
+最大频偏 $20\,\mathrm{kHz}$，卡森带宽 $2(20+2)=44\,\mathrm{kHz}$。
+\NWStep{（2）调相波}最大相移即 $m_p=10$。附加相位等于 $k_pu_\Omega(t)$，所以 $u_\Omega(t)=1.25\sin(4\pi\times10^3t)\,\mathrm V$。复查 $\Delta f_m=k_p\max|u'_\Omega|/(2\pi)=20\,\mathrm{kHz}$，与调频解释一致。
+\newpage
+\NWPart{四、综合分析题}{丙类谐振功放}
+\begin{center}
+\resizebox{.86\linewidth}{!}{\cmPA}\par
+图 2\quad 丙类谐振功率放大器
+\end{center}
+\NWStep{（1）功能与指标}若原文为接收设备，普通接收前端重视低噪声和线性度，一般不用此丙类电路作小信号放大。按发射设备理解，末级功放将直流电源提供的能量转换为一定频率和功率的高频输出，送入负载。常用指标是基波输出功率 $P_o$、集电极效率 $\eta_c=P_o/(U_{\rm CC}I_{c0})$、功率增益、工作频带和谐波抑制度。
+\NWStep{（2）直流通路}输入端 $C_1$ 隔直，基极经扼流圈回发射极，图示无独立直流偏源，属零偏并联馈电。输出端集电极经扼流圈接 $U_{\rm CC}$，射频通路经 $C_5$ 耦合到调谐网络，不让负载流过直流，属并联馈电。$C_7$ 将供电点交流旁路。
+\NWStep{（3）输入网络}信号先经串联 $C_1$，再由 $C_2$ 对地并联、$L_1$ 串联，组成 T 形选频匹配网络。调节电容可在 30 MHz 附近补偿输入电抗、变换阻抗并传递激励，$C_1$ 兼有隔直作用。
+\NWStep{（4）集电极负载}丙类管的导通角小于 $180^\circ$，集电极电流为非正弦脉冲，含直流、基波和高次谐波。调谐负载在基波提供合适等效电阻，对高次谐波抑制，使负载获得接近正弦的电压。图中 $C_5,L_3,C_6$ 也完成与 $50\,\Omega$ 的阻抗匹配。
+\NWTip{提示}{检查馈电方式时将电容按直流开路、理想电感按直流短路，再看高频输出支路是否与直流供电支路分开。这里的射频网络位于 $C_5$ 另一侧，负载不承受供电直流。}
+\end{document}

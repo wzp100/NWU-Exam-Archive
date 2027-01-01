@@ -1,0 +1,213 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newenvironment{figcenter}{\begin{center}}{\end{center}}
+\input{../A卷/figures.tex}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{按拼页稿题序作答。三（1）核查参数矛盾，四（2）按可见电路分情况作答。}
+\NWPart{一、填空题}{每空 3 分，共 15 分}
+\begin{figcenter}
+\small\renewcommand{\arraystretch}{1.38}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}\toprule
+ 题号&1&2&3&4&5\\\midrule
+ 答案&$\omega_0L/r$&$\displaystyle \mathrm{NF}_1+\frac{\mathrm{NF}_2-1}{G_{\mathrm{PA}1}}+
+ \frac{\mathrm{NF}_3-1}{G_{\mathrm{PA}1}G_{\mathrm{PA}2}}$&过压&$15.54\,\mathrm{MHz}$&$2(M+1)F$\\\bottomrule
+\end{tabular*}
+\end{figcenter}
+\NWSolution{1．串联回路的空载品质因数}{等效串联损耗、谐振电抗}
+设回路本身的等效串联电阻为 $r$。谐振时电抗相消，$\omega_0 L=1/(\omega_0 C)$，故
+\[
+ Q_0=\frac{\omega_0L}{r}=\frac{1}{\omega_0 Cr}=\frac{1}{r}\sqrt{\frac{L}{C}}.
+\]
+三式均为无量纲的阻抗比，不含外接负载的损耗。
+
+\NWSolution{2．三级级联的噪声系数}{输入折算、额定功率增益}
+令 $G_i=G_{\mathrm{PA}i}$，$F_i=\mathrm{NF}_i$。以标准输入噪声功率 $N_0$ 为单位，每级自身产生的等效输入噪声为 $(F_i-1)N_0$。把各级噪声都折算到第一级输入，须除以此前各级的功率增益，故
+\[
+  F=1+(F_1-1)+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}.
+\]
+末级增益同时放大信号和噪声，故没有 $G_3$ 项。若后两级理想，则 $F=F_1$。dB 值先用 $10^{x/10}$ 转成线性量，算好后再取 $10\log_{10}F$。
+
+\NWSolution{3．集电极调幅}{供电变化、过压区}
+音频控制集电极供电。固定激励和负载时，过压区的集电极基波电压幅值近似跟随电源电压变化，便于形成所需包络。欠压区的基波电流主要由输入激励决定，改变电源时输出幅值变化较小。
+
+\NWSolution{4．两级等调谐放大器}{半功率点、级联带宽收窄}
+设单级半功率带宽为 $B_1$，总带宽为 $B$。两级相同、中心频率相同且相互隔离，单级归一化幅度近似为 $[1+(2\Delta f/B_1)^2]^{-1/2}$。在 $\Delta f=B/2$ 处两级幅度之积为
+\[
+  \frac{1}{1+(B/B_1)^2}=\frac1{\sqrt2},
+  \qquad B_1=\frac{10}{\sqrt{\sqrt2-1}}\,\mathrm{MHz}\approx15.54\,\mathrm{MHz}.
+\]
+代回后单级幅度为 $2^{-1/4}$，乘积为 $2^{-1/2}$，总带宽小于单级带宽。
+
+\NWSolution{5．非窄带调角信号}{卡森公式、频偏}
+设单音频率为 $F$，最大频偏为 $\Delta f_m=MF$。有效带宽近似为 $2(\Delta f_m+F)=2(M+1)F$。多频信号时取最高调制频率，并以相应的频偏比解释 $M$。频谱在有效带宽外仍可有弱边频。
+
+\newpage
+\NWPart{二、简答题}{每题 10 分，共 50 分}
+\NWSolution{1．两类三点式振荡器}{电抗分压、反馈系数、波形}
+有源器件补偿选频网络的损耗，谐振网络决定振荡频率并反馈部分输出。以共基极交流接法为例，晶体管的 $c$、$e$、$b$ 分别接在下图的三个端点。与发射极相接的两臂同为容性或同为感性，另一臂取相反性质。
+\begin{figcenter}
+\cmThree\par
+{\small 两个选频网络的交流接法。$e$ 为反馈抽头，偏置与供电略去。}
+\end{figcenter}
+\NWStep{电容式（考毕兹）}两个电容串联后与电感并联，用电容分压取得反馈。忽略寄生参数时
+\[
+ C_{\rm eq}=\frac{C_1C_2}{C_1+C_2},\qquad f_0\simeq\frac1{2\pi\sqrt{LC_{\rm eq}}}.
+\]
+高次谐波经过反馈电容时所见阻抗较小，反馈波形通常较好。高频下可把器件极间电容并入回路。只改变其中一个分压电容会同时改变反馈比例，因而大范围调频时不易保持幅度和起振条件。
+\NWStep{电感式（哈特莱）}电容与带抽头的线圈并联，用抽头分压取得反馈。若两段线圈顺接，等效电感为 $L_{\rm eq}=L_1+L_2+2M_L$，$M_L$ 为互感，$f_0\simeq1/(2\pi\sqrt{L_{\rm eq}C})$。改变并联电容可调频，线圈抽头位置不变时反馈比例较稳定，易于调谐。电感对高次谐波的阻抗上升，反馈波形较易失真，分布电容和耦合也会影响高频稳定性。
+
+\NWSolution{2．残留边带调幅}{频谱过渡带、相干解调}
+普通双边带信号在载频 $f_c$ 两侧各有一条携带信息的边带。经适当的非对称带通滤波器，保留一条边带的主要部分，同时让另一边带靠近载频的一小段通过，就得到残留边带信号。
+\begin{figcenter}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+ \fill[tealnote!10] (4,0)--(6,1.45)--(10,1.45)--(10,0)--cycle;
+ \draw[->] (.7,0)--(11.25,0) node[right] {$f$};
+ \draw[->] (1,0)--(1,1.94) node[above] {$H(f)$};
+ \draw[very thick,ink] (1,0)--(4,0)--(6,1.45)--(10,1.45)--(10,0);
+ \draw[dashed] (4,0)--(4,1.45) (6,0)--(6,1.45) (5,0)--(5,1.65) (1,.725)--(5,.725);
+ \node[left] at (1,.725) {$1/2$};
+ \node[left] at (1,1.45) {$1$};
+ \node[below] at (5,0) {$f_c$};
+ \node[below left] at (4,0) {$f_c-f_v$};
+ \node[below right] at (6,0) {$f_c+f_v$};
+ \node[below] at (10,0) {$f_c+F_m$};
+ \node[above] at (8,1.45) {上边带通带};
+ \node at (2.85,1.34) {残留段};
+ \draw[->] (3.45,1.23)--(4.43,.26);
+\end{tikzpicture}\par
+{\small 保留上边带的滤波器幅频响应示意，过渡段用直线近似。}
+\end{figcenter}
+设基带最高频率为 $F_m$，残留带宽为 $f_v$。所占带宽约为 $F_m+f_v$，小于双边带的 $2F_m$。与理想单边带滤波器相比，载频附近允许有过渡带，容易实现，尤其适合含低频分量的宽带信号。若相位响应满足无失真条件，且两侧响应 $H(f_c+f)+H(f_c-f)$ 为常数，相干检波后低频分量也能正确恢复。
+
+\newpage
+\NWPart{二、简答题（续）}{每题 10 分}
+\NWSolution{3．同步检波的频率与相位条件}{乘积检波、低通、正交零点}
+以双边带抑制载波信号 $s(t)=m(t)\cos(\omega_ct+\varphi_c)$ 为例。将它与本地信号
+$2\cos[(\omega_c+\Delta\omega)t+\varphi_L]$ 相乘。积化和差后，低通滤掉接近两倍载频的分量，可得
+\[
+ y(t)=m(t)\cos(\Delta\omega t+\Delta\varphi),\qquad
+ \Delta\varphi=\varphi_L-\varphi_c .
+\]
+\NWStep{同频}若 $\Delta\omega\ne0$，恢复出的基带被周期变化的因子调制，会出现拍频、幅度起伏甚至极性翻转，无法只用一个固定增益复原。
+\NWStep{相位固定}若 $\Delta\omega=0$，系数为常数。相位差为零时原样恢复，为 $\pi$ 时极性反转。若为 $\pi/2+k\pi$，则输出为零，信息丢失。对于单通道乘积检波，允许固定相差的前提是余弦不为零。单边带还要考虑正交分量混入，通常要求相位同步或另行补偿。
+
+\NWSolution{4．包络检波的底部切割失真}{交直流负载、调制度、隔离}
+峰值检波器的直流负载记为 $R$。若经隔直电容接入后级输入电阻 $R_i$，调制频率处的交流负载约为 $R'=R\parallel R_i<R$。设输入包络为 $U_c(1+m_a\cos\Omega t)$。在理想跟踪情况下，直流电流约为 $U_c/R$，交流电流峰值约为 $m_a U_c/R'$。
+\[
+ i_{\min}\simeq\frac{U_c}{R}-\frac{m_aU_c}{R'}\ge0
+ \quad\Longrightarrow\quad
+ m_a\le\frac{R'}{R}=\frac{R_i}{R+R_i}.
+\]
+若调制度过大，包络低谷所需的电流将为负，二极管无法反向导通，输出低谷被削平。可提高后级输入电阻，增加缓冲级，合理选取直流负载或降低调制度。改变负载后还应复核检波时间常数与载波滤除效果。
+\NWTip{辨别波形}{若 $R_i=R$，上式给出 $m_a\le 0.5$。增大 $R_i$ 会提高阈值。惰性失真发生在包络下降过快、储能电容放电跟不上时，主要受放电时间常数影响。}
+
+\NWSolution{5．斜率鉴频}{调频转调幅、鉴频跨导、线性范围}
+使载波中心频率落在谐振回路幅频曲线近似线性的一侧。调频信号的瞬时频率变化经回路转成包络起伏，随后用包络检波器取出低频信号并去掉直流分量。对小频偏，
+\[
+ U_o(t)\simeq K A_c\frac{\dd |H(f)|}{\dd f}\bigg|_{f_c}\Delta f(t).
+\]
+\begin{figcenter}
+\begin{minipage}{.45\linewidth}\centering
+\begin{tikzpicture}[x=.69cm,y=1cm,>=Stealth,font=\small]
+ \draw[->] (0,0)--(9,0) node[right] {$f$};
+ \draw[->] (0,0)--(0,2.74) node[above] {$|H|$};
+ \draw[ink,thick,domain=.22:8.72,samples=96] plot (\x,{2.45/sqrt(1+(\x-5)*(\x-5)/1.44)});
+ \draw[dashed] (5,0) node[below] {$f_r$}--(5,2.45)
+   (3.8,0) node[below] {$f_c$}--(3.8,1.732);
+ \draw[very thick,key] (2.58,.852)--(4.73,2.403);
+ \fill (3.8,1.732) circle(2pt);
+ \node at (2.05,2.29) {工作点};
+ \draw[->] (2.84,2.15)--(3.62,1.81);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+鉴频灵敏度 $S_D=\dd U_o/\dd f$ 的单位是 $\mathrm{V/Hz}$。还要考察线性鉴频范围、非线性失真、调制频率响应及抑制寄生调幅的能力。最大频偏应落在线性段内。把工作点移到另一侧，输出极性改变。在谐振峰顶，一阶斜率为零。
+\end{minipage}
+\end{figcenter}
+
+\newpage
+\NWPart{三、计算题}{25 分}
+\NWSolution{1．高频小信号放大器（15 分）}{部分接入、导纳折合、可实现性}
+\NWStep{（1）建立模型}将供电点及旁路充分的发射极视为交流地。忽略反向传输导纳、绕组漏感与其他杂散电容，负载为第二管的输入导纳。图 1 的电容跨 $1$、$3$ 两端，第一管集电极接 $1$，电源接抽头 $2$。按同向连续绕组，接入系数的大小为
+\[
+ p_1=\frac{N_{1-2}}{N_{1-3}}=\frac{12-4}{12}=\frac23,\qquad
+ p_2=\frac{N_{4-5}}{N_{1-3}}=\frac6{12}=\frac12 .
+\]
+\begin{figcenter}
+ \hfYModel\par
+ {\small 折算到全绕组的单向化模型。右端电压为 $\dot U_{13}$，输出电压按绕组极性取 $\dot U_o=\pm p_2\dot U_{13}$。}
+\end{figcenter}
+输入端导纳 $Y_{ie}=g_{ie}+\mathrm j\omega C_{ie}$。对同一支路，电压是全回路的 $p$ 倍，电流折回又乘 $p$，故并联导纳乘 $p^2$，受控电流源仅乘一次 $p_1$。全回路导纳为
+\[
+ Y_\Sigma=G_\Sigma+\mathrm j\!\left(\omega C_\Sigma-\frac1{\omega L}\right),\qquad
+ C_\Sigma=C+p_1^2 C_{oe}+p_2^2 C_{ie}.
+\]
+\NWStep{（2）在指定频率假定已经调谐}取 $f_0=12.6\,\mathrm{MHz}$，$L=8\,\mu\mathrm H$，$\omega_0=2\pi f_0$。空载电导近似为 $G_0=1/(Q_0\omega_0L)=13.158\,\mu\mathrm S$，从而
+\[
+ \begin{aligned}
+ G_\Sigma&=G_0+p_1^2 g_{oe}+p_2^2 g_{ie}
+  =\left(13.158+\tfrac49\times112+\tfrac14\times840\right)\mu\mathrm S
+  \simeq272.935\,\mu\mathrm S,\\
+ |A_{u0}|&=\frac{p_1p_2|y_{fe}|}{G_\Sigma}
+ =\frac{(2/3)(1/2)\times0.030}{272.935\times10^{-6}}\simeq\boxed{36.64},\\
+ Q_L&=\frac{1}{\omega_0LG_\Sigma}\simeq5.785,\qquad
+ \mathrm{BW}_{0.7}\simeq\frac{f_0}{Q_L}\simeq\boxed{2.178\,\mathrm{MHz}}.
+ \end{aligned}
+\]
+取 $\dot U_o=+p_2\dot U_{13}$ 时，$A_{u0}=-p_1p_2y_{fe}/G_\Sigma$，相角为 $160^\circ$。绕组极性对调则为 $340^\circ$。带宽按半功率定义，若严格取幅比 $0.700$，乘 $\sqrt{0.7^{-2}-1}$，约为 $2.222\,\mathrm{MHz}$。
+
+\NWStep{（3）反查电容}由电纳为零得 $C_\Sigma=1/(\omega_0^2 L)=19.944\,\mathrm{pF}$，而管间电容已折入
+$\tfrac49\times36+\tfrac14\times24=22.000\,\mathrm{pF}$。因此形式上
+\[
+ C=C_\Sigma-22.000\,\mathrm{pF}\simeq\boxed{-2.056\,\mathrm{pF}} .
+\]
+\NWTip{按印刷参数不能用正电容调到指定频率}{即使外接 $C=0$，最高谐振频率也仅约 $11.997\,\mathrm{MHz}$。上面的增益、带宽是给定调谐条件下的形式值。若实际接入的是 4 匝，须改用 $p_1=1/3$，才得到 $C=9.944\,\mathrm{pF}$、$|A_{u0}|=21.22$ 和 $1.880\,\mathrm{MHz}$。此为假设，不能把印出的 $N_{2-3}$ 擅改成 $N_{1-2}$。}
+
+\newpage
+\NWPart{三、计算题（续）}{}
+\NWStep{第 1 题的异读检查}若把深色复印件首行读成 $30.6\,\mathrm{MHz}$ 并保持图 1 接线，$C_\Sigma=3.381\,\mathrm{pF}$、$C=-18.619\,\mathrm{pF}$。形式上 $G_\Sigma=265.196\,\mu\mathrm{S}$，$|A_{u0}|=37.71$，半功率带宽为 $12.482\,\mathrm{MHz}$。此读法同样无法消除矛盾，不能凭结果反推卷面数字。
+
+\NWSolution{2．同一调角信号的两种解释（10 分）}{相位求导、卡森带宽、平均功率}
+\NWStep{（1）视作调频波}写成 $U_m\cos[2\pi f_ct+M_f\sin(2\pi Ft)]$，可读出
+\[
+ U_m=0.320\,\mathrm V,\quad f_c=10^8\,\mathrm{Hz}=100\,\mathrm{MHz},
+ \quad F=2\,\mathrm{kHz},\quad M_f=15 .
+\]
+瞬时频率是总相位对时间求导再除以 $2\pi$，故
+\[
+ f_i(t)=10^8+30\,000\cos(4\pi\times10^3t)\quad(\mathrm{Hz}).
+\]
+因此 $\Delta f_m=M_fF=30\,\mathrm{kHz}$。按卡森公式和恒包络信号的功率关系，
+\[
+ \mathrm{BW}\simeq 2(\Delta f_m+F)=\boxed{64\,\mathrm{kHz}},\qquad
+ P_{\rm AV}=\frac{U_m^2}{2R_L}=\frac{0.320^2}{100}\,\mathrm W=\boxed{1.024\,\mathrm{mW}}.
+\]
+\NWStep{（2）视作调相波}相位附加量为 $k_pu_\Omega(t)$，调相指数是最大相移 $m_p=15$。由 $k_p=3\,\mathrm{rad/V}$ 得
+\[
+ \boxed{u_\Omega(t)=5\sin(4\pi\times10^3t)\,\mathrm V},\qquad
+ \Delta f_m=\frac{k_p}{2\pi}\max|u'_\Omega(t)|=30\,\mathrm{kHz}.
+\]
+两种解释给出的瞬时频率相同。代回 $3\times 5=15$，只改变了调制信号与偏移量之间的对应关系。
+
+\NWPart{四、综合分析题}{10 分}
+\NWSolution{图 2　丙类谐振功率放大器}{功率变换、阻抗匹配、选频}
+\NWStep{（1）作用和指标}原题可见“无线电接收设备”。若照此理解，接收机前端需要较低的噪声和足够的线性动态范围，常规接收小信号放大不宜用图中的丙类功放。若问图示功放在发射链路的典型作用，则是把直流供电的能量转为负载所需的高频基波功率。主要指标为输出功率 $P_o$、集电极效率 $\eta_c=P_o/P_{\rm DC}$、功率增益 $P_o/P_i$，另需关注带宽及谐波抑制。
+
+\NWStep{（2）输入网络}图中从 $50\,\Omega$ 前级出发，串联 $C_1$，节点经 $C_2$ 接地，再串联 $L_1$ 至基极。若遮挡处问 $L_1$ 和 $C_2$，二者构成倒 $L$ 形选频匹配部分。若问 $C_1$、$L_1$ 和 $C_2$，则整个网络在 $65\,\mathrm{MHz}$ 附近变换输入阻抗并补偿电抗，$C_1$ 同时隔直、可调耦合。若仅问 $C_1$ 和 $C_2$，两者有电容分压作用，需和 $L_1$ 及输入阻抗一起分析，不能仅凭两只电容断定谐振。
+
+\NWStep{（3）集电极调谐负载}丙类的导通角小于 $180^\circ$，集电极电流是含直流、基波和高次谐波的脉冲列。调谐输出网络在基波上提供适当等效负载，抑制谐波电压并把能量耦合至 $50\,\Omega$ 负载，得到近似正弦的高频输出。图中 $C_5,L_3,C_6$ 参与输出匹配，$C_7$ 旁路电源。这里需要的是选频与负载变换功能，等效的其他谐振网络也能实现。
+
+{\footnotesize\color{tealnote}公式核对\enspace
+\href{https://www.tup.tsinghua.edu.cn/upload/books/yz/070432-01.pdf\#page=16}{清华大学出版社《高频电子线路》单调谐放大器模型}
+\quad \href{https://www.radiomuseum.org/tubes/tube_3ag31.html}{3AG31 管型资料}。}
+\end{document}

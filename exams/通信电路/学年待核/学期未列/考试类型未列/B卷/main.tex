@@ -1,0 +1,187 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\newcommand{\hfCrystalOrig}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.5pt}]
+  \draw (0,0)--(9.26,0)
+    (0,0)--(0,1.235) (0,1.365)--(0,2.95)--(3.02,2.95)
+    (1.48,0)--(1.48,1.02) (1.48,1.70)--(1.48,3.97)
+    (1.48,4.65)--(1.48,5.55)--(5.08,5.55);
+  \hfCv{0}{1.30}\hfRv{1.48}{1.36}\hfRv{1.48}{4.31}
+  \node[left] at (-.29,1.30) {$C_b$};
+  \node[right] at (1.63,1.36) {$R_{b2}$};
+  \node[left] at (1.33,4.31) {$R_{b1}$};
+  \draw[fill=white] (5.08,5.55) circle (1.6pt) node[right=2pt] {$U_{\mathrm{CC}}$};
+  \hfTr{3.02}{2.95}{1}
+  \node[below] at (2.69,2.90) {$b$};
+  \node[above right] at (3.77,3.62) {$c$};
+  \node[above right] at (3.78,2.32) {$e$};
+  \draw (3.64,5.55)--(3.64,5.17) (3.64,3.97)--(3.64,3.59)--(8.065,3.59)
+        (3.64,2.31)--(3.64,1.43) (3.64,.75)--(3.64,0)
+        (3.64,2.31)--(5.46,2.31);
+  \hfCoil{3.64}{3.97}{-1}
+  \draw (3.75,4.00)--(3.75,5.14);
+  \node[left] at (3.30,4.56) {$L_c$};
+  \hfRv{3.64}{1.09}
+  \node[right] at (3.80,1.09) {$R_e$};
+  \hfGnd{3.64}{0}
+  \draw (5.46,0)--(5.46,1.025)
+    (5.46,1.155)--(5.46,2.885) (5.46,3.015)--(5.46,3.59);
+  \hfCv{5.46}{2.95}\hfCv{5.46}{1.09}
+  \node[right] at (5.73,2.95) {$C_1$};
+  \node[right] at (5.73,1.09) {$C_2$};
+  \draw (6.99,0)--(6.99,1.51) (6.99,2.09)--(6.99,3.59)
+        (6.66,1.51)--(7.32,1.51) (6.66,2.09)--(7.32,2.09)
+        (6.71,1.66) rectangle (7.27,1.94);
+  \draw (8.065,3.33)--(8.065,3.85) (8.195,3.33)--(8.195,3.85)
+        (8.195,3.59)--(9.26,3.59)--(9.26,2.04)
+        (9.26,1.36)--(9.26,0);
+  \hfRv{9.26}{1.70}
+  \node[above] at (8.13,3.89) {$C_c$};
+  \node[right] at (9.41,1.70) {$R_{\mathrm L}$};
+  \foreach \xx/\yy in {1.48/0,1.48/2.95,3.64/5.55,3.64/3.59,3.64/2.31,3.64/0,5.46/0,5.46/2.31,5.46/3.59,6.99/0,6.99/3.59}
+    {\hfDot{\xx}{\yy}}
+  \node at (4.60,-.78) {（a）皮尔斯振荡电路};
+  \draw (12.45,5.21)--(12.45,4.76)
+        (11.45,3.975)--(11.45,4.76)--(13.45,4.76)--(13.45,2.765)
+        (13.45,2.635)--(13.45,.61)--(11.45,.61)--(11.45,.95)
+        (12.45,.61)--(12.45,.16) (11.45,3.845)--(11.45,3.37)
+        (11.45,2.17)--(11.45,1.63);
+  \hfRv{11.45}{1.29}\hfCv{11.45}{3.91}\hfCv{13.45}{2.70}
+  \hfCoil{11.45}{2.17}{1}
+  \node[right] at (11.75,3.91) {$C_q$};
+  \node[right] at (11.75,2.77) {$L_q$};
+  \node[right] at (11.75,1.29) {$r_q$};
+  \node[right] at (13.76,2.70) {$C_0$};
+  \hfDot{12.45}{4.76}\hfDot{12.45}{.61}
+  \draw[fill=white] (12.45,5.21) circle (1.6pt) (12.45,.16) circle (1.6pt);
+  \node at (12.68,-.78) {（b）晶体基频等效电路};
+\end{tikzpicture}%
+}
+
+\newcommand{\hfCrystalAc}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,
+  every node/.style={font=\small,inner sep=1.5pt}]
+  \draw (0,0)--(6.95,0) (0,3.44)--(6.95,3.44)
+        (0,3.44)--(0,2.735) (0,2.605)--(0,1.97)
+        (0,.77)--(0,0)
+        (3.37,3.44)--(3.37,1.785) (3.37,1.655)--(3.37,0)
+        (6.95,3.44)--(6.95,2.645) (6.95,2.515)--(6.95,.925)
+        (6.95,.795)--(6.95,0);
+  \hfCv{0}{2.67}\hfCoil{0}{.77}{1}\hfCv{3.37}{1.72}
+  \hfCv{6.95}{2.58}\hfCv{6.95}{.86}
+  \node[left] at (-.27,2.67) {$C_q$};
+  \node[left] at (-.14,1.37) {$L_q$};
+  \node[right] at (3.65,1.72) {$C_0$};
+  \node[right] at (7.23,2.58) {$C_1$};
+  \node[right] at (7.23,.86) {$C_2$};
+  \node[above] at (6.95,3.53) {$c$};
+  \node[right] at (7.04,1.72) {$e$};
+  \node[below] at (6.95,-.09) {$b$};
+  \draw[-Stealth] (.72,1.97)--(.72,.77) node[midway,right] {$U_{L_q}$};
+  \draw[-Stealth] (5.08,3.26)--(5.08,.16) node[midway,left] {$U_{cb}$};
+  \draw[-Stealth] (6.39,3.26)--(6.39,1.84) node[midway,left] {$U_{ce}$};
+  \draw[-Stealth] (6.39,1.60)--(6.39,.16) node[midway,left] {$U_{eb}$};
+  \foreach \xx/\yy in {3.37/0,3.37/3.44,6.95/3.44,6.95/1.72,6.95/0}
+    {\hfDot{\xx}{\yy}}
+  \hfGnd{3.37}{0}
+\end{tikzpicture}%
+}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+{\small 闭卷\qquad 原卷右缘有缺字\hfill 总分\NWBlank}
+\NWPart{一、填空题}{每空 3 分，共 15 分}
+\begin{enumerate}[itemsep=4pt]
+\item $LC$ 串联谐振回路的通频带 $\mathrm{BW}_{0.7}=$\NWBlank[4cm]。
+\item 采用 $LC$ 谐振回路可以构成倒 $L$ 型选频匹配网络，其中左偏型倒 $L$ 网络可以在谐振频率处\NWBlank 负载电阻的阻值。
+\item 放大器噪声系数的定义为\NWBlank[7cm]。
+\item 三点式振荡器能够正常工作的相位判据为\NWBlank[5cm]。
+\item 对等幅信号进行放大，根据负载特性，丙类谐振功放最佳工作状态应选在\NWBlank 状态。
+\end{enumerate}
+\NWPart{二、简答题}{每题 10 分，共 50 分}
+\begin{enumerate}
+\item 高频小信号放大器的主要质量指标有哪些？
+\NWSpace{9mm}
+\item 已知某谐振功放工作在欠压状态，现欲将其调整到临界状态，可以改变哪些参数？不同调整方法所得到的输出功率是否相同？为什么？
+\NWSpace{12mm}
+\item 反馈振荡器能够正常工作的判别方法是什么？
+\NWSpace{9mm}
+\item 简述包络检波电路产生惰性失真的原因，哪些措施可以减小这类失真？
+\NWSpace{9mm}
+\item 为什么在接收端进行同步检波时，同步信号必须与发送端载波信号同频同相，或者有固定的相位差？
+\end{enumerate}
+\newpage
+\NWPart{三、计算题}{每题 10 分，共 20 分}
+\textbf{2．}已知调频信号表示式为
+\[
+ u_{\rm FM}(t)=5\cos[2\pi\times10^8t+15\sin(2\pi\times300t)]\,\mathrm V,
+ \qquad k_f=2\pi\times10^3\,\mathrm{rad/(s\cdot V)} .
+\]
+试求（1）载波频率及振幅。（2）最大相位偏移和最大频偏。（3）调制信号频率及振幅。（4）有效带宽。（5）单位电阻上所消耗的平均功率。
+\NWSpace{12mm}
+\textbf{2．}已知调幅波的频谱如下图所示。
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=.43cm,font=\small]
+\draw[axis](0,0) node[left]{0}--(6.1,0)node[right]{$f\;(\mathrm{kHz})$};
+\draw (.7,-.17)--(.81,.17) (.82,-.17)--(.93,.17);
+\foreach \x/\f/\a in {1.6/460/1.2,3/465/6,4.4/470/1.2}{
+ \draw[sig] (\x,0)node[below,text=black]{$\f$}--(\x,\a)node[above,text=black]{$\a\,\mathrm V$};}
+\end{tikzpicture}
+\end{center}
+\centerline{图 1}
+\begin{enumerate}[label=（\arabic*）]
+\item 写出已调波的数学表达式。
+\item 计算在 $R=50\,\Omega$ 上消耗的载波功率、边带功率与总功率。
+\item 计算已调波的频带宽度。
+\end{enumerate}
+\NWNote{两道计算题在合订件第 19、20 页均印作“2”，按原序照录。}
+\NWPart{四、综合分析题}{15 分}
+某皮尔斯振荡电路如图 2（a）所示，其中石英晶体的基频等效电路见图 2（b）。试问（1）石英晶体在该电路中的作用。（2）电路的振荡频率 $f_0$。（3）晶体管的 $c,b$ 端、$c,e$ 端和 $e,b$ 端接入到振荡回路的三个接入系数 $n_{cb}$、$n_{ce}$ 及 $n_{eb}$。
+\begin{center}
+\resizebox{.91\linewidth}{!}{\hfCrystalOrig}\par 图 2
+\end{center}
+\end{document}

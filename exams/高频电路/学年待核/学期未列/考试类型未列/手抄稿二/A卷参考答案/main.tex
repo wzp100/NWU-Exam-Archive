@@ -1,0 +1,276 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\newcommand{\hfAmpOrig}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.6pt}]
+  \draw (1.20,0)--(14.17,0)
+        (1.20,1.37)--(1.20,5.33) (1.20,0)--(1.20,.69)
+        (1.20,6.01)--(1.20,7.60)--(12.85,7.60)
+        node[right] {$E_{\mathrm C}$};
+  \hfRv{1.20}{1.03}\hfRv{1.20}{5.67}
+  \hfGnd{7.05}{0}
+  \hfCoil{0}{2.05}{-1}
+  \draw (0,2.05)--(1.20,2.05) (0,3.25)--(1.07,3.25)
+        (1.33,3.25)--(3.16,3.25);
+  \hfBridge{1.20}{3.25}
+  \draw[-{Stealth[length=2.4mm]}] (1.92,2.70)--(1.92,.67)
+        node[midway,right] {$U_i$};
+  \foreach \xb/\xe/\xp in {3.16/3.78/4.77,11.60/12.22/13.21}{
+    \hfTr{\xb}{3.25}{0}
+    % 手抄未标晶体管型
+    \draw (\xe,2.61)--(\xe,1.42) (\xe,.74)--(\xe,0)
+          (\xe,2.12)--(\xp,2.12)--(\xp,1.145)
+          (\xp,1.015)--(\xp,0);
+    \hfRv{\xe}{1.08}\hfCv{\xp}{1.08}
+    \hfDot{\xe}{2.12}\hfDot{\xe}{0}\hfDot{\xp}{0}
+  }
+  \draw (3.78,3.89)--(3.78,4.08)--(5.85,4.08)--(5.85,4.45)
+        (12.22,3.89)--(12.22,5.36);
+  \draw (5.15,7.60)--(5.15,5.65)--(5.85,5.65);
+  \hfCoil{5.85}{4.45}{1}\hfCoil{5.85}{5.65}{1}
+  \draw (5.85,6.85)--(5.28,6.85) (5.02,6.85)--(4.26,6.85)--(4.26,5.715)
+        (4.26,5.585)--(4.26,4.45)--(5.85,4.45);
+  \hfBridge{5.15}{6.85}
+  \hfCv{4.26}{5.65}
+  \node[left] at (3.96,5.65) {$C$};
+  \node[above] at (5.85,6.91) {$3$};
+  \node[below] at (5.40,5.58) {$2$};
+  \node[right] at (5.87,4.28) {$1$};
+  \draw[densely dashed] (6.35,4.40)--(6.35,6.90);
+  \hfCoil{6.86}{5.05}{-1}
+  \draw (6.86,6.25)--(8.74,6.25)--(8.74,3.25)--(10.01,3.25)
+        (10.27,3.25)--(11.60,3.25)
+        (6.86,5.05)--(7.69,5.05)--(7.69,2.12)--(10.14,2.12);
+  \node[above] at (6.91,6.30) {$4$};
+  \node[below] at (6.91,5.00) {$5$};
+  \draw[-{Stealth[length=2.4mm]}] (7.32,6.11)--(7.32,5.20)
+      node[midway,right] {$U_o$};
+  \draw (10.14,7.60)--(10.14,6.01) (10.14,5.33)--(10.14,1.42)
+        (10.14,.74)--(10.14,0)
+        (9.04,2.12)--(9.04,1.145) (9.04,1.015)--(9.04,0);
+  \hfBridge{10.14}{3.25}
+  \hfRv{10.14}{5.67}\hfRv{10.14}{1.08}\hfCv{9.04}{1.08}
+  \foreach \xx/\yy in {1.20/2.05,5.15/7.60,5.85/5.65,5.85/4.45,10.14/7.60,10.14/2.12,9.04/2.12,9.04/0,10.14/0,7.05/0}
+    {\hfDot{\xx}{\yy}}
+\end{tikzpicture}%
+}
+
+\newcommand{\hfYModel}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.3pt}]
+  \draw (0,0)--(2.48,0) (3.67,0)--(14.90,0)
+     (0,2.93)--(2.10,2.93)
+     (1.04,0)--(1.04,1.125) (1.04,1.805)--(1.04,2.93)
+     (2.10,0)--(2.10,1.40) (2.10,1.53)--(2.10,2.93);
+  \hfRv{1.04}{1.465}\hfCv{2.10}{1.465}
+  \node[above] at (1.04,3.05) {$g_{ie}$};
+  \node[above] at (2.10,3.05) {$C_{ie}$};
+  \draw[fill=white] (0,0) circle (1.6pt) (0,2.93) circle (1.6pt);
+  \draw[-Stealth] (.16,2.65)--(.16,.28) node[midway,left] {$\dot U_i$};
+  \draw (3.67,2.93)--(14.90,2.93)
+     (3.67,0)--(3.67,.97) (3.67,1.96)--(3.67,2.93)
+     (3.67,.97)--(3.21,1.465)--(3.67,1.96)--(4.13,1.465)--cycle;
+  \draw[-{Stealth[length=2mm]}] (3.67,1.78)--(3.67,1.15);
+  \node[above] at (3.67,3.05) {$p_1Y_{fe}\dot U_i$};
+  \foreach \x/\lab in {5.17/{G_0},10.08/{p_1^2g_{oe}},13.30/{p_2^2g_{ie}}}{
+   \draw (\x,0)--(\x,1.125) (\x,1.805)--(\x,2.93);
+   \hfRv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \foreach \x/\lab in {8.48/{p_1^2C_{oe}},11.69/{p_2^2C_{ie}},14.90/{C}}{
+   \draw (\x,0)--(\x,1.40) (\x,1.53)--(\x,2.93);
+   \hfCv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \draw (6.64,0)--(6.64,.865) (6.64,2.065)--(6.64,2.93);
+  \hfCoil{6.64}{.865}{1}
+  \node[above] at (6.64,3.05) {$L_{1-3}$};
+  \foreach \x in {1.04,2.10,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{0}
+  }
+  \foreach \x in {1.04,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{2.93}
+  }
+  \hfGnd{2.48}{0}
+  \draw[fill=white] (14.90,2.93) circle (1.7pt) (14.90,0) circle (1.7pt);
+  \node[right] at (14.97,2.93) {$1$};
+  \node[right] at (14.97,0) {$3$};
+\end{tikzpicture}%
+}
+
+\newcommand{\cmCapH}[2]{%
+  \draw[semithick] (#1-.07,#2-.24)--(#1-.07,#2+.24)
+    (#1+.07,#2-.24)--(#1+.07,#2+.24);}
+\newcommand{\cmTuned}[3]{%
+ \draw (#1,#2)--(#1,1.765) (#1,1.635)--(#1,.57);
+ \hfCv{#1}{1.70}\hfGnd{#1}{.57}
+ \draw[-{Stealth[length=1.9mm]}] (#1-.25,1.32)--(#1+.27,2.08);
+ \node[right] at (#1+.19,1.41) {$C_{#3}$};}
+\newcommand{\cmPA}{%
+\begin{tikzpicture}[line width=.60pt,line cap=round,line join=round,
+ every node/.style={font=\small,inner sep=1.8pt}]
+ \foreach \p in {0,14.2}{
+  \draw (\p,3.58) circle(.21cm) (\p,3.58) circle(.063cm)
+    (\p,3.37)--(\p,.57);
+  \hfGnd{\p}{.57}
+ }
+ \node[above right] at (-.55,4.38) {$R_s=50\,\Omega$};
+ \node[below right] at (-.54,0) {（前级输出电阻）};
+ \node[above left] at (14.73,3.97) {$R_L=50\,\Omega$};
+ \draw (.063,3.58)--(1.37,3.58) (1.51,3.58)--(2.79,3.58)
+       (3.99,3.58)--(5.95,3.58);
+ \cmCapH{1.44}{3.58}
+ \draw[-{Stealth[length=1.9mm]}] (1.06,3.30)--(1.82,3.86);
+ \node[above] at (1.34,3.85) {$C_1$};
+ \cmTuned{2.39}{3.58}{2}
+ \begin{scope}[shift={(2.79,3.58)},rotate=-90]\hfCoil{0}{0}{-1}\end{scope}
+ \node[above] at (3.4,3.88) {$L_1$};
+ \draw (4.76,3.58)--(4.76,2.84) (4.76,1.64)--(4.76,.86)--(7.61,.86);
+ \hfCoil{4.76}{1.64}{-1}
+ \draw (5.10,1.69)--(5.10,2.79);
+ \hfTr{5.95}{3.58}{1}
+ \node[right] at (6.7,3.18) {$V_1$};
+ \draw[->](4.97,1.48)--(6.26,1.48)node[midway,above,font=\scriptsize]{$R_2=7\Omega$};
+ \draw[->](6.78,1.48)--(8.56,1.48)node[midway,above,font=\scriptsize]{$R_3=20\Omega$};
+ \draw (6.57,2.94)--(6.57,.57) (6.57,4.22)--(6.57,4.83)--(8.79,4.83)--(8.79,2.84)
+       (8.79,1.64)--(8.79,-.21) (7.75,.86)--(8.79,.86);
+ \hfGnd{6.57}{.57}
+ \cmCapH{7.68}{.86}\node[below] at (7.68,.48) {$C_7$};
+ \hfCoil{8.79}{1.64}{-1}
+ \draw (9.13,1.69)--(9.13,2.79);
+ \draw[fill=white] (8.79,-.29) circle(.08cm) node[right=4pt] {$U_{\rm CC}$};
+ \draw (8.79,3.58)--(9.98,3.58) (10.12,3.58)--(10.68,3.58)
+       (11.88,3.58)--(14.137,3.58);
+ \cmCapH{10.05}{3.58}
+ \draw[-{Stealth[length=1.9mm]}] (9.67,3.30)--(10.43,3.86);
+ \node[above] at (9.98,3.85) {$C_5$};
+ \begin{scope}[shift={(10.68,3.58)},rotate=-90]\hfCoil{0}{0}{-1}\end{scope}
+ \node[above] at (11.25,3.88) {$L_3$};
+ \cmTuned{12.65}{3.58}{6}
+ \foreach \xx/\yy in {2.39/3.58,4.76/3.58,6.57/.86,8.79/.86,8.79/3.58,12.65/3.58}{\hfDot{\xx}{\yy}}
+\end{tikzpicture}%
+}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{一、填空题}{速查}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+1&过压\\
+2&强本振确定周期工作点，弱信号只引起小扰动\\
+3&$2(M+1)F$\\
+4&低噪声放大\\
+5&与载波同频同相（或固定非正交相差）\\\bottomrule
+\end{tabularx}
+\NWStep{1．集电极调幅}过压区基波电压摆幅受集电极供电电压控制，故包络可随叠加在电源上的低频信号变化。若采用基极调幅则应选欠压。
+\NWStep{2．时变线性化}令 $u_L$ 为大本振，弱输入为 $v$，有 $i(u_L+v)\simeq i(u_L)+i'(u_L)v$。忽略 $v$ 的高阶项后，信号电流对 $v$ 线性，系数仍随本振周期变化。
+\NWStep{3．卡森带宽}对单正弦调制，最大频偏为 $MF$，故 $B\simeq2(\Delta f_m+F)=2(M+1)F$。
+\NWStep{4、5．首级与本振}级联噪声系数 $F_\Sigma=F_1+(F_2-1)/G_1+\cdots$，首级应兼顾低噪声、足够增益和稳定性。相干检波输出因子为 $\cos(\Delta\omega t+\phi)$，频差会使增益随时间变化。同频固定相差在非正交时只是比例变化。
+\NWPart{二、简答题}{非线性与调制方法}
+\NWStep{1．中和}以反相反馈支路在输入端产生抵消电流，补偿管子反向传输导纳引起的反馈，使谐振频率附近净反向传输接近零，减小自激风险。因寄生参数随频率变化，中和通常只在有限频带内有效。
+\NWStep{2．单边带}滤波法先产生双边带抑制载波信号，再滤除一个边带，结构直观，低频靠近零时要求陡峭滤波。移相法以正交载波和原信号、希尔伯特变换形成两路，相加或相减抵消一个边带，要求宽带精确移相并匹配增益。两级正交变频法可避开宽带移相器，增加了混频与低通环节。
+\NWStep{3．正交调幅}发送 $I(t)\cos\omega_ct-Q(t)\sin\omega_ct$，两载波相互正交，同步相乘低通后可分离两路。在相同带宽中可并行传输两路信息，但对幅相失配敏感。
+\NWStep{4．斜率鉴频}把载频放在失谐回路幅频特性的近线性斜坡，用频率变化产生包络变化，再检波、去直流即可得到调制信号。调频摆幅应落在线性段，可在前端限幅以减小幅度噪声。
+\NWStep{5．分析条件}小信号在平滑工作点附近用幂级数展开，乘积项产生和差频。大信号跨越折点可用分段线性法，按导通区间求傅里叶分量。一个强本振加弱信号时用线性时变法，将周期电导展开成谐波，与信号相乘后选出所需频率。
+\newpage
+\begingroup\setlength{\parskip}{1pt}
+\NWPart{三、1　单调谐放大器}{抽头接入与电容折算}
+\NWStep{等效模型}交流电源端为地，集电极接 1，抽头为 2。按紧耦合、单向化、忽略分布电容近似，折合到 1--3 端的两个接入系数为
+\[
+ p_1=\frac{N_{1-3}-N_{2-3}}{N_{1-3}}=1/2,\qquad p_2=\frac{N_{4-5}}{N_{1-3}}=1/2.
+\]
+\begin{center}\resizebox{.885\linewidth}{!}{\hfYModel}\par
+{\small 左侧为输入支路，右侧为折合到全绕组的并联等效网络。}\end{center}
+电压和电流各折合一次，管子导纳乘接入系数平方，跨导电流源只折合一次。令 $\omega_0=2\pi f_0$，$L=L_{1-3}$，并联总电导、总电容为
+\[
+\begin{aligned}
+ G_0&=\frac1{Q_0\omega_0 L}=19.894\,\mu\mathrm S,\quad
+ G_\Sigma=G_0+p_1^2g_{oe}+p_2^2g_{ie}=297.394\,\mu\mathrm S,\\
+ C_\Sigma&=\frac1{\omega_0^2 L}=39.579\,\mathrm{pF},\quad
+ C=C_\Sigma-p_1^2 C_{oe}-p_2^2 C_{ie}=\boxed{4.079\,\mathrm{pF}}.
+\end{aligned}
+\]
+\NWStep{增益与带宽}谐振时总电纳的虚部为零。设次级输出 $\dot U_o=\varepsilon p_2\dot U_{13}$，$\varepsilon=\pm1$ 由绕组极性确定。于是
+\[
+ A_{u0}=-\varepsilon\frac{p_1p_2 y_{fe}}{G_\Sigma},\quad
+ |A_{u0}|\simeq\boxed{23.538},\qquad
+ Q_L=\frac{\omega_0C_\Sigma}{G_\Sigma}\simeq 6.690,\quad
+ \mathrm{BW}_{0.7}\simeq\frac{f_0}{Q_L}=\boxed{1.196\,\mathrm{MHz}}.
+\]
+同向参考即 $\varepsilon=1$ 时相角为 $160^\circ$，交换绕组端点则相角相差 $180^\circ$。按半功率定义检验，$|\omega C_\Sigma-1/(\omega L)|=G_\Sigma$ 给出下、上边频 $7.424$ 和 $8.620\,\mathrm{MHz}$，差值与所求带宽一致。若严格按幅度比 $0.700$，则带宽乘 $\sqrt{0.7^{-2}-1}$，得 $1.220\,\mathrm{MHz}$。
+\NWPart{三、2　调幅波}{角频率、功率利用率与单边谱}
+\NWStep{（1）频率和带宽}严格按给定角频率
+\[
+ f_c=\frac{37.7\times10^6}{2\pi}\approx6000.141\,\mathrm{kHz},\qquad
+ \Omega=2513\,\mathrm{rad/s},\quad F=\Omega/(2\pi)\approx399.956\,\mathrm{Hz}.
+\]
+双边带占用宽度 $2F\simeq799.913\,\mathrm{Hz}$。用常见近似值可写为载频 6 MHz、带宽 800 Hz。
+\NWStep{（2）功率利用率}调制度 $m=2/10=0.2$。积化和差得到载波峰值 10 mV、每条边频峰值 $2/2=1$ mV，所以边带功率占比
+\[
+ \eta_{\rm SB}=\frac{1^2+1^2}{10^2+1^2+1^2}
+ =\frac{m^2}{2+m^2}=\frac1{51}\simeq1.96\%.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.34cm,y=.202cm,font=\small]
+\draw[axis](0,0)node[left]{0}--(8,0)node[right]{$f$};
+\draw (.7,-.24)--(.83,.24)(.84,-.24)--(.97,.24);
+\foreach\x/\f/\v in {2/f_c-F/1,4/f_c/10,6/f_c+F/1}{
+\draw[sig](\x,0)node[below,text=black]{$\f$}--(\x,\v)node[above,text=black]{$\v\,\mathrm{mV}$};}
+\end{tikzpicture}
+\end{center}
+\endgroup\newpage
+\NWPart{四、综合分析题}{高频功率放大与阻抗变换}
+\begin{center}
+\resizebox{.86\linewidth}{!}{\cmPA}\par
+图 2\quad 丙类谐振功率放大器
+\end{center}
+\NWStep{1．异同}两者都利用谐振回路选频、匹配和传递能量。小信号谐振放大器要求线性、足够增益与较低噪声，可在偏置点附近采用小信号模型。谐振功放以输出功率、效率和谐波抑制为重点，丙类管仅在部分周期导通，需利用选频负载从脉冲电流取出基波。
+\NWStep{2．输入网络}从信号源看，串联 $C_1$，并联 $C_2$，再串联 $L_1$，构成 T 形选频匹配电路。电容可调以补偿输入电抗，使前级在 50 MHz 附近看到适当负载。$C_1$ 还隔离直流。输出端 $C_5,L_3,C_6$ 负责基波负载变换和谐波抑制。
+\NWStep{3．两端匹配不同}输入要把前级的源阻抗变换到适合管子激励的条件，输出要把实际负载变换到集电极所需的最佳基波电阻，且应兼顾效率和滤波。按图注示例，输入端从管子一侧的 $7\,\Omega$ 向前级折算到 $50\,\Omega$，输出端则把 $50\,\Omega$ 负载折算为 $20\,\Omega$。一个是升阻，一个是降阻，方向与比值均不同。
+\[
+ \frac{50}{7}\simeq7.14,\qquad \frac{50}{20}=2.5 .
+\]
+若只用理想倒 $L$ 网络估计所需的最低匹配品质因数，则分别为 $\sqrt{50/7-1}\simeq2.48$ 与 $\sqrt{50/20-1}\simeq1.22$。这仅用来比较变换需求，三元件网络的参数还取决于设计带宽。
+\end{document}

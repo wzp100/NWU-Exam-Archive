@@ -1,0 +1,118 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWNote{据手抄稿重建，未见正式卷首。题型名称按题目内容补列。}
+\NWPart{一、填空题}{分值未显示}
+\begin{enumerate}
+\item $LC$ 并联谐振回路在谐振频率 $f_0$ 处，回路两端阻抗取最\NWBlank 值。
+\item 对等幅信号进行放大，根据负载特性，丙类谐振功放最佳工作状态选在\NWBlank 状态。
+\item 三点式振荡器能够正常工作的相位判据为\NWBlank[6cm]。
+\item 三级放大器的噪声系数和额定功率增益分别为 $\mathrm{NF}_1,G_{\rm PA1},\mathrm{NF}_2,G_{\rm PA2},\mathrm{NF}_3,G_{\rm PA3}$，则三级放大器级联后噪声系数 $\mathrm{NF}=$\NWBlank[5cm]。
+\item 对于调制指数 $m\ll1$ 的窄带调角信号，其带宽为\NWBlank。
+\end{enumerate}
+\NWPart{二、简答题}{分值未显示}
+\begin{enumerate}
+\item 简述电容式三点振荡器和电感式三点振荡器电路组成及各自优缺点。
+\NWSpace{17mm}
+\item 已知某谐振功放工作在欠压状态，现欲将其调整到临界状态，可以改变哪些参数？不同调整方法所得到的输出功率是否相同？为什么？
+\NWSpace{17mm}
+\item 为什么在接收端进行同步检波时，同步信号必须与发送端载波信号同频同相，或者有固定的相位差？
+\NWSpace{17mm}
+\item 调频信号与调相信号的相同之处与区别是什么？
+\NWSpace{17mm}
+\item 包络检波电路产生底部切割失真的原因是什么？哪些措施可以减小这类失真？
+\end{enumerate}
+\newpage
+\NWPart{三、计算与分析题}{分值未显示}
+\begin{enumerate}
+\item 已知调频信号表示式暂读为
+\[
+ u_{\rm FM}(t)=15\cos[4\pi\times10^{n}t+8\sin(6\pi\times200t)]\,\mathrm V,
+ \quad k_f=2\pi\times10^3\,\mathrm{rad/(s\cdot V)} .
+\]
+试求（1）载波频率及振幅。（2）最大相位偏移和最大频偏。（3）调制信号频率及振幅。（4）有效带宽。（5）单位电阻上所消耗平均功率。
+\NWNote{扫描第 14 页载波项指数形似 2，不能确定，记为 $n$。正弦内系数暂读作 $6\pi\times200$。}
+\NWSpace{13mm}
+\item 在图 1 所示振荡器交流等效电路中，三个 $LC$ 并联回路各自的谐振频率分别是
+\[
+ f_1=\frac1{2\pi\sqrt{L_1C_1}},\qquad f_2=\frac1{2\pi\sqrt{L_2C_2}},\qquad
+ f_3=\frac1{2\pi\sqrt{L_3C_3}} .
+\]
+$f_1,f_2,f_3$ 满足什么条件时，该振荡器能正常工作？
+\begin{center}
+\begin{tikzpicture}[line width=.6pt,font=\small]
+\foreach \y/\i in {0/2,2.3/3}{
+ \begin{scope}[shift={(0,\y)}]
+ \draw(0,0)--(0,.55)(0,1.75)--(0,2.3) (1.6,0)--(1.6,1.085)(1.6,1.215)--(1.6,2.3);
+ \hfCoil{0}{.55}{-1}\hfCv{1.6}{1.15}
+ \node[left]at(-.22,1.15){$L_{\i}$};\node[right]at(1.9,1.15){$C_{\i}$};
+ \end{scope}}
+\draw(0,0)--(7.6,0)--(7.6,1.7) (7.6,2.9)--(7.6,4.6)--(0,4.6);
+\hfCoil{7.6}{1.7}{1}\hfCv{6.1}{2.3}
+\draw(6.1,0)--(6.1,2.235)(6.1,2.365)--(6.1,4.6);
+\node[right]at(7.84,2.30){$L_1$};\node[left]at(5.83,2.30){$C_1$};
+\draw (0,2.3)--(3.4,2.3) (3.4,2.45)--(4.05,2.94)--(4.05,4.6)
+ (3.4,2.15)--(4.05,1.66)--(4.05,0);
+\draw[very thick](3.4,1.90)--(3.4,2.70);
+\foreach \x/\y in {1.6/0,1.6/2.3,1.6/4.6,4.05/0,4.05/4.6,6.1/0,6.1/4.6}{\hfDot{\x}{\y}}
+\node[below] at(3,2.29){$b$};\node[right] at(4.05,3.04){$c$};\node[right] at(4.05,1.56){$e$};
+\end{tikzpicture}
+\par 图 1\quad 端点字母为编者所加，原图管型箭头不清。
+\end{center}
+\end{enumerate}
+\NWPart{四、调幅信号}{分值未显示}
+已知调幅波频谱如图。
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=.43cm,font=\small]
+\draw[axis](0,0) node[left]{0}--(6.1,0)node[right]{$f\;(\mathrm{kHz})$};
+\draw (.7,-.17)--(.81,.17) (.82,-.17)--(.93,.17);
+\foreach \x/\f/\a in {1.6/456/1.5,3/465/6,4.4/474/1.5}{
+ \draw[sig] (\x,0)node[below,text=black]{$\f$}--(\x,\a)node[above,text=black]{$\a\,\mathrm V$};}
+\end{tikzpicture}
+\end{center}
+（1）写出已调波的数学表达式。（2）计算在 $R=60\,\Omega$ 上消耗的载波功率、边带功率与总功率。（3）计算已调波频带宽度。
+\end{document}

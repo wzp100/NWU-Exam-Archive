@@ -1,0 +1,282 @@
+% 手抄重建图。绘图宏只用公共版式已加载的 TikZ。
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+% 竖线圈，高 1.2 cm。第三参数为 1 或 -1，控制半圆的方向。
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+% 管子以基极线中心为原点，集电极和发射极分别位于 (.62,.64)、(.62,-.64)。
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+% 横向导线从左至右，跨过竖线，交叉处不连接。
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\newcommand{\hfCrystalOrig}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.5pt}]
+  % (a) 基极偏置和基极旁路。
+  \draw (0,0)--(9.26,0)
+    (0,0)--(0,1.235) (0,1.365)--(0,2.95)--(3.02,2.95)
+    (1.48,0)--(1.48,1.02) (1.48,1.70)--(1.48,3.97)
+    (1.48,4.65)--(1.48,5.55)--(5.08,5.55);
+  \hfCv{0}{1.30}\hfRv{1.48}{1.36}\hfRv{1.48}{4.31}
+  \node[left] at (-.29,1.30) {$C_b$};
+  \node[right] at (1.63,1.36) {$R_{b2}$};
+  \node[left] at (1.33,4.31) {$R_{b1}$};
+  \draw[fill=white] (5.08,5.55) circle (1.6pt) node[right=2pt] {$U_{\mathrm{CC}}$};
+  \hfTr{3.02}{2.95}{1}
+  \node[below] at (2.69,2.90) {$b$};
+  \node[above right] at (3.77,3.62) {$c$};
+  \node[above right] at (3.78,2.32) {$e$};
+  % 集电极经扼流圈接电源，发射极电阻位于 C2 两端。
+  \draw (3.64,5.55)--(3.64,5.17) (3.64,3.97)--(3.64,3.59)--(8.065,3.59)
+        (3.64,2.31)--(3.64,1.43) (3.64,.75)--(3.64,0)
+        (3.64,2.31)--(5.46,2.31);
+  \hfCoil{3.64}{3.97}{-1}
+  \draw (3.75,4.00)--(3.75,5.14);
+  \node[left] at (3.30,4.56) {$L_c$};
+  \hfRv{3.64}{1.09}
+  \node[right] at (3.80,1.09) {$R_e$};
+  \hfGnd{3.64}{0}
+  % C1 跨 c、e，C2 跨 e、交流地。晶体独立跨接 c 与地。
+  \draw (5.46,0)--(5.46,1.025)
+    (5.46,1.155)--(5.46,2.885) (5.46,3.015)--(5.46,3.59);
+  \hfCv{5.46}{2.95}\hfCv{5.46}{1.09}
+  \node[right] at (5.73,2.95) {$C_1$};
+  \node[right] at (5.73,1.09) {$C_2$};
+  \draw (6.99,0)--(6.99,1.51) (6.99,2.09)--(6.99,3.59)
+        (6.66,1.51)--(7.32,1.51) (6.66,2.09)--(7.32,2.09)
+        (6.71,1.66) rectangle (7.27,1.94);
+  % 耦合电容和负载串联。
+  \draw (8.065,3.33)--(8.065,3.85) (8.195,3.33)--(8.195,3.85)
+        (8.195,3.59)--(9.26,3.59)--(9.26,2.04)
+        (9.26,1.36)--(9.26,0);
+  \hfRv{9.26}{1.70}
+  \node[above] at (8.13,3.89) {$C_c$};
+  \node[right] at (9.41,1.70) {$R_{\mathrm L}$};
+  \foreach \xx/\yy in {1.48/0,1.48/2.95,3.64/5.55,3.64/3.59,3.64/2.31,3.64/0,5.46/0,5.46/2.31,5.46/3.59,6.99/0,6.99/3.59}
+    {\hfDot{\xx}{\yy}}
+  \node at (4.60,-.78) {（a）皮尔斯振荡电路};
+  % (b) 串联动态支路与静态电容并联。
+  \draw (12.45,5.21)--(12.45,4.76)
+        (11.45,3.975)--(11.45,4.76)--(13.45,4.76)--(13.45,2.765)
+        (13.45,2.635)--(13.45,.61)--(11.45,.61)--(11.45,.95)
+        (12.45,.61)--(12.45,.16) (11.45,3.845)--(11.45,3.37)
+        (11.45,2.17)--(11.45,1.63);
+  \hfRv{11.45}{1.29}\hfCv{11.45}{3.91}\hfCv{13.45}{2.70}
+  \hfCoil{11.45}{2.17}{1}
+  \node[right] at (11.75,3.91) {$C_q$};
+  \node[right] at (11.75,2.77) {$L_q$};
+  \node[right] at (11.75,1.29) {$r_q$};
+  \node[right] at (13.76,2.70) {$C_0$};
+  \hfDot{12.45}{4.76}\hfDot{12.45}{.61}
+  \draw[fill=white] (12.45,5.21) circle (1.6pt) (12.45,.16) circle (1.6pt);
+  \node at (12.68,-.78) {（b）晶体基频等效电路};
+\end{tikzpicture}%
+}
+
+% 第二幅原图。图中直流电源只写 E_C，右管集电极接线止于图内，不增画外接负载。
+\newcommand{\hfAmpOrig}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.6pt}]
+  \draw (1.20,0)--(14.17,0)
+        (1.20,1.37)--(1.20,5.33) (1.20,0)--(1.20,.69)
+        (1.20,6.01)--(1.20,7.60)--(12.85,7.60)
+        node[right] {$E_{\mathrm C}$};
+  \hfRv{1.20}{1.03}\hfRv{1.20}{5.67}
+  \hfGnd{7.05}{0}
+  % 输入绕组上端与分压线在草图中交叉，按不短接处理。
+  \hfCoil{0}{2.05}{-1}
+  \draw (0,2.05)--(1.20,2.05) (0,3.25)--(1.07,3.25)
+        (1.33,3.25)--(3.16,3.25);
+  \hfBridge{1.20}{3.25}
+  \draw[-{Stealth[length=2.4mm]}] (1.92,2.70)--(1.92,.67)
+        node[midway,right] {$U_i$};
+  % 两只 3AG31 的发射极箭头均指向基极。
+  \foreach \xb/\xe/\xp in {3.16/3.78/4.77,11.60/12.22/13.21}{
+    \hfTr{\xb}{3.25}{0}
+    \node[right] at (\xe+.05,3.25) {$\mathrm{3AG31}$};
+    \draw (\xe,2.61)--(\xe,1.42) (\xe,.74)--(\xe,0)
+          (\xe,2.12)--(\xp,2.12)--(\xp,1.145)
+          (\xp,1.015)--(\xp,0);
+    \hfRv{\xe}{1.08}\hfCv{\xp}{1.08}
+    \hfDot{\xe}{2.12}\hfDot{\xe}{0}\hfDot{\xp}{0}
+  }
+  \draw (3.78,3.89)--(3.78,4.08)--(5.85,4.08)--(5.85,4.45)
+        (12.22,3.89)--(12.22,5.36);
+  % 初级 1--3 两端并 C。电源支线越过 3 端导线，在 2 点接入。
+  \draw (5.15,7.60)--(5.15,5.65)--(5.85,5.65);
+  \hfCoil{5.85}{4.45}{1}\hfCoil{5.85}{5.65}{1}
+  \draw (5.85,6.85)--(5.28,6.85) (5.02,6.85)--(4.26,6.85)--(4.26,5.715)
+        (4.26,5.585)--(4.26,4.45)--(5.85,4.45);
+  \hfBridge{5.15}{6.85}
+  \hfCv{4.26}{5.65}
+  \node[left] at (3.96,5.65) {$C$};
+  \node[above] at (5.85,6.91) {$3$};
+  \node[below] at (5.40,5.58) {$2$};
+  \node[right] at (5.87,4.28) {$1$};
+  \draw[densely dashed] (6.35,4.40)--(6.35,6.90);
+  % 次级 4--5。向下标记 U_o，手抄图无同名端标识。
+  \hfCoil{6.86}{5.05}{-1}
+  \draw (6.86,6.25)--(8.74,6.25)--(8.74,3.25)--(10.01,3.25)
+        (10.27,3.25)--(11.60,3.25)
+        (6.86,5.05)--(7.69,5.05)--(7.69,2.12)--(10.14,2.12);
+  \node[above] at (6.91,6.30) {$4$};
+  \node[below] at (6.91,5.00) {$5$};
+  \draw[-{Stealth[length=2.4mm]}] (7.32,6.11)--(7.32,5.20)
+      node[midway,right] {$U_o$};
+  \draw (10.14,7.60)--(10.14,6.01) (10.14,5.33)--(10.14,1.42)
+        (10.14,.74)--(10.14,0)
+        (9.04,2.12)--(9.04,1.145) (9.04,1.015)--(9.04,0);
+  \hfBridge{10.14}{3.25}
+  \hfRv{10.14}{5.67}\hfRv{10.14}{1.08}\hfCv{9.04}{1.08}
+  \foreach \xx/\yy in {1.20/2.05,5.15/7.60,5.85/5.65,5.85/4.45,10.14/7.60,10.14/2.12,9.04/2.12,9.04/0,10.14/0,7.05/0}
+    {\hfDot{\xx}{\yy}}
+\end{tikzpicture}%
+}
+
+% 左侧并联、右侧串联的选频网络。电抗可取异号的两种形式。
+\newcommand{\hfMatch}{%
+\begin{tikzpicture}[line width=.55pt,every node/.style={font=\small,inner sep=1pt}]
+  \draw (0,0)--(4,0)--(4,.75) (4,1.43)--(4,2.18)--(2.92,2.18)
+        (1.92,2.18)--(0,2.18)
+        (1.07,0)--(1.07,.67) (1.07,1.51)--(1.07,2.18);
+  \draw (1.92,2.01) rectangle (2.92,2.35)
+        (.90,.67) rectangle (1.24,1.51);
+  \hfRv{4}{1.09}
+  \hfDot{1.07}{2.18}\hfDot{1.07}{0}
+  \draw[fill=white] (0,0) circle (1.5pt) (0,2.18) circle (1.5pt);
+  \node at (2.42,2.64) {$\mathrm jX$};
+  \node[right] at (1.32,1.09) {$\mathrm jB$};
+  \node[right] at (4.20,1.09) {$R_2$};
+  \draw[-Stealth] (-.46,1.43)--(.64,1.43);
+  \node at (.07,1.03) {$R_1$};
+\end{tikzpicture}%
+}
+% 皮尔斯回路的无损交流模型，用于说明接入系数以动态电感为参照。
+\newcommand{\hfCrystalAc}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,
+  every node/.style={font=\small,inner sep=1.5pt}]
+  \draw (0,0)--(6.95,0) (0,3.44)--(6.95,3.44)
+        (0,3.44)--(0,2.735) (0,2.605)--(0,1.97)
+        (0,.77)--(0,0)
+        (3.37,3.44)--(3.37,1.785) (3.37,1.655)--(3.37,0)
+        (6.95,3.44)--(6.95,2.645) (6.95,2.515)--(6.95,.925)
+        (6.95,.795)--(6.95,0);
+  \hfCv{0}{2.67}\hfCoil{0}{.77}{1}\hfCv{3.37}{1.72}
+  \hfCv{6.95}{2.58}\hfCv{6.95}{.86}
+  \node[left] at (-.27,2.67) {$C_q$};
+  \node[left] at (-.14,1.37) {$L_q$};
+  \node[right] at (3.65,1.72) {$C_0$};
+  \node[right] at (7.23,2.58) {$C_1$};
+  \node[right] at (7.23,.86) {$C_2$};
+  \node[above] at (6.95,3.53) {$c$};
+  \node[right] at (7.04,1.72) {$e$};
+  \node[below] at (6.95,-.09) {$b$};
+  \draw[-Stealth] (.72,1.97)--(.72,.77) node[midway,right] {$U_{L_q}$};
+  \draw[-Stealth] (5.08,3.26)--(5.08,.16) node[midway,left] {$U_{cb}$};
+  \draw[-Stealth] (6.39,3.26)--(6.39,1.84) node[midway,left] {$U_{ce}$};
+  \draw[-Stealth] (6.39,1.60)--(6.39,.16) node[midway,left] {$U_{eb}$};
+  \foreach \xx/\yy in {3.37/0,3.37/3.44,6.95/3.44,6.95/1.72,6.95/0}
+    {\hfDot{\xx}{\yy}}
+  \hfGnd{3.37}{0}
+\end{tikzpicture}%
+}
+% 全绕组 1--3 侧的单向 Y 参数等效模型。左端的输入网络以交流地为参考，右侧 1–3 浮置，3 端不可接地。
+\newcommand{\hfYModel}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.3pt}]
+  \draw (0,0)--(2.48,0) (3.67,0)--(14.90,0)
+     (0,2.93)--(2.10,2.93)
+     (1.04,0)--(1.04,1.125) (1.04,1.805)--(1.04,2.93)
+     (2.10,0)--(2.10,1.40) (2.10,1.53)--(2.10,2.93);
+  \hfRv{1.04}{1.465}\hfCv{2.10}{1.465}
+  \node[above] at (1.04,3.05) {$g_{ie}$};
+  \node[above] at (2.10,3.05) {$C_{ie}$};
+  \draw[fill=white] (0,0) circle (1.6pt) (0,2.93) circle (1.6pt);
+  \draw[-Stealth] (.16,2.65)--(.16,.28) node[midway,left] {$\dot U_i$};
+  \draw (3.67,2.93)--(14.90,2.93)
+     (3.67,0)--(3.67,.97) (3.67,1.96)--(3.67,2.93)
+     (3.67,.97)--(3.21,1.465)--(3.67,1.96)--(4.13,1.465)--cycle;
+  \draw[-{Stealth[length=2mm]}] (3.67,1.78)--(3.67,1.15);
+  \node[above] at (3.67,3.05) {$p_1Y_{fe}\dot U_i$};
+  \foreach \x/\lab in {5.17/{G_0},10.08/{p_1^2g_{oe}},13.30/{p_2^2g_{ie}}}{
+   \draw (\x,0)--(\x,1.125) (\x,1.805)--(\x,2.93);
+   \hfRv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \foreach \x/\lab in {8.48/{p_1^2C_{oe}},11.69/{p_2^2C_{ie}},14.90/{C}}{
+   \draw (\x,0)--(\x,1.40) (\x,1.53)--(\x,2.93);
+   \hfCv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \draw (6.64,0)--(6.64,.865) (6.64,2.065)--(6.64,2.93);
+  \hfCoil{6.64}{.865}{1}
+  \node[above] at (6.64,3.05) {$L_{1-3}$};
+  \foreach \x in {1.04,2.10,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{0}
+  }
+  \foreach \x in {1.04,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{2.93}
+  }
+  \hfGnd{2.48}{0}
+  \draw[fill=white] (14.90,2.93) circle (1.7pt) (14.90,0) circle (1.7pt);
+  \node[right] at (14.97,2.93) {$1$};
+  \node[right] at (14.97,0) {$3$};
+\end{tikzpicture}%
+}
+
+% 简答题示意图。实线和虚线分别标注，黑白打印可辨。
+\newcommand{\hfDistort}{%
+\begin{tikzpicture}[x=1cm,y=1.63cm,>=Stealth,every node/.style={font=\footnotesize,inner sep=1pt}]
+ \draw[->] (-.12,0)--(5.16,0) node[right] {$\theta$};
+ \draw[->] (0,-.04)--(0,1.91) node[above] {$u/E_0$};
+ \draw[semithick,domain=0:4.71,samples=90,smooth] plot(\x,{1+.6*cos(\x r)});
+ \draw[thick,densely dashed,domain=.661111:4.05093,samples=60,smooth]
+   plot(\x,{1.473586*exp(-(\x-.661111)/4)});
+ \draw[dotted] (pi,0)--(pi,.79261);
+ \node[below] at (pi,0) {$\pi$};
+ \node[below left] at (0,0) {$0$};
+ \node[left] at (0,1.60) {$1.6$};
+ \node[above] at (3.58,1.28) {电容放电};
+ \draw[->] (3.58,1.23)--(3.15,.81);
+ \node[below] at (1.06,.47) {理想包络};
+ \draw[->] (1.54,.47)--(2.14,.65);
+\end{tikzpicture}%
+}
+\newcommand{\hfSlope}{%
+\begin{tikzpicture}[x=1cm,y=2.45cm,>=Stealth,every node/.style={font=\footnotesize,inner sep=1pt}]
+ \draw[->] (-.06,0)--(5.39,0) node[right] {$f$};
+ \draw[->] (0,0)--(0,1.2) node[above] {$|H(f)|$};
+ \draw[semithick,domain=.22:5.05,samples=100,smooth] plot(\x,{1/sqrt(1+(\x-3.28)^2)});
+ \draw[dotted] (2.28,0)--(2.28,.7071) (3.28,0)--(3.28,1);
+ \draw[thick,densely dashed] (1.49,.4278)--(2.97,.9511);
+ \fill (2.28,.7071) circle (1.55pt);
+ \node[below] at (2.28,0) {$f_c$};
+ \node[below] at (3.28,0) {$f_r$};
+ \draw[->] (1.31,1.01)--(2.23,.738);
+ \node[above] at (1.24,1.01) {工作点};
+ \draw[->] (4.64,1.04)--(3.49,.98);
+ \node[above] at (4.65,1.04) {谐振峰};
+\end{tikzpicture}%
+}

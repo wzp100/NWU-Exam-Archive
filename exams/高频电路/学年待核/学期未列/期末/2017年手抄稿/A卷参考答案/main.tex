@@ -1,0 +1,284 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newenvironment{figcenter}{\begin{center}}{\end{center}}
+\input{../A卷/figures.tex}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{参考答案据手抄件独立推导。第四大题读数待核，各组条件解见末页。}
+
+\NWPart{一、填空题}{答案速查}
+\NWQuick{5}{1 & 2 & 3 & 4 & 5}{大 & 过压 & $\sqrt{R_1/R_2-1}$ & $12.43\,\mathrm{MHz}$ & $2(m_f+1)F$}
+
+\NWSolution{1．串联谐振}{电抗抵消、导纳幅值}
+设串联损耗电阻为 $R>0$。由 $|Y|=[R^2+(\omega L-1/(\omega C))^2]^{-1/2}\le 1/R$，知 $\omega_0=1/\sqrt{LC}$ 处导纳幅值最大。偏离谐振点时电抗平方为正，导纳幅值减小。
+
+\NWSolution{2．丙类功放的集电极调幅}{过压区、包络跟随}
+应选\textbf{过压}状态。激励和负载一定时，过压区基波输出电压幅值近似随集电极电源电压变化，能跟随叠加的音频信号。欠压区基波电流主要由激励及偏置决定，输出包络对电源变化不敏感。
+
+\NWSolution{3．左偏式倒 $L$ 型网络}{并联臂在左、阻抗变换}
+\begin{figcenter}
+\begin{minipage}{.37\linewidth}\centering
+ \hfMatch
+\end{minipage}\hfill
+\begin{minipage}{.61\linewidth}
+左侧并联电纳为 $\mathrm jB$，右侧为电抗 $\mathrm jX$ 与 $R_2$ 串联。匹配时输入阻抗为实数 $R_1$。比较输入导纳的实部得
+\[
+ \frac1{R_1}=\operatorname{Re}\!\left(\mathrm jB+\frac1{R_2+\mathrm jX}\right)
+ =\frac{R_2}{R_2^2+X^2}.
+\]
+\end{minipage}
+\end{figcenter}
+故 $Q=|X|/R_2=\sqrt{R_1/R_2-1}$，要求 $R_1\ge R_2$。由虚部为零可验得 $|B|R_1=Q$。
+
+\NWSolution{4．两级同调谐放大器的带宽}{级联、半功率点}
+设单级半功率带宽为 $B_1$，两级同调谐且互不额外加载。总带宽为 $B=8\,\mathrm{MHz}$。两级归一化幅值相乘，在总半功率边界有
+\[
+ \frac{1}{1+(B/B_1)^2}=\frac1{\sqrt2},\qquad
+ B_1=\frac{8}{\sqrt{\sqrt2-1}}\,\mathrm{MHz}\approx\boxed{12.43\,\mathrm{MHz}} .
+\]
+代回得单级幅值为 $2^{-1/4}$，两级乘积为 $2^{-1/2}$。手稿旁注的数值与半功率定义不合。
+
+\NWSolution{5．宽带调频带宽}{卡森公式、调频指数}
+对频率为 $F$ 的单音，$m_f=\Delta f_m/F$。卡森公式给出有效带宽
+$BW\approx2(\Delta f_m+F)=\boxed{2(m_f+1)F}$。当 $m_f\gg1$ 时趋近 $2\Delta f_m$。仅有无量纲的 $m_f$ 不能确定带宽的赫兹数。
+
+\newpage
+\NWPart{二、简答题}{}
+
+\NWSolution{1．反馈式振荡器的判别}{直流通路、相位与幅度、稳定性}
+\NWStep{先查通路}从直流等效图检查电源、偏置及有源器件的工作点。再作工作频率下的交流等效图，保留选频、放大和反馈通路。在不改变端口负载的条件下设想断开环路，看信号绕行一周后如何变化。
+
+\NWStep{起振与平衡}规定反馈量与输入量同向相加。设振幅为 $a$，环路传输为 $T(a,\omega)=A(a,\omega)F(a,\omega)$。要求存在频率使环路相移为 $2k\pi$。起振时须有小信号环路增益 $|T(0,\omega)|>1$，微小扰动得以逐次放大。随着幅度增大，非线性使有效增益下降。稳定振荡的候选点满足
+\[
+ |T(a_0,\omega_0)|=1,\qquad
+ \arg T(a_0,\omega_0)=2k\pi,\qquad k\in\mathbb Z .
+\]
+
+\NWStep{检验扰动能否消退}在常用单谐振回路模型中，增幅后 $|T|<1$、减幅后 $|T|>1$ 才能稳幅。取 $\ee^{\mathrm j\omega t}$ 约定，频率升高时反馈相位应滞后、降低时应超前，即平衡点附近总相位随频率下降。仅在某一点满足幅相平衡，尚不足以保证能自行起振并恢复稳定。
+
+\NWSolution{2．从临界状态调至欠压状态}{负载线、基波电流、输出功率}
+\NWStep{判断方向}以集电极电压的幅值计，谐振负载为 $R_p$，基波电流峰值为 $I_{c1m}$，则 $U_{cm}=I_{c1m}R_p$。临界时集电极瞬时电压的最低值刚触及特性曲线膝点。要进入欠压区，应使最低值离开膝点，保持在放大区一侧。
+
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{.98\linewidth}{@{}>{\raggedright\arraybackslash}p{4.55cm}X@{}}
+ \toprule
+ 单独改变的量 & 影响及原因（其余量不变）\\\midrule
+ 减小谐振等效负载 $R_p$ & 欠压区内 $I_{c1m}$ 近似不变，电压摆幅减小，输出功率下降。\\
+ 增大集电极供电电压幅值 & 最低电压提高。$I_{c1m}$、$R_p$ 近似不变，功率基本不变。\\
+ 减小激励或增大基极反偏 & 电流脉冲减小，$I_{c1m}$ 随之减小，输出摆幅和功率下降。\\
+ \bottomrule
+\end{tabularx}
+\end{figcenter}
+\NWStep{功率核对}峰值量给出 $P_o=U_{cm}I_{c1m}/2=I_{c1m}^2R_p/2$。例如只将 $R_p$ 减为一半，功率约减半。只让 $I_{c1m}$ 减半，功率降至四分之一。欠压只说明工作区域，不能唯一决定输出功率。
+
+\NWSolution{3．峰值包络检波的惰性失真}{放电速度、包络斜率、时间常数}
+\begin{figcenter}
+\begin{minipage}{.38\linewidth}\centering
+ \hfDistort
+\end{minipage}\hfill
+\begin{minipage}{.60\linewidth}
+载波峰值附近二极管导通，电容充电。二极管截止时，电容经等效电阻放电。若时间常数 $\tau=RC$ 过大，电压下降得比包络慢，二极管连续多个周期不能导通，输出沿虚线下滑，形成惰性失真。
+
+设单音包络 $E=E_0(1+m\cos\theta)$，$\theta=\Omega t$，$0<m<1$。在下降段须使 $E/\tau\ge-\dd E/\dd t$。
+\end{minipage}
+\end{figcenter}
+在 $0<\theta<\pi$ 上，$\frac{m\sin\theta}{1+m\cos\theta}$ 在 $\cos\theta=-m$ 处最大，故应有
+\[
+ \frac{1}{\omega_c}\ll RC\le\frac{\sqrt{1-m^2}}{m\Omega}.
+\]
+图取 $m=0.6$、$\Omega RC=4$，超过上限 $4/3$。可减小放电电阻或电容，必要时减小调幅度或限制最高调制频率。$m$ 趋近 $1$ 时上限趋近零，深调幅更易失真。$RC$ 过小则载波纹波增大。
+
+\newpage
+\NWPart{二、简答题（续）}{}
+\NWSolution{4．斜率鉴频器}{调频转调幅、包络检波、鉴频特性}
+\begin{figcenter}
+\begin{minipage}{.40\linewidth}\centering
+ \hfSlope
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}
+\NWStep{原理}先限幅以减弱寄生调幅。将谐振频率 $f_r$ 偏离载频 $f_c$，令 $f_c$ 落在谐振曲线的近似直线段。瞬时频率 $f_i=f_c+\delta f(t)$ 变化时，输出包络随幅频响应变化。再作包络检波并隔去直流，即可恢复与频偏近似成正比的电压。
+\end{minipage}
+\end{figcenter}
+设输入峰值为 $U_m$，检波系数为 $k_d$。在 $f_c$ 附近作一阶展开，
+\[
+ u_o(t)\simeq S_d\,\delta f(t),\qquad
+ S_d=k_d U_m\left.\frac{\dd |H(f)|}{\dd f}\right|_{f_c}.
+\]
+\NWStep{性能与检验}主要指标有鉴频灵敏度 $S_d$（$\mathrm{V/Hz}$）、满足失真限度的线性鉴频范围、线性度和中心频率偏差，还应检查对寄生调幅的抑制能力。最大正、负频偏均应落在线性段。若工作点置于谐振峰顶，一阶斜率为零。改用另一侧斜率，输出极性随之反转。
+
+\NWSolution{5．谐振放大器的工作稳定性}{反向传输、中和、失配、隔离}
+晶体管的反向传输导纳 $Y_{re}$ 使输出变化反馈到输入，可能改变输入电导、失谐甚至自激。设外接负载为 $Y_L$，从两端口方程消去输出电压得
+\[
+ Y_{\rm in}=Y_{ie}-\frac{Y_{re}Y_{fe}}{Y_{oe}+Y_L}.
+\]
+\NWStep{中和法}用附加反馈支路引入大小相等、相位相反的电流，在工作频率处抵消反向传输电流。理想中和后总反向导纳接近零，上式第二项消失。
+
+\NWStep{失配和隔离}有意增大负载电导或降低回路有载品质因数，可减小输出电压及反向反馈，代价是增益下降。共射与共基级联可减小前管集电极摆幅。电源去耦、合理接地和输入输出屏蔽可削弱经公共阻抗及空间形成的寄生反馈。
+
+\NWPart{三、计算与分析题}{}
+\NWSolution{1．由单音相位求调频量与调相量}{瞬时相位、频偏、卡森公式}
+\NWStep{（1）调频}相位为 $\varphi(t)=3\pi\times10^8t+15\sin(6\pi\times10^3t)$。角频率除以 $2\pi$ 得
+\[
+ \boxed{f_c=150\,\mathrm{MHz},\qquad F=3\,\mathrm{kHz},\qquad M_f=15}.
+\]
+对相位求导可得 $f_i(t)=\varphi'(t)/(2\pi)=f_c+45\,\mathrm{kHz}\cos(6\pi\times10^3t)$，故
+\[
+ \boxed{\Delta f_m=M_f F=45\,\mathrm{kHz}},\qquad
+ \boxed{BW\approx 2(\Delta f_m+F)=96\,\mathrm{kHz}} .
+\]
+
+\NWStep{（2）调相}比较附加相位 $k_p u_\Omega(t)$，$k_p=6\,\mathrm{rad/V}$，可得
+\[
+ \boxed{m_p=15\,\mathrm{rad},\qquad
+ u_\Omega(t)=2.5\sin(6\pi\times10^3t)\,\mathrm V,\qquad \Delta f_m=45\,\mathrm{kHz}}.
+\]
+验算 $k_p\max|u'_\Omega(t)|/(2\pi)=6\times2.5\times3000\,\mathrm{Hz}$，结果一致。调相时调制信号与附加相位同相，频率偏移为余弦量。题中 $20\,\mathrm{mV}$ 为已调波幅值。
+
+\newpage
+\NWPart{三、计算与分析题（续）}{}
+\NWSolution{2．皮尔斯振荡器的选频与接入系数}{晶体感性区、负载电容、电容分压}
+\NWStep{（1）回路的组成}由本题图（a），$C_b$ 在工作频率处将基极旁路到交流地，$L_c$ 为高频扼流圈。取高品质因数、轻负载近似，先忽略 $r_q$、偏置电阻与输出支路对选频的影响，暂不计管内电容和杂散电容。此时晶体跨接 $c,b$，$C_1$ 跨接 $c,e$，$C_2$ 跨接 $e,b$。保留决定谐振的元件，得到下图。
+
+\begin{figcenter}
+ \hfCrystalAc\par
+ \small 图（a）、（b）合成的无损选频回路，箭头从电压正端指向负端
+\end{figcenter}
+
+晶体在串联谐振频率 $f_s$ 与自身并联谐振频率 $f_p$ 之间呈感性，与电容分压支路构成三点式振荡回路。其高品质因数有利于选频和稳频。电容分压使 $U_{eb}$ 与 $U_{cb}$ 同相，和共基极放大的同相特性配合形成正反馈。
+
+\NWStep{（2）振荡频率}合并电容分压支路，记晶体外接等效电容为 $C_{\mathrm L}$，静态电容与之并联后的总电容为 $C_p$。图（b）中的动态串联支路电抗为 $X_q$。
+\[
+ C_{\mathrm L}=\frac{C_1 C_2}{C_1+C_2},\qquad
+ C_p=C_0+C_{\mathrm L},\qquad
+ X_q=\omega L_q-\frac1{\omega C_q}.
+\]
+并联谐振时总电纳为零，即 $\omega_0 C_p-1/X_q(\omega_0)=0$。移项得
+$\omega_0^2 L_q=1/C_q+1/C_p$，故在上述近似下
+\[
+ \boxed{f_0\simeq f_s\sqrt{1+\frac{C_q}{C_0+C_{\mathrm L}}}},
+ \qquad f_s=\frac{1}{2\pi\sqrt{L_q C_q}},\qquad
+ f_p=f_s\sqrt{1+\frac{C_q}{C_0}} .
+\]
+\NWStep{边界核验}因 $C_{\mathrm L}>0$，有 $f_s<f_0<f_p$。当 $C_{\mathrm L}$ 从零增大时，$f_0$ 由 $f_p$ 向 $f_s$ 下降。若保留 $r_q$，动态支路的电纳变为 $-X_q/(r_q^2+X_q^2)$，还须计入外电路的电纳和有源器件相移，不能仅由理想式确定精确工作频率。
+
+\NWStep{（3）三个接入系数}以动态电感电压幅值 $|U_{L_q}|$ 为分母。串联支路电流相同，所以
+\[
+ n_{cb}=\frac{|U_{cb}|}{|U_{L_q}|}
+       =\frac{X_q(\omega_0)}{\omega_0 L_q}
+       =\frac{1}{\omega_0^2 L_q C_p}
+       =\boxed{\frac{C_q}{C_q+C_0+C_{\mathrm L}}}.
+\]
+在无损电容分压近似下，$C_1U_{ce}=C_2U_{eb}$，$U_{ce}+U_{eb}=U_{cb}$，因而
+\[
+ \boxed{n_{ce}=n_{cb}\frac{C_2}{C_1+C_2},\qquad
+        n_{eb}=n_{cb}\frac{C_1}{C_1+C_2}} .
+\]
+验算 $n_{ce}+n_{eb}=n_{cb}$，当 $C_1=C_2$ 时两者各占一半。
+\NWTip{分母约定}{若以晶体端电压 $|U_{cb}|$ 为分母，三个比值依次为 $1,\ C_2/(C_1+C_2),\ C_1/(C_1+C_2)$。换回动态电感基准时，须再乘 $n_{cb}$。}
+
+\newpage
+\NWPart{四、高频小信号放大器}{}
+\NWSolution{（1）把各支路折算到全绕组}{单向 $Y$ 参数模型、抽头、匝比}
+\NWStep{读图与假设}电源 $E_{\mathrm C}$ 和抽头 2 为交流地，回路电容 $C$ 跨接 1、3 两端。两只 $\mathrm{3AG31}$ 的发射极均有旁路，次级 5 端经旁路电容交流接地。取两管参数相同、变压器理想耦合，忽略未给出的反向传输导纳、偏置电阻的高频负载及杂散参数。第一管以其基极对发射极的小信号电压 $\dot U_i$ 驱动，输出取 $\dot U_o=\dot V_4-\dot V_5$。若 $U_i$ 指信号源电压，还需输入耦合参数才能求源到输出的增益。
+
+\NWStep{电压比与导纳变换}令全绕组电压 $\dot U=\dot V_1-\dot V_3$，取 $\dot V_1-\dot V_2=p_1\dot U$。按 $N_{2-3}=10$ 匝读图，有
+\[
+ p_1=\frac{N_{1-3}-N_{2-3}}{N_{1-3}}=\frac{20-10}{20}=\frac12,\qquad
+ p_2=\frac{N_{4-5}}{N_{1-3}}=\frac{10}{20}=\frac12 .
+\]
+局部端口电压是全绕组电压的 $p$ 倍，折回的电流又乘一次 $p$，故并联导纳折算为 $p^2 Y$。受控电流 $Y_{fe}\dot U_i$ 只乘一次 $p_1$。用有效值检查功率，$G|p\dot U|^2=p^2G|\dot U|^2$。原图未标同名端，定义 $\dot U_o=\varepsilon p_2\dot U$，其中 $\varepsilon=+1$ 表示两参考电压同相，$\varepsilon=-1$ 表示反相。
+
+\begin{figcenter}
+ \hfYModel\par
+ \small 图 2 的单向 $Y$ 参数等效电路。电阻旁的 $G,g$ 表示电导，右侧为折算到 1、3 端的浮置等效回路
+\end{figcenter}
+
+\NWStep{合并支路}写 $L=L_{1-3}$、$\omega_0=2\pi f_0$。左侧输入导纳 $Y_{ie}=g_{ie}+\mathrm j\omega C_{ie}$ 加在输入端。右侧的 $p_2^2 Y_{ie}$ 来自第二管，与第一管的输入导纳分属两个端口。由空载品质因数和并联导纳相加得
+\[
+ \begin{aligned}
+ G_0&=\frac{1}{Q_0\omega_0 L},\\
+ G_\Sigma&=G_0+p_1^2g_{oe}+p_2^2g_{ie}
+          =G_0+(42.5+375)\,\mu\mathrm S,\\
+ C_\Sigma&=C+p_1^2 C_{oe}+p_2^2 C_{ie}
+          =C+(2.50+3.75)\,\mathrm{pF}.
+ \end{aligned}
+\]
+
+\NWSolution{（2）谐振增益}{结点方程、复数相位、参考方向}
+\NWStep{取流出方向为正}在全绕组端口列电流方程，得
+\[
+ \left[G_\Sigma+\mathrm j\left(\omega C_\Sigma-\frac1{\omega L}\right)\right]\dot U
+       +p_1Y_{fe}\dot U_i=0 .
+\]
+谐振时虚部消失，故
+\[
+ \boxed{\dot A_{u0}=\frac{\dot U_o}{\dot U_i}=-\varepsilon\frac{p_1p_2Y_{fe}}{G_\Sigma}},
+ \qquad |A_{u0}|=\frac{6.425\,\mathrm{mS}}{G_\Sigma}.
+\]
+对于手稿所写 $Y_{fe}=25.7\angle130^\circ\,\mathrm{mS}$，若 $\varepsilon=+1$，负号使相位成为 $130^\circ+180^\circ\equiv-50^\circ$。若 $\varepsilon=-1$，相位为 $130^\circ$。增益幅值和通频带均与这个符号无关。
+
+\newpage
+\NWPart{四、高频小信号放大器（续）}{}
+
+\NWSolution{（2）通频带与数值代入}{带载品质因数、半功率点、幅值比}
+\NWStep{求带宽}保持等效电导及 $Y_{fe}$ 在通带内不变。由上页结点方程，幅值相对谐振值之比为
+\[
+ \frac{|A_u(f)|}{|A_{u0}|}=
+ \frac{1}{\sqrt{1+Q_{\mathrm L}^2(f/f_0-f_0/f)^2}},
+ \qquad Q_{\mathrm L}=\frac{\omega_0 C_\Sigma}{G_\Sigma}
+                    =\frac1{\omega_0 L G_\Sigma}.
+\]
+半功率边缘 $f_-,f_+$ 对应 $Q_{\mathrm L}(f/f_0-f_0/f)=\mp1$。两个正根满足 $f_-f_+=f_0^2$，全带宽为
+\[
+ \boxed{B=f_+-f_-=\frac{f_0}{Q_{\mathrm L}}
+         =\frac{G_\Sigma}{2\pi C_\Sigma}}.
+\]
+按惯例 $BW_{0.7}=B$，幅值比取 $1/\sqrt2$。若严取 $0.700$，则 $B_{.700}=B\sqrt{0.700^{-2}-1}\approx1.0202B$。
+
+\NWSolution{（3）调谐电容及不同读数下的结果}{谐振条件、分布电容、量纲}
+在谐振处 $\omega_0 C_\Sigma=1/(\omega_0L)$，解得
+\[
+ C_\Sigma=\frac1{(2\pi f_0)^2 L},\qquad
+ \boxed{C=C_\Sigma-6.25\,\mathrm{pF}} .
+\]
+\NWStep{按 $14.8\,\mathrm{MHz}$、$9\,\mu\mathrm H$ 示算}有 $\omega_0 L=836.92\,\Omega$，故
+\[
+ \begin{aligned}
+ G_0&=\frac1{120\times836.92}\,\mathrm S
+     \simeq9.957\,\mu\mathrm S,\qquad G_\Sigma\simeq427.457\,\mu\mathrm S,\\
+ |A_{u0}|&=\frac{6425}{427.457}\simeq15.031,\qquad
+ Q_{\mathrm L}\simeq2.795,\qquad B\simeq5.295\,\mathrm{MHz},\\
+ C_\Sigma&\simeq12.849\,\mathrm{pF},\qquad C\simeq6.599\,\mathrm{pF}.
+ \end{aligned}
+\]
+若两参考电压同相，$\dot A_{u0}\simeq 15.031\angle(-50^\circ)=9.662-\mathrm j11.514$。相反绕向时复数整体变号。
+
+\NWStep{不同读数的条件解}只改变前两列，其他手抄参数和模型不变。单位见表头，电压增益取幅值。
+\begin{figcenter}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+ \toprule
+ $f_0$ & $L$ & $G_\Sigma$ & $|A_{u0}|$ & $Q_{\mathrm L}$ & $B$ & $B_{.700}$ & $C$\\
+ $\mathrm{MHz}$ & $\mu\mathrm H$ & $\mu\mathrm S$ & & & $\mathrm{MHz}$ & $\mathrm{MHz}$ & $\mathrm{pF}$\\
+ \midrule
+ 14.8 & 9 & 427.457 & 15.031 & 2.795 & 5.295 & 5.402 & 6.599\\
+ 14.8 & 2 & 462.307 & 13.898 & 11.630 & 1.273 & 1.298 & 51.571\\
+ 19.8 & 9 & 424.943 & 15.120 & 2.102 & 9.421 & 9.611 & 0.929\\
+ 19.8 & 2 & 450.992 & 14.246 & 8.912 & 2.222 & 2.267 & 26.056\\
+ \bottomrule
+\end{tabular*}
+\end{figcenter}
+\NWStep{独立验算}第一行由半功率方程直接求根得 $f_-\simeq12.388\,\mathrm{MHz}$，$f_+\simeq17.682\,\mathrm{MHz}$，用未舍入数作差为 $5.2947\,\mathrm{MHz}$。将 $C+6.25\,\mathrm{pF}$ 代回谐振式，恢复 $14.8\,\mathrm{MHz}$。
+
+\NWTip{读数限制}{四组读数均给出正电容，无法靠正负号判定原数字。若取 $19.8\,\mathrm{MHz}$ 和 $9\,\mu\mathrm H$，留给外接电容及未计杂散电容的总量仅约 $0.929\,\mathrm{pF}$。另有杂散电容时还须扣除，低有载品质因数下跨通带参数恒定的近似也要谨慎。}
+\end{document}

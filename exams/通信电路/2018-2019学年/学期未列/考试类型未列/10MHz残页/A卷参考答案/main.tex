@@ -1,0 +1,175 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\ddt}{\,\mathrm{d}}
+\newcommand{\sincf}{\operatorname{sinc}}
+\tikzset{>=Latex,axis/.style={->,thin,ink},sig/.style={thick,tealnote},dot/.style={circle,fill=ink,inner sep=1.25pt},box/.style={draw=ink,fill=ink!4,minimum height=7mm,minimum width=9mm,align=center,inner sep=3pt},sum/.style={draw=ink,circle,minimum size=6mm,inner sep=0pt}}
+
+\newcommand{\hfRv}[2]{\draw (#1-.115,#2-.34) rectangle (#1+.115,#2+.34);}
+\newcommand{\hfCv}[2]{%
+  \draw[semithick] (#1-.24,#2-.065)--(#1+.24,#2-.065)
+                   (#1-.24,#2+.065)--(#1+.24,#2+.065);}
+\newcommand{\hfGnd}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,0)--(0,-.16) (-.26,-.16)--(.26,-.16)
+      (-.17,-.24)--(.17,-.24) (-.08,-.32)--(.08,-.32);
+  \end{scope}}
+\newcommand{\hfDot}[2]{\fill (#1,#2) circle[radius=1.35pt];}
+\newcommand{\hfCoil}[3]{%
+  \begin{scope}[shift={(#1,#2)},xscale=#3]
+    \foreach \yy in {0,.3,.6,.9}
+      \draw (0,\yy) .. controls (.268,\yy+.001) and (.268,\yy+.299) .. (0,\yy+.3);
+  \end{scope}}
+\newcommand{\hfTr}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.95pt] (0,-.39)--(0,.39);
+    \draw (0,.14)--(.62,.64) (0,-.14)--(.62,-.64);
+    \ifnum#3=1
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.04,-.172)--(.51,-.551);
+    \else
+      \draw[-{Latex[length=2.6mm,width=1.8mm]}] (.56,-.592)--(.085,-.209);
+    \fi
+  \end{scope}}
+\newcommand{\hfBridge}[2]{%
+  \draw[preaction={draw=white,line width=3.1pt}]
+    (#1-.13,#2) arc[start angle=180,end angle=0,radius=.13];}
+
+\newcommand{\hfAmpOrig}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.6pt}]
+  \draw (1.20,0)--(14.17,0)
+        (1.20,1.37)--(1.20,5.33) (1.20,0)--(1.20,.69)
+        (1.20,6.01)--(1.20,7.60)--(12.85,7.60)
+        node[right] {$E_{\mathrm C}$};
+  \hfRv{1.20}{1.03}\hfRv{1.20}{5.67}
+  \hfGnd{7.05}{0}
+  \hfCoil{0}{2.05}{-1}
+  \draw (0,2.05)--(1.20,2.05) (0,3.25)--(1.07,3.25)
+        (1.33,3.25)--(3.16,3.25);
+  \hfBridge{1.20}{3.25}
+  \draw[-{Stealth[length=2.4mm]}] (1.92,2.70)--(1.92,.67)
+        node[midway,right] {$U_i$};
+  \foreach \xb/\xe/\xp in {3.16/3.78/4.77,11.60/12.22/13.21}{
+    \hfTr{\xb}{3.25}{0}
+    \node[right] at (\xe+.05,3.25) {$\mathrm{3AG31}$};
+    \draw (\xe,2.61)--(\xe,1.42) (\xe,.74)--(\xe,0)
+          (\xe,2.12)--(\xp,2.12)--(\xp,1.145)
+          (\xp,1.015)--(\xp,0);
+    \hfRv{\xe}{1.08}\hfCv{\xp}{1.08}
+    \hfDot{\xe}{2.12}\hfDot{\xe}{0}\hfDot{\xp}{0}
+  }
+  \draw (3.78,3.89)--(3.78,4.08)--(5.85,4.08)--(5.85,4.45)
+        (12.22,3.89)--(12.22,5.36);
+  \draw (5.15,7.60)--(5.15,5.65)--(5.85,5.65);
+  \hfCoil{5.85}{4.45}{1}\hfCoil{5.85}{5.65}{1}
+  \draw (5.85,6.85)--(5.28,6.85) (5.02,6.85)--(4.26,6.85)--(4.26,5.715)
+        (4.26,5.585)--(4.26,4.45)--(5.85,4.45);
+  \hfBridge{5.15}{6.85}
+  \hfCv{4.26}{5.65}
+  \node[left] at (3.96,5.65) {$C$};
+  \node[above] at (5.85,6.91) {$3$};
+  \node[below] at (5.40,5.58) {$2$};
+  \node[right] at (5.87,4.28) {$1$};
+  \draw[densely dashed] (6.35,4.40)--(6.35,6.90);
+  \hfCoil{6.86}{5.05}{-1}
+  \draw (6.86,6.25)--(8.74,6.25)--(8.74,3.25)--(10.01,3.25)
+        (10.27,3.25)--(11.60,3.25)
+        (6.86,5.05)--(7.69,5.05)--(7.69,2.12)--(10.14,2.12);
+  \node[above] at (6.91,6.30) {$4$};
+  \node[below] at (6.91,5.00) {$5$};
+  \draw[-{Stealth[length=2.4mm]}] (7.32,6.11)--(7.32,5.20)
+      node[midway,right] {$U_o$};
+  \draw (10.14,7.60)--(10.14,6.01) (10.14,5.33)--(10.14,1.42)
+        (10.14,.74)--(10.14,0)
+        (9.04,2.12)--(9.04,1.145) (9.04,1.015)--(9.04,0);
+  \hfBridge{10.14}{3.25}
+  \hfRv{10.14}{5.67}\hfRv{10.14}{1.08}\hfCv{9.04}{1.08}
+  \foreach \xx/\yy in {1.20/2.05,5.15/7.60,5.85/5.65,5.85/4.45,10.14/7.60,10.14/2.12,9.04/2.12,9.04/0,10.14/0,7.05/0}
+    {\hfDot{\xx}{\yy}}
+\end{tikzpicture}%
+}
+
+\newcommand{\hfYModel}{%
+\begin{tikzpicture}[line width=.56pt,line cap=round,line join=round,
+  every node/.style={font=\small,inner sep=1.3pt}]
+  \draw (0,0)--(2.48,0) (3.67,0)--(14.90,0)
+     (0,2.93)--(2.10,2.93)
+     (1.04,0)--(1.04,1.125) (1.04,1.805)--(1.04,2.93)
+     (2.10,0)--(2.10,1.40) (2.10,1.53)--(2.10,2.93);
+  \hfRv{1.04}{1.465}\hfCv{2.10}{1.465}
+  \node[above] at (1.04,3.05) {$g_{ie}$};
+  \node[above] at (2.10,3.05) {$C_{ie}$};
+  \draw[fill=white] (0,0) circle (1.6pt) (0,2.93) circle (1.6pt);
+  \draw[-Stealth] (.16,2.65)--(.16,.28) node[midway,left] {$\dot U_i$};
+  \draw (3.67,2.93)--(14.90,2.93)
+     (3.67,0)--(3.67,.97) (3.67,1.96)--(3.67,2.93)
+     (3.67,.97)--(3.21,1.465)--(3.67,1.96)--(4.13,1.465)--cycle;
+  \draw[-{Stealth[length=2mm]}] (3.67,1.78)--(3.67,1.15);
+  \node[above] at (3.67,3.05) {$p_1Y_{fe}\dot U_i$};
+  \foreach \x/\lab in {5.17/{G_0},10.08/{p_1^2g_{oe}},13.30/{p_2^2g_{ie}}}{
+   \draw (\x,0)--(\x,1.125) (\x,1.805)--(\x,2.93);
+   \hfRv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \foreach \x/\lab in {8.48/{p_1^2C_{oe}},11.69/{p_2^2C_{ie}},14.90/{C}}{
+   \draw (\x,0)--(\x,1.40) (\x,1.53)--(\x,2.93);
+   \hfCv{\x}{1.465}
+   \node[above] at (\x,3.05) {$\lab$};
+  }
+  \draw (6.64,0)--(6.64,.865) (6.64,2.065)--(6.64,2.93);
+  \hfCoil{6.64}{.865}{1}
+  \node[above] at (6.64,3.05) {$L_{1-3}$};
+  \foreach \x in {1.04,2.10,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{0}
+  }
+  \foreach \x in {1.04,5.17,6.64,8.48,10.08,11.69,13.30}{
+    \hfDot{\x}{2.93}
+  }
+  \hfGnd{2.48}{0}
+  \draw[fill=white] (14.90,2.93) circle (1.7pt) (14.90,0) circle (1.7pt);
+  \node[right] at (14.97,2.93) {$1$};
+  \node[right] at (14.97,0) {$3$};
+\end{tikzpicture}%
+}
+
+\begin{document}
+\input{archive.tex}
+
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\NWPart{5．包络检波失真}{时间常数与交直流负载}
+\NWStep{惰性失真}二极管在包络下降时截止，电容电压经负载缓慢下降。若 $RC$ 过大，电容下降速度跟不上包络，负半周将出现斜线状失真。对 $E(t)=A(1+m\cos\Omega t)$，需要 $E/(RC)\ge -E'$。在下降段取最严格值，有
+\[
+ RC\le\frac{\sqrt{1-m^2}}{m\Omega}\quad(0<m<1).
+\]
+减小 $RC$、减小调制度或降低最高调制频率有帮助，但 $RC$ 又应足够大以滤去载波纹波。
+\NWStep{底部切割失真}后级耦合支路使检波器的交流负载 $R_{\rm ac}$ 通常小于直流负载 $R_{\rm dc}$。包络谷底处若所需交流电流幅度超过直流电流，二极管将连续截止，出现谷底被切平的现象。避免该失真的近似条件为 $m\le R_{\rm ac}/R_{\rm dc}$。提高后级输入电阻、增加缓冲或降低调制度可缓解。若交流负载等于直流负载，这个限制退化为 $m\le1$。
+\NWPart{四、1　高频小信号放大器}{单调谐回路与半功率带宽}
+\NWStep{等效模型}交流电源端为地，集电极接 1，抽头为 2。按紧耦合、单向化、忽略分布电容近似，折合到 1--3 端的两个接入系数为
+\[
+ p_1=\frac{N_{1-3}-N_{2-3}}{N_{1-3}}=1/2,\qquad p_2=\frac{N_{4-5}}{N_{1-3}}=1/5.
+\]
+电压和电流各折合一次，管子导纳乘接入系数平方，跨导电流源只折合一次。令 $\omega_0=2\pi f_0$，$L=L_{1-3}$，并联总电导、总电容为
+\[
+\begin{aligned}
+ G_0&=\frac1{Q_0\omega_0 L}=15.915\,\mu\mathrm S,\quad
+ G_\Sigma=G_0+p_1^2g_{oe}+p_2^2g_{ie}=83.415\,\mu\mathrm S,\\
+ C_\Sigma&=\frac1{\omega_0^2 L}=25.330\,\mathrm{pF},\quad
+ C=C_\Sigma-p_1^2 C_{oe}-p_2^2 C_{ie}=\boxed{6.630\,\mathrm{pF}}.
+\end{aligned}
+\]
+\NWStep{增益与带宽}谐振时总电纳的虚部为零。设次级输出 $\dot U_o=\varepsilon p_2\dot U_{13}$，$\varepsilon=\pm1$ 由绕组极性确定。于是
+\[
+ A_{u0}=-\varepsilon\frac{p_1p_2 y_{fe}}{G_\Sigma},\quad
+ |A_{u0}|\simeq\boxed{33.567},\qquad
+ Q_L=\frac{\omega_0C_\Sigma}{G_\Sigma}\simeq 19.080,\quad
+ \mathrm{BW}_{0.7}\simeq\frac{f_0}{Q_L}=\boxed{0.524\,\mathrm{MHz}}.
+\]
+同向参考即 $\varepsilon=1$ 时相角为 $160^\circ$，交换绕组端点则相角相差 $180^\circ$。按半功率定义检验，$|\omega C_\Sigma-1/(\omega L)|=G_\Sigma$ 给出下、上边频 $9.741$ 和 $10.265\,\mathrm{MHz}$，差值与所求带宽一致。若严格按幅度比 $0.700$，则带宽乘 $\sqrt{0.7^{-2}-1}$，得 $0.535\,\mathrm{MHz}$。
+\end{document}
