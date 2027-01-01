@@ -1,0 +1,152 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{据两份回忆稿重算。直流计算采用长沟道强反型平方律，忽略体效应和沟道长度调制。小信号增益保留有限输出电阻。工艺常数记作 $k'_n=\mu_n C_{\rm ox}$、$k'_p=\mu_p C_{\rm ox}$。}
+
+\NWPart{一、填空}{仅列留存题目}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXlX@{}}
+\toprule 题号 & 答案 & 题号 & 答案\\\midrule
+1 & 电源抑制比 $|A_d/A_s|$ & 2 & 共漏级\\
+3 & 条件不足，见下 & 4 & $|H(j\omega)|^2S(j\omega)$（功率谱）\\
+5 & 减小 & 6 & 非线性\\
+7 & $(kT/qR)\ln N$（结电压差法） & 8 & 共模噪声\\
+9 & 通常减小 & & \\\bottomrule
+\end{tabularx}
+\end{center}
+\NWSolution{1.}{PSRR}设 $A_d$ 为差模增益，$A_s$ 为电源扰动至输出的增益。将扰动折算到输入端，有 $\Delta v_{\rm eq}=A_s\Delta v_s/A_d$，故抑制比为 $|\Delta v_s/\Delta v_{\rm eq}|$。用分贝表示取 $20\log_{10}|A_d/A_s|$，两路电源可分别测量。
+
+\NWSolution{2.}{共漏级驱动}源跟随器输出电阻约 $1/g_m$，可减小负载时间常数 $R_{\rm out}C_L$。共源和共栅级通常从高阻漏端取输出。大信号还要满足 $I=C_L\,\mathrm dv/\mathrm dt$。
+
+\NWSolution{3.}{闭环量}负反馈闭环增益为 $A/(1+A_L)$，仅知 $A_L=A\beta$ 与 $R_{\rm out}$ 无法求 $A$。若求电压取样负反馈的闭环输出阻抗，则为 $R_{\rm out}/(1+A_L)$。
+
+\NWSolution{4.}{谱密度}由 $Y=HX$ 得 $|Y|^2=|H|^2|X|^2$。幅度谱密度则乘 $|H|$。
+
+\NWSolution{5.}{截止频率}由 $2\pi f_T\simeq g_m/(C_{gs}+C_{gd})$，忽略交叠电容且过驱动固定时，$g_m\propto W/L$、$C_{gs}\propto WL$，故缩短沟道可提高 $f_T$。
+
+\NWSolution{6.}{压摆限制}斜率受 $I_{\max}/C_L$ 限制，输入加倍时最大斜率不变，违反齐次性。
+
+\NWSolution{7.}{正温度系数电流}同温匹配结的电流密度比为 $N$ 时，指数律给出 $\Delta V_{BE}=(kT/q)\ln N$。除以 $R$ 得 PTAT 电流。若用亚阈值 MOS，还应计入斜率因子。$N=1$ 时差值为零。
+
+\NWSolution{8.}{共模干扰}差分相减可消去等量同相的扰动，不能消去独立随机噪声。
+
+\NWSolution{9.}{尾源阻抗}单端取样时 $|A_c|\simeq g_mR_D/(1+2g_mr_t)$，尾源电阻 $r_t$ 减小使共模增益增大，CMRR 降低。完全对称的差分读出仍可消去相同的共模分量。
+
+\newpage
+\NWPart{二、简答}{}
+\NWSolution{1.}{共模反馈 CMFB}全差分放大器的差模环只约束两个输出的差。当两输出同时升高时，差不变，但上方管子的电压余量可能耗尽。共模反馈用来把输出平均电压稳定在目标值，保持所需摆幅。
+\NWStep{三个环节}检测器提取 $(v_{o+}+v_{o-})/2$，比较放大器将其与共模基准比较，偏置调节支路同时改变两侧电流。检查反馈方向时，让两输出一起升高，调节动作应使它们回落。还要核实共模环自身稳定性。
+
+\NWSolution{2.}{复制偏置与温度跟随}按图将右支路上、下管记为 $U,D$，其电阻记为 $R_2$、电流为 $I_b$。中支路上管记为 $C$，其源电压为 $V_A$。三只下管共栅电位 $V_G$，右下管栅漏相连。右上管的栅接电阻上端，故
+\[
+ V_b=V_G+V_{GS,U}-I_bR_2,\qquad
+ V_A=V_b-V_{GS,C},\qquad V_{D,\rm ref}=V_G-I_{\rm REF}R_1 .
+\]
+相减后公共项 $V_G$ 消去，
+\[
+ V_A-V_{D,\rm ref}
+ =(V_{GS,U}-V_{GS,C})+(I_{\rm REF}R_1-I_bR_2).
+\]
+若 $U,C$ 的电流密度、体偏置及工艺相近，两管的阈值和迁移率随温度同步变化。若两电阻压降及其温漂也相配，上式近于零，受偏置下管与参考管的漏压跟随，减小镜像误差。
+\NWTip{条件}{题面没有给出完整匹配参数。即使两差项恰好为零，也只说明两个节点等电位，并不保证 $V_b$ 本身的温度系数为零。}
+
+\NWPart{三、MOS 管的宽长比}{}
+\NWSolution{两管}{栅漏短接}下管 $V_{GS,n}=V_{DS,n}=1\,\mathrm V$，上管 $V_{SG,p}=V_{SD,p}=3-1=2\,\mathrm V$。取两管电流大小均为 $50\,\mu\mathrm A$。只要两管均导通且为增强型，就满足饱和条件。由 $I_D=k'(W/L)V_{\rm ov}^2/2$ 得
+\[
+ \boxed{\left(\frac WL\right)_n=\frac{100\,\mu\mathrm A}{k'_n(1\,\mathrm V-V_{Tn})^2}},
+ \qquad
+ \boxed{\left(\frac WL\right)_p=\frac{100\,\mu\mathrm A}{k'_p(2\,\mathrm V-|V_{Tp}|)^2}} .
+\]
+\NWStep{验算}须有 $V_{Tn}<1\,\mathrm V$、$|V_{Tp}|<2\,\mathrm V$。代回两管电流相同，总静态功率 $3\,\mathrm V\times50\,\mu\mathrm A=150\,\mu\mathrm W$。未给工艺参数，数值不唯一。
+
+\NWPart{四、两管串联偏置}{}
+\NWSolution{上下界}{两只 PMOS 同时饱和}记电阻压降 $D=I_{\rm REF}R\ge0$。按上管栅接电阻上端、下管栅接下端，有 $V_{SD,2}=V_{SG,2}-D$，$V_{SD,1}=V_{SG,1}-V_{SG,2}+D$。分别代入 $V_{SD,i}\ge V_{SG,i}-|V_{Tp,i}|$，
+\[
+ \boxed{\max(0,|V_{GS,2}|-|V_{Tp,1}|)\le I_{\rm REF}R\le |V_{Tp,2}|}.
+\]
+下界由上管、上界由下管给出。阈值相同时下界为 $V_{\rm ov,2}$。若下界超过上界就无解，另须检查 $V_{\rm DD}-V_{SG,1}-D$ 足以维持电流源工作。
+
+\newpage
+\NWPart{五、两级放大器}{}
+两级按理想受控电压源串联题给输出电阻建模，输入阻抗取无穷大。令 $R=R_0$、$C=C_0$、$\tau=RC$、$p=s\tau$，两级带符号增益分别为 $a,b$，$|a|=|b|=A>1$。极性不影响第一问的幅值，却会影响第二问的稳定性。
+
+\NWSolution{（1）}{两相同极点}两节点的时间常数分别为 $2RC$ 和 $R(2C)$，故
+\[
+ H(s)=\frac{ab}{(1+2p)^2},\qquad |H(j\omega)|=\frac{A^2}{1+4(\omega\tau)^2}.
+\]
+分别令幅值为 $A^2/\sqrt2$ 和 1，得到
+\[
+ \boxed{\omega_{-3\,\rm dB}=\frac{\sqrt{\sqrt2-1}}{2\tau}},\qquad
+ \boxed{\omega_u=\frac{\sqrt{A^2-1}}{2\tau}}.
+\]
+\NWStep{检查}在单级极点频率 $1/(2\tau)$，每级衰减约 3 dB，总幅值已降至 $A^2/2$，故全系统带宽应更低。两极点重合时不能将直流增益乘带宽直接当作单位增益频率。
+
+\NWSolution{（2）}{跨接 $C_0$}电容电流按从节点流出为正，
+\[
+ \frac{v_X-av_i}{2R}+sCv_X+sC(v_X-v_Y)=0,\qquad
+ \frac{v_Y-bv_X}{R}+2sCv_Y+sC(v_Y-v_X)=0.
+\]
+两式整理成 $(1+4p)v_X-2pv_Y=av_i$、$(1+3p)v_Y=(b+p)v_X$。消元得
+\[
+ H(s)=\frac{a(b+p)}{1+dp+10p^2},\qquad d=7-2b.
+\]
+若第二级反相，$b=-A$、$d=7+2A$，零点为 $A/\tau$，较低极点的角频率为 $2/[(d+\sqrt{d^2-40})\tau]$。在 $d^2\gg40$ 的主极点近似下，忽略高频零极点，得
+\[
+ \boxed{\omega_{-3\,\rm dB}\simeq\frac1{(7+2A)\tau}},\qquad
+ \boxed{\omega_{u,\rm dom}\simeq\frac{\sqrt{A^4-1}}{(7+2A)\tau}}.
+\]
+\NWStep{近似适用范围}后一式仅是主极点外推。大增益下该值约为 $A/(2\tau)$，第二极点却约在 $A/(5\tau)$，故单位增益交点附近需要恢复高频项。令 $z=(\omega\tau)^2$，精确幅值为
+\[
+ |H|^2=\frac{A^2(A^2+z)}{(1-10z)^2+d^2z}.
+\]
+精确带宽和单位增益频率分别取下列方程正根，再算 $\omega=\sqrt z/\tau$，
+\[
+ \begin{aligned}
+ 100z^2+(d^2-20-2/A^2)z-1&=0,\\
+ 100z^2+(d^2-20-A^2)z+1-A^4&=0 .
+ \end{aligned}
+\]
+例如 $A=100$、$b=-100$ 时，精确 $\omega_{-3\,\rm dB}\tau\approx0.004832$、$\omega_u\tau\approx29.14$，主极点外推的 $\omega_u\tau\approx48.31$ 明显偏高。
+\NWTip{另一种极性}{若第二级同相，$d=7-2A$。当 $1<A<3.5$ 时可用上面的精确式，$A=3.5$ 时无阻尼，$A>3.5$ 时系统不稳定，不能直接使用反相补偿的带宽结论。}
+
+\newpage
+\NWPart{六、放大电路的尺寸与跨导}{}
+\NWTip{先核对接线}{按方格稿重绘图，$M_7$ 的栅接本管源极，$V_{SG,7}=0$，增强型 PMOS 截止，不能建立预期工作点。下文按另一份回忆稿所称的威尔逊电流镜作条件解，假设 $M_7,M_8$ 共栅接 $M_7$ 的漏极，$M_9,M_{10}$ 共栅接 $M_{10}$ 的漏极，且镜像比为 1。此接法尚待原图确认。}
+
+\NWSolution{（1）}{由压摆率求尾电流}取从上到下的电流大小为正，令 $I_{11}=I_{\rm SS}$，两侧下拉电流 $I_3=I_4=I_B$。折叠节点和输出节点的电流关系为
+\[
+ I_1+I_2=I_{\rm SS},\qquad I_5=I_B-I_1,\qquad I_6=I_B-I_2,
+\]
+\[
+ C_L\frac{\mathrm dv_o}{\mathrm dt}=I_8-I_6\simeq I_5-I_6=I_2-I_1.
+\]
+平衡时输出电流为零。若 $I_B\ge I_{\rm SS}$ 且各管余量足够，输入对的电流能全部转向一侧，最大输出电流等于 $I_{\rm SS}$。取输出电容为 $C_L$，得到
+\[
+ I_{\rm SS}=C_L\,{\rm SR}=50\frac{C_L}{1\,\mathrm{pF}}\,\mu\mathrm A,\qquad
+ V_{SG,11}=3-1.5=1.5\,\mathrm V .
+\]
+以 $L_{11}=1\,\mu\mathrm m$ 代入平方律即可同时回答两份稿件中的宽度及宽长比问题，
+\[
+ \boxed{\left(\frac WL\right)_{11}=\frac{2 C_L\,{\rm SR}}{k'_p(1.5\,\mathrm V-|V_{Tp}|)^2}},
+ \qquad W_{11}=L_{11}\left(\frac WL\right)_{11}.
+\]
+\NWStep{转向条件}按题给 $V_{b1}$ 和尺寸，$I_B\simeq 2k'_n(1.2\,\mathrm V-V_{Tn})^2$。若 $I_{\rm SS}/2\le I_B<I_{\rm SS}$，由 $0\le I_1,I_2\le I_B$ 得最大差值仅为 $2I_B-I_{\rm SS}$，应改用 $C_L\,{\rm SR}=2I_B-I_{\rm SS}$。若 $I_B<I_{\rm SS}/2$，两路均非负的平衡点不存在。
+
+\NWSolution{（2）}{跨导与输入对尺寸}令 $v_{id}=v_{\rm in1}-v_{\rm in2}$。匹配 PMOS 对的电流增量分别为 $-g_mv_{id}/2$ 与 $+g_mv_{id}/2$。两者在输出相减，故有效跨导为 $g_m$。以 $R_{\rm out}$ 表示输出节点的小信号等效电阻，
+\[
+ \boxed{g_{m1}=g_{m2}\simeq\frac{100}{R_{\rm out}}},\qquad
+ \boxed{\left(\frac WL\right)_{1,2}\simeq\frac{10^4}{k'_p I_{\rm SS}R_{\rm out}^2}} .
+\]
+\NWStep{验算}静态每管 $I_D=I_{\rm SS}/2$，将上式代回 $g_m^2=2k'_p(W/L)I_D$，即得 $g_mR_{\rm out}=100$。忽略体效应且共源点近似交流地时，向下看约为
+\[
+ R_\downarrow\simeq r_{o6}+(1+g_{m6}r_{o6})(r_{o2}\parallel r_{o4}),\qquad
+ R_{\rm out}\simeq R_\downarrow\parallel R_{\rm mirror}.
+\]
+$R_{\rm mirror}$ 取决于镜像接线及左支路负载。$V_{b2}$ 用于校验折叠管的工作区，不能代替输出电阻。原稿宽长比带长度单位，且缺 $C_L$、工艺和输出电阻参数，不能唯一确定尺寸或跨导数值。
+\end{document}

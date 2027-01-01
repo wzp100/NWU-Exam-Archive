@@ -1,0 +1,125 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWPart{一、填空题}{5 题}
+\begin{NWQuickList}
+1 & 约 $1\,\mathrm m$ 至 $1\,\mathrm{mm}$（按 $300\,\mathrm{MHz}$ 至 $300\,\mathrm{GHz}$）\\
+2 & 电感\\
+3 & 基片另一面的大面积金属接地板\\
+4 & 极化方向\\
+5 & $Z_{12}=Z_{21}$\\
+\end{NWQuickList}
+\NWSolution{1.}{自由空间波长}按上述常用微波频段，取 $c\simeq3\times10^8\,\mathrm{m/s}$，用 $\lambda=c/f$ 代入两端频率即得。若课程另定频段边界，应按相同关系换算。
+
+\NWSolution{2.}{短路线}无耗线输入阻抗 $Z_{\rm in}=\mathrm j Z_0\tan(2\pi l/\lambda)$，$0<l<\lambda/4$ 时虚部为正，等效电感。$l=0$ 时直接短路。
+
+\NWSolution{3.}{微带线}窄金属带与背面接地板构成信号及回流路径。介质上方一般为空气，场分布不均匀，主模通常按准 TEM 近似。
+
+\NWSolution{4.}{波导扭转}截面绕传播轴逐渐旋转，主模横向电场方向随之转动。若只改变传播路径方向，通常用弯波导。
+
+\NWSolution{5.}{互易性}交换激励端与开路测量端，转移阻抗相同。互易并不要求两端口的自阻抗 $Z_{11}$、$Z_{22}$ 相同。
+
+\NWPart{二、单选题}{10 题}
+\NWQuick{10}{1&2&3&4&5&6&7&8&9&10}{D&2&C（有条件）&B&D&$(1+\varepsilon_r)/2$&B&A&D&B}
+\NWSolution{1.}{双横向场}取 $z$ 为传播方向，TEM 同时满足 $E_z=H_z=0$。只要求其中之一为零还可能是 TE 或 TM 模。
+
+\NWSolution{2.}{驻波比}负载反射系数为 $(100-50)/(100+50)=1/3$，所以 $\rho=(1+|\Gamma|)/(1-|\Gamma|)=2$。纯电阻负载大于 $Z_0$ 时也可直接算 $100/50=2$。
+
+\newpage
+\NWContinue{二、单选题}
+\NWSolution{3.}{全反射条件}按题面“纯驻波”理解。无耗线上的纯驻波要求 $|\Gamma|=1$。短路、开路、纯电抗均全反射。C 仅在指含非零电阻分量的复阻抗时符合题意。若照字面取“任意复数”，纯虚阻抗也包含在内，因而没有严谨的唯一选项。
+
+\NWSolution{4.}{圆波导主模}圆波导的最低截止模为 $\mathrm{TE}_{11}$，对应矩形波导主模 $\mathrm{TE}_{10}$。圆波导的模式序号取决于角向分布和径向特征根，不能照搬矩形波导的下标。
+
+\NWSolution{5.}{带状线}中心带与接地平面之间填充均匀介质，允许传播严格 TEM 模。题一所述微带线介质分布不同，通常只近似 TEM。
+
+\NWSolution{6.}{填充因子}按 $\varepsilon_{\rm eff}=1+q(\varepsilon_r-1)$，令 $q=0.5$ 得 $(1+\varepsilon_r)/2$。当 $q$ 从 0 变到 1 时，两端点分别为空气和基片的相对介电常数。
+
+\NWSolution{7.}{开路阻抗}求 $Z_{ij}=V_i/I_j$ 时令其余端口电流为零，即开路。短路条件用于测量导纳参数。
+
+\NWSolution{8.}{消除反射}负载匹配使 $Z_L=Z_0$，故 $\Gamma_L=0$。仅信源匹配只能吸收返回信源的波，并不能阻止负载处的第一次反射。
+
+\NWSolution{9.}{按频带分路}多工器各支路通过不同频带，反向可合路。调配器用于调阻抗，终端负载用于吸收功率。C 项字迹不清，仅就可辨选项选 D。
+
+\NWSolution{10.}{展宽匹配带宽}多阶梯变换器用多节不同阻抗线段，使各阶梯反射在一定频带内相互抵消。单节四分之一波变换器一般只在设计频率附近匹配，环行器用于定向传输。
+
+\NWPart{三、简答题}{}
+\NWSolution{1.}{圆波导面简并}当角向序号 $m>0$ 时，同一径向模式可以具有 $\cos m\phi$ 和 $\sin m\phi$ 两个相互独立的场分布。由于旋转对称性，二者截止频率与传播常数相同。例如 $\mathrm{TE}_{11}$ 的两种正交极化。$m=0$ 时没有这对独立分布。
+
+\NWSolution{2.}{偶模激励}对称双线相对参考地施加等幅同相信号。两线电压相同，电位关于对称面偶对称，法向电场为零，该面可按理想磁壁处理。反相等幅激励对应奇模。
+
+\NWSolution{3.}{衰减元件}以规定衰减量吸收部分入射功率，用于调节信号电平、保护测量端或减轻反射影响。匹配条件下 $A_{\rm dB}=10\log_{10}(P_{\rm in}/P_{\rm out})$，例如 10 dB 对应输出功率为输入的十分之一。
+
+\newpage
+\NWContinue{三、简答题}
+\NWSolution{4.}{Smith 阻抗圆图}可在归一化阻抗和反射系数间换算，求驻波比、沿线阻抗或匹配位置。令 $z=Z/Z_0$，由 $\Gamma=(z-1)/(z+1)$ 得短路、匹配、开路点分别在 $-1,0,+1$。三点位置见下图。
+
+\begin{NWFigure}{第 4 题。实轴向右，虚轴向上。仅绘单位圆和一条等电阻圆。}
+\begin{tikzpicture}[font=\small,>=Stealth,x=1.57cm,y=1.57cm]
+\draw[thick](0,0)circle(1);
+\draw[dashed](.5,0)circle(.5);
+\draw[->](-1.27,0)--(1.85,0)node[right]{$\operatorname{Re}\Gamma$};
+\draw[->](0,-1.1)--(0,1.17)node[right]{$\operatorname{Im}\Gamma$};
+\foreach \x in {-1,0,1}\fill (\x,0) circle(1.6pt);
+\node[above left]at(-1,0){短路 $-1$};
+\node[above right]at(1,0){开路 $+1$};
+\draw(0,0)--(-.80,-.78)node[left]{匹配 $0$};
+\end{tikzpicture}
+\end{NWFigure}
+\NWPart{四、二端口网络}{}
+\NWSolution{传输矩阵}{两端各并联 $Y$}令两端口电流均指向网络内部，按 $(V_1,I_1)^{\mathsf T}=[A](V_2,-I_2)^{\mathsf T}$ 定义。沿输入到输出方向按顺序相乘，
+\[
+ [A]=\begin{pmatrix}1&0\\Y&1\end{pmatrix}
+ \begin{pmatrix}1&Z\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\Y&1\end{pmatrix}
+ =\boxed{\begin{pmatrix}1+ZY&Z\\2Y+ZY^2&1+ZY\end{pmatrix}} .
+\]
+对角元相等，行列式为 $1$，符合对称互易网络。若右侧向外为电流正方向，右端向量改用 $(V_2,I_2)^{\mathsf T}$，矩阵相同。
+
+\NWPart{五、矩形波导}{}
+\NWSolution{单模范围}{截止频率}空气填充时 $f_{c,mn}=(c/2)\sqrt{(m/a)^2+(n/b)^2}$。代入 $a=0.023\,\mathrm m$、$b=0.010\,\mathrm m$ 得 $f_{c,10}=6.522$、$f_{c,20}=13.043$、$f_{c,01}=15.000$，单位均为 GHz。两下标均非零的模式截止频率更高，且空心波导无 TEM 模。取不含截止点的开区间，$\boxed{6.52<f/\mathrm{GHz}<13.04}$（端点取近似值）。
+
+\NWPart{六、传输线匹配}{}
+\NWSolution{并联短路线}{先消电纳，再变换电阻}取 $\beta=2\pi/\lambda$。负载导纳 $Y_L=(0.005+\mathrm j0.005)\,\mathrm S$，短路支线导纳 $Y_s=-\mathrm j\cot(\beta l)/50\,\mathrm S$。虚部相消要求 $\cot(\beta l)=1/4$，所以
+\[
+ \boxed{l=\frac{\lambda}{2\pi}\arctan4+n\frac\lambda2,\quad n=0,1,2,\ldots}
+\]
+最短约 $0.2110\lambda$。并联等效电阻 $R=1/0.005=200\,\Omega$，故 $\boxed{Z_{01}=\sqrt{50\times200}=100\,\Omega}$。验算变换器输入阻抗 $100^2/200=50\,\Omega$。
+
+\newpage
+\NWPart{七、微带等功率分配器}{}
+\NWSolution{结构}{两路等分 Wilkinson 功分器}以设计中心频率 $f_0$ 为准，三个端口均接 $Z_0=50\,\Omega$ 线。输入端在 T 形接点分成两条相同的四分之一导波波长支路。在两个支路的输出端间跨接隔离电阻 $R$。下图是微带顶层走线示意，基片背面为整片地。
+\begin{NWFigure}{等长等阻抗双支路。黑点表示电连接，电阻直接跨接两输出端。}
+\begin{tikzpicture}[font=\small]
+\draw[line width=2.5pt,ink] (0,0)--(2.4,0);
+\draw[line width=1.35pt,ink] (2.4,0)--(3.8,1.55)--(8,1.55)--(9.3,1.05)
+ (2.4,0)--(3.8,-1.55)--(8,-1.55)--(9.3,-1.05);
+\draw[line width=2.5pt,ink](9.3,1.05)--(12,1.05) (9.3,-1.05)--(12,-1.05);
+\draw[thick](9.3,1.05)--(9.3,.44) (9.12,.44)rectangle(9.48,-.44)
+ (9.3,-.44)--(9.3,-1.05);
+\foreach \x/\y in {2.4/0,9.3/1.05,9.3/-1.05}\fill (\x,\y) circle(2.2pt);
+\node[left]at(0,0){1};\node[right]at(12,1.05){2};\node[right]at(12,-1.05){3};
+\node[above]at(1.2,0){$50\,\Omega$};
+\foreach \y in {-1.05,1.05}\node[above]at(10.8,\y){$50\,\Omega$};
+\node[above]at(5.9,1.55){$Z_t=70.71\,\Omega,\quad\ell=\lambda_g/4$};
+\node[below]at(5.9,-1.55){$Z_t=70.71\,\Omega,\quad\ell=\lambda_g/4$};
+\node[left]at(9.10,0){$R=100\,\Omega$};
+\end{tikzpicture}
+\end{NWFigure}
+
+\NWSolution{支路阻抗}{由端口 1 输入}两支路对称，输出等幅同相，隔离电阻两端无电压。每支路终接 $Z_0$，变换至分叉点的阻抗为 $Z_t^2/Z_0$。两支路并联应等于 $Z_0$，于是
+\[
+ \frac{Z_t^2}{2Z_0}=Z_0,\qquad \boxed{Z_t=\sqrt2\,Z_0=70.71\,\Omega}.
+\]
+每路输入阻抗为 $100\,\Omega$，两路并联正好为 $50\,\Omega$。忽略损耗时各路分得一半功率，对应 $10\log_{10}(1/2)\simeq-3.01\,\mathrm{dB}$。
+
+\NWSolution{隔离电阻}{从两输出端分解激励}奇模时两个输出端等幅反相，分叉点为虚地。四分之一波长线将短路变为开路，电阻中点也是虚地，每端只看到 $R/2$。令 $R/2=Z_0$，得 $\boxed{R=100\,\Omega}$。偶模时电阻中无电流，每路分担输入端负载，支路远端等效为 $2Z_0$，变换后为 $Z_t^2/(2Z_0)=Z_0$。奇偶模均匹配，单独从一个输出端入射时另一个输出端没有耦合波。
+
+\NWTip{物理尺寸}{每支路线长约为 $c/(4f_0\sqrt{\varepsilon_{\rm eff}})$，应按该支路的有效介电常数计算。题面没有设计频率、介质厚度和介电常数，无法确定实际线宽、线长。若只用 T 形分叉并去掉隔离电阻，仍可从端口 1 等分功率，但输出端缺少上述隔离机制。}
+\end{document}

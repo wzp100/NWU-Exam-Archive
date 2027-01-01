@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWPart{一、名词解释}{}
+\NWSolution{1.}{量子阱}用较高势垒夹住一薄层材料，载流子在垂直层面的方向受限并形成离散能级，在层内仍可近似自由运动，形成二维子带。以无限深方阱为例，限域能 $E_n=\pi^2\hbar^2 n^2/(2m^*L^2)$，阱宽减半时同一子带的限域能变为四倍。
+
+\NWSolution{2.}{半导体固溶体}不同组分在一定成分区间组成均一晶相。例如 $\mathrm{Al}_x\mathrm{Ga}_{1-x}\mathrm{As}$ 中部分 Ga 位置由 Al 占据。改变组分可以调节带隙和异质结带阶，$x=0,1$ 分别对应 GaAs 和 AlAs。
+
+\NWSolution{3.}{HEMT}高电子迁移率晶体管。以调制掺杂的 AlGaAs/GaAs 异质结为例，供体位于势垒层，电子转移到 GaAs 侧的界面势阱中形成二维电子气。沟道与电离杂质空间分离，散射减少。栅压控制沟道面密度，从而改变漏电流。
+
+\NWSolution{4.}{辐射跃迁}电子在能态之间跃迁并发射或吸收光子。直接跃迁中 $h\nu$ 近似等于两态能量差。自发和受激辐射均发射光子，受激辐射可为激光器提供增益。
+
+\NWSolution{5.}{导热机制}晶格振动和载流子均能传热，$\kappa=\kappa_{\rm ph}+\kappa_{\rm el}$。普通非简并半导体通常以声子导热为主，$\kappa_{\rm ph}\simeq C_V\bar v\ell/3$。体积热容与声速一定时，缺陷和边界散射使平均自由程 $\ell$ 缩短，热导率下降。
+
+\NWPart{二、简答}{}
+\NWSolution{1.}{同质结和异质结}同质结两侧为同一种半导体，掺杂不同引起能带弯曲，理想情况下带边连续。异质结两侧材料不同，电子亲和能和带隙的差异可在界面产生导带、价带带阶。两种结热平衡时费米能级均水平。
+\begin{NWFigure}{热平衡能带示意。点线标界面，虚线为 $E_F$。右图示例的右侧材料带隙较宽。}
+\begin{tikzpicture}[x=1cm,y=.85cm,font=\footnotesize,>=Stealth]
+\foreach \dx/\title in {0/同质结,7.6/异质结}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[->](0,0)--(6.7,0)node[right]{$x$};
+\draw[->](0,0)--(0,4.35)node[above]{$E$};
+\draw[densely dotted](3.1,0)--(3.1,4.15);
+\draw[dashed](.12,1.95)--(6.05,1.95)node[right]{$E_F$};
+\node at(1.5,3.98){n 区};\node at(4.8,.55){p 区};
+\node at(3.1,-.46){\title};
+\node[above]at(.82,2.16){$E_C$};\node[above]at(.82,.50){$E_V$};
+\end{scope}}
+\foreach \dy in {0,1.66}{
+\draw[very thick,ink](.15,.5+\dy)--(1.55,.5+\dy)
+ ..controls(2.80,.5+\dy)and(3.40,1.71+\dy)..(4.65,1.71+\dy)--(6.05,1.71+\dy);}
+\begin{scope}[shift={(7.6,0)}]
+\foreach \dy/\dstep in {0/-.25,1.66/.30}{
+\draw[very thick,ink](.15,.50+\dy)--(1.55,.50+\dy)
+ ..controls(2.35,.50+\dy)and(2.8,.92+\dy)..(3.1,1.20+\dy)
+ --(3.1,1.20+\dy+\dstep)
+ ..controls(3.55,1.62+\dy+\dstep)and(3.92,2.01+\dy+\dstep)..(4.74,2.01+\dy+\dstep)
+ --(6.05,2.01+\dy+\dstep);}
+\end{scope}
+\end{tikzpicture}
+\end{NWFigure}
+
+\newpage
+\NWContinue{二、简答}
+\NWSolution{2.}{光吸收途径}未给教材分类，按参与吸收的电子态举出四类。带间本征吸收使电子由价带进入导带，间接带隙材料通常还需声子参与。激子吸收形成束缚电子空穴对，吸收峰可低于带隙。杂质吸收涉及局域能级与能带之间的跃迁。自由载流子吸收使载流子在同一能带内获得能量，一般需要散射提供动量。
+\NWTip{另一种分类}{若课程把激子吸收并入带边本征吸收，常另列晶格吸收，即红外光激发能与电场耦合的晶格振动。两种分法所用的分类层次不同。}
+
+\NWSolution{3.}{HBT 的平衡能带}异质结双极型晶体管至少有一个结由不同半导体构成。以下以宽带隙 n 型发射区、窄带隙 p 型基区和同基区材料的 n 型集电区为例。发射结有带阶，集电结带边连续。热平衡时只有一个费米能级，没有净电流。
+\begin{NWFigure}{单异质结 NPN 型 HBT 的热平衡示意。能量向上，位置向右，带阶和层宽未按比例绘制。}
+\begin{tikzpicture}[x=1.12cm,y=.95cm,font=\small,>=Stealth]
+\draw[->](0,0)--(12.25,0)node[right]{$x$};
+\draw[->](0,0)--(0,4.75)node[left]{$E$};
+\foreach \x in {4,8}\draw[dotted](\x,0)--(\x,4.45);
+\node at(2,4.45){发射区 n};\node at(6,4.45){基区 p};\node at(10,4.45){集电区 n};
+\draw[dashed](.15,2.43)--(11.4,2.43)node[right]{$E_F$};
+\foreach \off/\jump/\name in {0/.60/E_V,2.45/-.30/E_C}{
+\draw[very thick,ink](.15,.30+\off)--(2.2,.30+\off)
+ ..controls(2.96,.30+\off)and(3.62,.96+\off)..(4,1.35+\off)
+ --(4,1.35+\off+\jump)
+ ..controls(4.31,1.66+\off+\jump)and(4.77,1.71+\off+\jump)..(5.2,1.71+\off+\jump)
+ --(6.76,1.71+\off+\jump)
+ ..controls(7.86,1.71+\off+\jump)and(8.14,.54+\off+\jump)..(9.24,.54+\off+\jump)
+ --(11.4,.54+\off+\jump)node[right]{$\name$};}
+\end{tikzpicture}
+\end{NWFigure}
+正向有源工作时，宽带隙发射区的价带势垒可抑制空穴从基区反注入，提高发射效率。此时结上已有偏压，不能再把平衡图中的水平费米能级当作工作状态下的准费米能级。
+
+\NWSolution{4.}{“光电池发光”的两种理解}若按字面指光电池在正向偏置下的电致发光，注入电子和空穴辐射复合产生光。注入电流、材料带隙、非辐射复合、温度、接触及串联电阻和出光效率都影响亮度分布。相同注入条件下，缺陷增强非辐射复合通常使相应区域变暗。
+
+若实际问光电池的光生电压或输出功率，应考虑入射光谱与强度、带隙、表面反射、载流子寿命和收集效率、串并联电阻、温度及负载。开路时电流为零，短路时电压为零，两者的外部输出功率都为零。
+
+\newpage
+\NWPart{三、计算}{}
+\NWSolution{1.}{选择定则}只留下题名，不能唯一确定所指跃迁。电偶极近似下，先检查能量守恒，再看矩阵元 $\langle f|\boldsymbol e\cdot\boldsymbol r|i\rangle$ 是否为零，$\boldsymbol e$ 表示光的偏振。以理想无限深量子阱为例，
+\[
+ \phi_n(z)=\sqrt{2/L}\sin(n\pi z/L),\qquad 0<z<L .
+\]
+\NWStep{带间跃迁}若电子、空穴包络具有相同边界，且布洛赫部分允许跃迁，则包络重叠 $\int_0^L\phi_m^*(z)\phi_n(z)\,\mathrm dz=\delta_{mn}$，相同子带序号才有非零重叠。
+\NWStep{同带子带间跃迁}取沿阱宽方向的偏振，$m\ne n$ 时由积化和差得
+\[
+ \langle m|z|n\rangle=\frac{L}{\pi^2}
+ \left(\frac{(-1)^{m-n}-1}{(m-n)^2}-\frac{(-1)^{m+n}-1}{(m+n)^2}\right).
+\]
+因此 $m+n$ 为奇数时允许，偶数时禁戒。例如 $1\to2$ 的矩阵元为 $-16L/(9\pi^2)$，$1\to3$ 为零。若原题指体材料带间跃迁，则还应考虑晶体动量，直接跃迁近似保持波矢不变，间接跃迁通常需要声子补偿动量差。
+
+\NWSolution{2.}{霍尔符号与浓度}在单一多数载流子主导、霍尔因子取 1 的近似下，$R_H<0$ 表明电子主导，判为 n 型。若测得霍尔系数的大小，可直接用 $n=1/(q|R_H|)$。只给负号时，应结合电阻率。
+
+设样品沿电流方向长 $L$、宽 $w$、厚 $d$，均用厘米，测得纵向电阻为 $R$。由 $R=\rho L/(wd)$ 和 $\sigma=1/\rho=qn\mu_n$ 得
+\[
+ \boxed{n=\frac{L}{Rwdq\mu_n}=\frac{1}{\rho q\mu_n}} .
+\]
+\NWTip{原附例题与现存条件}{原附例题的解答行写有 $\rho=15\,\Omega\cdot\mathrm{cm}$，但数据行缺少尺寸和电阻，无法从题面核出这个数。以下只复算该例，不能将其数值当作缺失原题的唯一答案。}
+\[
+ n=\frac{1}{15\times1.6\times10^{-19}\times1000}
+ \approx4.17\times10^{14}\,\mathrm{cm^{-3}} .
+\]
+代回得 $\sigma\simeq0.0667\,\mathrm{S/cm}$，倒数约为 $15\,\Omega\cdot\mathrm{cm}$。
+
+\NWStep{双载流子情形}若电子和空穴都不可忽略，低场近似下
+\[
+ R_H=\frac{p\mu_p^2-n\mu_n^2}{q(p\mu_p+n\mu_n)^2}.
+\]
+代入迁移率，负号只表示 $p<4n$，既不能据此断定 $n>p$，也不能唯一求出两种浓度。
+
+\newpage
+\NWPart{四、开放题}{示例作答}
+\NWSolution{1.}{异质结激光器与超注入}以双异质结为例，两侧宽带隙包层夹住窄带隙有源层。正偏时电子、空穴从两侧注入，带阶限制它们向包层逸出。窄带隙区的注入载流子浓度在适当条件下能超过宽带隙注入区相应的自由载流子浓度，这称为超注入。若有源层折射率较高，还能把光场限制在有源层附近，提高光场与载流子的重叠。
+\begin{NWFigure}{双异质结截面示意。上下箭头表示注入，水平箭头表示腔内传播和出光。}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\draw(0,0) rectangle(12,2.65) (0,.98)--(12,.98) (0,1.67)--(12,1.67);
+\foreach \x in {0,12}\draw[ultra thick](\x,.15)--(\x,2.5);
+\node at(6,2.15){宽带隙 p 型包层};
+\node at(6,1.33){窄带隙有源层};
+\node at(6,.48){宽带隙 n 型包层};
+\foreach \x in {2,10}\draw[->](\x,2.25)--(\x,1.42);
+\foreach \x in {2,10}\draw[->](\x,.39)--(\x,1.23);
+\node[right]at(2.12,2.2){空穴};\node[right]at(2.12,.45){电子};
+\draw[<->,thick](.25,1.33)--(1.7,1.33);
+\draw[<->,thick](7.7,1.33)--(9.7,1.33);
+\draw[->,thick](10.3,1.33)--(13,1.33)node[right]{出光};
+\end{tikzpicture}
+\end{NWFigure}
+当准费米能级分离足以产生净光增益，受激辐射可在谐振腔内放大。令光限制因子为 $\Gamma$、材料增益为 $g$、内损耗系数为 $\alpha_i$、腔长为 $L$，两端功率反射率为 $R_1,R_2$。激射阈值对应一次往返的强度倍率等于 1，
+\[
+ R_1R_2 e^{2(\Gamma g_{\rm th}-\alpha_i)L}=1,\qquad
+ \Gamma g_{\rm th}=\alpha_i+\frac1{2L}\ln\frac1{R_1R_2}.
+\]
+若两端反射率趋近 1，镜面损耗趋近零，阈值仍要补偿内部损耗。
+
+\NWSolution{2.}{GaN 发光二极管}正偏降低结势垒，电子和空穴进入有源区并自发辐射复合。GaN 为直接带隙材料，光子能量近似取跃迁能量。由 $\lambda=hc/E_\gamma$，室温下纯 GaN 按 $3.4\,\mathrm{eV}$ 估算，得到 $1240/3.4\approx365\,\mathrm{nm}$，在近紫外区。常见蓝光器件采用 InGaN/GaN 量子阱，借组分和阱宽调节发光能量。蓝光再经荧光粉部分转换并混合可得白光。
+
+\NWSolution{3.}{化合物半导体示例}GaAs 是直接带隙的 III–V 族半导体。用它制造 PIN 光电二极管时，入射光子在吸收区产生电子空穴对，结电场将其分离并输送到两侧电极。在无内部增益且量子效率为 $\eta$ 时，每秒入射 $P/(h\nu)$ 个光子，有 $I_{\rm ph}\simeq q\eta P/(h\nu)$。
+\NWStep{应用与检验}按室温带隙 $1.42\,\mathrm{eV}$ 估算，吸收长波边约 $873\,\mathrm{nm}$，可用于 $850\,\mathrm{nm}$ 短距光通信接收。$850\,\mathrm{nm}$ 光子能量约 $1.46\,\mathrm{eV}$，大于带隙，符合带间吸收条件。
+\end{document}
