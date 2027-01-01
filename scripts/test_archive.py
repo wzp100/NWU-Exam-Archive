@@ -2,7 +2,38 @@
 import unittest
 from pathlib import Path
 
+from exam_paths import exam_path
 from archive import anchor, catalog_page, heading, readme_table, table, title, variant_label
+
+
+class ArchivePathTest(unittest.TestCase):
+    def test_archive_layout(self):
+        row = dict(id='layout', year='2021–2022', term=1, exam='期末', variant='A')
+        cases = [
+            ('基础物理实验（南校区）', '基础物理实验', '南校区'),
+            ('面向对象程序设计（C++）', '面向对象程序设计', 'CPP'),
+            ('面向对象程序设计（双语）', '面向对象程序设计', '双语'),
+            ('微积分（第一层次）', '微积分', '第一层次'),
+            ('数学分析Ⅲ', '数学分析', 'Ⅲ'),
+            ('传感器原理及应用', '传感器原理及应用', ''),
+            ('传感器原理与应用', '传感器原理与应用', ''),
+        ]
+        for course, parent, label in cases:
+            stem = f'exams/{parent}/2021-2022学年/第1学期/期末/'
+            expected = stem + (label + '/' if label else '') + 'A卷'
+            self.assertEqual(exam_path(dict(row, course=course), 'paper'), expected)
+            self.assertEqual(exam_path(dict(row, course=course), 'answer'), expected+'参考答案')
+
+    def test_unspecified_and_midterm(self):
+        row = dict(id='mid', course='数学分析', year='学年待核', term=None,
+                   exam='期中', variant='未列卷别', tag='2022级')
+        stem = 'exams/数学分析/学年待核/学期未列/期中/2022级/'
+        self.assertEqual(exam_path(row, 'paper'), stem+'试卷')
+        self.assertEqual(exam_path(row, 'answer'), stem+'参考答案')
+        for change in [dict(variant='B'), dict(exam='本科考试', variant='A'),
+                       dict(year='2023年'), dict(tag='../层次')]:
+            with self.assertRaises(ValueError):
+                exam_path(dict(row, **change), 'paper')
 
 
 class VariantTest(unittest.TestCase):

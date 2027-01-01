@@ -1,0 +1,217 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\input{../../../../../../../common/exam-v2.tex}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\small,xleftmargin=1.4em,baselinestretch=1.03}
+
+\begin{document}
+\input{archive.tex}
+\NWField{总分}{15mm}
+\NWInstruction{请将所有题目的答案书写在答题纸上！}
+\NWNote{文件名标为 2019--2020，按原第 3、5 页卷头编目。第 1 页首行略虚，填空第 1 题以及第 5 题“返回相关资源”按可见字形暂读。}
+\NWPart{一、填空题}{每空 1 分，共 20 分}
+\begin{enumerate}[leftmargin=2em,label=\arabic*．,itemsep=9pt]
+\item 面向对象技术最核心的特征是 \NWBlank[20mm]、\NWBlank[20mm] 和 \NWBlank[20mm]。
+\item C++ 是一种混合的面向对象程序设计语言，支持 \NWBlank[20mm]、\NWBlank[20mm]、面向对象和 \NWBlank[20mm] 程序设计方法。
+\item 两种类型说明符 \NWBlank[20mm] 和 \NWBlank[20mm] 可以让编译器推断出类型信息。
+\item C++ 函数的参数传递方式有 \NWBlank[20mm] 和 \NWBlank[20mm] 两种。
+\item 类的 \NWBlank[20mm] 在创建对象时被自动调用，负责对象的初始化，\NWBlank[20mm] 负责在对象生存期结束时返回相关资源和自动释放资源。
+\item \NWBlank[20mm] 是复用已有类的实现的机制，\NWBlank[20mm] 是复用已有类的接口的机制。
+\item 在任何需要基类对象的地方，都可以由其 \NWBlank[20mm] 的对象代替。
+\item C++ 中提供了四个显式类型转换运算符，其中 \NWBlank[20mm] 适用于类层次中安全的向下类型转换。
+\item C++ 通过 \NWBlank[20mm] 和 \NWBlank[20mm] 实现多态性。
+\item \NWBlank[20mm] 可以实现通用算法，\NWBlank[20mm] 可以定义通用的数据结构。
+\end{enumerate}
+
+\newpage
+\NWPart{二、判断题}{每题 1 分，共 10 分}
+正确的答“$\surd$”，错误的答“$\times$”并改正。
+\begin{enumerate}[leftmargin=2em,label=\arabic*．,itemsep=2pt]
+\item C++ 程序由多个文件构成，包括源文件和头文件，程序以源文件为单位进行编译。\NWPick\NWSpace{7mm}
+\item cin 和 cout 是 C++ 标准库中预定义的两个函数，分别用来进行输入和输出。\NWPick\NWSpace{7mm}
+\item C++ 中可以使用指针与 new 和 delete 两个运算符进行动态存储空间管理，其中 new 的功能与 C 的库函数 malloc() 相同。\NWPick\NWSpace{7mm}
+\item inline 函数可以在调用点进行代码展开，既有函数的安全性，又有宏的效率，适用于复杂的大函数。\NWPick\NWSpace{7mm}
+\item 一个类如果只有成员函数，不包含任何数据成员，那么该类对象在内存中的字节数为 0。\NWPick\NWSpace{7mm}
+\item 为了不破坏类的封装性，C++ 语法规定，任何非成员函数都不能访问类中的私有数据。\NWPick\NWSpace{7mm}
+\item const 限定的成员函数不会修改数据成员的值，只能被 const 对象调用，不能被非 const 对象调用。\NWPick\NWSpace{7mm}
+\item 如果类中没有定义默认构造函数，编译器在需要时会自动合成一个默认构造函数，保证对象能进行默认初始化。\NWPick\NWSpace{7mm}
+\item 构造函数和析构函数不能定义为虚函数。\NWPick\NWSpace{7mm}
+\item 虚基类可以避免因同一个基类被间接地多次继承而引起的二义性问题。\NWPick\NWSpace{7mm}
+\end{enumerate}
+
+\NWNote{原第 1 页判断题第 6 至 10 题行首局部裁切，按两份照片中的残字及上下文补读，未采用手写批注。}
+\newpage
+\NWPart{三、分析程序}{共 20 分}
+\NWItem{1.}写出程序的输出结果（5 分）。
+\begin{Code}
+#include <iostream>
+#include <string>
+using namespace std;
+string& longerString(string &sa, string &sb) {
+    return sa.size() > sb.size() ? sa : sb;
+}
+int main() {
+    string s1 = "car", s2 = "near";
+    longerString(s1, s2)[0] = 'f';
+    cout << s1 << " " << s2 << endl;
+}
+\end{Code}
+\NWSpace{14mm}
+\NWItem{2.}写出程序的输出结果（5 分）。
+\begin{Code}
+#include <iostream>
+using namespace std;
+class X {
+    int a=1, b=2;
+public:
+    X(int m, int n): a(m), b(n) { cout << "X(int,int)" << endl; }
+    X(int m) : X(m, 3) { cout << "X(int)" << endl; }
+    X() : X(4) { cout << "X()" << endl; }
+    ~X() { cout << "~X()" << a << "," << b << endl; }
+};
+int main() {
+    cout << "one: " << endl;
+    X one(5, 6);
+    cout << "two: " << endl;
+    X two;
+}
+\end{Code}
+\NWNote{原第 2 页单参构造函数委托实参末位失焦，暂读为 3，亦可能为 1。}
+\NWSpace{26mm}
+\newpage
+\NWContinue{三、分析程序}
+\NWItem{3.}写出程序的输出结果（5 分）。
+\begin{Code}
+#include <iostream>
+using namespace std;
+class Y {
+    int m;
+    static int count;
+public:
+    Y(int v = 0) : m(v)
+    { count++; cout << "Y()" << endl; }
+    Y(const Y& obj) : m(obj.m)
+    { count++; cout << "Y(Y&)" << endl; }
+    Y& operator=(const Y& obj) {
+        m = obj.m; cout << "operator=()" << endl;
+        return *this;
+    }
+    ~Y() { count--; }
+    static int getCount() { return count; }
+};
+int Y::count = 0;
+void f(Y& obj) { cout << "f:" << Y::getCount() << endl; }
+Y g() {
+    Y obj;
+    cout << "g:" << Y::getCount() << endl;
+    return obj;
+}
+int main() {
+    cout << "before:" << Y::getCount() << endl;
+    Y a;
+    Y b = a;
+    f(a);
+    b = g();
+    cout << "after:" << Y::getCount() << endl;
+    return 0;
+}
+\end{Code}
+\NWSpace{39mm}
+\newpage
+\NWContinue{三、分析程序}
+\NWItem{4.}写出程序的输出结果（5 分）。
+\begin{Code}
+#include <iostream>
+using namespace std;
+class Base {
+public:
+    virtual void foo() {
+        goo();
+        hoo();
+        cout << "Base::foo" << endl;
+    }
+    virtual void goo() { cout << "Base::goo" << endl; }
+    void hoo() { cout << "Base::hoo" << endl; }
+};
+class Derived : public Base {
+    void goo() { cout << "Derived::goo" << endl; }
+    void hoo() { cout << "Derived::hoo" << endl; }
+};
+int main() {
+    cout << "1:" << endl;
+    Base b;
+    b.foo();
+    cout << "2:" << endl;
+    Derived d;
+    d.foo();
+    cout << "3:" << endl;
+    Base* pb = &d;
+    pb -> foo();
+\end{Code}
+\NWSpace{39mm}
+\NWNote{照片第 4 页可见页底横线，程序止于最后一次调用，未见 main 的右花括号。}
+\newpage
+\NWPart{四、按要求完成第 1 至 5 处的语句或代码}{每题 3 分，共 15 分}
+\begin{enumerate}[leftmargin=2em,label=\arabic*．]
+\item \texttt{string line; \ldots}\quad 将 line 的内容改成全部字母大写，语句为\underline{\makebox[15mm]{\textcircled{\scriptsize 1}}}。\NWSpace{15mm}
+\item \texttt{vector<int> vec; \ldots}\quad 反序显示 vec 的所有元素，中间用空格隔开，语句为\underline{\makebox[15mm]{\textcircled{\scriptsize 2}}}。\NWSpace{20mm}
+\item 为类 A 重载 I/O 流输入运算符和输出运算符，运算符函数的原型为\underline{\makebox[15mm]{\textcircled{\scriptsize 3}}}。\NWSpace{15mm}
+\item 禁止复制 B 类的对象，代码为 \texttt{class B\{ }\underline{\makebox[15mm]{\textcircled{\scriptsize 4}}}\texttt{ \};}。\NWSpace{15mm}
+\item 将类 C 定义为抽象类，代码为 \texttt{class C \{ }\underline{\makebox[15mm]{\textcircled{\scriptsize 5}}}\texttt{ \};}。\NWSpace{10mm}
+\end{enumerate}
+\NWPart{五、编程题}{共 35 分}
+\NWItem{1.}（13 分）设计并实现一个平面点类 Point，要求
+
+\begin{enumerate}[leftmargin=2em,label=（\arabic*）]
+\item 用 x、y 两个坐标值表示一个点。
+\item 正确初始化每个点，默认坐标值为原点。
+\item 计算当前点到原点的距离。
+\item 计算当前点到另一个点的距离。
+\item 获取点的 x、y 坐标值。
+\item 设置点的 x、y 坐标。
+\item 移动点到新位置。
+\item 获取点的字符串表示，格式为“(x,y)”。
+\end{enumerate}
+\NWSpace{13mm}
+\newpage
+\NWContinue{五、编程题}
+\NWItem{2.}（12 分）假设已有订单行类 OrderLine，其声明如下。
+\begin{Code}
+class OrderLine {
+    int productId;  // 商品编号
+    string name;    // 商品名称
+    double price;   // 商品单价
+    int amount;     // 订购的商品数量
+\end{Code}
+
+\NWNote{第 5 页两份照片均止于商品数量行，末行名称据残字暂读为 amount，未见后续声明。下文接第 6 页。}
+在此基础上，设计并实现一个表示订单的类 Order，要求
+\begin{enumerate}[leftmargin=2em,label=（\arabic*）]
+\item 一份订单由多个订单行组成。每个订单行表示订购的一种商品。
+\item 成员函数 \texttt{addOrderLine(OrderLine)} 向订单中添加一行。
+\item 成员函数 \texttt{removeOrderLine(int productId)}，删除订单中指定编号商品的订单行。
+\item 成员函数 \texttt{totalPrice()} 计算并返回一张订单的总金额。
+\item 成员函数 \texttt{displayOrder()} 显示订单，每行显示一种商品的订购信息。最后显示订单总金额。
+\end{enumerate}
+使用 Order 的客户程序示例如下。
+\begin{Code}
+int main() {
+    OrderLine p1(101, "Pen", 9.5, 3);
+    OrderLine p2(203, "Cup", 15.98, 2);
+    Order order;
+    order.addOrderLine(p1);
+    order.addOrderLine(p2);
+    order.displayOrder();
+    order.removeOrderLine(101);
+    order.displayOrder();
+}
+\end{Code}
+
+\NWSpace{21mm}
+\NWItem{3.}（10 分）假设你已经完成了某几何图形系统中三个类 Rectangle、Circle 和 Triangle 的设计与实现。除了各自的特性之外，它们都有一个计算面积的成员函数 \texttt{double area()}。现在，系统的功能要求设计一个全局函数 sumArea，作用是计算参数指定的任意多个图形的面积之和。
+
+（1）你设计的 sumArea 函数基于什么技术？是否需要对之前定义的类进行修改？如何做？请予以说明。
+
+（2）根据你的设计思想，给出 sumArea 函数的完整定义。
+\NWSpace{32mm}
+\end{document}

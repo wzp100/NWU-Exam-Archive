@@ -11,8 +11,10 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 if __package__:
+    from .exam_paths import exam_path
     from .exam_layout import catalog_year, masthead, term_label, year_label
 else:
+    from exam_paths import exam_path
     from exam_layout import catalog_year, masthead, term_label, year_label
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +73,9 @@ def records():
         for kind in ('paper', 'answer'):
             if not r.get(kind):
                 continue
+            expected = exam_path(r, kind)
+            if r[kind] != expected:
+                raise ValueError(f"{r['id']} / {kind} 应为 {expected}")
             path = Path(r[kind])
             if (path.is_absolute() or '..' in path.parts or path.parts[0] != 'exams'
                     or not (ROOT / path).resolve().is_relative_to(ROOT / 'exams')
