@@ -1,0 +1,204 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{按回忆要点编写示例，采用 Verilog-2001。除注明者外，复位低有效，时钟上升沿采样。仿真中的延时按各示例所在模块的时间单位计。}
+\NWPart{一、选择}{}
+\NWNote{题干及选项均未留存，无法列出选项答案。}
+
+\NWPart{二、简答}{}
+\NWSolution{1.}{综合的判据}能在指定工具与器件上转换为实现所述功能的有限硬件，即为可综合。例如每个上升沿保存输入，可以用触发器实现。确定次数的循环可以展开为多份组合逻辑。打印信息、终止仿真或按任意时间间隔施加测试激励通常没有相应硬件。部分 FPGA 支持存储器上电初始化，因此仅看见 \texttt{initial} 不能断定整个模块无法综合。
+
+\NWSolution{2.}{CPLD 结构}典型器件有多个逻辑功能块、可编程互连矩阵、I/O 单元和全局时钟、复位等控制网络。功能块内由与阵列形成乘积项，或逻辑将其合并，宏单元可选组合直通或经寄存器输出，还能反馈。因而宽输入译码方便，路径延迟较易估计。若一项逻辑所需乘积项超过本块容量，就可能需要扩展或跨块连接。
+
+\NWPart{三、编程题}{}
+\NWSolution{1.}{异步清零 D 触发器}把复位有效沿也列入事件控制，时序赋值采用非阻塞方式。
+{\small
+\begin{verbatim}
+module dff(input clk, rst_n, d, output reg q);
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) q <= 1'b0;
+    else q <= d;
+endmodule
+\end{verbatim}
+}
+若 $q=1$，两次时钟上升沿之间拉低复位，输出立即清零。即使 $d=1$，释放复位本身也不置位，要到下个上升沿才变为 1。硬件应满足复位撤销的恢复、移除时间。
+
+\newpage
+\NWContinue{三、编程题}
+\NWSolution{2.}{共阳极七段译码}取十进制 BCD 输入，输出从高到低依次为 $abcdefg$，低电平点亮，非法输入熄灭。
+
+{\small
+\begin{verbatim}
+module seven_ca(input [3:0] data, output reg [6:0] seg);
+  always @* case (data)
+    4'd0: seg=7'b0000001;  4'd1: seg=7'b1001111;
+    4'd2: seg=7'b0010010;  4'd3: seg=7'b0000110;
+    4'd4: seg=7'b1001100;  4'd5: seg=7'b0100100;
+    4'd6: seg=7'b0100000;  4'd7: seg=7'b0001111;
+    4'd8: seg=7'b0000000;  4'd9: seg=7'b0000100;
+    default: seg=7'b1111111;
+  endcase
+endmodule
+\end{verbatim}
+}
+
+数字 1 仅点亮 $b,c$，码为 1001111。数字 8 全亮，码为 0000000。
+
+\NWSolution{3.}{15 分频，等宽高低电平}设输入周期为 $T$，占空比为 $50\%$。若仅用上升沿，边沿间隔只能为整数拍，无法得到 $7.5T$。先产生宽 $7T$ 的脉冲，再用下降沿延迟半拍并与原脉冲取或。
+
+{\small
+\begin{verbatim}
+module div15(input clk, rst_n, output y);
+  reg [3:0] count;
+  reg p, d;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin count <= 0; p <= 0; end
+    else begin
+      count <= (count == 14) ? 0 : count + 1'b1;
+      p <= (count < 7);
+    end
+  always @(negedge clk or negedge rst_n)
+    if (!rst_n) d <= 0;
+    else d <= p;
+  assign y = p | d;
+endmodule
+\end{verbatim}
+}
+\NWStep{验算}复位释放后以首个上升沿为零点。按更新前的计数值 $0$ 至 $6$ 产生高电平，$p$ 的高区间为 $[0,7T)$，$d$ 的高区间为 $[0.5T,7.5T)$。取或后高、低各 $7.5T$。若输入占空比偏离 $50\%$，延迟不再等于半周期。
+
+
+\newpage
+\NWContinue{三、编程题}
+\NWSolution{4.}{模 $N$ 与两位十进制计数}参数 $N\ge2$，位宽 $W$ 满足 $2^W\ge N$。两级使用同一时钟。仅当个位本拍使能且当前为 9 时，才允许十位在同一上升沿更新。
+{\small
+\begin{verbatim}
+module modn #(parameter N=10, W=4)
+ (input clk, rst_n, en, output reg [W-1:0] q, output carry);
+  assign carry = en && (q == N-1);
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) q <= 0;
+    else if (en) q <= (q == N-1) ? 0 : q + 1'b1;
+endmodule
+
+module count99(input clk, rst_n, en, output [3:0] tens, ones);
+  wire c, overflow;
+  modn #(10,4) u0(clk,rst_n,en,ones,c);
+  modn #(10,4) u1(clk,rst_n,c,tens,overflow);
+endmodule
+\end{verbatim}
+}
+\NWStep{验算}初始化后第 $k$ 个有效沿的个位为 $k\bmod 10$，十位为 $\lfloor k/10\rfloor\bmod 10$，故 $09\to10$，$99\to00$。使能为 0 时即使个位为 9 也无进位。输出是两位 BCD，若要自然二进制数可计算 $10\,\mathrm{tens}+\mathrm{ones}$。
+
+\NWSolution{5.}{ModelSim 初始化示例}仅留有“没有实例化”和 \texttt{initial} 的要求。以下给出一个独立激励模块。用一个过程生成时钟，另一个在下降沿改变输入，避开上升沿采样竞争。
+{\small
+\begin{verbatim}
+module stimulus;
+  reg clk, rst_n, a;
+  initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+  end
+  initial begin
+    rst_n = 0; a = 0;
+    @(negedge clk) rst_n = 1;
+    @(negedge clk) a = 1;
+    @(negedge clk) a = 0;
+    #10 $finish;
+  end
+endmodule
+\end{verbatim}
+}
+两个过程均从时刻 0 开始。时钟周期为 10，复位在时刻 10 解除，$a$ 在 $[20,30)$ 为高，时刻 25 的上升沿能采到 1。未给待测电路，不能据此指定输出波形。
+
+\newpage
+\NWContinue{三、编程题}
+\NWSolution{6.}{四位比较器与穷举仿真}原代码缺失。以下约定两输入为无符号数，三位输出按“大于、等于、小于”排列。逐位比较时，最高不同位决定大小，四位全同才相等。用五位有符号差的符号和零值作为独立判据。
+{\small
+\begin{verbatim}
+module cmp4(input [3:0] a,b, output [2:0] r);
+  assign r = {a>b, a==b, a<b};
+endmodule
+
+module test_cmp;
+  reg [3:0] a,b;
+  wire [2:0] r;
+  integer i;
+  reg signed [4:0] diff;
+  cmp4 dut(a,b,r);
+  initial begin
+    for (i=0; i<256; i=i+1) begin
+      {a,b}=i[7:0]; diff={1'b0,a}-{1'b0,b};
+      #1;
+      if (r !== {diff>0,diff==0,diff<0})
+        $display("error a=%d b=%d r=%b",a,b,r);
+    end
+    $finish;
+  end
+endmodule
+\end{verbatim}
+}
+$16^2$ 对输入中等于应有 16 对，大于、小于各 120 对。若原题用补码有符号数，需同时改输入声明及差值的符号扩展。例如 $1111$ 与 $0000$ 的大小关系会颠倒。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule $a$ & $b$ & 扩展后的有符号差 $a-b$ & 输出\\\midrule
+0000 & 1111 & $-15$ & 001\\
+1000 & 0111 & $1$ & 100\\
+1010 & 1010 & $0$ & 010\\
+1111 & 0000 & $15$ & 100\\\bottomrule
+\end{tabular}
+\end{center}
+\NWTip{位宽检查}{若只保留四位差，$0-15$ 会截成 0001，按符号判断将误判为正。应先将两输入补零扩展到五位，差保存在五位带符号变量中，范围 $[-16,15]$ 足以容纳全部结果。}
+
+\newpage
+\NWContinue{三、编程题}
+\NWSolution{7.}{检测序列 01101}按从左到右逐拍输入，允许重叠。状态 $s$ 表示此前输入的末尾与目标串真前缀匹配的最大长度。每次附加新位后，若形成完整目标串，则本拍置位 \texttt{hit}，再保留能用于下次匹配的最长后缀。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule 状态 & 已匹配前缀 & 输入 0 后的状态／命中 & 输入 1 后的状态／命中\\\midrule
+0 & 空  & 1／0 & 0／0\\
+1 & 0   & 1／0 & 2／0\\
+2 & 01  & 1／0 & 3／0\\
+3 & 011 & 4／0 & 0／0\\
+4 & 0110 & 1／0 & 2／1\\\bottomrule
+\end{tabular}
+\end{center}
+例如当前前缀为 0110，输入 0 得 01100，只有末位 0 仍可作为前缀。输入 1 得 01101，其中末两位 01 又是新匹配的开头。
+
+{\small
+\begin{verbatim}
+module seq01101(input clk, rst_n, x, output reg hit);
+  reg [2:0] s;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin s <= 0; hit <= 0; end
+    else begin
+      hit <= (s == 4) && x;
+      case (s)
+        0: s <= x ? 0 : 1;
+        1: s <= x ? 2 : 1;
+        2: s <= x ? 3 : 1;
+        3: s <= x ? 0 : 4;
+        4: s <= x ? 2 : 1;
+        default: s <= 0;
+      endcase
+    end
+endmodule
+\end{verbatim}
+}
+
+\NWStep{逐拍校验}下表为每次上升沿更新后的值。第 5 拍的命中保留状态 2，因此第 8 拍可以第二次命中。
+\begin{center}
+\begin{tabular}{l*{8}{c}}
+\toprule 拍号 &1&2&3&4&5&6&7&8\\\midrule
+输入 &0&1&1&0&1&1&0&1\\
+状态 &1&2&3&4&2&3&4&2\\
+命中 &0&0&0&0&1&0&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+\NWTip{不允许重叠时}{把状态 4 的转移改为 \texttt{4: s <= x ? 0 : 1;}，命中逻辑不变。同一串输入只会在第 5 拍命中。}
+\end{document}

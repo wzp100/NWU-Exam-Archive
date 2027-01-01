@@ -1,0 +1,171 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+\NWNote{以下为逐题推导的非官方参考答案。汇编中选择第 (5) 题的结论需限定定义域，解答第 (2) 题按卷内校注辨读的参数方程计算。}
+\NWPart{一、单项选择题}{每题 3 分，共 15 分}
+\NWQuick{5}{(1)&(2)&(3)&(4)&(5)}{B&D&A&D&无全域正确项}
+\NWSolution{(1)}{逐点极限与单侧极限}
+当 $|x|<1$ 时，$x^{2n}\to0$，故 $f(x)=1+x$。当 $|x|>1$ 时，分母趋于正无穷，$f(x)=0$。直接代入两个端点得 $f(-1)=0$、$f(1)=1$。在 $-1$ 处左右极限都是 $0$，在 $1$ 处左右极限分别为 $2$ 和 $0$。只有 $1$ 为间断点，故选 B。
+
+\NWSolution{(2)}{导数的周期性}
+令 $h=-x$，题设给出
+\[
+ -1=\tfrac12\lim_{h\to0}\frac{f(1+h)-f(1)}{h}=\tfrac12 f'(1).
+\]
+对恒等式 $f(x+4)=f(x)$ 求导，得 $f'(5)=f'(1)=-2$，选 D。
+
+\NWSolution{(3)}{积分主项}
+将积分变量改记为 $t$，有 $\cos(t^2)-1=-t^4/2+O(t^8)$。积分后得
+\[
+ \int_0^x[\cos(t^2)-1]\,\mathrm dt=-\frac{x^5}{10}+O(x^9).
+\]
+与 $x^5$ 的比值趋于 $-1/10$，与其余三项对应幂次之比均趋于零，选 A。若另按 $\cos^2t-1$ 读，才会得到 $-x^3/3+O(x^5)$，与卷面校注不符。
+
+\NWSolution{(4)}{原函数与导函数}
+由 $f(x)=(1/x)'=-1/x^2$ 得 $f'(x)=2/x^3$。因此 $\int f''(x)\,\mathrm dx=f'(x)+C=2/x^3+C$，选 D。正、负半轴上的常数可分别选取。
+
+\NWSolution{(5)}{连通区间上的常值}
+原式为 $F(x)=\arctan x+\arctan(1/x)$。在 $x\ne0$ 时，
+\[
+ F'(x)=\frac{1}{1+x^2}-\frac{1/x^2}{1+1/x^2}=0 .
+\]
+分别代入 $1,-1$，得到 $x>0$ 时 $F(x)=\pi/2$，$x<0$ 时 $F(x)=-\pi/2$。汇编附解选 B 仅在正半轴成立。A、C 与 $F(1)$ 不符，D 在正半轴也非常数。
+\newpage
+\NWPart{二、填空题}{每题 3 分，共 15 分}
+\begin{NWQuickList}
+(1)&$ak$\\
+(2)&$\displaystyle -\frac{\sin x+y\mathrm e^{xy}}{x\mathrm e^{xy}+2y}\,\mathrm dx$，要求分母非零\\[4pt]
+(3)&$(0,1/4]$，按导数严格为负的区间可写 $(0,1/4)$\\
+(4)&$\pi/2$\\
+(5)&$\pi(3\mathrm e^4+1)/2$\\
+\end{NWQuickList}
+
+\NWSolution{(1)}{拉格朗日中值定理}
+$a=0$ 时差恒为零。固定 $a\ne 0$，在以 $x$ 和 $x+a$ 为端点的区间上应用中值定理，得
+\[
+ f(x+a)-f(x)=af'(x+\theta a),\qquad 0<\theta<1 .
+\]
+中间点与 $x$ 的距离不超过 $|a|$，仍趋于无穷，故极限为 $ak$。
+
+\NWSolution{(2)}{隐函数微分}
+对原等式两边取微分，得到
+\[
+ \mathrm e^{xy}(y\,\mathrm dx+x\,\mathrm dy)+2y\,\mathrm dy=-\sin x\,\mathrm dx.
+\]
+将 $\mathrm dy$ 的系数合并并相除即得表中结果。在系数为零处应回到原方程。例如原点满足等式，却不在穿过它的实函数分支上。事实上
+\[
+ \mathrm e^{xy}+y^2-\cos x\ge (y+x/2)^2+1-\cos x-x^2/4.
+\]
+当 $x$ 充分接近零且 $x\ne0$ 时，右端严格为正，因为 $(1-\cos x)/x^2\to1/2$。
+
+\NWSolution{(3)}{变上限积分}
+$f'(x)=2-1/\sqrt{x}$ 在 $0<x<1/4$ 时为负，在 $x>1/4$ 时为正。$x=1/4$ 处取极小值，可并入递减区间。原定义排除 $0$。
+
+\NWSolution{(4)}{配方与反正切}
+分母为 $(x+1)^2+4$。两端积分都收敛，故原式为
+\[
+ \left[\tfrac12\arctan\frac{x+1}{2}\right]_{-\infty}^{+\infty}
+ =\tfrac12\bigl(\tfrac\pi2+\tfrac\pi2\bigr)=\frac\pi2.
+\]
+
+\NWSolution{(5)}{圆环截面}
+在 $0\le y\le2$ 处，外半径为 $\mathrm e^2$，内半径为 $\mathrm e^y$。因此
+\[
+ V=\pi\int_0^2(\mathrm e^4-\mathrm e^{2y})\,\mathrm dy
+ =\pi\left(2\mathrm e^4-\frac{\mathrm e^4-1}{2}\right)
+ =\frac\pi2(3\mathrm e^4+1).
+\]
+用柱壳法核对，$2\pi\int_1^{\mathrm e^2} x\ln x\,\mathrm dx
+ =\pi[x^2\ln x-x^2/2]_1^{\mathrm e^2}$，结果相同。
+\newpage
+\NWPart{三、解答题}{每题 10 分，共 70 分}
+\NWSolution{(1)}{取对数求幂指极限}
+令 $t=1/x$。当 $t$ 充分接近 $0$ 时，$\sin t+\cos t>0$，可先取对数。记 $g(t)=\ln(\sin t+\cos t)$，则 $g(0)=0$，且
+\[
+ \lim_{t\to0}\frac{g(t)}{t}=g'(0)
+ =\left.\frac{\cos t-\sin t}{\sin t+\cos t}\right|_{t=0}=1.
+\]
+利用指数函数的连续性，原极限为 $\boxed{\mathrm e}$。
+
+\NWSolution{(2)}{参数曲线的二阶导数}
+按卷内辨读取 $y=a\sin t$，假设 $a\ne0$、$\tan(t/2)>0$ 且 $\cos t\ne0$。由 $(\ln\tan(t/2))'=1/\sin t$ 可得
+\[
+ x'=a\left(\frac1{\sin t}-\sin t\right)=\frac{a\cos^2 t}{\sin t},
+ \qquad y'=a\cos t .
+\]
+先除一次得到 $\mathrm dy/\mathrm dx=\tan t$。再求导时仍需除以 $x'$，所以
+\[
+ \frac{\mathrm d^2 y}{\mathrm dx^2}
+ =\frac{1}{x'}\frac{\mathrm d}{\mathrm dt}\tan t
+ =\boxed{\frac{\sin t}{a\cos^4 t}} .
+\]
+若第二行日后辨为其他函数，可直接用 $(y''x'-y'x'')/(x')^3$ 重算，撇号均对 $t$ 求导。$x'=0$ 处不能套用此公式。
+
+\NWSolution{(3)}{找一条正斜率的割线}
+罗尔定理的条件给出 $f$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，且 $f(a)=f(b)=c$。由于 $f$ 不恒定，存在 $u\in(a,b)$ 使 $f(u)\ne c$。
+
+若 $f(u)>c$，在 $[a,u]$ 上应用拉格朗日中值定理，得某个 $\xi\in(a,u)$ 满足 $f'(\xi)=(f(u)-c)/(u-a)>0$。
+
+若 $f(u)<c$，改在 $[u,b]$ 上应用同一定理，得某个 $\xi\in(u,b)$ 满足 $f'(\xi)=(c-f(u))/(b-u)>0$。两种情形均得证。
+
+\NWSolution{(4)}{凑微分与配方}
+令 $s=x-3$，分母为 $s^2+4$，分子为 $s+8$。于是
+\[
+ \int\frac{s+8}{s^2+4}\,\mathrm ds
+ =\boxed{\tfrac12\ln[(x-3)^2+4]+4\arctan\frac{x-3}{2}+C}.
+\]
+求导通分后，分子为 $(x-3)+8=x+5$，与题设相符。
+\newpage
+\NWContinue{三、解答题}
+\NWSolution{(5)}{对称性与降幂}
+$x(4-x^2)^{3/2}$ 为奇函数，在对称区间上积分为零。余项取 $x=2\sin u$，则 $-\pi/2\le u\le\pi/2$，有 $\cos u\ge0$，故
+\[
+ I=-2\int_{-2}^{2}(4-x^2)^{3/2}\,\mathrm dx
+   =-32\int_{-\pi/2}^{\pi/2}\cos^4 u\,\mathrm du
+   =-32\cdot\frac{3\pi}8=\boxed{-12\pi}.
+\]
+这里用到 $8\cos^4u=3+4\cos2u+\cos4u$，后两项在积分区间上均积为零。原被积函数非正，符号相符。
+
+\NWSolution{(6)}{把定积分视为常数}
+记 $A=\int_0^2 f(t)\,\mathrm dt$，$B=\int_0^1f(t)\,\mathrm dt$，故 $f(x)=x^2-Ax+2B$。在两区间上分别积分得
+\[
+ A=\tfrac83-2A+4B,\qquad B=\tfrac13-\tfrac12A+2B.
+\]
+第二式给出 $B=A/2-1/3$，回代第一式得 $A=4/3$、$B=1/3$。所以
+$\boxed{f(x)=x^2-\tfrac43x+\tfrac23}$。验算原函数 $(x^3-2x^2+2x)/3$ 在 $0,1,2$ 处的值依次为 $0,1/3,4/3$。
+
+\NWSolution{(7)}{切线截距与面积差}
+设内点 $P=(a^3,b^3)$，其中 $a,b>0$、$a+b=2$。隐微分得斜率 $-b^2/a^2$，切线为 $x/a^2+y/b^2=2$。曲线的导数 $-(2x^{-1/3}-1)^2$ 在 $(0,8)$ 上递增，所以切线在曲线下方。
+\par\smallskip
+\begin{minipage}[c]{.59\linewidth}
+令 $x=t^3$，曲线和两轴所围面积为
+\[
+ S_0=3\int_0^2t^2(2-t)^3\,\mathrm dt=\tfrac{16}5 .
+\]
+展开积分，得 $3[8t^3/3-3t^4+6t^5/5-t^6/6]_0^2$。三角形面积为
+\[
+ T=\tfrac12(2a^2)(2b^2)=2(ab)^2\le2 ,
+\]
+因为 $ab\le(a+b)^2/4=1$，等号仅当 $a=b=1$。端点处切线与坐标轴重合，$T=0$。
+\end{minipage}\hfill
+\begin{minipage}[c]{.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=.52,>=Stealth,font=\small]
+\fill[tealnote!20] (0,2)--(0,8)--plot[domain=0:2,samples=85,variable=\t] ({\t^3},{(2-\t)^3})--(2,0)--cycle;
+\draw[->](-.3,0)--(9,0)node[right]{$x$};
+\draw[->](0,-.3)--(0,8.8)node[above]{$y$};
+\draw[very thick]plot[domain=0:2,samples=85,variable=\t]({\t^3},{(2-\t)^3});
+\draw[thick,dashed](-.45,2.45)--(2.45,-.45);
+\fill (1,1)circle(1.8pt)node[above right]{$P(1,1)$};
+\foreach \i in {2,8}{\draw (\i,0)--(\i,-.1)node[below]{$\i$};\draw(0,\i)--(-.1,\i)node[left]{$\i$};}
+\node[below left]at(0,0){$O$};
+\node[align=center]at(5.5,5.3){虚线为切线\\$x+y=2$};
+\end{tikzpicture}
+\end{minipage}
+\par\smallskip
+两块阴影面积之和为 $S_0-T$，最优点为 $\boxed{(1,1)}$，最小值为 $\boxed{16/5-2=6/5}$。汇编附解中的面积计算有误，最优切线在两轴的截距均为 $2$，应减去的三角形面积为 $2$。
+\end{document}

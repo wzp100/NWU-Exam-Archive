@@ -1,0 +1,187 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{按回忆提纲作答，设计与仿真用 Verilog-2001 举例。未留存的真值表、端口定义和波形无法复原。各例独立，复位均以低电平有效。}
+
+\NWPart{问答}{}
+\NWSolution{1.}{综合与软件编译}硬件综合把描述中的布尔关系、状态和时钟条件映射为门、触发器及互连等网表。软件编译生成供处理器执行的指令。例如两条独立的持续赋值可同时驱动两组逻辑，普通顺序程序要由处理器调度执行。硬件需检查资源和最长路径，软件还关注指令数、运行时间和存储占用。
+
+\NWSolution{2.}{CPLD 的组织}典型 CPLD 由逻辑功能块、可编程互连矩阵、I/O 和全局控制网络组成。与阵列形成乘积项，经或逻辑和宏单元后可直接输出或寄存再输出，还能反馈。宽输入译码方便，互连延时较易估计，复杂函数会受每块乘积项与宏单元数量限制。
+
+\NWSolution{3.}{仿真的层次}RTL 功能仿真检验算法、复位和逐拍状态。综合后可用门级网表核对逻辑等价性。布局布线后回标延迟的时序仿真还能观察传播延迟、毛刺及部分建立保持时间违例。若零延时下输出正确，仍不能推知在指定频率下能够按时稳定。
+
+\NWSolution{4.}{数字设计流程}确定功能、接口、时钟及性能约束，划分数据通路和控制模块，写 RTL 与测试平台，做功能仿真，再综合、分配引脚与时钟约束、布局布线、静态时序分析、生成配置并上板测试。若时序不满足可插入流水级，随后要按新延迟重新核对功能。
+
+\NWSolution{5.}{过程赋值的左值}在经典 Verilog 中，\texttt{wire} 等 net 由连续赋值、门或模块端口驱动。普通过程赋值应写入变量。下列两路等价，第一路由连续赋值驱动，第二路在过程块内对所有输入情况赋值，因此也推断组合逻辑。
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+wire y1;
+reg  y2;
+assign y1 = a & b;
+always @* y2 = a & b;
+\end{verbatim}
+}
+二者均仅在 $a=b=1$ 时输出 1。若把 \texttt{y2} 改为 \texttt{wire} 而保留过程赋值，就出现题中所说的类型错误。
+
+\newpage
+\NWPart{设计}{}
+\NWSolution{1.}{四位可逆计数器}令使能为 1 时计数，方向为 1 时加，方向为 0 时减。四位结果按模 16 回绕。
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module updown(input clk,rst_n,en,up, output reg [3:0] q);
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) q <= 4'd0;
+    else if (en) q <= up ? q+4'd1 : q-4'd1;
+endmodule
+\end{verbatim}
+}
+从 15 加 1 得 0，从 0 减 1 得 15。连续加 16 次回到初值，停用时保持。
+
+\NWSolution{2.}{“7 偶分频”的两种读法}7 是奇数。若要 7 分频且占空比为 $50\%$，设输入周期 $T$、高低等宽，采用模 7 计数，生成 $3T$ 宽脉冲并用下降沿产生半拍延迟。
+
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module div7(input clk, rst_n, output y);
+  reg [2:0] count;
+  reg p, d;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin count <= 0; p <= 0; end
+    else begin
+      count <= (count == 6) ? 0 : count + 1'b1;
+      p <= (count < 3);
+    end
+  always @(negedge clk or negedge rst_n)
+    if (!rst_n) d <= 0;
+    else d <= p;
+  assign y = p | d;
+endmodule
+\end{verbatim}
+}
+\NWStep{验算}复位释放后以首个上升沿为零点。按更新前的计数值 $0$ 至 $2$ 产生高电平，$p$ 的高区间为 $[0,3T)$，$d$ 的高区间为 $[0.5T,3.5T)$。取或后高、低各 $3.5T$。若输入占空比偏离 $50\%$，延迟不再等于半周期。
+
+\NWStep{按偶数分频理解}若每计满 7 拍翻转一次，分频比是 14。一般偶数 $2M$ 分频每 $M$ 拍翻转，以下取 $M=7$。
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module div14(input clk,rst_n, output reg y);
+  reg [2:0] k;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin k <= 0; y <= 0; end
+    else if (k == 6) begin k <= 0; y <= ~y; end
+    else k <= k + 1'b1;
+endmodule
+\end{verbatim}
+}
+复位后第 7 拍上升，第 14 拍下降，第 21 拍再上升，两上升沿间隔为 $14T$。原记录未说明取哪一种。
+
+\newpage
+\NWContinue{设计}
+\NWSolution{3.}{从真值表识别锁存器}原表缺失。若使能 $E=1$ 时输出跟随数据、$E=0$ 时保持，则为高有效 D 锁存器，特性式为 $Q^+=ED+\overline E Q$。
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module latch_d(input e,d, output reg q);
+  always @* if (e) q <= d;
+endmodule
+\end{verbatim}
+}
+令 $E=1$、$D=1$ 后关闭使能，再把 $D$ 改为 0，输出仍为 1。若表为高有效 RS 锁存器，则 $SR=00,01,10,11$ 依次代表保持、清零、置位、禁用，不能直接照搬 D 锁存器。
+
+\NWSolution{4.}{四选一连续赋值}两位选择量 $s$ 的值等于输入数据的下标。
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module mux4(input [3:0] d, input [1:0] s, output y);
+  assign y = d[s];
+endmodule
+\end{verbatim}
+}
+按选择码展开，$y=\bar s_1\bar s_0d_0+\bar s_1s_0d_1+s_1\bar s_0d_2+s_1s_0d_3$。令输入为 1010，$s$ 从 0 递增到 3，输出依次为 0、1、0、1。
+
+\NWSolution{5.}{七段数码管}以十进制共阴极为例，输出从高到低为 $abcdefg$，高电平点亮。非法输入熄灭。
+
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module seven_cc(input [3:0] data, output reg [6:0] seg);
+  always @* case (data)
+    4'd0: seg=7'b1111110;  4'd1: seg=7'b0110000;
+    4'd2: seg=7'b1101101;  4'd3: seg=7'b1111001;
+    4'd4: seg=7'b0110011;  4'd5: seg=7'b1011011;
+    4'd6: seg=7'b1011111;  4'd7: seg=7'b1110000;
+    4'd8: seg=7'b1111111;  4'd9: seg=7'b1111011;
+    default: seg=7'b0000000;
+  endcase
+endmodule
+\end{verbatim}
+}
+
+显示 0 时只灭中段 $g$，显示 1 时只亮 $b,c$。共阳极应将整组段码按位取反。
+
+\NWPart{分析仿真}{}
+\NWSolution{1.}{D 触发器}以无复位的上升沿型为例。令时钟从低电平开始每 5 个时间单位翻转，$D$ 初值 0，时刻 7 变为 1，时刻 17 变回 0。上升沿在 5、15、25，因而 $Q$ 依次采得 0、1、0，首个上升沿前为未知值。
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+reg clk,d,q;
+initial begin clk=0; forever #5 clk=~clk; end
+initial begin d=0; #7 d=1; #10 d=0; #10 $finish; end
+always @(posedge clk) q <= d;
+\end{verbatim}
+}
+
+\newpage
+\NWContinue{分析仿真}
+\NWSolution{2.}{一位 BCD 加法器}输入两个合法十进制数字及进位 $c$。原始和 $t=a+b+c$ 在 $0$ 至 $19$ 之间。若 $t\ge10$，加 6 得 $16+(t-10)$，高位恰为进位，低四位恰为十进制个位。
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module bcd(input [3:0] a,b, input c, output [4:0] y);
+  wire [4:0] t = {1'b0,a}+{1'b0,b}+c;
+  assign y = (t >= 10) ? t+5'd6 : t;
+endmodule
+
+module tb;
+  integer i,j,k,v;
+  wire [4:0] y;
+  bcd dut(i[3:0],j[3:0],k[0],y);
+  initial begin
+    for(i=0;i<10;i=i+1)
+      for(j=0;j<10;j=j+1)
+        for(k=0;k<2;k=k+1) begin
+          v=i+j+k; #1;
+          if (y[4] !== (v>=10) || y[3:0] !== v%10)
+            $display("error %d %d %d",i,j,k);
+        end
+    $finish;
+  end
+endmodule
+\end{verbatim}
+}
+共 $10\times10\times2=200$ 组。$9+0+0$ 输出 01001，$9+0+1$ 输出 10000，$9+9+1$ 输出 11001。最高位单独表示十位。
+
+\NWPart{设计状态机}{}
+\NWSolution{1101}{可重叠检测}状态 0、1、2、3 分别表示已匹配的最长真前缀为空、1、11、110。每次移入一位后，保留仍是前缀的最长后缀。状态 2 再读 1 时末两位仍是 11，状态 3 读 1 时命中并保留末位 1。
+
+{\small\linespread{0.87}\selectfont
+\begin{verbatim}
+module seq1101(input clk, rst_n, x, output reg hit);
+  reg [1:0] s;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin s <= 0; hit <= 0; end
+    else begin
+      hit <= (s == 3) && x;
+      case (s)
+        0: s <= x ? 1 : 0;
+        1: s <= x ? 2 : 0;
+        2: s <= x ? 2 : 3;
+        3: s <= x ? 1 : 0;
+        default: s <= 0;
+      endcase
+    end
+endmodule
+\end{verbatim}
+}
+
+输入 1101101 时，逐拍状态为 $1,2,3,1,2,3,1$，第 4 与第 7 拍命中。若禁止重叠，将状态 3 的转移改为 \texttt{3: s <= 0;}，则本例仅在第 4 拍命中。
+\end{document}

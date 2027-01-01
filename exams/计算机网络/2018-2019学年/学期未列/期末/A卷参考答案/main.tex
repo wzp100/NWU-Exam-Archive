@@ -1,0 +1,161 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+
+\begin{document}
+\input{archive.tex}
+
+\NWPart{一、单项选择题}{每题 2 分}
+\begin{center}
+\begin{tabular}{r*{10}{c}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10\\
+选项&B&C&C&D&D&B&A&B&D&A\\\bottomrule
+\end{tabular}
+\end{center}
+\NWSolution{1.}{以太网寻址}在本地以太网链路上，帧用源、目的 MAC 地址标识网络接口。
+
+\NWSolution{2.}{层次}TCP 与 UDP 都是运输层协议。TCP 面向连接，UDP 无连接。
+
+\NWSolution{3.}{路由功能}按五层模型的功能归属，路由选择属于网络层控制平面。具体协议可借助不同的承载方式。
+
+\NWSolution{4.}{地址长度}IPv6 地址有 16 字节，即 $16\times8=128$ 位。
+
+\NWSolution{5.}{划分子网}把一个 C 类地址段视作 /24，借 3 位得 8 个子网，留 5 位可容纳 $2^5-2=30$ 台主机。/26 只有 4 个子网。故取 /27，末字节为 $128+64+32=224$。
+
+\NWSolution{6.}{网页请求}给出的选项中，浏览器与 Web 服务器按 HTTP 交换请求与响应。
+
+\NWSolution{7.}{共享介质}共享半双工以太网靠竞争访问介质。全双工链路无需 CSMA/CD。
+
+\NWSolution{8.}{分片重组}普通 IPv4 转发过程中各分片独立路由，由目的主机重组数据报。
+
+\NWSolution{9.}{进程交付}网络层完成主机间交付，运输层依据端口进行进程间复用和分用。
+
+\NWSolution{10.}{默认端口}HTTP 默认端口为 80。23、25、110 分别是 Telnet、SMTP、POP3 的常用端口。
+
+\newpage
+\NWPart{二、填空题}{每空 1 分}
+\begin{center}\begin{tabular}{rlrl}\toprule
+题&答案&题&答案\\\midrule
+1&D，不适用，不适用&4&SMTP\\
+2&电路交换，分组交换&5&循环冗余校验码（CRC）\\
+3&4，8，点号（.）&&\\\bottomrule
+\end{tabular}\end{center}
+\NWSolution{1.}{分类地址}原卷第 2 张填空题给出 \texttt{228.11.3.31}。首字节 $228=(11100100)_2$，前四位为 1110，属于传统 D 类组播地址。其余 28 位标识组，不能使用 A、B、C 的网络号和主机号划分。参阅 \href{https://www.rfc-editor.org/rfc/rfc1112.html}{{\heiti\color{key} RFC 1112 第 4 节}}。
+
+\NWSolution{2.}{交换}电路交换先建立通路，报文交换以整份报文为单位，分组交换把报文拆为分组转发。
+
+\NWSolution{3.}{点分十进制}按 IPv4 理解，$32=4\times8$，四组十进制数间用点号。
+
+\NWSolution{4.}{邮件发送}SMTP 用于提交与转发邮件，POP3 等承担收取功能。
+
+\NWSolution{5.}{多项式}CRC 把比特序列视为二元域多项式，用生成多项式除法的余数构造校验位。
+
+\NWPart{二、名词解释}{沿用原卷重复编号，每个 3 分}
+\NWSolution{1.}{网络核心}由相互连接的分组交换设备和链路组成，在端系统之间传递分组，承担转发、路由选择等职能。
+
+\NWSolution{2.}{URL}统一资源定位符，用访问方案及资源位置描述如何定位网络资源，可包含主机名、路径和查询等部分。
+
+\NWSolution{3.}{DHCP}动态主机配置协议。服务器可按租期分配 IP 地址并告知客户端子网掩码、默认网关和 DNS 服务器等配置。
+
+\NWSolution{4.}{DNS}域名系统。用分层、分布式命名数据库及查询协议解析域名和资源记录，例如查找与名称对应的 IPv4 或 IPv6 地址。
+
+\NWSolution{5.}{HTTP}超文本传输协议。一种无状态的应用层请求与响应协议，用方法、状态码、首部和内容等表达资源操作及结果。
+
+\newpage
+\NWPart{三、简答题}{每题 5 分}
+\NWSolution{1.}{五层协议栈}自上而下，应用层定义网络应用交换的报文和语义，运输层提供进程间数据传递，网络层负责跨网寻址、选路和转发，链路层把帧送到同一链路的下一跳，物理层以信号传送比特。
+
+\NWSolution{2.}{可靠字节流}文件、邮件与传统网页应用通常要求字节可靠、有序、无重复地到达。TCP 提供确认重传、排序、流量控制和拥塞控制，应用可使用其字节流。UDP 本身不保证这些性质。原卷时期通常按 HTTP/1.1 或 HTTP/2 作答。现在 HTTP/3 使用运行在 UDP 上的 QUIC，由 QUIC 提供可靠流，不能概括为所有 HTTP 都直接运行在 TCP 上。参阅 \href{https://www.rfc-editor.org/rfc/rfc9114.html}{{\heiti\color{key} RFC 9114}}。
+
+\NWSolution{3.}{选择与转发}路由选择决定经由哪些网络和下一跳到达目标，并据此形成转发表。转发是每个设备处理到达分组时，根据表项将其移往合适输出接口的本地动作。
+
+\NWSolution{4.}{地址空间}通常的以太网 MAC 为 48 位，IPv4 为 32 位，IPv6 为 128 位。理论位模式数依次为 $2^{48}$、$2^{32}$、$2^{128}$，包含保留等特殊用途地址，不能全部分配给独立单播主机。
+
+\NWSolution{5.}{路径计数}源主机、3 台路由器和目的主机之间共有 4 段链路。每段有两个端口，合计 $1+3\times2+1=8$ 个接口。按中途路由器转发计，查 3 个转发表。若把源主机发送前的本机路由查找也算在内，则查 4 次。
+\begin{center}
+\begin{tikzpicture}
+\foreach \id/\xx/\t in {s/0/源主机,a/3/$R_1$,b/6/$R_2$,c/9/$R_3$,e/12/目的主机}
+\node[draw,rounded corners=2pt,minimum width=1.65cm,minimum height=.72cm] (\id) at (\xx,0) {\t};
+\foreach \from/\to in {s/a,a/b,b/c,c/e}
+{\fill (\from.east) circle (1.6pt) (\to.west) circle (1.6pt);
+\draw[-{Stealth},shorten >=2pt] (\from.east)--(\to.west);}
+\end{tikzpicture}
+\end{center}
+\newpage
+\NWPart{四、计算题}{每题 6 分}
+\NWSolution{1.}{回卷进位}保持题设 8 位宽度，先求普通和，再把溢出的最高位加到低 8 位。
+\[
+\begin{aligned}
+01010011_2+01100110_2+01110100_2
+ &= 83+102+116=301\\
+ &= 1\,00101101_2,\\
+00101101_2+1 &= 00101110_2.
+\end{aligned}
+\]
+将各位取反得 $\boxed{11010001_2}$。复核 $46+209=255$，全 1。实际 Internet 校验和按 16 位分组，本题为缩小的演示。参阅 \href{https://www.rfc-editor.org/rfc/rfc1071.html}{{\heiti\color{key} RFC 1071}}。
+
+\NWSolution{2.}{两种时延相等}传播时延 $d_{\rm prop}=\ell/v=50000/(2\times10^8)=2.5\times10^{-4}\,\mathrm{s}$。令发送时延 $d_{\rm trans}=L/R=d_{\rm prop}$，其中 $L$ 按比特计。
+\[
+ R_{100}=\frac{800}{2.5\times10^{-4}}=\boxed{3.2\ \mathrm{Mbit/s}},\qquad
+ R_{512}=\frac{4096}{2.5\times10^{-4}}=\boxed{16.384\ \mathrm{Mbit/s}}.
+\]
+带宽比为 5.12，等于两种分组的长度比，代回均得 $0.25\,\mathrm{ms}$。
+
+\NWSolution{3.}{Dijkstra 最短路径}按原图的 12 条无向正权边。先固定 $x$，得到 $v=3,\ w=6,\ y=6,\ z=8$。再固定 $v$，得到 $u=3+3=6$，$t=3+4=7$，经 $v$ 到 $w,y$ 的代价分别为 7、11，均不改善。并列的 $u,w,y$ 任选固定顺序，经 $u$ 到 $t$ 为 8，经 $y$ 到 $z$ 为 18，均不优。最后固定 $t,z$。
+\begin{center}\begin{tabular}{clcclc}\toprule
+终点&路径&代价&终点&路径&代价\\\midrule
+$v$&$x\to v$&3&$y$&$x\to y$&6\\
+$u$&$x\to v\to u$&6&$t$&$x\to v\to t$&7\\
+$w$&$x\to w$&6&$z$&$x\to z$&8\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.94cm,vertex/.style={draw,circle,minimum size=6.5mm,fill=white},weight/.style={font=\small,fill=white,inner sep=1.3pt}]
+\foreach \n/\x/\y in {z/0.55/5.2,y/2/2.6,x/0/1,v/4/1.7,w/2.8/-1.1,t/6.8/2.6,u/6.25/.25}
+\node[vertex] (\n) at (\x,\y) {$\n$};
+\draw[line width=1.2pt,ink] (x)--node[weight] {8} (z);
+\draw[line width=1.2pt,ink] (x)--node[weight] {6} (y);
+\draw[line width=1.2pt,ink] (x)--node[weight] {3} (v);
+\draw[line width=1.2pt,ink] (x)--node[weight] {6} (w);
+\draw[thin,dashed] (y)--node[weight] {12} (z);
+\draw[thin,dashed] (y)--node[weight] {8} (v);
+\draw[thin,dashed] (y)--node[weight] {7} (t);
+\draw[line width=1.2pt,ink] (v)--node[weight] {4} (t);
+\draw[line width=1.2pt,ink] (v)--node[weight] {3} (u);
+\draw[thin,dashed] (w)--node[weight] {4} (v);
+\draw[thin,dashed] (w)--node[weight] {3} (u);
+\draw[thin,dashed] (t)--node[weight] {2} (u);
+\end{tikzpicture}
+\par 粗实线为从 $x$ 出发的最短路树，虚线为其余边。
+\end{center}
+\newpage
+\NWPart{五、应用题}{共 12 分}
+\NWSolution{1a.}{最简分用}已有网络层保证把一个完整报文段送到指定主机，仍需知道给哪一个进程。源进程向运输层给出目的主机地址、目的端口和数据。运输层在数据前加 4 字节目的端口，将报文段和目的地址交给网络层。接收端读出目的端口，按操作系统的端口绑定表去掉首部并交付相应进程。
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.83cm]
+\draw (0,0) rectangle (14,1);
+\draw (3.8,0)--(3.8,1);
+\node at (1.9,.5) {目的端口 4 B};
+\node at (8.9,.5) {应用数据至多 1196 B};
+\end{tikzpicture}
+\end{center}
+每段至多 $1200-4=1196$ 字节应用数据。假设网络层保留报文边界，长度可由交付的段长得到。超长消息若还要透明重组，须另行约定分段次序与边界。
+
+\NWSolution{1b.}{返回地址}返回地址由源主机地址和源端口组成。若网络层连同报文段一并交付源地址，则在上述首部再加 4 字节源端口即可。接收方把源地址和源端口交给应用，回送时作为目的地址与目的端口。
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.83cm]
+\draw (0,0) rectangle (14,1);
+\draw (3.5,0)--(3.5,1) (7,0)--(7,1);
+\node at (1.75,.5) {源端口 4 B};
+\node at (5.25,.5) {目的端口 4 B};
+\node at (10.5,.5) {应用数据至多 1192 B};
+\end{tikzpicture}
+\end{center}
+若严格依题，网络层只保证交付报文段，并未承诺提供源地址，那么还需把源主机地址一同放入运输层首部。设地址占 $a$ 字节，最大数据为 $1200-4-4-a=1192-a$ 字节。取 4 字节 IPv4 地址时为 1188 字节，16 字节 IPv6 地址时为 1176 字节。
+
+\NWSolution{1c.}{端到端功能}在题设抽象中无需网络核心承担这些运输层任务。主机负责添加、解析端口与进程分用，中间设备按网络层地址转发即可。
+
+\NWTip{核对}{把每种首部与相应最大数据长度相加，均得 1200 字节。本题端口严格按 4 字节计算，不能直接照搬现行 TCP 或 UDP 的 16 位端口。}
+\end{document}

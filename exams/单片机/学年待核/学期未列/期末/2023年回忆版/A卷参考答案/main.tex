@@ -1,0 +1,128 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\IfFileExists{../../../../../../common/exam-v2.tex}
+  {\input{../../../../../../common/exam-v2.tex}}
+  {\input{../../../../../../../common/exam-v2.tex}}
+
+\begin{document}
+\input{archive.tex}
+
+\NWNote{本解采用经典 12T 8051。原稿大题编号重复，以下按卷面顺序对应。程序相互独立，端口和存储器映射均为示例。}
+\NWPart{一、填空题}{}
+\begin{NWQuickList}
+AJMP & 与下一条指令地址同一 $2\,\mathrm{KiB}$ 页内的任意字节。\\
+\end{NWQuickList}
+\NWSolution{AJMP}{页内绝对转移}两字节指令取完后，PC 已加 2。目标地址由此时 PC 的高 5 位和指令给出的低 11 位拼成，一页有 $2^{11}=2048$ 个地址。例如指令首址为 \texttt{07FEH}，取完后 PC 为 \texttt{0800H}，目标范围为 \texttt{0800H} 至 \texttt{0FFFH}。具体填空原文未留存。
+
+\NWPart{二、判断题}{}
+\NWNote{判断命题全部缺失，无法判定正误。}
+
+\NWPart{一、简答题}{}
+\NWSolution{1.}{中断请求与响应}外部引脚满足触发条件、定时器溢出或串口收发完成均可产生请求。响应还要求总使能 EA 和对应分使能均置位，且请求仍有效。CPU 在允许响应的指令边界转入向量，正在处理同级或更高级中断、执行 RETI 或写 IE、IP 等情形会暂缓响应。
+
+高优先级可以抢占低优先级，同级不能互相抢占。同一轮同级请求按外中断 0、定时器 0、外中断 1、定时器 1、串口的顺序查询。例如低级外中断 0 和高级串口同时请求时，先响应串口。服务程序应处理请求标志，最后以 RETI 返回。
+
+\NWSolution{2.}{独立取指条件}满足上电、复位、取指与运行的最少硬件构成最小系统。片内程序存储器足够时，配电源和去耦、晶振及负载电容、复位电路，并把外部访问选择脚 $\overline{\mathrm{EA}}$ 接高。若无片内程序存储器，需选外部取指，另接地址锁存器、程序存储器与必要的译码电路，保证复位后能读到 \texttt{0000H} 的指令。
+
+\NWSolution{3.}{段选与位选}静态显示为每位单独保持段码，位可同时点亮，亮度稳定、无需轮询，但占用较多驱动线或锁存器。动态显示把同名段并联，各位公共端分别选通。先消隐，再送段码，最后开当前位，循环刷新。以四位八段为例，直接静态驱动要 32 条段线，动态只需 8 条段线和 4 条位线，每位占空比至多约 $1/4$。两者都要限流，动态还需注意峰值电流、闪烁和重影。
+
+\newpage
+\NWContinue{一、简答题}
+\NWSolution{4.}{七种寻址方式}可按指令怎样确定操作数或转移目标来区分。
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule 方式 & 示例 & 取数或定位方法\\\midrule
+立即 & \texttt{MOV A,\#30H} & 直接取常量 \texttt{30H}。\\
+直接 & \texttt{MOV A,30H} & 取片内地址 \texttt{30H} 的内容。\\
+寄存器 & \texttt{MOV A,R3} & 取当前组的 R3。\\
+寄存器间接 & \texttt{MOV A,@R0} & 取 R0 所指片内 RAM 单元。\\
+变址 & \texttt{MOVC A,@A+DPTR} & 以 DPTR 加原 A 为程序空间地址。\\
+相对 & \texttt{SJMP LOOP} & 在下一条指令地址上加有符号 8 位偏移。\\
+位 & \texttt{SETB P1.0} & 直接置位 P1 的第 0 位。\\\bottomrule
+\end{tabularx}
+\end{center}
+若 R0 为 \texttt{30H}，该地址内容为 \texttt{55H}，则上表直接、间接两例均读得 \texttt{55H}，立即寻址仍得 \texttt{30H}。
+
+\NWPart{一、编程题}{}
+\NWSolution{1.}{外部 ROM 到片内存储器}题面写“内部 ROM”。经典 8051 没有向片内只读程序区写数据的普通搬运指令，照字面无法完成。若目的区实为内部 RAM，外部 ROM 映射在程序空间，可写如下循环。假定片外取指总线已正确配置。
+{\small
+\begin{verbatim}
+        MOV   DPTR,#2000H
+        MOV   R0,#30H
+        MOV   R7,#14H
+COPY20: CLR   A
+        MOVC  A,@A+DPTR
+        MOV   @R0,A
+        INC   DPTR
+        INC   R0
+        DJNZ  R7,COPY20
+\end{verbatim}
+}
+\NWStep{验算}每次清 A 消除上次读数对偏移的影响。十进制 20 等于 \texttt{14H}，末次读 \texttt{2013H}、写 \texttt{43H}，共 20 字节。退出时 R7 为 0，R0 指向 \texttt{44H}。
+\NWTip{其他映射}{若 ROM 接在片外数据总线上，可把读操作换成 \texttt{MOVX A,@DPTR}。若确需改写片内可编程闪存，则须知道具体芯片及其擦写接口，不能套用上例。}
+
+\newpage
+\NWContinue{一、编程题}
+\NWSolution{2.}{T1 方式 2 自动重装}每次溢出翻转一次 P1.0，需要每 $220\,\mu\mathrm{s}$ 溢出一次。设实际计数频率为 $f_t$，计数次数 $N=220\times10^{-6}f_t$，要求 $N$ 为 $1$ 至 $256$ 的整数。初值和重装值均为 $256-N$。取 $12\,\mathrm{MHz}$ 晶振，12T 时 $f_t=1\,\mathrm{MHz}$，$N=220$，初值 $36=\mathtt{24H}$。
+{\small
+\begin{verbatim}
+        ORG   0000H
+        LJMP  START
+        ORG   001BH
+        CPL   P1.0
+        RETI
+        ORG   0030H
+START:  CLR   TR1
+        CLR   P1.0
+        ANL   TMOD,#0FH
+        ORL   TMOD,#20H
+        MOV   TH1,#24H
+        MOV   TL1,#24H
+        CLR   TF1
+        SETB  ET1
+        SETB  EA
+        SETB  TR1
+AGAIN:  SJMP  AGAIN
+        END
+\end{verbatim}
+}
+\NWStep{验算}TMOD 高四位为 0010，T1 取内部计时、方式 2，低四位不变。TL1 溢出即重装，稳态中若中断延迟固定，两次翻转间隔为 $(256-36)\,\mu\mathrm{s}$，一周期 $440\,\mu\mathrm{s}$。若 $N$ 非整数，单一重装值只能近似。若 $N>256$，需多次溢出后再翻转。
+
+\NWPart{三、综合设计题}{}
+\NWSolution{1.}{DAC0832 单缓冲连线}以输入锁存器受写脉冲控制、第二级直通为例。P0 接地址锁存器输入和 DAC 的 DI0 至 DI7，ALE 锁存低地址，P2 给高地址。译码选中示例地址 \texttt{8000H} 时 $\overline{\mathrm{CS}}$ 为低，P3.6 接 $\overline{\mathrm{WR1}}$，ILE 接高，$\overline{\mathrm{XFER}}$、$\overline{\mathrm{WR2}}$ 均接低。于是只需一次 MOVX 写，写脉冲结束后保持新码。
+
+\newpage
+\NWContinue{三、综合设计题}
+\NWStep{模拟输出}电源接规定供电并去耦，基准端接稳定的正 $V_{\rm ref}$，模拟地与数字地按系统接地方案共参考。$I_{\rm OUT1}$ 接运放反相端，$I_{\rm OUT2}$ 与同相端接模拟地，$R_{\rm fb}$ 引脚接运放输出。运放需有负向输出余量。理想情况下
+\[
+ u_o=-V_{\rm ref}\frac{D}{256},\qquad D=0,1,\ldots,255 .
+\]
+零码输出 0，中码输出 $-V_{\rm ref}/2$，满码仍差一个最低有效位才到 $-V_{\rm ref}$。若需要正向输出，可再加反相级。
+
+\NWSolution{2.}{往返送码产生三角波}沿用上述地址和接口。向上送 $0$ 至 $254$，向下送 $255$ 至 $1$，两个端点各保持一个采样间隔。下例为独立程序，延时子程序只使用 R6。
+{\small
+\begin{verbatim}
+        ORG   0000H
+        MOV   DPTR,#8000H
+        CLR   A
+RAMPUP: MOVX  @DPTR,A
+        ACALL PAUSE
+        INC   A
+        CJNE  A,#0FFH,RAMPUP
+RAMPDN: MOVX  @DPTR,A
+        ACALL PAUSE
+        DEC   A
+        JNZ   RAMPDN
+        SJMP  RAMPUP
+PAUSE:  MOV   R6,#20
+DELAY:  DJNZ  R6,DELAY
+        RET
+        END
+\end{verbatim}
+}
+\NWStep{周期核算}经典 12T 下，每点的 MOVX、ACALL、延时子程序、加减和条件转移分别用 $2,2,1+2\times20+2,1,2$ 个机器周期，合计 50。每轮另有一次 2 周期的 SJMP。按 $12\,\mathrm{MHz}$ 算，
+\[
+ T=(510\times50+2)\,\mu\mathrm{s}=25.502\,\mathrm{ms}.
+\]
+\NWTip{输出检查}{换向观察码流为 $254,255,254$ 和 $1,0,1$。负反馈电流电压转换使电压先降再升。末尾跳转使码 1 回到 0 前多停 $2\,\mu\mathrm{s}$。若要求严格等间隔，可改用定时中断，每次先送码再更新方向和下一码。}
+\end{document}
